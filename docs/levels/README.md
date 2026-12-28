@@ -1365,7 +1365,9 @@ The checker now iterates over the full element catalog. See the [Lovers order pa
 | **Role** | Debut, practice, combination, reprise, twist, rest, hard or encounter |
 | **Debut** | The one new thing, or none. It must match the [schedule](../campaign.md#schedule). |
 | **Goals** | Each target, its suit, goal or requests, power and movement |
-| **Supply** | Suits, ranks and trumps dealt, and whether it is guided or measured |
+| **Supply** | Opening stock, refill sources, scoring units and any required lesson arrivals with the gesture each enables |
+| **Teaching** | Live cue, compulsory or optional input, valid alternative, remaining work after required steps and after all suggestions |
+| **Evidence** | Revision, saved-deal compatibility, replay and device checks, calibration where affected and any remaining gaps |
 | **Decision** | What the player chooses between, and what each choice costs |
 | **Payoff** | The stroke that does two jobs or completes a visible chain |
 | **Losing line** | A reasonable mistake that can lose the level |
@@ -1375,10 +1377,10 @@ Chapter files show level, title, role, goals and decision in a table. Add the re
 
 ## Making a level
 
-1. **Start from the decision.** Choose a corner to finish, a rank to build, a chain to time or a trump to spend.
+1. **Plan the mechanics.** Follow [practice and rotation](../product-requirements.md#practice-and-rotation). Choose the player’s decision within the approved set before setting objectives.
 2. **Place the goals and a few cards around it.** Building backward from a satisfying fall works well.
 3. **Set the lanes.** Check where pieces can fall and which goals a single stroke can advance. Set quotas with the [difficulty and move budget](../product-requirements.md#challenge-hints-and-fairness).
-4. **Set the supply.** Check [rank goals and refills](../mechanics.md#playable-fool-prologue) for element deals or [choose a rank mix](../mechanics.md#choosing-a-rank-mix) for ranked deals.
+4. **Set the supply.** Check [adaptive refills and tutorial constraints](../mechanics.md#refill-variety) for element deals or [choose a rank mix](../mechanics.md#choosing-a-rank-mix) for ranked deals.
 5. **Make at least two approaches work.** Aim for three on ordinary levels. Approaches differ in the target, resource, fall or power they use.
 6. **Play a weak move and carry on.** Keep a recovery within the limit.
-7. **Validate it.** [Level validation](../product-requirements.md#level-validation)
+7. **Validate it.** Follow [level validation](../product-requirements.md#level-validation). Mark affected entries for recheck after shared changes. Reconcile open items in the [campaign checklist](campaign-checklist.md) before reporting completion.

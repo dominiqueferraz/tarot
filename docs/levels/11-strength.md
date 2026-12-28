@@ -27,6 +27,10 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 259 | Normal | 28 | 3 lead, 19 wand, 1 stone, 2 ink, 18 cup | `F4;C4` |
 | 260 | Normal | 29 | 9 sulfur, 7 salt, 8 zinc, 2 elastic, 1 mercury, 1 knot | `D4 F6 D8 B6 D4;D5 E6 D7 C6 D5` |
 
+## Elastic practice
+
+**Recheck 249, 250, 257 and 260.** The version 88 table counts ends. Use [completed pairs](../mechanics.md#elastic-bands) for new deals. Try two different destinations from the same start, cancel halfway, then release one pair. Check that only the chosen ends leave, the tray advances once and the remaining ends can still connect. Complete the last pair before and after the other goals.
+
 ## Earlier design and playtests
 
 The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.

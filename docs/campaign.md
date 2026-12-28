@@ -46,10 +46,10 @@ The Fool introduces the puppy at 003. Each later playable chapter opens with its
 | 013 | Knots |
 | 016 | Diamonds and Purification |
 | 019 | The Fool |
+| 020 | [Arcana reserve](mechanics.md#arcana-reserve) |
 | 021 | Gilding |
-| 022 | [Arcana reserve](mechanics.md#arcana-reserve) |
 
-[Playable level notes](levels/00-the-fool.md#fool-redesign)
+[Teaching and practice checks](levels/00-the-fool.md#teaching-and-practice)
 
 ### Playable Magician schedule
 

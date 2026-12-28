@@ -4,7 +4,7 @@ Observations, principles and research behind the [requirements](product-requirem
 
 ## Stochastic balancing
 
-Treat each proposed layout, budget and difficulty as one candidate. Hold them and the supply seed fixed while sampling player decisions. The [calibration report](product-requirements.md#experimental-calibration-review) measures how often different approaches actually succeed. A replay proves one path works. It does not estimate how likely someone is to find it.
+Treat each proposed layout, budget and difficulty as one candidate. For a controlled comparison, match the supply and decision seeds across variants and vary them across attempts. The [calibration report](product-requirements.md#experimental-calibration-review) measures how often different approaches actually succeed. A replay proves one path works. It does not estimate how likely someone is to find it.
 
 **Compare variants.** Draw from eligible cells, footprints and budgets within a board’s teaching purpose. Preserve unlocks, guided strokes and the chapter’s characteristic decisions. For a proposed tier change, check spacing across chapter boundaries and test the actual deal with that tier. Keep the [size mix and legibility limits](product-requirements.md#board-obstacles) in view. A size change alone cannot justify a harder tag. Use matched random decisions and compare the same player profiles across variants. Repeat with independent decisions after selecting a candidate. Address a sharp accessibility regression or a difficulty miss before considering gains in variety. The replay suite checks the chosen board separately. A new successful approach can replace a stale fixture.
 
@@ -16,7 +16,7 @@ Treat each proposed layout, budget and difficulty as one candidate. Hold them an
 
 **Keep challenge and recovery together.** Inspect clear rates, three-star rates, counter droughts and recoveries from missed chances. Compare casual and experienced players separately. A smaller gap caused by making the game frustrating for experienced players is no improvement. Check real sessions for perceived fairness, memorable combinations and desire to retry. The simulation measures proxies for those experiences.
 
-**Stress-test random outcomes.** Separately sample alternative deal seeds to locate boards whose difficulty depends heavily on a lucky fall. Keep guided supplies fixed. Compare the distribution and the worst draws with the original. This is an offline sensitivity check. The game continues to use its authored seed.
+**Stress-test random outcomes.** Separately sample alternative deal seeds to locate boards whose difficulty depends heavily on a lucky fall. Preserve only [required tutorial pieces](mechanics.md#refill-variety). Compare the distribution and the worst draws with the original. Selecting only favourable seeds for live play would hide the very risk this check measures.
 
 ## Justice difficulty trial
 

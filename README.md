@@ -4,7 +4,7 @@ A tarot puzzle game for iOS and Android. Phones play in portrait. Tablets and th
 
 The Dart package name is `tarot_squared`. The iOS bundle ID and Android application ID are both `group.kleinfour.games.tarot`. `pubspec.yaml` holds the app version and saved build number.
 
-Play resumes an unfinished deal or opens the path through 260 playable levels. The first 24 levels follow the Fool. Its ordinary pieces are the single pips of Wands, Cups, Swords and Coins. The opening goal counts Cups. Trace two Wands to let a Cup fall into the fourth corner of a square, then draw the square and a large Swords rectangle. Later boards introduce fixed hatched obstacles, blank cards that hold traced pips, numbered card powers, crystallising Salt and diamonds. The first ten clears award journey fragments. Tap the Fool to reshuffle the board. See the [campaign schedule](docs/campaign.md#playable-fool-schedule) for the first appearance of each rule. Clearing 021 for the first time unlocks the [Arcana reserve](docs/mechanics.md#arcana-reserve). [Rules and turn order](docs/mechanics.md#playable-fool-prologue) · [Chapter levels](docs/levels/00-the-fool.md#fool-redesign)
+Play resumes an unfinished deal or opens the path through 260 playable levels. The first 24 levels follow the Fool. Its ordinary pieces are the single pips of Wands, Cups, Swords and Coins. The opening goal counts Cups. Trace two Wands to let a Cup fall into the fourth corner of a square, then draw the square and a large Swords rectangle. Later boards introduce fixed hatched obstacles, blank cards that hold traced pips, numbered card powers, crystallising Salt and diamonds. The first ten clears award journey fragments. Tap the Fool to reshuffle the board. See the [campaign schedule](docs/campaign.md#playable-fool-schedule) for the first appearance of each rule. Earning the Fool unlocks the [Arcana reserve](docs/mechanics.md#arcana-reserve). [Rules and turn order](docs/mechanics.md#playable-fool-prologue) · [Chapter levels](docs/levels/00-the-fool.md)
 
 How to Play opens from the path or the board. The index grows as you encounter rules. Swipe through the demonstrations or choose a lesson from the index. Reduced motion shows a still example. Forty-eight levels include [companion goals](docs/campaign.md#companion-goals).
 
@@ -36,7 +36,7 @@ The paper texture, suit shapes and ridge use the opening playtest artwork from t
 
 ## Author a puzzle
 
-Edit the [element catalog](assets/puzzles/elements.json). Set the opening, scene, text key, goals, difficulty, move limit and deterministic supply seed. The [loader](lib/fool/puzzle_definition.dart) derives both star thresholds from `moves`.
+Follow the [level plan](docs/levels/README.md#making-a-level) before editing the [element catalog](assets/puzzles/elements.json). Set the opening, scene, text key, [goals](docs/mechanics.md#campaign-goals), difficulty, move limit and reference seed. Follow the [live refill rules](docs/mechanics.md#refill-variety). The [loader](lib/fool/puzzle_definition.dart) derives both star thresholds from `moves`.
 
 | Board symbols | Meaning |
 |---|---|
@@ -55,14 +55,14 @@ Edit the [element catalog](assets/puzzles/elements.json). Set the opening, scene
 | `\|` | Bell. Set its required hit goal to three. |
 | `@` | Antimony. Set `antimonyEvery` for refills. |
 | `+` | Zinc. Set `zincEvery` for refills. |
-| `:` | Place both ends of an elastic band. |
+| `:` | Place six ends for three [elastic pairs](docs/mechanics.md#elastic-bands). |
 | `F M P Q E R V L T U Z & $` | Fool, Magician, Popess (row or column), Empress, Emperor, Pope, Lovers, Chariot, Justice, Hermit, Wheel and Strength |
 
-Use `maxRank` for the rank limit. Goal keys `2` through `9` and `X` (Ten) count firings across suits and `I` counts destroyed Iron segments. Supply fields include column intervals such as `silverEvery` and trump draw positions such as `loversArrival`. See the [tile and level definitions](lib/fool/element_level.dart).
+Use `maxRank` for the rank limit. Use `I` for destroyed Iron segments. Rank goals belong to older saves. Supply fields include column intervals such as `silverEvery` and trump draw positions such as `loversArrival`. See the [tile and level definitions](lib/fool/element_level.dart).
 
 List each card held by a [vine](docs/mechanics.md#playable-orchard) once in `"vines": ["B4", "E1", "D1"]`. List stained squares in `"ink": ["B2", "C2", "F5", "F6"]`. For a [growing obstacle goal](docs/mechanics.md#playable-fool-prologue), add `"vine"` or `"ink"` to `"goals"` with the exact opening count. For example, the four stained squares above use `"ink": 4`.
 
-Use the same coordinates as the saved touch replays. Put required strokes in `lesson`. Set `optionalGuide` to true for a skippable lesson. For examples offered during free play, see `suggestions` on 022 and 041. Record Revolution by repeating the Wheel cell twice for clockwise or three times for counterclockwise. Record Attraction with the heart first and the numbered card second. [Level authoring](docs/levels/README.md) · [Schedule](docs/campaign.md#schedule)
+Use the same coordinates as the saved touch replays. Put required strokes in `lesson`. Set `optionalGuide` to true for a skippable lesson. For examples offered during free play, check the current deal’s `suggestions` and [live teaching requirements](docs/product-requirements.md#teaching). Record Revolution by repeating the Wheel cell twice for clockwise or three times for counterclockwise. Record Attraction with the heart first and the numbered card second. [Level authoring](docs/levels/README.md) · [Schedule](docs/campaign.md#schedule)
 
 ### Artwork
 

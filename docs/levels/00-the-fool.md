@@ -41,6 +41,20 @@ The [move-order checks](../../test/element_move_orders_test.dart) found a winnin
 
 The 17-move route passed on the Tarot Duo Tests iPhone simulator with the English engraved deck, from preview through the countdown and back to the Path. Both runs held and cancelled B3–C3 before committing it. The reduced-motion run muted effects. The normal-motion run disabled haptics. A phone-sized Android widget replay checked the Salt animation frames. Sound and vibration on physical hardware remain unverified.
 
+## Teaching and practice
+
+**Recheck after integration.** The opening table and recorded clears above describe their stated versions. Use the [review checklist](campaign-checklist.md#december-28-review) for the combined changes.
+
+| Deal | What to verify on the live board |
+|---|---|
+| 011 · The Crossing | Compare the [Salt practice](#011--the-crossing) after required moves alone, after both suggestions and after a different opening in free play. |
+| 013 · The Upper Basin | Show two consecutive hits on the same wrapped piece. Follow its landing for the second hit. Try a different opening and a missed follow-up. Distinguish loose, retied and released artwork in the tray, board and guide. |
+| 016 · The Drawbridge | Demonstrate Purification and compare actual first refills. Check whether the player can repeat the taught solution without reading the new board. |
+| 019 · Lamp and Line | After the required shuffle, check any suggested diamond against the live board. Test the [second Fool](../trumps.md#the-fool-in-the-redesign) with a tap, another trace and a cancelled touch. |
+| 020 · The Mooring | With the [reserve](../mechanics.md#arcana-reserve) unlocked, show the optional charging example. Check charge on a miss, stock on an award, an alternative opening and the earned card at victory. Skip the lesson when playing ahead without the unlock. |
+| 021 · The Landing Light | Show Gilding on a trace. Compare a shape edge, an untouched interior cell, a distant suit match and a later blast. Inspect the selection over an already gilded cell. |
+| 022 · Slack Water | Leave the returning puppy board free of the old gauge prompt. |
+
 ## Earlier design and playtests
 
 The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.

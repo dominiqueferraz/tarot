@@ -6,7 +6,7 @@ The element campaign includes twelve board trumps, from the Fool through Strengt
 
 **New Beginnings.** Tap the jester’s cap to rearrange the pieces in play. Look for squares and diamonds. [Shuffle and turn order](mechanics.md#playable-fool-prologue)
 
-**Supply.** On first launch of 019, show the completed Fool card and explain the shuffle. Continue opens the board for a guided tap on the Fool. The player then chooses a move on the shuffled board. Only on 019, the seventh incoming piece is a second Fool. He lands last in the suggested Salt diamond’s refill. Once the board settles, a hint points him out and disappears as soon as the player starts a move. The second tap is optional and uses no reserve charge. The first clear saves him in the album and unlocks the [Arcana reserve](mechanics.md#arcana-reserve) without repeating the introduction.
+**Supply.** On first launch of 019, show the completed Fool card and explain the shuffle. Continue opens the board for a guided tap on the Fool. The player then chooses a move on the shuffled board. Only on 019, the seventh incoming piece is a second Fool. Following the suggested Salt diamond brings him in during its refill. Once the board settles, a hint points him out. Touching a playable cell dismisses the hint, even if the player lifts without completing a move. Any other legal move works immediately while the Fool remains available. The second tap is optional and uses no reserve charge. The first clear saves him in the album and unlocks the [Arcana reserve](mechanics.md#arcana-reserve) without repeating the introduction.
 
 ## The Magician in the redesign
 

@@ -4,7 +4,7 @@ Start with the person. The chapter establishes who they are. The Path shows how 
 
 ## Board pieces
 
-Use transparent 224 × 224 frames for connected Iron, Knot and Vine sprites. Include the entire piece and its connections in each frame. Order frames by the sum of the connected sides (north 1, east 2, south 4, west 8). Repeat the 16 frames for each state in order, from straight Iron through two bend frames to warped Iron, tied to loose Knots, and the two alternating Vine orientations. Keep the edge positions fixed through animation.
+Use transparent 224 × 224 frames for connected Iron, Knot and Vine sprites. Include the entire piece and its connections in each frame. Order frames by the sum of the connected sides (north 1, east 2, south 4, west 8). Repeat the 16 frames for each state in order, from straight Iron through two bend frames to warped Iron, tied to loose Knots, and the two alternating Vine orientations. Keep the edge positions fixed through animation. Wrap the actual piece in rope and leave it recognizable through the loops. Compare tight and loose states at phone size. Check the cord travels with the piece, reconnects after landing and disappears on release.
 
 Use [Salt](../assets/art/board-salt.webp) for the light and [Copper ore](../assets/art/board-copperOre.webp) for the edges. Paint small, distinct silhouettes with warm shadows, soft highlights and fine gold seams. Let piles rest on a plain base. Keep the [Mirror](../assets/art/board-mirror.webp) oval with its blue glass above the brass back in the source image. Check the glass direction at all four rotations.
 
@@ -12,7 +12,11 @@ Export transparent 224 × 224 WebPs under `assets/art/board-<name>.webp`. Check 
 
 ## Character references
 
-Open the linked images before drafting. Use the [playable chapter schedule](campaign.md#schedule) and [character and scene requirements](product-requirements.md#one-scene-one-puzzle-state) for identity and story. Use the painting and walking pose for anatomy, the two panoramas for framing and the playable engravings for print style. Historical plates supply staging and symbols. A card title, traditional depiction or old prompt cannot establish a character’s gender.
+Use the twelve opening studies selected on December 28 as the identity and colour references for the chapter revision. The **Align Chapter Illustration Styles** review indexes the studies by chapter opener in `character-references/README.md` under the December 28 visualization folder `01a2bdfa-4573-7ef2-9233-5b1221414d65`. It uses the third comparison with the final raised-drape study for 076. The table below links the existing assets for comparison. For the Lovers start with the study for 141 and check the couple together against the dance at 160. Use the selected study directly when regenerating that chapter. Record the accepted reference and its durable location here when replacing an asset.
+
+Start each new scene from the same selected study. Successive edits of the previous pose can gradually change the face, tailoring, skin tone and palette. Keep two distinct base colours per chapter with neutrals for separation. Compare chapters side by side to catch near-duplicate palettes. Use the Fool for clothing brushwork and contrast, the Popess for whimsical backgrounds and the Hermit for colour separation. Keep the overall wash ethereal without flattening the figure. Check natural cloth drape, supported props, the intended focal point and restrained background detail.
+
+Open the linked images before drafting. Use the [playable chapter schedule](campaign.md#schedule) and [character and scene requirements](product-requirements.md#one-scene-one-puzzle-state) for identity and story. Compare the painting and walking pose for anatomy, the two panoramas for framing and the playable engravings for print style. Historical plates supply staging and symbols. A card title, traditional depiction or old prompt cannot establish a character’s gender.
 
 | Arcana | Painting and related artwork | What to compare |
 |---|---|---|
@@ -52,6 +56,8 @@ The [launch widget](../lib/fool/painted_puzzle_scene.dart) takes a 2:1 crop from
 | Full chapter painting and reference | 2732 × 1366 | [221.webp](../assets/art/chapters/221.webp) |
 | Launch source and portrait gameplay | 4096 × 887 | [221.webp](../assets/art/panoramas/221.webp) |
 | Landscape gameplay | 4096 × 887 | [221-wide.webp](../assets/art/panoramas/221-wide.webp) |
+
+Review the full-resolution sources at actual pixel size before judging the in-app crops. Check fine detail, palette, contrast and paper tone against the same opening study in every scene. A small comparison sheet or an enlarged thumbnail cannot establish source quality. For the Fool, compare 001, 006, 011, 016, 021 and 024 in launch, portrait and landscape. Track review and acceptance separately.
 
 For the existing 4608 × 887 panorama masters, crop the near composition from x = 256 and the separately composed wide view from x = 512. Measure the focal group independently in each view. Subtract that view’s crop offset from both horizontal bounds when measuring on the master. Coordinates measured on the exported texture already include the crop.
 

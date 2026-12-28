@@ -1,6 +1,38 @@
 # Playable campaign checklist
 
-Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the current build.
+Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
+
+## December 28 review
+
+The eight active project discussions were checked against the December 28, 2026 implementation cycle. The baseline below is local `21c500a`, board version 90. The [approved rules](../mechanics.md) describe the intended game. Unchecked items need evidence on a combined revision. A branch result alone cannot close them.
+
+The player explicitly confirmed falling Knots, the scope of the numeric minimum, free choice of elastic partners, random refills starting with the first and full adaptive recalibration. The preset seed restrictions, expanded gold coverage and exemption of small obstacle targets conflict with those playtest instructions. The earlier implementation and its passing checks supply no approval for keeping those exceptions. The blocked second Fool, missing hints and placement animation at victory were reported as defects.
+
+| Area | What the review found | Decision and evidence to collect |
+|---|---|---|
+| 011 · The Crossing | Following all the hints left only four Salt for independent play. | Version 90 raises the target from 13 to 17 and improves supply. The [recorded replays](00-the-fool.md#011--the-crossing) leave eight. Recheck that practice after the refill changes. |
+| 016 and 019 | A player reported almost immediate clears. The review found a repeated first fall on 016 and a four-move route across multiple draws on 019. The [catalog](../../assets/puzzles/elements.json) restricted 227 of 260 live deals to seed lists. | Restore [random adaptive refills](../mechanics.md#refill-variety). Check first falls, short clears and remaining work beyond the guide. These observations alone do not establish a difficulty tier. |
+| Numeric goals | 329 starting targets on 221 deals fell below three, including 47 Mercury targets. The earlier check covered only some collections. | Apply the [minimum](../mechanics.md#campaign-goals) to every numeric goal. The approved [elastic change](../mechanics.md#elastic-bands) counts pairs. Check 249, 250, 257 and 260 with different partners and release orders. |
+| 013 · Knots | The guide unlocked without a live lesson. The old fixed cord obscured the piece. | Teach both hits. Falling with the wrapped piece is an explicitly approved change for tight and loose Knots. Check all 55 Knot deals, including a miss, a fall between hits and two waves in one move. |
+| 021 · Gilding and spreading covers | Gold resembled selection and extended to entire lines, shape interiors and remote clears. End states alone hid how covers spread. | Check [coverage](../product-requirements.md#one-scene-one-puzzle-state) on all 14 Gilding deals. Verify exact highlighted squares against the scored set, then watch other covers spread in play. |
+| Missing introductions | The initial audit found gaps at Knots (013), Gilding (021), Stone (029), Shutters (057), Seven (086), Shields (169), Mirrors (192) and Flowers (212). Some earlier prompts referred to pieces no longer present. | Audit every [scheduled debut](../campaign.md#schedule), including these eight. Confirm the player sees a valid live tip and can act on it in each language. |
+| 019 · Lamp and Line | The player could not continue without tapping the second Fool despite the optional wording. | Keep the [second tap optional](../trumps.md#the-fool-in-the-redesign). Demonstrate another move with the cap still available, then use it. Also check immediate use. |
+| 020 · The Mooring | The reserve could charge before its explanation on 022. A final award could launch a placement lesson over the win. Later wins lacked an earned-card state. | Verify the [lesson sequence](00-the-fool.md#teaching-and-practice), both first-roll outcomes and the [reward box](../product-requirements.md#the-play-surface). Force a closing award and confirm stock persists without a placement animation. |
+| Chapter artwork | Iterated studies drifted in identity, colour, contrast and detail. Small previews hid the changes. | Use the [selected studies](../artwork.md#character-references) and review all six Fool scenes at gameplay resolution. Choosing references does not approve replacing the other chapters. |
+
+Counts above use only the active `puzzles` array, excluding saved overrides. Count each value below three in `goals` once and each affected deal once. Count seed lists by nonempty `refillSeeds`. Use the [mechanic plan](mechanic-plan.csv) to cross-check board coverage.
+
+### Integration checks
+
+- [ ] Preserve version 90 as the Salt revision. The goal, Knot, Gilding and refill branches independently reused that number during development. Reconcile their migrations before promotion. Prove that older saves retain their own counters, gravity, marks, refill sequence and reserve through a second save and restart. Verify fresh rules on retry.
+- [ ] Recheck the [Fool lessons](00-the-fool.md#teaching-and-practice) after combining layouts, goals and refill changes. Revalidate required gestures across fresh draws on 001, 005 and 026. On 019, moving a Knot can change the shuffle and remove the practice diamond. Verify that the intended exercise remains available and the hint follows its actual coordinates. Check optional follow-ups on the board actually dealt.
+- [ ] Recount all live and pace-adjusted targets, including obstacles. Verify enough reachable units, matching preview and tray, progress and completion. Check every affected debut, practice deal and later wave through the app.
+- [ ] Run the [blind-player and campaign checks](../product-requirements.md#level-validation) on the combined version. Rerun both cohorts across all 260 deals with adaptive play. Record shortcuts, residual misses, device checks and gaps separately from the [version 90 results](spreading-boards.md#calibration).
+- [ ] Record which chapter studies and gameplay crops were reviewed, and which were accepted for replacement.
+
+## Earlier implementation checks
+
+The checked items below describe earlier builds. They do not certify the changes above. In particular, the former fixed Knot, gold rim and seed pools have been superseded in the design.
 
 - [x] Use one playable definition per level, including the 48 animal objectives.
 - [x] Verify all earlier saves through restart.
@@ -43,7 +75,7 @@ Version 88 has 27 routes on 20 boards. Each route covers six to eleven squares. 
 - [x] Mix an element and obstacle from 013. Use Salt with Wands and Cups on 011 and 012.
 - [x] Prefer eligible goal elements for covers, then other elements, then pips. Verify openings, later spreads, tutorial strokes and refill supply separately. The [opening audit](../../test/board_marks_test.dart) checks for uncovered elements with higher priority. On 081 the guided rectangle keeps the element free and covers the Cup on B4.
 
-## Current review
+## Previous interaction review
 
 - [x] Verify that a Shutter stays partly open after a miss while a Knot retightens. Both block the piece until the second hit removes the obstacle.
 - [x] Test each blocker over a burning element and Ink layered over a Knot.
