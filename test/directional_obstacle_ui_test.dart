@@ -40,8 +40,9 @@ void main() {
           ),
         ),
       );
-      final mirror = find.image(
-        AssetImage(AppAssets.board(ElementTile.mirror)),
+      final mirror = find.descendant(
+        of: find.byType(ElementGlyph),
+        matching: find.byType(CustomPaint),
       );
       final box = tester.renderObject<RenderBox>(mirror);
       final glass = box.localToGlobal(box.size.topCenter(Offset.zero));
@@ -70,17 +71,10 @@ void main() {
             ),
           );
       for (final (id, cell, title, rule, hints, openings) in [
-        ('056', 'B5', s.shield, s.shieldRule, [s.shieldHint], [s.openingLeft]),
+        ('169', 'D4', s.shield, s.shieldRule, <String>[], [s.openingUp]),
+        ('192', 'D3', s.mirror, s.mirrorRule, <String>[], [s.mirrorUpperLeft]),
         (
-          '176',
-          'H6',
-          s.mirror,
-          s.mirrorRule,
-          [s.mirrorHint],
-          [s.mirrorUpperLeft],
-        ),
-        (
-          '206',
+          '229',
           'D4',
           s.cogwheel,
           s.cogwheelRule,
@@ -103,7 +97,7 @@ void main() {
             .widget<ElementPage>(find.byType(ElementPage))
             .active!
             .elements;
-        expect(deal.lesson == null, id != '056');
+        expect(deal.lesson, isNull);
         final obstacle = deal.size.parseCell(cell);
         final board = tester.getRect(find.byKey(const Key('element-board')));
         final pitch = board.width / deal.size.columns;
@@ -114,15 +108,42 @@ void main() {
         await tester.pumpAndSettle();
         await selectHelpLesson(tester, s, title);
         expect(find.text(rule), findsOneWidget);
-        expect(demo(title).any((g) => g.tile.rank == 2), isTrue);
-        expect(demo(title).any((g) => g.tile.popess), isFalse);
-        if (id == '176') {
+        final obstacleTile = deal.board[obstacle];
+        expect(demo(title).any((g) => g.tile == obstacleTile), isTrue);
+        if (id == '192') {
           await selectHelpLesson(tester, s, s.foundrySeven);
           expect(demo(s.foundrySeven).any((g) => g.tile.rank == 7), isTrue);
           expect(demo(s.foundrySeven).any((g) => g.tile.popess), isFalse);
         }
         await tester.tap(find.byTooltip(s.close));
         await tester.pumpAndSettle();
+        if (id != '229') {
+          expect(
+            find.bySemanticsLabel(
+              s.labelWithDetail(cell, s.labelWithDetail(title, openings.first)),
+            ),
+            findsOneWidget,
+          );
+          final strokes = id == '169'
+              ? ['A3 C3 C6 A6 A3', 'C4', 'D2 E2 F2 F1', 'A3', 'C3 D3 D4']
+              : ['F1', 'D7 D6 D5', 'F3 E3 D3'];
+          for (final (index, stroke) in strokes.indexed) {
+            await dragStroke(tester, stroke, size: deal.size);
+            expect(deal.moves, index + 1);
+            if (id == '192' && index == 0) {
+              expect(deal.facing[obstacle], 1);
+              expect(
+                find.bySemanticsLabel(
+                  s.labelWithDetail(
+                    cell,
+                    s.labelWithDetail(title, s.mirrorUpperRight),
+                  ),
+                ),
+                findsOneWidget,
+              );
+            }
+          }
+        }
         for (final (step, hint) in hints.indexed) {
           final label = s.labelWithDetail(
             cell,
@@ -136,11 +157,7 @@ void main() {
           );
           final route = deal.lesson ?? deal.level.suggestions[step];
           if (step == hints.length - 1) {
-            final firingCell = id == '056'
-                ? 'A5'
-                : id == '176'
-                ? 'G6'
-                : 'E4';
+            const firingCell = 'E4';
             expect(route, [deal.size.parseCell(firingCell)]);
             final tile = deal.board[route.single];
             expect(tile.rank, 2);
@@ -174,24 +191,7 @@ void main() {
           await tester.pumpAndSettle();
           expect(deal.moves, step + 1);
         }
-        expect(deal.facing.containsKey(obstacle), id == '176');
-        if (id == '176') {
-          expect(deal.facing[obstacle], 1);
-          expect(
-            find.bySemanticsLabel(
-              s.labelWithDetail(
-                cell,
-                s.labelWithDetail(title, s.mirrorUpperRight),
-              ),
-            ),
-            findsOneWidget,
-          );
-          expect(deal.progress[ElementTile.salt], 1);
-        }
-        if (id == '056') {
-          expect(find.text(s.archiveIceCorner), findsOneWidget);
-          await dragStroke(tester, 'A4 B4 B5 A5 A4', size: deal.size);
-        }
+        expect(deal.facing.containsKey(obstacle), isFalse);
         expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
       }
     });
@@ -206,15 +206,15 @@ void main() {
         artwork: art,
         initialCardEdition: CardEdition.engraved,
         initialLanguage: 'en',
-        unlockedPuzzle: '206',
+        unlockedPuzzle: '229',
       ),
     );
-    await openPhase(tester, '206');
+    await openPhase(tester, '229');
     final deal = tester
         .widget<ElementPage>(find.byType(ElementPage))
         .active!
         .elements;
-    await dragStroke(tester, 'E2 F2', size: deal.size);
+    await dragStroke(tester, 'B2 C2 C3 B3 B2', size: deal.size);
     expect(deal.moves, 1);
     expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
   });

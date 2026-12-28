@@ -5,11 +5,10 @@ class _CascadeMark extends StatelessWidget {
     required this.pitch,
     required this.laterHit,
     required this.firingWaves,
-    required this.reaction,
   });
 
   final double pitch;
-  final bool laterHit, reaction;
+  final bool laterHit;
   final List<int> firingWaves;
 
   @override
@@ -47,21 +46,6 @@ class _CascadeMark extends StatelessWidget {
                 ),
               ),
             ),
-          if (reaction)
-            Align(
-              alignment: Alignment.bottomLeft,
-              child: Transform.rotate(
-                angle: math.pi / 4,
-                child: Container(
-                  width: pitch * .22,
-                  height: pitch * .22,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF69476D),
-                    border: Border.all(color: const Color(0xFFFFFAE9)),
-                  ),
-                ),
-              ),
-            ),
         ],
       ),
     );
@@ -75,6 +59,12 @@ class ElementGlyph extends StatelessWidget {
   final Artwork artwork;
   @override
   Widget build(BuildContext context) {
+    final glyph = _face(context);
+    return tile.rotates ? glyph : _BoardRotation.upright(context, glyph);
+  }
+
+  Widget _face(BuildContext context) {
+    if (tile.boardMark) return _markGlyph(tile);
     if (tile == ElementTile.bell) return const _BellFace(0);
     if (tile == ElementTile.fence) {
       return const CustomPaint(painter: _FenceGoal());
@@ -83,11 +73,9 @@ class ElementGlyph extends StatelessWidget {
       return LayoutBuilder(
         builder: (context, constraints) => CustomPaint(
           painter: tile == ElementTile.vine
-              ? _OrchardVine(const BoardSize(1, 1), {
-                  0,
-                }, constraints.biggest.shortestSide)
+              ? ConnectedSprite(artwork.image(Art.connectedVine), 0)
               : InkPoolPainter(
-                  InkPool(const BoardSize(1, 1), {0}, const {}),
+                  InkPool(const BoardSize(1, 1), {0}),
                   constraints.biggest.shortestSide,
                 ),
         ),
@@ -99,7 +87,7 @@ class ElementGlyph extends StatelessWidget {
         foregroundPainter: const _ArchiveMark(ElementTile.frozenCup),
         child: Padding(
           padding: const EdgeInsets.all(3),
-          child: ElementGlyph(tile.cardSuit!, artwork),
+          child: ElementGlyph(tile.cardSuit!, artwork)._face(context),
         ),
       );
     }
@@ -161,7 +149,10 @@ class ElementGlyph extends StatelessWidget {
                     heightFactor: .68,
                     child: Opacity(
                       opacity: .62,
-                      child: ElementGlyph(tile.cardSuit!, artwork),
+                      child: ElementGlyph(
+                        tile.cardSuit!,
+                        artwork,
+                      )._face(context),
                     ),
                   ),
                 )
@@ -597,30 +588,50 @@ class _SaltVapour extends CustomPainter {
       old.progress != progress || old.cell != cell;
 }
 
-class _ElementSign extends CustomPainter {
-  const _ElementSign(this.tile);
+class _PieceInset extends InheritedWidget {
+  _PieceInset({
+    required double pitch,
+    required this.canal,
+    required Widget child,
+  }) : super(
+         child: Padding(
+           padding: EdgeInsets.all(pitch * (canal ? .135 : .10)),
+           child: child,
+         ),
+       );
 
-  static _ElementSign? forTile(BuildContext context, ElementTile tile) {
+  final bool canal;
+
+  @override
+  bool updateShouldNotify(_PieceInset old) => canal != old.canal;
+}
+
+class _ElementSign extends CustomPainter {
+  const _ElementSign(this.tile, this.frame);
+
+  static _ElementSign? forTile(
+    BuildContext context,
+    ElementTile tile, {
+    double? frame,
+  }) {
     if (!(SettingsScope.maybeOf(context)?.showElementSymbols ?? true)) {
       return null;
     }
-    return _ElementSign(tile.isIron ? ElementTile.iron : tile.base);
+    final canal =
+        context.dependOnInheritedWidgetOfExactType<_PieceInset>()?.canal ??
+        false;
+    return _ElementSign(
+      tile.isIron ? ElementTile.iron : tile.base,
+      frame ?? (canal ? .8 / .73 : 1),
+    );
   }
 
   final ElementTile tile;
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    final side = size.shortestSide;
-    canvas.save();
-    canvas.translate(size.width / 2 + .33 * side, size.height / 2 - .31 * side);
-    canvas.scale(side);
-    final pen = Paint()
-      ..color = const Color(0x998b9093)
-      ..strokeWidth = .04
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..style = PaintingStyle.stroke;
+  final double frame;
+  static final _paths = <ElementTile, Path>{};
+
+  static Path _path(ElementTile tile) {
     final sign = Path();
     switch (tile) {
       case ElementTile.zinc:
@@ -727,12 +738,43 @@ class _ElementSign extends CustomPainter {
       default:
         break;
     }
-    canvas.drawPath(sign, pen);
+    return sign;
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final side = size.shortestSide * frame;
+    if (side <= 0) return;
+    final sign = _paths.putIfAbsent(tile, () => _path(tile));
+    final bounds = switch (tile) {
+      ElementTile.silver => const Rect.fromLTRB(-.11125, -.135, .065, .135),
+      ElementTile.antimony => const Rect.fromLTRB(-.13, -.125, .13, .1375),
+      ElementTile.tin => const Rect.fromLTRB(-.12, -.14, .13, .14),
+      ElementTile.lead => const Rect.fromLTRB(-.13, -.14, .11, .138),
+      _ => sign.getBounds(),
+    };
+    if (bounds.isEmpty) return;
+    final scale = .245 * side / bounds.longestSide;
+    final center = size.center(Offset.zero) + const Offset(.425, -.425) * side;
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.scale(scale);
+    canvas.translate(-bounds.center.dx, -bounds.center.dy);
+    canvas.drawPath(
+      sign,
+      Paint()
+        ..color = const Color(0x998b9093)
+        ..strokeWidth = .036 * side / scale
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..style = PaintingStyle.stroke,
+    );
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_ElementSign old) => old.tile != tile;
+  bool shouldRepaint(_ElementSign old) =>
+      old.tile != tile || old.frame != frame;
 }
 
 class _SaltGlyph extends StatelessWidget {
@@ -761,28 +803,23 @@ class _MaterialGlyph extends StatelessWidget {
   }
 }
 
-Widget _materialFace(ElementTile tile) {
-  final (scale, alignment) = switch (tile) {
-    ElementTile.sulfur ||
-    ElementTile.salt ||
-    ElementTile.moltenCopper => (.98, const Alignment(-.7, .1)),
-    ElementTile.antimony ||
+Widget _materialFace(ElementTile tile, {double frame = 1}) {
+  final scale = switch (tile) {
+    ElementTile.sulfur || ElementTile.salt || ElementTile.moltenCopper => .98,
+    ElementTile.antimony => .90,
     ElementTile.phosphorus ||
     ElementTile.phosphorusRed ||
     ElementTile.phosphorusViolet ||
-    ElementTile.phosphorusBlack => (.90, const Alignment(-1, .85)),
-    ElementTile.iron ||
-    ElementTile.warpedIron ||
-    ElementTile.lead ||
-    ElementTile.gold ||
-    ElementTile.copperOre => (.79, const Alignment(-.7, .98)),
-    _ => (.84, const Alignment(-.9, 1)),
+    ElementTile.phosphorusBlack => .80,
+    ElementTile.iron || ElementTile.warpedIron => .74,
+    ElementTile.lead => .68,
+    ElementTile.gold || ElementTile.copperOre => .79,
+    _ => .84,
   };
   final icon = boardIcon(tile);
   return FractionallySizedBox(
-    widthFactor: scale,
-    heightFactor: scale,
-    alignment: alignment,
+    widthFactor: scale * frame,
+    heightFactor: scale * frame,
     child: tile.isPhosphorus
         ? CustomPaint(foregroundPainter: _PhosphorusMark(tile), child: icon)
         : icon,

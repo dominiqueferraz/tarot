@@ -1,0 +1,548 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/campaign/cascade_audio.dart';
+import 'package:tarot_squared/fool/active_deal.dart';
+import 'package:tarot_squared/fool/campaign_pace.dart';
+import 'package:tarot_squared/fool/element_audio.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart';
+
+ElementDeal board(
+  String mark,
+  Object cells,
+  int amount, {
+  bool sulfur = false,
+}) => ElementDeal(
+  PuzzleCatalog.parse(
+    jsonEncode({
+      'version': 3,
+      'diamondFrom': '240',
+      'puzzles': [
+        {
+          'id': '240',
+          'scene': 'wheel240',
+          'textKey': 'wheel240',
+          'board': List.filled(8, 'CCCCCCCC'),
+          'maxRank': 10,
+          'seed': 41,
+          'goals': {'W': 40, if (sulfur) 'u': 8, mark: amount},
+          if (sulfur) 'sulfurEvery': 4,
+          'moves': 24,
+          'foolArrival': 0,
+          'saltEvery': 0,
+          'lesson': [],
+          (mark == 'gilding' || mark == 'ink') ? mark : '${mark}s': cells,
+        },
+      ],
+    }),
+  ).puzzles.single,
+);
+
+void main() {
+  test('longer canal routes keep independent gates and preserve old saves', () {
+    final catalog = PuzzleCatalog.parse(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    );
+    final levels = catalog.puzzles.where((p) => p.elements.canals.isNotEmpty);
+    expect(levels.first.id, '072');
+    final counts = <int>{};
+    for (final p in levels) {
+      final old = catalog.savedDealPuzzle(p, 84);
+      final routes = p.elements.canals;
+      counts.add(routes.length);
+      if (old.elements.canals.isNotEmpty) {
+        expect(routes, hasLength(old.elements.canals.length), reason: p.id);
+      }
+      final cells = <int>{};
+      for (final (i, route) in routes.indexed) {
+        expect(
+          route.length,
+          greaterThan(
+            old.elements.canals.isEmpty ? 5 : old.elements.canals[i].length,
+          ),
+          reason: p.id,
+        );
+        for (final cell in route) {
+          expect(
+            cells.add(cell),
+            isTrue,
+            reason: '${p.id} ${p.size.cellLabel(cell)}',
+          );
+        }
+      }
+      expect(p.elements.canalCells, cells);
+      final seeds = routes.length * 2;
+      expect(p.elements.goals[ElementTile.canal], cells.length - seeds);
+      final d = ElementDeal(p);
+      expect(d.canalGates, routes.map((route) => route[2]));
+      expect(cells.where(d.hasWater), hasLength(seeds));
+      expect(old.elements.canalTarget, lessThan(p.elements.canalTarget));
+    }
+    expect(counts, {1, 2, 3});
+  });
+  test('resuming 253 preserves the three independent canal gates', () async {
+    final catalog = PuzzleCatalog.parse(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    );
+    final puzzle = catalog.puzzles[252];
+    String? saved;
+    final active = ActiveDeal(puzzle, (value) async {
+      saved = value;
+    });
+    final path = ['G2', 'F2'].map(puzzle.size.parseCell).toList();
+    expect(active.elements.play(path), isTrue);
+    active.move(path);
+    await active.pending;
+    final resumed = ActiveDeal.restore(saved!, catalog, 253, null)!.elements;
+    expect(resumed.progress[ElementTile.canal], 1);
+    expect(resumed.canalGates, hasLength(3));
+    expect(resumed.canalGates, active.elements.canalGates);
+    expect(resumed.filledCanalCells, active.elements.filledCanalCells);
+    expect(resumed.board, active.elements.board);
+  });
+
+  test('each canal owns its seeds, active gate and future cells', () {
+    final d = board('canal', ['A1 B1 C1 D1', 'A2 B2 C2 D2', 'A3 B3 C3 D3'], 6);
+    for (final cell in [2, 3]) {
+      d.board[cell - 1] = ElementTile.cup;
+      d.board[cell] = ElementTile.cup;
+      expect(d.play([cell - 1, cell]), isTrue);
+      expect(d.hasWater(cell), isTrue);
+      expect(d.canalGates, containsAll([10, 18]));
+      expect(d.hasWater(10), isFalse);
+      expect(d.hasWater(18), isFalse);
+    }
+    expect(d.canalGates, [10, 18]);
+    expect(d.progress[ElementTile.canal], 2);
+    expect(d.filledCanalCells, {2, 3});
+  });
+
+  test('even shared seeds and perpendicular crossings are rejected', () {
+    for (final routes in [
+      ['A1 B1 C1', 'A1 A2 A3'],
+      ['A3 B3 C3 D3', 'C1 C2 C3 C4'],
+      ['A1 B1 C1 D1', 'E1 E2 D2 D1'],
+    ]) {
+      expect(
+        () => board(
+          'canal',
+          routes,
+          routes.fold<int>(0, (total, r) => total + r.split(' ').length - 2),
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (e) => e.message,
+            'reason',
+            contains('overlap'),
+          ),
+        ),
+      );
+    }
+  });
+
+  test(
+    'one trace can open two independent gates without skipping either route',
+    () {
+      final d = board('canal', ['A1 B1 C1 D1', 'A2 B2 C2 D2'], 4);
+      expect(d.play([2, 10]), isTrue);
+      expect(d.canalGates, [3, 11]);
+      expect(d.progress[ElementTile.canal], 2);
+      expect(d.play([3, 11]), isTrue);
+      expect(d.canalGates, isEmpty);
+      expect(d.filledCanalCells, {2, 3, 10, 11});
+    },
+  );
+
+  test('rotation moves water and gates together without scoring', () {
+    final d = board('canal', ['A1 B1 C1 D1', 'A2 B2 C2 D2'], 4);
+    expect(d.play([1, 2]), isTrue);
+    d.board[4] = ElementTile.wheel;
+    expect(d.play([4, 4]), isTrue);
+    expect(d.filledCanalCells, {23});
+    expect(d.canalGates, [31, 22]);
+    expect(d.progress[ElementTile.canal], 1);
+    expect(d.hasWater(7), isTrue);
+  });
+
+  test('a later cascade wave opens the gate once', () {
+    final d = board('canal', ['D2 C2 B2 A2'], 2);
+    d.board[0] = d.board[1] = ElementTile.cup4;
+    final sound = MarkSounds(d);
+    final blast = d.inspect([0])!;
+    expect(blast.firstImpact, isNot(contains(9)));
+    expect(blast.waveImpact(1), contains(9));
+    expect(d.play([0]), isTrue);
+    expect(sound.changes(d), [BoardSound.bubble]);
+    expect(d.canalGates, [8]);
+    expect(d.progress[ElementTile.canal], 1);
+  });
+
+  test('a gate lets a live element use its usual interaction', () {
+    final d = board('canal', ['A1 B1 C1 D1'], 2, sulfur: true);
+    d.board[2] = ElementTile.sulfur;
+    expect(d.endsOnElement([0, 1, 2]), isTrue);
+    expect(d.play([0, 1, 2]), isTrue);
+    expect(d.hasWater(2), isTrue);
+    expect(d.canalGates, [3]);
+  });
+  test('canals share a dry-square target and never block their pieces', () {
+    final d = board('canal', [
+      'A1 B1 C1 D1 E1 F1',
+      'A2 B2 C2 D2 E2 F2 G2 H2',
+    ], 10);
+    expect(d.level.canalTarget, 10);
+    expect(d.canalGates, [2, 10]);
+    expect(d.hasWater(0), isTrue);
+    expect(d.hasWater(1), isTrue);
+    expect(d.hasWater(2), isFalse);
+    expect(d.filledCanalCells, isEmpty);
+    expect(d.covered(2), isFalse);
+    expect(d.play([4, 5]), isTrue);
+    expect(d.canalGates, [2, 10]);
+    final sounds = MarkSounds(d);
+    expect(d.play([2, 3]), isTrue);
+    expect(sounds.changes(d), contains(BoardSound.bubble));
+    expect(d.canalGates, [3, 10]);
+    expect(d.progress[ElementTile.canal], 1);
+    for (final route in d.level.canals) {
+      for (final i in route.skip(2)) {
+        if (d.hasWater(i)) continue;
+        d.board[i] = ElementTile.cup;
+        d.board[i - 1] = ElementTile.cup;
+        expect(d.play([i - 1, i]), isTrue);
+        expect(d.hasWater(i), isTrue);
+      }
+    }
+    expect(d.progress[ElementTile.canal], 10);
+    expect(d.canalGates, isEmpty);
+    expect(d.level.canals.expand((r) => r).every(d.hasWater), isTrue);
+  });
+  test('canal routes reject seed credit, overlaps, gaps and excess canals', () {
+    for (final routes in [
+      ['A1 B1 C1'],
+      ['A1 B1 C1 D1', 'D1 E1 F1'],
+      ['A1 B1 D1 E1 F1'],
+      ['A1 B1 C1', 'A2 B2 C2', 'A3 B3 C3', 'A4 B4 C4'],
+    ]) {
+      expect(
+        () => board('canal', routes, routes.length == 4 ? 4 : 3),
+        throwsFormatException,
+      );
+    }
+  });
+  test(
+    'a refill pauses each missed goal independently and preserves scarce stock',
+    () {
+      final puzzle = board('knot', ['H8'], 1, sulfur: true).puzzle;
+      const wand = ElementTile.wand, sulfur = ElementTile.sulfur;
+      const incoming = {0, 1};
+      for (final pace in [
+        RefillPace.standard,
+        RefillPace.blazing,
+        RefillPace.retryAgain,
+      ]) {
+        final d = ElementDeal(puzzle, pace: pace);
+        d.board.fillRange(2, 10, wand);
+        d.board.fillRange(10, 14, sulfur);
+        d.board[0] = wand;
+        d.board[1] = sulfur;
+        d.progress[wand] = 4;
+        d.paceGoalSupply(incoming, {wand: 40, sulfur: 8});
+        expect(d.board[0], wand);
+        expect(d.board[1] == sulfur, pace == RefillPace.retryAgain);
+        d.board[1] = sulfur;
+        d.progress[sulfur] = 1;
+        d.paceGoalSupply(incoming, {wand: 36, sulfur: 8});
+        expect(d.board[0] == wand, pace == RefillPace.retryAgain);
+        expect(d.board[1], sulfur);
+        d.board.fillRange(10, 14, ElementTile.cup);
+        d.paceGoalSupply(incoming, {sulfur: 7});
+        expect(d.board[1], sulfur);
+        d.board.fillRange(10, 14, sulfur);
+        d.moves = puzzle.limit - 4;
+        d.paceGoalSupply(incoming, {sulfur: 7});
+        expect(d.board[1], sulfur);
+      }
+    },
+  );
+
+  test(
+    'opening covers prefer available goal elements, then other elements',
+    () {
+      final puzzles = PuzzleCatalog.parse(
+        File(PuzzleCatalog.assetPath).readAsStringSync(),
+      ).puzzles;
+      for (final p in puzzles) {
+        final d = ElementDeal(p);
+        final reserved = p.elements.guide.expand((path) => path).toSet();
+        int priority(int i) {
+          final t = d.board[i];
+          if (!t.coverElement) return t.pip ? 2 : 3;
+          return d.level.goals.containsKey(
+                t == ElementTile.gold ? ElementTile.nugget : t.goalKey,
+              )
+              ? 0
+              : 1;
+        }
+
+        final free = Iterable<int>.generate(d.board.length).where(
+          (i) =>
+              !reserved.contains(i) &&
+              !d.covered(i) &&
+              !d.occupied(i) &&
+              d.board[i].coverElement,
+        );
+        for (final i in Iterable<int>.generate(
+          d.board.length,
+        ).where((i) => d.covered(i) && !reserved.contains(i))) {
+          expect(
+            free.any((j) => priority(j) < priority(i)),
+            isFalse,
+            reason: '${p.id} ${d.size.cellLabel(i)}',
+          );
+        }
+      }
+    },
+  );
+
+  test('spreading covers use unfinished elements ahead of pips', () {
+    for (final mark in ['vine', 'ink', 'flower']) {
+      final d = board(mark, ['E5'], 1, sulfur: true);
+      final targets = mark == 'flower' ? [49, 50] : [35, 37];
+      d.board[targets.first] = ElementTile.sulfur;
+      d.board[targets.last] = ElementTile.silver;
+      expect(d.play([0, 1]), isTrue);
+      expect(d.covered(targets.first), isTrue, reason: mark);
+      if (mark == 'flower') {
+        final growth = d.flowers.difference({36});
+        expect(growth, hasLength(2));
+        expect(growth.every((i) => d.board[i].coverElement), isTrue);
+      }
+    }
+  });
+
+  test('matching pips hit Stone and enter only the open face', () {
+    for (final piece in ['#2', '[', ']']) {
+      final source = jsonDecode(
+        File(PuzzleCatalog.assetPath).readAsStringSync(),
+      );
+      final level = {
+        'id': '240',
+        'scene': 'wheel240',
+        'textKey': 'wheel240',
+        'maxRank': 10,
+        'board': ['CC${piece}CCCCC', ...List.filled(7, 'CCCCCCCC')],
+        'goals': {piece[0]: 1, 'W': 20},
+        'seed': 41,
+        'moves': 24,
+        'lesson': [],
+        'saltEvery': 0,
+        'foolArrival': 0,
+        if (piece != '#2') 'facing': {'C1': 3},
+      };
+      source['puzzles'] = [level];
+      source['diamondFrom'] = '240';
+      final d = ElementDeal(
+        PuzzleCatalog.parse(jsonEncode(source)).puzzles.single,
+      );
+      if (piece != '#2') expect(d.inspect([4, 3, 2]), isNull);
+      expect(d.inspect([1, 2]), isNull);
+      expect(d.play([0, 1, 2]), isTrue);
+      if (piece == '#2') {
+        expect(d.wallStrengthAt(2), 1);
+        expect(d.play([4, 3, 2]), isTrue);
+      }
+      expect(d.progress[ElementTile.read(piece[0])], 1);
+    }
+  });
+  test('the same animal objectives are used on start, save and restart', () {
+    final catalog = PuzzleCatalog.parse(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    );
+    for (final puzzle in catalog.puzzles.where(
+      (p) => p.elements.hasCompanion,
+    )) {
+      expect(
+        catalog.savedDealPuzzle(puzzle, PuzzleCatalog.boardVersion),
+        same(puzzle),
+      );
+      final d = ElementDeal(puzzle);
+      expect(d.covered(d.animalCell!), isFalse);
+      expect(d.covered(d.homeCell!), isFalse);
+    }
+  });
+
+  test('knots cover cards and release only the direct hit', () {
+    final d = board('knot', ['C1', 'D1'], 2);
+    final sound = MarkSounds(d);
+    expect(d.inspect([2, 3]), isNull);
+    expect(d.inspect([1, 2, 3]), isNull);
+    expect(d.play([8, 9]), isTrue);
+    expect(d.knots, {2, 3});
+    expect(d.play([0, 1, 2]), isTrue);
+    expect(d.knots, {2, 3});
+    expect(d.looseKnots, {2});
+    expect(d.covered(2), isTrue);
+    expect(d.progress[ElementTile.knot], 0);
+    final tightened = MarkSounds(d);
+    expect(d.play([12, 13]), isTrue);
+    expect(tightened.changes(d), contains(BoardSound.block));
+    expect(d.covered(2), isTrue);
+    expect(d.progress[ElementTile.knot], 0);
+    expect(d.looseKnots, isEmpty);
+    d.board[0] = d.board[1] = ElementTile.cup;
+    expect(d.play([0, 1, 2]), isTrue);
+    d.board[0] = d.board[1] = ElementTile.cup;
+    expect(d.play([0, 1, 2]), isTrue);
+    expect(d.looseKnots, isEmpty);
+    expect(d.knots, {3});
+    expect(d.covered(2), isFalse);
+    expect(d.progress[ElementTile.knot], 1);
+    expect(sound.changes(d), [BoardSound.root]);
+  });
+  test('a Shutter stays partly open and blocked between separate hits', () {
+    final d = board('shutter', ['A8'], 1);
+    void hit() {
+      d.board[57] = d.board[58] = ElementTile.cup;
+      expect(d.covered(56), isTrue);
+      expect(d.inspect([56, 57]), isNull);
+      expect(d.inspect([57, 56]), isNull);
+      final hidden = d.board[56];
+      expect(d.play([58, 57, 56]), isTrue);
+      expect(d.board[56], hidden);
+    }
+
+    final first = MarkSounds(d);
+    hit();
+    expect(first.changes(d), [BoardSound.press]);
+    final paused = MarkSounds(d);
+    final hidden = d.board[56];
+    for (var i = 0; i < 3; i++) {
+      d.board[2] = d.board[3] = ElementTile.cup;
+      expect(d.play([2, 3]), isTrue);
+      expect(d.openShutters, {56});
+      expect(d.shutters, {56});
+      expect(d.covered(56), isTrue);
+      expect(d.board[56], hidden);
+      expect(d.progress[ElementTile.shutter], 0);
+      expect(paused.changes(d), isEmpty);
+    }
+    final last = MarkSounds(d);
+    hit();
+    expect(d.shutters, isEmpty);
+    expect(d.covered(56), isFalse);
+    expect(last.changes(d), [BoardSound.crack]);
+  });
+  test('two hits in one cascade count as only one paid move', () {
+    for (final mark in ['knot', 'shutter']) {
+      final d = board(mark, ['C1'], 1);
+      d.board[0] = d.board[1] = ElementTile.cup4;
+      d.board[2] = ElementTile.burning;
+      final blast = d.inspect([0])!;
+      expect(
+        blast.resolutions.where((wave) => wave.vineHits.contains(2)),
+        hasLength(2),
+      );
+      expect(d.play([0]), isTrue);
+      expect(d.covered(2), isTrue);
+      expect(d.board[2], ElementTile.burning);
+      expect(mark == 'knot' ? d.looseKnots : d.openShutters, {2});
+      expect(
+        d.progress[mark == 'knot' ? ElementTile.knot : ElementTile.shutter],
+        0,
+      );
+    }
+  });
+  test('covers block pips, numbered cards and elements until release', () {
+    for (final mark in ['knot', 'shutter', 'flower', 'vine', 'ink']) {
+      for (final tile in [
+        ElementTile.cup,
+        ElementTile.cup2,
+        ElementTile.salt,
+      ]) {
+        final d = board(mark, ['C1'], 1);
+        d.board[2] = tile;
+        final reason = '$mark over ${tile.name}';
+        expect(d.inspect([2]), isNull, reason: reason);
+        expect(d.inspect([2, 3]), isNull, reason: reason);
+        expect(d.inspect([0, 1, 2, 3]), isNull, reason: reason);
+        d.board[0] = d.board[1] = ElementTile.salt;
+        expect(d.inspect([0, 1, 2]), isNull, reason: reason);
+        d.board[0] = d.board[1] = ElementTile.cup;
+        expect(d.play([0, 1, 2]), isTrue, reason: reason);
+        if (mark == 'knot' || mark == 'shutter') {
+          expect(d.covered(2), isTrue, reason: reason);
+          expect(d.board[2], tile, reason: reason);
+          expect(d.inspect([2]), isNull, reason: reason);
+          d.board[0] = d.board[1] = ElementTile.cup;
+          expect(d.play([0, 1, 2]), isTrue, reason: reason);
+        }
+        expect(d.covered(2), isFalse, reason: reason);
+      }
+    }
+  });
+  test('gilding leaves a covered square blocked', () {
+    final d = board('gilding', true, 64);
+    d.knots.add(2);
+    expect(d.play([0, 1]), isTrue);
+    expect(d.gilded, contains(2));
+    expect(d.covered(2), isTrue);
+    expect(d.inspect([2, 3]), isNull);
+    expect(d.inspect([4, 5]), isNotNull);
+  });
+  test('covered pieces cannot burn, age, fall or contribute to a goal', () {
+    for (final mark in ['knot', 'shutter', 'flower', 'vine', 'ink']) {
+      final d = board(mark, ['C1'], 1);
+      d.board[2] = ElementTile.burning;
+      expect(d.inspect([2]), isNull, reason: mark);
+      expect(d.play([10, 11]), isTrue, reason: mark);
+      expect(d.board[2], ElementTile.burning, reason: mark);
+      expect(d.covered(2), isTrue, reason: mark);
+      expect(d.progress[ElementTile.sulfur] ?? 0, 0, reason: mark);
+    }
+  });
+  test('ink absorbs the hit before an underlying knot or element', () {
+    final d = board('knot', ['C1'], 1);
+    d.stains.add(2);
+    d.board[2] = ElementTile.salt;
+    expect(d.play([0, 1, 2]), isTrue);
+    expect(d.stains, isEmpty);
+    expect(d.looseKnots, isEmpty);
+    expect(d.covered(2), isTrue);
+    expect(d.board[2], ElementTile.salt);
+  });
+  test('gilding starts empty, persists and counts each cell once', () {
+    final d = board('gilding', true, 64);
+    expect(d.gilded, isEmpty);
+    final sound = MarkSounds(d);
+    for (int i = 0; i < 64; i += 8) {
+      expect(d.play([i, i + 1]), isTrue);
+      expect(d.gilded.length, i + 8);
+    }
+    expect(d.progress[ElementTile.gilding], 64);
+    expect(sound.changes(d), [BoardSound.gold]);
+  });
+  test('two distant flowers on a miss and none on a direct hit', () {
+    ElementDeal grow() {
+      final d = board('flower', ['C1', 'F7'], 2);
+      final sound = MarkSounds(d);
+      expect(d.play([8, 9]), isTrue);
+      expect(sound.changes(d), [BoardSound.grow]);
+      expect(d.flowers, hasLength(4));
+      for (final i in [2, 53]) {
+        expect(d.size.neighbours(i).where(d.flowers.contains), isEmpty);
+      }
+      return d;
+    }
+
+    expect(grow().flowers, grow().flowers);
+    final d = board('flower', ['C1', 'F7'], 2);
+    final sound = MarkSounds(d);
+    expect(d.play([0, 1, 2]), isTrue);
+    expect(d.flowers, {53});
+    expect(sound.changes(d), [BoardSound.root]);
+  });
+}

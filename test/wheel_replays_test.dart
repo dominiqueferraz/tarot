@@ -11,7 +11,6 @@ import 'wheel_replays.dart';
 void main() {
   final catalog = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
-    companions: false,
   );
   for (final entry in wheelReplays.entries) {
     final puzzle = catalog.puzzles.singleWhere((p) => p.id == entry.key);

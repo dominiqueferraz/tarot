@@ -6,13 +6,16 @@ extension OrchardVine on ElementDeal {
         .expand(size.neighbours)
         .where((i) {
           final tile = board[i];
-          return !vines.contains(i) &&
+          return !covered(i) &&
               !occupied(i) &&
               !masked.contains(i) &&
               !rooted.contains(i) &&
               !presses.contains(i) &&
               !stains.contains(i) &&
-              tile.canHoldVine;
+              tile.canHoldVine &&
+              (!legacyObstacleHits ||
+                  !tile.coverElement ||
+                  tile.traceableElement);
         })
         .toSet()
         .toList();
@@ -26,6 +29,14 @@ extension OrchardVine on ElementDeal {
     }
 
     choices.shuffle(random);
+    if (!legacyObstacleHits) {
+      for (final cell in _coverOrder(choices)) {
+        vines.add(cell);
+        if (options(traceDepth: 2).isNotEmpty) return;
+        vines.remove(cell);
+      }
+      return;
+    }
     while (choices.isNotEmpty) {
       final index =
           choices.length > 1 && priority(choices[1]) > priority(choices.first)

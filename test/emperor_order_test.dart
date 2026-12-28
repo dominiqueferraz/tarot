@@ -17,7 +17,7 @@ import 'app_test.dart' show openPhase;
 ElementDeal orderDeal({int emperorArrival = 0}) {
   final data = jsonDecode(File(PuzzleCatalog.assetPath).readAsStringSync());
   final level = {
-    'id': '111',
+    'id': '115',
     'scene': 'farBank',
     'textKey': 'gatedCrossing',
     'board': List.filled(6, 'CCCCCC'),
@@ -31,7 +31,7 @@ ElementDeal orderDeal({int emperorArrival = 0}) {
     'seed': 4567,
     'lesson': [],
   };
-  data['diamondFrom'] = '111';
+  data['diamondFrom'] = '115';
   data['puzzles'] = [level];
   return ElementDeal(PuzzleCatalog.parse(jsonEncode(data)).puzzles.single);
 }

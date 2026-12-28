@@ -1,6 +1,35 @@
 # V · The Pope · 121–140
 
-The traveller brings Tin and Copper to the casting floor. After the pour, the Pope tests the sound in the chapel and leads the crew up the tower. The last five deals take the Bell from a guided trace to the first peal. The last painting shows them in motion. [Schedule](../campaign.md#playable-pope-schedule) · [Mechanics](../mechanics.md#playable-bell-foundry) · [Rite](../trumps.md#the-pope-in-the-element-campaign)
+## Playable deals · version 88
+
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+
+| Deal | Tier | Moves | Objectives | Reference opening |
+|---|---|---:|---|---|
+| 121 | Hard | 19 | elephant, 1 shutter, 23 coin, 20 cup | `C5 D5 D6;D6 C6` |
+| 122 | Normal | 34 | 7 salt, 7 sulfur, 6 tin, 1 shutter, 10 cup | `C3;F6 F5 G5` |
+| 123 | Normal | 28 | 9 sulfur, 32 wand, 2 iron, 18 cup | `C3 D3 D2;E5 E6 F6` |
+| 124 | Normal | 34 | 5 salt, 13 wand, 1 mercury, 1 knot, 13 cup | `B1;D3 D4 E4` |
+| 125 | Normal | 31 | 4 vine, 5 salt, 13 sword, 13 cup | `B2 G2 G7 B7 B2;B3 A3 A4 A5 B5` |
+| 126 | Hard | 16 | 10 salt, 10 tin, 10 copperOre, 45 gilding, 10 cup | `B1 E1 E3 B3 B1;C1 C2` |
+| 127 | Normal | 24 | 50 wand, 1 vine | `C1 D2 C3 B2 C1;D6` |
+| 128 | Normal | 24 | elephant, 17 sulfur, 15 tin, 1 shutter, 55 sword | `A6 B6 B7 A7 A6;B7` |
+| 129 | Normal | 24 | 11 copperOre, 10 sulfur, 18 coin, 3 bell, 1 mercury | `D7 D6 E6 E5 E4;H2 H1 G1` |
+| 130 | Normal | 26 | 9 sulfur, 31 sword, 2 vine, 26 cup, 3 bell | `A3 E3 E5 A5 A3;E5 E4 D4` |
+| 131 | Normal | 24 | 7 copperOre, 11 sulfur, 1 mercury, 21 sword, 7 canal squares | `E5 F5 F6 E6 E5;D6 D5 C5` |
+| 132 | Extra Hard | 15 | 3 salt, 14 wand, 2 iron, 1 mercury | `A7 A6 B6;C7 B7 B6` |
+| 133 | Normal | 25 | 8 copperOre, 43 coin, 1 stone | `E6 F7 E8 D7 E6;F3` |
+| 134 | Normal | 36 | elephant, 5 salt, 15 wand, 2 vine | `E6;C5` |
+| 135 | Normal | 24 | 18 sulfur, 10 tin, 3 knot, 26 cup | `E4;E6` |
+| 136 | Normal | 29 | 7 copperOre, 27 cup, 1 stone, 1 vine, 21 sword | `D1 E2 D3 C2 D1;D5 E6 D7 C6 D5` |
+| 137 | Normal | 24 | 95 wand, 3 bell | `C7 B7 B6 C6;E6 D6` |
+| 138 | Normal | 24 | 38 wand, 3 bell, 2 vine | `H8 G8 G7 F7;G3 H4 G5 F4 G3` |
+| 139 | Normal | 28 | elephant, 6 copperOre, 3 bell, 22 wand, 20 coin | `D3 C3;C4 D5 C6 B5 C4` |
+| 140 | Normal | 24 | 7 sulfur, 14 sword, 3 bell, 2 iron, 18 coin | `D2 E2 F2 F3 F4;C7` |
+
+## Earlier design and playtests
+
+The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 
 **Elephant · [winning routes](README.md#companion-playtests).** 121 (10 / 16 / 26 moves) · 128 (8 / 13 / 13 / 17 moves) · 134 (14 / 24 / 19 / 36 moves) · 139 (13 / 24 / 27 / 21 / 27 / 30 / 19 moves).
 
@@ -14,17 +43,17 @@ Iron stays fixed until broken. All four suits and any selected blanks and ranks 
 | 122 · The Tin Merchant. Gather Tin. I hear bells in it. | Tin debut | Salt, Sulfur, Twos, Tin, Copper | — | Fire C3 to gather the metal across row 3. Use the pair at F6 to open that column or keep the lower Wands together for a longer trace. |
 | 123 · The Copper Store. Fetch the Sulfur for the furnace. | Combination | Sulfur, Wands | Emperor | Aim the Five at G4 through the Tin at F4. Leave the Iron at the top for a later shot. |
 | 124 · Furnace Mouth. Feed the hungry furnace. | Hard | Fours, Salt, Wands | Fool | Keep a place for a Four at the press on C3 or fill the Wand stamp at C5. |
-| 125 · The Pewter Cup. Mend my cup. It whistles when I sip. | Rest | Vines, Salt, Swords | Magician, Popess | Opening with E3 and A6–A5 lets seven vines spread to nine. A3–A2 frees three cards. Two diamonds finish the last four branches before the Swords and Salt are complete. |
+| 125 · The Pewter Cup. Mend my cup. It whistles when I sip. | Rest | Vines, Salt, Swords | Magician, Popess | Sweep from E1 to cut three branches. Close B5–G5–G7–B7–B5 while the last branch spreads. |
 | 126 · Seven Measures. Test the mould. | Rank rise | Salt, Fours, Tin, Copper | Popess | B1–E1–E3–B3–B1 scores 4 Salt, 1 Four, 4 Tin, 4 Copper. G2–G3 opens a lane. Slide A6 → B7. |
-| 127 · The Clay Mould. Shape a lip that can sing. | Practice | Cups, Wands | Emperor | Close C1–D2–C3–B2–C1 to [free the Coin](../../test/foundry_deals_test.dart) on C6. |
+| 127 · The Clay Mould. Shape a lip that can sing. | Practice | Cups, Wands | Emperor | Close C1–D2–C3–B2–C1. The [Coin on C6 stays covered](../../test/foundry_deals_test.dart). Use Order at A1 to cut both branches. |
 | 128 · The Bronze Pour. Pour the bronze. Gently, it’s a tenor. | Reprise | Elephant, Threes, Salt, Sulfur, Tin | Magician | Open with D5–D4–D3. Reach H3 from D5 while working on the counters. |
 | 129 · The Cooling Pit. Cool the bronze. Let it hiss its hymn. | Extra Hard | Copper, Sulfur | — | Collect Copper early before it becomes Coins. Mix Sulfur with Mercury or save the grains for a pure trace. |
 | 130 · The Founder’s Lunch. Break bread. Even the fire gets a rest. | Rest | Salt, Wands | Fool, Magician | D4 creates wildcards. F4–E4 opens a lane. |
 | 131 · The Rite. Let one bell answer another. | Rite debut | Salt, Sulfur, Twos, Tin | Rite ×2 | Fire the Two at C4 for rank credit and a close repeat, or the Four at E4 for a wider reach. A later cross gives another chance. |
-| 132 · The Side Chapel. Ask the chapel for an echo. | Practice | Sulfur, Swords | Pope | A3–B3–C3 frees D3 while D4 stays trapped. There is a press at A1, a cracked blank at F3 and a slide from B5 to C6. |
+| 132 · The Side Chapel. Ask the chapel for an echo. | Practice | Sulfur, Swords | Pope | A3–B3–C3 lets a third branch grow. Fill the cracked blank with G5–F5–F4–F3 to cut all three. |
 | 133 · The Iron Grille. Open the grille. The choir’s stuck. | Combination | Fives, Copper, Salt | Pope | E6–F7–E8–D7–E6 scores 2 Fives, 2 Copper, 4 Salt. B5–B4 opens a lane. Sword stamp A3. |
-| 134 · The Painted Ceiling. Send a note up to the stars. | Combination | Elephant, Fours, Salt, Wands | Popess | Lead the companion along A1–B1–B2–B3 towards D7. The first stroke frees C3 and a second cut clears D3. |
-| 135 · The Cloister. Call them in. The roses can’t sing. | Slide reprise | Copper, Cups | Fool, Magician | E5–E6–D6 lets the vine at G7 reach F7. Close B3–D3–D5–B5–B3 to cut all three branches, including C1. |
+| 134 · The Painted Ceiling. Send a note up to the stars. | Combination | Elephant, Fours, Salt, Wands | Popess | Lead the companion along A1–B1–B2–B3. Fire C5 to bring the count back to two. |
+| 135 · The Cloister. Call them in. The roses can’t sing. | Slide reprise | Copper, Cups | Fool, Magician | Close the rectangle from B3 to E5 and trace G5–G4. Allow room for two new branches. |
 | 136 · The Spiral Stair. Ring the Bell three times. | Bell debut | Copper, Sulfur, Coins, Bell | — | End D6–E6–E5 on the Bell at E4. Watch which cards Echo selects before choosing the next trace. |
 | 137 · The Bell Frame. Brace the oak for a mighty chorus. | Independent practice | Sixes, Tin, Wands, Bell | — | Ring D4 from B4–C4, or fire C1 first to break the Shield at C3. Save the cracked blank for a Six. |
 | 138 · The Great Hoist. Heave! The bass goes up first. | Hard | Fours, Wands, Bell | Pope | Fire the Seven at D4 to reach the Bell and free E6 and F6 in the same move. |

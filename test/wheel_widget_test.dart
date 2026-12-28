@@ -34,7 +34,7 @@ void main() {
       for (final (id, hint) in [
         ('222', s.antimonyHint),
         ('221', s.squirrelHint),
-        ('231', s.revolutionRule),
+        ('235', s.revolutionRule),
       ]) {
         await tester.pumpWidget(
           TarotSquaredApp(
@@ -77,7 +77,7 @@ void main() {
         }
         await drag.up();
         await tester.pumpAndSettle();
-        if (id == '231') {
+        if (id == '235') {
           expect(find.byTooltip(s.turnLeft), findsOneWidget);
           for (final key in ['turn-left', 'turn-right']) {
             final turn = tester.widget<IconButton>(find.byKey(Key(key)));
@@ -104,7 +104,7 @@ void main() {
           expect(deal.board[route.first], isNot(ElementTile.antimony));
         }
         if (id == '221') expect(deal.animalCell, route.last);
-        if (id == '231') {
+        if (id == '235') {
           expect(deal.board, isNot(contains(ElementTile.wheel)));
         }
       }

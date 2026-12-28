@@ -18,7 +18,21 @@ final class VisibleSize {
     this.fences = const {},
     this.stains = const {},
     this.vines = const {},
+    this.facing = const {},
+    this.knots = const {},
+    this.shutters = const {},
+    this.openShutters = const {},
+    this.flowers = const {},
+    this.gilded = const {},
+    this.gilding = false,
+    this.looseKnots = const {},
+    this.canalGates = const {},
   ]);
+  final Map<int, int> facing;
+  final Set<int> canalGates;
+  final Set<int> shutters, openShutters, flowers, gilded;
+  final Set<int> knots, looseKnots;
+  final bool gilding;
   final Set<int> vines;
   final Set<int> stains;
   final Set<(int, int)> fences;
@@ -197,7 +211,12 @@ enum Tile {
   ink,
   zinc,
   elastic,
-  strength;
+  strength,
+  knot,
+  shutter,
+  gilding,
+  canal,
+  flower;
 
   const Tile([this.cardSuit, this.rank = 0]);
   final Tile? cardSuit;
@@ -219,6 +238,15 @@ enum Tile {
       index >= phosphorus.index && index <= phosphorusBlack.index;
   bool get traceableElement =>
       element || isCopper || this == mercury || this == nugget || isPhosphorus;
+  bool get purifiable =>
+      traceableElement ||
+      this == tin ||
+      this == silver ||
+      this == lead ||
+      this == gold ||
+      this == antimony ||
+      this == zinc;
+  bool get pipTarget => purifiable || isIron || this == stone;
   Tile get base => grain
       ? salt
       : isSulfur

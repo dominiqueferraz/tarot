@@ -5,6 +5,7 @@ import 'package:tarot_squared/fool/shape_feedback.dart';
 import 'package:tarot_squared/fool/stroke.dart';
 
 import 'dart:convert';
+import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -123,10 +124,10 @@ void main() {
             artwork: art,
             initialLanguage: 'en',
             initialCardEdition: CardEdition.engraved,
-            unlockedPuzzle: '019',
+            unlockedPuzzle: '021',
           ),
         );
-        await openPhase(tester, '019');
+        await openPhase(tester, '021');
         final board = tester.getRect(find.byKey(const Key('element-board')));
         final pitch = board.width / 7;
         final start = board.topLeft + const Offset(1.5, 2.5) * pitch;
@@ -190,10 +191,10 @@ void main() {
             artwork: art,
             initialLanguage: 'en',
             initialCardEdition: CardEdition.engraved,
-            unlockedPuzzle: '151',
+            unlockedPuzzle: '155',
           ),
         );
-        await openPhase(tester, '151');
+        await openPhase(tester, '155');
         final grid = tester.getRect(find.byKey(const Key('element-board')));
         final pitch = grid.width / 8;
         final heart = grid.topLeft + Offset(4.5, 3.5) * pitch;
@@ -284,7 +285,7 @@ void main() {
       tester,
       miss: true,
       loadedArt: art,
-      loadedCatalog: PuzzleCatalog.parse(catalogSource, companions: false),
+      loadedCatalog: PuzzleCatalog.parse(catalogSource),
     );
   });
   for (final (priorAwards, reducedMotion) in [
@@ -305,7 +306,7 @@ void main() {
           reducedMotion: reducedMotion,
           priorAwards: priorAwards,
           loadedArt: art,
-          loadedCatalog: PuzzleCatalog.parse(catalogSource, companions: false),
+          loadedCatalog: PuzzleCatalog.parse(catalogSource),
         );
       },
     );
@@ -423,6 +424,14 @@ void main() {
           visible ? isNotNull : isNull,
           reason: tile.name,
         );
+        if (visible) {
+          final bounds = tester
+              .getRect(find.byType(Image))
+              .shift(-tester.getTopLeft(glyph));
+          await tester.runAsync(
+            () => _checkSign(face, bounds, paint.foregroundPainter!),
+          );
+        }
       }
     }
   });
@@ -472,7 +481,7 @@ void main() {
                   ElementTile.silver,
                 } else ...{
                   ElementTile.copperOre,
-                  if (area == board) ElementTile.mercury,
+                  ElementTile.mercury,
                 },
               },
             );
@@ -549,10 +558,11 @@ void main() {
     final ios = defaultTargetPlatform == TargetPlatform.iOS;
     final wave = ios ? 'soft' : 'HapticFeedbackType.selectionClick';
     expect(impacts, [
-      for (final cards in [3, 0, 3, 4, 0]) ...[
+      for (final cards in [3, 0, 3, 4]) ...[
         if (ios) ...List.filled(cards, 'soft'),
         ios ? 'move' : 'HapticFeedbackType.lightImpact',
       ],
+      ios ? 'move' : 'HapticFeedbackType.lightImpact',
       wave,
     ]);
   }, variant: TargetPlatformVariant.mobile());
@@ -704,11 +714,29 @@ void main() {
   );
   test('move suggestions appear only when teaching a new rule', () {
     final taught = <HelpMechanic>{};
+    var taughtReinforcedStone = false;
     for (final puzzle in catalog.puzzles) {
       final topics = HelpMechanic.completedElements(puzzle);
       final deal = ElementDeal(puzzle);
       if (deal.tutorialStep != null || deal.level.suggestions.isNotEmpty) {
-        expect(topics.difference(taught), isNotEmpty, reason: puzzle.id);
+        if (deal.level.stones.values.any((strength) => strength > 1) &&
+            !taughtReinforcedStone) {
+          expect(
+            deal.level.guide.any(
+              (path) =>
+                  deal
+                      .inspect(path)
+                      ?.cells
+                      .any((cell) => deal.wallStrengthAt(cell) > 1) ??
+                  false,
+            ),
+            isTrue,
+            reason: puzzle.id,
+          );
+          taughtReinforcedStone = true;
+        } else {
+          expect(topics.difference(taught), isNotEmpty, reason: puzzle.id);
+        }
       }
       taught.addAll(topics);
     }
@@ -725,54 +753,55 @@ void main() {
         HelpMechanic.elementThree,
         HelpMechanic.elementCascade,
       ],
-      11: [
-        HelpMechanic.elementRankGoals,
-        HelpMechanic.elementSalt,
-        HelpMechanic.elementSaltShapes,
-      ],
+      11: [HelpMechanic.elementSalt, HelpMechanic.elementSaltShapes],
+      13: [HelpMechanic.elementKnot],
       16: [HelpMechanic.elementDiamond],
-      21: [HelpMechanic.elementFool],
+      19: [HelpMechanic.elementFool],
+      21: [HelpMechanic.elementGilding],
       22: [HelpMechanic.arcanaReserve],
-      23: [HelpMechanic.elementFour],
       26: [HelpMechanic.elementSulfur, HelpMechanic.elementSpark],
-      31: [HelpMechanic.elementStone],
-      41: [HelpMechanic.elementStamped],
-      46: [HelpMechanic.elementMagician],
+      29: [HelpMechanic.elementStone],
+      34: [HelpMechanic.elementFour],
+      39: [HelpMechanic.elementStamped],
+      43: [HelpMechanic.elementFive],
+      45: [HelpMechanic.elementMagician],
       52: [HelpMechanic.elementMercury],
-      56: [HelpMechanic.elementShield],
-      61: [HelpMechanic.elementFive],
-      66: [HelpMechanic.elementPopess],
-      71: [HelpMechanic.elementCracked],
+      57: [HelpMechanic.elementShutter],
+      62: [HelpMechanic.elementCracked],
+      67: [HelpMechanic.elementSix],
+      70: [HelpMechanic.elementPopess],
+      72: [HelpMechanic.elementCanal],
       77: [HelpMechanic.elementCopper],
-      81: [HelpMechanic.elementVine],
-      86: [HelpMechanic.elementSix],
-      91: [HelpMechanic.elementEmpress],
-      96: [HelpMechanic.elementPress],
+      82: [HelpMechanic.elementPress],
+      86: [HelpMechanic.elementSeven],
+      92: [HelpMechanic.elementVine],
+      95: [HelpMechanic.elementEmpress],
       102: [HelpMechanic.elementIron],
-      111: [HelpMechanic.elementEmperor],
+      109: [HelpMechanic.elementEight],
+      115: [HelpMechanic.elementEmperor],
       122: [HelpMechanic.elementTin],
-      126: [HelpMechanic.elementSeven],
-      131: [HelpMechanic.elementPope],
-      136: [HelpMechanic.elementBell],
+      129: [HelpMechanic.elementBell],
+      135: [HelpMechanic.elementPope],
       142: [HelpMechanic.elementSilver],
-      146: [HelpMechanic.elementInk],
-      147: [HelpMechanic.elementEight],
-      151: [HelpMechanic.elementLovers],
+      149: [HelpMechanic.elementNine],
+      152: [HelpMechanic.elementInk],
+      155: [HelpMechanic.elementLovers],
       162: [HelpMechanic.elementLead],
-      166: [HelpMechanic.elementNine],
-      171: [HelpMechanic.elementAdvance],
-      176: [HelpMechanic.elementMirror],
+      169: [HelpMechanic.elementShield],
+      175: [HelpMechanic.elementAdvance],
       182: [HelpMechanic.elementGold],
-      186: [HelpMechanic.elementTen],
-      191: [HelpMechanic.elementEqualize],
+      189: [HelpMechanic.elementTen],
+      192: [HelpMechanic.elementMirror],
+      195: [HelpMechanic.elementEqualize],
       202: [HelpMechanic.elementPhosphorus],
-      206: [HelpMechanic.elementCogwheel],
-      211: [HelpMechanic.elementSolitude],
+      212: [HelpMechanic.elementFlower],
+      215: [HelpMechanic.elementSolitude],
       222: [HelpMechanic.elementAntimony],
-      231: [HelpMechanic.elementRevolution],
+      229: [HelpMechanic.elementCogwheel],
+      235: [HelpMechanic.elementRevolution],
       242: [HelpMechanic.elementZinc],
-      246: [HelpMechanic.elementElastic],
-      251: [HelpMechanic.elementWhirlwind],
+      249: [HelpMechanic.elementElastic],
+      255: [HelpMechanic.elementWhirlwind],
     };
     final saved = [for (final topic in HelpMechanic.values) topic.name];
     final taught = <HelpMechanic>{};
@@ -795,27 +824,27 @@ void main() {
       );
     }
   });
-  testWidgets('023 shows the Four cross and teaches the first reserve award', (
+  testWidgets('034 shows the Four cross and teaches the first reserve award', (
     tester,
   ) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(393, 852);
     addTearDown(tester.view.reset);
     final reserve = ArcanaReserve();
-    final deal = ElementDeal(catalog.puzzles[22]);
+    final deal = ElementDeal(catalog.puzzles[33]);
     final s = lookupAppLocalizations(const Locale('en'));
     await tester.pumpWidget(
       TarotSquaredApp(
         catalog: catalog,
         artwork: art,
         initialCardEdition: CardEdition.engraved,
-        unlockedPuzzle: '023',
+        unlockedPuzzle: '034',
         initialLanguage: 'en',
         reserve: reserve,
       ),
     );
     await tester.pumpAndSettle();
-    await openPhase(tester, '023');
+    await openPhase(tester, '034');
     expect(find.text(s.elementMakeFour), findsOneWidget);
     expect(find.byKey(const Key('card-arrow-E5')), findsNothing);
     String gaugeValue() => tester
@@ -904,12 +933,12 @@ void main() {
       final start = moves();
       await trace('B4 C4 D4');
       expect(moves(), start);
-      for (final step in ['A5 B5', 'C7 B7 A7', 'G4', 'G5 H5', 'B6 C6']) {
+      for (final step in ['F7 F6 E6', 'B3 B4 B5 A5 A4', 'H3 G3 G2', 'A7 B7']) {
         await trace(step);
       }
+      expect(moves(), start - 4);
+      await trace('A3 G3 G5 A5 A3');
       expect(moves(), start - 5);
-      await trace('B3 G3 G6 B6 B3');
-      expect(moves(), start - 6);
     },
   );
 
@@ -1014,12 +1043,13 @@ void main() {
       s.helpThreeTitle,
       s.helpCascadesTitle,
       s.helpDiamondsTitle,
-      s.elementRankGoals,
       s.elementSalt,
       s.helpSaltShapesTitle,
+      s.boardKnot,
       s.foolChapter,
       s.reserveTitle,
       s.reservePlacementTitle,
+      s.boardGilding,
       s.helpFourTitle,
       s.elementSulfur,
       s.elementSpark,
@@ -1028,6 +1058,7 @@ void main() {
       s.elementTransmute,
       s.archiveMercury,
       s.shield,
+      s.boardShutter,
       s.archiveFive,
       s.popessCard,
       s.archiveCracked,
@@ -1043,6 +1074,7 @@ void main() {
       s.foundryRite,
       s.foundryBell,
       s.loversSilver,
+      s.boardCanal,
       s.justiceInk,
       s.loversEight,
       s.loversAttraction,
@@ -1055,6 +1087,7 @@ void main() {
       s.justiceEqualize,
       s.hermitPhosphorus,
       s.cogwheel,
+      s.boardFlower,
       s.hermitSolitude,
       s.antimony,
       s.revolution,
@@ -1102,4 +1135,55 @@ void main() {
     addTearDown(tester.view.reset);
     await replayElementChapter(tester, loadedArt: art, loadedCatalog: catalog);
   });
+}
+
+Future<void> _checkSign(
+  ElementTile tile,
+  Rect face,
+  CustomPainter painter,
+) async {
+  final asset = await rootBundle.load(AppAssets.board(tile));
+  final codec = await ui.instantiateImageCodec(Uint8List.sublistView(asset));
+  final image = (await codec.getNextFrame()).image;
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder)
+    ..scale(2)
+    ..translate(4, 4);
+  painter.paint(canvas, const Size.square(48));
+  canvas.drawImageRect(
+    image,
+    Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+    face.shift(const Offset(56, 0)),
+    Paint(),
+  );
+  final picture = recorder.endRecording();
+  final raster = await picture.toImage(224, 112);
+  final data = (await raster.toByteData())!;
+  raster.dispose();
+  picture.dispose();
+  image.dispose();
+  codec.dispose();
+  int alpha(int x, int y) => data.getUint8((224 * y + x) * 4 + 3);
+  Rect? ink;
+  for (var y = 0; y < 112; y++) {
+    for (var x = 0; x < 112; x++) {
+      if (alpha(x, y) < 16) continue;
+      final pixel = Rect.fromLTWH(x.toDouble(), y.toDouble(), 1, 1);
+      ink = ink?.expandToInclude(pixel) ?? pixel;
+      for (var dy = -4; dy <= 4; dy++) {
+        for (var dx = -4; dx <= 4; dx++) {
+          if (x + dx < 0 || x + dx >= 112 || y + dy < 0 || y + dy >= 112) {
+            continue;
+          }
+          if (alpha(112 + x + dx, y + dy) >= 16) {
+            fail('${tile.name} touches its sign');
+          }
+        }
+      }
+    }
+  }
+  expect(ink, isNotNull, reason: tile.name);
+  expect(ink!.center.dx, closeTo(96.8, 1), reason: tile.name);
+  expect(ink.center.dy, closeTo(15.2, 1), reason: tile.name);
+  expect(ink.longestSide, closeTo(27, 1.5), reason: tile.name);
 }

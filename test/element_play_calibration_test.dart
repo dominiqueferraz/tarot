@@ -11,9 +11,14 @@ void main() {
   final catalog = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
-  test('tutorials include onboarding and compulsory lessons only', () {
+  test('only the first ten deals use the onboarding floor', () {
     final puzzles = catalog.puzzles;
     for (final (i, puzzle) in puzzles.indexed) {
+      expect(
+        CampaignTarget.forPuzzle(puzzle) == CampaignTarget.onboarding,
+        i < 10,
+        reason: puzzle.id,
+      );
       final level = puzzle.elements;
       final tutorial = i < 11 || level.guide.isNotEmpty && !level.optionalGuide;
       expect(
@@ -28,6 +33,9 @@ void main() {
         reason: puzzle.id,
       );
     }
+    expect(CampaignTarget.forPuzzle(puzzles[10]), CampaignTarget.tutorial);
+    expect(CampaignTarget.onboarding.status(385 / 512), 'in range');
+    expect(CampaignTarget.onboarding.status(383 / 512), 'low');
     expect(CampaignTarget.forPuzzle(puzzles[15]), CampaignTarget.tutorial);
     expect(CampaignTarget.forPuzzle(puzzles[40]), CampaignTarget.normal);
     expect(CampaignTarget.forPuzzle(puzzles[150]), CampaignTarget.normal);
@@ -35,14 +43,14 @@ void main() {
 
   test('the two independent cohorts must miss on the same side', () {
     for (final target in CampaignTarget.values) {
-      expect(target.status(target.lower), 'in range');
+      expect(
+        target.status(target.lower),
+        target == CampaignTarget.onboarding ? 'low' : 'in range',
+      );
       expect(target.status(target.upper), 'in range');
       expect(target.confirmedMiss(0, 0, 256), isTrue);
       expect(target.confirmedMiss(0, 256, 256), isFalse);
-      expect(
-        target.confirmedMiss(256, 256, 256),
-        target != CampaignTarget.tutorial,
-      );
+      expect(target.confirmedMiss(256, 256, 256), target.upper < 1);
     }
     expect(CampaignTarget.normal.confirmedMiss(218, 218, 256), isFalse);
     expect(CampaignTarget.tutorial.confirmedMiss(254, 255, 256), isFalse);

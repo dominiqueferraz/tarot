@@ -118,18 +118,39 @@ enum ElementTile {
   vine('vine'),
   zinc('+'),
   elastic(':'),
-  strength(r'$');
+  strength(r'$'),
+  knot('knot'),
+  shutter('shutter'),
+  gilding('gilding'),
+  canal('canal'),
+  flower('flower');
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
   final int rank;
   final String symbol;
+  bool get coverElement =>
+      traceableElement ||
+      this == tin ||
+      this == silver ||
+      this == gold ||
+      this == lead ||
+      this == antimony ||
+      this == zinc;
+
   bool get canHoldVine =>
-      pip || numbered || blankCard || traceableElement || this == magician;
+      pip || numbered || blankCard || coverElement || this == magician;
+  bool get boardMark =>
+      this == canal ||
+      this == knot ||
+      this == shutter ||
+      this == gilding ||
+      this == flower;
   bool get growingObstacle => this == fence || this == ink || this == vine;
   bool get frozen => index >= frozenWand.index && index <= frozenCoin.index;
   bool get rooted => index >= rootedWand.index && index <= rootedCoin.index;
-  bool get directional => this == shield || this == cogwheel || this == mirror;
+  bool get rotates => this == cogwheel || this == mirror;
+  bool get directional => this == shield || rotates;
   bool get isIron => this == iron || this == warpedIron;
   bool get isCopper => index >= copperOre.index && index <= copperIngot.index;
   bool get agesAfterMove => element || isCopper || popess;
@@ -234,11 +255,11 @@ enum Companion {
 }
 
 class BoardTurn {
-  BoardTurn(this.before, {required this.clockwise})
+  BoardTurn(this.before, {required this.clockwise, this.legacyRotation = false})
     : after = BoardSize(before.rows, before.columns);
 
   final BoardSize before, after;
-  final bool clockwise;
+  final bool clockwise, legacyRotation;
 
   static bool isChoice(List<int> path) =>
       (path.length == 2 || path.length == 3) &&
@@ -266,8 +287,13 @@ class BoardTurn {
   Map<int, T> positions<T>(Map<int, T> source) =>
       source.map((i, value) => MapEntry(cell(i), value));
 
-  Map<int, int> directions(Map<int, int> source) =>
-      source.map((i, value) => MapEntry(cell(i), side(value)));
+  Map<int, int> directions(Map<int, int> source, List<ElementTile> tiles) =>
+      source.map(
+        (i, value) => MapEntry(
+          cell(i),
+          legacyRotation || tiles[i].rotates ? side(value) : value,
+        ),
+      );
 }
 
 typedef Fence = (int, int);
@@ -305,7 +331,24 @@ class ElementLevel {
     List<ElementTile> tiles, [
     this.stones = const {},
     this.triangles = const {},
-  ]) : fences = _readFences(data['fences'] as List?, size, tiles),
+  ]) : knots = Set.unmodifiable(
+         ((data['knots'] as List?) ?? const []).cast<String>().map(
+           size.parseCell,
+         ),
+       ),
+       shutters = Set.unmodifiable(
+         ((data['shutters'] as List?) ?? const []).cast<String>().map(
+           size.parseCell,
+         ),
+       ),
+       flowers = Set.unmodifiable(
+         ((data['flowers'] as List?) ?? const []).cast<String>().map(
+           size.parseCell,
+         ),
+       ),
+       canals = _canals(data['canals'] as List?, size, tiles, triangles),
+       gilding = data['gilding'] == true,
+       fences = _readFences(data['fences'] as List?, size, tiles),
        vines = Set.unmodifiable({
          for (final label in data['vines'] as List? ?? const [])
            size.parseCell(label as String),
@@ -407,7 +450,37 @@ class ElementLevel {
         throw const FormatException('Insufficient pieces for the goal.');
       }
     }
-    if (tiles.any((t) => t.growingObstacle) ||
+    if (shutters.length != ((data['shutters'] as List?)?.length ?? 0) ||
+        flowers.length != ((data['flowers'] as List?)?.length ?? 0) ||
+        flowers.intersection(shutters).isNotEmpty ||
+        knots.length != ((data['knots'] as List?)?.length ?? 0) ||
+        knots.any(
+          (i) =>
+              !tiles[i].canHoldVine ||
+              flowers.contains(i) ||
+              shutters.contains(i) ||
+              vines.contains(i) ||
+              stains.contains(i),
+        ) ||
+        [...flowers, ...shutters, ...knots].any(
+          (i) =>
+              tiles[i] == ElementTile.water ||
+              i == start ||
+              i == secondStart ||
+              i == homeCell ||
+              harnesses.contains(i),
+        ) ||
+        (goals[ElementTile.canal] ?? 0) != canalTarget ||
+        (goals[ElementTile.knot] ?? 0) != knots.length ||
+        (goals[ElementTile.shutter] ?? shutters.length) != shutters.length ||
+        (goals[ElementTile.flower] ?? flowers.length) != flowers.length ||
+        (goals[ElementTile.gilding] ?? 0) > 0 &&
+            (!gilding ||
+                goals[ElementTile.gilding] !=
+                    tiles.where((t) => t != ElementTile.water).length)) {
+      throw const FormatException('Invalid board mark supply');
+    }
+    if (tiles.any((t) => t.boardMark || t.growingObstacle) ||
         (goals[ElementTile.vine] ?? vines.length) != vines.length ||
         (goals[ElementTile.fence] ?? fences.length) != fences.length ||
         (goals[ElementTile.ink] ?? stains.length) != stains.length) {
@@ -418,15 +491,22 @@ class ElementLevel {
           (i) =>
               !tiles[i].canHoldVine ||
               tiles[i] == ElementTile.press ||
-              stains.contains(i) ||
               i == start ||
               i == homeCell ||
               i == secondStart,
         )) {
       throw const FormatException('Vines need distinct uncovered cards.');
     }
-    if (stains.any((i) => !tiles[i].pip || i == start || i == homeCell)) {
-      throw const FormatException('Ink needs a free suit card.');
+    if (stains.length != ((data['ink'] as List?)?.length ?? 0) ||
+        stains.any(
+          (i) =>
+              tiles[i] == ElementTile.water ||
+              i == start ||
+              i == homeCell ||
+              i == secondStart ||
+              harnesses.contains(i),
+        )) {
+      throw const FormatException('Ink needs distinct playable cells.');
     }
     for (final entry in triangles.entries) {
       final cell = entry.key;
@@ -500,9 +580,11 @@ class ElementLevel {
           (tile) =>
               !tile.pip &&
               !tile.growingObstacle &&
+              !tile.boardMark &&
               tile != ElementTile.salt &&
               tile != ElementTile.sulfur &&
               tile != ElementTile.bell &&
+              tile != ElementTile.elastic &&
               tile != ElementTile.stone &&
               tile != ElementTile.iron &&
               tile != ElementTile.tin &&
@@ -600,6 +682,20 @@ class ElementLevel {
           : source.harnesses.map(turn.cell).toSet(),
       size = turn?.after ?? source.size,
       opening = turn?.board(source.opening) ?? source.opening,
+      knots = turn == null ? source.knots : source.knots.map(turn.cell).toSet(),
+      flowers = turn == null
+          ? source.flowers
+          : source.flowers.map(turn.cell).toSet(),
+      shutters = turn == null
+          ? source.shutters
+          : source.shutters.map(turn.cell).toSet(),
+      canals = turn == null
+          ? source.canals
+          : List.unmodifiable([
+              for (final route in source.canals)
+                List<int>.unmodifiable(route.map(turn.cell)),
+            ]),
+      gilding = source.gilding,
       stains = turn == null
           ? source.stains
           : source.stains.map(turn.cell).toSet(),
@@ -612,7 +708,10 @@ class ElementLevel {
       triangles = turn == null
           ? source.triangles
           : source.triangles.map(
-              (i, direction) => MapEntry(turn.cell(i), -direction),
+              (i, direction) => MapEntry(
+                turn.cell(i),
+                turn.legacyRotation ? -direction : direction,
+              ),
             ),
       seed = source.seed,
       maxRank = source.maxRank,
@@ -631,7 +730,7 @@ class ElementLevel {
       stagedRefills = source.stagedRefills,
       tinEvery = source.tinEvery,
       popeArrival = source.popeArrival,
-      facing = turn?.directions(source.facing) ?? source.facing,
+      facing = turn?.directions(source.facing, source.opening) ?? source.facing,
       zincEvery = source.zincEvery,
       antimonyEvery = source.antimonyEvery,
       phosphorusEvery = source.phosphorusEvery,
@@ -654,6 +753,21 @@ class ElementLevel {
 
   final BoardSize size;
   final List<ElementTile> opening;
+  final Set<int> knots;
+  final Set<int> shutters, flowers;
+  final List<List<int>> canals;
+  late final Set<int> canalCells = Set.unmodifiable(
+    canals.expand((route) => route),
+  );
+  int get canalTarget =>
+      canals.fold<int>(0, (total, r) => total + r.length - 2);
+  final bool gilding;
+  late final hasMarks =
+      knots.isNotEmpty ||
+      shutters.isNotEmpty ||
+      flowers.isNotEmpty ||
+      gilding ||
+      canals.isNotEmpty;
   final Set<int> stains;
   final Companion? companion;
   final int? start;
@@ -702,6 +816,18 @@ class ElementLevel {
   }
 
   bool get hasCompanion => companion != null;
+  bool refills(ElementTile tile) => switch (tile) {
+    ElementTile.salt => saltEvery > 0,
+    ElementTile.sulfur => sulfurEvery > 0,
+    ElementTile.copperOre => copperEvery > 0,
+    ElementTile.tin => tinEvery > 0,
+    ElementTile.silver => silverEvery > 0,
+    ElementTile.phosphorus => phosphorusEvery > 0,
+    ElementTile.antimony => antimonyEvery > 0,
+    ElementTile.zinc => zincEvery > 0,
+    _ => tile.pip,
+  };
+
   final Map<ElementTile, int> goals;
   late final hasObstacleCounter = goals.keys.any((t) => t.growingObstacle);
   final List<int> refillSeeds;
@@ -798,6 +924,49 @@ class ElementLevel {
     return Map.unmodifiable(
       value.map((label, side) => MapEntry(size.parseCell(label), side as int)),
     );
+  }
+
+  static List<List<int>> _canals(
+    List? data,
+    BoardSize size,
+    List<ElementTile> tiles,
+    Map<int, int> triangles,
+  ) {
+    if (data == null || data.isEmpty) return const [];
+    final capacity = switch (size.cellCount) {
+      >= 64 => 3,
+      >= 49 => 2,
+      _ => 1,
+    };
+    if (data.length > capacity) {
+      throw const FormatException('Too many canals for this board.');
+    }
+    final assigned = <int>{};
+    final routes = <List<int>>[];
+    for (final text in data) {
+      if (text is! String) {
+        throw const FormatException('Expected a canal route.');
+      }
+      final route = List<int>.unmodifiable(text.split(' ').map(size.parseCell));
+      if (route.length < 3) {
+        throw const FormatException('A canal needs two seeds and a gate.');
+      }
+      for (final (j, cell) in route.indexed) {
+        if (!assigned.add(cell)) {
+          throw FormatException(
+            'Canal routes overlap at ${size.cellLabel(cell)}.',
+          );
+        }
+        if (tiles[cell] == ElementTile.water || triangles.containsKey(cell)) {
+          throw const FormatException('A canal needs playable squares.');
+        }
+        if (j > 0 && !size.neighbours(route[j - 1]).contains(cell)) {
+          throw const FormatException('Canal squares must share an edge.');
+        }
+      }
+      routes.add(route);
+    }
+    return List.unmodifiable(routes);
   }
 
   static List<List<int>> _paths(List paths, BoardSize size) {

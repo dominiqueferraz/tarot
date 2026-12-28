@@ -56,12 +56,12 @@ extension ElementEscort on ElementDeal {
 
   Iterable<ElementStroke> _mothOpenings() sync* {
     for (final (i, tile) in board.indexed) {
-      if (!tile.pip || vines.contains(i) || stains.contains(i)) continue;
+      if (!tile.pip || covered(i) || stains.contains(i)) continue;
       for (final j in size.neighbours(i)) {
         if (!fenced(i, j) &&
             board[j].pip &&
             board[j] != tile &&
-            !vines.contains(j) &&
+            !covered(j) &&
             !stains.contains(j)) {
           yield ElementStroke._(ElementMove.trace, [i, j], {i, j});
         }
@@ -104,7 +104,7 @@ extension ElementEscort on ElementDeal {
             !board[cell].pip ||
             stains.contains(cell) ||
             rooted.contains(cell) ||
-            vines.contains(cell)) {
+            covered(cell)) {
           continue;
         }
         final jumps = _lionPaths(cell).map((jump) => jump.last);
@@ -137,7 +137,7 @@ extension ElementEscort on ElementDeal {
         continue;
       }
       for (final cell in flightSteps(trace.path.first)) {
-        if (vines.contains(cell) ||
+        if (covered(cell) ||
             stains.contains(cell) ||
             fenced(cell, trace.path.first)) {
           continue;
@@ -176,7 +176,7 @@ extension ElementEscort on ElementDeal {
     for (final cell in size.neighbours(from)) {
       if (!board[cell].pip ||
           rooted.contains(cell) ||
-          vines.contains(cell) ||
+          covered(cell) ||
           enclosedByFence(cell) ||
           distance(cell, target) >= distance(from, target)) {
         continue;
@@ -263,7 +263,7 @@ extension ElementEscort on ElementDeal {
       next - current == current - previous;
 
   bool _validEscort(List<int> path) {
-    if (path.any(vines.contains) || _crossesFence(path)) return false;
+    if (path.any(covered) || _crossesFence(path)) return false;
     if (animal == Companion.lion) return canExtendLion(path);
     final cards = <int>[];
     var flown = false;
@@ -275,7 +275,7 @@ extension ElementEscort on ElementDeal {
         return false;
       }
       if (!flightSteps(path[i - 1]).contains(cell) ||
-          stains.contains(cell) ||
+          covered(cell) ||
           path.indexOf(cell) != i) {
         return false;
       }

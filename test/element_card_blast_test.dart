@@ -455,8 +455,9 @@ void main() {
       }
       final shot = deal.inspect([origin])!.resolutions.single;
       expect(shot.footprint, contains(target));
-      final protected = overlay == ElementTile.vine;
-      expect(shot.vineHits.contains(target), protected);
+      final protected = overlay != ElementTile.fence;
+      expect(shot.vineHits.contains(target), overlay == ElementTile.vine);
+      expect(shot.inkHits.contains(target), overlay == ElementTile.ink);
       expect(shot.disappearing.contains(target), !protected);
       expect(deal.play([origin]), isTrue);
       expect(deal.vines, isEmpty);
@@ -472,6 +473,7 @@ void main() {
         !t.numbered &&
         !t.rooted &&
         !t.growingObstacle &&
+        !t.boardMark &&
         t != ElementTile.water,
   )) {
     test('a blast reaching ${tile.name} applies its own hit rule', () {

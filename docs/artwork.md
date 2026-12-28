@@ -4,6 +4,8 @@ Start with the person. The chapter establishes who they are. The Path shows how 
 
 ## Board pieces
 
+Use transparent 224 × 224 frames for connected Iron, Knot and Vine sprites. Include the entire piece and its connections in each frame. Order frames by the sum of the connected sides (north 1, east 2, south 4, west 8). Repeat the 16 frames for each state in order, from straight Iron through two bend frames to warped Iron, tied to loose Knots, and the two alternating Vine orientations. Keep the edge positions fixed through animation.
+
 Use [Salt](../assets/art/board-salt.webp) for the light and [Copper ore](../assets/art/board-copperOre.webp) for the edges. Paint small, distinct silhouettes with warm shadows, soft highlights and fine gold seams. Let piles rest on a plain base. Keep the [Mirror](../assets/art/board-mirror.webp) oval with its blue glass above the brass back in the source image. Check the glass direction at all four rotations.
 
 Export transparent 224 × 224 WebPs under `assets/art/board-<name>.webp`. Check them beside the existing suit pips on a mixed board at phone size, with the alchemical signs both visible and hidden. Check [power symbols](trumps.md#appearance) at reserve size as well.

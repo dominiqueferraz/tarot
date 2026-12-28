@@ -179,6 +179,7 @@ Json replay(Json attempt, PuzzleCatalog catalog, String hash) {
     legacyPace: legacyPace,
     practicedShapes: level['practicedShapes'] as bool? ?? false,
     adaptiveRecovery: level['boardVersion'] > 29,
+    legacyRotation: level['boardVersion'] < 88,
   );
   if (!matches(deal, attempt['initial'])) return {'status': 'openingMismatch'};
   final rows = <Json>[];

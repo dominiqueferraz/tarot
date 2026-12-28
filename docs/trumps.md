@@ -1,52 +1,52 @@
 # Trumps
 
-The element campaign includes twelve board trumps, from the Fool through Strength. The element campaign uses authored opening trumps for teaching and reprises. Apart from the second Fool on 021, additional trumps come from the [Arcana reserve gauge](mechanics.md#arcana-reserve). The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
+The element campaign includes twelve board trumps, from the Fool through Strength. The element campaign uses authored opening trumps for teaching and reprises. Apart from the second Fool on 019, additional trumps come from the [Arcana reserve gauge](mechanics.md#arcana-reserve). The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
 
 ## The Fool in the redesign
 
 **New Beginnings.** Tap the jester’s cap to rearrange the pieces in play. Look for squares and diamonds. [Shuffle and turn order](mechanics.md#playable-fool-prologue)
 
-**Supply.** On first launch of 021, show the completed Fool card and explain the shuffle. Continue opens the board for a guided tap on the Fool. The player then chooses a move on the shuffled board. Only on 021, the seventh incoming piece is a second Fool. He lands last in the suggested Salt diamond’s refill. Once the board settles, a hint points him out and disappears as soon as the player starts a move. The second tap is optional and uses no reserve charge. The first clear saves him in the album and unlocks the [Arcana reserve](mechanics.md#arcana-reserve) without repeating the introduction.
+**Supply.** On first launch of 019, show the completed Fool card and explain the shuffle. Continue opens the board for a guided tap on the Fool. The player then chooses a move on the shuffled board. Only on 019, the seventh incoming piece is a second Fool. He lands last in the suggested Salt diamond’s refill. Once the board settles, a hint points him out and disappears as soon as the player starts a move. The second tap is optional and uses no reserve charge. The first clear saves him in the album and unlocks the [Arcana reserve](mechanics.md#arcana-reserve) without repeating the introduction.
 
 ## The Magician in the redesign
 
 **Transmute.** Tap the Magician’s top hat to scatter four wildcard balls across the board. Each ball takes its shape when a trace reaches it. [Wildcard tracing](mechanics.md#wildcard-balls)
 
-The first clear of 046 earns the Magician.
+The first clear of 045 earns the Magician.
 
 ## The Popess in the element campaign
 
 The archivist’s book sweeps a row when open and a column when closed. [Timing and hit rules](mechanics.md#playable-city-archive)
 
-At 066 the open book can sweep the burning Sulfur. A matching trace at the left edge closes the book so it can sweep the Mercury instead. The first clear awards the card in the album.
+At 070 the open book can sweep the burning Sulfur. A matching trace at the left edge closes the book so it can sweep the Mercury instead. The first clear awards the card in the album.
 
 ## The Empress in the element campaign
 
-**Grow.** A golden pear with a green leaf marks her board piece and reserve symbol. The first clear at 091 awards the Empress. On the teaching deal, the Five can harvest adjacent Copper. Growing the Five into a Six reaches the distant Three on the diagonal. [Grow and the press](mechanics.md#playable-orchard)
+**Grow.** A golden pear with a green leaf marks her board piece and reserve symbol. The first clear at 095 awards the Empress. On the teaching deal, the Five can harvest adjacent Copper. Growing the Five into a Six reaches the distant Three on the diagonal. [Grow and the press](mechanics.md#playable-orchard)
 
 ## The Emperor in the element campaign
 
 **Order.** Tap the Emperor to arm every numbered card on the board, of every suit. The crown is spent when at least one card can fire. Resolve cards in board order, top to bottom and left to right, settling between blasts. Each armed card fires once from its current position. An overlapping blast cannot queue the same card twice. A newly dealt card can join the chain if a later blast hits it.
 
-The first clear at 111 awards the Emperor. [Bridge schedule](campaign.md#playable-emperor-schedule)
+The first clear at 115 awards the Emperor. [Bridge schedule](campaign.md#playable-emperor-schedule)
 
 ## The Pope in the element campaign
 
 **Rite.** A numbered blast that hits the triple cross spends it automatically. Let the pieces fall and refill, then repeat that blast once from the original cell before resolving other armed cards. Keep the firing suit, rank and footprint. The new centre stays in place. Resolve the hits against the new board, including blank absorption, Tin and newly armed cards. Count the numbered card once and age survivors once for the whole move.
 
-Several crosses caught together give one repeat. A repeat cannot spend another cross. Taps, outlines and book sweeps leave the cross available. Any real numbered card that they set off can trigger it. The player never selects a past action. The first clear at 131 awards the Pope. [Foundry schedule](campaign.md#playable-pope-schedule)
+Several crosses caught together give one repeat. A repeat cannot spend another cross. Taps, outlines and book sweeps leave the cross available. Any real numbered card that they set off can trigger it. The player never selects a past action. The first clear at 135 awards the Pope. [Foundry schedule](campaign.md#playable-pope-schedule)
 
 ## The Lovers in the element campaign
 
-**Attraction.** Drag between a numbered card and the heart in either direction to fire the card at the heart. The first clear at 151 adds the pair to the album as a single trump. [Resolution](mechanics.md#playable-river-crossing) · [Schedule](campaign.md#playable-lovers-schedule)
+**Attraction.** Drag between a numbered card and the heart in either direction to fire the card at the heart. The first clear at 155 adds the pair to the album as a single trump. [Resolution](mechanics.md#playable-river-crossing) · [Schedule](campaign.md#playable-lovers-schedule)
 
 ## The Chariot in the element campaign
 
-**Advance.** Tap the Chariot to give each element one hit towards clearing it. Lead takes a step towards delivery. The first clear of 171 adds the Chariot to the album and unlocks it in the reserve. [Resolution](mechanics.md#playable-harbour-road) · [Schedule](campaign.md#playable-chariot-schedule)
+**Advance.** Tap the Chariot to give each element one hit towards clearing it. Lead takes a step towards delivery. The first clear of 175 adds the Chariot to the album and unlocks it in the reserve. [Resolution](mechanics.md#playable-harbour-road) · [Schedule](campaign.md#playable-chariot-schedule)
 
 ## Justice in the element campaign
 
-**Equalize.** Tap Justice to raise each free numbered card by one, up to the current deal’s rank limit. The first clear of 191 adds Justice to the album and unlocks it in the reserve. [Resolution](mechanics.md#playable-justice) · [Schedule](campaign.md#playable-justice-schedule)
+**Equalize.** Tap Justice to raise each free numbered card by one, up to the current deal’s rank limit. The first clear of 195 adds Justice to the album and unlocks it in the reserve. [Resolution](mechanics.md#playable-justice) · [Schedule](campaign.md#playable-justice-schedule)
 
 ## The Hermit in the element campaign
 
@@ -58,7 +58,7 @@ Several crosses caught together give one repeat. A repeat cannot spend another c
 
 ## Strength in the element campaign
 
-**Whirlwind.** Tap the sword to clear a circle around it. A raspberry grip, a gold crossguard and a curved pink trail distinguish Strength from a Swords pip. The first clear of the [debut at 251](campaign.md#playable-strength-schedule) adds Strength to the album and unlocks it in the reserve. [Reach and resolution](mechanics.md#whirlwind)
+**Whirlwind.** Tap the sword to clear a circle around it. A raspberry grip, a gold crossguard and a curved pink trail distinguish Strength from a Swords pip. The first clear of the [debut at 255](campaign.md#playable-strength-schedule) adds Strength to the album and unlocks it in the reserve. [Reach and resolution](mechanics.md#whirlwind)
 
 ## Designing a power
 

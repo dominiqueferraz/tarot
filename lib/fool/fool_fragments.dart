@@ -3,18 +3,18 @@ import 'package:flutter/widgets.dart';
 import '../display_card.dart';
 
 enum FragmentSeries {
-  fool(DisplayCard.fool, 1, 21),
-  magician(DisplayCard.magician, 25, 46),
-  popess(DisplayCard.popess, 51, 66),
-  empress(DisplayCard.empress, 76, 91),
-  emperor(DisplayCard.emperor, 101, 111),
-  pope(DisplayCard.pope, 121, 131),
-  lovers(DisplayCard.lovers, 141, 151),
-  chariot(DisplayCard.chariot, 161, 171),
-  justice(DisplayCard.justice, 181, 191),
-  hermit(DisplayCard.hermit, 201, 211),
-  wheel(DisplayCard.wheelOfFortune, 221, 231),
-  strength(DisplayCard.strength, 241, 251);
+  fool(DisplayCard.fool, 1, 19),
+  magician(DisplayCard.magician, 25, 45),
+  popess(DisplayCard.popess, 51, 70),
+  empress(DisplayCard.empress, 76, 95),
+  emperor(DisplayCard.emperor, 101, 115),
+  pope(DisplayCard.pope, 121, 135),
+  lovers(DisplayCard.lovers, 141, 155),
+  chariot(DisplayCard.chariot, 161, 175),
+  justice(DisplayCard.justice, 181, 195),
+  hermit(DisplayCard.hermit, 201, 215),
+  wheel(DisplayCard.wheelOfFortune, 221, 235),
+  strength(DisplayCard.strength, 241, 255);
 
   const FragmentSeries(this.card, this.first, this.reveal);
 
@@ -22,10 +22,110 @@ enum FragmentSeries {
   final int first;
   final int reveal;
 
-  int levelFor(FoolFragment piece) =>
-      first +
-      (piece.index * (reveal - first - 1) / (FoolFragment.values.length - 1))
-          .round();
+  int levelFor(FoolFragment piece) => _rewardLevels[piece.index];
+
+  List<int> get _rewardLevels => switch (this) {
+    FragmentSeries.fool => const [1, 3, 5, 7, 9, 12, 13, 14, 15, 18],
+    FragmentSeries.magician => const [25, 29, 30, 33, 34, 35, 39, 41, 42, 44],
+    FragmentSeries.popess => const [51, 53, 54, 55, 56, 63, 64, 66, 68, 69],
+    FragmentSeries.empress => const [76, 77, 79, 80, 81, 83, 85, 89, 90, 94],
+    FragmentSeries.emperor => const [
+      101,
+      104,
+      106,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+    ],
+    FragmentSeries.pope => const [
+      121,
+      122,
+      123,
+      124,
+      127,
+      128,
+      129,
+      131,
+      133,
+      134,
+    ],
+    FragmentSeries.lovers => const [
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      148,
+      150,
+      152,
+      154,
+    ],
+    FragmentSeries.chariot => const [
+      161,
+      162,
+      163,
+      165,
+      166,
+      169,
+      170,
+      171,
+      172,
+      174,
+    ],
+    FragmentSeries.justice => const [
+      181,
+      182,
+      186,
+      187,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+    ],
+    FragmentSeries.hermit => const [
+      201,
+      202,
+      203,
+      206,
+      208,
+      210,
+      211,
+      212,
+      213,
+      214,
+    ],
+    FragmentSeries.wheel => const [
+      221,
+      224,
+      225,
+      226,
+      227,
+      229,
+      230,
+      231,
+      233,
+      234,
+    ],
+    FragmentSeries.strength => const [
+      241,
+      242,
+      243,
+      245,
+      246,
+      247,
+      249,
+      251,
+      253,
+      254,
+    ],
+  };
 
   static final byCard = {for (final series in values) series.card: series};
 

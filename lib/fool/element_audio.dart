@@ -138,22 +138,7 @@ BoardSound? _detail(
   }
   if (wave?.echoOrigin != null) return BoardSound.rite;
   if (wave != null && wave.zincArcs.isNotEmpty) return BoardSound.zincArc;
-  final vines = wave?.refillBefore?.vines ?? deal.vines;
-  if (vines.isNotEmpty) {
-    final cleared = wave?.disappearing ?? move.cells;
-    if (wave?.vineHits.isNotEmpty == true ||
-        vines.any(
-          (i) => deal.size
-              .neighbours(i)
-              .any(
-                (j) =>
-                    cleared.contains(j) &&
-                    !(move.kind == ElementMove.make && j == move.path.last),
-              ),
-        )) {
-      return BoardSound.root;
-    }
-  }
+  if (wave?.vineHits.any(deal.vines.contains) == true) return BoardSound.root;
   if (move.kind
       case ElementMove.renew ||
           ElementMove.transmute ||
@@ -355,5 +340,39 @@ class CompanionSounds {
       layer: SoundLayer.gait,
       semitones: pitch + (beat.isOdd ? -2 : 0),
     );
+  }
+}
+
+class MarkSounds {
+  MarkSounds(ElementDeal deal)
+    : loose = {...deal.looseKnots},
+      knots = 2 * deal.knots.length - deal.looseKnots.length,
+      shutters = deal.shutters.length,
+      opened = {...deal.openShutters},
+      water = deal.filledCanalCells.length,
+      gold = deal.gilded.length,
+      flowers = deal.flowers.length;
+  final int knots, shutters, gold, flowers, water;
+  final Set<int> opened, loose;
+
+  Iterable<BoardSound> changes(ElementDeal deal) sync* {
+    if (loose.any(
+      (cell) => deal.knots.contains(cell) && !deal.looseKnots.contains(cell),
+    )) {
+      yield BoardSound.block;
+    }
+    if (deal.flowers.length > flowers) yield BoardSound.grow;
+    if (2 * deal.knots.length - deal.looseKnots.length < knots ||
+        deal.flowers.length < flowers) {
+      yield BoardSound.root;
+    }
+    if (deal.shutters.length < shutters) {
+      yield BoardSound.crack;
+    } else if (opened.length != deal.openShutters.length ||
+        !opened.containsAll(deal.openShutters)) {
+      yield BoardSound.press;
+    }
+    if (deal.filledCanalCells.length > water) yield BoardSound.bubble;
+    if (deal.gilded.length > gold) yield BoardSound.gold;
   }
 }

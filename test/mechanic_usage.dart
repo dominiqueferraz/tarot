@@ -4,6 +4,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 class MechanicUsage {
   final used = <String>{};
   int _vineCount = 0;
+  int _knots = 0, _shutters = 0, _flowers = 0, _gilded = 0, _water = 0;
 
   void _falls(ElementLevel level, Map<int, int> falls) {
     if (level.triangles.isEmpty || used.contains('slide')) return;
@@ -49,6 +50,13 @@ class MechanicUsage {
 
   void before(ElementDeal deal, ElementStroke stroke) {
     _vineCount = deal.vines.length;
+    if (deal.level.hasMarks) {
+      _knots = deal.knots.length;
+      _flowers = deal.flowers.length;
+      _shutters = deal.shutters.length;
+      _water = deal.filledCanalCells.length;
+      _gilded = deal.gilded.length;
+    }
     final path = stroke.path;
     final kind = stroke.kind;
     if (kind == ElementMove.revolution) used.add('wheel');
@@ -118,6 +126,13 @@ class MechanicUsage {
       if (goal.key.growingObstacle && deal.progress[goal.key] == goal.value) {
         used.add(goal.key.name);
       }
+    }
+    if (deal.level.hasMarks) {
+      if (deal.knots.length < _knots) used.add('knot');
+      if (deal.flowers.length < _flowers) used.add('flower');
+      if (deal.shutters.length < _shutters) used.add('shutter');
+      if (deal.filledCanalCells.length > _water) used.add('canal');
+      if (deal.gilded.length > _gilded) used.add('gilding');
     }
     if (deal.vines.length < _vineCount) used.add('vine');
     if (ink.any((i) => !deal.stains.contains(i))) used.add('ink');

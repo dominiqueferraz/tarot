@@ -85,49 +85,58 @@ void main() {
     },
   );
 
-  test('Purification hits each obstacle once and clears distant matches', () {
-    final deal = fixture(['I#2j.B', 'SSCWS', 'SCICS', 'SSCWS', 'JaCSW']);
-    final at = deal.size.parseCell;
-    final path = 'C2 D3 C4 B3 C2'.split(' ').map(at).toList();
-    final move = deal.inspect(path)!;
+  test(
+    'Purification hits exposed elements and keeps the ordinary suit clear',
+    () {
+      final deal = fixture(['I#2j.B', 'SSCWS', 'SCICS', 'SSCWS', 'JaCSW']);
+      final at = deal.size.parseCell;
+      final path = 'C2 D3 C4 B3 C2'.split(' ').map(at).toList();
+      final move = deal.inspect(path)!;
+      expect(
+        move.firstImpact,
+        'E1 C2 B3 D3 C4 B5 C5'.split(' ').map(at).toSet(),
+      );
+      expect(deal.gains(move), 0);
+      expect(deal.play(path), isTrue);
+      expect(deal.wallStrengthAt(at('B1')), 2);
+      expect(deal.board[at('A1')], ElementTile.iron);
+      expect(deal.board[at('C3')], ElementTile.iron);
+      expect(deal.board[at('A5')], ElementTile.warpedIron);
+      expect(deal.board.where((tile) => tile.frozen), isNotEmpty);
+      expect(deal.rooted, isEmpty);
+      expect(deal.board[at('D1')], ElementTile.water);
+      expect(deal.board[at('B5')].grain, isFalse);
+      expect(move.resolutions.first.disappearing, contains(at('C5')));
+    },
+  );
+
+  test('Purification skips covers and the elements underneath', () {
+    final d = fixture(['CaWWC', 'WWCWW', 'WCICW', 'WWCWW', 'WaWaW']);
+    final at = d.size.parseCell;
+    d.vines.add(at('B5'));
+    d.stains.add(at('D5'));
+    final move = d.inspect('C2 D3 C4 B3 C2'.split(' ').map(at).toList())!;
+    final wave = move.resolutions.first;
+    expect(move.firstImpact, containsAll([at('A1'), at('B1')]));
+    expect(wave.inkHits, isEmpty);
+    expect(wave.vineHits, isEmpty);
     expect(
-      move.firstImpact,
-      'A1 B1 C1 E1 C2 B3 C3 D3 C4 A5 B5 C5'.split(' ').map(at).toSet(),
+      move.firstImpact.intersection({at('B5'), at('D5'), at('C3')}),
+      isEmpty,
     );
-    expect(deal.gains(move), 1);
-    expect(deal.play(path), isTrue);
-    expect(deal.wallStrengthAt(at('B1')), 1);
-    expect(deal.board[at('A1')], ElementTile.warpedIron);
-    expect(deal.board[at('C3')], ElementTile.warpedIron);
-    expect(deal.board[at('A5')].isIron, isFalse);
-    expect(deal.board.where((tile) => tile.frozen), isEmpty);
-    expect(deal.rooted, isEmpty);
-    expect(deal.board[at('D1')], ElementTile.water);
-    expect(deal.board[at('B5')].grain, isFalse);
-    expect(move.resolutions.first.disappearing, contains(at('C5')));
   });
 
-  test('only Purification directly hits enclosed Iron', () {
+  test('neither outline directly hits enclosed Iron', () {
     for (final outline in ['A1 E1 E5 A5 A1', 'C1 E3 C5 A3 C1']) {
       final deal = fixture(['CCCCC', 'CCCCC', 'CCIJC', 'CCCCC', 'CCCCC']);
       final at = deal.size.parseCell;
       final path = outline.split(' ').map(at).toList();
       final move = deal.inspect(path)!;
-      if (move.kind == ElementMove.rectangle) {
-        expect(move.firstImpact.intersection({at('C3'), at('D3')}), isEmpty);
-        expect(deal.play(path), isTrue);
-        expect(deal.board[at('C3')], ElementTile.iron);
-        expect(deal.board[at('D3')], ElementTile.warpedIron);
-        continue;
-      }
-      expect(move.firstImpact, containsAll([at('C3'), at('D3')]));
-      expect(move.resolutions.single.disappearing, isNot(contains(at('C3'))));
-      expect(move.resolutions.single.disappearing, contains(at('D3')));
-      expect(deal.gains(move), 1);
+      expect(move.firstImpact.intersection({at('C3'), at('D3')}), isEmpty);
+      expect(deal.gains(move), 0);
       expect(deal.play(path), isTrue);
-      expect(deal.board[at('C3')], ElementTile.warpedIron);
-      expect(deal.board[at('D3')].isIron, isFalse);
-      expect(deal.progress[ElementTile.iron], 1);
+      expect(deal.board[at('C3')], ElementTile.iron);
+      expect(deal.board[at('D3')], ElementTile.warpedIron);
     }
   });
 
@@ -212,11 +221,10 @@ void main() {
     final deal = fixture(['CCCCC', 'CCmCC', 'CahCC', 'CmhIC', 'CCmCC']);
     final at = deal.size.parseCell;
     final route = [at('A1'), at('A2')];
-    final forecast = deal.previewSpread(deal.inspect(route)!)!;
-    expect(forecast.ironHits, isEmpty);
-    expect(forecast.explosions, isEmpty);
     expect(deal.gains(deal.inspect(route)!), 0);
     expect(deal.play(route, showSpread: true), isTrue);
+    expect(deal.lastSpread?.ironHits ?? const <int>{}, isEmpty);
+    expect(deal.lastSpread?.explosions ?? const <int>{}, isEmpty);
     expect(deal.progress[ElementTile.iron], isNull);
     expect(deal.board[at('D4')], ElementTile.iron);
   });

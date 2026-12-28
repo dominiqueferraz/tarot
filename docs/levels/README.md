@@ -1,12 +1,14 @@
 # Level notes
 
+See the [campaign implementation checklist](campaign-checklist.md) for open verification work.
+
 Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [The Popess](02-the-popess.md) · [The Empress](03-the-empress.md) · [The Emperor](04-the-emperor.md) · [The Pope](05-the-pope.md) · [The Lovers](06-the-lovers.md) · [The Chariot](07-the-chariot.md) · [Justice](08-justice.md) · [The Hermit](09-the-hermit.md) · [Wheel of Fortune](10-wheel-of-fortune.md) · [Strength](11-strength.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
 
 ## Companion playtests
 
 The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The chapter notes give the paid moves for at least three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use selected reference clears to verify a winning alternative on every free turn. They count the final return or reunion when comparing goal order. Each board has a winning replay with an escape. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The original 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
 
-The chapter replay tables give the current companion routes, limits and first-attempt results. The [companion checks](../../test/companion_test.dart) replay the journeys with the live objectives.
+The chapter replay tables record companion routes, limits and first-attempt results for their respective versions. The [companion checks](../../test/companion_test.dart) replay the journeys with the live objectives.
 
 ### Earlier companion checks
 
@@ -128,9 +130,11 @@ For playback changes, run `bin/test integration_test/campaign_audio_test.dart --
 
 ## Mechanic rotation
 
+The [six-obstacle study](obstacle-proposal.md) is historical. The playable catalog uses Knots, Shutters, Gilding and Flowers. Every deal has one definition, including its animal where scheduled. Older versions are read only for restoring saves.
+
 The [mechanic schedule](mechanics.csv) and [rank limits](ranks.csv) feed the [authoring tool](../../bin/mechanic_rotation.py). The [plan](mechanic-plan.csv) records the selected set before goals. The [rotation test](../../test/mechanic_rotation_test.dart) compares every row with the actual opening and supply, including active companions. Its `build/mechanic-rotation.csv` also lists the changes and objectives.
 
-The 260 levels use 219 distinct rotating sets. Adjacent sets change 253 times in 259 transitions. Excluding slides and special blanks, 184 distinct sets remain and the mix changes on 240 transitions. The report separates authored trumps from rotating mechanics. Its complexity count includes authored trumps and excludes variants. From 101 through 180, 68 boards have five core mechanics, 4 have four, 7 have six and 1 has seven.
+The live catalog has 260 deals. The deterministic checks use the playable opening and supply for each deal, including all 48 with animals. Count each core mechanism once, excluding slides and blank variants.
 
 ### Sustained use
 
@@ -139,104 +143,60 @@ Run `bin/test test/element_play_calibration_test.dart` or `dart test/blind_diffi
 * Expected appearances and uses equal the relevant [rate](mechanics.csv) times levels since debut, including the current level, divided by 20. Actual use adds the fraction of attempts using the entity on each level. Track the share of all attempts that both used it and won separately. A rank is available on numbered boards from its debut. An action’s line starts when it unlocks. Availability of an action does not guarantee a legal stroke on every opening.
 * A surplus cannot excuse a later drought. For each measure the gap is the previous gap plus this level’s target minus actual, floored at zero. Review a gap exceeding the smaller of two deals and three quarters of the 20-level target. `offer more` points to the plan. `improve use` points to the board. Check the supporting and winning routes before increasing a quota.
 * The report evaluates the entire 001–220 reference campaign, including its historical gaps. For new levels the extension check starts at 221 or the entity’s debut, whichever is later. It fails the campaign audit on the first excess gap for each entity, even if later deals catch up. Never advance this boundary with a new chapter. The [20-level return rule](../product-requirements.md#practice-and-rotation) still applies across the boundary.
-* The planner carries each appearance shortfall forward, limiting carried priority to −0.5 through 1.25 so that correcting an old gap does not crowd out every other return. It subtracts 0.25 for an immediate repeat and adds less than 0.1 of seeded variation. Required lessons take precedence. Before Strength, the core rates reserved 85 of the nominal 100 slots per 20 levels. The [Strength schedule](../campaign.md#playable-strength-schedule) brings that to 89 with Zinc and 91 with elastic bands. Variants and ranks do not each consume another core slot.
+* The planner measures each appearance shortfall from the same starting level as the extension check. A mechanic takes priority if another missed opportunity would exceed its permitted gap. Otherwise the planner caps accrued demand at 1.5 appearances and scales it by the target frequency. It subtracts 0.25 for an immediate repeat and adds less than 0.1 of seeded variation. Required lessons take precedence. Before Strength, the core rates reserved 85 of the nominal 100 slots per 20 levels. The [Strength schedule](../campaign.md#playable-strength-schedule) brings that to 89 with Zinc and 91 with elastic bands. Variants and ranks do not each consume another core slot.
 * Arcana have no appearance or use targets. Existing authored cards remain visible in the catalog and the raw observations. The [reserve tests](../../test/arcana_reserve_test.dart) verify acquisition for all pool sizes through 22 using synthetic slots beyond the implemented cards. Spending frequency has no bearing on the [award probability](../mechanics.md#arcana-reserve).
 
-At 220 the full-history report flags appearance gaps for companions, numbered cards, Salt, Sulfur, Mercury, Tin, Silver, Gold, Ink and all three special blanks. The nine rank rows inherit the numbered supply gap. These are planning priorities even though the difficulty bands pass. On 199 Tin reacted in 128 of 128 simulated attempts and Silver in 106. On 212 Gold reacted in 109. These examples show that a useful placement can still recur too rarely.
+Board version 88 preserves the opening ten. From 038, the 223 boards offer two, three, four, five and six core mechanics on 11, 23, 55, 89 and 45 deals respectively. From 076, the corresponding objective counts are 9, 19, 46, 74 and 37. A companion contributes one objective. Iron occupies one core slot and serves as both element and obstacle.
 
-The earlier 200-board comparison in the next table predates the change to Shields and Mirrors. In the current [plan](mechanic-plan.csv), Shields appear eight times in their first 25 levels and Mirrors six times in theirs. Percentages count each family once per board since its debut. Trump rows record authored appearances only and carry no rotation target.
-
-| Mechanic | Debut | Before variants (200 deals) | Current | Since debut | On 101–260 |
-|---|---:|---:|---:|---:|---:|
-| Companion | 003 | 36 | 48 | 18.6% | 32 |
-| Slide | 004 | 19 | 71 | 27.6% | 45 |
-| Numbered | 005 | 144 | 204 | 79.7% | 114 |
-| Salt | 011 | 112 | 132 | 52.8% | 66 |
-| Fool | 021 | 45 | 47 | 19.6% | 16 |
-| Sulfur | 026 | 101 | 122 | 51.9% | 71 |
-| Stone | 031 | 46 | 59 | 25.7% | 29 |
-| Stamp | 041 | 21 | 43 | 19.5% | 25 |
-| Magician | 046 | 46 | 51 | 23.7% | 25 |
-| Mercury | 052 | 48 | 72 | 34.4% | 46 |
-| Shield | 056 | — | 57 | 27.8% | 44 |
-| Popess | 066 | 32 | 37 | 19.0% | 23 |
-| Cracked | 071 | 17 | 33 | 17.4% | 24 |
-| Copper | 077 | 39 | 53 | 28.8% | 43 |
-| Vines | 081 | 34 | 48 | 26.7% | 40 |
-| Empress | 091 | 11 | 14 | 8.2% | 9 |
-| Press | 096 | 10 | 29 | 17.6% | 25 |
-| Iron | 102 | 36 | 46 | 28.9% | 46 |
-| Emperor | 111 | 9 | 11 | 7.3% | 11 |
-| Tin | 122 | 8 | 18 | 12.9% | 18 |
-| Pope | 131 | 7 | 9 | 6.9% | 9 |
-| Bell | 136 | — | 17 | 13.6% | 17 |
-| Silver | 142 | 11 | 21 | 17.6% | 21 |
-| Ink | 146 | 14 | 25 | 21.7% | 25 |
-| Lovers | 151 | 4 | 5 | 4.5% | 5 |
-| Lead | 162 | 8 | 18 | 18.2% | 18 |
-| Chariot | 171 | 10 | 12 | 13.3% | 12 |
-| Mirror | 176 | — | 10 | 11.8% | 10 |
-| Gold | 182 | — | 12 | 15.2% | 12 |
-| Justice | 191 | 3 | 6 | 8.6% | 6 |
-| Phosphorus | 202 | — | 18 | 30.5% | 18 |
-| Cogwheel | 206 | — | 8 | 14.5% | 8 |
-| Hermit | 211 | — | 3 | 6.0% | 3 |
-| Antimony | 222 | — | 12 | 30.8% | 12 |
-| Wheel of Fortune | 231 | — | 4 | 13.3% | 4 |
-| Zinc | 242 | — | 7 | 36.8% | 7 |
-| Elastic band | 246 | — | 4 | 26.7% | 4 |
-| Strength | 251 | — | 4 | 40.0% | 4 |
-
-Numbered cards appear on 204 boards, including 114 from 101 onward. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
-
-| Variant | All boards | Without a rank goal | On numbered boards 101–260 |
-|---|---:|---:|---:|
-| Stamp | 43 | 21 | 25/114 |
-| Cracked | 33 | 17 | 24/114 |
-| Press | 29 | 13 | 25/114 |
-| Any special blank | 82 | 40 | 54/114 |
-
-### Balance by Arcana
-
-The [chapter checks](../../test/mechanic_rotation_test.dart) compare neighbours within each Arcana. A change means a different set of mechanics. The same set with different goals is a repeat. 023 and 024 repeat the rotating set and goals. The authored Fool on 024 changes the available route without counting as a rotation.
-
-| Arcana | Levels | Median | Distinct sets | Changes | Practice focus |
-|---|---|---:|---:|---:|---|
-| Fool | 001–024 | 2 | 10 | 19/23 | Start with traces and shapes. Alternate suit goals, then ranks and Salt. |
-| Magician | 025–050 | 4 | 15 | 23/25 | Reuse walls while changing the rank goal. Follow the first stamp with a free fill. |
-| Popess | 051–075 | 5 | 21 | 24/24 | Pair Shields with Mercury, then with walls and slides. |
-| Empress | 076–100 | 5 | 24 | 24/24 | Revisit vines alongside Copper and return to the press immediately. |
-| Emperor | 101–120 | 5 | 19 | 19/19 | Break linked Iron, then try a clear without it. |
-| Pope | 121–140 | 5 | 20 | 19/19 | Combine Echo with Tin, Rite and the elephant. |
-| Lovers | 141–160 | 5 | 19 | 19/19 | Practise Ink alongside Silver. Give Attraction two consecutive deals. |
-| Chariot | 161–180 | 5 | 20 | 19/19 | Reflect a shot into Salt, then turn the book’s sweep. |
-| Justice | 181–200 | 5 | 20 | 19/19 | Change the obstacle under the magpie and reprise Equalize with the Pope. |
-| Hermit | 201–220 | 5 | 20 | 19/19 | Time a shot through a Cogwheel opening and revisit Solitude with numbered cards. |
-| Wheel of Fortune | 221–240 | 5 | 20 | 19/19 | Time an Antimony shot and turn a Mirror with Revolution. |
-| Strength | 241–260 | 5 | 20 | 19/19 | Choose a landing, align Zinc and route a band through a numbered card. |
-
-The stamp at 042, press at 097 and Justice at 192 now follow their introductions immediately. Winning strokes demonstrate the second use in each case. Availability includes scheduled draws that a fast clear can skip. These measurements do not establish how often players choose each mechanic.
-
-### Element distribution after the reaction update
-
-Each entry counts deals offering the element in the opening or scheduled supply. Iron counts as an obstacle in the registry and appears here because it responds to hits. A dash means the mechanic has yet to debut. Zero means it was available to the designer and absent from the chapter.
-
-| Chapter | Salt | Sulfur | Mercury | Copper | Iron | Tin | Silver | Lead | Gold | Phosphorus | Antimony | Zinc |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Fool | 14 | — | — | — | — | — | — | — | — | — | — | — |
-| Magician | 20 | 20 | — | — | — | — | — | — | — | — | — | — |
-| Popess | 16 | 16 | 17 | — | — | — | — | — | — | — | — | — |
-| Empress | 16 | 15 | 9 | 10 | — | — | — | — | — | — | — | — |
-| Emperor | 11 | 9 | 12 | 7 | 9 | — | — | — | — | — | — | — |
-| Pope | 11 | 9 | 5 | 8 | 5 | 6 | — | — | — | — | — | — |
-| Lovers | 7 | 11 | 6 | 3 | 6 | 1 | 9 | — | — | — | — | — |
-| Chariot | 10 | 13 | 4 | 6 | 5 | 2 | 1 | 6 | — | — | — | — |
-| Justice | 7 | 6 | 3 | 5 | 8 | 1 | 2 | 1 | 4 | — | — | — |
-| Hermit | 5 | 6 | 4 | 5 | 4 | 1 | 2 | 4 | 1 | 10 | — | — |
-| Wheel of Fortune | 7 | 9 | 6 | 5 | 5 | 4 | 4 | 4 | 4 | 4 | 8 | — |
-| Strength | 8 | 8 | 6 | 4 | 4 | 3 | 3 | 3 | 3 | 4 | 4 | 7 |
+| Mechanic | First | Boards | Since debut | On 101–260 |
+|---|---:|---:|---:|---:|
+| Companion | 003 | 48 | 18.6% | 32 |
+| Sliders | 004 | 72 | 28.0% | 46 |
+| Numbered cards | 005 | 206 | 80.5% | 118 |
+| Salt | 011 | 101 | 40.4% | 46 |
+| Knot | 013 | 55 | 22.2% | 16 |
+| Fool | 019 | 23 | 9.5% | 7 |
+| Gilding | 021 | 14 | 5.8% | 4 |
+| Sulfur | 026 | 114 | 48.5% | 65 |
+| Stone | 029 | 57 | 24.6% | 32 |
+| Stamped blanks | 039 | 48 | 21.6% | 29 |
+| Magician | 045 | 24 | 11.1% | 10 |
+| Mercury | 052 | 48 | 23.0% | 29 |
+| Shutter | 057 | 35 | 17.2% | 23 |
+| Cracked blanks | 062 | 38 | 19.1% | 28 |
+| Popess | 070 | 18 | 9.4% | 10 |
+| Canal | 072 | 20 | 10.6% | 14 |
+| Copper | 077 | 51 | 27.7% | 42 |
+| Press blanks | 082 | 38 | 21.2% | 30 |
+| Vines | 092 | 42 | 24.9% | 37 |
+| Empress | 095 | 8 | 4.8% | 4 |
+| Iron | 102 | 33 | 20.8% | 33 |
+| Emperor | 115 | 6 | 4.1% | 6 |
+| Tin | 122 | 22 | 15.8% | 22 |
+| Bell | 129 | 17 | 12.9% | 17 |
+| Pope | 135 | 8 | 6.3% | 8 |
+| Silver | 142 | 21 | 17.6% | 21 |
+| Ink | 152 | 22 | 20.2% | 22 |
+| Lovers | 155 | 5 | 4.7% | 5 |
+| Lead | 162 | 18 | 18.2% | 18 |
+| Shield | 169 | 20 | 21.7% | 20 |
+| Chariot | 175 | 6 | 7.0% | 6 |
+| Gold | 182 | 12 | 15.2% | 12 |
+| Mirror | 192 | 12 | 17.4% | 12 |
+| Justice | 195 | 4 | 6.1% | 4 |
+| Phosphorus | 202 | 17 | 28.8% | 17 |
+| Flower | 212 | 8 | 16.3% | 8 |
+| Hermit | 215 | 4 | 8.7% | 4 |
+| Antimony | 222 | 9 | 23.1% | 9 |
+| Cogwheel | 229 | 7 | 21.9% | 7 |
+| Wheel of Fortune | 235 | 4 | 15.4% | 4 |
+| Zinc | 242 | 7 | 36.8% | 7 |
+| Elastic | 249 | 4 | 33.3% | 4 |
+| Strength | 255 | 4 | 66.7% | 4 |
 
 ### Keeping elements in play
+
+The following examples come from the previous rotation study. For current placements consult the [board plan](mechanic-plan.csv).
 
 The [rolling check](../../test/mechanic_rotation_test.dart) follows each element from its debut across chapter boundaries. The [authoring tool](../../bin/mechanic_rotation.py) reserves an element after 19 consecutive absences and also reserves numbered cards when required. The previous plan left Tin out of 157–178 and 180–203, Silver out of 184–209 and Gold out of 198–220. The revised deals keep the same objectives and introduce no new mechanics.
 
@@ -256,7 +216,15 @@ The [choice report](../../test/blind_metrics.dart) counts each gesture family on
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, two- and three-star wins, wins in four moves or fewer and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
-### Strength · 001–260
+### Refill timing
+
+Run `dart test/goal_supply.dart` to write `build/goal-supply.csv`. The audit follows four fixed seeds at each of three pace settings. It counts each eligible goal separately, tracks fresh arrivals through intermediate waves and records the first cycle with enough total supply. After each wave, the credited pieces plus those still present give a lower bound on supply, including pieces transformed in place. A significant refill brings at least three fresh pieces. A zero means the quota was available before the first significant refill. Compare the opening and quota columns to distinguish opening stock from small arrivals. A blank means the threshold was never observed. The finished move is independent of the supply cycle. See the [refill rule](../mechanics.md#playable-fool-prologue) and [campaign checks](campaign-checklist.md).
+
+### Direct hits and spreading boards · 001–260
+
+The [provisional results by deal](spreading-boards.md) supersede earlier chapter tables. Review the [open campaign checks](campaign-checklist.md) before accepting difficulty tags.
+
+### Earlier Strength calibration · 001–260
 
 The [two cohorts](../../test/element_play_calibration_test.dart) cleared 101,795 of 133,120 simulated first attempts (76.47%). All 260 levels met their difficulty bands. The first 240 matched the 94,324 wins from the free-opening revision. For the new deals, see [Strength’s results by level](11-strength.md#first-attempts).
 

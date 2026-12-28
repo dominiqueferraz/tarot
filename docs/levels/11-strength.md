@@ -1,6 +1,35 @@
 # XI · Strength · 241–260
 
-## The Lion’s Road
+## Playable deals · version 88
+
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+
+| Deal | Tier | Moves | Objectives | Reference opening |
+|---|---|---:|---|---|
+| 241 | Normal | 33 | lion, 37 wand, 1 shield, 1 mercury, 6 sulfur, 14 sword | `B4 C4 D4 E4 F4;C4 D4 D8 C8 C4` |
+| 242 | Normal | 26 | 10 zinc, 10 coin, 1 shutter, 3 nugget, 1 mercury, 10 sword | `B4 C4;D5` |
+| 243 | Hard | 24 | 5 copperOre, 9 zinc, 10 wand, 1 vine, 5 salt, 1 stone | `H4 G4 F4;D5` |
+| 244 | Normal | 36 | 11 sulfur, 8 canal squares, 1 knot, 4 salt, 1 vine | `D1 C1 C2 C3 B3;C6` |
+| 245 | Normal | 31 | 4 phosphorus, 44 cup, 1 mirror, 1 mercury, 1 cogwheel, 1 shield | `G2 H2 H5 G5 G2;F1 E1 D1 D2 D3` |
+| 246 | Normal | 24 | 10 tin, 10 silver, 3 nugget, 10 coin, 1 iron, 44 gilding | `A3 H3 H5 A5 A3;D5 G5 G6 D6 D5` |
+| 247 | Normal | 30 | 3 lead, 3 bell, 42 cup, 1 ink | `C5 D5 D4;D6 D5 D4` |
+| 248 | Hard | 21 | lion, 7 zinc, 1 shutter, 3 nugget, 23 wand, 1 mercury | `C5 D5 D6 D7;B2 B3 B4 B5` |
+| 249 | Normal | 25 | 9 salt, 10 sulfur, 10 antimony, 2 elastic, 10 coin | `C6 C5 D5;E7 E6 E5 E4 E3` |
+| 250 | Normal | 36 | 3 lead, 2 flower, 10 cup, 2 elastic, 3 salt, 4 sulfur | `D7 F7 F8 D8 D7;C4 C3 D3 D4` |
+| 251 | Normal | 28 | 4 salt, 4 sulfur, 1 vine, 13 sword, 8 canal squares, 1 shield | `E4;A4 B4 B5 A5 A4` |
+| 252 | Normal | 30 | 11 zinc, 50 coin, 1 cogwheel, 2 ink, 1 shield, 1 stone | `F5;C5 F5 F6 C6 C5` |
+| 253 | Normal | 36 | 29 wand, 32 coin, 1 iron, 1 mirror, 1 vine, 12 canal squares | `E5;G5` |
+| 254 | Hard | 24 | lion, 3 phosphorus, 1 shutter, 18 sword | `F3 H3 H4 F4 F3;B4` |
+| 255 | Normal | 25 | 11 salt, 6 sulfur, 1 iron, 13 cup | `D4;A5 A4 B4 B5` |
+| 256 | Normal | 24 | 7 zinc, 4 antimony, 29 cup, 1 stone, 1 iron, 2 ink | `C4;C4 F4 F7 C7 C4` |
+| 257 | Normal | 30 | 4 copperOre, 8 sulfur, 2 elastic, 1 mercury, 40 coin | `D4 E4 E3 D3 C3 C4;C1 C2 D2` |
+| 258 | Normal | 29 | lion, 6 antimony, 9 zinc, 3 phosphorus, 1 cogwheel, 10 cup | `G2 H3 G4 F3 G2;G4` |
+| 259 | Normal | 28 | 3 lead, 19 wand, 1 stone, 2 ink, 18 cup | `F4;C4` |
+| 260 | Normal | 29 | 9 sulfur, 7 salt, 8 zinc, 2 elastic, 1 mercury, 1 knot | `D4 F6 D8 B6 D4;D5 E6 D7 C6 D5` |
+
+## Earlier design and playtests
+
+The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 
 After the harbour clock starts again, the traveller joins a convoy bound for the Lion’s Gate. The lion keeper helps lead the wagons through the thornwood and into his sanctuary. Beyond the broken gate, the road runs down to a flooded valley.
 

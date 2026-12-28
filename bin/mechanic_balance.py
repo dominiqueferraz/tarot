@@ -1,10 +1,7 @@
 import csv
 from pathlib import Path
 
-from bin.mechanic_rotation import directory, load_plan, registry
-
-
-REFERENCE_END = 220
+from bin.mechanic_rotation import REFERENCE_END, directory, load_plan, registry
 
 
 def targets():

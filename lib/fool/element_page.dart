@@ -24,6 +24,7 @@ import 'arcana_reserve.dart';
 import 'board_footprint.dart';
 import 'chapter_painting.dart';
 import 'companion_motion.dart';
+import 'connected_art.dart';
 import 'element_audio.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
@@ -46,6 +47,7 @@ import 'trace_halo.dart';
 part 'element_effects.dart';
 part 'element_bell_art.dart';
 part 'element_goals.dart';
+part 'element_mark_art.dart';
 part 'element_lessons.dart';
 
 part 'companion_trail.dart';
@@ -101,6 +103,11 @@ String elementName(
     ElementTile.wheel => s.wheelOfFortuneCard,
     ElementTile.antimony => s.antimony,
     ElementTile.bell => s.foundryBell,
+    ElementTile.knot => s.boardKnot,
+    ElementTile.shutter => s.boardShutter,
+    ElementTile.canal => s.boardCanal,
+    ElementTile.gilding => s.boardGilding,
+    ElementTile.flower => s.boardFlower,
     ElementTile.vine => s.orchardVine,
     ElementTile.fence => s.orchardFence,
     ElementTile.ink => s.justiceInk,
@@ -269,6 +276,22 @@ class ElementPage extends StatefulWidget {
   State<ElementPage> createState() => _ElementPageState();
 }
 
+class _BoardRotation extends InheritedWidget {
+  const _BoardRotation(this.angle, {required super.child});
+  final double angle;
+
+  @override
+  bool updateShouldNotify(_BoardRotation old) => old.angle != angle;
+
+  static Widget upright(BuildContext context, Widget child) {
+    final rotation = context
+        .dependOnInheritedWidgetOfExactType<_BoardRotation>();
+    return rotation == null
+        ? child
+        : Transform.rotate(angle: -rotation.angle, child: child);
+  }
+}
+
 Widget _turnBoard(
   Widget board,
   BoardSize size,
@@ -276,14 +299,15 @@ Widget _turnBoard(
   double progress,
 ) {
   final angle = math.pi / 2 * Curves.easeInOut.transform(progress);
+  final rotation = path.length == 2 ? angle : -angle;
   final aspect = size.columns / size.rows;
   final scale =
       1 / (math.cos(angle) + math.sin(angle) * math.max(aspect, 1 / aspect));
   return Transform.scale(
     scale: scale,
     child: Transform.rotate(
-      angle: path.length == 2 ? angle : -angle,
-      child: board,
+      angle: rotation,
+      child: _BoardRotation(rotation, child: board),
     ),
   );
 }
@@ -340,7 +364,7 @@ class _ElementPageState extends State<ElementPage>
       return null;
     }
     final stroke = deal.inspect(deal.level.suggestions[deal.moves]);
-    if (deal.puzzle.textKey == PuzzleTextKey.hermit206 &&
+    if (deal.puzzle.id == '229' &&
         deal.moves == 1 &&
         (stroke == null ||
             stroke.kind != ElementMove.tap ||
@@ -455,6 +479,7 @@ class _ElementPageState extends State<ElementPage>
 
   List<int>? _running;
   bool _wanderPending = false;
+  Set<int> _pollinators = const {};
   bool get _escaping =>
       _running != null &&
       identical(_running, deal.wander) &&
@@ -911,9 +936,24 @@ class _ElementPageState extends State<ElementPage>
       widget.onSound?.call(CompanionSounds.arrival(deal.animal!));
     }
     final ink = accepted ? inkBeforeFall(deal, action) : const <int>{};
+    final blooms = animate && deal.flowers.isNotEmpty
+        ? {...deal.flowers}
+        : const <int>{};
+    final marks = deal.level.hasMarks ? MarkSounds(deal) : null;
     final leadRows = remainingLeadRows(deal);
     final played =
         prepared != null && deal.playPrepared(prepared, showSpread: animate);
+    if (played) {
+      _pollinators = deal.flowers.length > blooms.length ? blooms : const {};
+    }
+    if (played && marks != null) {
+      for (final cue in marks.changes(deal)) {
+        if (!sounds.any((wave) => wave.detail?.sound == cue)) {
+          _playSound(cue);
+        }
+        _feedback.event(cue);
+      }
+    }
     final landing = played ? leadLanding(deal, leadRows) : null;
     final stain = played ? inkSound(ink, deal.stains) : null;
     BoardSound? settlement;
@@ -1180,7 +1220,7 @@ class _ElementPageState extends State<ElementPage>
       halfRate: halfRate,
       firstFillLesson:
           !halfRate &&
-          widget.puzzle.id == '023' &&
+          widget.puzzle.id == '034' &&
           deal.moves == 2 &&
           action.kind == ElementMove.tap,
     );
@@ -1434,9 +1474,10 @@ class _ElementPageState extends State<ElementPage>
       path.isNotEmpty && deal.board[path.first] == ElementTile.elastic;
 
   bool _visit(int cell, {Duration? sampledAt}) {
-    if ((deal.vines.contains(cell) || deal.stains.contains(cell)) &&
+    if (deal.covered(cell) &&
         !_tracingBand &&
-        !_tracingLion) {
+        !_tracingLion &&
+        (path.length < 2 || deal.inspect([...path, cell]) == null)) {
       return false;
     }
     if (path.isEmpty) {
@@ -1475,7 +1516,7 @@ class _ElementPageState extends State<ElementPage>
       return true;
     }
     if (deal.board[path.last] == ElementTile.bell ||
-        deal.endsOnElement(path) ||
+        deal.covered(path.last) ||
         deal.isDestination(path.first, path.last)) {
       return false;
     }
@@ -1621,20 +1662,23 @@ class _ElementPageState extends State<ElementPage>
     AppLocalizations s,
     ElementStroke action,
   ) => switch (action.kind) {
-    ElementMove.trace when deal.endsOnElement(action.path) => s.elementStopHint,
+    ElementMove.trace
+        when widget.puzzle.id == '011' && deal.endsOnElement(action.path) =>
+      s.elementStopHint,
     ElementMove.whirlwind => s.whirlwindHint,
     ElementMove.elastic => s.elasticHint,
     _ when widget.puzzle.id == '242' => s.zincHint,
     ElementMove.revolution => s.revolutionRule,
     _ when deal.board[action.path.last] == ElementTile.bell =>
       s.foundryBellHint,
-    _ when deal.puzzle.textKey == PuzzleTextKey.chariot176 =>
+    _ when deal.level.canals.isNotEmpty => s.canalRule,
+    _ when deal.puzzle.id == '192' =>
       deal.board.contains(ElementTile.mirror) ? s.mirrorHint : s.shieldHint,
     _
-        when widget.puzzle.id == '056' &&
+        when widget.puzzle.id == '169' &&
             deal.board.contains(ElementTile.shield) =>
       s.shieldHint,
-    _ when deal.puzzle.textKey == PuzzleTextKey.hermit206 =>
+    _ when deal.puzzle.id == '229' =>
       deal.moves == 0 ? s.cogwheelHint : s.cogwheelStrikeHint,
     _ when deal.board[action.path.first] == ElementTile.antimony =>
       s.antimonyHint,
@@ -1651,27 +1695,27 @@ class _ElementPageState extends State<ElementPage>
     _ when deal.board[action.path.last].stamped => s.elementStampedHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.archive051 =>
       deal.moves == 0 ? s.archiveMercuryHint : s.archiveMercuryTrace,
-    _ when widget.puzzle.id == '056' =>
+    _ when widget.puzzle.id == '169' =>
       deal.moves == 0 ? s.archiveIceRule : s.archiveIceCorner,
-    _ when widget.puzzle.id == '061' => s.archiveFiveRule,
+    _ when widget.puzzle.id == '043' => s.archiveFiveRule,
     _ when deal.puzzle.textKey == PuzzleTextKey.orchard076 =>
       s.orchardCopperHint,
-    _ when deal.puzzle.id == '081' && deal.level.vines.isNotEmpty =>
+    _ when deal.puzzle.id == '092' && deal.level.vines.isNotEmpty =>
       deal.moves == 0 ? s.orchardVineHint : s.orchardVineOpen,
-    _ when widget.puzzle.id == '081' =>
+    _ when widget.puzzle.id == '092' =>
       deal.level.roots.isNotEmpty
           ? s.orchardRootHint
           : deal.moves == 0
           ? s.orchardFenceHint
           : s.orchardFenceOpen,
-    _ when widget.puzzle.id == '086' => s.orchardSixRule,
+    _ when widget.puzzle.id == '067' => s.orchardSixRule,
     _ when deal.puzzle.textKey == PuzzleTextKey.foundry121 => s.foundryTinHint,
-    _ when widget.puzzle.id == '131' => s.foundryRiteHint,
+    _ when widget.puzzle.id == '135' => s.foundryRiteHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.bridge101 =>
       deal.moves == 0 ? s.bridgeFirstHit : s.bridgeSecondHit,
-    _ when widget.puzzle.id == '096' => s.orchardPressHint,
+    _ when widget.puzzle.id == '082' => s.orchardPressHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.lovers141 => s.loversSilverHint,
-    _ when widget.puzzle.id == "146" => s.justiceInkHint,
+    _ when widget.puzzle.id == "152" => s.justiceInkHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.chariot161 => s.chariotLeadHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.justice181 => s.justiceGoldHint,
     ElementMove.equalize => s.justiceEqualizeRule,
@@ -1688,9 +1732,9 @@ class _ElementPageState extends State<ElementPage>
       s.elementFirstSpark,
     ElementMove.trace when widget.puzzle.id == '004' => s.elementSlideHint,
     ElementMove.spark => s.elementSparkHint,
-    ElementMove.make when widget.puzzle.id == '023' => s.elementMakeFour,
-    ElementMove.tap when widget.puzzle.id == '023' => s.elementFour,
-    ElementMove.diamond when widget.puzzle.id == '021' => s.elementSaltDiamond,
+    ElementMove.make when widget.puzzle.id == '034' => s.elementMakeFour,
+    ElementMove.tap when widget.puzzle.id == '034' => s.elementFour,
+    ElementMove.diamond when widget.puzzle.id == '019' => s.elementSaltDiamond,
     ElementMove.tap
         when action.cells.any((i) => deal.board[i] == ElementTile.stone) =>
       s.elementStoneHint,
@@ -1919,7 +1963,8 @@ class _ElementPageState extends State<ElementPage>
     double inset = .15,
     Iterable<int> sideCards = const [],
   }) {
-    final xs = cells.map(deal.size.columnOf), ys = cells.map(deal.size.rowOf);
+    final xs = cells.map(deal.size.columnOf),
+        ys = cells.followedBy(sideCards).map(deal.size.rowOf);
     final columns = xs.followedBy(sideCards.map(deal.size.columnOf));
     final right = columns.reduce(math.max) + 1.0 - inset;
     final left = columns.reduce(math.min) + inset;
@@ -2227,29 +2272,45 @@ class _ElementPageState extends State<ElementPage>
 
   Widget _ironCell(int cell, List<ElementTile> tiles) {
     final label = deal.size.cellLabel(cell);
-    Widget section(double bend) => _ironSection(
-      context,
-      tiles,
-      cell,
-      deal.size,
-      key: ValueKey('iron-barrier-$label'),
-      bend: bend,
-    );
+    Widget section(double bend, [int lostLinks = 0, double remaining = 0]) =>
+        _ironSection(
+          context,
+          widget.artwork,
+          tiles,
+          cell,
+          deal.size,
+          key: ValueKey('iron-barrier-$label'),
+          bend: bend,
+          lostLinks: lostLinks,
+          remaining: remaining,
+        );
     final wave = firing?.resolutions[_wave];
-    if (_falling || wave == null || !wave.targets.contains(cell)) {
-      return section(0);
-    }
+    if (_falling || wave == null) return section(0);
+    final hit = wave.targets.contains(cell);
+    final breaks = wave.disappearing.contains(cell);
+    final lostLinks = breaks
+        ? 0
+        : connectionMask(
+            deal.size,
+            cell,
+            (i) => tiles[i].isIron && wave.disappearing.contains(i),
+          );
+    if (!hit && lostLinks == 0 && !breaks) return section(0);
+    final remaining = ReverseAnimation(
+      evaporation.drive(CurveTween(curve: const Interval(.36, .96))),
+    );
     final bending = AnimatedBuilder(
       animation: evaporation,
-      builder: (_, _) =>
-          section(const Interval(.1, .65).transform(evaporation.value)),
+      builder: (_, _) => section(
+        hit ? const Interval(.1, .65).transform(evaporation.value) : 0,
+        lostLinks,
+        remaining.value,
+      ),
     );
-    if (!wave.disappearing.contains(cell)) return bending;
+    if (!breaks) return bending;
     return FadeTransition(
       key: ValueKey('evaporate-$label'),
-      opacity: ReverseAnimation(
-        evaporation.drive(CurveTween(curve: const Interval(.36, .96))),
-      ),
+      opacity: remaining,
       child: bending,
     );
   }
@@ -2361,11 +2422,12 @@ class _ElementPageState extends State<ElementPage>
             path.length > 1 && path[path.length - 2] == cell ||
             deal.canExtendElastic([...path, cell]);
       }
-      if (tiles[cell] == ElementTile.bell || tiles[cell].isIron) {
+      if (deal.covered(cell) ||
+          tiles[cell] == ElementTile.bell ||
+          tiles[cell].isIron) {
         return path.isNotEmpty && path.last == cell ||
             path.length >= 2 && deal.inspect([...path, cell]) != null;
       }
-      if (deal.vines.contains(cell) || deal.stains.contains(cell)) return false;
       if (path.isNotEmpty && deal.fenced(path.last, cell)) return false;
       return (deal.isFlight(cell) &&
               path.isNotEmpty &&
@@ -2422,14 +2484,12 @@ class _ElementPageState extends State<ElementPage>
         }
       }
     }
-    final spread = held == null ? null : deal.previewSpread(held);
     final shuffle = held?.kind == ElementMove.renew
         ? {
             for (final i in held!.resolutions.first.targets)
               if (tiles[i] != ElementTile.burning) i,
           }
         : const <int>{};
-    final reactions = <int>{...?spread?.converted, ...?spread?.ironHits};
     final firstHitColor = held == null
         ? const Color(0x45F6CC61)
         : const Color(0x86E8B040);
@@ -2552,7 +2612,7 @@ class _ElementPageState extends State<ElementPage>
         ? deal.cardDestinations(path).toList()
         : const <int>[];
     final fourGuide =
-        guided?.kind == ElementMove.make && widget.puzzle.id == '023';
+        guided?.kind == ElementMove.make && widget.puzzle.id == '034';
     final arrowStart = aimed
         ? displayed!.path[displayed.path.length - 2]
         : path.lastOrNull;
@@ -2562,9 +2622,21 @@ class _ElementPageState extends State<ElementPage>
         currentRefill?.wallStrength[i] ?? deal.wallStrengthAt(i);
     ElementTile shapeAt(int i) =>
         tiles[i] == ElementTile.wild ? deal.inheritedTile(path, i) : tiles[i];
+    final stains = currentRefill?.stains ?? deal.stains;
     final vines = currentRefill?.vines ?? deal.vines;
-    Widget behindVine(int i, Widget card) => vines.contains(i)
-        ? Opacity(opacity: _OrchardVine.cardOpacity, child: card)
+    final flowers = firing != null && _wave > 0 && deal.flowers.isNotEmpty
+        ? deal.flowers.difference({
+            for (final wave in firing!.resolutions.take(_wave))
+              ...wave.vineHits,
+          })
+        : deal.flowers;
+    Widget behindCover(int i, Widget card) =>
+        (flowers.contains(i) ||
+            deal.knots.contains(i) ||
+            (deal.shutters.contains(i) && !deal.openShutters.contains(i)))
+        ? const SizedBox.shrink()
+        : vines.contains(i) || deal.openShutters.contains(i)
+        ? Opacity(opacity: _coveredOpacity, child: card)
         : card;
     final roots = currentRefill?.rooted ?? deal.rooted;
     final presses = currentRefill?.presses ?? deal.presses;
@@ -2577,7 +2649,6 @@ class _ElementPageState extends State<ElementPage>
         ? tiles[i].grown
         : null;
     final tradition = DeckTradition.of(context);
-    final warnings = deal.inkWarnings;
     String pieceName(int i) {
       if (deal.facing[i] case final side?) {
         return s.labelWithDetail(
@@ -2597,13 +2668,7 @@ class _ElementPageState extends State<ElementPage>
                 ][side],
         );
       }
-      if (deal.stains.contains(i)) return s.justiceInk;
-      if (warnings.containsValue(i)) {
-        return s.labelWithDetail(
-          elementName(s, tiles[i], tradition),
-          s.justiceWarning,
-        );
-      }
+      if (stains.contains(i)) return s.justiceInk;
       if (deal.level.triangles[i] case final direction?) {
         return direction < 0 ? s.elementSlideLeft : s.elementSlideRight;
       }
@@ -2692,7 +2757,27 @@ class _ElementPageState extends State<ElementPage>
     }
 
     String cellName(int i) {
+      if (stains.contains(i)) return s.justiceInk;
+      if (flowers.contains(i)) return s.boardFlower;
       var label = pieceName(i);
+      if (deal.shutters.contains(i)) {
+        return deal.openShutters.contains(i)
+            ? s.labelWithDetail(label, s.openShutter)
+            : s.boardShutter;
+      }
+      if (deal.level.canals.isNotEmpty) {
+        if (deal.canalGates.contains(i)) {
+          label = s.labelWithDetail(label, s.canalGate);
+        } else if (deal.hasWater(i)) {
+          label = s.labelWithDetail(label, s.canalWater);
+        }
+      }
+      if (deal.gilded.contains(i)) {
+        label = s.labelWithDetail(label, s.gildedCell);
+      }
+      if (deal.knots.contains(i)) {
+        return deal.looseKnots.contains(i) ? s.looseKnot : s.boardKnot;
+      }
       if (vines.contains(i)) return s.labelWithDetail(label, s.orchardVineHeld);
       if (deal.enclosedByFence(i)) {
         return s.labelWithDetail(label, s.orchardFenceHeld);
@@ -2862,8 +2947,11 @@ class _ElementPageState extends State<ElementPage>
           (at.dy / pitch).floor(),
         );
         if (cell == null ||
+            deal.shutters.contains(cell) ||
+            deal.knots.contains(cell) ||
+            deal.flowers.contains(cell) ||
             deal.vines.contains(cell) ||
-            deal.stains.contains(cell) ||
+            stains.contains(cell) ||
             deal.board[cell] == ElementTile.water && !deal.isAnimal(cell)) {
           return ignored('blocked');
         }
@@ -2979,6 +3067,12 @@ class _ElementPageState extends State<ElementPage>
                   ),
                 ),
               ),
+              if (deal.level.canals.isNotEmpty)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(painter: _CanalBed(deal, pitch)),
+                  ),
+                ),
               for (var i = 0; i < deal.board.length; i++)
                 Positioned(
                   left: pitch * size.columnOf(i),
@@ -2995,8 +3089,7 @@ class _ElementPageState extends State<ElementPage>
                         orderedCards.contains(i) ||
                             areaPreview.contains(i) ||
                             laterWaves.containsKey(i) ||
-                            shuffle.contains(i) ||
-                            reactions.contains(i)
+                            shuffle.contains(i)
                         ? true
                         : null,
                     value: held == null
@@ -3010,7 +3103,6 @@ class _ElementPageState extends State<ElementPage>
                             else if (firingWaves[i] case final waves?)
                               s.previewFires(waves.join(', ')),
                             if (shuffle.contains(i)) s.previewShuffle,
-                            if (reactions.contains(i)) s.previewReaction,
                           ].join('. '),
                     button: canVisit(i),
                     label: s.labelWithDetail(size.cellLabel(i), cellName(i)),
@@ -3059,20 +3151,24 @@ class _ElementPageState extends State<ElementPage>
                       child: deal.occupied(i)
                           ? const SizedBox.shrink()
                           : tiles[i] == ElementTile.bell
-                          ? _bellCell(i, bellMarks)
+                          ? behindCover(i, _bellCell(i, bellMarks))
                           : tiles[i] == ElementTile.stone
-                          ? _wallCell(i, tiles, wallStrengthAt(i))
+                          ? behindCover(
+                              i,
+                              _wallCell(i, tiles, wallStrengthAt(i)),
+                            )
                           : tiles[i].isIron
-                          ? _ironCell(i, tiles)
+                          ? behindCover(i, _ironCell(i, tiles))
                           : CustomPaint(
                               foregroundPainter: _OrchardFastening.forCell(
                                 i,
                                 roots,
                                 presses,
                               ),
-                              child: Padding(
-                                padding: EdgeInsets.all(pitch * .10),
-                                child: behindVine(
+                              child: _PieceInset(
+                                pitch: pitch,
+                                canal: deal.level.canalCells.contains(i),
+                                child: behindCover(
                                   i,
                                   firing != null
                                       ? _firingGlyph(
@@ -3189,7 +3285,7 @@ class _ElementPageState extends State<ElementPage>
                     ),
                   ),
                 ),
-              for (final i in {...laterWaves.keys, ...shuffle, ...reactions})
+              for (final i in {...laterWaves.keys, ...shuffle})
                 Positioned(
                   left: pitch * size.columnOf(i),
                   top: pitch * size.rowOf(i),
@@ -3202,7 +3298,6 @@ class _ElementPageState extends State<ElementPage>
                         laterHit:
                             laterWaves.containsKey(i) || shuffle.contains(i),
                         firingWaves: firingWaves[i] ?? const [],
-                        reaction: reactions.contains(i),
                       ),
                     ),
                   ),
@@ -3364,22 +3459,35 @@ class _ElementPageState extends State<ElementPage>
                       ),
                     ),
                   ),
-              if (deal.stains.isNotEmpty)
+              if (deal.level.hasMarks)
                 Positioned.fill(
-                  key: const ValueKey('board-ink'),
                   child: IgnorePointer(
-                    child: FlowingInk(
-                      InkPool(size, deal.stains, warnings),
+                    child: _BoardMarks(
+                      widget.artwork,
+                      deal,
                       pitch,
+                      _pollinators,
+                      flowers,
                     ),
                   ),
                 ),
-              if (vines.isNotEmpty)
+              if (stains.isNotEmpty)
+                Positioned.fill(
+                  key: const ValueKey('board-ink'),
+                  child: IgnorePointer(
+                    child: FlowingInk(InkPool(size, stains), pitch),
+                  ),
+                ),
+              if (deal.level.vines.isNotEmpty || vines.isNotEmpty)
                 Positioned.fill(
                   key: const ValueKey('board-vines'),
                   child: IgnorePointer(
-                    child: CustomPaint(
-                      painter: _OrchardVine(size, vines, pitch),
+                    child: ConnectedLayer(
+                      widget.artwork,
+                      Art.connectedVine,
+                      size,
+                      vines,
+                      pitch,
                     ),
                   ),
                 ),

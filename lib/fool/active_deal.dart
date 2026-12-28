@@ -19,7 +19,6 @@ class ActiveDeal {
   static const _previousBoardVersion = 29;
   static const _straightSquirrelVersion = 57;
   static const _currentBoardVersion = PuzzleCatalog.boardVersion;
-  static const _companionBoardVersion = _currentBoardVersion + 1;
 
   ActiveDeal(this.puzzle, this.save, {this.refillRandom, this.history})
     : _legacyPowerMoves = 0,
@@ -66,6 +65,10 @@ class ActiveDeal {
          legacySquirrel: _boardVersion < _straightSquirrelVersion,
          legacyConnectedSalt: _boardVersion < 49,
          legacyOpeningRules: _boardVersion < 74,
+         legacyAdjacency: _boardVersion < 80,
+         legacyObstacleHits: _boardVersion < 82,
+         legacyGoalSupply: _boardVersion < 86,
+         legacyRotation: _boardVersion < 88,
          legacyPowerMoves: legacyPowerMoves,
          legacyShapeMoves: legacyShapeMoves,
          legacySaltMoves: legacySaltMoves,
@@ -84,14 +87,12 @@ class ActiveDeal {
   bool _adaptiveTargets = true;
 
   void _startElements() {
+    _boardVersion = _currentBoardVersion;
     _adaptiveTargets = true;
     final random = refillRandom;
     final seed = random == null
         ? null
         : puzzle.elements.chooseRefillSeed(random);
-    _boardVersion = puzzle.elements.hasCompanion
-        ? _companionBoardVersion
-        : _currentBoardVersion;
     _legacyPowerMoves = 0;
     final pace = history?.paceFor(puzzle) ?? RefillPace.standard;
     elements = ElementDeal(
@@ -497,7 +498,7 @@ class ActiveDeal {
         ]
             when (seed == null || _validSeed(seed)) &&
                 version >= 1 &&
-                version <= _companionBoardVersion &&
+                version <= _currentBoardVersion &&
                 moves >= 0 &&
                 moves <= shapes &&
                 shapes <= salt &&
@@ -553,6 +554,15 @@ class ActiveDeal {
           version != 72 &&
           version != 74 &&
           version != 76 &&
+          version != 78 &&
+          version != 80 &&
+          version != 81 &&
+          version != 82 &&
+          version != 83 &&
+          version != 84 &&
+          version != 85 &&
+          version != 86 &&
+          version != 87 &&
           version != _currentBoardVersion &&
           !catalog.savedDealPuzzle(puzzle, version).elements.hasCompanion) {
         return null;

@@ -170,7 +170,7 @@ void main() {
   test('both slopes use the same hatch as a square', () async {
     final puzzle = PuzzleCatalog.parse(
       File('assets/puzzles/elements.json').readAsStringSync(),
-    ).puzzles.singleWhere((p) => p.id == '036');
+    ).puzzles.singleWhere((p) => p.id == '023');
     final pixels = await _pixels(puzzle);
     for (var x = 9; x < 91; x++) {
       final square = pixels(300 + x, 250);
@@ -189,7 +189,7 @@ void main() {
     () async {
       final puzzle = PuzzleCatalog.parse(
         File('assets/puzzles/elements.json').readAsStringSync(),
-      ).puzzles.singleWhere((p) => p.id == '036');
+      ).puzzles.singleWhere((p) => p.id == '023');
       final pixels = await _pixels(puzzle, devicePixelRatio: 2);
       const white = 0xFFFFFFFF;
       for (var i = 0; i < 8; i++) {

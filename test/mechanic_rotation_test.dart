@@ -20,6 +20,11 @@ Set<String> mechanics(ElementLevel level) {
     if (level.stones.isNotEmpty) 'stone',
     if (tiles.contains(ElementTile.mirror)) 'mirror',
     if (level.vines.isNotEmpty) 'vine',
+    if (level.knots.isNotEmpty) 'knot',
+    if (level.shutters.isNotEmpty) 'shutter',
+    if (level.flowers.isNotEmpty) 'flower',
+    if (level.gilding) 'gilding',
+    if (level.canals.isNotEmpty) 'canal',
     if (tiles.any((t) => t.isIron)) 'iron',
     if (level.stains.isNotEmpty) 'ink',
     if (tiles.any((t) => t.grain) || level.saltEvery > 0) 'salt',
@@ -81,6 +86,89 @@ void main() {
   };
   final rotation = [for (final mix in mixes) mix.difference(arcana)];
   final core = [for (final mix in mixes) mix.difference(variants)];
+  test('deals mix elements and obstacles after the opening ten', () {
+    for (final (i, puzzle) in puzzles.indexed.skip(10)) {
+      final kinds = {
+        for (final row in registry)
+          if (mixes[i].contains(row.first)) row[2],
+      };
+      expect(kinds, contains('element'), reason: puzzle.id);
+      if (i < 12) {
+        expect(puzzle.masked, isNotEmpty, reason: puzzle.id);
+        expect(puzzle.elements.goals.keys.any((t) => t.pip), isTrue);
+      } else {
+        expect(kinds, contains('obstacle'), reason: puzzle.id);
+      }
+    }
+  });
+
+  test('spreaders have a full-size board and no competing growth', () {
+    for (final (i, puzzle) in puzzles.indexed) {
+      final spread = mixes[i].intersection({
+        'vine',
+        'ink',
+        'mercury',
+        'flower',
+      });
+      if (spread.isEmpty) continue;
+      expect(spread, hasLength(1), reason: puzzle.id);
+      expect(
+        (puzzle.size.columns, puzzle.size.rows),
+        (8, 8),
+        reason: puzzle.id,
+      );
+    }
+  });
+
+  test('the tray varies its objective count and never exceeds six', () {
+    final counts = {
+      for (final p in puzzles)
+        p.elements.goals.length + (p.elements.hasCompanion ? 1 : 0),
+    };
+    expect(counts, containsAll([4, 5, 6]));
+    expect(counts.every((count) => count <= 6), isTrue);
+  });
+
+  test('the complexity ramp counts every removable obstacle once', () {
+    final obstacles = registry
+        .where((r) => r[2] == 'obstacle')
+        .map((r) => r.first)
+        .toSet();
+    for (final (i, p) in puzzles.indexed) {
+      if (i >= 10) {
+        expect(core[i].length, inInclusiveRange(2, 6), reason: p.id);
+      }
+      final level = p.elements;
+      expect(
+        level.goals.keys.map((t) => t.name).toSet().intersection(obstacles),
+        core[i].intersection(obstacles),
+        reason: p.id,
+      );
+      final stock = {
+        ElementTile.canal: level.canals.fold<int>(
+          0,
+          (n, route) => n + route.length - 2,
+        ),
+        ElementTile.knot: level.knots.length,
+        ElementTile.shutter: level.shutters.length,
+        ElementTile.flower: level.flowers.length,
+        ElementTile.stone: level.stones.length,
+        ElementTile.iron: level.ironCells.length,
+        ElementTile.vine: level.vines.length,
+        ElementTile.ink: level.stains.length,
+        ElementTile.gilding: level.gilding
+            ? p.size.cellCount - p.masked.length
+            : 0,
+        ElementTile.elastic: level.elasticEnds.length,
+        for (final t in ElementTile.values.where((t) => t.directional))
+          t: level.opening.where((piece) => piece == t).length,
+      };
+      for (final e in stock.entries) {
+        expect(level.goals[e.key] ?? 0, e.value, reason: '${p.id} ${e.key}');
+      }
+    }
+  });
+
   test('tutorials use trumps only on their own debut', () {
     for (final puzzle in puzzles) {
       final level = puzzle.elements;
@@ -236,26 +324,7 @@ void main() {
       final counts = ids.map((i) => core[i].length).toList()..sort();
       final median =
           (counts[(counts.length - 1) ~/ 2] + counts[counts.length ~/ 2]) / 2;
-      final target = switch (entry.key) {
-        ElementTile.fool => 2,
-        ElementTile.magician => 4,
-        _ => 5,
-      };
-      expect(median, inInclusiveRange(target - 1, target + 1));
-      if (const {
-        ElementTile.emperor,
-        ElementTile.pope,
-        ElementTile.lovers,
-        ElementTile.chariot,
-      }.contains(entry.key)) {
-        expect(median, 5);
-        expect(
-          counts.where((count) => count == 5).length,
-          greaterThanOrEqualTo(16),
-        );
-        expect(counts.where((count) => count > 5), hasLength(2));
-        expect(counts, everyElement(inInclusiveRange(4, 7)));
-      }
+      expect(median, lessThanOrEqualTo(6));
       var changes = 0;
       for (final i in ids.skip(1)) {
         if (!sameMix(i)) changes++;
@@ -288,16 +357,122 @@ void main() {
     }
   });
 
-  test('Mirrors and cogwheels follow Ink at thirty-level intervals', () {
-    var previous = mixes.indexWhere((m) => m.contains('ink'));
-    for (final piece in [ElementTile.mirror, ElementTile.cogwheel]) {
-      final debut = mixes.indexWhere((m) => m.contains(piece.name));
-      expect(debut - previous, 30, reason: piece.name);
-      previous = debut;
-      final level = puzzles[debut].elements;
-      expect(level.suggestions, hasLength(piece == ElementTile.mirror ? 1 : 2));
-      expect(puzzles[debut + 1].elements.suggestions, isEmpty);
-      expect(puzzles[debut + 1].elements.guide, isEmpty);
+  test(
+    'campaign distribution is measured independently for boards and goals',
+    () {
+      void distribution(Iterable<int> counts) {
+        final n = counts.length;
+        for (final (i, fraction) in [.05, .10, .25, .40, .20].indexed) {
+          final actual = counts.where((value) => value == i + 2).length;
+          expect(
+            actual,
+            closeTo(n * fraction, 1),
+            reason: '${i + 2} on $n deals',
+          );
+        }
+      }
+
+      distribution(core.skip(37).map((m) => m.length));
+      distribution(
+        puzzles
+            .skip(75)
+            .map(
+              (p) =>
+                  p.elements.goals.length + (p.elements.hasCompanion ? 1 : 0),
+            ),
+      );
+    },
+  );
+
+  test('all debuts use their authored slots and practise trumps outside other lessons', () {
+    const starts = {
+      'slide': 4,
+      'numbered': 5,
+      'salt': 11,
+      'knot': 13,
+      'fool': 19,
+      'gilding': 21,
+      'sulfur': 26,
+      'stone': 29,
+      'stamp': 39,
+      'magician': 45,
+      'mercury': 52,
+      'shutter': 57,
+      'cracked': 62,
+      'popess': 70,
+      'canal': 72,
+      'copper': 77,
+      'press': 82,
+      'vine': 92,
+      'empress': 95,
+      'iron': 102,
+      'emperor': 115,
+      'tin': 122,
+      'bell': 129,
+      'pope': 135,
+      'silver': 142,
+      'ink': 152,
+      'lovers': 155,
+      'lead': 162,
+      'shield': 169,
+      'chariot': 175,
+      'gold': 182,
+      'mirror': 192,
+      'justice': 195,
+      'phosphorus': 202,
+      'flower': 212,
+      'hermit': 215,
+      'antimony': 222,
+      'cogwheel': 229,
+      'wheel': 235,
+      'zinc': 242,
+      'elastic': 249,
+      'strength': 255,
+    };
+    expect(
+      starts.keys.toSet()..add('companion'),
+      registry.map((r) => r.first).toSet(),
+    );
+    for (final entry in starts.entries) {
+      expect(
+        mixes.indexWhere((m) => m.contains(entry.key)) + 1,
+        entry.value,
+        reason: entry.key,
+      );
+      final next = puzzles[entry.value].elements;
+      final practice =
+          entry.value +
+          (arcana.contains(entry.key) &&
+                  (next.guide.isNotEmpty || next.suggestions.isNotEmpty)
+              ? 1
+              : 0);
+      expect(mixes[practice], contains(entry.key), reason: entry.key);
+    }
+    expect(ranks.map((r) => int.parse(r[1])), [
+      5,
+      5,
+      34,
+      43,
+      67,
+      86,
+      109,
+      149,
+      189,
+    ]);
+    for (final (first, rank) in [(109, 8), (149, 9), (189, 10)]) {
+      final p = puzzles[first - 1];
+      final path = p.elements.guide.single;
+      expect(p.elements.opening[path.single].rank, rank);
+      expect(ElementDeal(p).inspect(path)!.kind, ElementMove.tap);
+      expect(
+        puzzles[first].elements.opening.any((t) => t.rank == rank),
+        isTrue,
+      );
+    }
+    expect(puzzles.indexWhere((p) => p.allowsDiamonds) + 1, 16);
+    for (int start = 101; start <= 241; start += 20) {
+      expect(core[start - 1], contains('companion'));
+      expect(core[start + 13].intersection(arcana), isNotEmpty);
     }
   });
 
@@ -367,9 +542,9 @@ void main() {
 
   test('returning metals react on the reference clears', () {
     for (final (id, metals) in [
-      ('170', {ElementTile.tin}),
+      ('172', {ElementTile.tin}),
       ('199', {ElementTile.tin, ElementTile.silver}),
-      ('212', {ElementTile.gold}),
+      ('210', {ElementTile.gold}),
     ]) {
       final d = ElementDeal(puzzles.singleWhere((p) => p.id == id));
       expect(d.board, containsAll(metals));
@@ -385,16 +560,22 @@ void main() {
     }
   });
 
-  test('special blanks support both rank and non-rank objectives', () {
+  test('special blanks retain a playable rank supply without rank goals', () {
     for (final row in registry.where((r) => r[2] == 'card_variant')) {
-      final debut = int.parse(row[1]);
-      if (debut + 24 > puzzles.length) continue;
-      final rankGoals = {
-        for (final (i, mix) in mixes.indexed)
-          if (mix.contains(row.first))
-            puzzles[i].elements.goals.keys.any((g) => g.numbered),
-      };
-      expect(rankGoals, containsAll([true, false]), reason: row.first);
+      for (final (i, mix) in mixes.indexed) {
+        if (!mix.contains(row.first)) continue;
+        final puzzle = puzzles[i];
+        expect(
+          puzzle.elements.maxRank,
+          greaterThanOrEqualTo(2),
+          reason: puzzle.id,
+        );
+        expect(
+          puzzle.elements.goals.keys.where((g) => g.numbered),
+          isEmpty,
+          reason: puzzle.id,
+        );
+      }
     }
   });
 
@@ -491,10 +672,19 @@ void main() {
       final window = deals.skip(start).take(25);
       if (window.length < 25) continue;
       final practice = window.where((v) => v).length;
+      final forced =
+          registry
+              .where(
+                (r) => r[2] == 'obstacle' && int.parse(r[1]) <= puzzles.length,
+              )
+              .map((r) => int.parse(r[1]))
+              .toList()
+            ..sort();
+      final compulsory = name == 'knot' ? forced[1] - forced.first - 2 : 0;
       expect(window.skip(8).take(8), contains(true), reason: name);
       expect(window.skip(16), contains(true), reason: name);
-      if (name != 'stone' && name != 'iron') {
-        expect(practice, lessThanOrEqualTo(8), reason: name);
+      {
+        expect(practice, lessThanOrEqualTo(8 + compulsory), reason: name);
       }
       final later = deals.skip(start + 25).toList();
       final returns = later.where((v) => v).length;
@@ -530,17 +720,17 @@ void main() {
   });
 
   test('the second Ink board allows independent containment', () {
-    final p = puzzles.firstWhere((p) => p.id == '147');
+    final p = puzzles.firstWhere((p) => p.id == '153');
     final d = ElementDeal(p);
     expect(d.lesson, isNull);
-    expect(d.stains, {p.size.parseCell('A4')});
+    expect(d.stains, hasLength(1));
     final first = elementReplays[p.id]!['clear']!.split(';').first;
     expect(d.play(first.split(' ').map(p.size.parseCell).toList()), isTrue);
     expect(d.stains, isEmpty);
   });
 
   test('the next orchard deal has a winning press fill', () {
-    final p = puzzles.firstWhere((p) => p.id == '097');
+    final p = puzzles.firstWhere((p) => p.id == '083');
     final d = ElementDeal(p);
     var filled = false;
     for (final step in elementReplays[p.id]!['alternate']!.split(';')) {

@@ -245,11 +245,11 @@ void main() {
   testWidgets('board shape changes the fit in a square window', (tester) async {
     _prepareView(tester);
     for (final (id, window, split) in [
-      ('090', const Size(818, 818), false),
+      ('006', const Size(818, 818), false),
       ('042', const Size(818, 818), true),
       ('005', const Size(600, 600), false),
       ('140', const Size(1366, 600), true),
-      ('019', const Size(1024, 1366), false),
+      ('020', const Size(1024, 1366), false),
       ('002', const Size(1366, 1024), true),
     ]) {
       tester.view.physicalSize = window;

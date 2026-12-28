@@ -250,8 +250,9 @@ class TrialDeal extends ElementDeal {
   }
 
   void run(BlindPlayer player, {void Function(View)? onView}) {
+    var showSuggestions = true;
     while (!finished) {
-      final view = visible(this);
+      final view = visible(this, null, const {}, showSuggestions);
       onView?.call(view);
       final options = opportunities(view);
       final rejected = <List<int>>[];
@@ -277,6 +278,12 @@ class TrialDeal extends ElementDeal {
           rejected.add(path);
           continue;
         }
+        final hint = view.hint;
+        showSuggestions =
+            showSuggestions &&
+            hint != null &&
+            hint.length == path.length &&
+            path.indexed.every((e) => hint[e.$1] == e.$2);
         final left = remaining(this);
         player.observe(left);
         if (view.hint == null) {

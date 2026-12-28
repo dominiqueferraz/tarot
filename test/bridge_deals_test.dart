@@ -37,7 +37,7 @@ void main() {
       if (number < 102) {
         expect(level.ironCells, isEmpty, reason: puzzle.id);
       }
-      if (number < 111) {
+      if (number < 115) {
         expect(
           level.opening,
           isNot(contains(ElementTile.emperor)),
@@ -59,16 +59,16 @@ void main() {
       final mask =
           '${puzzle.size.rows}x${puzzle.size.columns}:${puzzle.masked.toList()..sort()}';
       expect(masks.add(mask), isTrue, reason: puzzle.id);
-      expect(puzzle.awardsEmperor, number == 111);
+      expect(puzzle.awardsEmperor, number == 115);
     }
     expect(masks.length, 20);
   });
 
-  test('111 can call Order immediately, delay it, or clear without it', () {
-    final puzzle = levels[110];
+  test('116 can call Order immediately, delay it, or clear without it', () {
+    final puzzle = levels[115];
     List<int> firings(String key) {
       final deal = ElementDeal(puzzle), turns = <int>[];
-      for (final step in bridgeReplays['111']![key]!.split(';')) {
+      for (final step in bridgeReplays['116']![key]!.split(';')) {
         final path = step.split(' ').map(puzzle.size.parseCell).toList();
         if (deal.inspect(path)!.kind == ElementMove.order) {
           turns.add(deal.moves + 1);
@@ -80,7 +80,7 @@ void main() {
     }
 
     expect(firings('withEmperor').first, 1);
-    expect(firings('otherFiring').first, greaterThan(1));
+    expect(firings('goalFirst').first, greaterThan(1));
     expect(firings('withoutEmperor'), isEmpty);
   });
 }

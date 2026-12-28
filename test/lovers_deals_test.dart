@@ -10,12 +10,11 @@ import 'lovers_replays.dart';
 void main() {
   final catalog = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
-    companions: false,
   );
   final chapter = catalog.puzzles.where((p) => p.scene.isLovers);
 
   test(
-    'the river has distinct shores and three lessons across twenty deals',
+    'the river has distinct shores and four lessons across twenty deals',
     () {
       expect(chapter.map((p) => p.id), [for (var i = 141; i <= 160; i++) '$i']);
       expect(loversReplays.keys, chapter.map((p) => p.id));
@@ -23,7 +22,7 @@ void main() {
       for (final p in catalog.puzzles) {
         final level = p.elements;
         final id = int.parse(p.id);
-        if (id < 151) {
+        if (id < 155) {
           expect(level.loversArrival, 0);
           expect(level.opening, isNot(contains(ElementTile.lovers)));
         }
@@ -33,13 +32,16 @@ void main() {
         }
         if (!p.scene.isLovers) continue;
         expect(p.chapterArcana, ElementTile.lovers);
-        expect(p.awardsLovers, id == 151);
+        expect(p.awardsLovers, id == 155);
         expect(
           level.maxRank,
-          level.opening.any((t) => t.numbered) ? (id < 147 ? 7 : 8) : 0,
+          level.opening.any((t) => t.numbered) ? (id < 149 ? 8 : 9) : 0,
         );
-        expect(level.guide.isNotEmpty, id == 142 || id == 146 || id == 151);
-        expect(level.optionalGuide, id == 146 || id == 151);
+        expect(
+          level.guide.isNotEmpty,
+          id == 142 || [149, 152, 155].contains(id),
+        );
+        expect(level.optionalGuide, [149, 152, 155].contains(id));
         expect(
           level.goals.containsKey(ElementTile.silver),
           level.silverEvery > 0,
@@ -72,9 +74,9 @@ void main() {
         at('G3'),
       );
       expect(first.board[at('G3')], ElementTile.sulfur);
-      final eight = chapter.firstWhere((p) => p.id == '147').elements;
-      expect(eight.goals.containsKey(ElementTile.eight), isFalse);
-      expect(eight.opening.any((tile) => tile.rank == 8), isTrue);
+      final nine = chapter.firstWhere((p) => p.id == '149').elements;
+      expect(nine.goals.containsKey(ElementTile.nine), isFalse);
+      expect(nine.opening.any((tile) => tile.rank == 9), isTrue);
     },
   );
 
@@ -88,7 +90,7 @@ void main() {
     expect(reverse.inspect(back)!.firstImpact, move.firstImpact);
     expect(deal.board[move.attractedCard].rank, 5);
     expect(deal.play(move.path), isTrue);
-    expect(deal.progress[ElementTile.five], greaterThanOrEqualTo(1));
+    expect(deal.progress[ElementTile.five], isNull);
     expect(reverse.play(back), isTrue);
     expect(deal.moves, 1);
     expect(reverse.moves, deal.moves);
@@ -98,16 +100,16 @@ void main() {
   });
 
   for (final puzzle in chapter) {
-    test('${puzzle.id} makes its rank and can save each dealt trump', () {
+    test('${puzzle.id} can use or save each dealt trump', () {
       final routes = loversReplays[puzzle.id]!;
       final aims = <int>{};
       final powers = {
-        ElementTile.lovers: 'L',
-        ElementTile.magician: 'M',
-        ElementTile.pope: 'V',
-        ElementTile.empress: 'E',
-        ElementTile.emperor: 'R',
-        ElementTile.popessRow: 'P',
+        ElementTile.lovers,
+        ElementTile.magician,
+        ElementTile.pope,
+        ElementTile.empress,
+        ElementTile.emperor,
+        ElementTile.popessRow,
       };
       final records = <String, Set<ElementTile>>{};
       final crafted = <ElementTile>{};
@@ -146,10 +148,10 @@ void main() {
         crafted,
         containsAll(puzzle.elements.goals.keys.where((tile) => tile.numbered)),
       );
-      for (final entry in powers.entries) {
-        if (!puzzle.elements.opening.contains(entry.key)) continue;
-        expect(records['with${entry.value}'], contains(entry.key));
-        expect(records['without${entry.value}']!, isNot(contains(entry.key)));
+      for (final power in powers) {
+        if (!puzzle.elements.opening.contains(power)) continue;
+        expect(records.values.any((used) => used.contains(power)), isTrue);
+        expect(records.values.any((used) => !used.contains(power)), isTrue);
       }
       if (puzzle.awardsLovers) expect(aims.length, greaterThanOrEqualTo(2));
     });

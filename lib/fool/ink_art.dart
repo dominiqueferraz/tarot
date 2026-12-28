@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:flutter/foundation.dart' show mapEquals, setEquals;
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/widgets.dart' hide Gradient;
 
 import '../design_tokens.dart';
@@ -72,30 +72,11 @@ void _wash(Canvas canvas, int variant) {
 }
 
 class InkPool {
-  InkPool(this.grid, Set<int> cells, Map<int, int> warnings)
-    : stains = Set.unmodifiable(cells) {
-    for (final entry in warnings.entries) {
-      final seen = {entry.key};
-      final pending = [entry.key];
-      for (var i = 0; i < pending.length; i++) {
-        final cell = pending[i];
-        final adjacent = grid.neighbours(cell);
-        if (adjacent.contains(entry.value)) {
-          fronts[entry.value] = cell;
-          break;
-        }
-        pending.addAll(adjacent.where(stains.contains).where(seen.add));
-      }
-    }
-  }
+  InkPool(this.grid, Set<int> cells) : stains = Set.unmodifiable(cells);
   final BoardSize grid;
   final Set<int> stains;
-  final fronts = <int, int>{};
-
   bool matches(InkPool other) =>
-      grid == other.grid &&
-      setEquals(stains, other.stains) &&
-      mapEquals(fronts, other.fronts);
+      grid == other.grid && setEquals(stains, other.stains);
 }
 
 class FlowingInk extends StatefulWidget {
@@ -186,13 +167,7 @@ class InkPoolPainter extends CustomPainter {
         if (next <= cell || !pool.stains.contains(next)) continue;
         final target = fresh(cell) ? cell : next;
         final source = target == cell ? next : cell;
-        final fromFront = old?.fronts[target] == source;
-        final travel = phase(0, .48 + (target % 4) * .04);
-        final reach = !fresh(target)
-            ? 1.0
-            : fromFront
-            ? .65 + .35 * travel
-            : phase(.36, .87);
+        final reach = fresh(target) ? phase(0, .4) : 1.0;
         if (reach > 0) {
           _flow(
             canvas,
@@ -227,24 +202,13 @@ class InkPoolPainter extends CustomPainter {
         }
       }
     }
-    for (final entry in pool.fronts.entries) {
-      final start = center(entry.value);
-      final end = center(entry.key);
-      final progress = old?.fronts[entry.key] == entry.value || old == null
-          ? 1.0
-          : phase(fresh(entry.value) ? .54 : .18, 1);
-      final seed =
-          math.min<int>(entry.key, entry.value) * 37 +
-          math.max<int>(entry.key, entry.value);
-      if (progress > 0) {
-        _flow(canvas, start, end, .65 * progress, 0, seed);
-      }
-    }
     for (final i in pool.stains) {
       final scale = arrival(i);
       if (scale == 0) continue;
       final c = center(i);
-      final source = old?.fronts[i];
+      final source = old == null
+          ? null
+          : grid.neighbours(i).where(old.stains.contains).firstOrNull;
       final root = source == null
           ? c
           : Offset.lerp(c, center(source), .22 * (1 - scale))!;

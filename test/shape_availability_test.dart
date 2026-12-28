@@ -49,7 +49,7 @@ void main() {
       isEmpty,
     );
     expect(deal.play(path('C2 B2 B3')), isTrue);
-    expect(deal.inspect(path('A1 B1 B4 A4 A1'))?.kind, ElementMove.rectangle);
+    expect(deal.inspect(path('C1 D1 D6 C6 C1'))?.kind, ElementMove.rectangle);
   });
 
   test('010 can now supply a winning Wands square after the third move', () {
@@ -134,7 +134,7 @@ void main() {
   test('rescue and recovery accept the same one in twenty diamond rolls', () {
     final base = catalog.puzzles[17];
     final puzzle = base.withTargets(base.limit, {ElementTile.sword: 20});
-    final tips = 'D2 E3 D4 C3'.split(' ').map(puzzle.size.parseCell).toList();
+    final tips = 'F2 G3 F4 E3'.split(' ').map(puzzle.size.parseCell).toList();
     for (final turn in [1, 2, 3]) {
       var completed = 0;
       for (var bucket = 0; bucket < 20; bucket++) {

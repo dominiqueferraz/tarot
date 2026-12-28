@@ -11,9 +11,8 @@ import 'chariot_replays.dart';
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final catalog = PuzzleCatalog.parse(source);
-  final ordinary = PuzzleCatalog.parse(source, companions: false);
   ElementDeal open(int level) => ElementDeal(catalog.puzzles[level - 1]);
-  test('the harbour road has distinct layouts and three teaching deals', () {
+  test('the harbour road has distinct layouts and two teaching deals', () {
     final road = catalog.puzzles.where((p) => p.scene.isChariot);
     expect(road.map((p) => p.id), chariotReplays.keys);
     final shapes = <String>{};
@@ -26,15 +25,12 @@ void main() {
         reason: p.id,
       );
       expect(p.chapterArcana, ElementTile.chariot);
-      expect(level.guide.isNotEmpty, [162, 166, 171].contains(n));
-      expect(level.optionalGuide, n == 166 || n == 171);
-      expect(p.awardsChariot, n == 171);
-      expect(
-        level.maxRank,
-        level.opening.any((t) => t.numbered) ? (n < 166 ? 8 : 9) : 0,
-      );
+      expect(level.guide.isNotEmpty, [162, 175].contains(n));
+      expect(level.optionalGuide, n == 175);
+      expect(p.awardsChariot, n == 175);
+      expect(level.maxRank, level.opening.any((t) => t.numbered) ? (9) : 0);
       expect(level.goals[ElementTile.lead], level.hasLead ? 3 : null);
-      if (n < 171) expect(level.opening, isNot(contains(ElementTile.chariot)));
+      if (n < 175) expect(level.opening, isNot(contains(ElementTile.chariot)));
     }
   });
   for (final id in chariotReplays.keys.where(
@@ -42,12 +38,11 @@ void main() {
   )) {
     test('$id can spend or save Advance', () {
       for (final use in [true, false]) {
-        final deal = id == '178'
-            ? open(178)
-            : ElementDeal(ordinary.puzzles[int.parse(id) - 1]);
-        final route = id == '178'
-            ? foalReplays[id]![use ? 1 : 0]
-            : chariotReplays[id]![use ? 'used' : 'saved']!;
+        final deal = open(int.parse(id));
+        final routes = chariotReplays[id]!;
+        final route = use
+            ? routes['withT'] ?? routes['used']!
+            : routes['withoutT'] ?? routes['saved']!;
         var fired = false;
         for (final step in route.split(';')) {
           final path = step.split(' ').map(deal.size.parseCell).toList();
@@ -67,7 +62,7 @@ void main() {
     expect(() => PuzzleCatalog.parse(jsonEncode(data)), throwsFormatException);
   });
   test('Advance moves every ingot once even across the trump column', () {
-    final deal = open(171);
+    final deal = open(175)..knots.clear();
     final start = deal.board.indexOf(ElementTile.chariot);
     final ingots = <int>[];
     for (final (i, t) in deal.board.indexed) {
@@ -89,7 +84,7 @@ void main() {
   test(
     'Advance collects exiting ingots and hits elements in the same move',
     () {
-      final deal = open(171);
+      final deal = open(175)..knots.clear();
       final start = deal.board.indexOf(ElementTile.chariot);
       for (final i
           in deal.board.indexed

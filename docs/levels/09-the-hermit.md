@@ -1,6 +1,35 @@
 # IX · The Hermit · 201–220
 
-The traveller follows the lighthouse keeper up the cliff to relight the beacon for a boat caught offshore. [Schedule](../campaign.md#playable-hermit-schedule) · [Phosphorus, Fragile Wings and Solitude](../mechanics.md#playable-lighthouse) · [Directional obstacles](../mechanics.md#directional-obstacles)
+## Playable deals · version 88
+
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+
+| Deal | Tier | Moves | Objectives | Reference opening |
+|---|---|---:|---|---|
+| 201 | Hard | 19 | moth, 3 lead, 36 wand, 1 stone, 1 mercury | `B3 C3 D3 E3 F3 G3 G4 G5;G2` |
+| 202 | Normal | 28 | 5 phosphorus, 10 sulfur, 24 cup, 2 stone, 1 shield | `F1 H3 F5 D3 F1;C4` |
+| 203 | Normal | 27 | 9 sulfur, 30 sword, 2 iron, 1 shield, 17 wand | `F1;F3 G3 G5 F5 F3` |
+| 204 | Normal | 28 | 6 phosphorus, 5 tin, 50 cup, 1 shield | `D5;F2 E2 D2 D3 D4` |
+| 205 | Normal | 24 | 39 wand, 2 vine, 7 canal squares | `A1 C1 C4 A4 A1;D7` |
+| 206 | Normal | 24 | 1 shutter, 74 coin, 13 silver, 10 tin | `B1 E1 E7 B7 B1;E3` |
+| 207 | Hard | 20 | 5 phosphorus, 1 mirror | `F5 F4 E4 E3;B2 C3 B4 A3 B2` |
+| 208 | Normal | 36 | moth, 3 phosphorus, 37 coin, 1 shield, 2 vine, 19 cup | `E6 E5 E4;C5 C4 D4` |
+| 209 | Normal | 27 | 5 salt, 4 copperOre, 3 phosphorus, 2 stone, 1 vine, 10 wand | `C2 C3 D3;D3 D4 E4 F4 F5` |
+| 210 | Normal | 27 | 37 wand, 1 mirror, 3 nugget, 17 sword | `D2;B3 E3 E7 B7 B3` |
+| 211 | Normal | 35 | 5 phosphorus, 7 sulfur, 3 bell, 1 shield, 10 wand, 10 coin | `B3;D2 F2 F6 D6 D2` |
+| 212 | Normal | 26 | 7 salt, 3 copperOre, 1 flower, 10 wand | `C5;D5` |
+| 213 | Hard | 16 | 3 sulfur, 3 salt, 13 coin, 1 shield, 1 flower | `E3 G5 E7 C5 E3;G4 F4 F5 E5 D5` |
+| 214 | Normal | 30 | moth, 3 phosphorus, 7 copperOre, 18 cup, 1 stone, 1 ink | `G4 G3 F3;B3 B4 C4 D4 E4` |
+| 215 | Normal | 33 | 3 phosphorus, 14 sulfur, 1 shield, 1 mercury, 29 cup | `E4;D6 D7 C7 C6` |
+| 216 | Normal | 24 | 3 lead, 9 silver, 38 sword, 1 mirror | `G5 F5 E5;D1 D2 E2` |
+| 217 | Normal | 25 | 3 lead, 10 sulfur, 36 coin, 1 flower | `C4;B5 F5 F8 B8 B5` |
+| 218 | Normal | 31 | moth, 35 cup, 39 sword, 2 vine | `D4;D7` |
+| 219 | Normal | 28 | 44 sword, 1 iron, 2 vine, 23 wand, 10 canal squares | `B1 F1 F6 B6 B1;C3` |
+| 220 | Normal | 34 | 6 salt, 3 phosphorus, 3 bell, 1 ink, 13 wand | `C6 C5 D5;C4 C3 B3` |
+
+## Earlier design and playtests
+
+The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 
 ## Authored deals
 
@@ -12,21 +41,21 @@ Each [deal](../../assets/puzzles/elements.json) draws all four suits. The [mecha
 | 202 · The Empty Quay. Find a spark in the dark. | Phosphorus debut | Phosphorus, Sulfur, Cups | — | Trace C4–F4 to change each form and collect the black crystal. The Cups diamond from F1 collects three crystals in a cascade. |
 | 203 · The Night Watch. Wake the watch. | Practice | Sulfur, Swords | Chariot | Break the Shield at E1 with F1. The F3–G3–G5–F5–F3 rectangle then scores eleven Swords. |
 | 204 · The Signal. Send a flash across the bay. | Combination | Phosphorus, Tin, Cups | Empress | Fire D5 for three Cups and one Phosphorus. Fill the blank at D4 from F2 through E2, D2 and D3. |
-| 205 · No Answer. Search the horizon. | Hard | Fives, Wands | Emperor, Magician | Close A1–C1–C4–A4–A1. The Fives fire across the board and cut both vines on row seven. |
+| 205 · No Answer. Search the horizon. | Hard | Fives, Wands | Emperor, Magician | Close A1–C1–C4–A4–A1 to free one card. Spend Order at D7 to release the other. |
 | 206 · The Cliff Path. Clear the fallen stones. | Cogwheel debut | Lead, Coins | — | Trace B2–C2 to turn the opening at D4 towards the Two at E4. Tap the Two on the next turn. The B2–E2–E7–B7 rectangle offers a different start. |
 | 207 · Sea Spray. Wipe the salt from the lens. | Practice | Salt, Copper, Phosphorus | Popess, Magician | Sweep from A4 while the opening at D4 faces left. Then trace C2–B2 for two Salt and two Copper. Starting with the Magician at G4 leaves the cogwheel for another turn. |
-| 208 · The Turn. Light the bend in the path. | Moth | Moth, Phosphorus, Coins | Popess | Sweep from G4 to break the Shield at A4. A branch grows before the moth crosses row five and frees B6. |
-| 209 · The Cave. Look for a dry passage. | Combination | Phosphorus, Sulfur, Bell | Popess | Sweep row 3 with the Popess at B3. Ring E4 with F3–F4 or enclose it from D2 to F6. Watch the Phosphorus beside the falling cards. |
+| 208 · The Turn. Light the bend in the path. | Moth | Moth, Phosphorus, Coins | Popess | Sweep from G4, then close D1–F3–D5–B3–D1 to release all three trapped cards. |
+| 209 · The Cave. Look for a dry passage. | Combination | Phosphorus, Sulfur, Bell | Popess | Sweep row 3 from B3. Enclose the Bell with D2–F2–F6–D6–D2 for another hit. |
 | 210 · The Silver Thread. Follow the gleam uphill. | Hard | Lead, Silver, Swords | Magician | The Ten at E3 breaks the cogwheel above it, collects two Silver and delivers one ingot. Using the Magician first turns the opening away from the Ten. |
 | 211 · The Hermit. Meet the lighthouse keeper. | Solitude debut | Phosphorus, Sulfur, Swords | Hermit | Tap E4 for seven isolated Swords or take the adjacent pair at E3–E2 and keep the lantern for the next fall. |
 | 212 · The Spare Key. Open the iron gate. | Practice | Copper, Wands | Hermit | Fire D2 to break the Shield at C2 and split Gold. Trace B6–C6–D6 to break the Mirror on the next move. |
 | 213 · The Oil Store. Fill the oil cans. | Reprise | Sulfur, Salt, Coins | Chariot | Fire B2 to break the Shield at B3 and collect Salt. B5–B6 scores two Coins after the fall. |
-| 214 · The Sea Chart. Find the missing boat’s route. | Moth | Moth, Phosphorus, Copper, Cups | — | B3–B4–C4–D4 threads the gap between A3 and C3 and frees both sides. |
-| 215 · The Lamp Room. Pack a spare wick. | Combination | Salt, Copper, Phosphorus | — | Trace D6–D7 to free E6. The branch on G5 spreads if the next move stays under the crystals. |
+| 214 · The Sea Chart. Find the missing boat’s route. | Moth | Moth, Phosphorus, Copper, Cups | — | Wash the stain with G4–G3–G2–F2, then trace B3–B4–C4–D4–E4. |
+| 215 · The Lamp Room. Pack a spare wick. | Combination | Salt, Copper, Phosphorus | — | Ignite E4–F4–F5, then trace D7–D6. Neither move cuts a branch. |
 | 216 · A Hundred Steps. Polish the reflectors. | Extra Hard | Salt, Copper, Sixes | Justice | Start with E2–D2 to prepare the stamped blank. Firing the Six at D3 instead scores two Sixes and one Salt, leaving the final rank to build. |
 | 217 · The Clockwork. Wind the turning gear. | Combination | Lead, Sulfur, Coins | Pope, Magician | The Ten at C4 brings in four Coins and three Sulfur. Transmute first to prepare a second sweep across the delivery lanes. |
 | 218 · A Narrow Window. Let the moth in. | Moth | Moth, Cups, Swords | Fool, Justice | Fire the Ten at D4 to clear A5 and C6 before flying the moth through the opening. |
-| 219 · One Last Door. Free the rusty latch. | Twist | Fours, Swords | Magician, Empress | Close B1–F1–F6–B6–B1 to free F7. The vine at A5 can be cut on the next stroke. |
+| 219 · One Last Door. Free the rusty latch. | Twist | Fours, Swords | Magician, Empress | Start with the rectangle from B1 to F6. Firing E4 lets a fourth branch grow. |
 | 220 · The Lighthouse. Guide the boat home. | Encounter | Salt, Phosphorus, Bell | Hermit | Use Solitude at E4 before tracing C6–D6–D5, or save it and approach the Bell around the Ink. |
 
 ## Replay checks

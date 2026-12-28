@@ -10,7 +10,7 @@ import 'foundry_replays.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
-  final catalog = PuzzleCatalog.parse(source, companions: false);
+  final catalog = PuzzleCatalog.parse(source);
   final puzzles = catalog.puzzles;
   ElementDeal board(Map<String, String> layout, {int maxRank = 7}) {
     final data = jsonDecode(source);
@@ -41,16 +41,21 @@ void main() {
     return ElementDeal(PuzzleCatalog.parse(jsonEncode(data)).puzzles.single);
   }
 
-  test('127 frees a covered Coin with a diamond', () {
+  test('127 clears the Vine over Tin only on the final cascade hit', () {
     final deal = ElementDeal(puzzles[126]);
     final at = deal.size.parseCell;
     final cell = at('C6');
     expect(deal.vines, {cell});
-    expect(deal.board[cell], ElementTile.coin);
+    expect(deal.board[cell], ElementTile.tin);
     final path = 'C1 D2 C3 B2 C1'.split(' ').map(at).toList();
     expect(deal.inspect(path)!.kind, ElementMove.diamond);
+    final waves = deal.inspect(path)!.resolutions;
+    expect(waves, hasLength(3));
+    expect(waves.take(2).expand((w) => w.vineHits), isEmpty);
+    expect(waves.last.vineHits, contains(cell));
     expect(deal.play(path), isTrue);
     expect(deal.vines, isEmpty);
+    expect(deal.progress[ElementTile.vine], 1);
   });
 
   test('the foundry keeps its debuts separate and each shoreline distinct', () {
@@ -59,8 +64,8 @@ void main() {
     for (final p in puzzles) {
       final i = int.parse(p.id), l = p.elements;
       if (i < 122) expect(l.hasTin, isFalse);
-      if (i < 126) expect(l.maxRank, lessThan(7));
-      if (i < 131) {
+      if (i < 86) expect(l.maxRank, lessThan(7));
+      if (i < 135) {
         expect(l.popeArrival, 0);
         expect(l.opening, isNot(contains(ElementTile.pope)));
       }
@@ -85,12 +90,9 @@ void main() {
         );
       }
       expect(p.chapterArcana, ElementTile.pope);
-      expect(p.awardsPope, i == 131);
-      expect(l.guide.isNotEmpty, i == 122 || i == 131 || i == 136);
-      expect(
-        l.maxRank,
-        l.opening.any((t) => t.numbered) ? (i < 126 ? 6 : 7) : 0,
-      );
+      expect(p.awardsPope, i == 135);
+      expect(l.guide.isNotEmpty, i == 122 || i == 135 || i == 129);
+      expect(l.maxRank, l.opening.any((t) => t.numbered) ? 8 : 0);
     }
     expect(puzzles[125].elements.goals.containsKey(ElementTile.seven), isFalse);
     expect(puzzles[125].elements.opening.any((t) => t.rank == 7), isTrue);
@@ -295,7 +297,7 @@ void main() {
           if (run.key == 'twice') {
             expect(echoes.length, greaterThanOrEqualTo(2));
           }
-          if (run.key.startsWith('echo')) first.add(echoes.first);
+          if (echoes.isNotEmpty && d.won) first.add(echoes.first);
         }
         if (p.awardsPope) expect(first.length, 2);
       }

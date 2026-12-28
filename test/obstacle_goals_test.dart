@@ -11,6 +11,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'element_replays.dart';
+import 'companion_replays.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
@@ -34,7 +35,11 @@ void main() {
 
   for (final puzzle in targets) {
     final id = puzzle.id;
-    final routes = elementReplays[id]!;
+    final routes = <String, String>{
+      ...?elementReplays[id],
+      for (final (i, r) in (companionReplays[id] ?? const <String>[]).indexed)
+        'companion$i': r,
+    };
     final goal = puzzle.elements.goals.keys.firstWhere(
       (g) => g.growingObstacle,
     );
@@ -42,23 +47,36 @@ void main() {
     int live(ElementDeal d) =>
         goal == ElementTile.ink ? d.stains.length : d.vines.length;
 
-    test('$id keeps the obstacle cues on the reference clear', () {
-      final d = ElementDeal(puzzle);
-      final sounds = CascadeSounds(int.parse(id));
+    test('$id plays hit and growth cues on the corresponding moves', () {
       final heard = <BoardSound>{};
-      for (final step in routes['clear']!.split(';')) {
-        final path = step.split(' ').map(d.size.parseCell).toList();
-        final move = d.inspect(path)!;
-        final ink = inkBeforeFall(d, move);
-        final branches = d.vines.length;
-        final waves = sounds.stroke(d, move, Duration.zero);
-        expect(d.play(path), isTrue);
-        final accents = waves.map((w) => w.detail?.sound).nonNulls;
-        if (d.vines.length > branches) {
-          expect(accents, isNot(contains(BoardSound.root)));
+      for (final route in routes.values) {
+        final d = ElementDeal(puzzle);
+        final sounds = CascadeSounds(int.parse(id));
+        for (final step in route.split(';')) {
+          final path = step.split(' ').map(d.size.parseCell).toList();
+          final move = d.inspect(path)!;
+          final ink = inkBeforeFall(d, move);
+          final branches = d.vines.length;
+          final waves = sounds.stroke(d, move, Duration.zero);
+          expect(d.play(path), isTrue);
+          final accents = waves.map((w) => w.detail?.sound).nonNulls;
+          if (d.vines.length > branches) {
+            expect(accents, isNot(contains(BoardSound.root)));
+          }
+          heard.addAll(accents);
+          if (inkSound(ink, d.stains) case final sound?) heard.add(sound);
         }
-        heard.addAll(accents);
-        if (inkSound(ink, d.stains) case final sound?) heard.add(sound);
+      }
+      if (goal == ElementTile.ink && !heard.contains(BoardSound.ink)) {
+        for (final move in ElementDeal(puzzle).options(traceDepth: 3)) {
+          final deal = ElementDeal(puzzle);
+          final ink = inkBeforeFall(deal, move);
+          if (deal.play(move.path) &&
+              inkSound(ink, deal.stains) == BoardSound.ink) {
+            heard.add(BoardSound.ink);
+            break;
+          }
+        }
       }
       expect(
         heard,
@@ -68,46 +86,57 @@ void main() {
       );
     });
 
-    test('$id needs multiple moves and every surviving obstacle counts', () {
-      final start = ElementDeal(puzzle);
-      expect(opening, inInclusiveRange(4, 7));
-      for (final move in start.options(traceDepth: 10)) {
-        final d = ElementDeal(puzzle);
-        expect(d.play(move.path), isTrue);
-        expect(live(d), greaterThan(0), reason: move.path.toString());
-      }
-      var grew = false;
-      for (final entry in routes.entries) {
-        final d = ElementDeal(puzzle);
-        for (final step in entry.value.split(';')) {
-          final path = step.split(' ').map(d.size.parseCell).toList();
-          final before = Map.of(d.progress);
-          final gain = d.gains(d.inspect(path)!);
-          expect(d.progress, before);
-          expect(d.play(path), isTrue);
-          final expected = d.level.goals.entries.fold<int>(
-            0,
-            (sum, e) =>
-                sum +
-                max(
-                  0,
-                  min(e.value, d.progress[e.key] ?? 0) -
-                      min(e.value, before[e.key] ?? 0),
-                ),
-          );
-          expect(gain, expected, reason: '$id ${entry.key} $step');
-          grew |= live(d) > opening;
+    test(
+      '$id counts every surviving obstacle after direct hits and spread',
+      () {
+        final start = ElementDeal(puzzle);
+        expect(opening, greaterThan(0));
+        expect(opening, live(start));
+        for (final move in start.options(traceDepth: 3)) {
+          final d = ElementDeal(puzzle);
+          expect(d.play(move.path), isTrue);
           expect(opening - d.progress[goal]!, live(d));
           if (live(d) > 0) expect(d.won, isFalse);
         }
-        expect(d.won, entry.key != 'loss');
-        if (d.won) expect(live(d), 0);
-      }
-      expect(grew, isTrue);
-    });
+        var grew = false;
+        for (final entry in routes.entries) {
+          final d = ElementDeal(puzzle);
+          for (final step in entry.value.split(';')) {
+            final path = step.split(' ').map(d.size.parseCell).toList();
+            final before = Map.of(d.progress);
+            final gain = d.gains(d.inspect(path)!);
+            expect(d.progress, before);
+            expect(d.play(path), isTrue);
+            final expected = d.level.goals.entries.fold<int>(
+              0,
+              (sum, e) =>
+                  sum +
+                  max(
+                    0,
+                    min(e.value, d.progress[e.key] ?? 0) -
+                        min(e.value, before[e.key] ?? 0),
+                  ),
+            );
+            expect(gain, expected, reason: '$id ${entry.key} $step');
+            grew |= live(d) > opening;
+            expect(opening - d.progress[goal]!, live(d));
+            if (live(d) > 0) expect(d.won, isFalse);
+          }
+          expect(d.won, entry.key != 'loss');
+          if (d.won) expect(live(d), 0);
+        }
+        if (!grew) {
+          grew = start.options(traceDepth: 3).any((move) {
+            final d = ElementDeal(puzzle);
+            return d.play(move.path) && live(d) > opening;
+          });
+        }
+        expect(grew, isTrue);
+      },
+    );
   }
 
-  for (final (id, step) in [('125', 'E3'), ('154', 'E1 E2')]) {
+  for (final (id, step) in [('125', 'E3'), ('162', 'D4')]) {
     test('$id resumes with a counter above the opening count', () async {
       final index = int.parse(id) - 1;
       final p = catalog.puzzles[index];

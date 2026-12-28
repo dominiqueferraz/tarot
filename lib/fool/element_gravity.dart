@@ -2,12 +2,27 @@ part of 'element_deal.dart';
 
 extension _ElementGravity on ElementDeal {
   void _turn(BoardTurn turn) {
-    for (final cells in [rooted, presses, stains, vines]) {
+    for (final cells in [
+      rooted,
+      presses,
+      stains,
+      vines,
+      if (level.hasMarks) ...[
+        knots,
+        looseKnots,
+        flowers,
+        shutters,
+        openShutters,
+        gilded,
+        filledCanalCells,
+      ],
+    ]) {
       final moved = cells.map(turn.cell).toList();
       cells
         ..clear()
         ..addAll(moved);
     }
+
     if (fences.isNotEmpty) {
       final turned = [
         for (final (a, b) in fences) fenceBetween(turn.cell(a), turn.cell(b)),
@@ -16,7 +31,7 @@ extension _ElementGravity on ElementDeal {
         ..clear()
         ..addAll(turned);
     }
-    final barriers = turn.directions(facing);
+    final barriers = turn.directions(facing, board);
     facing
       ..clear()
       ..addAll(barriers);
@@ -50,7 +65,11 @@ extension _ElementGravity on ElementDeal {
     stroke = stroke.effect;
     var path = stroke.path;
     if (stroke.kind == ElementMove.revolution) {
-      final turn = BoardTurn(size, clockwise: path.length == 2);
+      final turn = BoardTurn(
+        size,
+        clockwise: path.length == 2,
+        legacyRotation: legacyRotation,
+      );
       _turn(turn);
       rider = turn.position(rider);
       path = [turn.cell(path.first)];
@@ -80,6 +99,7 @@ extension _ElementGravity on ElementDeal {
           : null,
       absorbed: stroke.resolutions.lastOrNull?.absorbed ?? const {},
       vineHits: stroke.resolutions.lastOrNull?.vineHits ?? const {},
+      inkHits: stroke.resolutions.lastOrNull?.inkHits ?? const {},
       expired: level.archive ? const {} : _ageBeforeFall(survivors),
       destinations: destinations,
       stoneDamage: stroke.stoneDamage,
@@ -120,10 +140,11 @@ extension _ElementGravity on ElementDeal {
     var touchesSalt = false;
     final ironHits = <int, int>{};
     for (var i = 0; i < board.length; i++) {
-      if (board[i] != ElementTile.mercury) continue;
+      if (board[i] != ElementTile.mercury || heldByCover(i)) continue;
       int? pip;
       for (final j in size.neighbours(i)) {
-        if (board[j].pip && !vines.contains(j) && !rooted.contains(j)) {
+        if (heldByCover(j)) continue;
+        if (board[j].pip && !rooted.contains(j)) {
           pip ??= j;
         }
         if (legacyInteractions &&
@@ -205,7 +226,8 @@ extension _ElementGravity on ElementDeal {
       {
         ...expire,
         ...ironHits.keys,
-        if (level.hasPhosphorus) ..._nearbyPhosphorus(expire),
+        if (legacyAdjacency && level.hasPhosphorus)
+          ..._legacyPhosphorus(expire),
       },
       ironHits: ironHits,
       stoneDamage: 0,
@@ -248,6 +270,7 @@ extension _ElementGravity on ElementDeal {
     Map<int, int> ironHits = const {},
     Set<int> expired = const {},
     Set<int> vineHits = const {},
+    Set<int> inkHits = const {},
     Map<int, int>? destinations,
   }) {
     final holes = {
@@ -263,11 +286,13 @@ extension _ElementGravity on ElementDeal {
         clear.contains(path.first);
     final transmute = kind == ElementMove.transmute;
     for (final entry in absorbed.entries) {
-      board[entry.key] = entry.value;
+      if (legacyObstacleHits || !covered(entry.key)) {
+        board[entry.key] = entry.value;
+      }
     }
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
-      if (!clear.contains(i)) continue;
+      if (!clear.contains(i) || !legacyObstacleHits && covered(i)) continue;
       if (i == escortEnd && animal == Companion.lion) {
         holes.add(i);
         _wallStrength.remove(i);
@@ -335,8 +360,8 @@ extension _ElementGravity on ElementDeal {
         transmute && !held.contains(path.first)) {
       holes.add(path.first);
     }
-    if (stains.isNotEmpty && !legacyOpeningRules) {
-      (_inkClears ??= <int>{}).addAll(
+    if (legacyAdjacency && stains.isNotEmpty && !legacyOpeningRules) {
+      (_legacyClears ??= <int>{}).addAll(
         holes.where(
           (i) =>
               board[i] != ElementTile.water &&
@@ -344,6 +369,7 @@ extension _ElementGravity on ElementDeal {
         ),
       );
     }
+    stains.removeAll(inkHits);
     if (escortEnd != null && animal == Companion.foals) {
       final second = path.first == secondFoal;
       holes.add(path.first);
@@ -398,12 +424,18 @@ extension _ElementGravity on ElementDeal {
       board[end] = board[path.first].filledCard(path.length - 1);
       if (presses.contains(end)) formedAt = end;
     }
+    if (!legacyObstacleHits) held.addAll(stains);
+    held.addAll(knots);
+    held.addAll(shutters);
+    if (level.flowers.isNotEmpty) {
+      flowers.removeAll(vineHits);
+      held.addAll(flowers);
+    }
     if (vines.isNotEmpty) {
-      vines.removeWhere(
-        (cell) =>
-            vineHits.contains(cell) ||
-            size.neighbours(cell).any(holes.contains),
-      );
+      vines.removeAll(vineHits);
+      if (legacyAdjacency) {
+        vines.removeWhere((cell) => size.neighbours(cell).any(holes.contains));
+      }
       if (level.hasObstacleCounter) _countObstacles();
       held.addAll(vines);
     }

@@ -7,8 +7,10 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'element_campaign_probe.dart';
+import 'blind_calibration.dart';
+import 'blind_player.dart';
 import 'element_replays.dart';
+import 'companion_replays.dart';
 
 class _HighestRoll extends Fake implements Random {
   @override
@@ -44,14 +46,13 @@ class _CardDraw extends Fake implements Random {
 void main() {
   final catalog = PuzzleCatalog.parse(
     File('assets/puzzles/elements.json').readAsStringSync(),
-    companions: false,
   );
   final foundry = catalog.puzzles.firstWhere((p) => p.id == '041');
   final slackWater = catalog.puzzles.firstWhere(
     (p) => p.id == ArcanaReserve.debut,
   );
   ElementStroke strongCascade() {
-    final deal = ElementDeal(slackWater);
+    final deal = ElementDeal(catalog.savedDealPuzzle(slackWater, 80));
     for (final cell in ['A1', 'B1', 'C1', 'D1']) {
       deal.board[deal.size.parseCell(cell)] = ElementTile.cup2;
     }
@@ -59,14 +60,14 @@ void main() {
   }
 
   ElementStroke smallCascade() {
-    final d = ElementDeal(slackWater);
+    final d = ElementDeal(catalog.savedDealPuzzle(slackWater, 80));
     d.board[d.size.parseCell('A1')] = ElementTile.cup2;
     d.board[d.size.parseCell('B1')] = ElementTile.cup2;
     return d.inspect([d.size.parseCell('A1')])!;
   }
 
   ElementStroke suggestedCascade() {
-    final deal = ElementDeal(slackWater);
+    final deal = ElementDeal(catalog.savedDealPuzzle(slackWater, 80));
     final routes = deal.level.suggestions;
     expect(routes, hasLength(2));
     expect(deal.play(routes.first), isTrue);
@@ -133,7 +134,7 @@ void main() {
       save: (s) async => saved = s,
       random: _HighestRoll(),
     );
-    final deal = ElementDeal(catalog.puzzles[22]);
+    final deal = ElementDeal(catalog.puzzles[33]);
     deal.play(deal.lesson!);
     final tap = deal.inspect(deal.lesson!)!;
     expect(
@@ -152,13 +153,13 @@ void main() {
     final deal = ElementDeal(foundry);
     final at = deal.size.parseCell;
     final reserve = ArcanaReserve(saved: ['0', '0', '0', '1', '0']);
-    expect(reserve.place(deal, at('F1'), ElementTile.popessRow), isTrue);
-    final stroke = [at('A6'), at('B6')];
+    expect(reserve.place(deal, at('C1'), ElementTile.popessRow), isTrue);
+    final stroke = [at('A2'), at('A3')];
     expect(deal.play(stroke), isTrue);
-    expect(deal.board[at('F1')], ElementTile.popessColumn);
-    final sweep = deal.inspect([at('F1')])!;
-    expect(sweep.firstImpact, contains(at('F6')));
-    expect(sweep.firstImpact, isNot(contains(at('G1'))));
+    expect(deal.board[at('C1')], ElementTile.popessColumn);
+    final sweep = deal.inspect([at('C1')])!;
+    expect(sweep.firstImpact, contains(at('C6')));
+    expect(sweep.firstImpact, isNot(contains(at('D1'))));
   });
 
   test('orchard saves unlock the bridge without granting the Emperor', () {
@@ -174,7 +175,7 @@ void main() {
   test('an optional opening allows reserve placement and counts for stars', () {
     ElementDeal level(String id) =>
         ElementDeal(catalog.puzzles.firstWhere((p) => p.id == id));
-    final orchard = level('091');
+    final orchard = level('095');
     final reserve = ArcanaReserve(saved: ['0', '0', '0', '1', '0']);
     final at = orchard.size.parseCell;
     expect(reserve.place(orchard, at('A4'), ElementTile.popessRow), isTrue);
@@ -182,7 +183,7 @@ void main() {
     expect(orchard.play([at('A4')]), isTrue);
     expect(orchard.freeMoves, 1);
 
-    final nursery = level('081');
+    final nursery = level('092');
     final pip = nursery.board.indexWhere((tile) => tile.pip);
     expect(nursery.canPlaceArcana(pip), isFalse);
     expect(nursery.play(nursery.lesson!), isTrue);
@@ -190,7 +191,7 @@ void main() {
   });
 
   test('gauge odds stay fixed through all 22 unlocks', () {
-    final deal = ElementDeal(slackWater);
+    final deal = ElementDeal(catalog.savedDealPuzzle(slackWater, 80));
     deal.board.fillRange(0, deal.board.length, ElementTile.wand);
     final shape = deal.inspect(
       'B2 C2 C3 B3 B2'.split(' ').map(deal.size.parseCell).toList(),
@@ -383,13 +384,15 @@ void main() {
     test(
       '${puzzle.id} can use each supported stock card and keeps the others',
       () {
-        final saved = elementReplays[puzzle.id]?['clear'];
+        final saved =
+            companionReplays[puzzle.id]?.first ??
+            elementReplays[puzzle.id]?['clear'];
         expect(
           saved,
           isNotNull,
           reason: '${puzzle.id} requires a verified clear',
         );
-        final route = saved!.split(';');
+        final routes = [saved!, ...?companionReplays[puzzle.id]?.skip(1)];
         for (final card in [
           ElementTile.fool,
           ElementTile.magician,
@@ -398,11 +401,11 @@ void main() {
           ElementTile.emperor,
           ElementTile.pope,
           ElementTile.lovers,
-          if (int.parse(puzzle.id) >= 171) ElementTile.chariot,
-          if (int.parse(puzzle.id) >= 191) ElementTile.justice,
-          if (int.parse(puzzle.id) >= 211) ElementTile.hermit,
-          if (int.parse(puzzle.id) >= 231) ElementTile.wheel,
-          if (int.parse(puzzle.id) >= 251) ElementTile.strength,
+          if (int.parse(puzzle.id) >= 175) ElementTile.chariot,
+          if (int.parse(puzzle.id) >= 195) ElementTile.justice,
+          if (int.parse(puzzle.id) >= 215) ElementTile.hermit,
+          if (int.parse(puzzle.id) >= 235) ElementTile.wheel,
+          if (int.parse(puzzle.id) >= 255) ElementTile.strength,
         ]) {
           final opening = ElementDeal(puzzle);
           if (!ArcanaReserve.supports(opening, card)) {
@@ -414,12 +417,13 @@ void main() {
             continue;
           }
           var won = false;
-          const attemptsPerPass = 160;
+          const attemptsPerPass = 420;
           for (
             var attempt = 0;
-            attempt < 2 * attemptsPerPass && !won;
+            attempt < 2 * attemptsPerPass * routes.length && !won;
             attempt++
           ) {
+            final route = routes[attempt ~/ (2 * attemptsPerPass)].split(';');
             final seed = attempt % attemptsPerPass;
             final deal = ElementDeal(puzzle);
             final guided = deal.level.optionalGuide
@@ -428,7 +432,7 @@ void main() {
             var prefix = seed < 32
                 ? guided
                 : max(guided, route.length - 1 - (seed % 6));
-            if (attempt >= attemptsPerPass) {
+            if (attempt ~/ attemptsPerPass % 2 == 1) {
               prefix = guided + seed % max(1, route.length - guided);
             }
             for (final step in route.take(prefix)) {
@@ -444,7 +448,9 @@ void main() {
                   if (deal.canPlaceArcana(i)) i,
               ];
               if (pips.isEmpty) return null;
-              final pick = attempt < attemptsPerPass ? seed : seed ~/ 3;
+              final pick = attempt ~/ attemptsPerPass % 2 == 0
+                  ? seed
+                  : seed ~/ 3;
               return pips[pick % pips.length];
             }
 
@@ -484,7 +490,14 @@ void main() {
               continue;
             }
             expect(reserve.count(card), 0);
-            won = probeElementLevel(puzzle, seed, startingDeal: deal).won;
+            won =
+                playBlind(
+                  puzzle,
+                  BlindPlayer(Persona.expert, seed),
+                  startingDeal: deal,
+                  recordChoices: false,
+                ).stars >
+                0;
           }
           expect(won, isTrue, reason: '${puzzle.id} ${card.name}');
         }
@@ -525,7 +538,7 @@ void main() {
   });
 
   test('ordinary shapes average about eight rolls per award', () {
-    final deal = ElementDeal(slackWater);
+    final deal = ElementDeal(catalog.savedDealPuzzle(slackWater, 80));
     deal.board.fillRange(0, deal.board.length, ElementTile.wand);
     final shape = deal.inspect(
       'B2 C2 C3 B3 B2'.split(' ').map(deal.size.parseCell).toList(),
@@ -543,7 +556,7 @@ void main() {
   });
 
   test('a square and a targetless diamond each charge the gauge once', () {
-    final deal = ElementDeal(slackWater);
+    final deal = ElementDeal(catalog.savedDealPuzzle(slackWater, 80));
     deal.board.fillRange(0, deal.board.length, ElementTile.wand);
     final reserve = ArcanaReserve(random: _HighestRoll());
     for (final (move, path, chance) in [
@@ -569,7 +582,7 @@ void main() {
       save: (state) async => saved = state,
     );
     final reserve = restore();
-    final simple = ElementDeal(slackWater);
+    final simple = ElementDeal(catalog.savedDealPuzzle(slackWater, 80));
     final path = simple.level.suggestions.first;
     expect(reserve.resolve(simple.inspect(path)!, [ElementTile.fool]), isNull);
     expect(reserve.resolve(stroke, []), isNull);

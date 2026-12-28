@@ -1,20 +1,13 @@
 part of 'puzzle_definition.dart';
 
 class _SavedPuzzles {
-  _SavedPuzzles(this.boards, this.overrides, this.companions);
+  _SavedPuzzles(this.boards, this.overrides);
   final Map<String, Map<String, dynamic>> boards;
   final Map<String, Object?> overrides;
-  final bool companions;
+
   final _cache = <String, Map<int, PuzzleDefinition>>{};
 
   PuzzleDefinition lookup(PuzzleDefinition current, int version) {
-    if (version == PuzzleCatalog.boardVersion &&
-        current.elements.hasCompanion) {
-      return PuzzleDefinition._read(
-        boards[current.id]!,
-        allowsDiamonds: current.allowsDiamonds,
-      );
-    }
     if (version >= PuzzleCatalog.boardVersion) return current;
     final history = _cache.putIfAbsent(current.id, () => _load(current));
     return history[version] ?? current;
@@ -23,12 +16,33 @@ class _SavedPuzzles {
   Map<int, PuzzleDefinition> _load(PuzzleDefinition livePuzzle) {
     final savedDealOverrides = overrides;
     final allowsDiamonds = livePuzzle.allowsDiamonds;
+    final beforeSchedule = _object(
+      overrides['82'] ?? const <String, dynamic>{},
+      'previous schedule',
+    )[livePuzzle.id];
+    final priorSchedule = beforeSchedule == null
+        ? boards[livePuzzle.id]!
+        : _object(beforeSchedule, 'previous schedule');
+    final beforeMarks = _object(
+      overrides['80'] ?? const <String, dynamic>{},
+      'previous goals',
+    )[livePuzzle.id];
+    final oldGoals = beforeMarks == null
+        ? priorSchedule
+        : _object(beforeMarks, 'previous goals');
+    final beforeExpansion = _object(
+      overrides['78'] ?? const <String, dynamic>{},
+      'previous spreading boards',
+    )[livePuzzle.id];
+    final originalSize = beforeExpansion == null
+        ? oldGoals
+        : _object(beforeExpansion, 'pre-expansion board');
     final previousLanding = _object(
       overrides['76'] ?? const <String, dynamic>{},
       'previous Landing Table',
     )[livePuzzle.id];
     final landingBoard = previousLanding == null
-        ? boards[livePuzzle.id]!
+        ? originalSize
         : _object(previousLanding, 'previous Landing Table board');
     final previousSalt = _object(
       overrides['74'] ?? const <String, dynamic>{},
@@ -283,7 +297,7 @@ class _SavedPuzzles {
       PuzzleDefinition withCompanion(Map<String, dynamic> board) =>
           _withCompanion(board, puzzle);
 
-      if (currentPlan['companion'] case final Map settings when companions) {
+      if (currentPlan['companion'] case final Map settings) {
         final animal = Companion.values.byName(settings['animal'] as String);
         final previousCompanion = _object(
           previousDefinition['companion'],
@@ -652,7 +666,7 @@ class _SavedPuzzles {
         for (var version = 1; version <= 54; version++) {
           savedDeals.putIfAbsent(version, () => prior);
         }
-        latest = (companions && opening['companion'] != null
+        latest = (opening['companion'] != null
             ? withCompanion(opening)
             : PuzzleDefinition._read(opening, allowsDiamonds: allowsDiamonds));
       }
@@ -672,6 +686,8 @@ class _SavedPuzzles {
         (72, preVines != null, vineBoard),
         (74, previousSupply != null, supplyBoard),
         (76, previousSalt != null, landingBoard),
+        (78, previousLanding != null, originalSize),
+        (80, beforeExpansion != null, oldGoals),
       ]) {
         if (changed) {
           final prior = latest;
@@ -682,7 +698,7 @@ class _SavedPuzzles {
             board,
             allowsDiamonds: allowsDiamonds,
           );
-          if (companions && board['companion'] != null) {
+          if (board['companion'] != null) {
             savedDeals[version] = ordinary;
             latest = withCompanion(board);
           } else {
@@ -696,11 +712,70 @@ class _SavedPuzzles {
       throw FormatException('Puzzle ${definition['id']}: ${error.message}');
     }
 
-    if (previousLanding != null) {
+    if (beforeExpansion != null ||
+        beforeMarks != null ||
+        beforeSchedule != null) {
       for (var v = 1; v < PuzzleCatalog.boardVersion; v++) {
         savedDeals.putIfAbsent(v, () => latest);
       }
     }
+    if (beforeMarks != null) {
+      savedDeals[80] = PuzzleDefinition.fromSavedBoard(
+        oldGoals,
+        allowsDiamonds: allowsDiamonds,
+        companions: false,
+      );
+      savedDeals[81] = PuzzleDefinition.fromSavedBoard(
+        oldGoals,
+        allowsDiamonds: allowsDiamonds,
+      );
+    }
+    if (beforeSchedule != null) {
+      savedDeals[82] = PuzzleDefinition.fromSavedBoard(
+        priorSchedule,
+        allowsDiamonds: allowsDiamonds,
+      );
+    }
+    final beforeTuning = _object(
+      overrides['86'] ?? const <String, dynamic>{},
+      'previous calibration',
+    )[livePuzzle.id];
+    savedDeals[86] = beforeTuning == null
+        ? livePuzzle
+        : PuzzleDefinition.fromSavedBoard(
+            _object(beforeTuning, 'previous calibration board'),
+            allowsDiamonds: allowsDiamonds,
+          );
+    final beforeSupply = _object(
+      overrides['85'] ?? const <String, dynamic>{},
+      'previous supply',
+    )[livePuzzle.id];
+    savedDeals[85] = beforeSupply == null
+        ? savedDeals[86]!
+        : PuzzleDefinition.fromSavedBoard(
+            _object(beforeSupply, 'previous supply board'),
+            allowsDiamonds: allowsDiamonds,
+          );
+    final beforeLongCanals = _object(
+      overrides['84'] ?? const <String, dynamic>{},
+      'previous canal schedule',
+    )[livePuzzle.id];
+    savedDeals[84] = beforeLongCanals == null
+        ? savedDeals[85]!
+        : PuzzleDefinition.fromSavedBoard(
+            _object(beforeLongCanals, 'previous canal board'),
+            allowsDiamonds: allowsDiamonds,
+          );
+    final beforeRanks = _object(
+      overrides['83'] ?? const <String, dynamic>{},
+      'previous rank schedule',
+    )[livePuzzle.id];
+    savedDeals[83] = beforeRanks == null
+        ? savedDeals[84]!
+        : PuzzleDefinition.fromSavedBoard(
+            _object(beforeRanks, 'previous rank board'),
+            allowsDiamonds: allowsDiamonds,
+          );
     return savedDeals;
   }
 }

@@ -719,7 +719,10 @@ Future<void> checkFirstCascadeSpeed(
     if (deal.moves == 2) {
       expect(
         find.bySemanticsLabel(
-          s.labelWithDetail('C4', elementName(s, ElementTile.sword)),
+          s.labelWithDetail(
+            'C4',
+            elementName(s, ElementTile.sword),
+          ),
         ),
         findsOneWidget,
       );
@@ -857,7 +860,7 @@ Future<void> checkFourRefill(
   final catalog =
       loadedCatalog ??
       PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
-  final puzzle = catalog.puzzles.firstWhere((p) => p.id == '030');
+  final puzzle = catalog.puzzles.firstWhere((p) => p.id == '045');
   final deal = ElementDeal(puzzle);
   await tester.pumpWidget(
     TarotSquaredApp(
@@ -891,7 +894,7 @@ Future<void> checkFourRefill(
     return drag;
   }
 
-  for (final route in ['D3', 'E1 D1 D2', 'D2 E2', 'B2 C2 C5 B5 B2', 'E3 F3']) {
+  for (final route in ['D3', 'G4 D4 D2 G2 G4', 'D1 D2 D3 D4 C4']) {
     final path = cells(route);
     await (await trace(path)).up();
     expect(deal.play(path), isTrue, reason: route);
@@ -902,18 +905,18 @@ Future<void> checkFourRefill(
     findsOneWidget,
   );
 
-  final path = cells('F3 F4 F5 E5 E4');
+  final path = cells('A4 B4 B3 C3 C2');
   final stroke = deal.inspect(path)!;
   expect(stroke.kind, ElementMove.make);
-  expect(stroke.burnouts, {size.parseCell('D3')});
+  expect(stroke.burnouts, {size.parseCell('B5')});
   final drag = await trace(path);
   await tester.pump();
-  final arrow = find.byKey(const Key('card-arrow-E4'));
+  final arrow = find.byKey(const Key('card-arrow-C2'));
   expect(arrow, findsOneWidget);
 
   await drag.up();
   await tester.pump();
-  final flame = find.byKey(const Key('sulfur-flame-D3'));
+  final flame = find.byKey(const Key('sulfur-flame-B5'));
   final burst = find.byKey(const Key('numbered-card-burst'));
   for (final elapsed in [0, 120, 120]) {
     if (tester.binding is LiveTestWidgetsFlutterBinding && elapsed > 0) break;
@@ -934,10 +937,10 @@ Future<void> checkFourRefill(
       );
     }
   }
-  await captureFrame?.call('030-four-burnout');
+  await captureFrame?.call('045-four-burnout');
 
   expect(deal.play(path), isTrue);
-  final landing = size.parseCell('E5');
+  final landing = size.parseCell('C3');
   expect(deal.formedAt, landing);
   expect(deal.fallRows[landing], 1);
   final tile = deal.board[landing];
@@ -945,7 +948,13 @@ Future<void> checkFourRefill(
   final destination = find.byWidgetPredicate(
     (w) =>
         w is Semantics &&
-        w.properties.label == s.labelWithDetail('E5', elementName(s, tile)),
+        w.properties.label ==
+            s.labelWithDetail(
+              'C3',
+              deal.gilded.contains(landing)
+                  ? s.labelWithDetail(elementName(s, tile), s.gildedCell)
+                  : elementName(s, tile),
+            ),
   );
   final card = find.descendant(
     of: destination,
@@ -956,11 +965,11 @@ Future<void> checkFourRefill(
     if (card.evaluate().length != 1) return false;
     final y = tester.getCenter(card).dy;
     return y > start.dy + .1 && y < end.dy - .1;
-  }, 'formed Four falling from E4 to E5');
+  }, 'formed Four falling from C2 to C3');
   expect(tester.getCenter(card).dx, closeTo(end.dx, .1));
   expect(flame, findsNothing);
   expect(burst, findsNothing);
-  await captureFrame?.call('030-four-falling');
+  await captureFrame?.call('045-four-falling');
 
   await tester.pumpAndSettle();
   expect(tester.getCenter(card).dy, closeTo(end.dy, .1));
@@ -971,7 +980,7 @@ Future<void> checkFourRefill(
     findsOneWidget,
   );
   BoardUiHarness.verifyCountdown(tester, deal, find.byType(ElementGoals));
-  await captureFrame?.call('030-four-settled');
+  await captureFrame?.call('045-four-settled');
 }
 
 Future<void> continueFromFool(WidgetTester tester) async {
@@ -1032,7 +1041,7 @@ Future<void> replayElementChapter(
 
   if (!directionalOnly && !bellsOnly && !vinesOnly) await launch(startAt);
   final freePlayShapeCascades = <ElementMove>{};
-  var sawCascade = startAt != null;
+  var sawCascade = startAt != null && int.parse(startAt) > 5;
   var playedWideSwords = false;
   var checkedStraightStroke = false;
   for (final (index, puzzle) in catalog.puzzles.indexed) {
@@ -1094,7 +1103,7 @@ Future<void> replayElementChapter(
     if (puzzle.id == '001') {
       expect(find.text(s.elementTraceIntoSquare), findsOneWidget);
     }
-    if (puzzle.id == '006' || puzzle.id == '095') {
+    if (puzzle.id == '006' || puzzle.id == '094') {
       expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
     }
     final grid = find.byKey(const Key('element-board'));
@@ -1333,7 +1342,6 @@ Future<void> replayElementChapter(
         }
         if (deal.followsLesson(stroke)) {
           await tester.pump();
-          final reaction = deal.previewSpread(stroke);
           final expected = {
             ...stroke.firstImpact,
             for (final (index, wave) in stroke.resolutions.indexed.skip(1)) ...{
@@ -1341,8 +1349,6 @@ Future<void> replayElementChapter(
               ?wave.origin,
               ?wave.echoOrigin,
             },
-            ...?reaction?.converted,
-            ...?reaction?.ironHits,
             if (stroke.kind == ElementMove.order)
               for (final (i, tile) in deal.board.indexed)
                 if (tile.numbered) i,
@@ -1389,6 +1395,7 @@ Future<void> replayElementChapter(
         }
         if (!checkedStraightStroke &&
             puzzle.allowsDiamonds &&
+            !deal.isAnimal(cells.first) &&
             stroke.lionLanding == null &&
             stroke.kind == ElementMove.trace) {
           final end = cells.last;
@@ -1405,11 +1412,11 @@ Future<void> replayElementChapter(
         final renew = stroke.kind == ElementMove.renew;
         final animateCascade =
             inspectCascadeFrames && (animateTap || shapeCascade);
-        final animateBell = bellsOnly && puzzle.id == '136' && deal.moves == 0;
+        final animateBell = bellsOnly && puzzle.id == '129' && deal.moves == 0;
         final effect = switch ((puzzle.id, deal.moves)) {
           ('242', 0) => 'zinc-arcs',
-          ('246', 0) => 'elastic-route',
-          ('251', 0) => 'whirlwind',
+          ('249', 0) => 'elastic-route',
+          ('255', 0) => 'whirlwind',
           _ => null,
         };
         if (captureOpening != null &&
@@ -1474,7 +1481,7 @@ Future<void> replayElementChapter(
               ),
             );
             expect(echo, findsOneWidget);
-            await captureOpening('scenic-136-echo');
+            await captureOpening('scenic-129-echo');
           }
           await tester.pumpAndSettle();
           tester.platformDispatcher.accessibilityFeaturesTestValue =
@@ -1654,6 +1661,7 @@ Future<void> replayElementChapter(
               }
               final painted = paintedBlastCells(resolution, reflectedHits);
               return visible.length == fadeKeys.length &&
+                  painted.length == resolution.footprint.length &&
                   painted.containsAll(resolution.footprint);
             }, 'evaporation and blast footprint at ${puzzle.id} wave $index');
             expect(
@@ -1684,11 +1692,11 @@ Future<void> replayElementChapter(
               if (shapeCascade &&
                   puzzle.id == '005' &&
                   deal.moves == 6 &&
-                  index == 1) {
-                expect(resolution.origin, deal.size.parseCell('B4'));
+                  index == 2) {
+                expect(resolution.origin, deal.size.parseCell('E6'));
                 expect(
                   highlightedCells(),
-                  {'B3', 'A4', 'C4', 'B5'}.map(deal.size.parseCell).toSet(),
+                  {'E5', 'D6', 'F6', 'E7'}.map(deal.size.parseCell).toSet(),
                 );
               }
               if (tutorialTap && stroke.cascades && index == 1) {
@@ -1857,6 +1865,7 @@ Future<void> replayElementChapter(
       '239' when directionalOnly => 'clockwise',
       '012' || '018' || '024' || '143' => 'alternate',
       '016' => 'fourRemaining',
+      '249' => 'guidedA',
       '109' => 'goalOrder',
       '044' || '046' => 'lastMove',
       '071' => 'longFill',
@@ -1897,7 +1906,7 @@ Future<void> replayElementChapter(
         ),
       );
       expect(award, findsOneWidget);
-      if (puzzle.awardsStrength) await captureOpening?.call('scenic-251-award');
+      if (puzzle.awardsStrength) await captureOpening?.call('scenic-255-award');
       await tester.tap(
         find.descendant(of: award, matching: find.byTooltip(s.close)),
       );
@@ -1979,10 +1988,7 @@ Future<void> checkArcanaReserve(
   }
   final catalog =
       loadedCatalog ??
-      PuzzleCatalog.parse(
-        await rootBundle.loadString(PuzzleCatalog.assetPath),
-        companions: false,
-      );
+      PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
   final puzzle = catalog.puzzles.firstWhere((p) => p.id == ArcanaReserve.debut);
   final deal = ElementDeal(puzzle);
   final reserve = ArcanaReserve(
@@ -2135,6 +2141,7 @@ Future<void> checkArcanaReserve(
   expect(find.byType(ArcanaWheel), findsNothing);
   expect(reserve.count(ElementTile.fool), 0);
   expect(hint, findsOneWidget);
+  String placedLabel(int i) => s.labelWithDetail(deal.size.cellLabel(i),deal.gilded.contains(i)?s.labelWithDetail(s.foolChapter,s.gildedCell):s.foolChapter);
   final dest = deal.board
       .asMap()
       .keys
@@ -2142,7 +2149,7 @@ Future<void> checkArcanaReserve(
       .singleWhere(
         (i) => find
             .bySemanticsLabel(
-              s.labelWithDetail(deal.size.cellLabel(i), s.foolChapter),
+              placedLabel(i),
             )
             .evaluate()
             .isNotEmpty,
@@ -2169,7 +2176,7 @@ Future<void> checkArcanaReserve(
   expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
   expect(
     find.bySemanticsLabel(
-      s.labelWithDetail(deal.size.cellLabel(dest), s.foolChapter),
+      placedLabel(dest),
     ),
     findsNothing,
   );

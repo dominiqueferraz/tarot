@@ -23,70 +23,64 @@ void main() {
     return d;
   }
 
-  test('a surviving crystal cannot wash the Ink on 239', () {
-    final d = replay(239, 1234, 'D3');
-    expect(d.stains, contains(d.size.parseCell('B3')));
-    expect(d.board[d.size.parseCell('B3')].pip, isTrue);
+  test('a direct hit washes Ink independently of the covered piece on 239', () {
+    final d = ElementDeal(catalog.puzzles[238], refillSeed: 1234);
+    final cell = d.size.parseCell('C3');
+    expect(d.stains, contains(cell));
+    d.board[d.size.parseCell('C1')] = d.board[d.size.parseCell('C2')] =
+        ElementTile.wand;
+    d.board[cell] = ElementTile.crystal;
+    expect(d.play(['C1', 'C2', 'C3'].map(d.size.parseCell).toList()), isTrue);
+    expect(d.stains, isNot(contains(cell)));
+    expect(d.board[cell], ElementTile.crystal);
   });
 
-  test('Echo cannot arm the trapped Seven on 138', () {
-    final d = replay(138, 598442303, 'G3 H3;A3 A2;B4 A4;G4 G3');
-    final cell = d.size.parseCell('D4');
-    expect(d.vines, contains(cell));
-    expect(d.board[cell].rank, 7);
-    final shot = d.inspect(
-      'G3 F3 E3'.split(' ').map(d.size.parseCell).toList(),
-    )!;
-    expect(shot.resolutions.first.pulse, isNot(contains(cell)));
-  });
-
-  test('Echo skips trapped pips but can use a neighbouring cut on 200', () {
-    final d = replay(
-      200,
-      3767158369,
-      'E3 D3;F5 F4;E2 E3;G5 F5 F4;B3 B2;C3 B3;B4 C4',
-    );
+  test('Echo skips trapped cards even beside the ringing trace', () {
+    final d = ElementDeal(catalog.puzzles[199]);
     final at = d.size.parseCell;
-    expect(d.vines, containsAll([at('G3'), at('H4')]));
-    final path = 'B2 C3 B4 A3 B2'.split(' ').map(at).toList();
-    final wave = d.inspect(path)!.resolutions.single;
-    expect(wave.disappearing, contains(at('H5')));
-    expect(wave.pulse, contains(at('H4')));
-    expect(wave.pulse, isNot(contains(at('G3'))));
+    final trapped = at('C4');
+    d.board[trapped] = ElementTile.wand7;
+    d.vines.add(trapped);
+    final path = [at('B5'), at('C5'), at('D5')];
+    d.board[path.first] = d.board[path[1]] = ElementTile.wand;
+    final wave = d.inspect(path)!.resolutions.first;
+    expect(wave.pulse, isNotEmpty);
+    expect(wave.pulse, isNot(contains(trapped)));
+    expect(wave.vineHits, isNot(contains(trapped)));
     expect(d.play(path), isTrue);
-    expect(d.vines, contains(at('G3')));
-    expect(d.board[at('G3')], ElementTile.coin);
+    expect(d.vines, contains(trapped));
+    expect(d.board[trapped], ElementTile.wand7);
   });
 
-  test('a second effect reaches a crystal in the cutting wave', () {
-    final d = replay(208, 856099210, 'E5 E6;G3 G2;C3 C2;D2 D1;B4 B5 C5 D5');
-    final cell = d.size.parseCell('E6');
-    expect(d.vines, contains(cell));
-    expect(d.board[cell], ElementTile.phosphorusViolet);
-    final path = 'C2 D3 C4 B3 C2'.split(' ').map(d.size.parseCell).toList();
-    final wave = d.inspect(path)!.resolutions.single;
-    expect(wave.vineHits, contains(cell));
-    expect(wave.targets, contains(cell));
+  test('a direct cut leaves the covered crystal intact', () {
+    final d = ElementDeal(catalog.puzzles[207]);
+    final at = d.size.parseCell;
+    final cell = at('E6');
+    d.vines.add(cell);
+    d.board[cell] = ElementTile.phosphorusViolet;
+    d.board[at('C6')] = d.board[at('D6')] = ElementTile.coin;
+    final path = [at('C6'), at('D6'), cell];
+    expect(d.inspect(path)!.resolutions.first.vineHits, contains(cell));
     expect(d.play(path), isTrue);
     expect(d.vines, isNot(contains(cell)));
-    expect(d.board[cell], ElementTile.phosphorusBlack);
+    expect(d.board, contains(ElementTile.phosphorusViolet));
   });
 
   test('free openings count combinations and draw from the attempt seed', () {
-    const route = 'B2 E2 E5 B5 B2';
-    final a = replay(95, 3863995058, route);
-    final b = replay(95, 1692623431, route);
+    const route = 'B3 D3 D6 B6 B3';
+    final a = replay(8, 3863995058, route);
+    final b = replay(8, 1692623431, route);
     expect(a.board, isNot(b.board));
     expect(a.freeMoves, 1);
     expect(a.combinations, 1);
-    expect(replay(95, 3863995058, route).board, a.board);
+    expect(replay(8, 3863995058, route).board, a.board);
   });
 
   test('version 72 keeps the old opening until restart', () {
     final puzzle = catalog.puzzles[94];
     final path = 'B2 E2 E5 B5 B2'
         .split(' ')
-        .map(puzzle.size.parseCell)
+        .map(catalog.savedDealPuzzle(puzzle, 72).size.parseCell)
         .toList();
     final active = ActiveDeal.restore(
       jsonEncode([
@@ -114,8 +108,9 @@ void main() {
     )!;
     expect(active.elements.combinations, 0);
     active.restart();
-    expect(active.elements.play(path), isTrue);
-    expect(active.elements.combinations, 1);
+    expect(active.elements.level, same(puzzle.elements));
+    expect(active.elements.play(active.elements.lesson!), isTrue);
+    expect(active.elements.moves, 1);
   });
 
   test('only current move limits define star thresholds', () {

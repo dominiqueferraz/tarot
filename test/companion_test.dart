@@ -22,13 +22,6 @@ void main() {
       puzzles.where((p) => p.elements.hasCompanion).map((p) => p.id),
       companionReplays.keys,
     );
-    expect(
-      PuzzleCatalog.parse(
-        source,
-        companions: false,
-      ).puzzles.any((p) => p.elements.hasCompanion),
-      isFalse,
-    );
     for (final animal in Companion.values) {
       final deals = puzzles
           .where((p) => p.elements.companion == animal)
@@ -49,7 +42,7 @@ void main() {
   test(
     'small boards stay clear and the opening leaves one connected region',
     () {
-      for (final number in [13, 39, 63, 90, 102, 112]) {
+      for (final number in [13, 41, 63, 78]) {
         expect(open(number).level.roomForCompanion, isFalse);
       }
       final data = jsonDecode(source);
@@ -107,9 +100,11 @@ void main() {
         }
         final lose = ElementDeal(puzzle);
         while (!lose.finished) {
-          final step = lose
-              .options(traceDepth: 2)
-              .firstWhere((m) => !lose.leadsCompanion(m));
+          final options = lose.options(traceDepth: 2);
+          final step = options.firstWhere(
+            (m) => !lose.leadsCompanion(m),
+            orElse: () => options.first,
+          );
           expect(lose.play(step.path), isTrue);
         }
         expect(lose.won, isFalse);
@@ -127,6 +122,7 @@ void main() {
             final home = d.homeCell;
             expect(d.play(cells), isTrue, reason: step);
             if (d.escapeTile != null) {
+              expect(d.covered(d.animalCell!), isFalse);
               expect(eligible, isTrue);
               expect(escaped, isFalse);
               escaped = sawEscape = true;
@@ -278,8 +274,8 @@ void main() {
     active.restart();
     final current = active.elements;
     expect(current.homeCell, current.size.parseCell('F6'));
-    expect(current.remaining, 36);
-    expect(current.level.goals[ElementTile.four], 5);
+    expect(current.remaining, catalog.puzzles[88].limit);
+    expect(current.level.goals, catalog.puzzles[88].elements.goals);
   });
   test('rotation saves retain the previous board until restart', () {
     for (final version in [37, 38]) {
@@ -298,21 +294,26 @@ void main() {
       );
     }
   });
-  test('current ordinary saves keep companions off across the campaign', () {
-    final originals = PuzzleCatalog.parse(source, companions: false);
-    for (final (i, puzzle) in catalog.puzzles.indexed) {
-      if (!puzzle.elements.hasCompanion) continue;
-      final ordinary = catalog.savedDealPuzzle(
-        puzzle,
-        PuzzleCatalog.boardVersion,
-      );
-      expect(ordinary.elements.hasCompanion, isFalse, reason: puzzle.id);
+  test('each current save uses the single live deal', () {
+    for (final puzzle in catalog.puzzles) {
       expect(
-        ordinary.elements.opening,
-        originals.puzzles[i].elements.opening,
-        reason: puzzle.id,
+        catalog.savedDealPuzzle(puzzle, PuzzleCatalog.boardVersion),
+        same(puzzle),
       );
-      expect(ordinary.limit, originals.puzzles[i].limit, reason: puzzle.id);
+    }
+    final rows = jsonDecode(source)['puzzles'] as List;
+    for (final row in rows) {
+      if (row['companion'] case final Map settings) {
+        expect(
+          settings.keys.toSet().difference({
+            'animal',
+            'start',
+            'home',
+            'second',
+          }),
+          isEmpty,
+        );
+      }
     }
   });
   test('earlier campaigns keep their board and budget until restart', () {
@@ -350,7 +351,7 @@ void main() {
     expect(active.elements.level.guide, isNotEmpty);
   });
   test('release saves keep the original deal until restart', () {
-    final original = PuzzleCatalog.parse(source, companions: false);
+    final original = PuzzleCatalog.parse(source);
     for (final id in companionReplays.keys) {
       final index = int.parse(id) - 1;
       final ordinary = ActiveDeal.restore(
@@ -376,7 +377,7 @@ void main() {
     expect(deal.play(steps.first), isTrue);
     final rectangle = deal.inspect(steps.last)!;
     expect(rectangle.kind, ElementMove.rectangle);
-    expect(rectangle.resolutions, hasLength(3));
+    expect(rectangle.resolutions, hasLength(2));
     expect(deal.play(steps.last), isTrue);
     expect(deal.animalCell, isNotNull);
   });
@@ -391,7 +392,7 @@ void main() {
     expect(old.elements.homeCell, old.elements.size.parseCell('G2'));
     expect(old.elements.level.goals[ElementTile.salt], 6);
     old.restart();
-    expect(old.elements.homeCell, old.elements.size.parseCell('F3'));
+    expect(old.elements.level.hasCompanion, isFalse);
     expect(old.elements.level.goals, catalog.puzzles[154].elements.goals);
   });
   test('kitten takes one safe step towards a formed card', () {
@@ -400,6 +401,9 @@ void main() {
       d.board[cell] = ElementTile.cup;
     }
     d.board[d.size.parseCell('E4')] = ElementTile.blank;
+    d.knots.add(d.size.parseCell('D4'));
+    expect(d.play(path(d, 'C4 D4 E4')), isFalse);
+    d.knots.remove(d.size.parseCell('D4'));
     expect(d.play(path(d, 'C4 D4 E4')), isTrue);
     expect(d.wander, path(d, 'A4 B4'));
     expect(d.board[d.formedAt!].rank, 2);
@@ -420,7 +424,9 @@ void main() {
   test(
     'eaglet can light a mixed element chain but cannot mix suits and elements',
     () {
-      final d = open(76);
+      final d = ElementDeal(catalog.savedDealPuzzle(catalog.puzzles[75], 82));
+      expect(d.inspect(path(d, 'C2 D2 D3')), isNull);
+      d.shutters.remove(d.size.parseCell('D2'));
       expect(d.inspect(path(d, 'C2 B2 A2')), isNotNull);
       expect(d.inspect(path(d, 'C2 D2 D1')), isNull);
       expect(d.inspect(path(d, 'C2 D2 D3'))!.kind, ElementMove.spark);
@@ -430,8 +436,9 @@ void main() {
     },
   );
   test('the eaglet needs a final hit to land on Salt in mixed fire', () {
-    final d = open(76);
+    final d = ElementDeal(catalog.savedDealPuzzle(catalog.puzzles[75], 82));
     final route = path(d, 'C2 D2 D3');
+    d.shutters.remove(route[1]);
     d.board[route[1]] = ElementTile.salt;
     d.board[route.last] = ElementTile.crystal;
     expect(d.inspect(route), isNull);
@@ -446,8 +453,8 @@ void main() {
   test('a straight ram charge cracks only one wall stud', () {
     final walls = PuzzleCatalog.parse(
       source.replaceFirst(
-        'CCSII..',
-        'CCS#3I..',
+        'CCCII..',
+        'CCC#3I..',
         source.lastIndexOf('"id": "113"'),
       ),
     );

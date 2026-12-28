@@ -248,12 +248,19 @@ void main() {
         series.first,
       );
       final levels = FoolFragment.values.map(series.levelFor).toList();
+      expect(
+        catalog.puzzles.lastIndexWhere((p) => p.chapterArcana == chapter) + 1,
+        series.reveal + 5,
+      );
+      expect(levels.toSet(), hasLength(10));
+      expect(levels, orderedEquals(levels.toList()..sort()));
       expect(levels.first, series.first);
       expect(levels.last, series.reveal - 1);
       expect(series.earned(levels), unorderedEquals(FoolFragment.values));
-      expect(series.earned([levels.first, levels.first, series.reveal]), {
-        FoolFragment.values.first,
-      });
+      expect(
+        series.earned([levels.first, levels.first, series.reveal]),
+        series.earned([levels.first]),
+      );
       expect(FragmentSeries.byLevel[series.reveal], isNull);
     }
     expect(FoolFragment.values.map(FragmentSeries.fool.levelFor), [
@@ -263,10 +270,10 @@ void main() {
       7,
       9,
       12,
+      13,
       14,
-      16,
+      15,
       18,
-      20,
     ]);
   });
 
@@ -299,11 +306,8 @@ void main() {
                       .fragmentReward
                   as FragmentReward;
           expect(reward.card, series.card);
-          expect(reward.earned, {FoolFragment.values.first});
-          expect(
-            reward.fragment,
-            level == series.first ? FoolFragment.values.first : null,
-          );
+          expect(reward.earned, series.earned([series.first]));
+          expect(reward.fragment, FragmentSeries.pieces[level]);
         }
       }
     },
@@ -986,7 +990,7 @@ void main() {
         );
         await openPhase(tester, phase);
 
-        if (phase == '021') await continueFromFool(tester);
+        if (phase == '019') await continueFromFool(tester);
         final world = tester.widget<GameplayPainting>(
           find.byType(GameplayPainting),
         );

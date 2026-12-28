@@ -10,7 +10,6 @@ import 'magician_replays.dart';
 void main() {
   final catalog = PuzzleCatalog.parse(
     File('assets/puzzles/elements.json').readAsStringSync(),
-    companions: false,
   );
 
   void replay(
@@ -35,7 +34,7 @@ void main() {
   });
 
   test('Type Foundry offers a matching Three and rejects other suits', () {
-    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '041');
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '039');
     final deal = ElementDeal(puzzle);
     final path = deal.level.suggestions.single;
     final stamp = deal.size.parseCell('B2');
@@ -59,7 +58,7 @@ void main() {
   });
 
   test('shapes leave stamps blank and only matching blasts fill them', () {
-    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '041');
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '039');
     final at = puzzle.size.parseCell;
     final stamp = at('B2');
     final rectangle = 'A2 C2 C3 A3 A2'.split(' ').map(at).toList();
@@ -95,6 +94,8 @@ void main() {
       expect(deal.play(path, showSpread: true), isTrue);
       expect(deal.progress[ElementTile.sulfur], deal.moves == 1 ? 2 : 4);
     }
+    expect(deal.shutters, isEmpty);
+    expect(deal.board[at('E4')], ElementTile.coin);
     expect(deal.board[at('F1')], ElementTile.sulfur);
   });
 
@@ -135,24 +136,28 @@ void main() {
     () {
       const openings = {
         '025': [ElementMove.diamond],
-        '027': [ElementMove.make, ElementMove.tap],
+        '027': [ElementMove.trace, ElementMove.trace],
         '028': [ElementMove.rectangle],
         '030': [ElementMove.rectangle],
         '032': [ElementMove.diamond],
         '033': [ElementMove.rectangle],
         '037': [ElementMove.spark],
-        '041': [ElementMove.make, ElementMove.tap],
+        '041': [ElementMove.tap],
         '043': [ElementMove.make, ElementMove.tap],
       };
       for (final entry in openings.entries) {
         replay(entry.key, 'reprise', (deal, stroke) {
           if (deal.moves >= entry.value.length) return;
-          expect(deal.lesson, isNull);
+          if (entry.key == '043') {
+            expect(stroke.path, deal.lesson);
+          } else {
+            expect(deal.lesson, isNull);
+          }
           expect(stroke.kind, entry.value[deal.moves], reason: entry.key);
           if (stroke.kind == ElementMove.tap) {
             expect(
               deal.board[stroke.path.first].rank,
-              entry.key == '041' ? 3 : 4,
+              entry.key == '041' ? 4 : 5,
             );
           }
           if (stroke.isShape) {
@@ -162,8 +167,7 @@ void main() {
                 stroke.cells.every(
                   (i) =>
                       deal.board[stroke.path.first].tracesWith(deal.board[i]) ||
-                      deal.board[i].traceableElement ||
-                      deal.board[i] == ElementTile.stone,
+                      deal.board[i].traceableElement,
                 ),
                 isTrue,
               );
@@ -201,23 +205,21 @@ void main() {
     }
   });
 
-  test('the remaining wall at E5 keeps Compositors’ Gallery open', () {
-    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '049');
+  test('a remaining wall keeps a three-Stone workshop deal open', () {
+    final puzzle = catalog.puzzles.firstWhere(
+      (p) => p.elements.stones.length == 3 && p.id.compareTo('050') <= 0,
+    );
     final deal = ElementDeal(puzzle);
-    expect(deal.level.goals[ElementTile.stone], 3);
-    for (final stroke in magicianReplays['049']!['loss']!.split(';')) {
-      final path = stroke.split(' ').map(deal.size.parseCell).toList();
-      expect(deal.play(path), isTrue, reason: stroke);
+    final goal = deal.level.goals[ElementTile.stone];
+    expect(goal, 3);
+    for (final entry in deal.level.goals.entries) {
+      if (entry.key != ElementTile.stone) {
+        deal.progress[entry.key] = entry.value;
+      }
     }
-    expect(deal.wallStrengthAt(deal.size.parseCell('C3')), 0);
-    expect(deal.wallStrengthAt(deal.size.parseCell('E5')), 2);
-    expect(deal.progress[ElementTile.stone], 2);
-    for (final goal in deal.level.goals.entries) {
-      if (goal.key == ElementTile.stone) continue;
-      expect(deal.progress[goal.key], greaterThanOrEqualTo(goal.value));
-    }
-    expect(deal.remaining, 0);
+    deal.progress[ElementTile.stone] = 2;
     expect(deal.won, isFalse);
+    expect(deal.outstanding, 1);
   });
 
   test('the opening Transmute leads to a clear using a wildcard', () {

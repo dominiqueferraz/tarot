@@ -46,16 +46,9 @@ String gesture(View view, List<int> path) {
 
 Set<int> diamondHits(View view) => {
   for (final (i, t) in view.board.indexed)
-    if (t.traceableElement ||
-        t == Tile.tin ||
-        t == Tile.silver ||
-        t == Tile.lead ||
-        t == Tile.gold ||
-        t.isIron ||
-        t.frozen ||
-        t == Tile.bell ||
-        t == Tile.stone ||
-        view.anchored.contains(i) && t.pip)
+    if (!view.size.vines.contains(i) &&
+        !view.size.stains.contains(i) &&
+        t.purifiable)
       i,
 };
 
@@ -96,6 +89,21 @@ class _Skill {
 }
 
 typedef _Shape = ({List<int> corners, List<int> edge, bool diamond});
+
+bool _encloses(_Shape shape, int cell, int width) {
+  final c = shape.corners;
+  final x = cell % width;
+  final y = cell ~/ width;
+  if (!shape.diamond) {
+    return x > c.first % width &&
+        x < c[2] % width &&
+        y > c.first ~/ width &&
+        y < c[2] ~/ width;
+  }
+  final center = (c.first + c[2]) ~/ 2;
+  final radius = c[1] - center;
+  return (x - center % width).abs() + (y - center ~/ width).abs() < radius;
+}
 
 class _Grid {
   _Grid(this.size);
@@ -143,35 +151,73 @@ class _Grid {
   }
 }
 
-List<int> _blast(View view, int origin, int i, {required bool estimate}) {
-  final size = view.size, w = size.columns, t = view.board[i];
-  final radius = t.rank == 10
-      ? max(w, size.rows)
-      : t.rank >= 8
-      ? 3
-      : 2;
-  final hits = [i];
-  if (estimate) {
-    for (var dy = -radius; dy <= radius; dy++) {
-      for (var dx = -radius; dx <= radius; dx++) {
-        final a = dx.abs(), b = dy.abs();
-        final cross = (a == 0) != (b == 0);
-        final reaches = switch (t.rank) {
-          2 => a + b == 1,
-          3 => a == 1 && b == 1,
-          4 || 8 || 10 => cross,
-          5 => max(a, b) == 1,
-          6 || 9 => a == b && a > 0,
-          _ => cross || a == 1 && b == 1,
-        };
-        if (reaches) {
-          final cell = size.cellAt(origin % w + dx, origin ~/ w + dy);
-          if (cell != null && cell != i) hits.add(cell);
+Set<int> blastEstimate(View view, int origin, int i, {required bool estimate}) {
+  final size = view.size, t = view.board[i];
+  final hits = {i};
+  if (!estimate) return hits;
+  final antimony = t == Tile.antimony;
+  final long = max(size.columns, size.rows);
+  for (var dy = -1; dy <= 1; dy++) {
+    for (var dx = -1; dx <= 1; dx++) {
+      if (dx == 0 && dy == 0) continue;
+      final straight = dx == 0 || dy == 0;
+      final range = switch (t) {
+        Tile.antimony => dx == 0 && dy == -1 ? long : 0,
+        Tile.popessRow => dy == 0 ? long : 0,
+        Tile.popessColumn => dx == 0 ? long : 0,
+        _ => switch (t.rank) {
+          2 => straight ? 1 : 0,
+          3 => straight ? 0 : 1,
+          4 => straight ? 2 : 0,
+          5 => 1,
+          6 => straight ? 0 : 2,
+          7 => straight ? 2 : 1,
+          8 => straight ? 3 : 0,
+          9 => straight ? 0 : 3,
+          10 => straight ? long : 0,
+          _ => 0,
+        },
+      };
+      var cell = origin, x = dx, y = dy;
+      Set<(int, int, int)>? seen;
+      for (var left = range; left > 0; left--) {
+        final next = size.cellAt(size.columnOf(cell) + x, size.rowOf(cell) + y);
+        if (next == null || next == origin) break;
+        cell = next;
+        final tile = view.board[cell];
+        final side = size.facing[cell];
+        if (tile == Tile.mirror) {
+          if (side == null) break;
+          final nx = side == 0 || side == 3 ? -1 : 1;
+          final ny = side < 2 ? -1 : 1;
+          if (x * nx + y * ny >= 0 || !(seen ??= {}).add((cell, x, y))) break;
+          (x, y) = side.isEven ? (-y, -x) : (y, x);
+          left = range + 1;
+          continue;
+        }
+        if (tile == Tile.water &&
+            !size.stains.contains(cell) &&
+            !size.vines.contains(cell) &&
+            !size.flowers.contains(cell) &&
+            !size.knots.contains(cell) &&
+            !size.shutters.contains(cell)) {
+          if (antimony) break;
+          continue;
+        }
+        if (side == null ||
+            const [(0, -1), (1, 0), (0, 1), (-1, 0)][side] == (-x, -y)) {
+          hits.add(cell);
+        }
+        if (antimony &&
+            (side != null ||
+                tile.isIron ||
+                tile == Tile.stone ||
+                tile == Tile.bell)) {
+          break;
         }
       }
     }
   }
-
   return hits;
 }
 
@@ -258,13 +304,18 @@ final class BlindPlayer {
       Tile.iron,
       Tile.stone,
     };
-    for (final cell in _blast(view, hint.first, hint.first, estimate: true)) {
+    for (final cell in blastEstimate(
+      view,
+      hint.first,
+      hint.first,
+      estimate: true,
+    )) {
       final target = view.board[cell].goalKey;
       if (targets.contains(target)) _blastTargets.add(target);
     }
   }
 
-  List<int>? _jump(View view, int start, int home) {
+  List<int>? _jump(View view, int start, int home, bool onlyMove) {
     final grid = view.size;
     final queue = [(start, <int>[])];
     final seen = {start};
@@ -285,7 +336,14 @@ final class BlindPlayer {
             break;
           }
           if (to == start) continue;
-          if (tile == Tile.water || tile == Tile.elastic) break;
+          if (tile == Tile.water ||
+              tile == Tile.elastic ||
+              grid.stains.contains(to) ||
+              grid.vines.contains(to) ||
+              grid.flowers.contains(to) ||
+              grid.knots.contains(to)) {
+            break;
+          }
           if (n >= 3 && !grid.stains.contains(to) && seen.add(to)) {
             queue.add((to, first.isEmpty ? List.of(path) : first));
           }
@@ -299,7 +357,7 @@ final class BlindPlayer {
         }
       }
     }
-    return null;
+    return onlyMove && queue.length > 1 ? queue[1].$2 : null;
   }
 
   Iterable<List<int>> _bands(View view, int start) sync* {
@@ -373,7 +431,7 @@ final class BlindPlayer {
     final urgent =
         onlyMove || view.goals.isEmpty || view.moves <= distance(start, home);
     if (!urgent && _random.nextDouble() > _skill.attention) return null;
-    if (lion) return _jump(view, start, home);
+    if (lion) return _jump(view, start, home, onlyMove);
     List<int>? best;
     var score = urgent ? double.negativeInfinity : 0.0;
     void search(List<int> path, int target, Tile? first, bool flew) {
@@ -385,7 +443,15 @@ final class BlindPlayer {
             for (final dy in [-1, 1])
               ?grid.cellAt(grid.columnOf(last) + dx, grid.rowOf(last) + dy),
       ]) {
-        if (path.contains(next) || grid.blocked(last, next)) continue;
+        if (path.contains(next) ||
+            grid.blocked(last, next) ||
+            grid.knots.contains(next) ||
+            grid.shutters.contains(next) ||
+            grid.flowers.contains(next) ||
+            grid.vines.contains(next) ||
+            grid.stains.contains(next)) {
+          continue;
+        }
         if (squirrel &&
             path.length > 1 &&
             next - last != path[1] - path.first) {
@@ -460,7 +526,11 @@ final class BlindPlayer {
         (!view.optional || _random.nextDouble() < .85 - .4 * p.planning)) {
       return view.hint;
     }
-    if (escort != null && rejected.isEmpty) {
+    if (escort != null &&
+        rejected.isEmpty &&
+        size.flowers.isEmpty &&
+        size.stains.isEmpty &&
+        size.vines.isEmpty) {
       final route = _escort(
         view,
         escort.start,
@@ -506,7 +576,7 @@ final class BlindPlayer {
       (5 + (capacity - 5) * pow(1 - _rust, 2)).round(),
     );
     final samples = <({List<int> path, double score})>[];
-    ({List<int> path, double score})? retained;
+    ({List<int> path, double score})? retained, urgent;
     final interested =
         _interest > 0 && _attentionDraw.nextDouble() < _interest / 100;
     ({List<int> path, double score})? remembered;
@@ -518,6 +588,16 @@ final class BlindPlayer {
     double best = -1;
     List<int>? choice;
     final counts = List.filled(Tile.values.length, 0);
+    bool markedSide(int from, int to) {
+      final side = size.facing[to];
+      if (side == null || board[to] == Tile.mirror) return false;
+      return const [(0, -1), (1, 0), (0, 1), (-1, 0)][side] ==
+          (
+            size.columnOf(from) - size.columnOf(to),
+            size.rowOf(from) - size.rowOf(to),
+          );
+    }
+
     void consider(
       List<int> path,
       Iterable<int> hits, {
@@ -576,19 +656,81 @@ final class BlindPlayer {
           remember = ++matches == 1 || _random.nextInt(matches) == 0;
         }
       }
-      if (slot >= limit && !retain && !remember) return;
+      final pressing =
+          noticed &&
+          !lapse &&
+          (size.canalGates.any(hits.contains) ||
+              size.flowers.any(hits.contains) ||
+              size.stains.length >= 16 && size.stains.any(hits.contains) ||
+              size.shutters.any(hits.contains) ||
+              size.knots.any(hits.contains) ||
+              size.vines.any(hits.contains) ||
+              size.stains.any(hits.contains) ||
+              hits.any(
+                (i) =>
+                    size.facing.containsKey(i) ||
+                    board[i] == Tile.stone ||
+                    board[i].isIron,
+              ));
+      if (slot >= limit && !retain && !remember && !pressing) return;
       if (!noticed && samples.isNotEmpty) return;
       var value = 0.0;
       var volume = 0;
       final affected = hits.toSet();
-      if (view.goals.containsKey(Tile.phosphorus)) {
-        final adjacent = {
-          for (final cell in affected)
-            if (board[cell].hits == 1 && !board[cell].frozen)
-              for (final next in grid.near[cell])
-                if (board[next].isPhosphorus) next,
-        };
-        affected.addAll(adjacent);
+      if (size.knots.isNotEmpty) {
+        value +=
+            size.knots.where(affected.contains).length * 4 +
+            size.looseKnots.where(affected.contains).length * 55;
+      }
+      if (size.flowers.isNotEmpty) {
+        value +=
+            size.flowers.where(affected.contains).length *
+            (view.goals.containsKey(Tile.flower) ? 80 : 1);
+      }
+      if (size.shutters.isNotEmpty) {
+        for (final cell in size.shutters.where(affected.contains)) {
+          value += size.openShutters.contains(cell)
+              ? 16
+              : focus.contains(Tile.shutter)
+              ? 8
+              : 3;
+        }
+      }
+      if (size.canalGates.isNotEmpty && focus.contains(Tile.canal)) {
+        value += 9 * size.canalGates.where(affected.contains).length;
+      }
+      if (size.gilding && focus.contains(Tile.gilding)) {
+        final reach = {...affected};
+        if (!shape) {
+          for (var i = 1; i < path.length; i++) {
+            final a = path[i - 1], b = path[i];
+            if (size.rowOf(a) == size.rowOf(b)) {
+              for (var x = 0; x < size.columns; x++) {
+                reach.add(size.cellAt(x, size.rowOf(a))!);
+              }
+            }
+            if (size.columnOf(a) == size.columnOf(b)) {
+              for (var y = 0; y < size.rows; y++) {
+                reach.add(size.cellAt(size.columnOf(a), y)!);
+              }
+            }
+          }
+        }
+        final fresh = reach
+            .where((i) => board[i] != Tile.water && !size.gilded.contains(i))
+            .length;
+        value += fresh * 1.7;
+      }
+      for (final i in affected) {
+        if (size.facing.containsKey(i) ||
+            board[i] == Tile.stone ||
+            board[i].isIron) {
+          value += 3;
+        }
+        if (size.vines.contains(i) || size.stains.contains(i)) value += 15;
+      }
+      if (size.stains.length >= 16) {
+        value += size.stains.where(affected.contains).length * 8;
       }
       if (focus.contains(Tile.fence) ||
           focus.contains(Tile.vine) ||
@@ -602,13 +744,11 @@ final class BlindPlayer {
         }
         if (focus.contains(Tile.vine)) {
           value += size.vines
-              .where((i) => affected.contains(i) || grid.near[i].any(clears))
+              .where((i) => affected.contains(i) && !size.stains.contains(i))
               .length;
         }
         if (focus.contains(Tile.ink)) {
-          value += size.stains
-              .where((i) => clears(i) || grid.near[i].any(clears))
-              .length;
+          value += size.stains.where(affected.contains).length;
         }
       }
       for (final i in affected) {
@@ -653,6 +793,9 @@ final class BlindPlayer {
           : _random.nextDouble();
       if (noticed) {
         final entry = (path: List<int>.of(path), score: score);
+        if (pressing && (urgent == null || urgent!.score < score)) {
+          urgent = entry;
+        }
         if (remember) remembered = entry;
         if (retain) {
           retained = entry;
@@ -708,12 +851,7 @@ final class BlindPlayer {
       final hits = <int>{
         ...purification,
         for (final (i, tile) in view.board.indexed)
-          if (tile == Tile.bell &&
-                  !shape.diamond &&
-                  i > c.first &&
-                  i < c[2] &&
-                  i % size.columns > c.first % size.columns &&
-                  i % size.columns < c[2] % size.columns ||
+          if (tile == Tile.bell && _encloses(shape, i, size.columns) ||
               t.tracesWith(tile) ||
               tile.numbered && tile.cardSuit == t ||
               tile == Tile.wild && c.contains(i))
@@ -723,7 +861,7 @@ final class BlindPlayer {
     }
     final w = size.columns;
     void considerCard(int origin, int i) {
-      final hits = _blast(
+      final hits = blastEstimate(
         view,
         origin,
         i,
@@ -746,20 +884,8 @@ final class BlindPlayer {
       final t = board[i];
       if (t.numbered) {
         considerCard(i, i);
-      } else if (t == Tile.antimony) {
-        final column = [i];
-        for (var j = i - w; j >= 0 && board[j] != Tile.water; j -= w) {
-          column.add(j);
-          if (board[j].isIron ||
-              board[j] == Tile.bell ||
-              board[j] == Tile.stone ||
-              board[j] == Tile.mirror ||
-              board[j] == Tile.shield ||
-              board[j] == Tile.cogwheel) {
-            break;
-          }
-        }
-        consider([i], column);
+      } else if (t == Tile.antimony || t.popess) {
+        consider([i], blastEstimate(view, i, i, estimate: true));
       } else if (t == Tile.elastic) {
         for (final path in _bands(view, i)) {
           consider(path, path, challenge: 1);
@@ -795,32 +921,21 @@ final class BlindPlayer {
           [i],
           [
             for (final (j, piece) in board.indexed)
-              if (piece.traceableElement ||
-                  piece.isIron ||
-                  piece == Tile.tin ||
-                  piece == Tile.silver ||
-                  piece == Tile.gold ||
-                  piece == Tile.lead)
-                j,
+              if (piece.pipTarget) j,
           ],
         );
       } else if (t == Tile.lovers && !view.size.enclosed(i)) {
         for (var j = 0; j < board.length; j++) {
           if (board[j].numbered && !view.size.enclosed(j)) considerCard(i, j);
         }
-      } else if (t.popess || t == Tile.emperor) {
-        consider(
-          [i],
-          [
-            for (var j = 0; j < board.length; j++)
-              if (t == Tile.emperor
-                  ? board[j].numbered
-                  : t == Tile.popessRow
-                  ? i ~/ w == j ~/ w
-                  : i % w == j % w)
-                j,
-          ],
-        );
+      } else if (t == Tile.emperor) {
+        final cards = [
+          for (final (j, tile) in board.indexed)
+            if (tile.numbered) j,
+        ];
+        if (cards.isNotEmpty) {
+          consider([i], cards, setup: 2 + cards.length.toDouble());
+        }
       } else if (t == Tile.fool || t == Tile.empress || t == Tile.magician) {
         consider([i], [], setup: t == Tile.fool ? .25 : .8);
       }
@@ -831,6 +946,14 @@ final class BlindPlayer {
         if (++scans > p.depth * 3) return;
         for (final j in grid.near[path.last]) {
           if (path.contains(j) || size.blocked(path.last, j)) continue;
+          if (size.stains.contains(j) ||
+              size.vines.contains(j) ||
+              size.flowers.contains(j) ||
+              size.knots.contains(j) ||
+              size.shutters.contains(j)) {
+            if (t.pip && path.length >= 2) consider([...path, j], [...path, j]);
+            continue;
+          }
           final next = board[j];
           if (t.pip &&
               next.acceptsTrace(t) &&
@@ -844,20 +967,14 @@ final class BlindPlayer {
               challenge: needed && path.length >= 4 ? 2 : 0,
             );
           } else if (path.length >= 2 &&
+              t.pip &&
               (next == Tile.bell ||
-                  t.pip &&
-                      (next.traceableElement ||
-                          next.isIron ||
-                          next == Tile.tin ||
-                          next == Tile.silver ||
-                          next == Tile.lead ||
-                          next == Tile.gold ||
-                          next == Tile.zinc ||
-                          next == Tile.antimony))) {
+                  next.pipTarget ||
+                  markedSide(path.last, j))) {
             consider([...path, j], [...path, j]);
-          } else if (next == Tile.mirror && path.length >= 2 ||
+          } else if (t.pip && next == Tile.mirror && path.length >= 2 ||
               next.frozen && next.cardSuit == t) {
-            consider([...path, j], path, setup: .4);
+            consider([...path, j], [...path, j], setup: .4);
           } else if (path.length < depth &&
               (t.tracesWith(next) ||
                   next == Tile.wild &&
@@ -915,6 +1032,9 @@ final class BlindPlayer {
     }
     if (retained != null && !samples.contains(retained)) {
       samples[0] = retained!;
+    }
+    if (urgent != null && samples.isNotEmpty && !samples.contains(urgent)) {
+      samples.last = urgent!;
     }
     considered?.addAll(samples.map((sample) => sample.path));
     for (final sample in samples) {

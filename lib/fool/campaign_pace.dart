@@ -36,23 +36,25 @@ extension CampaignTargets on RefillPace {
     return restore ? RefillPace.standard : RefillPace.blazing;
   }
 
-  int _masterLimit(PuzzleDefinition puzzle) => switch (puzzle.id) {
-    '035' || '144' => 21,
-    '017' || '159' => 20,
-    '024' || '043' || '104' => 19,
-    '054' || '245' => 18,
-    '124' => max(16, puzzle.limit - 5),
-    '138' => 17,
-    '075' || '154' || '205' || '210' => 16,
-    '250' || '260' => 15,
-    '049' => 14,
-    '109' => 13,
-    '067' => 12,
-    '083' || '097' || '129' || '255' => 11,
-    '149' || '216' => 10,
-    '088' || '117' => 9,
-    _ => max(24, puzzle.limit - 2),
-  };
+  int _masterLimit(PuzzleDefinition puzzle) =>
+      max(puzzle.limit - 5, switch (puzzle.id) {
+        '035' || '144' => 21,
+        '017' || '159' => 20,
+        '024' || '043' || '104' => 19,
+        '054' || '245' => 18,
+        '124' => max(16, puzzle.limit - 5),
+        '138' => 17,
+        '154' => 17,
+        '075' || '205' || '210' => 16,
+        '250' || '260' => 15,
+        '049' => 14,
+        '109' => 13,
+        '066' || '083' || '088' || '149' => 12,
+        '097' || '129' || '255' => 11,
+        '216' => 10,
+        '117' => 9,
+        _ => max(24, puzzle.limit - 2),
+      });
 
   PuzzleDefinition targets(PuzzleDefinition puzzle, {bool legacy = false}) {
     final relief = switch (this) {
@@ -106,11 +108,14 @@ extension CampaignTargets on RefillPace {
     };
     final moves = min(
       puzzle.limit,
-      master ? _masterLimit(puzzle) : max(floor, puzzle.limit - cut),
+      master
+          ? _masterLimit(puzzle)
+          : max(blazing && puzzle.id == '042' ? 21 : floor, puzzle.limit - cut),
     );
     final goals = Map.of(puzzle.elements.goals);
     if (puzzle.difficulty == PuzzleDifficulty.normal &&
-        goals.length <= (stronger ? 3 : 2)) {
+        goals.length + (puzzle.elements.hasCompanion ? 1 : 0) <=
+            (stronger ? 3 : 2)) {
       for (final key in [
         ...goals.keys.where((g) => g.pip),
         ElementTile.salt,

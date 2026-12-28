@@ -38,15 +38,19 @@ Result playBlind(
   CampaignPace? history,
   TurnObserver? onTurn,
   MechanicUsage? usage,
+  bool countSuggestedMoves = true,
   bool recordChoices = true,
   int? refillSeed,
+  ElementDeal? startingDeal,
 }) {
-  final d = ElementDeal(
-    history?.paceFor(puzzle).targets(puzzle) ?? puzzle,
-    refillSeed: refillSeed,
-    pace: history?.paceFor(puzzle) ?? RefillPace.standard,
-    practicedShapes: history?.practicedShapes ?? false,
-  );
+  final d =
+      startingDeal ??
+      ElementDeal(
+        history?.paceFor(puzzle).targets(puzzle) ?? puzzle,
+        refillSeed: refillSeed,
+        pace: history?.paceFor(puzzle) ?? RefillPace.standard,
+        practicedShapes: history?.practicedShapes ?? false,
+      );
   final choices = Choices();
   var left = remaining(d);
   var misses = 0;
@@ -73,7 +77,9 @@ Result playBlind(
           'Stalled at ${puzzle.id} turn ${d.moves} with $rejected',
         );
       }
-      final track = usage != null && (view.hint == null || view.optional);
+      final track =
+          usage != null &&
+          (view.hint == null || countSuggestedMoves && view.optional);
       final stroke = onTurn == null && !track ? null : d.inspect(path);
       final ink = track && d.stains.isNotEmpty ? {...d.stains} : const <int>{};
       final delivered = track ? d.progress[ElementTile.lead] ?? 0 : 0;

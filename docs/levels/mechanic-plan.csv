@@ -11,251 +11,251 @@ level,mechanics
 010,numbered
 011,numbered salt
 012,numbered salt slide
-013,numbered salt
-014,numbered salt slide
-015,numbered salt
-016,numbered salt
-017,companion numbered salt
-018,salt slide
-019,numbered salt slide
-020,numbered salt
-021,fool numbered salt
-022,companion fool numbered salt
-023,numbered salt
-024,fool numbered salt
-025,companion numbered salt
-026,numbered salt sulfur
-027,numbered salt slide sulfur
-028,numbered salt sulfur
-029,fool numbered salt slide sulfur
-030,numbered salt sulfur
-031,numbered salt stone sulfur
-032,numbered salt stone sulfur
+013,knot numbered salt
+014,knot numbered salt slide
+015,knot numbered salt
+016,knot numbered salt
+017,companion knot numbered salt
+018,knot salt slide
+019,fool knot numbered salt
+020,fool knot numbered salt
+021,gilding numbered salt slide
+022,companion fool gilding numbered salt
+023,gilding numbered salt slide
+024,fool knot numbered salt
+025,companion gilding numbered salt
+026,gilding numbered salt sulfur
+027,knot numbered salt slide sulfur
+028,gilding numbered salt sulfur
+029,fool numbered salt slide stone sulfur
+030,numbered salt stone sulfur
+031,fool gilding numbered salt slide sulfur
+032,knot numbered salt sulfur
 033,companion numbered salt stone sulfur
-034,fool numbered salt slide sulfur
-035,fool numbered stone
-036,numbered slide stone sulfur
-037,numbered salt stone sulfur
-038,fool salt stone
-039,fool numbered salt stone
-040,companion fool numbered
-041,numbered salt stamp stone sulfur
-042,fool numbered stamp stone sulfur
-043,numbered salt slide stamp sulfur
-044,fool numbered salt stone sulfur
-045,fool numbered slide stamp stone sulfur
-046,magician numbered salt sulfur
-047,companion magician numbered salt stone sulfur
-048,fool magician numbered stamp stone
-049,magician numbered salt stone sulfur
-050,numbered salt stone sulfur
-051,companion numbered salt sulfur
-052,mercury numbered salt sulfur
-053,fool magician mercury numbered salt slide stamp
-054,fool magician mercury numbered stamp sulfur
-055,fool magician mercury numbered salt slide
-056,numbered salt shield sulfur
-057,magician mercury numbered shield stamp sulfur
-058,companion fool numbered salt sulfur
-059,magician mercury numbered salt stamp stone
-060,fool magician mercury numbered salt slide stamp
-061,numbered salt sulfur
-062,magician mercury numbered salt shield slide
-063,magician numbered salt shield stone
-064,companion fool magician mercury numbered sulfur
-065,fool magician mercury numbered shield slide sulfur
-066,mercury numbered popess salt sulfur
-067,fool mercury numbered popess salt
-068,fool magician mercury numbered sulfur
-069,magician popess salt stone sulfur
-070,companion magician numbered popess stamp sulfur
-071,cracked numbered salt stone sulfur
-072,cracked fool mercury numbered shield sulfur
-073,fool mercury popess slide stone sulfur
-074,fool mercury numbered popess salt slide
-075,cracked mercury numbered popess shield stamp stone
-076,companion numbered salt sulfur
-077,copper numbered salt sulfur
-078,copper cracked magician numbered shield stamp sulfur
-079,cracked fool numbered salt slide stone sulfur
+034,knot numbered salt sulfur
+035,fool knot numbered sulfur
+036,numbered salt stone sulfur
+037,gilding numbered salt sulfur
+038,fool knot salt
+039,knot numbered salt stamp sulfur
+040,companion knot numbered stamp sulfur
+041,numbered salt stone
+042,fool knot numbered stamp sulfur
+043,knot numbered salt stone sulfur
+044,numbered stone sulfur
+045,knot magician numbered salt sulfur
+046,fool knot magician numbered slide stamp sulfur
+047,companion numbered stone sulfur
+048,knot numbered salt slide stamp sulfur
+049,knot magician numbered salt
+050,knot sulfur
+051,companion knot numbered sulfur
+052,knot mercury numbered salt sulfur
+053,knot mercury numbered slide stamp
+054,knot magician mercury numbered stamp sulfur
+055,knot magician mercury numbered salt slide
+056,gilding knot numbered salt sulfur
+057,mercury numbered shutter stamp
+058,companion numbered salt shutter sulfur
+059,mercury numbered stamp stone
+060,fool knot mercury numbered salt slide
+061,fool magician numbered stamp stone sulfur
+062,cracked knot numbered salt sulfur
+063,cracked knot magician numbered salt stone
+064,companion mercury numbered shutter
+065,numbered stone sulfur
+066,magician mercury numbered shutter slide sulfur
+067,cracked numbered salt shutter sulfur
+068,knot magician numbered salt
+069,companion numbered shutter stamp sulfur
+070,mercury numbered popess salt shutter sulfur
+071,knot mercury numbered popess slide stamp
+072,canal cracked mercury numbered sulfur
+073,canal mercury slide
+074,fool numbered popess salt slide stone
+075,cracked knot mercury numbered stamp stone
+076,companion numbered shutter sulfur
+077,copper knot numbered salt sulfur
+078,canal copper cracked magician numbered stamp sulfur
+079,cracked numbered slide stone sulfur
 080,fool magician mercury numbered stamp stone
-081,copper numbered salt sulfur vine
-082,magician mercury numbered shield sulfur vine
-083,numbered popess stone sulfur vine
-084,companion cracked numbered popess sulfur vine
-085,magician mercury numbered salt shield slide vine
-086,copper cracked numbered salt sulfur
-087,cracked magician mercury numbered popess stamp sulfur
-088,fool popess salt shield stone
-089,companion magician mercury numbered shield slide stamp
-090,fool magician numbered salt slide stamp vine
-091,copper empress numbered salt stone sulfur
-092,cracked empress mercury numbered popess sulfur
-093,fool mercury popess salt slide stone
-094,fool numbered popess salt stamp stone
-095,copper numbered salt sulfur
-096,copper numbered press salt stone sulfur
-097,copper magician mercury numbered press salt vine
-098,copper empress magician numbered slide vine
-099,empress mercury numbered press salt shield
-100,companion copper empress numbered press salt sulfur
-101,companion mercury numbered salt sulfur
+081,stone sulfur
+082,copper gilding numbered press salt stone sulfur
+083,canal numbered popess press sulfur
+084,companion cracked numbered popess shutter sulfur
+085,canal salt slide
+086,fool magician numbered shutter sulfur
+087,cracked knot mercury numbered popess press stamp sulfur
+088,knot popess salt stone
+089,companion magician mercury numbered slide stamp stone
+090,canal numbered salt slide stamp
+091,copper numbered press stone sulfur
+092,copper knot numbered salt sulfur vine
+093,fool popess salt slide stone vine
+094,numbered press salt stamp stone
+095,copper empress numbered salt stone sulfur
+096,cracked empress mercury numbered shutter sulfur
+097,copper empress numbered press vine
+098,copper magician numbered shutter slide vine
+099,empress mercury numbered press salt stone
+100,companion copper numbered press salt vine
+101,companion mercury numbered shutter
 102,iron numbered salt sulfur
-103,iron mercury salt slide stone sulfur
-104,copper fool mercury popess sulfur
-105,copper fool iron mercury slide stone
-106,copper iron popess salt shield
+103,iron slide sulfur
+104,copper mercury shutter sulfur
+105,copper fool mercury slide stone
+106,copper iron
 107,empress iron magician mercury numbered press slide stamp
-108,companion fool mercury popess shield sulfur
-109,cracked iron numbered salt sulfur
-110,cracked mercury numbered popess shield stamp vine
-111,emperor iron numbered salt sulfur
-112,copper cracked emperor mercury numbered press shield
-113,companion iron numbered salt sulfur
-114,empress magician numbered shield slide stamp vine
-115,magician mercury popess salt stone
-116,copper fool mercury popess slide sulfur
-117,copper iron numbered salt shield
-118,companion copper emperor magician mercury numbered press
-119,cracked emperor magician mercury numbered press salt
-120,popess salt shield stone vine
-121,companion copper numbered salt sulfur
-122,copper numbered salt sulfur tin
-123,cracked emperor iron numbered press sulfur tin
-124,fool mercury numbered press salt shield stamp
-125,magician popess salt stone vine
-126,copper numbered popess salt slide tin
-127,emperor iron numbered slide stamp stone vine
-128,companion magician numbered salt sulfur tin
-129,copper mercury numbered shield sulfur
-130,fool iron magician mercury salt
-131,numbered pope salt sulfur tin
-132,cracked numbered pope press slide stone sulfur vine
-133,copper numbered pope salt shield stamp
-134,companion numbered popess salt vine
-135,copper fool magician mercury slide vine
-136,bell copper mercury numbered sulfur
-137,bell cracked iron numbered press shield slide tin
-138,bell cracked numbered pope shield stamp vine
-139,bell companion copper numbered popess salt
+108,companion knot sulfur vine
+109,numbered salt stone
+110,canal cracked empress mercury numbered press
+111,cracked numbered popess salt shutter sulfur
+112,copper cracked knot numbered stamp stone vine
+113,companion iron salt sulfur
+114,copper numbered slide stamp vine
+115,emperor gilding iron numbered salt sulfur
+116,emperor numbered shutter slide sulfur
+117,copper iron numbered salt
+118,companion copper magician numbered press shutter
+119,cracked numbered press salt vine
+120,canal popess salt stone vine
+121,companion copper numbered shutter
+122,numbered salt shutter sulfur tin
+123,cracked iron numbered press sulfur tin
+124,knot mercury numbered press salt stamp
+125,magician popess salt vine
+126,copper gilding numbered salt slide tin
+127,numbered slide stamp tin vine
+128,companion numbered shutter sulfur tin
+129,bell copper mercury numbered sulfur
+130,bell cracked numbered press slide sulfur vine
+131,canal copper mercury numbered sulfur
+132,fool iron magician mercury salt
+133,copper numbered stamp stone
+134,companion numbered salt vine
+135,knot numbered pope sulfur tin
+136,copper numbered pope slide stone vine
+137,bell cracked numbered pope press slide tin
+138,bell copper cracked numbered pope stamp vine
+139,bell companion copper numbered
 140,bell empress iron numbered sulfur
-141,companion fool numbered salt sulfur
-142,numbered salt silver sulfur
-143,iron numbered silver slide stone sulfur vine
-144,iron mercury numbered salt shield
-145,magician mercury numbered pope press slide stamp vine
-146,ink numbered salt silver sulfur
-147,cracked ink numbered salt silver sulfur
-148,companion copper numbered press shield vine
-149,bell copper iron popess shield
-150,copper cracked mercury numbered silver stone
-151,lovers numbered salt silver sulfur
-152,lovers magician numbered shield silver slide stamp
-153,cracked emperor numbered pope press shield slide vine
-154,ink iron numbered shield sulfur
-155,companion ink magician sulfur vine
-156,mercury numbered popess press silver stamp tin
-157,fool iron popess shield slide vine
-158,companion empress lovers numbered salt silver sulfur
-159,bell ink iron mercury sulfur
-160,mercury popess shield slide stone sulfur
-161,companion mercury numbered salt sulfur
+141,companion knot numbered salt sulfur
+142,numbered salt shutter silver sulfur
+143,numbered silver slide sulfur vine
+144,canal mercury numbered salt
+145,numbered pope press slide stamp stone tin vine
+146,knot mercury numbered press stamp
+147,copper iron popess slide stone vine
+148,companion copper knot numbered press vine
+149,iron numbered stone sulfur
+150,knot numbered silver slide stamp
+151,bell copper popess stone
+152,ink numbered salt silver sulfur
+153,copper cracked emperor ink numbered pope press slide stone
+154,companion magician stone sulfur
+155,knot lovers numbered salt silver sulfur
+156,cracked lovers numbered stone tin
+157,cracked ink lovers numbered silver sulfur
+158,companion numbered salt shutter silver
+159,bell ink iron stone sulfur
+160,canal mercury popess slide stone sulfur
+161,companion numbered shutter sulfur
 162,ink lead numbered salt sulfur
 163,copper fool lead salt slide vine
-164,ink iron popess salt slide sulfur
-165,copper iron salt stone vine
-166,lead numbered salt silver sulfur
-167,emperor lovers numbered shield slide stamp sulfur
-168,companion cracked fool mercury numbered press shield
-169,bell copper mercury numbered shield
-170,copper emperor iron numbered stamp tin
-171,chariot lead numbered salt sulfur
-172,chariot magician numbered shield slide sulfur
-173,chariot ink lead numbered shield slide sulfur
-174,chariot companion mercury sulfur vine
-175,chariot iron magician stone sulfur
-176,copper mirror numbered salt slide
-177,magician mirror popess salt sulfur
-178,chariot companion lead numbered salt sulfur
-179,bell cracked empress numbered press shield stamp tin
+164,ink popess slide sulfur
+165,copper vine
+166,copper knot numbered salt shutter slide
+167,canal numbered slide stamp sulfur
+168,companion cracked fool knot mercury numbered press
+169,iron numbered shield sulfur
+170,lovers numbered shield slide sulfur
+171,bell mercury
+172,copper emperor iron numbered stamp tin
+173,ink lead slide
+174,companion stone sulfur vine
+175,chariot knot lead numbered salt sulfur
+176,chariot lead numbered shutter silver sulfur
+177,chariot numbered shield sulfur
+178,companion lead numbered shutter sulfur
+179,bell cracked numbered press stamp tin
 180,copper fool ink iron slide sulfur
 181,companion ink numbered salt
-182,gold numbered shield sulfur
-183,cracked empress fool gold numbered silver stamp
+182,gold numbered shield shutter sulfur
+183,cracked gold numbered shield silver stamp
 184,fool iron magician mercury slide sulfur
-185,chariot iron salt stone vine
-186,gold numbered salt sulfur vine
-187,empress ink iron mirror numbered slide stamp vine
-188,companion ink magician numbered shield
-189,copper cracked iron lovers numbered pope press slide
-190,bell copper iron popess shield
-191,ink justice numbered salt sulfur
-192,iron justice mirror numbered pope stamp vine
-193,chariot iron mercury salt slide vine
-194,chariot companion copper lead magician
-195,magician popess slide stone sulfur vine
-196,copper fool iron mercury salt stone
+185,iron salt stone vine
+186,mercury stone
+187,canal ink iron numbered slide stamp tin
+188,companion ink numbered shield silver
+189,numbered slide stone sulfur vine
+190,canal copper numbered shutter stamp vine
+191,copper cracked iron lovers numbered pope press slide
+192,bell copper iron mirror popess
+193,chariot iron mirror salt slide vine
+194,chariot companion copper lead magician shutter
+195,ink justice numbered salt sulfur
+196,gold justice numbered sulfur vine
 197,cracked gold justice mirror numbered press sulfur
-198,companion justice numbered popess vine
+198,companion copper numbered popess vine
 199,emperor magician mirror numbered silver tin
-200,bell copper ink salt slide vine
-201,chariot companion lead mercury slide
+200,bell copper salt slide stone vine
+201,chariot companion lead mercury slide stone
 202,numbered phosphorus shield stone sulfur
-203,chariot iron numbered phosphorus shield stone sulfur
+203,iron numbered phosphorus shield sulfur
 204,empress numbered phosphorus press shield slide stamp tin
-205,cracked emperor magician mercury numbered vine
-206,cogwheel lead numbered stone
-207,cogwheel copper iron magician phosphorus popess salt
-208,companion phosphorus popess shield vine
-209,bell phosphorus popess shield slide sulfur
-210,cogwheel lead magician numbered silver stone
-211,hermit mercury numbered phosphorus shield sulfur
-212,copper gold hermit iron mirror numbered shield
-213,chariot mercury numbered salt shield sulfur
-214,companion copper ink phosphorus vine
-215,copper phosphorus salt stone vine
-216,copper justice numbered press salt silver slide stamp
-217,lead magician numbered pope press slide sulfur
-218,companion fool justice numbered vine
-219,cogwheel empress iron magician numbered vine
+205,canal cracked emperor magician numbered tin vine
+206,cracked numbered shutter silver slide tin
+207,mirror phosphorus
+208,companion phosphorus shield vine
+209,copper phosphorus salt stone vine
+210,gold mirror numbered
+211,bell phosphorus popess shield slide sulfur
+212,copper flower numbered press salt silver slide stamp
+213,flower numbered salt shield sulfur
+214,companion copper ink phosphorus stone
+215,hermit mercury numbered phosphorus shield sulfur
+216,hermit lead mirror numbered silver
+217,flower lead numbered pope press slide sulfur
+218,companion fool justice numbered silver vine
+219,canal copper iron magician numbered vine
 220,bell hermit ink phosphorus salt
-221,companion cracked gold mercury numbered sulfur
+221,companion cracked gold mercury numbered shutter
 222,antimony numbered shield silver stamp tin
-223,antimony cogwheel ink salt slide stone sulfur
-224,copper cracked iron lead mercury numbered
-225,gold numbered shield slide sulfur tin
-226,antimony numbered press salt silver vine
-227,antimony cogwheel mercury numbered phosphorus stamp stone
-228,companion copper ink salt slide sulfur
-229,bell copper cracked gold iron numbered
-230,lead mercury numbered press sulfur vine
-231,antimony ink mirror phosphorus salt stone wheel
-232,iron numbered silver stamp tin wheel
-233,mercury numbered salt shield slide sulfur
-234,companion copper lead phosphorus vine
-235,cracked gold ink numbered stone sulfur
-236,antimony iron numbered salt silver slide tin
-237,antimony bell mercury numbered stamp sulfur
-238,companion copper numbered press salt vine
-239,cogwheel ink numbered phosphorus stone wheel
-240,antimony iron lead numbered sulfur wheel
-241,companion mercury numbered salt shield slide sulfur
-242,gold numbered silver tin zinc
-243,copper numbered shield stamp vine zinc
-244,cracked ink numbered salt stone sulfur
-245,iron mercury mirror numbered phosphorus slide
-246,antimony elastic numbered salt sulfur
-247,bell copper elastic lead mercury
-248,companion gold numbered silver stamp zinc
-249,numbered salt shield slide sulfur vine
-250,cogwheel ink numbered phosphorus press tin zinc
-251,iron numbered salt strength sulfur
-252,antimony copper cracked lead numbered strength
-253,mercury mirror numbered slide stone vine
-254,companion numbered phosphorus salt stamp sulfur
-255,antimony ink iron stone zinc
-256,bell elastic gold numbered press shield silver tin
-257,copper mercury salt slide sulfur
-258,antimony companion cracked iron numbered phosphorus zinc
-259,ink lead numbered press stone strength vine
-260,elastic mercury salt slide strength sulfur zinc
+223,antimony mirror salt slide stone sulfur vine
+224,copper cracked iron knot lead mercury numbered
+225,flower gold numbered press shield slide sulfur tin
+226,antimony flower numbered phosphorus press salt silver
+227,mercury mirror numbered stamp
+228,companion copper ink slide sulfur
+229,cogwheel lead numbered shutter stone
+230,cogwheel hermit iron numbered silver stamp tin
+231,bell copper cracked gilding gold iron numbered press
+232,flower iron lead numbered press salt sulfur
+233,canal mercury numbered salt shield slide sulfur
+234,companion copper knot lead phosphorus vine
+235,antimony ink mirror phosphorus salt wheel
+236,cracked gold ink numbered stone sulfur wheel
+237,antimony bell cogwheel mercury numbered stamp wheel
+238,companion copper numbered press salt tin vine
+239,cogwheel ink numbered phosphorus press sulfur wheel
+240,cracked flower iron lead numbered slide stone
+241,antimony companion mercury numbered press shield slide sulfur
+242,gold mercury numbered shutter silver stamp zinc
+243,copper numbered salt stamp stone vine zinc
+244,canal cracked knot numbered salt sulfur vine
+245,cogwheel mercury mirror numbered phosphorus shield slide
+246,gilding gold iron numbered press silver stamp tin
+247,bell ink lead
+248,companion gold mercury numbered shutter stamp zinc
+249,antimony elastic numbered salt sulfur
+250,cracked elastic flower lead numbered salt sulfur
+251,canal cracked numbered salt shield slide sulfur vine
+252,cogwheel ink numbered press shield stone zinc
+253,canal iron mirror numbered press slide stamp tin vine
+254,companion copper cracked numbered phosphorus shutter silver stamp
+255,iron numbered salt strength sulfur
+256,antimony ink iron stone strength zinc
+257,copper elastic mercury numbered slide strength sulfur
+258,antimony cogwheel companion cracked numbered phosphorus stamp zinc
+259,ink lead numbered press stone strength
+260,elastic knot mercury salt slide sulfur zinc

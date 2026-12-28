@@ -213,17 +213,21 @@ void main() {
     expect(capacity(player), 7);
   });
 
-  test('Basket Court offers no move while the Press tutorial remains', () {
-    final basket = visible(ElementDeal(puzzles[94]));
-    expect(basket.hint, isNull);
-    expect(basket.optional, isFalse);
-    final press = visible(ElementDeal(puzzles[95]));
+  test('the Press and Empress hints appear on their scheduled lessons', () {
+    final practice = visible(ElementDeal(puzzles[93]));
+    expect(practice.hint, isNull);
+    expect(practice.optional, isFalse);
+    final empress = visible(ElementDeal(puzzles[94]));
+    expect(empress.hint, isNotNull);
+    expect(empress.optional, isTrue);
+    expect(empress.board[empress.hint!.single], Tile.empress);
+    final press = visible(ElementDeal(puzzles[81]));
     expect(press.hint, isNotNull);
     expect(press.optional, isTrue);
   });
 
   test('the stamp example is visible once and the reserve is absent', () {
-    final deal = ElementDeal(puzzles[40]);
+    final deal = ElementDeal(puzzles[38]);
     final view = visible(deal);
     expect(view.hint, deal.level.suggestions.first);
     expect(view.optional, isTrue);
@@ -342,7 +346,7 @@ void main() {
         return hits;
       }
 
-      expect(aimed(131), greaterThan(aimed(121)));
+      expect(aimed(135), greaterThan(aimed(121)));
     },
   );
 
@@ -362,7 +366,7 @@ void main() {
           for (final goal in after.entries) {
             final previous = before.goals[goal.key] ?? 0;
             if (goal.value > previous) {
-              expect(goal.key, isIn([Tile.vine, Tile.ink]));
+              expect(goal.key, isIn([Tile.vine, Tile.ink, Tile.flower]));
               growth += goal.value - previous;
             }
           }
@@ -412,7 +416,11 @@ void main() {
           (p) =>
               p.elements.guide.isEmpty &&
               p.elements.suggestions.isEmpty &&
-              p.masked.every((cell) => cell >= 6),
+              p.masked.every((cell) => cell >= 6) &&
+              List.generate(
+                6,
+                (i) => i,
+              ).every((i) => !ElementDeal(p).covered(i)),
         ),
       );
       deal.board.setAll(0, [
@@ -454,55 +462,58 @@ void main() {
     },
   );
 
-  test('Purification estimates one hit per visible target including distant obstacles', () {
-    final view = (
-      size: const VisibleSize(5, 3),
-      board: [
-        Tile.cup,
-        Tile.cup,
-        Tile.wand,
-        Tile.salt,
-        Tile.semi,
-        Tile.cup,
-        Tile.crystal,
-        Tile.cup,
-        Tile.iron,
-        Tile.warpedIron,
-        Tile.frozenSword,
-        Tile.cup,
-        Tile.stone,
-        Tile.wand,
-        Tile.sulfur,
-      ],
-      goals: {Tile.salt: 3},
-      moves: 5,
-      hint: null,
-      optional: false,
-      rank: 3,
-      diamonds: true,
-      sparks: false,
-      anchored: {13},
-    );
-    expect(diamondHits(view), {3, 4, 6, 8, 9, 10, 12, 13, 14});
-    final spark = (
-      size: view.size,
-      board: [...view.board.take(13), Tile.salt, Tile.sulfur],
-      goals: view.goals,
-      moves: view.moves,
-      hint: null,
-      optional: false,
-      rank: view.rank,
-      diamonds: true,
-      sparks: true,
-      anchored: <int>{},
-    );
-    final forward = Choices()..record(spark, [13, 14]);
-    final back = Choices()..record(spark, [14, 13]);
-    expect(forward.used, {'spark'});
-    expect(forward.opening, isNot(back.opening));
-    expect(gesture(view, [1, 5, 11, 7, 1]), 'diamond');
-    expect(gesture(view, [1, 7, 11, 5, 1]), 'diamond');
-  });
+  test(
+    'Purification estimates one hit per exposed element and skips obstacles',
+    () {
+      final view = (
+        size: const VisibleSize(5, 3),
+        board: [
+          Tile.cup,
+          Tile.cup,
+          Tile.wand,
+          Tile.salt,
+          Tile.semi,
+          Tile.cup,
+          Tile.crystal,
+          Tile.cup,
+          Tile.iron,
+          Tile.warpedIron,
+          Tile.frozenSword,
+          Tile.cup,
+          Tile.stone,
+          Tile.wand,
+          Tile.sulfur,
+        ],
+        goals: {Tile.salt: 3},
+        moves: 5,
+        hint: null,
+        optional: false,
+        rank: 3,
+        diamonds: true,
+        sparks: false,
+        anchored: {13},
+      );
+      expect(diamondHits(view), {3, 4, 6, 14});
+      final spark = (
+        size: view.size,
+        board: [...view.board.take(13), Tile.salt, Tile.sulfur],
+        goals: view.goals,
+        moves: view.moves,
+        hint: null,
+        optional: false,
+        rank: view.rank,
+        diamonds: true,
+        sparks: true,
+        anchored: <int>{},
+      );
+      final forward = Choices()..record(spark, [13, 14]);
+      final back = Choices()..record(spark, [14, 13]);
+      expect(forward.used, {'spark'});
+      expect(forward.opening, isNot(back.opening));
+      expect(gesture(view, [1, 5, 11, 7, 1]), 'diamond');
+      expect(gesture(view, [1, 7, 11, 5, 1]), 'diamond');
+    },
+  );
 
   test('a blind player can discover a Copper and Mercury spark from visible pieces', () {
     final view = (
@@ -561,7 +572,10 @@ void main() {
   test('forced hints are followed and snapshots survive engine turns', () {
     final deal = ElementDeal(puzzles.first);
     final snapshot = visible(deal);
-    final opening = List.of(deal.board.map((t) => t.visibleTile));
+    final opening = [
+      for (final (i, t) in deal.board.indexed)
+        deal.covered(i) ? Tile.water : t.visibleTile,
+    ];
     for (final p in Persona.values) {
       expect(BlindPlayer(p, 12).choose(snapshot), deal.lesson);
     }

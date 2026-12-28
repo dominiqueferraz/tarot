@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/diagnostics/playthrough_log.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
 import 'package:tarot_squared/fool/arcana_reserve.dart';
+import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
@@ -74,16 +75,16 @@ void main() {
     },
   );
 
-  test('an element trace can also break a Mirror', () {
+  test('an element trace cannot break a Mirror', () {
     final d = ElementDeal(
       _catalog(
         ['CCCCC', 'CCCCC', 'mm?CC', 'CCCCC', 'CCCCC'],
         facing: {'C3': 1},
       ).puzzles.single,
     );
-    expect(d.canContinueElementStroke([10, 11, 12]), isTrue);
-    expect(d.play([10, 11, 12]), isTrue);
-    expect(d.facing, isEmpty);
+    expect(d.inspect([10, 11, 12]), isNull);
+    expect(d.play([10, 11, 12]), isFalse);
+    expect(d.facing, contains(12));
   });
 
   test('a Two reflects in the preview and every wave uses the same angle', () {
@@ -287,12 +288,32 @@ void main() {
     },
   );
 
+  test(
+    'early stock leaves one arrival for later unless the deal needs help',
+    () {
+      final puzzle = _catalog(
+        ['CCWOO', 'WCSCO', 'CCOOW', 'SW@OO', 'CCSOW'],
+        antimonyEvery: 1,
+        goals: {'@': 3, 'W': 40},
+      ).puzzles.single;
+      int stock(ElementDeal deal) {
+        expect(deal.play([0, 1]), isTrue);
+        return deal.board.where((t) => t == ElementTile.antimony).length;
+      }
+
+      expect(stock(ElementDeal(puzzle)), 2);
+      expect(stock(ElementDeal(puzzle, legacyGoalSupply: true)), 3);
+      expect(stock(ElementDeal(puzzle, pace: RefillPace.retryAgain)), 3);
+      expect(stock(ElementDeal(puzzle)..moves = puzzle.limit - 5), 3);
+    },
+  );
+
   test('an Antimony refill enters at the top while the quota is open', () {
     final d = ElementDeal(
       _catalog(
         ['CCWOO', 'WCSCO', 'CCOOW', 'SW@OO', 'CCSOW'],
         antimonyEvery: 1,
-        goals: {'@': 3, 'W': 40},
+        goals: {'@': 4, 'W': 40},
       ).puzzles.single,
     );
     expect(d.play([0, 1]), isTrue);
@@ -459,7 +480,7 @@ void main() {
     }
   });
 
-  test('clockwise Revolution turns the shield back toward the crystal', () {
+  test('clockwise Revolution moves the shield without exposing its back', () {
     final d = ElementDeal(
       _catalog(
         ['&CWO.', 'WCWCO', 'C[@OW', 'SWCO]', 'CCSOW', 'WCWCC'],
@@ -472,10 +493,11 @@ void main() {
     expect(d.play([0, 0]), isTrue);
     expect((d.size.columns, d.size.rows), (6, 5));
     expect(d.masked, {29});
-    expect(d.facing, {9: 2, 26: 2});
+    expect(d.facing, {9: 1, 26: 2});
+    expect(d.level.facing, {9: 1, 26: 1});
     expect(d.board[15], ElementTile.antimony);
     expect(d.play([15]), isTrue);
-    expect(d.facing, {26: 3});
+    expect(d.facing, {9: 1, 26: 3});
   });
 
   test(
@@ -620,6 +642,13 @@ void main() {
             (before.rows, before.columns),
             reason: reason,
           );
+          if (version == null) {
+            final turn = BoardTurn(before, clockwise: count == 2);
+            expect(
+              d.level.triangles,
+              turn.positions(puzzle.elements.triangles),
+            );
+          }
           final lanes = d.level.refillLanes.expand((lane) => lane);
           expect(
             lanes,
@@ -658,6 +687,24 @@ void main() {
     expect(rectangular, isPositive);
     expect(sloped, isPositive);
     expect(historical, isPositive);
+  });
+
+  test('a saved pre-88 turn keeps the original Shield orientation rule', () {
+    final catalog = _catalog(
+      ['&CWO.', 'WCWCO', 'C[@OW', 'SWCO]', 'CCSOW', 'WCWCC'],
+      facing: {'B3': 1, 'E4': 0},
+    );
+    final restored = ActiveDeal.restore(
+      '[14,"240",[],null,87,0,0,0,0,0,"standard",0,0,0]',
+      catalog,
+      0,
+      null,
+    )!;
+    expect(restored.elements.play([0, 0]), isTrue);
+    expect(restored.elements.facing, {9: 2, 26: 2});
+    restored.restart();
+    expect(restored.elements.play([0, 0]), isTrue);
+    expect(restored.elements.facing, {9: 1, 26: 2});
   });
 
   test('resume replays both rotations, falls, facing and supply', () async {

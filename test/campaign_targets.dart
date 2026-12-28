@@ -17,6 +17,7 @@ const calibrationSeeds = [0, 10000];
 }
 
 enum CampaignTarget {
+  onboarding(.99, .75, 1),
   tutorial(.99, .99, 1),
   normal(.80, .75, .85),
   hard(.50, .45, .55),
@@ -25,7 +26,10 @@ enum CampaignTarget {
   const CampaignTarget(this.rate, this.lower, this.upper);
   final double rate, lower, upper;
 
-  String status(double observed) => observed < lower
+  bool _below(double value) =>
+      this == onboarding ? value <= lower : value < lower;
+
+  String status(double observed) => _below(observed)
       ? 'low'
       : observed > upper
       ? 'high'
@@ -34,11 +38,13 @@ enum CampaignTarget {
   bool confirmedMiss(int first, int holdout, int attempts) {
     final a = clearInterval(first, attempts);
     final b = clearInterval(holdout, attempts);
-    return a.$2 < lower && b.$2 < lower || a.$1 > upper && b.$1 > upper;
+    return _below(a.$2) && _below(b.$2) || a.$1 > upper && b.$1 > upper;
   }
 
   static CampaignTarget forPuzzle(PuzzleDefinition puzzle) {
-    if (int.parse(puzzle.id) <= 11 || puzzle.compulsoryMoves > 0) {
+    final number = int.parse(puzzle.id);
+    if (number <= 10) return onboarding;
+    if (number == 11 || puzzle.compulsoryMoves > 0) {
       return tutorial;
     }
     return switch (puzzle.difficulty) {

@@ -672,19 +672,19 @@ class PuzzleDefinition {
     _ => null,
   };
 
-  bool get awardsPopess => id == "066";
-  bool get awardsStrength => id == "251";
-  bool get awardsWheel => id == "231";
-  bool get awardsHermit => id == "211";
-  bool get awardsJustice => id == "191";
-  bool get awardsChariot => id == "171";
-  bool get awardsLovers => id == "151";
-  bool get awardsPope => id == "131";
-  bool get awardsEmperor => id == "111";
-  bool get awardsEmpress => id == "091";
-  bool get awardsMagician => id == "046";
+  bool get awardsPopess => id == "070";
+  bool get awardsStrength => id == "255";
+  bool get awardsWheel => id == "235";
+  bool get awardsHermit => id == "215";
+  bool get awardsJustice => id == "195";
+  bool get awardsChariot => id == "175";
+  bool get awardsLovers => id == "155";
+  bool get awardsPope => id == "135";
+  bool get awardsEmperor => id == "115";
+  bool get awardsEmpress => id == "095";
+  bool get awardsMagician => id == "045";
 
-  bool get awardsFool => id == "021";
+  bool get awardsFool => id == "019";
   bool isWaterGap(int cell) => masked.contains(cell);
 
   static Map<int, int> _openingValues(
@@ -863,7 +863,7 @@ PuzzleDefinition _withCompanion(
 class PuzzleCatalog {
   PuzzleCatalog._(this.puzzles, this._savedDeals);
 
-  static const boardVersion = 78;
+  static const boardVersion = 88;
   static const assetPath = 'assets/puzzles/elements.json';
   static const _clearedPrefix = 'cleared:';
   final List<PuzzleDefinition> puzzles;
@@ -872,7 +872,7 @@ class PuzzleCatalog {
   PuzzleDefinition savedDealPuzzle(PuzzleDefinition current, int version) =>
       _savedDeals.lookup(current, version);
 
-  factory PuzzleCatalog.parse(String source, {bool companions = true}) {
+  factory PuzzleCatalog.parse(String source) {
     final data = _object(jsonDecode(source), 'catalog');
     if (data['version'] != 3) {
       throw const FormatException('Unknown puzzle format version.');
@@ -899,7 +899,6 @@ class PuzzleCatalog {
         final base = PuzzleDefinition.fromSavedBoard(
           currentBoard,
           allowsDiamonds: allowsDiamonds,
-          companions: companions,
         );
         for (final cell in base.elements.triangles.keys) {
           if (cell < base.size.columns ||
@@ -922,7 +921,7 @@ class PuzzleCatalog {
     }
     return PuzzleCatalog._(
       List.unmodifiable(puzzles),
-      _SavedPuzzles(boards, savedDealOverrides, companions),
+      _SavedPuzzles(boards, savedDealOverrides),
     );
   }
 

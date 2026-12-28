@@ -55,6 +55,9 @@ class MechanicRotationTest(unittest.TestCase):
             fixed = ["companion"] if i % 5 == 2 else []
             required, optional = rotation(rows, i, None, fixed, set(), random.Random(i))
             rows[i] = required + optional
+            kinds = {rules[m]["kind"] for m in rows[i]}
+            self.assertTrue({"element", "obstacle"} <= kinds, i)
+            self.assertLessEqual(len({"mercury", "ink", "vine", "flower"} & set(rows[i])), 1, i)
         samples = {i: (1, dict.fromkeys(row, 1), {}) for i, row in rows.items()}
         self.assertEqual(audit(rows, samples, rules, io.StringIO()), [])
 
@@ -63,6 +66,7 @@ class MechanicRotationTest(unittest.TestCase):
         rules = registry()
         before = priority(rows, "tin", 221, rules["tin"])
         rules.update(schedule(future=221))
+        rules["future"].update(boards20=1, uses20=1)
         validate_rates(rules)
         self.assertEqual(before, priority(rows, "tin", 221, rules["tin"]))
         self.assertIn("future", rotation(rows, 221, 5, [], set(), random.Random(1), rules)[0])
@@ -135,7 +139,7 @@ class MechanicRotationTest(unittest.TestCase):
     def test_numbered_is_optional_and_rank_practice_is_reserved(self):
         with (directory / "mechanic-plan.csv").open() as source:
             rows = {int(r["level"]): r["mechanics"].split() for r in csv.DictReader(source)}
-        for level in (23, 24, 61, 62, 86, 87, 126, 127, 147, 148, 166, 167, 186, 187):
+        for level in (34, 35, 43, 44, 67, 68, 86, 87, 109, 110, 149, 150, 189, 190):
             fixed, _ = rotation(rows, level, None, [], set(), random.Random(1))
             self.assertIn("numbered", fixed)
         rules = schedule(numbered=1, salt=1, sulfur=1, tin=1)

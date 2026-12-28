@@ -1,6 +1,35 @@
 # VII · The Chariot · 161–180
 
-The Charioteer loads the ingots, brings the foals together and carries the map to the ship. [Schedule](../campaign.md#playable-chariot-schedule) · [Mechanics](../mechanics.md#playable-harbour-road) · [Advance](../trumps.md#the-chariot-in-the-element-campaign)
+## Playable deals · version 88
+
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+
+| Deal | Tier | Moves | Objectives | Reference opening |
+|---|---|---:|---|---|
+| 161 | Normal | 24 | foals, 10 sulfur, 16 sword, 1 shutter, 29 cup | `C2 C3 C4 D4 D5;B2 B3 A3` |
+| 162 | Normal | 36 | 3 lead, 5 salt, 6 sulfur, 10 cup, 1 ink | `D4;G4` |
+| 163 | Hard | 21 | 3 copperOre, 3 salt, 3 lead, 2 vine, 10 cup | `E8 E7 E6 E5;B2 B3 C3 D3` |
+| 164 | Normal | 24 | 4 ink, 10 sulfur, 17 cup | `D1 C1 C2 C3;D2 D3 D4 C4` |
+| 165 | Normal | 26 | 15 copperOre, 1 vine | `D4 D5 C5 C6;F5 E5 E4 E3 D3 D2` |
+| 166 | Normal | 36 | 5 copperOre, 4 salt, 9 sword, 1 shutter, 1 knot | `G6;H2 H3 G3` |
+| 167 | Normal | 24 | 7 sulfur, 34 sword, 7 canal squares | `C1 F1 F6 C6 C1;E2 D2 D3` |
+| 168 | Hard | 17 | foals, 14 wand, 1 mercury, 17 sword, 1 knot | `F7;B3 C3` |
+| 169 | Normal | 29 | 7 sulfur, 26 wand, 2 iron, 1 shield, 17 cup | `A3 C3 C6 A6 A3;C4` |
+| 170 | Normal | 27 | 6 sulfur, 33 wand, 18 cup, 1 shield | `D4 G3;B5 B4 B3 C3 D3` |
+| 171 | Normal | 34 | 3 bell, 1 mercury, 42 coin | `G2 H2 H3 G3 F3;E2 F2 F3` |
+| 172 | Normal | 24 | 7 copperOre, 41 coin, 2 iron | `D1 E2 D3 C2 D1;F7` |
+| 173 | Hard | 17 | 3 lead, 1 ink, 34 cup | `C2 D2 D1;E2 G4 E6 C4 E2` |
+| 174 | Normal | 36 | foals, 3 sulfur, 18 cup, 1 stone, 5 vine, 12 sword | `E6 F6 F7 E7 E6;E4 D4 D3 D2` |
+| 175 | Normal | 30 | 3 lead, 7 salt, 4 sulfur, 1 knot, 10 coin | `D4;F5` |
+| 176 | Normal | 24 | 3 lead, 10 sulfur, 10 silver, 1 shutter, 10 coin | `C5;C7` |
+| 177 | Normal | 24 | 7 sulfur, 28 coin, 21 cup, 1 shield | `E6 F6 F7 E7 E6;D4` |
+| 178 | Normal | 24 | foals, 3 lead, 10 sulfur, 9 cup, 1 shutter | `B4 C4 C5;F2 F3` |
+| 179 | Normal | 24 | 17 tin, 74 coin, 3 bell | `G1;D3 E4 D5 C4 D3` |
+| 180 | Normal | 36 | 6 copperOre, 7 sulfur, 2 iron, 1 ink, 18 coin | `F2 G3 F4 E3 F2;A5 A6 B6 B5` |
+
+## Earlier design and playtests
+
+The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 
 **Foals · [winning routes](README.md#companion-playtests).** 161 (8 / 9 / 24 moves) · 168 (19 / 20 / 11 / 20 moves) · 174 (11 / 18 / 13 moves) · 178 (12 / 8 / 7 moves).
 
@@ -11,10 +40,10 @@ The [catalog](../../assets/puzzles/elements.json) sets the supply and limits. Th
 | Level and errand | Role | Goals | Opening trump | Decision and payoff |
 |---|---|---|---|---|
 | 161 · A Pair of Reins. Harness both foals for the trip. | Foal debut | Both foals, Salt, Sulfur, Swords | — | Lead the first foal from C2 to the left harness at D5, leaving F5 for the second. |
-| 162 · The First Ingot. Bring the first ingot ashore. | Lead debut | Lead, Salt, Sulfur, Cups | — | Use the compulsory Five to open the middle, then choose between the Sulfur column and the Eight under the outside ingot. Check the stain at C2 after the guide. |
+| 162 · The First Ingot. Bring the first ingot ashore. | Lead debut | Lead, Salt, Sulfur, Cups | — | Fire D4, then close E2–H2–H4–E4–E2. The Ink spreads twice while the ingots descend. |
 | 163 · Salt Wharf. Load the salt sacks. | Practice | Copper, Salt, Lead | Fool | Close D2–F2–F4–D4–D2 to free C3 and G4, or use the Fool to rearrange the approach. |
-| 164 · The Iron Grille. Open the yard gate. | Combination | Ink, Salt, Sulfur | Popess | B6–A6–A5 leaves both pools to grow. The diamond at B4 cuts the count from eight to two on turn five. Open with the Popess instead to finish Salt first. Slide H4 → G5. |
-| 165 · Lamp Oil. Light the loading bay. | Practice | Copper, Salt | — | C5–C6 cuts the lower branch at B5. Take B4 next or leave it to spread while scoring Salt. |
+| 164 · The Iron Grille. Open the yard gate. | Hard | Ink, Salt, Sulfur | Popess | Trace F3–F4–E4 and F2–F1. The pool grows from four to six stains. Sweep from G1 to wash the top row. |
+| 165 · Lamp Oil. Light the loading bay. | Practice | Copper, Salt | — | Ignite C5–C6, then close E5–F5–F6–E6–E5 to leave just one branch. |
 | 166 · Nine Lanterns. Signal across the yard. | Nine debut | Lead, Salt, Sulfur, Fives | — | Try the long diagonal or work the lower rectangle. Keep the longer runs for the requested Fives. |
 | 167 · Stone Steps. Clear the steps to the stable. | Combination | Sulfur, Coins, Swords | Emperor, Lovers | B7–C7 opens a lane. H6 scores 2 Sulfur, 1 Coin, 3 Swords. Wand stamp G3, slide A3 → B4. |
 | 168 · The Stable Yard. Bring the foals out together. | Reprise | Both foals, Threes, Wands | Fool | Harness both foals beside D6. Start with F2–F3–E3 or clear space first. Press B1, cracked blank H4. |

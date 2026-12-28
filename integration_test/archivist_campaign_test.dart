@@ -67,25 +67,18 @@ void main() {
     final spread = d.lastSpread!;
     expect(spread.converted, {d.size.parseCell('B6')});
     expect(spread.explosions, isEmpty);
+    final destination = center('B6');
     final predicted = find.byWidgetPredicate(
-      (w) =>
-          w is Semantics &&
-          w.properties.value?.contains(english.previewReaction) == true,
+      (w) => w is Semantics && w.properties.selected == true,
     );
     expect(
-      predicted,
-      findsNWidgets({...spread.converted, ...spread.ironHits}.length),
+      predicted.evaluate().any(
+        (e) =>
+            (tester.getCenter(find.byWidget(e.widget)) - destination).distance <
+            .1,
+      ),
+      isFalse,
     );
-    for (final i in {...spread.converted, ...spread.ironHits}) {
-      final point = center(d.size.cellLabel(i));
-      expect(
-        predicted.evaluate().any(
-          (e) =>
-              (tester.getCenter(find.byWidget(e.widget)) - point).distance < .1,
-        ),
-        isTrue,
-      );
-    }
     if (const bool.fromEnvironment('CAPTURE_TAROT_UI')) {
       await captureCampaignBoard(tester, 'held-archive-reaction');
     }

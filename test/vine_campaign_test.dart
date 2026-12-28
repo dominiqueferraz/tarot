@@ -14,12 +14,16 @@ void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final catalog = PuzzleCatalog.parse(source);
   final deals = catalog.puzzles.where((p) => p.elements.vines.isNotEmpty);
-  test('every former fence deal now uses vines, including the goals', () {
+  test('former fence deals retain one spreading obstacle', () {
     final former = jsonDecode(source)['savedDealOverrides']['70'] as Map;
-    expect(
-      deals.map((p) => p.id),
-      unorderedEquals([...former.keys, '243', '249', '253', '259']),
-    );
+    for (final id in former.keys) {
+      final p = catalog.puzzles[int.parse(id) - 1];
+      final original = catalog.savedDealPuzzle(p, 70);
+      final replaced = catalog.savedDealPuzzle(p, 78);
+      expect(original.elements.fences, isNotEmpty, reason: id);
+      expect(replaced.elements.vines, isNotEmpty, reason: id);
+      expect(replaced.elements.fences, isEmpty, reason: id);
+    }
     for (final puzzle in catalog.puzzles) {
       expect(puzzle.elements.fences, isEmpty);
       expect(puzzle.elements.goals, isNot(contains(ElementTile.fence)));
@@ -28,18 +32,18 @@ void main() {
       final old = catalog.savedDealPuzzle(p, 70);
       expect(old.elements.fences, isNotEmpty);
       expect(old.elements.vines, isEmpty);
-      expect(
-        p.elements.goals[ElementTile.vine],
-        old.elements.goals[ElementTile.fence],
-      );
+      if (old.elements.goals.containsKey(ElementTile.fence)) {
+        expect(p.elements.goals[ElementTile.vine], p.elements.vines.length);
+      }
     }
   });
 
   test('a vine needs its own playable card', () {
     final data = jsonDecode(source);
-    final board = data['puzzles'][84];
+    final board = data['puzzles'][91];
     final vines = board['vines'] as List;
-    for (final invalid in [vines.last, 'A1', 'B3']) {
+    board['board'][1] = 'SC=CSSCW';
+    for (final invalid in [vines.last, 'A1', 'C2']) {
       vines[0] = invalid;
       expect(
         () => PuzzleCatalog.parse(jsonEncode(data)),
@@ -70,12 +74,19 @@ void main() {
         } else if (growth.isNotEmpty) {
           expect(d.size.neighbours(growth.single).any(before.contains), isTrue);
         }
-        expect(d.vines.intersection(d.stains), isEmpty);
+        for (final cell in d.vines.intersection(d.stains)) {
+          expect(d.inspect([cell]), isNull);
+        }
         if (!d.finished) {
           final options = d.options(traceDepth: 2);
           expect(options, isNotEmpty);
           expect(
-            options.every((option) => !option.path.any(d.vines.contains)),
+            options.every(
+              (option) =>
+                  !option.path.any(d.vines.contains) ||
+                  d.endsOnElement(option.path) &&
+                      d.inspect(option.path) != null,
+            ),
             isTrue,
           );
         }

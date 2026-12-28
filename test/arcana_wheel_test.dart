@@ -28,7 +28,7 @@ Future<void> checkEarnedWheel(
     artwork: art,
     initialLanguage: 'en',
     initialCardEdition: edition,
-    unlockedPuzzle: '093',
+    unlockedPuzzle: '097',
     reserve: reserve,
   );
   await tester.pumpWidget(
@@ -40,10 +40,10 @@ Future<void> checkEarnedWheel(
           ),
   );
   await tester.pumpAndSettle();
-  await openPhase(tester, '093');
+  await openPhase(tester, '097');
   await capture?.call('board');
   final board = tester.getRect(find.byKey(const Key('element-board')));
-  final puzzle = catalog.puzzles.singleWhere((p) => p.id == '093');
+  final puzzle = catalog.puzzles.singleWhere((p) => p.id == '097');
   final pitch = board.width / puzzle.size.columns;
   final opening = puzzle.elements.opening;
   Offset center(int cell) =>

@@ -1,6 +1,39 @@
 # The Fool · 001–024
 
-For current routes and difficulty, see [campaign validation](README.md#playable-campaign-calibration). The replay and power tables below use the current board-wide sweeps. Earlier studies describe the boards tested at the time.
+## Playable deals · version 88
+
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+
+| Deal | Tier | Moves | Objectives | Reference opening |
+|---|---|---:|---|---|
+| 001 | Normal | 27 | 35 cup | `A4 B4;A2 C2 C4 A4 A2` |
+| 002 | Normal | 25 | 30 sword | `B2 D2 D4 B4 B2;D5 E5 E6 D6` |
+| 003 | Normal | 30 | puppy, 38 cup | `B1 B2 A2 A3;A3 A4 B4 B5 B6` |
+| 004 | Normal | 28 | 21 wand, 20 sword | `C3 D3;C3 F3 F4 C4 C3` |
+| 005 | Normal | 35 | 62 cup | `A4 B4 B3;B4` |
+| 006 | Normal | 33 | 23 wand, 29 cup | `E2 G2 G4 E4 E2;B5 B4 C4 D4` |
+| 007 | Normal | 35 | 33 sword | `D2 D1;E2 G2 G6 E6 E2` |
+| 008 | Normal | 24 | 16 coin, 19 cup | `B3 D3 D6 B6 B3;F2 F3 F4 E4` |
+| 009 | Normal | 36 | puppy, 29 coin | `B4 B5 C5 D5 E5;E5 E6` |
+| 010 | Normal | 24 | 14 wand, 9 sword, 14 coin | `H7 G7;B2 C2 C4 B4 B2` |
+| 011 | Normal | 36 | 13 salt, 19 wand | `C1 C2;A2 B2` |
+| 012 | Normal | 36 | 10 salt, 20 cup | `B1 C1 D1 E1;C1 B1 A1` |
+| 013 | Normal | 33 | 7 salt, 24 wand, 1 knot | `C2 E2 E3 C3 C2;D6 D5 E5 E4` |
+| 014 | Normal | 26 | 14 salt, 1 knot | `F2 F3;E3` |
+| 015 | Normal | 34 | 11 salt, 9 coin, 1 knot | `C3 C4 B4 B5 C5;G1 F1 F2` |
+| 016 | Normal | 36 | 9 salt, 1 knot | `C1 D2 C3 B2 C1;E5 D5 D6` |
+| 017 | Hard | 20 | puppy, 6 salt, 1 knot | `G1 F1 E1 E2 D2;F3 F2` |
+| 018 | Normal | 34 | 13 salt, 15 coin, 1 knot | `C6 H6 H7 C7 C6;D1 D2 D3` |
+| 019 | Normal | 36 | 7 salt, 1 knot | `A2;C3 D4 C5 B4 C3` |
+| 020 | Normal | 36 | 11 salt, 1 knot, 12 wand | `D2 F4 D6 B4 D2;D3 D4 D5 C5 C4` |
+| 021 | Normal | 36 | 14 salt, 48 gilding | `E2 D2 D3 C3 C2;B3 G3 G4 B4 B3` |
+| 022 | Normal | 25 | puppy, 10 salt, 42 gilding | `E3 E2 D2 D3 C3;B4 C5 B6 A5 B4` |
+| 023 | Normal | 24 | 12 salt, 43 gilding | `F5 E5 D5;E5` |
+| 024 | Hard | 18 | 12 salt, 1 knot | `E2;D1 E1 F1 F2 F3` |
+
+## Earlier design and playtests
+
+The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 
 The playable prologue runs from The Fool’s Step to Far Bank.
 

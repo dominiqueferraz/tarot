@@ -50,10 +50,14 @@ void showElementHelp(
         s.helpSaltShapesTitle,
         s.elementSaltShapeRule,
       ),
+    if (revealed.contains(HelpMechanic.elementKnot))
+      (HelpMechanic.elementKnot, s.boardKnot, s.knotRule),
     if (revealed.contains(HelpMechanic.elementFool))
       (HelpMechanic.elementFool, s.foolChapter, s.elementRenew),
     if (revealed.contains(HelpMechanic.arcanaReserve))
       (HelpMechanic.arcanaReserve, s.reserveTitle, s.reserveRule),
+    if (revealed.contains(HelpMechanic.elementGilding))
+      (HelpMechanic.elementGilding, s.boardGilding, s.gildingRule),
     if (revealed.contains(HelpMechanic.elementFour))
       (HelpMechanic.elementFour, s.helpFourTitle, s.elementFour),
     if (revealed.contains(HelpMechanic.elementSulfur))
@@ -78,6 +82,8 @@ void showElementHelp(
             ? '${s.archiveIceRule} ${s.archiveIceBook}'
             : s.archiveIceRule,
       ),
+    if (revealed.contains(HelpMechanic.elementShutter))
+      (HelpMechanic.elementShutter, s.boardShutter, s.shutterRule),
     if (revealed.contains(HelpMechanic.elementFive))
       (HelpMechanic.elementFive, s.archiveFive, s.archiveFiveRule),
     if (revealed.contains(HelpMechanic.elementPopess))
@@ -118,6 +124,8 @@ void showElementHelp(
       (HelpMechanic.elementBell, s.foundryBell, s.foundryBellRule),
     if (revealed.contains(HelpMechanic.elementSilver))
       (HelpMechanic.elementSilver, s.loversSilver, s.loversSilverRule),
+    if (revealed.contains(HelpMechanic.elementCanal))
+      (HelpMechanic.elementCanal, s.boardCanal, s.canalRule),
     if (revealed.contains(HelpMechanic.elementInk))
       (HelpMechanic.elementInk, s.justiceInk, s.justiceInkRule),
     if (revealed.contains(HelpMechanic.elementEight))
@@ -142,6 +150,8 @@ void showElementHelp(
       (HelpMechanic.elementPhosphorus, s.hermitPhosphorus, s.phosphorusRule),
     if (revealed.contains(HelpMechanic.elementCogwheel))
       (HelpMechanic.elementCogwheel, s.cogwheel, s.cogwheelRule),
+    if (revealed.contains(HelpMechanic.elementFlower))
+      (HelpMechanic.elementFlower, s.boardFlower, s.flowerRule),
     if (revealed.contains(HelpMechanic.elementSolitude))
       (HelpMechanic.elementSolitude, s.hermitSolitude, s.hermitSolitudeRule),
     if (revealed.contains(HelpMechanic.elementAntimony))
@@ -202,9 +212,6 @@ void showElementHelp(
                   Text(s.elementBlastAbsorption),
                 ],
               ],
-              if (topic == HelpMechanic.elementCascade &&
-                  revealed.contains(HelpMechanic.elementMercury))
-                Text(s.elementReactionPreview),
               if (topic == HelpMechanic.elementShapes &&
                   revealed.contains(HelpMechanic.elementBlank))
                 Text(s.shapeCardsRule),

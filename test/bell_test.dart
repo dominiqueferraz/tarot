@@ -6,6 +6,8 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
+import 'package:tarot_squared/fool/stroke.dart';
+
 import 'companion_replays.dart';
 import 'element_replays.dart';
 
@@ -21,7 +23,7 @@ void main() {
     int marks = 3,
     int? seed,
   }) {
-    final size = catalog.puzzles[135].size;
+    const size = BoardSize(7, 7);
     final cells = List.filled(49, background);
     cells[size.parseCell('D4')] = '|';
     pieces.forEach((k, v) => cells[size.parseCell(k)] = v);
@@ -79,13 +81,8 @@ void main() {
     },
   );
 
-  for (final text in [
-    'B2 F2 F6 B6 B2',
-    'A2 F2 F6 A6 A2',
-    'D2 F4 D6 B4 D2',
-    'B1 C2 B3 A2 B1',
-  ]) {
-    test('$text rings once even with overlapping Purification', () {
+  for (final text in ['B2 F2 F6 B6 B2', 'A2 F2 F6 A6 A2', 'D2 F4 D6 B4 D2']) {
+    test('$text rings the enclosed Bell once', () {
       final d = board({});
       final route = path(d, text);
       expect(
@@ -98,15 +95,23 @@ void main() {
     });
   }
 
-  test('Echo sees the rank freed by this blast and skips a trapped rank', () {
+  test('Purification leaves a distant Bell silent', () {
+    final d = board({});
+    final route = path(d, 'B1 C2 B3 A2 B1');
+    expect(d.inspect(route)!.firstImpact, isNot(contains(d.level.bellCell)));
+    expect(d.play(route), isTrue);
+    expect(d.progress[bell], isNull);
+  });
+
+  test('Echo skips both the newly freed card and the trapped card', () {
     final d = board({'C3': '5', 'D3': '2', 'G7': '3'});
     final at = d.size.parseCell;
     d.vines.addAll([at('D3'), at('G7')]);
     final shot = d.inspect([at('C3')])!;
     expect(shot.resolutions.first.vineHits, {at('D3')});
-    expect(shot.resolutions.first.pulse, {at('D3')});
+    expect(shot.resolutions.first.pulse, isNot(contains(at('D3'))));
     expect(shot.resolutions.first.targets, isNot(contains(at('D3'))));
-    expect(shot.resolutions[1].refillBefore!.vines, {at('G7')});
+    expect(shot.resolutions, hasLength(1));
     expect(d.play(shot.path), isTrue);
     expect(d.vines, {at('G7')});
   });
@@ -122,15 +127,15 @@ void main() {
     expect(d.vines, isEmpty);
   });
 
-  test('Tin hits the card after a blast cuts its vine', () {
+  test('Tin cannot hit a card in the wave that cuts its vine', () {
     final d = board({'B2': '5', 'B3': 't', 'C3': 'C'}, goals: {'C': 1});
     final at = d.size.parseCell;
     d.vines.add(at('C3'));
     final shot = d.inspect([at('B2')])!;
     expect(shot.resolutions.first.vineHits, {at('C3')});
-    expect(shot.resolutions.first.disappearing, contains(at('C3')));
+    expect(shot.resolutions.first.disappearing, isNot(contains(at('C3'))));
     expect(d.play(shot.path), isTrue);
-    expect(d.progress[ElementTile.cup], 1);
+    expect(d.progress[ElementTile.cup] ?? 0, 0);
   });
 
   test('Echo optimizes the group, caps duplicate goals and breaks ties in reading order', () {
@@ -194,9 +199,12 @@ void main() {
     },
   );
 
-  test('one reactive piece fires normally on an element trace', () {
+  test('only a pip trace can ring the Bell and trigger a reactive piece', () {
     final d = board({'B4': 'u', 'C4': 'u', 'D6': 't'}, goals: {'t': 1});
     final route = path(d, 'B4 C4 D4');
+    expect(d.inspect(route), isNull);
+    expect(d.inspect(route.take(2).toList()), isNotNull);
+    d.board[route.first] = d.board[route[1]] = ElementTile.wand;
     final waves = d.inspect(route)!.resolutions;
     expect(waves.first.pulse.single, d.size.parseCell('D6'));
     expect(d.play(route), isTrue);
@@ -279,11 +287,12 @@ void main() {
     );
     var trumpet = false, rite = false;
     for (final p in ids) {
-      final runs =
-          companionReplays[p.id] ??
-          elementReplays[p.id]!.entries
-              .where((e) => e.key != 'loss')
-              .map((e) => e.value);
+      final runs = [
+        ...?companionReplays[p.id],
+        ...elementReplays[p.id]!.entries
+            .where((e) => e.key != 'loss')
+            .map((e) => e.value),
+      ];
       for (final steps in runs) {
         final d = ElementDeal(p);
         for (final text in steps.split(';')) {

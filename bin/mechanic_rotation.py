@@ -4,6 +4,7 @@ import random
 from pathlib import Path
 
 
+REFERENCE_END = 220
 directory = Path(__file__).resolve().parents[1] / "docs/levels"
 
 
@@ -22,6 +23,7 @@ def registry():
     return rules
 
 
+SPREADERS = {"mercury", "ink", "vine", "flower"}
 VARIANTS = {"fixed_variant", "card_variant"}
 
 
@@ -54,12 +56,16 @@ def load_plan():
 def priority(rows, name, level, rule):
     rate = float(rule["boards20"]) / 20
     debt = 0
-    for i in range(int(rule["debut"]), level):
-        debt = max(-0.5, min(1.25, debt + rate - int(name in rows.get(i, ()))))
-    return min(1.5, debt + rate)
+    for i in range(max(int(rule["debut"]), REFERENCE_END + 1 if level > REFERENCE_END else 1), level):
+        debt = max(0, debt + rate - int(name in rows.get(i, ())))
+    limit = min(1, float(rule["boards20"]) * 0.75)
+    due = debt + rate
+    if due + rate > min(2, rate * 15) + 1e-8:
+        return 10 + due
+    return min(1.5, due) / limit
 
 
-def paced_draw(rows, level, rules, required, eligible, variants, slots, rng):
+def paced_draw(rows, level, rules, required, eligible, variants, slots, rng, mix=False):
     scores = {}
     previous = set(rows.get(level - 1, ()))
     for m in sorted(set(eligible) | variants):
@@ -74,10 +80,26 @@ def paced_draw(rows, level, rules, required, eligible, variants, slots, rng):
         selected = ["numbered"] if numbered and "numbered" not in required else []
         pool = [m for m in eligible if m != "numbered" and
                 (not rules[m]["requires"] or rules[m]["requires"] in required.union(selected))]
-        count = slots - len(selected)
-        if not 0 <= count <= len(pool):
+        pool.sort(key=scores.get, reverse=True)
+        if mix:
+            for kind in ("element", "obstacle"):
+                if any(rules[m]["kind"] == kind for m in required.union(selected)):
+                    continue
+                pick = next((m for m in pool if rules[m]["kind"] == kind and
+                             not (m in SPREADERS and SPREADERS & required.union(selected))), None)
+                if pick is not None:
+                    selected.append(pick)
+            if not all(any(rules[m]["kind"] == k for m in required.union(selected))
+                       for k in ("element", "obstacle")):
+                continue
+        for m in pool:
+            if len(selected) >= slots:
+                break
+            if m in selected or (m in SPREADERS and SPREADERS & required.union(selected)):
+                continue
+            selected.append(m)
+        if len(selected) != slots or len(SPREADERS & required.union(selected)) > 1:
             continue
-        selected.extend(sorted(pool, key=scores.get, reverse=True)[:count])
         core = required.union(selected)
         extras = [m for m in sorted(variants) if scores[m] >= 0.5 and
                   (not rules[m]["requires"] or rules[m]["requires"] in core)]
@@ -91,6 +113,7 @@ def paced_draw(rows, level, rules, required, eligible, variants, slots, rng):
 
 
 def rotation(rows, level, size, fixed, unavailable, rng, rules=None):
+    mix = rules is None and level >= 13
     if rules is None:
         rules = registry()
         if any(level - debut in (0, 1) for debut in rank_schedule().values()):
@@ -101,7 +124,7 @@ def rotation(rows, level, size, fixed, unavailable, rng, rules=None):
     for m in sorted(unlocked):
         start = debuts[m]
         age = level - start
-        if rules[m]["kind"] in {"layout", "arcana"} and age != 0:
+        if rules[m]["kind"] in {"layout", "arcana"} and age != 0 and not (rules[m]["kind"] == "arcana" and age == 1):
             if m in fixed or m in rows.get(level, ()) and m not in unavailable:
                 required.add(m)
             else:
@@ -145,7 +168,7 @@ def rotation(rows, level, size, fixed, unavailable, rng, rules=None):
         raise ValueError("Slot count conflicts with required or available mechanics")
     slots = size - len(core_required)
     return sorted(required), paced_draw(
-        rows, level, rules, required, eligible, variants - required - unavailable, slots, rng
+        rows, level, rules, required, eligible, variants - required - unavailable, slots, rng, mix
     )
 
 

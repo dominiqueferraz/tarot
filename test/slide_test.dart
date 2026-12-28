@@ -11,8 +11,8 @@ import 'element_replays.dart';
 
 void main() {
   final source = File('assets/puzzles/elements.json').readAsStringSync();
-  final campaign = PuzzleCatalog.parse(source, companions: false);
-  final gasworks = campaign.puzzles.singleWhere((p) => p.id == '036');
+  final campaign = PuzzleCatalog.parse(source);
+  final doubleSlope = campaign.puzzles.singleWhere((p) => p.id == '023');
   test('square boards retain vertical refill and draw order', () {
     for (final board in campaign.puzzles) {
       if (board.elements.triangles.isNotEmpty) continue;
@@ -59,7 +59,7 @@ void main() {
     ]) {
       final data = jsonDecode(source);
       final level = (data['puzzles'] as List).singleWhere(
-        (p) => p['id'] == '036',
+        (p) => p['id'] == '023',
       );
       level['board'][row] = cells;
       expect(
@@ -108,9 +108,9 @@ void main() {
   });
 
   test(
-    'Gasworks slides the Sword right and leaves the full leftward lane intact',
+    '023 slides the Sword right and leaves the full leftward lane intact',
     () {
-      final d = ElementDeal(gasworks);
+      final d = ElementDeal(doubleSlope);
       final at = d.size.parseCell;
       final before = List.of(d.board);
       expect(d.play([at('B3'), at('B2')]), isTrue);
@@ -121,11 +121,11 @@ void main() {
       expect(d.board[at('F3')], before[at('F3')]);
     },
   );
-  test('the courtyard sends the Sword left into G3', () {
-    final d = ElementDeal(campaign.puzzles.singleWhere((p) => p.id == '043'));
+  test('048 sends the Sword left into G3', () {
+    final d = ElementDeal(campaign.puzzles.singleWhere((p) => p.id == '048'));
     final at = d.size.parseCell;
     final sword = d.board[at('H2')];
-    expect(d.play('D6 E6 F6 G6 H6'.split(' ').map(at).toList()), isTrue);
+    expect(d.play('F1 F2 G2 G3'.split(' ').map(at).toList()), isTrue);
     expect(d.level.fallSource(at('G3'), d.fallRows[at('G3')]!), at('H2'));
     expect(d.board[at('G3')], sword);
   });

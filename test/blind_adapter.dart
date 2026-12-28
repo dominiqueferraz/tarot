@@ -99,6 +99,11 @@ final _tiles = [
       ElementTile.zinc => Tile.zinc,
       ElementTile.elastic => Tile.elastic,
       ElementTile.strength => Tile.strength,
+      ElementTile.knot => Tile.knot,
+      ElementTile.shutter => Tile.shutter,
+      ElementTile.canal => Tile.canal,
+      ElementTile.gilding => Tile.gilding,
+      ElementTile.flower => Tile.flower,
       ElementTile.mirror => Tile.mirror,
       ElementTile.bell => Tile.bell,
       ElementTile.vine => Tile.vine,
@@ -184,12 +189,25 @@ View visible(
       d.fences.isEmpty ? const {} : Set.unmodifiable(d.fences),
       d.stains.isEmpty ? const {} : Set.unmodifiable(d.stains),
       d.vines.isEmpty ? const {} : Set.unmodifiable(d.vines),
+      d.facing.isEmpty
+          ? const {}
+          : Map.unmodifiable({
+              for (final e in d.facing.entries)
+                if (!covered.contains(e.key) && !d.covered(e.key))
+                  e.key: e.value,
+            }),
+      d.level.knots.isEmpty ? const {} : Set.unmodifiable(d.knots),
+      d.level.shutters.isEmpty ? const {} : Set.unmodifiable(d.shutters),
+      d.openShutters.isEmpty ? const {} : Set.unmodifiable(d.openShutters),
+      d.level.flowers.isEmpty ? const {} : Set.unmodifiable(d.flowers),
+      d.gilded.isEmpty ? const {} : Set.unmodifiable(d.gilded),
+      d.level.gilding,
+      d.looseKnots.isEmpty ? const {} : Set.unmodifiable(d.looseKnots),
+      d.level.canals.isEmpty ? const {} : Set.unmodifiable(d.canalGates),
     ),
     board: List<Tile>.unmodifiable([
       for (final (i, t) in d.board.indexed)
-        (covered.contains(i) || d.stains.contains(i) || d.vines.contains(i))
-            ? Tile.water
-            : t.visibleTile,
+        (covered.contains(i) || d.covered(i)) ? Tile.water : t.visibleTile,
     ]),
     goals: counters ?? remaining(d),
     moves: d.remaining,

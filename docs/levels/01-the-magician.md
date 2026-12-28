@@ -1,6 +1,41 @@
 # I · The Magician · 025–050
 
-For current routes and difficulty, see [campaign validation](README.md#playable-campaign-calibration). The replay and power tables below use the current board-wide sweeps. Earlier studies describe the boards tested at the time.
+## Playable deals · version 88
+
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+
+| Deal | Tier | Moves | Objectives | Reference opening |
+|---|---|---:|---|---|
+| 025 | Normal | 28 | kitten, 9 salt, 11 cup, 40 gilding | `A4 A3 B3;B4 C4 C5 D5 D6` |
+| 026 | Normal | 36 | 4 salt, 6 sulfur, 40 gilding | `A2 B2;C4 D4` |
+| 027 | Normal | 30 | 7 salt, 8 sulfur, 1 knot | `D5 E5 E4;A4 A3 B3 C3 C2` |
+| 028 | Normal | 30 | 6 salt, 8 sulfur, 60 gilding | `A5 A4 B4;B2 G2 G6 B6 B2` |
+| 029 | Normal | 28 | 7 salt, 10 sulfur, 13 sword, 1 stone | `B6 C6 C5 D5;F3 F4 F5 E5` |
+| 030 | Normal | 24 | 15 salt, 17 sulfur, 1 stone | `D3;D6 E6` |
+| 031 | Normal | 28 | 5 salt, 7 sulfur, 50 gilding | `B2 C2 C3 D3 D2;D5 E5 E6 F6 F7` |
+| 032 | Normal | 24 | 13 salt, 9 sulfur, 1 knot | `C2 D3 C4 B3 C2;D6 C6 C5` |
+| 033 | Normal | 25 | kitten, 8 salt, 10 sulfur, 1 stone | `E2 D2 D3 D4;D4` |
+| 034 | Normal | 36 | 8 salt, 5 sulfur, 13 cup, 1 knot | `A5 B5 C5 D5 E5;E5` |
+| 035 | Hard | 23 | 22 wand, 9 sulfur, 1 knot | `C5 C4 B4 B3;D2 C2 C3 B3` |
+| 036 | Normal | 36 | 3 salt, 7 sulfur, 3 stone | `E3;F5 F4` |
+| 037 | Normal | 36 | 6 salt, 6 sulfur, 13 sword, 39 gilding | `E5 E4 D4 C4;C7 C6 C5 C4` |
+| 038 | Normal | 32 | 8 salt, 3 cup, 1 knot | `E4 G6 E8 C6 E4;F3 F2` |
+| 039 | Normal | 25 | 8 salt, 9 sulfur, 1 knot, 13 wand | `A4 A5 B5 C5 C4;A5 A4 B4 C4` |
+| 040 | Normal | 29 | kitten, 23 sword, 5 sulfur, 1 knot | `G3 G2;E3` |
+| 041 | Normal | 25 | 19 salt, 1 stone | `E1;F2 F1` |
+| 042 | Hard | 21 | 15 sulfur, 20 coin, 1 knot | `C2;D1 D2 D3` |
+| 043 | Normal | 36 | 3 salt, 3 sulfur, 1 knot, 1 stone | `A4 B4 B3 C3 D3 D4;D4` |
+| 044 | Normal | 25 | 16 sulfur, 3 stone | `B5 C5 C6;E5 D5` |
+| 045 | Normal | 36 | 9 salt, 9 sulfur, 13 cup, 1 knot | `D3;G4 D4 D2 G2 G4` |
+| 046 | Normal | 29 | 32 wand, 6 sulfur, 2 knot | `D4;F3` |
+| 047 | Normal | 24 | kitten, 11 sulfur, 15 coin, 1 stone | `E1 D1 C1 B1;B1 B2` |
+| 048 | Normal | 27 | 7 salt, 9 sulfur, 1 knot, 13 wand | `C6 G6 G7 C7 C6;G4 G5 F5` |
+| 049 | Extra Hard | 9 | 7 salt, 1 knot, 20 cup | `D3;D3 D4 C4` |
+| 050 | Normal | 36 | 19 sulfur, 42 cup, 1 knot | `G7 F7 E7 D7 C7;C4 C5 B5 A5` |
+
+## Earlier design and playtests
+
+The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 
 **Kitten · [winning routes](README.md#companion-playtests).** 025 (10 / 16 / 26 moves) · 033 (16 / 27 / 32 moves) · 040 (18 / 21 / 21 moves) · 047 (22 / 35 / 25 moves).
 
@@ -17,7 +52,7 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 029 · Clockmakers’ Square | Reprise | Salt, Sulfur, Swords | Open B7 to slide Sulfur from A6, or clear Swords before the Salt hardens. |
 | 030 · Reading Room | Rest | Salt, Sulfur, Twos | Collect the early Sulfur pair or sweep Swords. Tap the Two when its neighbours are useful. |
 | 031 · Masons’ Yard | Debut · stone walls | Salt, Sulfur, Fours, stone | Fire the Four at E3. D3 opens and C3 keeps two studs. Hit C3 twice more to open the lane. |
-| 032 · Courthouse Steps | Practice | Salt, Sulfur, Twos, stone | Hit the nearer wall twice or aim a Four through the long lane to chip the four-stud sill. |
+| 032 · Courthouse Steps | Practice | Salt, Sulfur, Twos, stone | Close C2–D3–C4–B3–C2 to hit the exposed elements. The two studs on C3 stay intact. Aim a card blast at the wall. |
 | 033 · Engravers’ Arcade | Combination | Kitten, Salt, Sulfur, Threes | Choose when to sweep Coins and when to build and fire a Three. |
 | 034 · Canal Locks | Reprise | Fours, Salt, Sulfur | C1–D1–E1–E2–F2 builds a card. C1–D1–E1–F1–F2 builds a card. Slide H5 → G6. |
 | 035 · Municipal Press | Hard | Threes, Wands | F6–F5–E5–E4 builds a card. C8 renews the board. |

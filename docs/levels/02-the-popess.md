@@ -1,6 +1,40 @@
 # II · The Popess · 051–075
 
-For current routes and difficulty, see [campaign validation](README.md#playable-campaign-calibration). The replay and power tables below use the current board-wide sweeps. Earlier studies describe the boards tested at the time.
+## Playable deals · version 88
+
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+
+| Deal | Tier | Moves | Objectives | Reference opening |
+|---|---|---:|---|---|
+| 051 | Normal | 24 | owlet, 6 sulfur, 1 knot, 20 sword | `F2;B4 C5 B6 A5 B4` |
+| 052 | Normal | 36 | 5 salt, 6 sulfur, 3 mercury, 1 knot | `A1 A2;B6 C6 D6 E6` |
+| 053 | Normal | 25 | 29 coin, 2 knot, 1 mercury | `B6 G6 G8 B8 B6;A2` |
+| 054 | Hard | 17 | 15 sulfur, 15 cup, 1 mercury, 1 knot | `C2 D3 C4 B3 C2;D5 C5 B5` |
+| 055 | Normal | 31 | 5 salt, 13 coin, 1 knot, 1 mercury | `F3 E3 D3 C3;A8 B8 B7 C7` |
+| 056 | Normal | 24 | 7 salt, 10 sulfur, 1 knot, 34 gilding | `B4 B3 C3 D3;C3 C4 B4` |
+| 057 | Normal | 25 | 30 coin, 1 mercury, 1 shutter | `D6 C6 C7;C3 C2 D2 D1` |
+| 058 | Normal | 28 | owlet, 5 salt, 6 sulfur, 1 shutter | `G1 F1 F2;G3 G2 F2` |
+| 059 | Normal | 24 | 32 cup, 1 stone, 1 mercury | `A6;G4 H4 H5 G5 G4` |
+| 060 | Normal | 31 | 5 salt, 18 cup, 1 mercury, 1 knot | `E2;D2 D1 C1` |
+| 061 | Hard | 24 | 22 coin, 29 cup, 1 stone, 4 sulfur | `D2 H2 H3 D3 D2;A4` |
+| 062 | Normal | 25 | 3 salt, 10 sulfur, 1 knot, 13 wand | `A1 D1 D3 A3 A1;D1 D2 D3 D4 D5` |
+| 063 | Normal | 35 | 6 salt, 1 stone, 12 sword, 1 knot | `E5;E7` |
+| 064 | Normal | 25 | owlet, 23 coin, 1 shutter, 1 mercury | `A8 B8 B7;B7 B6` |
+| 065 | Normal | 35 | 15 sulfur, 1 stone, 37 cup | `B7 B6;C3 D3 E3` |
+| 066 | Extra Hard | 11 | 5 sulfur, 25 coin, 1 mercury, 1 shutter | `A7 G7 G8 A8 A7;C3 B3 B4 B5` |
+| 067 | Normal | 36 | 8 salt, 8 sulfur, 1 shutter, 13 wand | `A4 A3 B3 C3 C4 B4 B5;B5` |
+| 068 | Normal | 26 | 4 salt, 7 sword, 2 knot | `F3 F4 E4 E5 F5;F4` |
+| 069 | Normal | 25 | owlet, 6 sulfur, 24 wand, 1 shutter | `F3 G4 F5 E4 F3;B3 A3 A2` |
+| 070 | Normal | 34 | 7 salt, 11 sulfur, 1 shutter, 1 mercury | `D1 C1 C2;C4` |
+| 071 | Normal | 29 | 46 sword, 1 knot, 1 mercury | `A5 B5 B8 A8 A5;E3` |
+| 072 | Normal | 30 | 10 sulfur, 42 cup, 1 mercury, 5 canal squares | `A6 C6 C7 A7 A6;B3 C3 C2 D2` |
+| 073 | Normal | 28 | 1 mercury, 52 cup, 6 canal squares | `B4 D4 D6 B6 B4;D3 D2 D1` |
+| 074 | Normal | 28 | 5 salt, 12 sword, 1 stone | `H3 G3 F3 F2 G2;G4` |
+| 075 | Hard | 20 | 32 cup, 1 stone, 1 mercury, 1 knot | `A2 B2 B4 A4 A2;D4 D5 E5 E6 E7` |
+
+## Earlier design and playtests
+
+The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 
 The traveller follows the light at the City Archive into the care of a non-binary Asian archivist. The survey, the seed packets and the Empress’s correspondence provide separate clues. At 075 the restored map reveals the road to the Empress’s orchard. The next chapter begins at 076.
 
@@ -25,7 +59,7 @@ Every row is an authored playtest. The four suits continue through the supply. N
 | 059 · Cold Stair | Combination | Fours, Salt, Cups | D1–E1–E2 opens a lane. A4 creates wildcards. Wand stamp C4. |
 | 060 · Warming Room | Rest | Salt, Swords | C3 renews the board. E3 scores 1 Salt, 1 Sword. Wand stamp G2, slide D5 → E6. |
 | 061 · Rose Compass | Debut · Five | Salt, Sulfur, Fives | Fill the ordinary blank with five Wands. Its ring catches the diagonal Salt and the diagonal card beyond the Four’s cross. |
-| 062 · Brass Dividers | Practice | Fives, Salt, Cups | A2–A3–B3–C3–C4–D4 builds a card. C4–C3 opens a lane. Slide G1 → F2. |
+| 062 · Brass Dividers | Hard | Fives, Salt, Cups | Build a Five from A2–A3–B3–C3–C4–D4. Fire E2 to open the next lane. |
 | 063 · Scale Gallery | Reprise | Fours, Salt | A4 creates wildcards. D5 scores 1 Four, 1 Salt. |
 | 064 · Instrument Case | Combination | Owlet, Fives, Sulfur, Coins | Open with A8–B8–B7. Reach F4 from A8 while working on the counters. |
 | 065 · Sun Table | Rest | Sulfur, Coins | E5–E4 opens a lane. F3–F2–F1 scores 3 Coins. Slide E5 → F6. |

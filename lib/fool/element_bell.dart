@@ -5,7 +5,8 @@ extension _Bell on ElementDeal {
     final candidates = <int>[];
     final ordinary = <int>[];
     for (final (i, tile) in board.indexed) {
-      if (clear.contains(i) ||
+      if (!legacyObstacleHits && covered(i) ||
+          clear.contains(i) ||
           pending.contains(i) ||
           occupied(i) ||
           trapped.contains(i)) {

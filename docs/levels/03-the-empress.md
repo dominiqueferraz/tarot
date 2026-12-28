@@ -1,6 +1,40 @@
 # III · The Empress · 076–100
 
-For current routes and difficulty, see [campaign validation](README.md#playable-campaign-calibration). The replay and power tables below use the current board-wide sweeps. Earlier studies describe the boards tested at the time.
+## Playable deals · version 88
+
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+
+| Deal | Tier | Moves | Objectives | Reference opening |
+|---|---|---:|---|---|
+| 076 | Normal | 25 | eaglet, 10 sulfur, 1 shutter, 18 cup | `A2 B2 B4 A4 A2;C4 D4 D3` |
+| 077 | Normal | 24 | 6 salt, 9 sulfur, 4 copperOre, 1 knot, 10 cup | `C4 D4 D5 C5;A2 B2 B3` |
+| 078 | Normal | 31 | 6 copperOre, 7 sulfur, 10 sword, 6 canal squares, 10 coin | `A3 C3 C4 A4 A3;D5` |
+| 079 | Normal | 24 | 6 sulfur, 1 stone, 31 sword | `B4 A4 A5 B5;G6 G5 G4` |
+| 080 | Normal | 24 | 19 sword, 26 wand, 1 stone, 1 mercury | `B1;F4 F7 E7 E4 F4` |
+| 081 | Normal | 29 | 6 sulfur, 28 wand, 20 sword, 1 stone | `E2 H2 H3 E3 E2;D2 G2 G3 D3 D2` |
+| 082 | Normal | 32 | 8 salt, 10 sulfur, 3 stone, 46 gilding, 4 copperOre, 10 cup | `A5 G5 G6 A6 A5;C1 C2 B2` |
+| 083 | Extra Hard | 14 | 6 sulfur, 15 coin, 4 canal squares | `F2 F3 G3;H3 H2 G2 F2` |
+| 084 | Normal | 28 | eaglet, 11 sulfur, 1 shutter, 21 wand | `B8 C8 D8 E8 F8;F8 F7 F6` |
+| 085 | Normal | 36 | 10 salt, 9 canal squares | `F3 G4 F5 E4 F3;G5 F5 F4` |
+| 086 | Normal | 27 | 5 sulfur, 21 wand, 1 shutter, 20 sword | `B1 C2 B3 A2 B1;A6 D6 D7 A7 A6` |
+| 087 | Normal | 24 | 12 sulfur, 3 knot, 20 wand, 1 mercury, 17 sword | `D2;A4` |
+| 088 | Extra Hard | 14 | 3 salt, 20 sword, 1 stone, 1 knot | `F2 F3 F4;E7` |
+| 089 | Normal | 32 | eaglet, 15 wand, 1 mercury, 21 sword, 1 stone | `E5;C5 D5` |
+| 090 | Normal | 30 | 7 salt, 21 wand, 8 canal squares | `E3;A6 B6 C6 D6 D5` |
+| 091 | Normal | 25 | 10 sulfur, 7 copperOre, 10 cup, 1 stone, 10 sword | `A3 B3 B4;C3 B3 B2 A2` |
+| 092 | Normal | 36 | 3 salt, 3 sulfur, 1 knot, 3 vine, 3 copperOre, 8 sword | `B6 B5 B4;B4 E4 E6 B6 B4` |
+| 093 | Normal | 34 | 5 salt, 12 cup, 1 stone, 13 coin, 1 vine | `F7 F6 E6;B3 B4 B5 A5 A4` |
+| 094 | Normal | 24 | 9 salt, 1 stone | `B4 A4 A3;A1 B1` |
+| 095 | Normal | 24 | 10 salt, 10 sulfur, 3 stone, 5 copperOre, 10 sword | `C5;C3 C4 B4 A4` |
+| 096 | Normal | 29 | 6 sulfur, 25 cup, 25 coin, 1 shutter, 1 mercury | `B7 H7 H8 B8 B7;F4 F3 F2` |
+| 097 | Extra Hard | 13 | 4 copperOre, 2 vine, 21 coin, 13 sword | `G5 H5 H7 G7 G5;D5` |
+| 098 | Normal | 27 | 5 copperOre, 18 cup, 1 shutter, 1 vine, 17 wand | `C5;B1 B2 A2` |
+| 099 | Normal | 27 | 5 salt, 13 cup, 1 mercury, 13 wand, 1 stone | `A2;E5 E4` |
+| 100 | Normal | 26 | eaglet, 5 salt, 4 copperOre, 13 coin, 1 vine | `F1 F2 E2 D2;A3 B3 C3` |
+
+## Earlier design and playtests
+
+The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 
 The traveller follows the archive map past the gate and through the pear orchard. The Empress receives the traveller at the gate of her estate. At her request, the traveller restores the waterworks, brings in the harvest and lights the lamp under the Mother Tree at 100. The Emperor follows at 101.
 
@@ -21,11 +55,11 @@ Each place has a fixed opening, shoreline and supply of four suits. Only numbere
 | 078 · Frost Hollow. Rescue the last pear from the frost. | Reprise | Copper, Sulfur, Wands | A3–C3–C4–A4–A3 scores 1 Copper, 2 Sulfur, 8 Wands. F3–F2 opens a lane. Wand stamp D2, cracked blank E3. |
 | 079 · Pollard Walk. Part the branches. Mind my crown! | Reprise | Fours, Salt, Sulfur | Clear the lower left square or use the Fool at E6 to rearrange the approach to the cracked blank. |
 | 080 · Royal Porch. Sweep my sill. The wind’s been baking. | Rest | Swords, Wands | B1 creates wildcards. F3–F4 scores 2 Swords. Sword stamp B4. |
-| 081 · Root Nursery. Open the nursery gate. | Debut · [vines](../mechanics.md#playable-orchard) | Salt, Sulfur, Fours | Clear B5–B6 beside the vine on B4. Close B4–E4–E6–B6–B4 with the freed Cup to cut a second branch. |
-| 082 · Espalier Wall. Train the pear along the warm wall. | Practice | Sulfur, Wands | Score Wands at E2–E3 and let a fifth vine grow, or cut the vine on F1 with F2–F3. The diamond D1–E2–D3–C2–D1 on turn four releases six cards together. |
+| 081 · Root Nursery. Open the nursery gate. | Debut · [vines](../mechanics.md#playable-orchard) | Salt, Sulfur, Fours | Trace B6–B5–B4 to free the Cup. Close B4–E4–E6–B6–B4 with it. |
+| 082 · Espalier Wall. Train the pear along the warm wall. | Practice | Sulfur, Wands | Close E2–H2–H3–E3–E2 to cut one branch. C2–D2–E2 lets the fourth grow back. |
 | 083 · Irrigation Fork. Split the stream. Both beds are thirsty. | Combination | Fours, Sulfur, Coins | Start at G3–F3–F2 to score Coins and release F1. A7 still needs attention. |
-| 084 · Pump House. Give the lower row a drink. | Combination | Eaglet, Fives, Sulfur | Lead the eaglet along B8–C8–C7–D7 to free both D6 and E7. Continue to F6 or work on the counters. |
-| 085 · Pear Bench. Sort the pears. Bruised ones get a seat. | Rest | Vines, Salt, Swords | Tap the Magician at A4 and six vines become seven. C3–D3–D4 cuts the vine on C4. Finish the last two with the D2–F4–D6–B4 diamond. Opening with C6–C5 cuts immediately. |
+| 084 · Pump House. Give the lower row a drink. | Combination | Eaglet, Fives, Sulfur | Lead the eaglet from B8 to F8 and up to F6. The two branches become four while it travels. |
+| 085 · Pear Bench. Sort the pears. Bruised ones get a seat. | Rest | Vines, Salt, Swords | Tap the Magician at A4 and close D7–C8–B7–C6–D7. The count rises from four to five and falls to three. |
 | 086 · Windbreak. Tie the trees down. The wind wants one. | Debut · Six | Salt, Sulfur, Sixes, Copper | Fill the blank with six Wands. The resulting Six reaches the copper against the windbreak two cells up its diagonal and a ready Three two cells down. |
 | 087 · Grafting Shed. Play matchmaker for root and twig. | Reprise | Sixes, Sulfur | D2 scores 1 Six, 2 Sulfur. B2 scores 1 Six, 1 Sulfur. Cracked blank A5, Wand stamp E6. |
 | 088 · Cistern Lip. Keep the spill out of the cistern. | Containment | Salt, Swords | E7 scores 1 Sword. A3–A4 opens a lane. |
@@ -37,7 +71,7 @@ Each place has a fixed opening, shoreline and supply of four suits. Only numbere
 | 094 · Picking Ladder. Pick the pear with lofty ambitions. | Timing | Sixes, Salt, Wands | B3 scores 1 Six, 1 Salt, 4 Wands. A3–A4–B4 scores 3 Wands. Wand stamp D1. |
 | 095 · Basket Court. Pack the last basket. Dusk won’t wait. | Rest | Salt, Sulfur, Threes | Players can collect the adjacent Sulfur before it burns without an opening hint. Use the B2–E5 Coin rectangle to clear Coins before working on the elements. |
 | 096 · The Cider Press. Fill the clamped blank. Squeeze gently! | Debut · press blank | Salt, Sulfur, Fours, stone | The same four Wands can reach the ordinary blank at E3 or the clamped one at D4. Clear below the clamped Four and it still points at the stone two cells to the right. |
-| 097 · Blighted Row. Save the pears before the spots spread. | Mastery | Salt, Fives, Copper | Start with E7–F7 to free D7. Cut the adjacent branch on D6 next to prevent regrowth. |
+| 097 · Blighted Row. Save the pears before the spots spread. | Mastery | Salt, Fives, Copper | Open with E7–F7 and close A2–E2–E3–A3–A2. The first trace leaves D7 trapped. |
 | 098 · Lamp Walk. Make way! My lamp fears the dark. | Reprise | Fours, Copper, Cups | Fire the Four at C5 to release D6, or tap D2 to create wildcards. Slide B6 → A7. |
 | 099 · Root Cellar. Pack the pears before they sprout. | Mastery | Sixes, Salt | B5 raises ranks. E5–E4 scores 2 Salt. Press F2. |
 | 100 · The Mother Tree. Light the old pear tree’s lamp. | Encounter | Eaglet, Salt, Sulfur, Fours, Copper | Fire the Five beside the Empress to harvest nearby Copper, or grow it first and send a Six to the Three at G2. The clamped blank under the tree supports a later shot while the salt and powder fall. |

@@ -247,7 +247,7 @@ void companionTouches({bool device = false}) {
           await drag.moveTo(point);
         }
         await drag.up();
-        if (!device && count == 0 && (id == '003' || id == '076')) {
+        if (!device && count == 0 && (id == '003' || id == '084')) {
           final cells = move.split(' ');
           double opacity(int step) => tester
               .widget<FadeTransition>(

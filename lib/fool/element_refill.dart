@@ -164,7 +164,7 @@ extension _ElementRefillSupply on ElementDeal {
         final pip = board[cell];
         if (!pip.pip ||
             pip == before[cell] ||
-            vines.contains(cell) ||
+            heldByCover(cell) ||
             rooted.contains(cell)) {
           continue;
         }
@@ -184,7 +184,7 @@ extension _ElementRefillSupply on ElementDeal {
     if (!incoming.any((i) => board[i].pip)) return;
     var pairs = 0;
     for (final (i, tile) in board.indexed) {
-      if (vines.contains(i) || !tile.pip && !tile.traceableElement) continue;
+      if (heldByCover(i) || !tile.pip && !tile.traceableElement) continue;
       for (final j in size.neighbours(i)) {
         if (j > i && !fenced(i, j) && _extends([i], j) && ++pairs >= 4) return;
       }
@@ -192,12 +192,12 @@ extension _ElementRefillSupply on ElementDeal {
     if (outlines.any(_matching)) return;
     for (final cell in incoming) {
       final original = board[cell];
-      if (!original.pip || vines.contains(cell) || rooted.contains(cell)) {
+      if (!original.pip || heldByCover(cell) || rooted.contains(cell)) {
         continue;
       }
       final adjacent = size
           .neighbours(cell)
-          .where((i) => !vines.contains(i) && !fenced(cell, i));
+          .where((i) => !heldByCover(i) && !fenced(cell, i));
       if (adjacent.any((i) => _extends([cell], i))) continue;
       for (final i in adjacent) {
         if (!board[i].pip) continue;

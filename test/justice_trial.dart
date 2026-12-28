@@ -137,7 +137,7 @@ void main(List<String> args) {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final opening = args.contains("--opening");
   for (final bird in [if (!opening) false, true]) {
-    final puzzles = PuzzleCatalog.parse(source, companions: bird).puzzles;
+    final puzzles = PuzzleCatalog.parse(source).puzzles;
     for (final level in [121, 128, 134, 139]) {
       final p = puzzles[level - 1];
       for (final count in [

@@ -1,0 +1,118 @@
+part of 'element_deal.dart';
+
+extension BoardMarks on ElementDeal {
+  ({Set<int> hits, Set<int> gold}) _markHits(ElementStroke action) {
+    final gold = <int>{};
+    final path = action.path;
+    if (action.clockwise != null ||
+        action.kind == ElementMove.renew ||
+        action.kind == ElementMove.transmute ||
+        action.kind == ElementMove.grow ||
+        action.kind == ElementMove.equalize) {
+      return (hits: <int>{}, gold: gold);
+    }
+    final hits = <int>{
+      ...action.firstImpact,
+      for (var i = 1; i < action.resolutions.length; i++)
+        ...action.waveImpact(i),
+    };
+    if (action.kind == ElementMove.diamond) {
+      final match = inheritedTile(path, path.first);
+      hits.removeWhere(
+        (i) =>
+            !match.tracesWith(board[i]) &&
+            !action.resolutions
+                .skip(1)
+                .any((wave) => wave.targets.contains(i)) &&
+            _elementTarget(board[i]),
+      );
+    }
+    if (level.gilding &&
+        (action.kind == ElementMove.trace ||
+            action.kind == ElementMove.make ||
+            action.kind == ElementMove.crackFire ||
+            action.kind == ElementMove.spark)) {
+      for (var i = 1; i < path.length; i++) {
+        final a = path[i - 1], b = path[i];
+        for (var j = 0; j < board.length; j++) {
+          if (!masked.contains(j) &&
+              (size.rowOf(a) == size.rowOf(b) &&
+                      size.rowOf(a) == size.rowOf(j) ||
+                  size.columnOf(a) == size.columnOf(b) &&
+                      size.columnOf(a) == size.columnOf(j))) {
+            gold.add(j);
+          }
+        }
+      }
+    }
+    if (level.gilding && action.isShape) {
+      final corners = action.kind == ElementMove.diamond
+          ? size.diamondCorners(path)
+          : size.rectangleCorners(path);
+      if (corners != null) {
+        gold.addAll(
+          _outline(
+            corners,
+            action.kind == ElementMove.diamond,
+          )!.area.where((i) => !masked.contains(i)),
+        );
+      }
+    }
+    return (hits: hits, gold: gold);
+  }
+
+  void _applyMarks(
+    ElementStroke action,
+    ({Set<int> hits, Set<int> gold}) marks,
+    int initialFlowers,
+  ) {
+    final hits = marks.hits;
+
+    if (level.canals.isNotEmpty) {
+      filledCanalCells.addAll(canalGates.where(hits.contains).toList());
+    }
+    gilded.addAll(marks.gold);
+    if (level.gilding) gilded.addAll(hits.where((i) => !masked.contains(i)));
+    final touched = {for (final wave in action.resolutions) ...wave.vineHits};
+    if (knots.isNotEmpty) {
+      knots.removeWhere((i) => touched.contains(i) && looseKnots.contains(i));
+      looseKnots
+        ..clear()
+        ..addAll(knots.where(touched.contains));
+    }
+    if (shutters.isNotEmpty) {
+      shutters.removeWhere(
+        (i) => touched.contains(i) && openShutters.contains(i),
+      );
+      openShutters
+        ..retainAll(shutters)
+        ..addAll(shutters.where(touched.contains));
+    }
+    if (flowers.isNotEmpty && initialFlowers == flowers.length) {
+      final eligible = [
+        for (final (i, tile) in board.indexed)
+          if ((tile.pip || tile.coverElement) &&
+              !occupied(i) &&
+              !covered(i) &&
+              !shutters.contains(i) &&
+              flowers.every(
+                (j) =>
+                    (size.rowOf(i) - size.rowOf(j)).abs() > 1 ||
+                    (size.columnOf(i) - size.columnOf(j)).abs() > 1,
+              ))
+            i,
+      ]..shuffle(math.Random(level.seed + 31 * moves));
+      flowers.addAll(_coverOrder(eligible).take(2));
+    }
+    for (final goal in level.goals.keys) {
+      if (!goal.boardMark) continue;
+      progress[goal] = switch (goal) {
+        ElementTile.canal => filledCanalCells.length,
+        ElementTile.knot => level.knots.length - knots.length,
+        ElementTile.shutter => level.shutters.length - shutters.length,
+        ElementTile.flower => level.flowers.length - flowers.length,
+        _ => gilded.length,
+      };
+    }
+  }
+}

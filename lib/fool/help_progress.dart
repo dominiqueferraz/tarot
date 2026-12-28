@@ -64,7 +64,12 @@ enum HelpMechanic {
   elementBell,
   elementZinc,
   elementElastic,
-  elementWhirlwind;
+  elementWhirlwind,
+  elementKnot,
+  elementGilding,
+  elementShutter,
+  elementFlower,
+  elementCanal;
 
   static const _pieceLessons = {
     ElementTile.justice: elementEqualize,
@@ -105,6 +110,11 @@ enum HelpMechanic {
       if (level.vines.isNotEmpty) elementVine,
       if (level.fences.isNotEmpty) elementFence,
       if (level.stains.isNotEmpty) elementInk,
+      if (level.canals.isNotEmpty) elementCanal,
+      if (level.goals.containsKey(ElementTile.knot)) elementKnot,
+      if (level.goals.containsKey(ElementTile.gilding)) elementGilding,
+      if (level.goals.containsKey(ElementTile.shutter)) elementShutter,
+      if (level.goals.containsKey(ElementTile.flower)) elementFlower,
       if (level.hasZinc) elementZinc,
       if (level.hasGold) elementGold,
       if (level.hasLead) elementLead,
@@ -123,7 +133,7 @@ enum HelpMechanic {
       if (level.opening.any((tile) => tile.stamped)) elementStamped,
       elementShapes,
       if (puzzle.masked.any(puzzle.isWaterGap)) elementWater,
-      if (level.maxRank > 0) ...{
+      if (level.maxRank > 0 && puzzle.id.compareTo('005') >= 0) ...{
         elementBlank,
         elementBlastBlank,
         elementTwo,
@@ -164,6 +174,11 @@ enum HelpMechanic {
       if (deal.board.contains(ElementTile.tin)) elementTin,
       if (deal.board.contains(ElementTile.silver)) elementSilver,
       if (deal.stains.isNotEmpty) elementInk,
+      if (deal.level.canals.isNotEmpty) elementCanal,
+      if (deal.level.goals.containsKey(ElementTile.knot)) elementKnot,
+      if (deal.level.goals.containsKey(ElementTile.gilding)) elementGilding,
+      if (deal.level.goals.containsKey(ElementTile.shutter)) elementShutter,
+      if (deal.level.goals.containsKey(ElementTile.flower)) elementFlower,
       if (deal.board.any(
         (tile) => tile == ElementTile.gold || tile == ElementTile.nugget,
       ))

@@ -20,6 +20,9 @@ ElementDeal _deal(
   final level = Map<String, dynamic>.from(
     (catalog['puzzles'] as List).first as Map,
   );
+  level.removeWhere(
+    (key, _) => const {'knots', 'shutters', 'gilding'}.contains(key),
+  );
   level.addAll({
     'board': board,
     'seed': ?seed,

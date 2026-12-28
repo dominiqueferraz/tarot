@@ -23,11 +23,11 @@ The Fool introduces the puppy at 003. Each later playable chapter opens with its
 |---|---|---|---|
 | Fool | 003 | 009, 017, 022 | Puppy |
 | Magician | 025 | 033, 040, 047 | Kitten |
-| Popess | 051 | 058, 064, 070 | Owlet |
+| Popess | 051 | 058, 064, 069 | Owlet |
 | Empress | 076 | 084, 089, 100 | Eaglet |
 | Emperor | 101 | 108, 113, 118 | Ram |
 | Pope | 121 | 128, 134, 139 | Elephant |
-| Lovers | 141 | 148, 155, 158 | Two serpents |
+| Lovers | 141 | 148, 154, 158 | Two serpents |
 | Chariot | 161 | 168, 174, 178 | Two foals |
 | Justice | 181 | 188, 194, 198 | Magpie |
 | Hermit | 201 | 208, 214, 218 | Luna moth |
@@ -38,30 +38,30 @@ The Fool introduces the puppy at 003. Each later playable chapter opens with its
 
 | Level | First appearance |
 |---|---|
-| 001 | Board, suit traces and squares. Trace two adjacent Wands, then draw the Cups square the fall completes and a large Swords rectangle. Squares and rectangles of any width and height use the same corner rule. Clearing Cups advances the goal. Free play begins after the three guided strokes. |
-| 002 | Fixed hatched obstacles. Sweep Swords around the obstacle. |
-| 004 | Triangular hatches. The optional Swords trace slides a Wand into a rectangle corner. The two suits have independent quotas. |
-| 005 | Repeat the slide as blank and numbered cards enter the opening and supply. End a matching suit trace in a blank to create a tappable Two or Three. Tap the first Two beside a blank to turn it into a single Sword. Fire a Three into a Two. Watch the Two fall with the refill and fire from its landing cell in the same move. Close a small Cups square to fire the newly formed Two, then a Swords rectangle to fire matching cards. |
-| 010 | Three suit quotas on the same board. |
-| 011 | Fresh Salt enters the opening and refill. Allow [suit traces ending on elements](mechanics.md#playable-fool-prologue). Trace grains at three stages, hit only the traced grains, fire Twos and close a Salt square to hit every grain. Then show how a suit trace stops at the first of two connected grains. |
-| 016 | Diamonds and [Purification](mechanics.md#playable-fool-prologue). Close a Cups diamond to hit Salt inside and across the board. |
-| 021 | The Fool. Teach the tap, suggest the Salt diamond after the shuffle and award the trump on the first clear. [New Beginnings](trumps.md#the-fool-in-the-redesign) |
-| 022 | [Arcana reserve](mechanics.md#arcana-reserve) practice after earning the Fool. Close a Wands rectangle to charge the gauge. |
-| 023 | Rank limit rises to Four. Its cross reaches twice as far as a Two’s. The first guided firing fills the reserve. |
+| 001 | Suit traces and squares or rectangles |
+| 002 | Fixed hatches |
+| 004 | Triangular sliders |
+| 005 | Fill blanks, create and tap Twos and Threes |
+| 011 | Salt, with Wands at 011 and Cups at 012 |
+| 013 | Knots |
+| 016 | Diamonds and Purification |
+| 019 | The Fool |
+| 021 | Gilding |
 
-Level 024 offers an independent choice among Two, Three and Four. [Playable level notes](levels/00-the-fool.md#fool-redesign)
+[Playable level notes](levels/00-the-fool.md#fool-redesign)
 
 ### Playable Magician schedule
 
 | Level | First appearance |
 |---|---|
-| 025 | Meet the kitten. |
-| 026 | Sulfur and its reaction with Salt. Collect the powder, then join Salt and Sulfur to ignite their connected group before the remaining powder burns away. |
-| 031 | Stone walls. Crack one stud per hit. |
-| 041 | [Suit-stamped blanks](mechanics.md#playable-fool-prologue). An optional trace fills the marked card with matching Wands. |
-| 046 | The Magician’s [Transmute](trumps.md#the-magician-in-the-redesign), the chapter’s last introduction. Award the trump on the first clear. |
+| 026 | Sulfur and sparks |
+| 029 | Stone |
+| 034 | Four |
+| 039 | Stamped blanks |
+| 043 | Five |
+| 045 | The Magician |
 
-The [26 playable deals](levels/01-the-magician.md#element-campaign) include a practice stretch at 042–045. They bring back suit traces, fixed obstacles, blanks, numbered cards and their chains, rectangles, diamonds, crystallising Salt and the Fool. Follow the [element and rank goal progression](mechanics.md#playable-fool-prologue) throughout the chapter. Use winning routes to verify those decisions after each guide. During unaided playtests, record where players first use a new rule independently, which familiar moves they still choose, and where repeated failures suggest another practice level. Review the spacing before inserting levels.
+The [26 playable deals](levels/01-the-magician.md#element-campaign) introduce Five at 043 before the trump at 045. They bring back suit traces, fixed obstacles, blanks, numbered cards and their chains, rectangles, diamonds, crystallising Salt and the Fool. Follow the [element and rank goal progression](mechanics.md#playable-fool-prologue) throughout the chapter. Use winning routes to verify those decisions after each guide. During unaided playtests, record where players first use a new rule independently, which familiar moves they still choose, and where repeated failures suggest another practice level. Review the spacing before inserting levels.
 
 In winter the woman Magician leads the journey through a city of workshops, civic buildings and print shops to the municipal archive. The preview and board share a painting for each group of five levels. The finale at 050 has its own painting.
 
@@ -69,146 +69,108 @@ In winter the woman Magician leads the journey through a city of workshops, civi
 
 The lit sign at 050 leads inside the City Archive. The Popess is a non-binary Asian archivist. They help the traveller match a survey to the Empress’s letter and restore a map of the road to the orchard. The chapter occupies 051–075. The Empress meets the traveller at the orchard gate at 076. [Archive level notes](levels/02-the-popess.md)
 
-| Level | First playable appearance |
+| Level | First appearance |
 |---|---|
-| 051 | Meet the owlet. |
-| 052 | Mercury converts a neighbouring pip. Trace the resulting beads. |
-| 056 | Shields. Hit B5 from behind with the Two at A5, then close the Wands square. Practise independently at 057. |
-| 061 | Rank Five and its surrounding ring |
-| 066 | The Popess and their book, which opens and closes. Award the trump on the first clear. |
-| 071 | Cracked blanks |
-| 072–074 | Cracked-blank practice and combinations |
-| 075 | Encounter. Uncover the road map. |
+| 052 | Mercury |
+| 057 | Shutters |
+| 062 | Cracked blanks |
+| 067 | Six |
+| 070 | The Popess |
+| 072 | [Canals](mechanics.md#playable-fool-prologue) |
 
 ### Playable Empress schedule
 
 The Empress is a masculine-presenting Arab trans woman who rules the royal orchard. She receives the traveller at its gate. The route follows the nursery, waterworks and pressing shed to the lamp beneath the mother tree. The Emperor follows at 101. [Orchard level notes](levels/03-the-empress.md)
 
-| Level | First playable appearance |
+| Level | First appearance |
 |---|---|
-| 076 | Meet the eaglet. |
-| 077 | Copper ore, melted copper, ingot and conversion to an ordinary Coin |
-| 081 | [Growing vines](mechanics.md#playable-orchard) |
-| 086 | Rank Six and its long diagonals |
-| 091 | The Empress and Grow. Award the trump on the first clear. |
-| 096 | Press blank and its fixed firing position |
-| 097–099 | Practice, combinations and mastery |
-| 100 | Encounter. Light the mother tree’s lamp. |
+| 077 | Copper |
+| 082 | Press blanks |
+| 086 | Seven |
+| 092 | Vines |
+| 095 | The Empress |
 
 ### Playable Emperor schedule
 
 The Emperor is a Black man overseeing repairs to the road bridge. The orchard cart waits at the gatehouse while the crew works across the piers, the hoist and the eastern abutment. [Bridge level notes](levels/04-the-emperor.md)
 
-| Level | First playable appearance |
+| Level | First appearance |
 |---|---|
-| 101 | Meet the ram. |
-| 102 | Iron and its linked barriers. Bend the central segment, then break it with the other Two. |
-| 103–110 | Alternate linked Iron with Shields, vines and open routes. |
-| 111 | The Emperor and Order. Award the trump on the first clear. |
-| 112–119 | Revisit Order at 112 and 118 among other trumps. |
-| 120 | Encounter. Open the road for the first orchard cart. |
+| 102 | Iron (element and obstacle) |
+| 109 | Eight |
+| 115 | The Emperor |
 
 ### Playable Pope schedule
 
-Beyond the bridge, the traveller helps the Pope cast two bells and carry them up the tower. Seven raises the rank limit between Tin and Rite. The Bell takes an exceptional obstacle slot before Ink. [Foundry level notes](levels/05-the-pope.md)
+Beyond the bridge, the traveller helps the Pope cast two bells and carry them up the tower. Bells follow Tin and precede Rite. [Foundry level notes](levels/05-the-pope.md)
 
-| Level | First appearance or milestone |
+| Level | First appearance |
 |---|---|
-| 121 | Meet the elephant. |
-| 122 | Tin. A guided Two strikes Tin in line with Copper. |
-| 123–125 | Practise Tin with Iron at 123, then alternate earlier elements and powers. |
-| 126 | Seven. Show it on the board as an optional shot. Leave the opening free. |
-| 127–130 | Try Seven again at 127 and bring back Tin with the elephant at 128. |
-| 131 | The Pope and Rite. Offer a guided shot and award the trump on the first clear. |
-| 132–135 | Repeat a shot after the fall at 132. Combine Rite with a Shield at 133. |
-| 136 | Bell and Echo at The Spiral Stair. End a trace on the Bell. |
-| 137 | The Bell Frame offers independent practice with Tin. |
-| 138–139 | Combine Echo with Rite, then with the elephant. |
-| 140 | Encounter. Ring the bells with a regular deal and reveal the swinging bells on the result. |
+| 122 | Tin |
+| 129 | Bells and Echo |
+| 135 | The Pope |
 
 ### Playable Lovers schedule
 
 The bells lead the traveller to a river crossing. An older boatbuilder and her husband, the ferryman, use a mirror to signal across the water. They put the two landings back in service and celebrate with a dance. [The Two Banks](levels/06-the-lovers.md)
 
-| Level | First appearance or milestone |
+| Level | First appearance |
 |---|---|
-| 141 | Meet the serpents. |
-| 142 | Silver. The opening Two hits the disc and its reflection collects Sulfur. Only this shot is compulsory. |
-| 143–145 | Practise Silver at 143, then alternate older obstacles before Ink. |
-| 146 | Ink. Suggest A3–B3 to clear B4. |
-| 147 | Eight raises the rank limit. Offer a free choice of opening with an Eight at D3. |
-| 148–150 | Make long traces or build chains around the landings. |
-| 151 | The Lovers and Attraction. Offer a drag from a Five to the heart. Award the card on the first clear even if the suggestion was skipped. |
-| 152–159 | Mix earlier trumps, elements and obstacles into open deals. |
-| 160 | The River Dance. Finish a regular deal with its own painting. |
+| 142 | Silver |
+| 149 | Nine |
+| 152 | Ink |
+| 155 | The Lovers |
 
 ### Playable Chariot schedule
 
 [The harbour road](levels/07-the-chariot.md) · [Rules](mechanics.md#playable-harbour-road)
 
-| Level | First appearance or milestone |
+| Level | First appearance |
 |---|---|
-| 161 | Guide the foals into the two harnesses. |
-| 162 | Lead. Tap the Five at D4 to drop the opening ingots. Only this shot is compulsory. |
-| 166 | Nine. Offer the shot at D4. |
-| 171 | Advance. Suggest tapping the Chariot at D4. The first clear earns it even if the player saves it. |
-| 173 | Contain Ink beside a delivery lane. |
-| 176–177 | Mirrors. Fire the Two at G6 into H6 to hit Salt at H5. Practise with the Popess at 177. |
-| 180 | The Map Case. Deliver the cargo at the harbour. |
+| 162 | Lead |
+| 169 | Shields |
+| 175 | The Chariot |
 
 ### Playable Justice schedule
 
 The magpie finds a light coin on the toll bridge. Justice follows the ledgers through the assay office and mint to the tribunal. [Level notes](levels/08-justice.md) · [Rules](mechanics.md#playable-justice)
 
-| Level | First appearance or milestone |
+| Level | First appearance |
 |---|---|
-| 181 | Guide the magpie across Coins, including diagonally. Begin collecting Justice fragments. |
-| 182 | Gold. Fire the Five at the ingot and collect the nuggets. |
-| 186 | Ten raises the rank limit. Offer the shot at F4. |
-| 191 | Equalize. Suggest tapping Justice at E4. The first clear earns Justice for the album and reserve. |
-| 192 | Use Equalize with the Pope or save it. |
-| 198 | Combine Equalize with a magpie route and the Popess. |
-| 200 | Return the keeper’s seal. |
+| 182 | Gold |
+| 189 | Ten |
+| 192 | Mirrors |
+| 195 | Justice |
 
 ### Playable Hermit schedule
 
 After the tribunal, a fishing boat is still offshore. The Hermit leads the traveller from the empty quay along the cliff path to her cottage and up the lighthouse stairs. [Level notes](levels/09-the-hermit.md) · [Rules](mechanics.md#playable-lighthouse)
 
-| Level | First appearance or milestone |
+| Level | First appearance |
 |---|---|
-| 201 | Fragile Wings. Guide the luna moth to the lamp. Begin collecting Hermit fragments. |
-| 202 | Phosphorus. Offer the four-stage trace from C4 to F4. |
-| 206–207 | Cogwheels. Trace B2–C2 to turn the opening at D4 towards the Two at E4. Tap the Two, then practise independently. |
-| 211 | Solitude. Suggest tapping the Hermit at E4. The first clear adds her to the album and reserve. |
-| 212 | Try Solitude with numbered cards and Iron. |
-| 220 | Restore the beacon and guide the boat home. |
+| 202 | Phosphorus |
+| 212 | Flowers |
+| 215 | The Hermit |
 
 ### Playable Wheel schedule
 
 At sunrise the lighthouse goes dark and the harbour wakes up. The astronomical clock stands still. Follow the squirrel into the clockmaker’s workshop, through the mechanism and out onto the dial. [Level notes](levels/10-wheel-of-fortune.md) · [Rules](mechanics.md#wheel-of-fortune-design)
 
-| Level | First appearance or practice |
+| Level | First appearance |
 |---|---|
-| 221 | Escort the palm squirrel to its nest in straight lines. Begin collecting Wheel fragments. |
-| 222–223 | Fire Antimony up the signal mast. Practise independently in the rigging. |
-| 231 | Revolution. Turn clockwise to line up Antimony. The first clear earns Wheel of Fortune. |
-| 232, 239 | Practise choosing a turn inside the mechanism and on the dial. |
-| 240 | Restart the astronomical clock with the clockmaker. |
+| 222 | Antimony |
+| 229 | Cogwheels |
+| 235 | Wheel of Fortune |
 
 ### Playable Strength schedule
 
 [The Lion’s Road](levels/11-strength.md) follows the caravan from the dry ford to the sanctuary.
 
-| Level | First appearance or practice |
+| Level | First appearance |
 |---|---|
-| 241 | Begin collecting Strength fragments. Guide the lion to its den. Offer a direct route and a detour that fires a numbered card on landing. |
-| 242 | [Zinc](mechanics.md#strength-design). Suggest a trace that drops one piece into line with another. Put a numbered card between them and a pip beyond the arc. |
-| 243 | Practise without guidance. Choose which column to clear to line up Zinc. |
-| 246 | [Elastic bands](mechanics.md#elastic-bands). Suggest a trace through a numbered card. Leave a detour that saves it. |
-| 247 | Practise without guidance. Choose which pieces to include on a path with two middle squares. |
-| 251 | [Whirlwind](trumps.md#strength-in-the-element-campaign). Suggest tapping the sword. Place a numbered card just inside the sweep and a pip in a corner it misses. Award Strength on the first clear. |
-| 252 | Practise without guidance. Sweep now or clear a pair below the sword to let it fall within reach of a different group. |
-| 260 | Reopen the valley road with the keeper and his lion. |
+| 242 | Zinc |
+| 249 | Elastic bands |
+| 255 | Strength |
 
 ### Ranked campaign schedule
 

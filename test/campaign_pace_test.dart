@@ -79,8 +79,16 @@ void main() {
   });
 
   test('before diamonds a spare Two can reach the stranded crystal', () {
-    final p = RefillPace.blazing.targets(puzzles[11]);
-    final d = ElementDeal(p, pace: RefillPace.blazing, refillSeed: 3319448294);
+    final p = RefillPace.blazing.targets(
+      catalog.savedDealPuzzle(puzzles[11], 80),
+    );
+    final d = ElementDeal(
+      p,
+      legacyObstacleHits: true,
+      legacyGoalSupply: true,
+      pace: RefillPace.blazing,
+      refillSeed: 3319448294,
+    );
     for (final path in route(
       p,
       'C2 D2;A3 A4;B4;B3 B4 A4 A5;B4 C4;D3 D4 C4 C5;C5;C4 C5;C2 C3 C4;C4;C2 C3',
@@ -97,8 +105,16 @@ void main() {
   });
 
   test('a lagging Three can be made at two different blanks', () {
-    final p = RefillPace.skilled.targets(puzzles[11]);
-    final d = ElementDeal(p, pace: RefillPace.skilled, refillSeed: 1361326145);
+    final p = RefillPace.skilled.targets(
+      catalog.savedDealPuzzle(puzzles[11], 80),
+    );
+    final d = ElementDeal(
+      p,
+      legacyObstacleHits: true,
+      legacyGoalSupply: true,
+      pace: RefillPace.skilled,
+      refillSeed: 1361326145,
+    );
     for (final path in route(
       p,
       'C2 D2;A3 A4;B4;B3 B4 A4 A5;C4 B4;C4 C3 D3 D4 C4;D2 D3 C3;B1 B2;D3 D2 C2 B2;C2 D2 D1 C1;C3;C2 D2 D3 C3 C2',
@@ -112,7 +128,7 @@ void main() {
   });
 
   test('high pace raises suit pressure and keeps rank and Salt recovery', () {
-    final suit = puzzles[12];
+    final suit = catalog.savedDealPuzzle(puzzles[12], 80);
     final skilled = RefillPace.skilled.targets(suit);
     final blazing = RefillPace.blazing.targets(suit);
     expect([skilled.limit, blazing.limit], [33, 31]);
@@ -129,7 +145,13 @@ void main() {
         for (final g in before.elements.goals.keys.where((g) => !g.pip)) {
           expect(
             after.elements.goals[g],
-            before.elements.goals[g],
+            p.elements.hasCompanion &&
+                    p.elements.goals.length == 2 &&
+                    (g == ElementTile.salt || g == ElementTile.sulfur) &&
+                    !p.elements.goals.keys.any((t) => t.pip) &&
+                    p.difficulty == PuzzleDifficulty.normal
+                ? p.elements.goals[g]! + 1
+                : before.elements.goals[g],
             reason: p.id,
           );
         }
@@ -141,8 +163,8 @@ void main() {
     final ordinary = CampaignPace();
     final dominant = CampaignPace();
     for (final moves in [17, 17, 21, 21, 21]) {
-      ordinary.record(puzzles[18], moves, won: true);
-      dominant.record(puzzles[18], moves == 17 ? 10 : moves, won: true);
+      ordinary.record(puzzles[20], moves, won: true);
+      dominant.record(puzzles[20], moves == 17 ? 10 : moves, won: true);
     }
     expect(ordinary.pace, RefillPace.skilled);
     expect(dominant.pace, RefillPace.blazing);
@@ -153,7 +175,7 @@ void main() {
     () async {
       List<String>? saved;
       final h = CampaignPace(save: (v) async => saved = v);
-      final p = puzzles[18];
+      final p = puzzles[20];
       for (var n = 0; n < 5; n++) {
         h.record(p, 10, won: true, combinations: 3);
       }
@@ -195,7 +217,7 @@ void main() {
         history: h,
       )!.elements;
       expect(restored.practicedShapes, isTrue);
-      expect(restored.puzzle.limit, 31);
+      expect(restored.puzzle.limit, d.puzzle.limit);
       expect(restored.board, d.board);
       expect(restored.combinations, d.combinations);
       final old = ActiveDeal.restore(
@@ -213,8 +235,8 @@ void main() {
       );
       expect(old.elements.level.goals[ElementTile.wand], 37);
       old.restart();
-      expect(old.elements.puzzle.limit, 31);
-      expect(old.elements.level.goals[ElementTile.wand], 40);
+      expect(old.elements.puzzle.limit, d.puzzle.limit);
+      expect(old.elements.level.goals, d.level.goals);
     },
   );
 
@@ -223,7 +245,7 @@ void main() {
     () async {
       List<String>? state;
       final h = CampaignPace(save: (s) async => state = s);
-      final normal = puzzles[18], hard = puzzles[143], extra = puzzles[48];
+      final normal = puzzles[20], hard = puzzles[34], extra = puzzles[48];
       for (int i = 0; i < 16; i++) {
         h.record(normal, 15, won: true, combinations: 3);
       }
@@ -265,7 +287,7 @@ void main() {
 
           var h = CampaignPace(save: save);
           for (var i = 0; i < 16; i++) {
-            h.record(puzzles[18], 12, won: true);
+            h.record(puzzles[20], 12, won: true);
           }
           var previous = 0;
           for (final expected in [
@@ -339,7 +361,7 @@ void main() {
     () {
       final h = CampaignPace();
       for (var i = 0; i < 16; i++) {
-        h.record(puzzles[18], 12, won: true);
+        h.record(puzzles[20], 12, won: true);
       }
       final hard = puzzles[34], extra = puzzles[48];
       h.record(hard, 21, won: false, outstanding: 3);
@@ -349,8 +371,8 @@ void main() {
       h.record(extra, 14, won: false, outstanding: 1);
       expect(h.paceFor(extra), RefillPace.retryClose);
       expect(h.paceFor(hard), RefillPace.master);
-      h.record(puzzles[18], 34, won: false);
-      expect(h.paceFor(puzzles[18]), RefillPace.standard);
+      h.record(puzzles[20], 34, won: false);
+      expect(h.paceFor(puzzles[20]), RefillPace.standard);
       h.reset();
       expect(h.paceFor(extra), RefillPace.standard);
     },
@@ -367,7 +389,7 @@ void main() {
         (48, RefillPace.retryAgainClose),
       ]) {
         final history = CampaignPace();
-        final normal = puzzles[18];
+        final normal = puzzles[20];
         for (var i = 0; i < 32; i++) {
           history.record(
             normal,
@@ -421,7 +443,7 @@ void main() {
 
   test('retries cannot build mastery from a single board', () {
     final h = CampaignPace();
-    final p = puzzles[18];
+    final p = puzzles[20];
     for (var n = 0; n < 30; n++) {
       h.record(p, p.limit, won: false);
       h.record(p, 4, won: true);
@@ -431,33 +453,44 @@ void main() {
 
   test('sustained difficulty enables calibrated support', () {
     final history = CampaignPace();
-    final normal = puzzles[18];
+    final normal = puzzles[20];
     for (var i = 0; i < 32; i++) {
       history.record(normal, normal.limit, won: true);
     }
     expect(history.paceFor(normal), RefillPace.standard);
     expect(history.paceFor(puzzles[48]), RefillPace.standard);
     const seeds = {
-      '017': 5,
+      '017': 8,
       '024': 0,
-      '043': 0,
+      '042': 19,
       '054': 1,
-      '075': 0,
-      '088': 1,
-      '129': 5,
-      '104': 0,
-      '124': 0,
-      '138': 0,
-      '144': 0,
-      '154': 3,
-      '159': 0,
-      '170': 1,
-      '175': 1,
-      '185': 0,
-      '190': 0,
-      '199': 0,
-      '205': 1,
-      '210': 4,
+      '061': 0,
+      '075': 1,
+      '088': 7,
+      '103': 1,
+      '108': 0,
+      '113': 7,
+      '121': 1,
+      '126': 0,
+      '129': 1,
+      '141': 0,
+      '148': 0,
+      '157': 0,
+      '163': 0,
+      '168': 0,
+      '173': 0,
+      '181': 0,
+      '188': 0,
+      '194': 0,
+      '201': 0,
+      '207': 0,
+      '213': 0,
+      '221': 0,
+      '226': 1,
+      '237': 31,
+      '243': 0,
+      '248': 4,
+      '254': 0,
     };
     for (final puzzle in puzzles.where((p) => seeds.containsKey(p.id))) {
       expect(history.paceFor(puzzle), RefillPace.supported);
@@ -475,42 +508,6 @@ void main() {
 
   int routeStars(PuzzleDefinition puzzle, RefillPace pace, int seed) {
     final supply = puzzle.elements.chooseRefillSeed(Random(seed));
-    final route = switch (puzzle.id) {
-      '129' when pace.usesBlazingRefills || pace == RefillPace.retryClose =>
-        'D2 C2 B2 B3 B4 C4;E5 F5 F6 E6 E5;E3 F4 E5 D4 E3;B3 C3 C4 D4 E4 F4;D3 F5 D7 B5 D3',
-      '255' when pace.usesBlazingRefills || pace == RefillPace.retryClose =>
-        'E1 E2;B6 B5;F7 F6 F5;E2 G4 E6 C4 E2;B5 B6 C6;A2 B2 B4 A4 A2',
-      '154' when pace == RefillPace.master => 'E5 E6;D2 E2;A3 B3;C1 D2 C3 B2 C1;B3 C3;A5 B5 B6 C6;E1 F1;E4 F4;G6 G7',
-      '154' when pace == RefillPace.retryClose => 'E1 E2;E3 E2 D2;A3 B3;C1 D2 C3 B2 C1;E6 G6 G7 E7 E6;D6 C6 B6 B7;G3',
-      '154' when pace == RefillPace.blazing => 'A7 A6;G2;A7 A6;A2 A1;A2;C2 E2 E3 C3 C2;B4;A1 B1 B2 A2 A1;A2;B5 A5',
-      '083' when pace == RefillPace.blazing => 'C4;B4;C4 B4 B3 B2 C2;B7 C7;F3 G3;C2 D3 C4 B3 C2;B1 C2 B3 A2 B1;B3 D3 D4 B4 B3',
-      '083' when pace == RefillPace.retry => 'C4;B4;G1 G2;C4 B4 B3 B2 C2;D4;F2 G2 G3 F3 F2;B1 C1;D7 E7',
-      '083' when pace == RefillPace.master => 'C4;B6;A6 B6 C6 D6 E6;E6;D3 F5 D7 B5 D3;C6 G6 G7 C7 C6;E1 F1',
-      '083' when pace == RefillPace.retryClose => 'C4;B6;A6 B6 C6 D6 E6;E6;D3 F5 D7 B5 D3;C6 G6 G7 C7 C6;E1 F1',
-      '017' => switch (pace) {
-        RefillPace.blazing || RefillPace.master => 'G1 F1 E1 E2 D2;F3 F2;F1 F2;D2 D3 C3;D1 D2;E1 D1 C1 B1;B1;A3 A2 A1 B1;C1;C3 C4;C4 C5 C6;C5 C4 D4 D3;E4',
-        RefillPace.retryClose => 'G1 F1 E1 E2 D2;F3 F2;F1 F2;D2 D3 C3;D1 D2;E1 D1 C1 B1;B1;A3 A2 A1 B1;C1;C3 C4;C4 C5 C6;C3 C4 D4 D3;C1 G1 G5 C5 C1',
-        RefillPace.retry || RefillPace.retryAgainClose => 'G1 F1 E1 E2 D2;B4 B3;C1 C2 B2 B3;D2 D3 C3;C1 D1 D2 D3;D3;E5 D5 D4 C4;D4;C3 C4 C5 C6;A2 A1 B1 B2;F3 F4;E2 G2 G4 E4 E2;E5 F5 F4;F5 F4',
-        RefillPace.retryAgain => 'G1 F1 E1 E2 D2;F3 F2;F1 F2;F2 F1 E1 D1;D2 D3 C3;D2 D1;D3;C3 C4;C4 C5 C6;E1 D1 C1 B1;B1;A1 B1 B2 C2;B1 B2 A2 A1;D2',
-        _ => null,
-      },
-      _ => null,
-    };
-    if (route != null) {
-      final deal = ElementDeal(
-        pace.targets(puzzle),
-        pace: pace,
-        refillSeed: supply,
-      );
-      for (final step in route.split(';')) {
-        expect(
-          deal.play(step.split(' ').map(puzzle.size.parseCell).toList()),
-          isTrue,
-          reason: step,
-        );
-      }
-      return deal.stars;
-    }
     return playBlind(
       puzzle,
       BlindPlayer(Persona.expert, seed),
@@ -528,42 +525,42 @@ void main() {
       RefillPace.retryAgain,
     ];
     const seeds = {
-      '017': [74, 26, 26, 74],
+      '017': [21, 21, 21, 21],
       '024': [0, 0, 0, 0],
-      '035': [0, 0, 0, 0],
-      '043': [1, 1, 1, 1],
-      '049': [19, 6, 22, 10],
-      '054': [3, 1, 1, 3],
-      '067': [0, 0, 0, 0],
-      '075': [6, 1, 1, 3],
-      '083': [1, 0, 13, 4],
-      '088': [18, 18, 18, 2],
-      '097': [36, 4, 4, 3],
-      '104': [0, 1, 1, 0],
-      '109': [14, 3, 14, 1],
-      '117': [8, 8, 7, 7],
-      '124': [0, 0, 0, 0],
-      '129': [14, 445, 194, 194],
-      '138': [3, 1, 3, 4],
-      '144': [1, 1, 1, 17],
-      '149': [15, 1, 2, 0],
-      '154': [55, 5, 16, 5],
-      '159': [0, 0, 0, 0],
-      '170': [1, 1, 1, 1],
-      '175': [5, 2, 2, 1],
-      '185': [0, 0, 0, 0],
-      '190': [0, 1, 0, 0],
-      '199': [11, 1, 1, 7],
-      '205': [8, 5, 5, 2],
-      '210': [5, 5, 5, 5],
-      '216': [11, 4, 4, 4],
-      '225': [11, 9, 9, 1],
-      '230': [4, 4, 4, 4],
-      '235': [2, 6, 19, 5],
-      '245': [3, 3, 3, 3],
-      '250': [20, 20, 20, 20],
-      '255': [5, 78, 78, 78],
-      '260': [0, 0, 0, 0],
+      '035': [0, 0, 0, 2],
+      '042': [1294, 423, 212, 15],
+      '049': [2, 6, 22, 2],
+      '054': [9, 33, 9, 4],
+      '061': [0, 1, 1, 0],
+      '066': [2, 0, 0, 0],
+      '075': [35, 1, 1, 1],
+      '083': [2186, 41, 0, 4],
+      '088': [128, 80, 80, 80],
+      '097': [0, 0, 0, 3],
+      '103': [2, 4, 3, 2],
+      '108': [0, 0, 0, 0],
+      '113': [7, 7, 7, 7],
+      '121': [63, 63, 63, 11],
+      '126': [82, 8, 8, 11],
+      '132': [5, 5, 5, 5],
+      '141': [0, 0, 0, 0],
+      '148': [0, 0, 0, 6],
+      '157': [1, 1, 1, 1],
+      '163': [0, 2, 0, 0],
+      '168': [2, 2, 2, 2],
+      '173': [0, 0, 0, 0],
+      '181': [8, 0, 0, 0],
+      '188': [2, 2, 2, 0],
+      '194': [1, 0, 0, 0],
+      '201': [2, 2, 2, 2],
+      '207': [2, 2, 2, 3],
+      '213': [0, 0, 0, 0],
+      '221': [0, 0, 0, 0],
+      '226': [1, 1, 1, 1],
+      '237': [18, 18, 18, 18],
+      '243': [0, 1, 1, 0],
+      '248': [4, 4, 4, 4],
+      '254': [0, 0, 0, 0],
     };
     for (final puzzle in puzzles.where(
       (p) => p.difficulty != PuzzleDifficulty.normal,
@@ -581,88 +578,88 @@ void main() {
 
   const routes = {
     RefillPace.skilled: [
-      ...[4, 1, 2, 1, 1, 0, 1, 1, 0, 0],
-      ...[0, 1, 16, 23, 1, 0, 57, 3, 0, 0],
-      ...[0, 1, 0, 0, 0, 0, 1, 0, 0, 3],
-      ...[0, 0, 4, 1, 0, 4, 1, 0, 4, 2],
-      ...[1, 11, 1, 0, 37, 0, 0, 0, 503, 3],
-      ...[10, 0, 1, 3, 5, 0, 283, 0, 3, 2],
-      ...[0, 0, 0, 30, 38, 2, 0, 1, 0, 3],
-      ...[1, 9, 2, 1, 6, 8, 0, 4, 0, 8],
-      ...[0, 85, 712, 6, 0, 0, 103, 105, 0, 0],
-      ...[0, 21, 0, 1, 2, 1, 6, 6, 2, 10],
-      ...[4, 0, 0, 58, 22, 3, 0, 0, 14, 6],
-      ...[1, 23, 3, 49, 0, 9, 13, 1, 1, 0],
-      ...[0, 0, 2, 0, 0, 0, 0, 1, 953, 3],
-      ...[1, 30, 0, 0, 0, 1, 0, 3, 0, 0],
-      ...[0, 0, 4, 1, 12, 0, 0, 0, 2, 16],
-      ...[1, 4, 2, 5, 0, 1, 2, 1, 5, 0],
-      ...[0, 0, 0, 0, 0, 0, 0, 4, 14, 15],
-      ...[1, 2, 0, 0, 1, 0, 0, 0, 0, 1],
-      ...[0, 0, 6, 4, 0, 0, 0, 1, 11, 9],
-      ...[0, 5, 4, 2, 2, 3, 0, 6, 0, 0],
-      ...[3, 1, 3, 1, 4, 11, 1, 10, 0, 5],
-      ...[128, 2, 0, 0, 1, 4, 0, 6, 0, 1],
-      ...[6, 2, 0, 3, 0, 0, 0, 9, 1, 14],
-      ...[0, 2, 0, 2, 32, 1, 0, 0, 6, 0],
-      ...[1, 0, 24, 0, 3, 8, 0, 13, 0, 20],
-      ...[0, 0, 5, 6, 78, 0, 0, 0, 0, 0],
+      ...[14, 0, 3, 1, 3, 0, 4, 1, 0, 0],
+      ...[0, 3, 2, 23, 1, 0, 21, 3, 0, 0],
+      ...[0, 2, 1, 0, 2, 0, 1, 0, 23, 14],
+      ...[0, 1, 16, 1, 0, 4, 1, 0, 0, 2],
+      ...[0, 11184, 1, 33, 62, 172, 4, 1, 17, 8],
+      ...[5, 0, 0, 21, 5, 0, 200, 1, 1, 2],
+      ...[5, 2, 0, 0, 28, 2, 6, 1, 1, 3],
+      ...[0, 0, 5, 1, 6, 36, 0, 4, 9, 8],
+      ...[0, 0, 60, 49, 0, 0, 1, 46, 0, 0],
+      ...[3, 21, 3, 4, 3, 0, 3, 6, 2, 1],
+      ...[5, 0, 1, 26, 4, 0, 1, 19, 115, 0],
+      ...[1, 23, 42, 26, 6, 6, 6, 0, 0, 3],
+      ...[76, 0, 3, 0, 0, 3272, 8, 0, 74, 2],
+      ...[1, 35, 2, 0, 0, 1, 0, 4, 0, 0],
+      ...[5, 0, 0, 2, 2, 0, 3, 0, 2, 16],
+      ...[0, 4, 1, 2, 2, 1, 5, 3, 0, 1],
+      ...[2, 0, 2, 0, 4, 0, 1, 28, 4, 0],
+      ...[11, 3, 8, 3, 55, 2, 0, 8, 0, 1],
+      ...[1, 0, 6, 0, 0, 3, 0, 0, 11, 1],
+      ...[0, 10, 5, 7, 6, 3, 1, 0, 3, 0],
+      ...[2, 1, 3, 3, 4, 15, 22, 1, 0, 0],
+      ...[5, 1, 0, 0, 2, 4, 1, 6, 3, 1],
+      ...[4, 0, 0, 0, 128, 1, 2, 9, 9, 14],
+      ...[0, 2, 0, 0, 4, 1, 229, 2, 7, 3],
+      ...[2, 0, 2, 0, 0, 5, 1, 4, 2, 14],
+      ...[0, 0, 6, 17, 21, 0, 5, 0, 0, 1],
     ],
     RefillPace.blazing: [
-      ...[4, 2, 4, 0, 17, 8, 1, 1, 0, 0],
-      ...[0, 0, 1286, 23, 57, 0, 74, 3, 0, 0],
-      ...[0, 1, 0, 0, 0, 0, 0, 0, 0, 6],
-      ...[0, 0, 30, 1, 0, 4, 1, 24, 7, 12],
-      ...[2, 35, 1, 8, 151, 0, 44, 3, 26, 0],
-      ...[4, 0, 0, 13, 2, 0, 231, 1, 2, 5],
-      ...[0, 3, 0, 3, 50, 3, 0, 3, 1, 5],
-      ...[1, 267, 3, 2, 6, 37, 24, 4, 0, 1],
-      ...[0, 168, 0, 28, 0, 0, 0, 105, 9, 37],
-      ...[0, 7, 8, 6, 4, 26, 56, 11, 1, 17],
-      ...[3, 0, 35, 13, 537, 1, 9, 11, 4, 77],
-      ...[4, 28, 7, 293, 64, 39, 13, 2, 1, 0],
-      ...[0, 0, 3, 1, 0, 0, 6, 1, 14, 30],
-      ...[1, 504, 0, 0, 0, 31, 1, 2, 0, 0],
-      ...[0, 0, 49, 29, 71, 1, 1, 1, 2, 9],
-      ...[6, 9, 3, 314, 15, 1, 2, 1, 0, 0],
-      ...[0, 0, 0, 0, 8, 1, 17, 68, 6, 15],
-      ...[0, 2, 0, 4, 4, 1, 1, 1, 0, 1],
-      ...[1, 0, 75, 6, 0, 0, 1, 1, 11, 3],
-      ...[0, 1, 4, 1, 12, 0, 0, 10, 63, 1],
-      ...[5, 0, 7, 1, 8, 11, 1, 4, 0, 5],
-      ...[164, 2, 0, 2, 1, 3, 0, 6, 1, 1],
-      ...[6, 19, 4, 3, 0, 0, 64, 9, 4, 14],
-      ...[9, 2, 0, 12, 32, 1, 0, 2, 7, 0],
-      ...[6, 0, 8, 1, 3, 8, 0, 13, 3, 20],
-      ...[0, 0, 6, 3, 5, 0, 1, 0, 0, 0],
+      ...[14, 0, 10, 0, 17, 0, 8, 1, 0, 0],
+      ...[0, 44, 192, 0, 57, 0, 21, 2, 0, 0],
+      ...[0, 2, 1, 0, 5, 0, 0, 0, 35, 3],
+      ...[0, 0, 3684, 1, 0, 4, 0, 24, 9, 1],
+      ...[4, 3168, 1, 91, 4, 225, 60, 5, 17, 11],
+      ...[24, 0, 5, 69, 2, 25, 200, 1, 2, 5],
+      ...[6, 9, 0, 0, 28, 8, 17, 3, 1, 5],
+      ...[4, 7, 5, 2, 6, 144, 7, 2, 20, 1],
+      ...[0, 44, 301, 46, 0, 0, 1, 1544, 0, 0],
+      ...[6, 7, 12, 0, 9, 37, 3, 11, 1, 2],
+      ...[5, 0, 1, 23, 3, 0, 13, 42, 3109, 77],
+      ...[4, 1, 45, 3, 6, 2, 6, 1, 0, 3],
+      ...[76, 0, 0, 0, 0, 3272, 8, 0, 5, 0],
+      ...[1, 31, 2, 2, 4, 31, 0, 7, 1, 0],
+      ...[3, 0, 7, 2, 2, 1, 3, 0, 2, 2],
+      ...[6, 9, 6, 8, 0, 0, 5, 0, 0, 31],
+      ...[5, 0, 4, 1, 14, 0, 17, 58, 1, 0],
+      ...[40, 72, 12, 9, 4, 3, 0, 9, 3, 1],
+      ...[1, 0, 75, 2, 3, 5, 2, 3, 46, 1],
+      ...[39, 7, 3, 7, 0, 0, 0, 0, 12, 0],
+      ...[2, 1, 12, 3, 4, 0, 15, 16, 4, 0],
+      ...[1, 12, 0, 6, 12, 0, 1, 0, 3, 1],
+      ...[4, 0, 4, 0, 55, 1, 19, 1, 0, 14],
+      ...[0, 2, 3, 12, 4, 1, 229, 2, 218, 0],
+      ...[3, 0, 8, 1, 0, 9, 10, 4, 2, 5],
+      ...[6, 10, 6, 6, 0, 0, 3, 0, 1, 1],
     ],
     RefillPace.master: [
-      ...[4, 2, 4, 0, 17, 8, 1, 1, 0, 0],
-      ...[0, 1, 16, 4, 1, 0, 74, 3, 0, 0],
-      ...[0, 1, 0, 0, 0, 0, 0, 0, 1, 6],
-      ...[0, 0, 4, 0, 0, 4, 1, 0, 7, 5],
-      ...[0, 14, 1, 5, 62, 0, 18, 2, 19, 0],
-      ...[4, 0, 1, 3, 10, 0, 130, 0, 2, 0],
-      ...[0, 0, 0, 5, 18, 2, 0, 1, 1, 5],
-      ...[1, 9, 0, 2, 6, 37, 3, 2, 0, 1],
-      ...[0, 110, 1, 21, 0, 0, 0, 18, 0, 4],
-      ...[0, 4, 4, 6, 4, 26, 56, 3, 2, 9],
-      ...[3, 0, 35, 0, 233, 1, 0, 5, 4, 37],
-      ...[3, 21, 5, 8, 8, 9, 13, 6, 3, 0],
-      ...[0, 0, 2, 1, 0, 0, 0, 3, 14, 3],
-      ...[1, 45, 0, 1, 0, 31, 1, 3, 0, 0],
-      ...[0, 0, 6, 4, 36, 0, 0, 0, 15, 4],
-      ...[1, 8, 2, 2, 1, 0, 2, 0, 0, 0],
-      ...[0, 0, 0, 0, 8, 0, 5, 1, 6, 15],
-      ...[1, 2, 0, 4, 2, 0, 1, 1, 0, 1],
-      ...[0, 0, 16, 6, 0, 0, 0, 0, 6, 3],
-      ...[0, 0, 2, 0, 3, 0, 0, 1, 11, 0],
-      ...[5, 1, 3, 3, 8, 6, 1, 2, 0, 5],
-      ...[128, 4, 0, 0, 1, 11, 0, 1, 1, 1],
-      ...[6, 2, 0, 0, 0, 0, 0, 1, 4, 4],
-      ...[0, 2, 0, 4, 2, 1, 0, 0, 6, 0],
-      ...[0, 0, 2, 0, 3, 2, 0, 14, 3, 20],
-      ...[0, 0, 5, 3, 5, 0, 1, 0, 0, 0],
+      ...[14, 0, 10, 0, 17, 0, 8, 1, 0, 0],
+      ...[0, 6, 5, 0, 1, 0, 21, 3, 0, 0],
+      ...[0, 2, 1, 0, 3, 0, 0, 0, 12, 3],
+      ...[0, 0, 3684, 0, 2, 4, 0, 0, 9, 5],
+      ...[4, 3168, 1, 91, 62, 41, 60, 5, 6, 7],
+      ...[24, 0, 4, 69, 10, 25, 143, 1, 1, 0],
+      ...[1, 9, 0, 5, 0, 8, 17, 1, 1, 5],
+      ...[0, 2, 1, 2, 6, 144, 7, 2, 8, 0],
+      ...[0, 27, 301, 46, 0, 0, 1, 2294, 1, 4],
+      ...[6, 4, 0, 0, 9, 37, 3, 1, 2, 2],
+      ...[5, 0, 1, 23, 1, 1, 1, 16, 3109, 1],
+      ...[3, 0, 5, 3, 6, 2, 0, 1, 3, 3],
+      ...[76, 0, 0, 0, 0, 3272, 0, 3, 31, 3],
+      ...[1, 10, 2, 1, 4, 31, 0, 7, 0, 0],
+      ...[15, 0, 6, 1, 36, 0, 4, 0, 1, 2],
+      ...[1, 8, 6, 8, 0, 0, 5, 0, 6, 6],
+      ...[5, 0, 0, 0, 14, 0, 1, 2, 0, 4],
+      ...[0, 68, 12, 8, 2, 3, 0, 9, 0, 1],
+      ...[1, 0, 16, 2, 0, 4, 2, 3, 11, 1],
+      ...[8, 1, 3, 13, 0, 0, 0, 0, 7, 0],
+      ...[2, 1, 12, 3, 1, 6, 3, 5, 1, 0],
+      ...[1, 0, 0, 3, 8, 5, 1, 0, 8, 1],
+      ...[0, 0, 0, 0, 55, 1, 9, 1, 5, 0],
+      ...[0, 2, 3, 4, 2, 1, 158, 2, 0, 0],
+      ...[4, 0, 0, 0, 0, 9, 3, 4, 2, 0],
+      ...[6, 4, 0, 0, 2, 0, 2, 2, 1, 1],
     ],
   };
   for (final entry in routes.entries) {
@@ -675,10 +672,10 @@ void main() {
     });
   }
 
-  test('refill pressure follows the guides on 021 and 023', () {
-    for (final (index, stroke, salt, limit) in [
-      (20, 'F4 G5 F6 E5 F4;G2', 12, 33),
-      (22, 'H2 G2 G3;G2 G1', 10, 33),
+  test('refill pressure follows the guides on 019 and 034', () {
+    for (final (index, stroke, seed) in [
+      (18, 'C2 D2 D3 D4;E2 D2 D3;B1 C1 C2 B2', 50),
+      (33, 'C4 B4;E6 E5 E4 E3 E2;C3 C4;A6 B6;D5 D4 D3;E4 E3 F3', 3),
     ]) {
       final active = ActiveDeal(
         puzzles[index],
@@ -686,13 +683,13 @@ void main() {
         history: CampaignPace(saved: ['blazing']),
       );
       final tuned = active.elements.puzzle;
-      expect(tuned.limit, limit);
-      expect(tuned.elements.goals[ElementTile.salt], salt);
-      final normal = ElementDeal(tuned, refillSeed: 0);
+      expect(tuned.limit, 33);
+      expect(tuned.elements.goals[ElementTile.salt], 8);
+      final normal = ElementDeal(tuned, refillSeed: seed);
       final fast = ElementDeal(
         tuned,
         pace: active.elements.pace,
-        refillSeed: 0,
+        refillSeed: seed,
       );
       for (final path in tuned.elements.guide) {
         expect(normal.play(path), isTrue);
@@ -785,11 +782,9 @@ void main() {
       expect(restored.elements.level.goals, {ElementTile.wand: 35});
       expect(restored.elements.pace, RefillPace.blazing);
       restored.restart();
-      expect(restored.elements.puzzle.limit, 30);
-      expect(restored.elements.level.goals, {
-        ElementTile.wand: 27,
-        ElementTile.cup: 29,
-      });
+      final fresh = RefillPace.blazing.targets(puzzles[5]);
+      expect(restored.elements.puzzle.limit, fresh.limit);
+      expect(restored.elements.level.goals, fresh.elements.goals);
     },
   );
 
@@ -822,7 +817,7 @@ void main() {
     'five comfortable wins in six reach Skilled even with a slower clear',
     () {
       final history = CampaignPace();
-      for (final (i, moves) in [15, 14, 16, 21, 19, 19].indexed) {
+      for (final (i, moves) in [16, 15, 17, 23, 21, 19].indexed) {
         history.record(puzzles[i], moves, won: true);
       }
       expect(history.pace, RefillPace.skilled);

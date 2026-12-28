@@ -47,22 +47,22 @@ void main() {
     expect(count('C1 E3 C5 A3 C1'), 5);
   });
 
-  test('a five-wave finale leaves the best three-wave bonus intact', () {
+  test('a four-wave finale leaves the best two-wave bonus intact', () {
     final catalog = PuzzleCatalog.parse(
       File('assets/puzzles/elements.json').readAsStringSync(),
     );
     final deal = ElementDeal(catalog.puzzles[5]);
     var waves = 0;
-    for (final route in elementReplays['006']!['clear']!.split(';')) {
+    for (final route in elementReplays['006']!['alternate']!.split(';')) {
       final path = route.split(' ').map(deal.size.parseCell).toList();
       final count = deal.inspect(path)!.resolutions.length;
       if (count > waves) waves = count;
       expect(deal.play(path), isTrue);
     }
-    expect(waves, 3);
-    expect(deal.points, 3550 + 75 + 150);
-    expect(deal.finishCascade()!.resolutions, hasLength(5));
-    expect(deal.points, 3775);
+    expect(waves, 2);
+    expect(deal.points, 3475);
+    expect(deal.finishCascade()!.resolutions, hasLength(4));
+    expect(deal.points, 3475);
   });
 
   test(
@@ -89,7 +89,7 @@ void main() {
       for (final path in moves.skip(8)) {
         expect(resumed.elements.play(path), isTrue);
       }
-      expect(resumed.elements.points, 2975);
+      expect(resumed.elements.points, 3150);
       resumed.restart();
       for (final route in elementReplays['002']!['alternate']!.split(';')) {
         expect(
@@ -99,7 +99,7 @@ void main() {
           isTrue,
         );
       }
-      expect(resumed.elements.points, 2950 + 25 + 50);
+      expect(resumed.elements.points, 1440);
     },
   );
 }

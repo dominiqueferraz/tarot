@@ -10,9 +10,11 @@ import 'rank_opportunities.dart';
 import 'return_calibration.dart';
 
 void main() {
-  final puzzles = PuzzleCatalog.parse(
+  final catalog = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
-  ).puzzles;
+  );
+  final puzzles = catalog.puzzles;
+  final legacy = puzzles.map((p) => catalog.savedDealPuzzle(p, 81));
   test('shorter breaks preserve existing extra support', () {
     for (final pair in {
       0: -2,
@@ -63,7 +65,7 @@ void main() {
     },
   );
   test('the first free move has standard assistance until there is evidence of struggle', () {
-    final puzzle = puzzles.firstWhere(
+    final puzzle = legacy.firstWhere(
       (p) =>
           p.elements.guide.isEmpty &&
           p.elements.goals.keys.any((g) => g.numbered),
@@ -154,7 +156,7 @@ void main() {
     }
   });
   test('rank recovery can respond to a missed opportunity without a hint', () {
-    final puzzle = puzzles.firstWhere(
+    final puzzle = legacy.firstWhere(
       (p) =>
           p.elements.guide.isEmpty &&
           p.elements.goals.keys.any((t) => t.numbered),

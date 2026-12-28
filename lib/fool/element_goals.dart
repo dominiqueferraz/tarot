@@ -105,8 +105,11 @@ class ElementGoals extends StatelessWidget {
             final available = constraints.maxWidth - goals.length;
             final slot = preview
                 ? (available - extra) / (goals.length + 1)
-                : (available - (icon?.width ?? 0) + _iconSize / 2) /
-                      (goals.length + .5);
+                : math.max(
+                    math.min(29.0, (available - _iconSize) / goals.length),
+                    (available - (icon?.width ?? 0) + _iconSize / 2) /
+                        (goals.length + .5),
+                  );
             return Row(
               children: [
                 if (animal != null && icon != null)
@@ -212,7 +215,16 @@ class ElementGoals extends StatelessWidget {
   ) {
     final remaining = math.max(0, quota - (progress?[tile] ?? 0));
     final name = elementGoalName(s, tile);
-    return Semantics(
+    final rule = switch (tile) {
+      ElementTile.knot => s.knotRule,
+      ElementTile.shutter => s.shutterRule,
+      ElementTile.canal => s.canalRule,
+      ElementTile.gilding => s.gildingRule,
+      ElementTile.flower => s.flowerRule,
+      _ => null,
+    };
+    final goal = Semantics(
+      hint: rule,
       label: tile.numbered
           ? s.elementRankGoalRemaining(name, remaining)
           : s.elementGoalRemaining(name, remaining),
@@ -229,6 +241,8 @@ class ElementGoals extends StatelessWidget {
                       Suit.read(tile.symbol),
                     ),
                   )
+                : tile == ElementTile.shield
+                ? boardIcon(tile)
                 : ElementGlyph(
                     tile.isPhosphorus ? ElementTile.phosphorusBlack : tile,
                     artwork,
@@ -251,5 +265,12 @@ class ElementGoals extends StatelessWidget {
         ],
       ),
     );
+    return rule == null
+        ? goal
+        : Tooltip(
+            message: rule,
+            triggerMode: TooltipTriggerMode.tap,
+            child: goal,
+          );
   }
 }

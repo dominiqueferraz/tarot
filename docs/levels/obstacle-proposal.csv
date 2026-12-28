@@ -1,0 +1,177 @@
+level,add,remove,proposed_goals
+006,knot,,cups wands
+007,knot,,swords
+010,stone,,coins swords wands
+011,stone,,salt stone
+012,knot,,knot salt
+014,seal,,salt seal
+015,seal,,coins salt
+016,seal,,salt seal
+017,knot stone,,knot stone
+018,sluice,,coins salt
+019,seal sluice,,seal sluice
+020,stone,,salt stone
+021,seal sluice,,salt seal
+022,knot,,knot salt
+023,shield sluice stone,,shield stone
+024,seal shield,,seal shield
+025,knot sluice,,cups salt
+026,shield stone,,salt stone sulfur
+027,seal sluice,,seal sluice sulfur
+028,clasp shield,,clasp salt shield
+029,clasp,,salt sulfur swords
+030,knot shield,,knot shield sulfur
+031,clasp,,clasp salt stone sulfur
+032,knot,,knot salt stone sulfur
+033,seal shield,stone,seal shield sulfur
+034,knot,,knot salt sulfur
+035,clasp sluice,,stone wands
+036,knot salt,,knot stone sulfur
+037,knot shield,stone,knot salt shield
+038,clasp knot numbered,stone,cups salt
+039,seal,,salt seal
+040,seal shield,,seal swords
+041,seal,,seal stone sulfur
+042,seal sluice,stone,sluice sulfur
+043,seal sluice,,salt seal sluice
+044,clasp,,clasp salt stone sulfur
+045,knot sluice,stone,sulfur wands
+046,seal,,salt seal sulfur
+047,,stone,coins salt sulfur
+048,knot sluice,stone,coins cups
+049,clasp,,clasp salt stone sulfur
+050,seal shield,stone,salt seal shield
+051,knot sluice,,knot salt sluice
+052,clasp shield,,clasp mercury shield sulfur
+053,,,coins mercury salt
+054,,,mercury sulfur
+055,sluice,,coins salt sluice
+056,stone,,shield stone sulfur
+058,knot mercury,,knot mercury salt
+059,,,cups salt stone
+061,sluice stone,,sluice stone sulfur
+062,seal,,cups salt shield
+063,,,salt stone
+064,,,coins mercury sulfur
+066,shield,,mercury salt shield
+067,clasp,,clasp salt swords
+068,,,mercury sulfur wands
+070,knot,,knot sulfur wands
+071,shield,,salt shield stone
+072,clasp,shield,cups sulfur
+073,sluice,stone,cups sulfur
+074,,,mercury salt swords
+075,,,cups shield
+076,mercury seal,,mercury seal sulfur
+077,shield stone,,copper salt shield stone
+079,clasp,,clasp stone sulfur
+081,,,copper salt vine
+082,knot,shield,sulfur wands
+083,,,coins stone sulfur
+084,,,sulfur vine
+086,shield sluice,,copper shield sluice sulfur
+087,,,mercury sulfur
+088,seal,shield,salt swords
+089,,,shield wands
+090,,,salt vine
+091,mercury vine,sulfur,copper mercury salt stone vine
+093,clasp,stone,cups salt
+094,,,salt stone wands
+095,knot,,copper knot sulfur
+096,shield vine,,copper shield stone vine
+097,,,copper salt vine
+098,stone,,copper cups stone
+099,sluice,,salt shield
+100,mercury seal,salt,copper mercury seal sulfur
+101,vine,salt,mercury sulfur vine
+102,shield stone,sulfur,iron salt shield stone
+105,clasp,stone,coins copper
+106,knot,shield,copper salt swords
+108,,shield,sulfur wands
+109,clasp vine,salt,clasp iron sulfur vine
+110,sluice,shield,cups vine
+111,copper shield stone,salt sulfur,copper iron shield stone
+112,seal,shield,copper cups wands
+113,mercury vine,sulfur,iron mercury salt vine
+117,knot,shield,copper salt
+118,,magician,coins copper mercury
+119,shield,mercury,salt shield wands
+120,clasp,shield,salt swords
+121,sluice,copper,salt sulfur
+122,iron stone,sulfur,copper iron salt stone tin
+124,,,salt shield wands
+125,seal,stone,salt swords vine
+126,vine,popess,copper salt tin vine
+128,sluice vine,magician numbered tin,salt sluice sulfur vine
+129,knot,shield,copper sulfur
+131,stone vine,sulfur,salt stone tin vine
+132,clasp,stone,sulfur swords
+133,,,copper salt shield
+134,,,salt vine wands
+137,seal,shield,bell iron tin wands
+138,sluice,vine,bell shield wands
+139,,popess,bell copper salt
+140,,,bell iron sulfur swords
+141,knot mercury,fool sulfur,knot mercury salt
+142,shield stone,salt,shield silver stone sulfur
+143,,stone,sulfur wands
+144,clasp,shield,salt swords
+146,shield,sulfur,ink salt shield silver
+147,vine,salt,ink silver sulfur vine
+148,,,copper cups vine
+149,seal,shield,bell copper wands
+150,sluice,stone,copper cups silver
+151,clasp iron,sulfur,clasp iron salt silver
+152,,,coins shield silver
+153,knot,shield,cups vine
+156,,,mercury silver tin
+158,ink stone,empress salt,ink silver stone sulfur
+160,seal,shield,sulfur wands
+161,sluice,mercury,salt sulfur swords
+165,clasp,stone,copper salt
+166,iron,sulfur,iron lead salt silver
+167,knot,shield,coins sulfur swords
+168,,,shield wands
+170,,,coins copper tin
+172,seal,shield,sulfur wands
+173,sluice,shield,lead sulfur swords
+176,knot,,copper salt swords
+179,clasp,shield,bell coins tin
+181,seal,,coins salt
+182,clasp,,cups gold sulfur
+185,sluice,,coins salt
+187,,,coins ink
+188,,,cups shield
+190,knot,shield,bell copper cups
+192,,,iron swords
+195,clasp,stone,sulfur swords
+196,seal,stone,copper salt swords
+197,sluice,,gold mirror sulfur
+198,,,cups vine
+199,,,cups tin
+201,sluice,,lead wands
+203,knot,shield,sulfur swords
+205,,,mercury wands
+206,knot,,coins lead
+208,clasp,shield,coins phosphorus
+209,seal,shield,bell phosphorus sulfur
+213,sluice,shield,coins salt sulfur
+215,knot,stone,copper phosphorus salt
+216,,,copper salt silver
+219,,,cogwheel swords
+221,seal,,coins sulfur
+223,clasp,stone,antimony salt sulfur
+225,sluice,,shield sulfur tin
+226,knot,,antimony salt swords
+233,seal,shield,coins salt sulfur
+235,clasp,stone,coins sulfur
+236,,,antimony iron salt
+237,sluice,,antimony bell coins sulfur
+241,knot,shield,salt sulfur wands
+244,clasp,stone,salt sulfur swords
+245,seal,,cups phosphorus
+249,sluice,,shield sulfur vine
+253,knot,stone,coins wands
+256,clasp,shield,bell gold silver tin
+257,seal,,copper salt sulfur
+259,,,ink lead wands

@@ -58,19 +58,22 @@ void main() {
     }
   });
 
-  test('a bend hits the crystal once and a distant crystal stays white', () {
-    final d = deal(202);
-    final at = d.size.parseCell;
-    final path = ['D3', 'E3', 'E4'].map(at).toList();
-    for (final i in path) {
-      d.board[i] = ElementTile.wand;
-    }
-    d.board[at('D4')] = d.board[at('B5')] = ElementTile.phosphorus;
-    expect(d.inspect(path)!.firstImpact, contains(at('D4')));
-    expect(d.play(path), isTrue);
-    expect(d.board[at('D4')], ElementTile.phosphorusRed);
-    expect(d.board[at('B5')], ElementTile.phosphorus);
-  });
+  test(
+    'a bend passes a crystal without hitting it until the trace ends on it',
+    () {
+      final d = deal(202);
+      final at = d.size.parseCell;
+      final path = ['D3', 'E3', 'E4'].map(at).toList();
+      for (final i in path) {
+        d.board[i] = ElementTile.wand;
+      }
+      d.board[at('D4')] = d.board[at('A5')] = ElementTile.phosphorus;
+      expect(d.inspect(path)!.firstImpact, isNot(contains(at('D4'))));
+      expect(d.play([...path, at('D4')]), isTrue);
+      expect(d.board[at('D4')], ElementTile.phosphorusRed);
+      expect(d.board[at('A5')], ElementTile.phosphorus);
+    },
+  );
 
   test('changing a crystal leaves its untraced neighbours untouched', () {
     final d = deal(202);
@@ -83,7 +86,7 @@ void main() {
     expect(d.progress[ElementTile.phosphorus] ?? 0, 0);
   });
 
-  test('a blank fill advances crystals beside the cleared pips', () {
+  test('a blank fill leaves adjacent crystals unchanged', () {
     final d = deal(202);
     final at = d.size.parseCell;
     d.board[at('C3')] = d.board[at('D3')] = ElementTile.coin;
@@ -94,8 +97,9 @@ void main() {
     final path = ['C3', 'D3', 'E3'].map(at).toList();
     expect(d.inspect(path)!.kind, ElementMove.make);
     expect(d.play(path), isTrue);
-    expect(d.progress[ElementTile.phosphorus], 1);
-    expect(d.board[at('D4')], ElementTile.phosphorusViolet);
+    expect(d.progress[ElementTile.phosphorus] ?? 0, 0);
+    expect(d.board[at('C4')], ElementTile.phosphorusBlack);
+    expect(d.board[at('D4')], ElementTile.phosphorusRed);
     expect(d.board[at('E4')], ElementTile.phosphorus);
   });
 
@@ -106,10 +110,10 @@ void main() {
     for (final i in path) {
       d.board[i] = ElementTile.wand;
     }
-    d.board[at('D4')] = d.board[at('B5')] = ElementTile.phosphorus;
+    d.board[at('D4')] = d.board[at('A5')] = ElementTile.phosphorus;
     final move = d.inspect(path)!;
     expect(move.kind, ElementMove.diamond);
-    expect(move.firstImpact, containsAll([at('B5'), at('D4')]));
+    expect(move.firstImpact, containsAll([at('A5'), at('D4')]));
     expect(d.play(path), isTrue);
     expect(d.board.where((t) => t == ElementTile.phosphorusRed), hasLength(2));
   });
@@ -165,10 +169,11 @@ void main() {
     d.board[at('D5')] = ElementTile.phosphorusViolet;
     final action = d.inspect([start])!;
     expect(action.kind, ElementMove.solitude);
-    expect(action.firstImpact, containsAll([a, b, at('D5')]));
+    expect(action.firstImpact, containsAll([a, b]));
+    expect(action.firstImpact, isNot(contains(at('D5'))));
     expect(d.play([start]), isTrue);
     expect(d.board, isNot(contains(ElementTile.hermit)));
-    expect(d.board[at('D5')], ElementTile.phosphorusBlack);
+    expect(d.board[at('D5')], ElementTile.phosphorusViolet);
   });
 
   test('Solitude spares pairs, Ink, roots and numbered cards', () {

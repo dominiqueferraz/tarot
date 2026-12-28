@@ -1,6 +1,194 @@
 part of 'element_deal.dart';
 
 extension _ElementRecovery on ElementDeal {
+  void _balanceGoalStock(Set<int> incoming) {
+    if (incoming.isEmpty) return;
+    final help = pace.index >= RefillPace.supported.index;
+    final early =
+        _substantialRefills < 3 && remaining >= 8 && !help && !_behindPace;
+    if (!early && remaining > (help ? 8 : 6)) return;
+    final suits = ElementTile.values
+        .take(4)
+        .where((t) => _owed(t) <= 0)
+        .toList();
+    if (suits.isEmpty) return;
+    final donors = incoming
+        .where(
+          (i) =>
+              !covered(i) &&
+              !occupied(i) &&
+              !rooted.contains(i) &&
+              !presses.contains(i),
+        )
+        .toList();
+    for (final goal in level.goals.keys) {
+      final left = _owed(goal);
+      if (left <= 0 || !level.refills(goal)) continue;
+      final stock = board.where((t) => t.goalKey == goal).length;
+      if (early) {
+        final limit = math.max(goal.pip ? 3 : 1, left - 1);
+        var excess = stock - limit;
+        if (excess <= 0) continue;
+        for (final i in donors) {
+          if (board[i] != goal) continue;
+          board[i] = suits[(_seed + i) % suits.length];
+          if (--excess == 0) break;
+        }
+      } else if (stock < left && remaining > 0) {
+        final capacity = switch (goal) {
+          ElementTile.salt => _saltStock,
+          ElementTile.sulfur => _sulfurStock ?? left,
+          _ => left,
+        };
+        var needed = math.min(
+          capacity - stock,
+          ((left - stock) / remaining).ceil(),
+        );
+        for (final i in donors) {
+          if (needed <= 0) break;
+          if (!suits.contains(board[i]) ||
+              goal.grain && !_saltLane(size.columnOf(i))) {
+            continue;
+          }
+          board[i] = goal;
+          needed--;
+        }
+      }
+    }
+  }
+
+  void _paceGoalSupply(Set<int> incoming, Map<ElementTile, int> before) {
+    if (incoming.isEmpty ||
+        remaining < 6 ||
+        _behindPace ||
+        pace.index >= RefillPace.supported.index ||
+        level.stagedRefills) {
+      return;
+    }
+    final alternatives = ElementTile.values
+        .take(4)
+        .where((t) => _owed(t) <= 0)
+        .toList();
+    if (alternatives.isEmpty) return;
+    for (final entry in before.entries) {
+      final goal = entry.key;
+      final left = entry.value;
+      if (left <= 0 ||
+          _owed(goal) != left ||
+          !(goal.pip ||
+              goal.grain ||
+              goal.isSulfur ||
+              goal.isCopper ||
+              goal == ElementTile.phosphorus ||
+              goal == ElementTile.tin ||
+              goal == ElementTile.silver ||
+              goal == ElementTile.antimony ||
+              goal == ElementTile.zinc)) {
+        continue;
+      }
+      final quota = level.goals[goal]!;
+      final existing = board.indexed
+          .where(
+            (e) =>
+                !incoming.contains(e.$1) &&
+                !covered(e.$1) &&
+                !occupied(e.$1) &&
+                e.$2.goalKey == goal,
+          )
+          .length;
+      final ahead = (quota - left) / quota >= moves / _refillBudget;
+      final stock = goal.pip ? 4 : 2;
+      if (existing < stock || !ahead && existing < left) continue;
+      for (final cell in incoming) {
+        if (board[cell].goalKey != goal ||
+            covered(cell) ||
+            occupied(cell) ||
+            rooted.contains(cell) ||
+            presses.contains(cell)) {
+          continue;
+        }
+        board[cell] = alternatives[(_seed + cell) % alternatives.length];
+      }
+    }
+  }
+
+  void _supportLessonFinish(Set<int> incoming) {
+    if (!puzzle.tutorial) return;
+    final blocked =
+        level.flowers.isNotEmpty ||
+        level.gilding &&
+            level.knots.isNotEmpty &&
+            level.saltEvery > 0 &&
+            !puzzle.allowsDiamonds;
+    if (blocked ? remaining > 26 : remaining > 14 || _scorelessMoves < 2) {
+      return;
+    }
+    final targets = <int>{
+      ...looseKnots,
+      ...knots,
+      ...shutters,
+      ...vines,
+      ...flowers,
+      ..._wallStrength.keys,
+      ...canalGates,
+      if (level.gilding)
+        for (var i = 0; i < board.length; i++)
+          if (!masked.contains(i) && !gilded.contains(i)) i,
+      if (_owed(ElementTile.salt) > 0)
+        for (var i = 0; i < board.length; i++)
+          if (board[i].grain) i,
+    };
+    if (targets.isEmpty) return;
+    final slots = incoming
+        .where(
+          (i) =>
+              board[i].pip &&
+              !covered(i) &&
+              !occupied(i) &&
+              !rooted.contains(i) &&
+              !presses.contains(i),
+        )
+        .toSet();
+    if (blocked) {
+      for (final urgent in [looseKnots, flowers, knots, shutters]) {
+        if (urgent.isNotEmpty && _dropBreaker(slots, urgent)) return;
+      }
+    }
+    _dropBreaker(slots, targets);
+  }
+
+  void _supportLooseKnot(Set<int> incoming) {
+    bool playable(int cell) =>
+        board[cell].pip && !occupied(cell) && !covered(cell);
+    for (final knot in looseKnots) {
+      int? slot;
+      ElementTile? match;
+      var ready = false;
+      for (final near in size.neighbours(knot)) {
+        if (!playable(near) || fenced(knot, near)) continue;
+        for (final far in size.neighbours(near)) {
+          if (!playable(far) || fenced(near, far)) continue;
+          if (board[near] == board[far]) ready = true;
+          if (slot != null) continue;
+          for (final cell in [near, far]) {
+            if (!incoming.contains(cell) ||
+                rooted.contains(cell) ||
+                presses.contains(cell)) {
+              continue;
+            }
+            slot = cell;
+            match = board[cell == near ? far : near];
+            break;
+          }
+        }
+      }
+      if (!ready && slot != null && match != null) {
+        board[slot] = match;
+        return;
+      }
+    }
+  }
+
   void _supportNextMove(Set<int> incoming) {
     final refillMoves = math.max(1, _refillBudget - moves);
     final needed = <ElementTile, int>{
@@ -234,16 +422,24 @@ extension _ElementRecovery on ElementDeal {
     return _goalCompletion + refillPace.margin < moves / _refillBudget;
   }
 
+  double _completion(ElementTile goal, int quota) {
+    final partial = switch (goal) {
+      ElementTile.knot => looseKnots.length * .5,
+      ElementTile.shutter => openShutters.length * .5,
+      _ => 0.0,
+    };
+    return (((progress[goal] ?? 0) + partial) / quota).clamp(0.0, 1.0);
+  }
+
   double get _goalCompletion =>
       level.goals.entries.fold(
         0.0,
-        (sum, goal) =>
-            sum + ((progress[goal.key] ?? 0) / goal.value).clamp(0.0, 1.0),
+        (sum, goal) => sum + _completion(goal.key, goal.value),
       ) /
       level.goals.length;
 
   bool get _allGoalsOnPace => level.goals.entries.every(
-    (goal) => (progress[goal.key] ?? 0) / goal.value >= moves / _refillBudget,
+    (goal) => _completion(goal.key, goal.value) >= moves / _refillBudget,
   );
 
   RefillPace get _activePace {
@@ -278,6 +474,15 @@ extension _ElementRecovery on ElementDeal {
       _allGoalsOnPace;
 
   double _refillNeed(ElementTile tile, int cell) {
+    if (level.hasMarks) {
+      if (flowers.contains(cell)) return 2;
+      if (knots.contains(cell)) return looseKnots.contains(cell) ? 1 : .5;
+      if (shutters.contains(cell)) return openShutters.contains(cell) ? 1 : .5;
+      if (level.canals.isNotEmpty && canalGates.contains(cell)) return 1;
+      if (level.gilding && !masked.contains(cell) && !gilded.contains(cell)) {
+        return 1;
+      }
+    }
     if (tile == ElementTile.burning || tile.frozen || tile.blankCard) return 0;
     final key = tile.goalKey;
     if (_owed(key) <= 0) return 0;
@@ -324,6 +529,53 @@ extension _ElementRecovery on ElementDeal {
         .where((i) => board[i].pip && !rooted.contains(i))
         .toSet();
     if (slots.isEmpty) return false;
+    if (!legacyObstacleHits && !legacyAdjacency) {
+      for (final end in [
+        ...looseKnots,
+        ...flowers,
+        ...openShutters,
+        ...knots,
+        ...shutters,
+        ...vines,
+        ...stains,
+        ...facing.keys,
+        ..._wallStrength.keys,
+        ...canalGates,
+        if (level.gilding)
+          for (int i = 0; i < board.length; i++)
+            if (!gilded.contains(i) && !masked.contains(i)) i,
+      ]) {
+        for (final near in size.neighbours(end)) {
+          if (fenced(end, near) ||
+              !board[near].pip ||
+              covered(near) ||
+              occupied(near)) {
+            continue;
+          }
+          if (facing.containsKey(end) &&
+              board[end] != ElementTile.mirror &&
+              !_obstacleEnd(near, end)) {
+            continue;
+          }
+          for (final slot in size.neighbours(near)) {
+            if (slot == end ||
+                !slots.contains(slot) ||
+                covered(slot) ||
+                occupied(slot) ||
+                fenced(slot, near)) {
+              continue;
+            }
+            if (!covered(end) &&
+                !facing.containsKey(end) &&
+                board[end] != ElementTile.stone) {
+              if (board[end] != board[near]) continue;
+            }
+            board[slot] = board[near];
+            return true;
+          }
+        }
+      }
+    }
     final previousCorners = switch (previous.kind) {
       ElementMove.rectangle => size.rectangleCorners(previous.path),
       ElementMove.diamond => size.diamondCorners(previous.path),
@@ -348,7 +600,7 @@ extension _ElementRecovery on ElementDeal {
       _remainingElementSupply(ElementTile.salt),
       _saltStock - grains.length,
     );
-    final obstacles = _purificationTargets.toList();
+    final purified = _purificationTargets.toSet();
     ElementOutline? best;
     ElementTile? bestMark;
     var bestValue = refillPace.value;
@@ -382,7 +634,8 @@ extension _ElementRecovery on ElementDeal {
               ? mark
               : board[cell];
           final hit =
-              o.diamond && (obstacles.contains(cell) || tile.grain) ||
+              o.diamond &&
+                  (purified.contains(cell) || tile.grain && !covered(cell)) ||
               (!o.diamond || moves > legacyShapeMoves) &&
                   (mark.tracesWith(tile) ||
                       tile.numbered && tile.cardSuit == mark);

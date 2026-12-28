@@ -7,8 +7,7 @@ extension StrengthMoves on ElementDeal {
   bool _bandStep(int from, int cell) =>
       size.neighbours(from).contains(cell) &&
       board[cell] != ElementTile.water &&
-      !stains.contains(cell) &&
-      !vines.contains(cell) &&
+      !covered(cell) &&
       !fenced(from, cell);
 
   bool canExtendElastic(List<int> path) {
@@ -104,8 +103,7 @@ extension StrengthMoves on ElementDeal {
           size.rowOf(start) + dir.dy * n,
         );
         if (cell == null ||
-            stains.contains(cell) ||
-            vines.contains(cell) ||
+            covered(cell) ||
             fenced(path.last, cell) ||
             cell != homeCell && board[cell] == ElementTile.water ||
             board[cell] == ElementTile.elastic) {
@@ -205,7 +203,7 @@ extension _ZincDischarge on ElementDeal {
     final rows = <int, List<int>>{};
     final columns = <int, List<int>>{};
     for (final (cell, tile) in board.indexed) {
-      if (tile != ElementTile.zinc) continue;
+      if (tile != ElementTile.zinc || heldByCover(cell)) continue;
       (rows[size.rowOf(cell)] ??= []).add(cell);
       (columns[size.columnOf(cell)] ??= []).add(cell);
     }
@@ -251,6 +249,7 @@ extension _ZincDischarge on ElementDeal {
             blocked: false,
             targets: action.cells,
             vineHits: const {},
+            inkHits: const {},
             footprint: action.cells,
             absorbed: const {},
             disappearing: action.cells,
@@ -292,6 +291,7 @@ extension _ZincDischarge on ElementDeal {
         clear,
         absorbed: wave.absorbed,
         vineHits: wave.vineHits,
+        inkHits: wave.inkHits,
         destinations: destinations,
         stoneDamage: discharge.stoneDamage,
         traceForms: const {},

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart' show Scaffold, VerticalDivider;
 import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/campaign/phase_preview.dart';
 import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart';
@@ -409,6 +410,7 @@ final class BoardUiHarness {
     for (final goal in deal.level.goals.entries) {
       final count = switch (goal.key) {
         ElementTile.ink => deal.stains.length,
+        ElementTile.flower => deal.flowers.length,
         ElementTile.vine => deal.vines.length,
         ElementTile.fence => deal.fences.length,
         _ => (goal.value - (deal.progress[goal.key] ?? 0)).clamp(0, goal.value),
@@ -423,22 +425,32 @@ final class BoardUiHarness {
           (w) => w is Semantics && w.properties.label == label,
         ),
       );
-      expect(counter, findsOneWidget);
+      expect(counter, findsOneWidget, reason: "${deal.puzzle.id} $label");
       final remaining = find.descendant(
         of: counter,
         matching: find.byKey(ValueKey('goal-remaining-${goal.key.symbol}')),
       );
       expect(tester.widget<Text>(remaining).data, strings.puzzleIndex(count));
-      final glyph = tester.getRect(
-        find.descendant(
-          of: counter,
-          matching: find.byKey(ValueKey('goal-icon-${goal.key.symbol}')),
-        ),
+      final iconBox = find.descendant(
+        of: counter,
+        matching: find.byKey(ValueKey('goal-icon-${goal.key.symbol}')),
       );
+      final glyph = tester.getRect(iconBox);
+      if (goal.key == ElementTile.shield) {
+        final box = tester.widget<SizedBox>(iconBox);
+        expect(
+          (box.child as Image).image,
+          AssetImage(AppAssets.board(ElementTile.shield)),
+        );
+      }
       final value = tester.getRect(remaining);
       expect(glyph.center.dx, closeTo(value.center.dx, .01));
       expect(value.top, greaterThanOrEqualTo(glyph.bottom - .01));
-      expect(value.height, greaterThanOrEqualTo(14));
+      expect(
+        value.height,
+        greaterThanOrEqualTo(14),
+        reason: '${deal.puzzle.id} $name at ${tester.view.physicalSize}',
+      );
       if (goal.key.numbered) {
         final icon = tester.widget<ElementGlyph>(
           find.descendant(of: counter, matching: find.byType(ElementGlyph)),

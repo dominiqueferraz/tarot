@@ -1,6 +1,35 @@
 # VI · The Lovers · 141–160
 
-The boatbuilder and ferryman restore the crossing between the two banks. [Campaign schedule](../campaign.md#playable-lovers-schedule) · [Mechanics](../mechanics.md) · [Trumps](../trumps.md)
+## Playable deals · version 88
+
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+
+| Deal | Tier | Moves | Objectives | Reference opening |
+|---|---|---:|---|---|
+| 141 | Hard | 22 | serpents, 6 salt, 6 sulfur, 1 knot, 13 cup | `C5 B5 B6 C6 D6 E6 E7;F4` |
+| 142 | Normal | 36 | 6 salt, 5 sulfur, 5 silver, 1 shutter, 10 cup | `C3;E2` |
+| 143 | Normal | 32 | 6 sulfur, 27 wand, 2 vine, 22 cup | `C2 E2 E8 C8 C2;F6 E6 E5 D5` |
+| 144 | Normal | 35 | 4 salt, 22 sword, 1 mercury, 12 canal squares | `E4;F5 F6 E6 E7` |
+| 145 | Normal | 24 | 33 sword, 27 wand, 1 stone, 2 vine | `E6 E5 D5 D4 C4;A2` |
+| 146 | Normal | 24 | 1 mercury, 1 knot, 30 wand | `B2 B1 A1;B2 B1 A1` |
+| 147 | Normal | 29 | 26 cup, 21 coin, 2 iron, 2 vine, 1 stone | `A4 B4 B3 C3;B4` |
+| 148 | Hard | 22 | serpents, 4 copperOre, 24 cup, 2 vine, 1 knot | `F3 E3 D3 D4;D5` |
+| 149 | Normal | 26 | 11 sulfur, 38 sword, 2 iron, 1 stone | `C6 E6 E8 C8 C6;D3` |
+| 150 | Normal | 25 | 6 silver, 20 coin, 16 cup, 1 knot | `E7;G5 G4 F4 F3` |
+| 151 | Normal | 24 | 3 copperOre, 24 wand, 3 bell, 1 stone, 16 coin | `C5 D6 C7 B6 C5;D2` |
+| 152 | Normal | 29 | 6 salt, 5 sulfur, 4 silver, 1 ink, 10 wand | `A3 B3 B4;E6 F7 E8 D7 E6` |
+| 153 | Normal | 24 | 39 cup, 17 wand, 1 stone, 1 ink | `A4 A3 B3;C5 C4 B4` |
+| 154 | Normal | 29 | serpents, 6 sulfur, 33 sword, 1 stone | `C5 D6 C7 B6 C5;G6 G7 F7` |
+| 155 | Normal | 24 | 6 salt, 5 sulfur, 3 silver, 1 knot, 10 sword | `E4 B2;G2 F2 E2 E3` |
+| 156 | Normal | 24 | 280 cup, 1 stone, 10 tin | `G5 H6 G7 F6 G5;D2 D3 D4` |
+| 157 | Hard | 16 | 10 sulfur, 8 silver, 1 ink, 10 wand, 10 sword | `D1 E1 E7 D7 D1;D7 B8` |
+| 158 | Normal | 29 | serpents, 6 salt, 6 silver, 1 shutter, 13 wand | `B6 B5 C5 C6 C7 D7 D6;D6 D5` |
+| 159 | Normal | 27 | 9 sulfur, 25 wand, 3 bell, 1 stone, 2 iron, 1 ink | `A5 B5 C5 C6 B6;D2 F2 F5 D5 D2` |
+| 160 | Normal | 26 | 6 sulfur, 31 wand, 1 stone, 1 mercury, 7 canal squares | `B1 G1 G4 B4 B1;B2 G2 G6 B6 B2` |
+
+## Earlier design and playtests
+
+The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 
 **Serpents · [winning routes](README.md#companion-playtests).** 141 (14 / 30 / 25 / 27 moves) · 148 (18 / 17 / 16 moves) · 155 (17 / 26 / 25 moves) · 158 (15 / 12 / 19 moves).
 
@@ -12,23 +41,23 @@ The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening 
 |---|---|---|---|---|
 | 141 · The Far Bank. Flash a hello across the river. | Serpent debut | Serpents, Salt, Sulfur, Threes | Fool | Move either serpent towards the other. Use the Fool to change the crossing or keep the long run on row six. |
 | 142 · The Looking Pool. Catch the light in our mirror. | Silver debut | Salt, Sulfur, Twos, Silver | — | Fire C3 to reflect B3 onto the Sulfur at G3. A Salt rectangle can gather distant grains. Tracing C2–C3 instead keeps the lower Coins together. |
-| 143 · The Garden Path. Part the roses. We’ve a boat to catch. | Reversal | Sulfur, Wands | — | Trace C2–C1–D1 along the two vines to release B1 and B2, or start with the Four at D4. |
+| 143 · The Garden Path. Part the roses. We’ve a boat to catch. | Reversal | Sulfur, Wands | — | C2–C1–D1 leaves both branches intact. Following with E3–E2 gives the vines a fourth card. |
 | 144 · The Slipway. Make room. Our ferry comes in sideways. | Hard | Salt, Swords | — | F3–F2 opens a lane. E6–F6–F5–F4 scores 4 Swords. |
 | 145 · Still Water. Look under that cloud for our tools. | Rest | Swords, Wands | Magician, Pope | E6–E5–D5–D4–C4 passes both trapped cards, freeing C5 and D6 in one stroke. |
-| 146 · The Ink Spill. Save the ferryman’s log. | Ink debut | Salt, Sulfur, Fours, Silver | — | Clear beside B4 with A3–B3 or fire the Five at C3 to use the reflection. Keep a long trace for one more Four. |
-| 147 · The Long Landing. Lay the last plank. I’ll meet you there. | Rank rise | Salt, Sulfur, Sixes, Silver | — | B1–E1–E2–B2–B1 scores 2 Salt, 1 Sulfur, 1 Six, 3 Silver. E7 starts a blast. Cracked blank A3. |
+| 146 · The Ink Spill. Save the ferryman’s log. | Ink debut | Salt, Sulfur, Fours, Silver | — | Trace A3–B3–B4 to wash the Ink. The piece beneath it survives. Fire C3 next. |
+| 147 · The Long Landing. Lay the last plank. I’ll meet you there. | Rank rise | Salt, Sulfur, Sixes, Silver | — | Wash A4 with B3–B4–A4. Use D5–H5–H6–D6–D5 to clear the next rectangle. |
 | 148 · The Winch. Mend the winch. I’ll do the groaning. | Combination | Serpents, Fours, Copper, Cups | — | Trace C1–C2–C3–C4 to open B4 on the way to the winch. Clear F4 next to stop the spread. |
-| 149 · The Mooring. Tie the boat. I’ll hold your hand. | Extra Hard | Copper, Wands, Bell | Popess | Close the Wands diamond from C5 to ring D4 through Purification, or spend the Popess at D1 first. With no numbered cards, Echo clears individual pips. |
+| 149 · The Mooring. Tie the boat. I’ll hold your hand. | Extra Hard | Copper, Wands, Bell | Popess | Close the Wands diamond from C5 for Copper. Ring the Bell at D4 by enclosing it in a shape or sweeping it with the Popess. |
 | 150 · Two Shores. Ready both docks for a first date. | Reprise | Copper, Silver, Cups | — | E1–D1 opens a lane. F3 scores 2 Copper, 3 Silver, 8 Cups. Cracked blank D2. |
 | 151 · The Invitation. Draw the cards close for a dance. | Attraction debut | Salt, Sulfur, Fives, Silver | Attraction | Drag the Five at B2 to the heart at E4 to score the rank and hit Silver. The Three at F6 also reaches D3 and leaves a different rectangle below. |
 | 152 · A Silver Thread. Tie the line. A silver bow, please. | Practice | Threes, Silver, Coins | Lovers, Magician | F5–E7 scores 1 Three, 1 Silver, 2 Coins. C1–G1–G4–C4–C1 scores 1 Three, 2 Coins. Cup stamp B1, slide C4 → B5. |
-| 153 · The Ferry Bell. Call the boat home. | Combination | Fives, Cups | Emperor, Pope | Fire A1 to free B3. Clear F6 next or start with G7 to finish the Fives first. The press is at H5 and the cracked blank at B2. |
-| 154 · The Beacon. Light our way. The stars are late. | Hard | Ink, Sulfur, Swords | — | E1–E2 leaves both pools untouched. The count rises from four to six. A3–B3 washes the first edge. Leave the last stain for the final stroke or clear Ink before the Swords. |
-| 155 · Loose Knots. Undo the knots. Leave our fingers laced. | Twist | Serpents, Sulfur, Swords | Magician | Follow A3–A4–A5–B5–C5–C4–C3–D3. Allow a second turn of growth before cutting F6 and G6 with F7–G7. |
+| 153 · The Ferry Bell. Call the boat home. | Combination | Fives, Cups | Emperor, Pope | Close D4–F4–F5–D5–D4 for Cups. Trace A3–A4–B4 to fire a card and cut a branch. |
+| 154 · The Beacon. Light our way. The stars are late. | Hard | Ink, Sulfur, Swords | — | Trace E1–E2 and let the pool grow to five. Close E5–H5–H7–E7–E5 to leave one stain. |
+| 155 · Loose Knots. Undo the knots. Leave our fingers laced. | Twist | Serpents, Sulfur, Swords | Magician | Close C5–D6–C7–B6–C5 to wash the Ink before moving the serpents. |
 | 156 · Against the Current. Pull together. The river disagrees. | Combination | Fours, Silver, Tin | Popess | D4 scores 1 Silver. D6 scores 1 Four, 1 Silver. Sword stamp B6, press D7. |
-| 157 · A Promise. Take my word across the water. | Reprise | Cups, Coins | Fool, Popess | A4–B4–B3 passes between the vines at C3 and B5, scoring Cups and freeing both cards. |
+| 157 · A Promise. Take my word across the water. | Reprise | Cups, Coins | Fool, Popess | The rectangle from A6 to B8 lets a third branch grow. Follow with E2–F3–E4–D3–E2 to cut all three. |
 | 158 · The Last Bend. Steer clear. Those reeds tickle. | Combination | Serpents, Salt, Sulfur, Silver, Sixes | Grow, Attraction | Join Salt and Sulfur at G3–F3 to collect both, or draw A4 to C4 immediately and keep the Empress for the next fall. |
-| 159 · Nearing Home. Guide us in by the kitchen light. | Hard | Sulfur, Wands, Bell | — | Enclose E4 with the rectangle from D2 to F5. Leave room to clear Ink while collecting Wands. |
+| 159 · Nearing Home. Guide us in by the kitchen light. | Hard | Sulfur, Wands, Bell | — | Enclose the Bell from D2 to F5. The Ink spreads once before the rectangle from A5 to C6 washes one stain. |
 | 160 · The River Dance. Take my hand. Let the river lead. | Encounter | Sulfur, Wands | Popess | F4–F5 opens a lane. D8 sweeps a line. Slide D6 → C7. |
 
 ## Replay evidence

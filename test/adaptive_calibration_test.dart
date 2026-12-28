@@ -17,11 +17,25 @@ void main() {
   );
   final puzzles = catalog.puzzles;
   const goals = {Tile.salt: 5, Tile.three: 3};
-  test('015 withholds Salt only when ahead on the fourth move', () {
-    final puzzle = puzzles.singleWhere((p) => p.id == '015');
-    final current = ElementDeal(puzzle, refillSeed: 5015);
-    final assisted = ElementDeal(puzzle, refillSeed: 5015, legacyRefills: true);
-    final onPace = ElementDeal(puzzle, refillSeed: 5015, refillBudget: 16);
+  test('legacy 015 withholds Salt only when ahead on the fourth move', () {
+    final puzzle = catalog.savedDealPuzzle(puzzles[14], 81);
+    final current = ElementDeal(
+      puzzle,
+      legacyObstacleHits: true,
+      refillSeed: 5015,
+    );
+    final assisted = ElementDeal(
+      puzzle,
+      legacyObstacleHits: true,
+      refillSeed: 5015,
+      legacyRefills: true,
+    );
+    final onPace = ElementDeal(
+      puzzle,
+      legacyObstacleHits: true,
+      refillSeed: 5015,
+      refillBudget: 16,
+    );
     for (final stroke in ['C3 F3 F4 C4 C3', 'B4 A4', 'G5 G4 G3', 'B1 A1']) {
       final path = stroke.split(' ').map(current.size.parseCell).toList();
       for (final deal in [current, assisted, onPace]) {
@@ -37,8 +51,12 @@ void main() {
     expect(onPace.board, assisted.board);
   });
 
-  test('015 still offers Salt after passing up the early pair', () {
-    final deal = ElementDeal(puzzles[14], refillSeed: 3072637405);
+  test('legacy 015 still offers Salt after passing up the early pair', () {
+    final deal = ElementDeal(
+      catalog.savedDealPuzzle(puzzles[14], 81),
+      legacyObstacleHits: true,
+      refillSeed: 3072637405,
+    );
     for (final stroke in [
       'F1 F2',
       'E2',
@@ -56,13 +74,18 @@ void main() {
     expect(deal.play(pair), isTrue);
   });
 
-  test('019 can leave a Three to build on the sixth move', () {
-    final puzzle = puzzles[18];
+  test('legacy 019 can leave a Three to build on the sixth move', () {
+    final puzzle = catalog.savedDealPuzzle(puzzles[18], 81);
     final previous = ElementDeal(
       catalog.savedDealPuzzle(puzzle, 9),
+      legacyObstacleHits: true,
       refillSeed: 3174456136,
     );
-    final current = ElementDeal(puzzle, refillSeed: 3174456136);
+    final current = ElementDeal(
+      puzzle,
+      legacyObstacleHits: true,
+      refillSeed: 3174456136,
+    );
     for (final stroke in [
       'B3 B4 C4',
       'C5',

@@ -120,14 +120,12 @@ void main() {
     expect(d.inspect(path(d, 'D6 E6'))!.kind, ElementMove.spark);
     final route = path(d, 'F1 F2');
     final before = List.of(d.board);
-    final predicted = d.previewSpread(d.inspect(route)!)!;
+    expect(d.inspect(route), isNotNull);
     expect(d.board, before);
     expect(d.moves, 0);
     expect(d.lastSpread, isNull);
     expect(d.play(route, showSpread: true), isTrue);
-    expect(d.lastSpread!.converted, predicted.converted);
-    expect(d.lastSpread!.flames, predicted.flames);
-    expect(d.lastSpread!.explosions, predicted.explosions);
+    final predicted = d.lastSpread!;
     for (final loc in ['A4', 'A3', 'A2']) {
       expect(d.board[d.size.parseCell(loc)].grain, isTrue, reason: loc);
     }
@@ -157,7 +155,6 @@ void main() {
     ]) {
       final route = path(d, stroke);
       final expected = {d.size.parseCell(target)};
-      expect(d.previewSpread(d.inspect(route)!)!.converted, expected);
       expect(d.play(route, showSpread: true), isTrue);
       expect(d.lastSpread!.converted, expected);
     }
@@ -242,10 +239,8 @@ void main() {
   test(
     'a missed opportunity permits a pip conversion and a winning recovery',
     () {
-      final puzzles = PuzzleCatalog.parse(
-        jsonEncode(data),
-        companions: false,
-      ).puzzles.where((p) => p.scene.isArchive);
+      final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
+          .where((p) => p.scene.isArchive);
       for (final p in puzzles) {
         final route = archivistReplays[p.id]!['spillRecovery'];
         if (route == null) continue;
@@ -272,10 +267,8 @@ void main() {
   );
 
   test('every archive deal retries from its opening and reproduces its winning supply', () {
-    final puzzles = PuzzleCatalog.parse(
-      jsonEncode(data),
-      companions: false,
-    ).puzzles.where((p) => p.scene.isArchive);
+    final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
+        .where((p) => p.scene.isArchive);
     final silhouettes = <String>{};
     for (final p in puzzles) {
       final l = p.elements;
@@ -309,10 +302,8 @@ void main() {
   });
 
   test('each dealt trump can be used or saved in free play', () {
-    final puzzles = PuzzleCatalog.parse(
-      jsonEncode(data),
-      companions: false,
-    ).puzzles.where((p) => p.scene.isArchive);
+    final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
+        .where((p) => p.scene.isArchive);
     for (final p in puzzles) {
       for (final (name, offered, kind) in [
         (

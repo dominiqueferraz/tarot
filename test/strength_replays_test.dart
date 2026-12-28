@@ -10,7 +10,7 @@ import 'strength_replays.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
-  final puzzles = PuzzleCatalog.parse(source, companions: false).puzzles;
+  final puzzles = PuzzleCatalog.parse(source).puzzles;
   for (final entry in strengthReplays.entries) {
     final puzzle = puzzles.singleWhere((p) => p.id == entry.key);
     test('${entry.key} has independent clears and practises its mechanics', () {
@@ -62,8 +62,8 @@ void main() {
   test('the second Zinc board offers two ways to align different spans', () {
     final p = puzzles[242];
     for (final (trace, span) in [
-      ('B6 C6', 'C3 D3 E3 F3 G3'),
-      ('G4 H4', 'G2 G3 G4'),
+      ('C3', 'C3 D3 E3 F3 G3'),
+      ('H2 H3 H4 G4', 'C2 D2 E2 F2 G2'),
     ]) {
       final d = ElementDeal(p);
       List<int> path(String cells) =>
@@ -76,24 +76,30 @@ void main() {
     }
   });
 
-  test('the shorter band on 246 leaves the Seven for later', () {
-    final d = ElementDeal(puzzles[245]);
+  test('the shorter band on 249 leaves the Seven for later', () {
+    final d = ElementDeal(puzzles[248]);
     final short = 'B2 C2 D2 E2 F2'.split(' ').map(d.size.parseCell).toList();
     expect(d.play(short), isTrue);
     expect(d.board[d.size.parseCell('D4')].rank, 7);
-    final practice = puzzles[246].elements;
+    final practice = puzzles[249].elements;
     expect(practice.guide, isEmpty);
     expect(practice.suggestions, isEmpty);
-    final span = strengthReplays['247']!['clear']!.split(';').first;
-    expect(span.split(' ').length.isEven, isTrue);
+    final next = ElementDeal(puzzles[249]);
+    expect(
+      next
+          .options(traceDepth: 8)
+          .any((m) => m.kind == ElementMove.elastic && m.path.length.isEven),
+      isTrue,
+    );
   });
 
   test('the second sword can fall to a different centre', () {
-    final d = ElementDeal(puzzles[251]);
-    final start = d.size.parseCell('D3');
-    final moved = d.size.parseCell('D4');
+    final d = ElementDeal(puzzles[254]);
+    final start = d.size.parseCell('D4');
+    final moved = d.size.parseCell('D5');
     expect(d.board[start], ElementTile.strength);
-    expect(d.play([moved, d.size.parseCell('E4')]), isTrue);
+    d.board[moved] = d.board[d.size.parseCell('E5')] = ElementTile.cup;
+    expect(d.play([moved, d.size.parseCell('E5')]), isTrue);
     expect(d.board[moved], ElementTile.strength);
   });
 }

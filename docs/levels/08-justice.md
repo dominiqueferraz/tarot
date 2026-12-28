@@ -1,6 +1,35 @@
 # VIII · Justice · 181–200
 
-A light coin leads Justice from the toll bridge to the mint and the tribunal. [Schedule](../campaign.md#playable-justice-schedule) · [Ink](../mechanics.md#playable-river-crossing) · [Ten, Equalize and the magpie](../mechanics.md#playable-justice)
+## Playable deals · version 88
+
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+
+| Deal | Tier | Moves | Objectives | Reference opening |
+|---|---|---:|---|---|
+| 181 | Hard | 23 | magpie, 5 salt, 28 coin, 1 ink | `B3 C3 C2 D3 E4;F4` |
+| 182 | Normal | 28 | 3 nugget, 6 sulfur, 13 cup, 1 shield, 1 shutter | `D4;G4` |
+| 183 | Normal | 25 | 7 silver, 27 coin, 3 nugget, 1 shield | `G2 H2 H5 G5 G2;E2` |
+| 184 | Normal | 30 | 7 sulfur, 28 coin, 2 iron, 1 mercury, 17 cup | `D4 G4 G6 D6 D4;E3 E4 D4 D3` |
+| 185 | Normal | 36 | 5 salt, 13 coin, 1 stone, 2 iron, 2 vine, 12 cup | `F5 E5 E4 F4 F3 G3 G2;B1 B2 C2` |
+| 186 | Normal | 32 | 1 stone, 1 mercury, 42 coin | `A2 B2 B1;G3 H3 H6 G6 G3` |
+| 187 | Normal | 26 | 31 coin, 1 iron, 1 ink, 28 wand, 8 canal squares | `C2 E2 E4 C4 C2;F6` |
+| 188 | Hard | 17 | magpie, 4 cup, 1 shield, 1 ink, 26 coin | `G3 G4 F3 F4 E3;D5 E5 E6` |
+| 189 | Normal | 25 | 4 sulfur, 20 sword, 1 stone, 2 vine, 24 cup | `G6 G7 F7;D2 E2 F2 G2` |
+| 190 | Normal | 26 | 45 sword, 1 shutter, 2 vine, 17 wand, 7 canal squares | `C4;G7 H7 H8 G8 G7` |
+| 191 | Normal | 29 | 7 copperOre, 38 cup, 2 iron, 18 wand | `E2 F2 F4 E4 E2;F5 G5 G4` |
+| 192 | Normal | 29 | 5 copperOre, 15 cup, 3 bell, 2 iron, 1 mirror, 17 sword | `F3 E3 D3;D7 D6 D5` |
+| 193 | Normal | 31 | 5 salt, 13 coin, 2 iron, 2 vine, 1 mirror, 13 sword | `B4;B5 B4 C4 D4` |
+| 194 | Hard | 18 | magpie, 3 lead, 4 copperOre, 1 shutter, 15 coin | `B3 C4 D5 C5 D4 E5 F4 E4;H3` |
+| 195 | Normal | 27 | 9 salt, 9 sulfur, 1 ink, 10 wand, 10 coin | `C4;F2 H4 F6 D4 F2` |
+| 196 | Normal | 24 | 7 sulfur, 4 nugget, 2 vine, 31 wand | `D7 E7 E8 D8 D7;G6 G7 G8` |
+| 197 | Normal | 28 | 10 sulfur, 4 nugget, 1 mirror, 33 wand | `F4 G4 G3;F2 H4 F6 D4 F2` |
+| 198 | Normal | 36 | magpie, 6 cup, 1 vine, 9 coin | `F3 G3 F4 E4 E5 D5;E1 G3 E5 C3 E1` |
+| 199 | Normal | 29 | 38 cup, 1 mirror | `C4 E4 E6 C6 C4;C2 B2 A2` |
+| 200 | Normal | 31 | 4 copperOre, 5 salt, 3 bell, 1 stone, 1 vine, 13 wand | `F3 F2 E2 D2;G8 F8 E8` |
+
+## Earlier design and playtests
+
+The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 
 ## Authored deals
 
@@ -8,26 +37,26 @@ The [catalog](../../assets/puzzles/elements.json) defines the quotas and supply.
 
 | Level and errand | Role | Goals | Opening trump | Decision and payoff |
 |---|---|---|---|---|
-| 181 · A Shiny Find. Bring the witness home. | Magpie debut | Magpie, Salt, Coins | — | Take the diagonal Coin route from B3 towards G4 or contain the Ink before setting out. |
+| 181 · A Shiny Find. Bring the witness home. | Magpie debut | Magpie, Salt, Coins | — | Lead the magpie home along B3–C3–C2–D3–E4. Fire F4 to wash one of the two stains. |
 | 182 · The Toll Bridge. Collect the toll in gold nuggets. | Gold debut | Nuggets, Sulfur, Cups | — | Tap the Five at D4. Trace E5–E4–F4 after the fall or fire G4 into the Shield at G7. |
 | 183 · The Ledger. Check the keeper’s figures. | Practice | Silver, Coins | Empress, Fool | The Gold at C1 can split into nuggets beside the Silver. Decide whether to grow a card before firing. |
 | 184 · Light Change. Find the lighter coins. | Practice | Sulfur, Coins | Fool, Magician | D4–G4–G6–D6–D4 scores 13 Coins. C2–C3 opens a lane. Slide H4 → G5. |
-| 185 · The Last Ferry. Trace the suspect cargo. | Hard | Salt, Coins | Chariot | Use the E2–F3–E4–D3 diamond to reach both ends of row five, freeing B5 and H5 together. |
-| 186 · The Assay Office. Test a sample from each bag. | Ten debut | Salt, Sulfur, Nuggets | — | Fire F4 to break the ingots and cut both branches in column E. |
-| 187 · Touchstone. Compare the streaks of gold. | Practice | Fives, Coins | Empress | Close C2–E2–E4–C4–C2 to free B2 and F7. Opening against the Mirror leaves the vines in play. |
+| 185 · The Last Ferry. Trace the suspect cargo. | Hard | Salt, Coins | Chariot | Close E2–F3–E4–D3–E2 to cut one branch with the matching clear. Use Advance at F6 for the elements. |
+| 186 · The Assay Office. Test a sample from each bag. | Ten debut | Salt, Sulfur, Nuggets | — | Fire F4 and D4 in order. Three branches remain after the first blast and one after the second. |
+| 187 · Touchstone. Compare the streaks of gold. | Practice | Fives, Coins | Empress | Close C2–E2–E4–C4–C2 to wash the stain. Follow with F6. |
 | 188 · A Glint of Brass. Follow the glimmer of brass. | Reprise | Magpie, Threes, Cups | Magician | Fly G3–G4–F3–E3 for an early arrival or clear Cups first to delay the escape. |
 | 189 · False Bottom. Open the hidden compartment. | Practice | Copper, Cups | Lovers, Pope | A4–B4 opens a lane. G6–B6 scores 1 Copper, 2 Cups. Press G2, cracked blank G4, slide H4 → G5. |
 | 190 · The Report. Send the results to the mint. | Hard | Copper, Cups, Bell | Popess | Use the Popess at F1 to break the Shield at C1 or save her and trace E6–D6 into the Bell at D5. |
 | 191 · The Royal Mint. Set the scales in balance. | Equalize debut | Salt, Sulfur, Cups | Justice | E4 uses Equalize. F2–G2–G5–F5–F2 scores 8 Salt, 5 Sulfur, 7 Cups. |
-| 192 · The Crucible. Separate the precious metal. | Equalize reprise | Twos, Swords | Justice, Pope | E3–F3–F2 opens E4 beside the Mirror. Cut F7 on the next stroke to prevent a new branch. |
-| 193 · The Rolling Mill. Roll the gold into sheets. | Practice | Salt, Coins | Chariot | Tap B4 to score Salt and free F3. The second branch on G3 can still spread. |
+| 192 · The Crucible. Separate the precious metal. | Equalize reprise | Twos, Swords | Justice, Pope | The rectangle from B3 to F5 lets a third branch grow. Fire C4 to release two cards. |
+| 193 · The Rolling Mill. Roll the gold into sheets. | Practice | Salt, Coins | Chariot | Spend Advance at B4. The vines spread once before B4–C5–B6–A5–B4 cuts them all. |
 | 194 · The Missing Die. Find the missing die. | Reprise | Magpie, Lead, Copper, Wands | Magician, Chariot | Fly from B3 to E4 over Coins. Use Advance to drop Lead or clear the lanes by tracing. |
-| 195 · The First Strike. Stamp an honest coin. | Practice | Sulfur, Swords | Magician, Popess | Fire F3 to free G4. The vine on G5 spreads for three turns if the next strokes focus on the Swords. |
+| 195 · The First Strike. Stamp an honest coin. | Practice | Sulfur, Swords | Magician, Popess | Sweep from F3 and trace C1–C2–B2. The two branches grow to four. |
 | 196 · The Tribunal. Call the keeper to the stand. | Reprise | Copper, Salt, Swords | Fool | F3 renews the board. F4–F5 scores 1 Copper, 1 Salt. |
 | 197 · Two Accounts. Compare the testimonies. | Practice | Threes, Sulfur, Nuggets | Justice | Trace F4–G4–G3 to break the Mirror. Close the diamond through F2, H4, F6 and D4 to reach the metals. |
 | 198 · The Last Witness. Bring back our little witness. | Reprise | Magpie, Sixes, Cups | Popess, Justice | Lead the magpie from G3 via H3–G4–F4–E4–E5 to D5, freeing H4 along the way. G6 can still spread. |
 | 199 · Restitution. Return the missing gold. | Hard | Fours, Cups | Emperor, Magician | Break the Mirror with G1–H1–H2 and fire A6, or leave it standing to redirect a blast. |
-| 200 · The Seal. Restore the keeper’s seal. | Finale | Copper, Salt, Bell | — | Close B2–F2–F3–B3–B2 to free G4 and H4 together before ringing the Bell. |
+| 200 · The Seal. Restore the keeper’s seal. | Finale | Copper, Salt, Bell | — | Close B2–F2–F3–B3–B2 to ring the Bell. The vines spread again during the mixed trace at A5–A4. |
 
 ## Replay checks
 

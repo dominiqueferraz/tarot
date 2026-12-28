@@ -1,6 +1,35 @@
 # IV · The Emperor · 101–120
 
-For current routes and difficulty, see [campaign validation](README.md#playable-campaign-calibration). The replay tables below use the current board-wide sweeps. Earlier studies describe the boards tested at the time.
+## Playable deals · version 88
+
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+
+| Deal | Tier | Moves | Objectives | Reference opening |
+|---|---|---:|---|---|
+| 101 | Normal | 26 | ram, 1 mercury, 1 shutter, 24 cup | `A1 A2;G3` |
+| 102 | Normal | 36 | 5 salt, 11 sulfur, 3 iron, 13 wand | `C4;E4` |
+| 103 | Hard | 16 | 6 sulfur, 2 iron, 27 cup | `C5 E5 E7 C7 C5;F5 G6 F7 E6 F5` |
+| 104 | Normal | 27 | 7 copperOre, 6 sulfur, 19 wand, 1 shutter, 1 mercury | `H3 G3 G2 F2;F1 G1` |
+| 105 | Normal | 26 | 6 copperOre, 38 coin, 1 stone, 1 mercury | `D2 G2 G3 D3 D2;H4 G4` |
+| 106 | Normal | 28 | 14 copperOre, 2 iron | `D5 D6;D3 D2` |
+| 107 | Normal | 30 | 26 cup, 26 sword, 2 iron, 1 mercury | `A4 B4 B5 A5 A4;B3` |
+| 108 | Hard | 24 | ram, 3 sulfur, 14 wand, 1 vine, 1 knot | `F3 E3 E2;C3 D3 E3 E2` |
+| 109 | Normal | 35 | 6 salt, 26 wand, 1 stone | `F6 G7 F8 E7 F6;D4` |
+| 110 | Normal | 35 | 45 cup, 36 wand, 1 mercury, 8 canal squares | `F6 H6 H7 F7 F6;F6` |
+| 111 | Normal | 32 | 7 salt, 6 sulfur, 1 shutter, 13 coin | `A1 B1 B4 A4 A1;D2 E2 E3 E4 D4` |
+| 112 | Normal | 28 | 26 cup, 1 stone, 1 vine, 17 sword, 1 knot | `G1 H1 H2 G2 G1;D3` |
+| 113 | Hard | 24 | ram, 3 salt, 3 sulfur, 3 iron, 12 cup | `A5 B5 C5;C5 D5` |
+| 114 | Normal | 27 | 29 coin, 2 vine | `C3 C2 D2 D3;E5` |
+| 115 | Normal | 28 | 9 salt, 9 sulfur, 4 iron, 38 gilding, 13 wand | `A2 D2 D5 A5 A2;D4 D3 E3 F3 F4` |
+| 116 | Normal | 31 | 9 sulfur, 28 coin, 1 shutter, 25 wand | `C4;D4` |
+| 117 | Normal | 24 | 4 copperOre, 7 salt, 2 iron, 12 wand | `B3;F1 G2 F3 E2 F1` |
+| 118 | Normal | 24 | ram, 4 copperOre, 6 coin, 1 shutter, 18 sword | `B4 B5 B6 A6;G3 F3 E3 E4 E5` |
+| 119 | Normal | 25 | 5 salt, 17 wand, 1 vine | `G2 F2 E2;E7 D7 C7 B7 A7` |
+| 120 | Normal | 36 | 4 salt, 9 sword, 1 stone, 1 vine, 7 canal squares, 9 coin | `B6 C6 C7;A3 F3 F4 A4 A3` |
+
+## Earlier design and playtests
+
+The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 
 The road from the orchard reaches a broken bridge. The Emperor takes the traveller through the gatehouse, out to the piers and along the scaffold. At the eastern abutment the two crews bring the span together, then the first orchard cart crosses. [Campaign schedule](../campaign.md)
 
@@ -13,7 +42,7 @@ The opening locations and supply are fixed. Only 102 has compulsory strokes. The
 | Place and errand | Role | Goals | Opening decision and payoff |
 |---|---|---|---|
 | 101 · West Pier. Clear the pier. The west wind’s due. | Ram debut | Ram, Salt, Sulfur, Fours | Start down the left edge from A1. Save a blank for a Four while the ram approaches A6. |
-| 102 · Gatehouse Grille. Raise the grille. My bridge is yawning. | Iron and barriers | Salt, Sulfur, Twos, Iron | After the guided shots, use a Coin sweep to change the board or seek a diamond to hit all Iron. |
+| 102 · Gatehouse Grille. Raise the grille. My bridge is yawning. | Iron and barriers | Salt, Sulfur, Twos, Iron | After the guided shots, sweep Coins to change the board. Aim card blasts at Iron. |
 | 103 · Rivet Bench. Clear my bench. Those bars took a bow. | Practice | Salt, Sulfur | D1–D2 scores 1 Salt, 1 Sulfur. D2–D1 scores 1 Salt, 1 Sulfur. Slide B5 → C6. |
 | 104 · Powder Barge. Unload the barge before it sneezes. | Combination | Copper, Sulfur, Wands | B5–A5 opens a lane. B2 scores 3 Wands. |
 | 105 · Watchman’s Step. Clear the steps. Look out, lookout! | Rest | Copper, Coins | C2–D2–D3 scores 3 Coins. E3 renews the board. Slide A4 → B5. |
@@ -21,17 +50,17 @@ The opening locations and supply are fixed. Only 102 has compulsory strokes. The
 | 107 · Low Arch. Duck. That goes for my crown too. | Combination | Cups, Swords | A4–B4–B5–A5–A4 scores 10 Cups, 3 Swords. A5–B5 scores 2 Cups. Slide C3 → B4, Cup stamp C5, press C7. |
 | 108 · Surveyor’s Loft. Sight the far bank. Is it any nearer? | Popess reprise | Ram, Sulfur, Wands | Open with F2–F3–E3–D3–C3. Reach A3 from F2 while working on the counters. |
 | 109 · Flood Channel. Clear the channel. The river has orders. | Extra Hard | Salt, Sulfur, Fours, Iron | The Four at D5 starts a chain that breaks F5 on the far bank and bends B5 on the near bank. Taking the Sulfur pair across row 3 first keeps the Four but changes the fall before it fires. |
-| 110 · Mason’s Break. Sort his tools. Let the hammer nap. | Rest | Fives, Cups | E2 scores a Five and lets the vine on C4 spread. Follow with E4–D4–D3 to release C4. |
+| 110 · Mason’s Break. Sort his tools. Let the hammer nap. | Rest | Fives, Cups | Fire E2 to score a Five. Sweep from C2 to cut both branches. |
 | 111 · The Emperor’s Order. Call my bridge crew to order. | Order | Salt, Sulfur, Twos, Iron | Call the Emperor at D4 to fire all four suits and open E4 immediately. Firing the Three at F3 alone bends E4 and preserves Order. Both routes clear, and the Emperor can also be saved throughout. |
 | 112 · Muster Yard. Line up by height. Hammers too. | Practice | Copper, Cups, Wands | A2 scores 1 Cup, 4 Wands. C2–B2–B3–A3 scores 4 Cups. Press D1, cracked blank E4. |
 | 113 · Cable Gallery. Free the drum. No marching yet. | Ram charge | Ram, Salt, Sulfur, Fours, Iron | Charge from A5 through B5 and C5 to break the Iron at D5. Save the lower runs to bring the ram back. |
-| 114 · Hoist Tower. Raise the load. Mind my crown. | Combination | Coins, Swords | Let the two branches spread while setting up E5–E4–F4–F3. On turn three this cuts the new branch on E3. |
+| 114 · Hoist Tower. Raise the load. Mind my crown. | Combination | Coins, Swords | Close C1–D2–C3–B2–C1 to free both cards. Follow with the rectangle from A3 to B5. |
 | 115 · Tea on the Terrace. Tea for the crew. Make it strong. | Rest | Salt, Wands | B3–A3 scores 2 Salt. D4 creates wildcards. |
 | 116 · Cantilever. Free the braces. Hold your breath. | Combination | Copper, Sulfur, Coins | C4–C5 opens a lane. G2 scores 1 Sulfur, 2 Coins. Slide G4 → F5. |
 | 117 · Counterweight House. Find the weight. It’s pulling rank. | Extra Hard | Copper, Salt | F1–G2–F3–E2–F1 scores 2 Salt. G5–G4 opens a lane. |
 | 118 · East Abutment. Set the last stones shoulder to shoulder. | Order reprise | Ram, Fours, Copper, Coins | Open with B1–A1–A2. Reach A6 from B1 while working on the counters. Press C2. |
 | 119 · Cart Inspection. Count the wheels. Then count the pears. | Rest | Sixes, Salt, Wands | D4 scores 2 Sixes, 1 Salt, 1 Wand. B2–F2–F3–B3–B2 scores 7 Wands. Press D2, cracked blank A6. |
-| 120 · The First Crossing. Make way for the first pear cart! | Encounter | Salt, Swords | Close A3–F3–F4–A4–A3 first. The vine on G7 reaches G6, but the C4–D5–C6–B5 diamond then frees both. |
+| 120 · The First Crossing. Make way for the first pear cart! | Encounter | Salt, Swords | The rectangle from A3 to F4 lets a second branch grow. Close C4–D5–C6–B5–C4 to cut both. |
 
 ## Replay evidence
 

@@ -5,7 +5,7 @@ class _HelpMove {
     : puzzle = deal.puzzle.oriented(deal.level, deal.masked),
       beforeFacing = Map.of(deal.facing),
       before = List.of(deal.board),
-      ink = InkPool(deal.size, deal.stains, deal.inkWarnings),
+      ink = InkPool(deal.size, deal.stains),
       beforeVines = Set.of(deal.vines),
       beforeFences = Set.of(deal.fences),
       beforeRoots = Set.of(deal.rooted),
@@ -34,6 +34,7 @@ class _HelpMove {
     };
     falls = Map.of(deal.fallRows);
   }
+  ElementDeal? beforeMarks, afterMarks;
   final Map<int, int> beforeFacing;
   late final Map<int, int> afterFacing;
   late final int bellHits;
@@ -129,11 +130,13 @@ class _HelpMove {
           if (action.kind == ElementMove.spark) HelpMechanic.elementSpark,
           if (puzzle.textKey == PuzzleTextKey.orchard076 && deal.moves == 0)
             HelpMechanic.elementCopper,
-          if (puzzle.id == '081' && deal.moves == 0)
+          if (puzzle.id == '092' && deal.moves == 0)
             deal.vines.isEmpty
                 ? HelpMechanic.elementFence
                 : HelpMechanic.elementVine,
-          if (puzzle.id == "146") HelpMechanic.elementInk,
+          if (puzzle.id == "152") HelpMechanic.elementInk,
+          if (deal.canalGates.any(action.firstImpact.contains))
+            HelpMechanic.elementCanal,
           if (action.resolutions.any(
             (wave) => wave.absorbed.containsValue(ElementTile.nugget),
           ))
@@ -179,7 +182,11 @@ class _HelpMove {
         };
         final move = _HelpMove(deal, action);
         for (final topic in topics) {
-          if (topic != null && debuts[topic] != puzzle) continue;
+          if (topic != null &&
+              topic != HelpMechanic.elementStone &&
+              debuts[topic] != puzzle) {
+            continue;
+          }
           final lesson = examples.putIfAbsent(topic, () => []);
           if (lesson.isEmpty) {
             lesson.add(move);
@@ -254,26 +261,76 @@ class _HelpMove {
         ];
       }
     }
+    for (final topic in [
+      HelpMechanic.elementKnot,
+      HelpMechanic.elementShutter,
+      HelpMechanic.elementFlower,
+      HelpMechanic.elementGilding,
+      HelpMechanic.elementCanal,
+      HelpMechanic.elementShield,
+      HelpMechanic.elementMirror,
+      HelpMechanic.elementCogwheel,
+    ]) {
+      if (!debuts.containsKey(topic)) continue;
+      for (final puzzle in catalog.puzzles) {
+        if (!HelpMechanic.completedElements(puzzle).contains(topic)) continue;
+        final deal = ElementDeal(puzzle);
+        final candidates = [
+          if (deal.lesson case final path?) ?deal.inspect(path),
+          ...deal.options(traceDepth: 5),
+        ];
+        for (final action in candidates) {
+          final result = ElementDeal(puzzle);
+          if (!result.play(action.path)) continue;
+          final applies = switch (topic) {
+            HelpMechanic.elementKnot => result.looseKnots.isNotEmpty,
+            HelpMechanic.elementShutter => result.openShutters.isNotEmpty,
+            HelpMechanic.elementFlower =>
+              result.flowers.length < deal.flowers.length,
+            HelpMechanic.elementGilding => result.gilded.isNotEmpty,
+            HelpMechanic.elementCanal => result.canalGates.any(
+              (cell) => !deal.canalGates.contains(cell),
+            ),
+            HelpMechanic.elementShield =>
+              (result.progress[ElementTile.shield] ?? 0) > 0,
+            HelpMechanic.elementMirror =>
+              (result.progress[ElementTile.mirror] ?? 0) > 0,
+            HelpMechanic.elementCogwheel =>
+              (result.progress[ElementTile.cogwheel] ?? 0) > 0,
+            _ => false,
+          };
+          if (!applies) continue;
+          final example = _HelpMove(ElementDeal(puzzle), action);
+          if (deal.level.hasMarks) {
+            example.beforeMarks = deal;
+            example.afterMarks = result;
+          }
+          examples[topic] = [example];
+          break;
+        }
+        if (examples.containsKey(topic)) break;
+      }
+    }
     return examples;
   }
 
   late final window = _window();
   math.Rectangle<int> _window() {
     final grid = puzzle.size;
-    if (stroke.kind == ElementMove.revolution ||
+    if (beforeMarks != null ||
+        stroke.kind == ElementMove.revolution ||
         puzzle.scene.isWheel ||
         stroke.kind == ElementMove.renew ||
         {
           PuzzleTextKey.archive051,
           PuzzleTextKey.orchard076,
-          PuzzleTextKey.orchard081,
+          PuzzleTextKey.orchard082,
         }.contains(puzzle.textKey)) {
       return math.Rectangle(0, 0, grid.columns, grid.rows);
     }
     final cells = {
       ...beforeFacing.keys,
       ...ink.stains,
-      ...ink.fronts.keys,
       ...stroke.path,
       ...stroke.cells,
       for (final wave in stroke.resolutions) ...{
@@ -318,6 +375,7 @@ class _ElementDemo extends StatelessWidget {
         : ((progress - .45) / .55).clamp(0.0, 1.0);
     final landed = time >= .85;
     final board = landed ? move.after : refill?.board ?? move.before;
+    final marks = landed ? move.afterMarks : move.beforeMarks;
     final vines = landed ? move.afterVines : refill?.vines ?? move.beforeVines;
     final roots = landed ? move.afterRoots : refill?.rooted ?? move.beforeRoots;
     final presses = landed
@@ -400,6 +458,10 @@ class _ElementDemo extends StatelessWidget {
                         ),
                       ),
                     ),
+                    if (marks != null && marks.level.canals.isNotEmpty)
+                      Positioned.fill(
+                        child: CustomPaint(painter: _CanalBed(marks, pitch)),
+                      ),
                     for (var y = window.top; y < window.bottom; y++)
                       for (var x = window.left; x < window.right; x++)
                         if (grid.cellAt(x, y) case final i?)
@@ -430,8 +492,19 @@ class _ElementDemo extends StatelessWidget {
                                   landed ? settle : fall,
                                 ),
                                 Opacity(
-                                  opacity: vines.contains(i)
-                                      ? _OrchardVine.cardOpacity
+                                  opacity:
+                                      marks != null &&
+                                          (marks.knots.contains(i) ||
+                                              marks.flowers.contains(i) ||
+                                              marks.shutters.contains(i) &&
+                                                  !marks.openShutters.contains(
+                                                    i,
+                                                  ))
+                                      ? 0
+                                      : marks?.openShutters.contains(i) ==
+                                                true ||
+                                            vines.contains(i)
+                                      ? _coveredOpacity
                                       : board[i] != ElementTile.stone &&
                                             !landed &&
                                             clear.contains(i)
@@ -462,7 +535,13 @@ class _ElementDemo extends StatelessWidget {
                                           ),
                                         )
                                       : board[i].isIron
-                                      ? _ironSection(context, board, i, grid)
+                                      ? _ironSection(
+                                          context,
+                                          artwork,
+                                          board,
+                                          i,
+                                          grid,
+                                        )
                                       : CustomPaint(
                                           foregroundPainter:
                                               _OrchardFastening.forCell(
@@ -472,7 +551,7 @@ class _ElementDemo extends StatelessWidget {
                                               ),
                                           child: Padding(
                                             padding: EdgeInsets.all(
-                                              pitch * .11,
+                                              pitch * .10,
                                             ),
                                             child: ElementGlyph(
                                               tileAt(i, last + 1),
@@ -489,10 +568,24 @@ class _ElementDemo extends StatelessWidget {
                               ),
                             ),
                           ),
+                    if (marks != null)
+                      Positioned.fill(
+                        child: _BoardMarks(
+                          artwork,
+                          marks,
+                          pitch,
+                          const {},
+                          marks.flowers,
+                        ),
+                      ),
                     if (vines.isNotEmpty)
                       Positioned.fill(
-                        child: CustomPaint(
-                          painter: _OrchardVine(grid, vines, pitch),
+                        child: ConnectedLayer(
+                          artwork,
+                          Art.connectedVine,
+                          grid,
+                          vines,
+                          pitch,
                         ),
                       ),
                     if (move.beforeFences.isNotEmpty)

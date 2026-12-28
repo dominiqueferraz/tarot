@@ -69,7 +69,7 @@ Future<void> checkOrchardGestures(
     findsOneWidget,
   );
 
-  final nursery = await open('081');
+  final nursery = await open('092');
   final cup = elementName(s, nursery.board[nursery.size.parseCell('B4')]);
   final vine = label('B4', s.labelWithDetail(cup, s.orchardVineHeld));
   expect(vine, findsOneWidget);
@@ -78,12 +78,12 @@ Future<void> checkOrchardGestures(
   await blocked.up();
   await tester.pumpAndSettle();
   expect(vine, findsOneWidget);
-  await stroke(nursery, 'B5 B6');
+  await stroke(nursery, 'B6 B5 B4');
   expect(vine, findsNothing);
   expect(label('B4', cup), findsOneWidget);
   await stroke(nursery, 'B4 E4 E6 B6 B4');
 
-  final six = await open('086');
+  final six = await open('067');
   await stroke(six, 'A4 A3 B3 C3 C4 B4 B5');
   final sixAt = six.size.parseCell('B5');
   expect(six.board[sixAt].rank, 6);
@@ -108,7 +108,7 @@ Future<void> checkOrchardGestures(
     findsOneWidget,
   );
 
-  final grow = await open('091');
+  final grow = await open('095');
   final origin = grow.size.parseCell('D4');
   final targets = grow.inspect([origin])!.cells;
   Future<TestGesture> hold() async {
@@ -151,7 +151,7 @@ Future<void> checkOrchardGestures(
     findsOneWidget,
   );
 
-  final press = await open('096');
+  final press = await open('082');
   expect(
     label('D4', s.labelWithDetail(s.orchardPress, s.elementDestination)),
     findsOneWidget,
@@ -160,7 +160,13 @@ Future<void> checkOrchardGestures(
   final card = press.board[press.size.parseCell('D4')];
   expect(card.rank, 4);
   expect(
-    label('D4', s.labelWithDetail(s.orchardClamped, elementName(s, card))),
+    label(
+      'D4',
+      s.labelWithDetail(
+        s.labelWithDetail(s.orchardClamped, elementName(s, card)),
+        s.gildedCell,
+      ),
+    ),
     findsOneWidget,
   );
   await stroke(press, 'D4');

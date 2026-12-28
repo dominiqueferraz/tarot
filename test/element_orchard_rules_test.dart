@@ -83,7 +83,7 @@ void main() {
         'B3 C3',
         'C3 D3',
         'A3 E3 E5 A5 A3',
-        'B2 C2 D2',
+        'B2 C2 D2 E2',
         'F5',
       ]) {
         expect(d.inspect(route(move)), isNull, reason: move);
@@ -96,23 +96,18 @@ void main() {
     },
   );
 
-  test(
-    'a trapped card stays through falls and releases on a neighbouring clear',
-    () {
-      final d = fixture({'C3': 'W', 'C2': 'O', 'D3': 'O'})..vines.add(at('C3'));
-      expect(d.play(route('C6 D6')), isTrue);
-      expect(d.board[at('C3')], ElementTile.wand);
-      expect(d.vines, hasLength(2));
-      final side = ['C4 D4', 'C4 B4', 'B3 B4', 'D4 D5'].firstWhere(
-        (s) =>
-            d.inspect(route(s)) != null &&
-            route(s).any(size.neighbours(at('C3')).contains),
-      );
-      expect(d.play(route(side)), isTrue);
-      expect(d.vines, isNot(contains(at('C3'))));
-      expect(d.vines.length, lessThan(2));
-    },
-  );
+  test('only ending the pip trace on the vine frees the trapped card', () {
+    final d = fixture({'C3': 'W'})..vines.add(at('C3'));
+    expect(d.inspect(route('B3 C3')), isNull);
+    expect(d.inspect(route('A3 B3 C3 D3')), isNull);
+    expect(d.play(route('A3 B3')), isTrue);
+    expect(d.vines, contains(at('C3')));
+    expect(d.board[at('C3')], ElementTile.wand);
+    final hit = fixture({'C3': 'W'})..vines.add(at('C3'));
+    expect(hit.play(route('A3 B3 C3')), isTrue);
+    expect(hit.vines, isEmpty);
+    expect(hit.board[at('C3')], ElementTile.wand);
+  });
 
   test('a direct blast frees a numbered card without firing it', () {
     final d = fixture({'C6': 'W2', 'D6': 'C3'})..vines.add(at('D6'));
@@ -139,9 +134,13 @@ void main() {
     expect(d.vines, {at('F1')});
   });
 
-  test('one adjacent branch grows deterministically and favours a goal', () {
-    final puzzle = fixture({'C2': 'W'}, goals: const {'W': 5}).puzzle;
-    var wands = 0;
+  test('one adjacent branch consistently prefers the goal element', () {
+    final puzzle = fixture(
+      {'C2': 'r', 'B3': 'a'},
+      goals: const {'r': 5},
+      saltEvery: 7,
+      copperEvery: 5,
+    ).puzzle;
     for (var seed = 1; seed <= 100; seed++) {
       ElementDeal start() =>
           ElementDeal(puzzle, refillSeed: seed)..vines.add(at('C3'));
@@ -156,9 +155,8 @@ void main() {
       expect(d.vines, other.vines);
       final next = d.vines.difference({at('C3')}).single;
       expect(size.neighbours(at('C3')), contains(next));
-      if (next == at('C2')) wands++;
+      expect(next, at('C2'));
     }
-    expect(wands, greaterThan(35));
   });
 
   test('a rail blocks both directions, long outlines and blank fills', () {
@@ -484,12 +482,9 @@ void main() {
     );
     deal.board[at('F4')] = ElementTile.burning;
     final trace = route('F5 F6');
-    final preview = deal.previewSpread(deal.inspect(trace)!)!;
-    expect(preview.flames, {at('F6')});
-    expect(preview.board[at('F2')], ElementTile.kindled);
-
     expect(deal.play(trace, showSpread: true), isTrue);
-    expect(deal.lastSpread!.flames, preview.flames);
+    expect(deal.lastSpread!.flames, {at('F6')});
+    expect(deal.lastSpread!.board[at('F2')], ElementTile.kindled);
     expect(deal.progress[ElementTile.sulfur], 2);
     expect(deal.board[at('F3')], ElementTile.kindled);
     expect(deal.lastAged, isEmpty);
@@ -503,6 +498,54 @@ void main() {
   });
 
   for (final element in ElementLevel.stagedElements) {
+    test('five blasts age only opening ${element.name}', () {
+      final deal = fixture(
+        {
+          for (final cell in ['B4', 'C4', 'D4', 'E4', 'F4']) cell: 'C2',
+        },
+        sulfurEvery: element.isSulfur ? 1 : 0,
+        saltEvery: element.grain ? 1 : 0,
+        copperEvery: element.isCopper ? 1 : 0,
+        goals: {element.symbol: 40},
+      );
+      deal.board[at('A6')] = element;
+      final tap = route('B4');
+      final waves = deal.inspect(tap)!.resolutions;
+      expect(waves.map((wave) => wave.origin), route('B4 C4 D4 E4 F4'));
+      final refills = waves.skip(1).map((wave) => wave.refillBefore!).toList();
+      for (final refill in refills) {
+        expect(refill.falls.values, contains(greaterThan(0)));
+        expect(refill.board[at('A6')], element);
+        expect(
+          refill.board.where((tile) => tile.base == element),
+          everyElement(element),
+        );
+      }
+      expect(refills.first.board[at('B3')], element);
+      expect(refills[1].falls[at('B4')], 1);
+      expect(refills[1].board[at('B4')], element);
+      expect(refills.first.board[at('C3')], isNot(element));
+      expect(refills[1].board[at('C3')], element);
+      expect(refills[2].falls[at('C4')], 1);
+      expect(refills[2].board[at('C4')], element);
+
+      expect(deal.play(tap), isTrue);
+      expect(deal.moves, 1);
+      expect(deal.board[at('A6')], element.aged);
+      final arrivals = [
+        for (final (cell, tile) in deal.board.indexed)
+          if (cell != at('A6') && tile.base == element) cell,
+      ];
+      expect(arrivals, containsAll(route('B4 C4')));
+      expect(arrivals.map((cell) => deal.board[cell]), everyElement(element));
+
+      expect(deal.play(route('A2 A3')), isTrue);
+      expect(deal.moves, 2);
+      expect(deal.board[at('A6')], element.aged.aged);
+      expect(deal.board[at('B4')], element.aged);
+      expect(deal.board[at('C4')], element.aged);
+    });
+
     test(
       'a second blast leaves incoming ${element.name} at its dealt stage',
       () {
@@ -634,9 +677,10 @@ void main() {
     expect(deal.presses, {at('C3')});
   });
   test('a reserve Empress can grow up to Six on an unnumbered board', () {
-    final puzzle = PuzzleCatalog.parse(
+    final catalog = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
-    ).puzzles[2];
+    );
+    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[2], 80);
     final deal = ElementDeal(puzzle);
     expect(deal.level.maxRank, 0);
     final center = deal.size.parseCell('C3');
