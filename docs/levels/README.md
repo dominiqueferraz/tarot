@@ -97,7 +97,7 @@ The [moth journeys](09-the-hermit.md#replay-checks), [squirrel journeys](10-whee
 | What the level is for | The chapter file here |
 | Rules | [Mechanics](../mechanics.md) and [trumps](../trumps.md) |
 
-Don't copy catalog numbers into these notes. A note says what a level asks of the player and why it exists.
+The catalog owns the board data. Each chapter’s **Playable deals** table is a snapshot labelled with its board version. Check the tier, parsed grid dimensions, move limit, objectives and compulsory move count against that version of the catalog. Exclude optional suggestions from the move count. Use the notes to explain the decisions a level asks the player to make. Keep older routes and results under their original version.
 
 ## Sound effects and haptics
 

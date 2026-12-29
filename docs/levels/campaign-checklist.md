@@ -2,6 +2,14 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Documentation review · version 95
+
+The December 29, 2026 request covered documentation only. The review used local `7bd97e1` and the active catalog. Historical replays and saved deals retain their original rules.
+
+- [x] Compare all 260 chapter entries with the catalog and check parsed dimensions. Verify the Stone debut against the schedule and the four Salt hits on 016 against the opening diamond. Distinguish available ranks from objectives and versioned tables from the source catalog.
+- [x] Check the ten pace settings with the live target calculation. Replay the 19 compulsory lessons with seeds 123, 3456789 and 3999999999 at each setting. All 570 runs completed the required moves and left the deal open.
+- [ ] Resolve the [pace differences](../mechanics.md#pace-review-95) before changing gameplay. This review did not rerun difficulty calibration or device checks.
+
 ## Stochastic validation · version 95
 
 On December 28, 2026 the owner requested random adaptive play starting at the first refill, revised [campaign validation](../product-requirements.md#level-validation) and a second look at fast clears after teaching. This branch, `codex/random-refills`, includes `codex/goal-minimum` and local main through `d6763bf`. The badge integration followed calibration on `d57b2eb` and left the catalog and play rules unchanged. Reconcile subsequent catalog edits and the version number again before promotion.

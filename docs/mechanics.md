@@ -196,7 +196,17 @@ Count the following moves from the first freely chosen stroke. On the listed tur
 | Second loss, larger shortfall | Add one move. Restore the last two turns of every three. | Add two moves. Restore the first three turns of every four. |
 | Third or later loss | Standard budget and refills. | Standard budget and refills. |
 
-Supported becomes available after 15 results on Hard except 035. The minimum mean effort is 73 on 017, 68 on 024 and 78 elsewhere. Offer recovery after two scoreless turns or a deficit over five percentage points (ten on 017). Rescue can follow each free move and requires two needed pieces. On 017 and 024 reduce Salt by one. Keep all other quotas. Add up to two moves with a ceiling of 24, except on 054 where the increase is one and on 075, 124 and 138 where the authored limit stays in place. On Extra Hard, 088 and 129 alone receive one additional move when the mean reaches 82 over 32 results. Keep their usual refill thresholds.
+On Hard, Supported becomes available after 15 results except on 035. The minimum mean effort is 73 on 017, 68 on 024 and 78 elsewhere. Offer recovery after two scoreless turns or a deficit over five percentage points (ten on 017). Rescue can follow each free move and requires two needed pieces. On 017 and 024 reduce Salt by one. Keep all other quotas. Add up to two moves with a ceiling of 24, except on 054 where the increase is one. The Hard exceptions for 075, 124 and 138 preserve the authored limit when that tier applies. The Extra Hard rule allows one additional move on 088 and 129 when mean effort reaches 82 over 32 results. Keep the usual refill thresholds. See the [version 95 tier differences](#pace-review-95) below.
+
+<a id="pace-review-95"></a>
+**Version 95 observations · pending review.** The December 29 documentation check compared the [pace calculation](../lib/fool/campaign_pace.dart) with the [current tiers](levels/refills-95-changes.csv). These observations describe what players receive. The check did not approve changes to the rules above.
+
+| Setting | Observed in version 95 |
+|---|---|
+| Master on Normal | Level-specific limits remove five moves on 104, 109, 117, 124, 129, 138, 144, 149, 154, 159, 205, 210, 216, 245, 250, 255 and 260. Seven fall below the 24-move floor. They are 129 and 205 (19 moves), 216 (20), 138, 210 and 255 (21), and 149 (23). |
+| Blazing on Hard | On 042 a level-specific floor leaves 21 moves. The usual five-move reduction would leave 19. |
+| Supported | 088 is Extra Hard and 129 is Normal. Both receive the extra move. The Hard exceptions for 124 and 138 have no effect because both deals are Normal. |
+| Salt on 022 | Skilled, Blazing and Master raise Salt from nine to ten. The initial eligibility check counts the puppy, Salt and Gilding. The Salt increase checks only the two numeric quotas. |
 
 | Pace | Effect during free play |
 | --- | --- |
