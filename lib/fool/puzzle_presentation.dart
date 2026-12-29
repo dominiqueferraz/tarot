@@ -1104,6 +1104,14 @@ String rankedPieceName(AppLocalizations strings, Suit suit, int value) =>
       _ => 'five',
     }, suitName(strings, suit));
 
+String levelBadgeLabel(
+  AppLocalizations strings,
+  String label,
+  PuzzleDifficulty difficulty,
+) => difficulty == PuzzleDifficulty.normal
+    ? label
+    : strings.labelWithDetail(label, difficultyName(strings, difficulty));
+
 String difficultyName(AppLocalizations strings, PuzzleDifficulty difficulty) =>
     switch (difficulty) {
       PuzzleDifficulty.normal => strings.normalDifficulty,

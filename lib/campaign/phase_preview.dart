@@ -53,6 +53,7 @@ class PhasePreview extends StatelessWidget {
         backdrop: DialogDeck(chapter),
         pinHeader: true,
         level: phaseNumber,
+        difficulty: puzzle.difficulty,
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -113,23 +114,12 @@ class PhasePreview extends StatelessWidget {
               ),
             ),
             Row(
+              spacing: 7,
               children: [
                 Expanded(
                   child: _PreviewReadout(
                     icon: TrailArt.moves,
                     label: strings.moveLimit(puzzle.limit),
-                  ),
-                ),
-                Transform.rotate(
-                  angle: math.pi / 4,
-                  child: SizedBox.square(
-                    dimension: 7,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: paleGold,
-                        border: Border.all(color: chapter.accent, width: .8),
-                      ),
-                    ),
                   ),
                 ),
                 Expanded(

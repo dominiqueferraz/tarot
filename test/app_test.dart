@@ -1774,6 +1774,64 @@ void main() {
     );
   }
 
+  for (final (tier, strings) in [
+    (PuzzleDifficulty.normal, english),
+    (PuzzleDifficulty.hard, portuguese),
+    (PuzzleDifficulty.superHard, spanish),
+  ]) {
+    testWidgets('level badges preserve ${tier.name} from Path to play', (
+      tester,
+    ) async {
+      final puzzle = catalog.puzzles.firstWhere((p) => p.difficulty == tier);
+      final number = catalog.puzzles.indexOf(puzzle) + 1;
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          catalog: catalog,
+          artwork: artwork,
+          initialLanguage: strings.localeName,
+          unlockedPuzzle: puzzle.id,
+        ),
+      );
+      void checkBadge(String key) {
+        final badge = find.descendant(
+          of: find.byKey(Key(key)),
+          matching: find.byType(ChapterMedallion),
+        );
+        expect(tester.widget<ChapterMedallion>(badge).difficulty, tier);
+      }
+
+      await tester.tap(find.text(strings.play));
+      await tester.pumpAndSettle();
+      final phase = find.byKey(Key('phase-${puzzle.id}'));
+      await tester.ensureVisible(phase);
+      await tester.pumpAndSettle();
+      checkBadge('phase-medallion-${puzzle.id}');
+      if (tier != PuzzleDifficulty.normal) {
+        expect(
+          tester.getSemantics(phase).label,
+          contains(difficultyName(strings, tier)),
+        );
+      }
+      await tester.tap(phase);
+      await tester.pumpAndSettle();
+      checkBadge('phase-heading');
+      final label = tier == PuzzleDifficulty.normal
+          ? strings.puzzleNumber(number)
+          : strings.labelWithDetail(
+              strings.puzzleNumber(number),
+              difficultyName(strings, tier),
+            );
+      expect(
+        find.bySemanticsLabel(RegExp(RegExp.escape(label))),
+        findsOneWidget,
+      );
+      await tester.tap(find.text(strings.play));
+      await tester.pumpAndSettle();
+      checkBadge('puzzle-phase-number');
+      expect(find.bySemanticsLabel(label), findsOneWidget);
+    });
+  }
+
   testWidgets('level medallions keep one oval shape across digit counts', (
     tester,
   ) async {

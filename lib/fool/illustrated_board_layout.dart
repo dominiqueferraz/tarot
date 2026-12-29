@@ -9,6 +9,7 @@ import '../visuals.dart';
 import 'chapter_painting.dart';
 import 'painted_puzzle_scene.dart';
 import 'puzzle_definition.dart';
+import 'puzzle_presentation.dart';
 
 Key gameplaySceneKey(PuzzleScene scene) => ValueKey(switch (scene) {
   PuzzleScene.ridge => 'fool-ridge',
@@ -238,7 +239,11 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
         ? numberLeft + numberWidth - inlineOverlap
         : titleRight;
     final number = Semantics(
-      label: strings.puzzleNumber(widget.phase),
+      label: levelBadgeLabel(
+        strings,
+        strings.puzzleNumber(widget.phase),
+        widget.puzzle.difficulty,
+      ),
       excludeSemantics: true,
       child: SizedBox(
         key: const Key('puzzle-phase-number'),
@@ -246,6 +251,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
         height: _medallion,
         child: ChapterMedallion(
           chapter: chapter,
+          difficulty: widget.puzzle.difficulty,
           child: Center(
             child: SizedBox(
               width: numberWidth * (multiDigit && widget.phase < 100 ? .4 : .6),

@@ -203,3 +203,7 @@ The [refill audit](README.md#refill-timing) sampled 2,436 refillable quotas per 
 - [x] Repair the stored three-star clear for 014 and the animal escape route for 113. Confirm distinct alternate routes for 200.
 - [x] Verify all retry tiers, alternate orders, legacy saves and companion escapes after the schedule change.
 - [x] Rerun the full campaign checks after resolving the Knot and Shutter distinction.
+
+## December 28 level badges
+
+On `codex/hard-badges` based on `d57b2eb` (board version 94), the Path, launch and play checks passed for Normal in English, Hard in Portuguese and Extra Hard in Spanish. The oval and short-screen widget checks passed. After removing the diamond separator, the three tier checks passed again and level 049 opened through play on the Tarot Arcana Review iPhone simulator. The launch screenshot confirmed the spacing. Android device rendering and the concurrent refill branch remain unchecked. No gameplay or calibration changes.

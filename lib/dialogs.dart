@@ -4,6 +4,8 @@ import 'dart:ui' as ui show ImageFilter;
 import 'package:material_ui/material_ui.dart';
 
 import 'fool/chapter_painting.dart';
+import 'fool/puzzle_definition.dart';
+import 'fool/puzzle_presentation.dart';
 import 'illustrated_chrome.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'visuals.dart';
@@ -188,6 +190,7 @@ class PaperDialog extends StatelessWidget {
     this.backdrop,
     this.showDeck = false,
     this.level,
+    this.difficulty = PuzzleDifficulty.normal,
     this.icon,
     this.headerExtra,
     this.showCloseButton = true,
@@ -206,6 +209,7 @@ class PaperDialog extends StatelessWidget {
   final DialogDeck? backdrop;
   final bool showDeck;
   final int? level;
+  final PuzzleDifficulty difficulty;
   final TrailArt? icon;
   final Widget? headerExtra;
   final bool showCloseButton;
@@ -236,7 +240,12 @@ class PaperDialog extends StatelessWidget {
       leading: badge != null
           ? StagePin(
               number: strings.puzzleIndex(badge),
-              label: strings.puzzleNumber(badge),
+              difficulty: difficulty,
+              label: levelBadgeLabel(
+                strings,
+                strings.puzzleNumber(badge),
+                difficulty,
+              ),
               diameter: diameter,
               current: true,
             )

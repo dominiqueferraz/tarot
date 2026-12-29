@@ -813,7 +813,11 @@ class _CampaignPageState extends State<CampaignPage> {
         child: Semantics(
           sortKey: OrdinalSortKey(index.toDouble()),
           label: strings.labelWithDetail(
-            strings.phaseLabel(index + 1, title),
+            levelBadgeLabel(
+              strings,
+              strings.phaseLabel(index + 1, title),
+              puzzle.difficulty,
+            ),
             puzzle.elements.goals.keys
                 .map((tile) => elementGoalName(strings, tile))
                 .join(', '),
@@ -841,7 +845,7 @@ class _CampaignPageState extends State<CampaignPage> {
                       child: Center(
                         child: _pin(
                           chapter: chapter,
-                          phaseId: puzzle.id,
+                          puzzle: puzzle,
                           number: strings.puzzleIndex(index + 1),
                           locked: locked,
                           current: current,
@@ -897,7 +901,7 @@ class _CampaignPageState extends State<CampaignPage> {
 
   Widget _pin({
     required ChapterPainting? chapter,
-    required String phaseId,
+    required PuzzleDefinition puzzle,
     required String number,
     required bool locked,
     required bool current,
@@ -905,7 +909,8 @@ class _CampaignPageState extends State<CampaignPage> {
     final pin = StagePin(
       onPath: true,
       chapter: chapter,
-      key: Key('phase-medallion-$phaseId'),
+      key: Key('phase-medallion-${puzzle.id}'),
+      difficulty: puzzle.difficulty,
       number: number,
       locked: locked,
       current: current,

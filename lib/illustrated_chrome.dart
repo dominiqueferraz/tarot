@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'artwork.dart';
 import 'chapter_icon.dart';
 import 'fool/chapter_painting.dart';
+import 'fool/puzzle_definition.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'visuals.dart';
 
@@ -300,6 +301,7 @@ class ChapterMedallion extends StatelessWidget {
   const ChapterMedallion({
     required this.chapter,
     required this.child,
+    this.difficulty = PuzzleDifficulty.normal,
     this.current = true,
     this.locked = false,
     super.key,
@@ -308,6 +310,7 @@ class ChapterMedallion extends StatelessWidget {
   final ChapterPainting chapter;
   final Widget child;
   final bool current, locked;
+  final PuzzleDifficulty difficulty;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
@@ -348,22 +351,64 @@ class ChapterMedallion extends StatelessWidget {
         decoration: ShapeDecoration(
           shape: OvalBorder(
             side: BorderSide(
-              color: current
+              color: difficulty != PuzzleDifficulty.normal
+                  ? (current ? paleGold : gold)
+                  : current
                   ? const Color(0x9AFFFFFF)
                   : chapter.accent.withValues(alpha: .34),
-              width: .8,
+              width: difficulty == PuzzleDifficulty.normal ? .8 : 1.3,
             ),
           ),
         ),
-        child: child,
+        child: difficulty == PuzzleDifficulty.normal
+            ? child
+            : CustomPaint(
+                foregroundPainter: _DifficultyCrest(difficulty, chapter.ink),
+                child: child,
+              ),
       ),
     ),
   );
 }
 
+class _DifficultyCrest extends CustomPainter {
+  const _DifficultyCrest(this.difficulty, this.outline);
+
+  final PuzzleDifficulty difficulty;
+  final Color outline;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final radius = size.height * .095;
+    final center = Offset(size.width / 2, .8);
+    final border = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1
+      ..color = outline;
+    final fill = Paint()..color = paleGold;
+    final count = difficulty == PuzzleDifficulty.superHard ? 2 : 1;
+    for (var i = 0; i < count; i++) {
+      final x = center.dx + (i - (count - 1) / 2) * radius * 2.3;
+      final diamond = Path()
+        ..moveTo(x, center.dy - radius)
+        ..lineTo(x + radius, center.dy)
+        ..lineTo(x, center.dy + radius)
+        ..lineTo(x - radius, center.dy)
+        ..close();
+      canvas.drawPath(diamond, fill);
+      canvas.drawPath(diamond, border);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DifficultyCrest old) =>
+      difficulty != old.difficulty || outline != old.outline;
+}
+
 class StagePin extends StatelessWidget {
   const StagePin({
     required this.number,
+    this.difficulty = PuzzleDifficulty.normal,
     this.label,
     this.diameter = CampaignStyle.medallion,
     this.locked = false,
@@ -374,6 +419,7 @@ class StagePin extends StatelessWidget {
   });
 
   final String number;
+  final PuzzleDifficulty difficulty;
   final String? label;
   final double diameter;
   final bool locked;
@@ -406,6 +452,7 @@ class StagePin extends StatelessWidget {
       child: palette != null
           ? ChapterMedallion(
               chapter: palette,
+              difficulty: difficulty,
               current: current,
               locked: locked,
               child: face,
