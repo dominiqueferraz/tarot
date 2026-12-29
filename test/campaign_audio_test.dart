@@ -206,22 +206,23 @@ void main() {
     );
   });
 
-  test('011 distinguishes fresh Salt, Cups and the Wand sweep', () {
+  test('011 distinguishes Salt, Wands and the Salt square', () {
     final deal = ElementDeal(catalog.puzzles[10]);
     final player = CascadeSounds(11);
-    for (final path in deal.level.suggestions) {
-      expect(deal.play(path), isTrue);
-    }
-    for (final (step, sound) in [
-      ('B3 C3', BoardSound.salt),
-      ('C3 D3', BoardSound.trace),
-      ('D1 E1 E3 D3 D1', BoardSound.shape),
-    ]) {
-      final path = step.split(' ').map(deal.size.parseCell).toList();
+    for (final (i, sound) in [
+      BoardSound.salt,
+      BoardSound.trace,
+      BoardSound.salt,
+      BoardSound.trace,
+      BoardSound.shape,
+    ].indexed) {
+      final path = deal.level.suggestions[i];
       final waves = player.stroke(deal, deal.inspect(path)!, Duration.zero);
       for (final wave in [waves.first, reducedWave(waves)]) {
         expect(wave.lead.sound, sound);
-        expect(wave.detail?.sound, isNot(BoardSound.salt));
+        if (sound == BoardSound.salt) {
+          expect(wave.detail?.sound, isNot(BoardSound.salt));
+        }
       }
       expect(deal.play(path), isTrue);
     }
@@ -234,7 +235,7 @@ void main() {
       final waves = CascadeSounds(phase).stroke(deal, move, Duration.zero);
       expect(
         waves.first.lead.sound,
-        phase == 142 ? BoardSound.ceramic : BoardSound.attraction,
+        phase == 142 ? BoardSound.card : BoardSound.attraction,
       );
       expect(waves.first.detail?.sound, BoardSound.silver);
       if (phase == 155) {

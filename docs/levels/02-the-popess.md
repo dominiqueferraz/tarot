@@ -1,13 +1,13 @@
 # II · The Popess · 051–075
 
-## Playable deals · version 95
+## Playable deals · version 96
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 051 | Normal | 7 × 6 | 34 | owlet, 6 sulfur, 3 scroll, 20 sword | 0 |
-| 052 | Normal | 8 × 8 | 31 | 8 salt, 8 sulfur, 3 mercury, 3 scroll | 2 |
+| 052 | Normal | 8 × 8 | 34 | 8 salt, 8 sulfur, 3 mercury, 3 scroll | 2 |
 | 053 | Normal | 8 × 8 | 30 | 29 coin, 3 scroll, 3 mercury | 0 |
 | 054 | Hard | 8 × 8 | 24 | 15 sulfur, 13 cup, 3 mercury, 3 scroll | 0 |
 | 055 | Normal | 8 × 8 | 36 | 3 salt, 18 coin, 3 scroll, 3 mercury | 0 |
@@ -31,6 +31,8 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 073 | Normal | 8 × 8 | 31 | 3 mercury, 54 cup, 6 canal | 0 |
 | 074 | Normal | 8 × 8 | 29 | 5 salt, 12 sword, 3 stone | 0 |
 | 075 | Hard | 8 × 8 | 22 | 23 cup, 3 stone, 3 mercury, 3 scroll | 0 |
+
+**052 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** After A1–A2 turns B6 into a bead, trace B6–C6. This collects two of three Mercury. The player decides how to contain the remaining spill.
 
 ## Earlier design and playtests
 

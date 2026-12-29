@@ -125,8 +125,8 @@ void main() {
             findsOneWidget,
           );
           final strokes = id == '169'
-              ? ['A3 C3 C6 A6 A3', 'C4', 'D2 E2 F2 F1', 'A3', 'C3 D3 D4']
-              : ['F1', 'D7 D6 D5', 'F3 E3 D3'];
+              ? ['A3 C3 C6 A6 A3', 'C4', 'H6 H5 G5', 'C4 C3 D3 D4']
+              : ['E2 D2 D1 C1 C2', 'D7 D6 E6 F6', 'D1 D2 D3'];
           for (final (index, stroke) in strokes.indexed) {
             await dragStroke(tester, stroke, size: deal.size);
             expect(deal.moves, index + 1);
@@ -192,6 +192,10 @@ void main() {
           expect(deal.moves, step + 1);
         }
         expect(deal.facing.containsKey(obstacle), isFalse);
+        if (id == '229') {
+          expect(deal.progress[ElementTile.cogwheel], 1);
+          expect(deal.facing, hasLength(2));
+        }
         expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
       }
     });

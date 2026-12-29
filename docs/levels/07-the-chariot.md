@@ -1,13 +1,13 @@
 # VII · The Chariot · 161–180
 
-## Playable deals · version 95
+## Playable deals · version 96
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 161 | Normal | 8 × 8 | 28 | foals, 10 sulfur, 16 sword, 3 shutter, 29 cup | 0 |
-| 162 | Normal | 8 × 8 | 27 | 3 lead, 7 salt, 8 sulfur, 10 cup, 3 ink | 1 |
+| 162 | Normal | 8 × 8 | 36 | 3 lead, 7 salt, 8 sulfur, 10 cup, 3 ink | 1 |
 | 163 | Hard | 8 × 8 | 24 | 3 copper ore, 3 salt, 3 lead, 3 vine, 10 cup | 0 |
 | 164 | Normal | 8 × 8 | 24 | 4 ink, 10 sulfur, 17 cup | 0 |
 | 165 | Normal | 8 × 8 | 27 | 15 copper ore, 3 vine | 0 |
@@ -26,6 +26,8 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 178 | Normal | 8 × 7 | 27 | foals, 3 lead, 10 sulfur, 9 cup, 3 shutter | 0 |
 | 179 | Normal | 8 × 7 | 25 | 17 tin, 74 coin, 3 bell | 0 |
 | 180 | Normal | 8 × 8 | 33 | 13 copper ore, 7 sulfur, 3 iron, 3 ink, 18 coin | 0 |
+
+**162 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** Tap the Five at D4 to clear space under the Lead. D3, C4 and D5 hold Salt and C5 is a plain Cup. The first blast leaves all three deliveries to the player and a Salt trace at B2–B3 using the grain moved from C6. Normal Salt refills use an interval of six.
 
 ## Earlier design and playtests
 

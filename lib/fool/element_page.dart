@@ -322,6 +322,7 @@ class _ElementPageState extends State<ElementPage>
   late var deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
   List<int> path = [];
   bool _openingHintDismissed = false;
+  bool _explainedScrollReturn = false;
   bool _practiceFoolHintDismissed = false;
   late final _cascadeSounds = CascadeSounds(
     int.tryParse(widget.puzzle.id) ?? 0,
@@ -638,9 +639,12 @@ class _ElementPageState extends State<ElementPage>
 
   Set<HelpMechanic> get _lessonTopics {
     final lesson = deal.tutorialStep;
+    if (lesson != null) {
+      return HelpMechanic.elementLesson(deal, deal.inspect(lesson));
+    }
     return HelpMechanic.elementLesson(
       deal,
-      lesson == null ? null : deal.inspect(lesson),
+      deal.puzzle.id == '011' ? _suggestion : null,
     );
   }
 
@@ -965,6 +969,14 @@ class _ElementPageState extends State<ElementPage>
       _newGold = animate && (action!.resolutions.isEmpty || deal.legacyGilding)
           ? deal.gilded.difference(gold).toList()
           : const [];
+    }
+    if (played &&
+        deal.teachesScroll &&
+        deal.reclosedScroll != null &&
+        !_explainedScrollReturn &&
+        !deal.finished) {
+      _openingHintDismissed = false;
+      _explainedScrollReturn = true;
     }
     if (played && marks != null) {
       for (final cue in marks.changes(deal)) {
@@ -1452,6 +1464,7 @@ class _ElementPageState extends State<ElementPage>
           widget.active?.restart();
           _startMetrics();
           _openingHintDismissed = false;
+          _explainedScrollReturn = false;
           _pollinators = _newVines = _newWater = const {};
           _newGold = const [];
           _practiceFoolHintDismissed = false;
@@ -1696,6 +1709,9 @@ class _ElementPageState extends State<ElementPage>
             : deal.animal!.words(s).hint,
       );
     }
+    if (deal.teachesScroll && deal.reclosedScroll != null) {
+      return (cell: deal.reclosedScroll!, text: s.scrollReturnHint);
+    }
     if (deal.moves != 0) return null;
     final (cell, text) = switch (deal.puzzle.id) {
       '029' => (deal.board.indexOf(ElementTile.stone), s.stoneHitHint),
@@ -1744,9 +1760,6 @@ class _ElementPageState extends State<ElementPage>
       s.elementSaltHint,
       s.elementSaltAgeHint,
       s.elementSaltHalfHint,
-      s.elementSaltClearCardHint,
-      s.elementSaltCrystalHint,
-      s.elementSaltSoftenCardHint,
     ][deal.moves],
     _ when deal.board[action.path.last].stamped => s.elementStampedHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.archive051 =>
@@ -1805,7 +1818,7 @@ class _ElementPageState extends State<ElementPage>
         _ => s.elementSulfurBurnoutHint,
       },
     ElementMove.rectangle when widget.puzzle.id == '005' =>
-      deal.moves == 7 ? s.elementSquareCardHint : s.elementFireYourTwo,
+      s.elementFireYourTwo,
     ElementMove.rectangle =>
       widget.puzzle.id == '002'
           ? s.elementWaterRule

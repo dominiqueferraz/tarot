@@ -1,6 +1,6 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 95
+## Playable deals · version 96
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -14,7 +14,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 246 | Normal | 8 × 7 | 24 | 10 tin, 10 silver, 3 nugget, 10 coin, 3 iron, 44 gilding | 0 |
 | 247 | Normal | 8 × 8 | 32 | 3 lead, 3 bell, 35 cup, 3 ink | 0 |
 | 248 | Normal | 8 × 8 | 28 | lion, 5 zinc, 3 shutter, 3 nugget, 23 wand, 3 mercury | 0 |
-| 249 | Normal | 8 × 7 | 25 | 10 salt, 10 sulfur, 10 antimony, 3 elastic, 10 coin | 0 |
+| 249 | Normal | 8 × 7 | 29 | 10 salt, 10 sulfur, 10 antimony, 3 elastic, 10 coin | 0 |
 | 250 | Normal | 8 × 8 | 36 | 3 lead, 3 flower, 10 cup, 3 elastic, 5 salt, 6 sulfur | 0 |
 | 251 | Hard | 8 × 8 | 24 | 6 salt, 7 sulfur, 3 vine, 12 sword, 8 canal, 3 shield | 0 |
 | 252 | Normal | 8 × 8 | 29 | 4 zinc, 15 coin, 3 cogwheel, 3 ink, 3 shield, 3 stone | 0 |
@@ -30,6 +30,8 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 ## Elastic practice
 
 **Recheck 249, 250, 257 and 260.** The version 88 table counts ends. Use [completed pairs](../mechanics.md#elastic-bands) for new deals. Try two different destinations from the same start, cancel halfway, then release one pair. Check that only the chosen ends leave, the tray advances once and the remaining ends can still connect. Complete the last pair before and after the other goals.
+
+**249 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** The optional B2–B3–B4–B5–A5 band shows how to turn across different suits without firing D4. Two more pairs and all ten Coins remain.
 
 ## Earlier design and playtests
 

@@ -586,6 +586,7 @@ class ActiveDeal {
           version != 90 &&
           version != 93 &&
           version != 94 &&
+          version != 95 &&
           version != _currentBoardVersion &&
           !catalog.savedDealPuzzle(puzzle, version).elements.hasCompanion) {
         return null;

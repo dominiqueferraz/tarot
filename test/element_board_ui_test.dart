@@ -216,7 +216,7 @@ void main() {
       }
       final hint = deal.suggestedStroke!;
       expect(find.text(words.elementStopHint), findsOneWidget);
-      expect(hint.path, isNot(deal.level.suggestions[deal.moves]));
+      expect(hint.path, deal.level.suggestions[deal.moves]);
       if (follow) {
         await play(hint.path);
         expect(find.text(words.elementSaltEncloseHint), findsOneWidget);
@@ -245,16 +245,18 @@ void main() {
         haptics: language != 'es',
       ),
     );
+    testWidgets(
+      '013 explains a missed second hit in $language',
+      (tester) => checkScrollLesson(
+        tester,
+        loadedArt: art,
+        loadedCatalog: catalog,
+        language: language,
+        reduced: language == 'pt',
+        longTrace: true,
+      ),
+    );
   }
-  testWidgets(
-    '013 accepts a longer trace and covers the piece again after a miss',
-    (tester) => checkScrollLesson(
-      tester,
-      loadedArt: art,
-      loadedCatalog: catalog,
-      longTrace: true,
-    ),
-  );
   testWidgets(
     '013 permits a different opening',
     (tester) => checkScrollLesson(
@@ -300,7 +302,7 @@ void main() {
       }
       expect(find.text(words.elementStopHint), findsOneWidget);
       final bubble = tester.getRect(find.byKey(const Key('fool-help-bubble')));
-      for (final label in ['B4', 'C4']) {
+      for (final label in ['G4', 'F4']) {
         final grain = Rect.fromCenter(
           center: center(puzzle.size.parseCell(label)),
           width: pitch * .65,
@@ -308,12 +310,11 @@ void main() {
         );
         expect(bubble.overlaps(grain), isFalse);
       }
-      final start = center(puzzle.size.parseCell('A2'));
-      final turn = start + Offset(0, 2 * pitch);
-      final end = turn + Offset(pitch, 0);
-      final salt = find.byKey(const ValueKey('salt-ripple-B4'));
+      final start = center(puzzle.size.parseCell('G2'));
+      final turn = start + Offset(0, pitch);
+      final end = turn + Offset(0, pitch);
+      final salt = find.byKey(const ValueKey('salt-ripple-G4'));
       final drag = await tester.startGesture(start);
-      await drag.moveTo(start + Offset(0, pitch));
       await drag.moveTo(turn);
       await tester.pump();
       expect(salt, findsNothing);
@@ -325,11 +326,11 @@ void main() {
       expect(salt, findsNothing);
       await drag.moveTo(end);
       await tester.pump(const Duration(milliseconds: 250));
-      await drag.moveTo(end + Offset(pitch, 0));
+      await drag.moveTo(end - Offset(pitch, 0));
       await tester.pump();
       expect(find.text(words.elementStopHint), findsNothing);
       expect(salt, findsOneWidget);
-      expect(find.byKey(const ValueKey('salt-ripple-C4')), findsNothing);
+      expect(find.byKey(const ValueKey('salt-ripple-F4')), findsNothing);
       await drag.up();
       await tester.pumpAndSettle();
       expect(salt, findsNothing);

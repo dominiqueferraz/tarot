@@ -124,6 +124,9 @@ extension BoardMarks on ElementDeal {
     final touched = {for (final wave in action.resolutions) ...wave.vineHits};
     if (scrolls.isNotEmpty) {
       final struck = fixedScrolls ? touched : _struckScrolls;
+      reclosedScroll = halfOpenScrolls
+          .where((i) => !struck.contains(i))
+          .firstOrNull;
       scrolls.removeWhere(
         (i) => struck.contains(i) && halfOpenScrolls.contains(i),
       );

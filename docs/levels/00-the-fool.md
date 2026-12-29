@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 95
+## Playable deals · version 96
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -10,13 +10,13 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 002 | Normal | 5 × 6 | 25 | 30 sword | 1 |
 | 003 | Normal | 6 × 7 | 30 | puppy, 38 cup | 0 |
 | 004 | Normal | 6 × 6 | 28 | 21 wand, 20 sword | 0 |
-| 005 | Normal | 8 × 8 | 35 | 62 cup | 8 |
+| 005 | Normal | 8 × 8 | 35 | 62 cup | 7 |
 | 006 | Normal | 8 × 6 | 33 | 23 wand, 29 cup | 0 |
 | 007 | Normal | 7 × 6 | 35 | 33 sword | 0 |
 | 008 | Normal | 6 × 7 | 24 | 16 coin, 19 cup | 0 |
 | 009 | Normal | 8 × 8 | 36 | puppy, 29 coin | 0 |
 | 010 | Normal | 8 × 8 | 24 | 18 wand, 9 sword, 16 coin | 0 |
-| 011 | Normal | 8 × 6 | 26 | 17 salt, 19 wand | 7 |
+| 011 | Normal | 8 × 6 | 30 | 17 salt, 19 wand | 3 |
 | 012 | Normal | 6 × 5 | 36 | 10 salt, 20 cup | 0 |
 | 013 | Normal | 6 × 6 | 36 | 6 salt, 14 wand, 3 scroll | 0 |
 | 014 | Normal | 6 × 5 | 33 | 7 salt, 3 scroll | 0 |
@@ -31,9 +31,19 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 023 | Normal | 7 × 7 | 31 | 7 salt, 43 gilding | 0 |
 | 024 | Hard | 8 × 8 | 24 | 9 salt, 3 scroll | 0 |
 
+### 005 · The Ferryman’s Fare
+
+The seventh stroke closes the Cups square and fires its numbered cards. Free play begins with 28 standard moves. The [reference routes](../../test/element_replays.dart) take the Swords rectangle or start with F4–F3–F2. See the [version 96 checks](campaign-checklist.md#005--version-96).
+
 ### 011 · The Crossing
 
-The seven compulsory moves teach Salt. After those moves the player has up to 19 of the 26 standard moves left and can decline the suggested Coins trace and Salt square. The [campaign report](spreading-boards.md#stochastic-campaign--version-95) measures both the work left after compulsory teaching and the moves made without following hints.
+Trace C1–C2 to collect fresh Salt, then A2–B2 to let untouched grains harden. Trace B3–B4 to take a layer off each grain. Free play starts with 27 standard moves, 15 Salt and 17 Wands still owed. Both Twos remain available.
+
+The optional Wands trace G2–G3–G4 stops at the first grain. The suggested B3–C3–C4–B4 square then hits every grain, including the full crystals. A different move dismisses the suggestions. See the [version 96 checks](campaign-checklist.md#tutorials--version-96).
+
+### 013 · The Upper Basin
+
+The Scroll lesson explains the deadline as soon as the first hit rolls the sheet halfway up. The first missed follow-up points to the scroll at its new position and explains why it unrolled. The next trace dismisses the explanation without spending an extra move.
 
 ### 016 · The Drawbridge
 
@@ -47,7 +57,7 @@ Keep the 8 × 6 board. The only compulsory gesture is the first Fool shuffle at 
 
 The December 28 playtest request moved the [reserve lesson](../mechanics.md#arcana-reserve) from 022 to the deal immediately after earning the Fool. The gauge could already charge here. The change moves the optional example, the first missed draw explanation and guide recovery together. It leaves the unlock, rewards and move budget unchanged.
 
-The optional example begins with F7–G7. A different opening dismisses the suggestion. The player can choose when to use a charged reserve. Check the first missed draw, the award and placement through the board controls.
+The optional example begins with F7–G7. B2 and B5 are Coins so the Wands rectangle can charge the gauge while leaving Wands to collect. A different opening dismisses the suggestion. The player can choose when to use a charged reserve. Check the first missed draw, the award and placement through the board controls.
 
 ## Teaching and practice
 

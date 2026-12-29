@@ -2,6 +2,78 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Tutorials · version 96
+
+On December 29 the owner asked to drop the second shape on 005, shorten 011, leave every goal unfinished throughout teaching and show why a Scroll unrolls. The live debut is 013. Level 012 has Salt and Cups. See [teaching](../product-requirements.md#teaching) and the [005 check](#005--version-96).
+
+- [x] Review the 48 deals with prescribed or suggested strokes. The longest remaining compulsory sequences are seven moves on 005 for card creation, firing, chains and the square, and four on 026 to show Sulfur ageing. Other deals require at most three. Opening notices alone prescribe no scoring stroke.
+- [x] Compare 011 with nine guided moves, which left only 5–8 of 17 Salt owed on sampled standard draws. Three required moves now leave 15 Salt, 17 Wands, both Twos and 27 moves. Taking both suggestions still leaves at least ten Salt owed. The shorter lesson at the old limit produced 305 wins in 512 trials. Increase the limit from 26 to 30 to allow time for Wands.
+- [x] Replace examples that could finish Wands on 020, Mercury on 052, Salt, Silver or Cups on 142, Cups on 162, Cogwheels on 229 and Coins on 249. The abridged examples leave more work. Increase standard limits on 052, 142, 162 and 249 by 3, 2, 9 and 4 moves respectively and shorten the regular Salt interval on 162 from eight to six. At 34 moves, 162 cleared in only 336 of 512 attempts at offset 800000, with Salt unfinished in 152 losses. Reject the 39-move trial above the Normal cap. Move the C6 grain to B2 to keep the opening below quota. Use 36 moves, a fourth grain in the blast and a B2–B3 trace for free play. Keep every goal and the adaptive draw rules.
+- [x] Play required strokes and available suggestions in sequence, including practice diamonds and the Fool. For each of ten paces use the reference supply and 512 live refill draws from Random(1) through Random(512) per board. All 246,240 runs left every counter unfinished after each settled stroke. This is sampled coverage. The [regression test](../../test/element_campaign_test.dart) uses a smaller draw set.
+- [x] Play through preview, gestures, win and Path return at phone dimensions in Flutter on 011, 013, 020, 052, 142, 162, 229 and 249. Check following and declining the prompts, including the first missed follow-up on 013 in English, Portuguese and Spanish. The notice points to the returned scroll and clears on touch. Exercise normal and reduced motion.
+- [ ] Check native iOS and Android, physical audio and haptics, an installed upgrade, all themes and every later wave in both motion settings. No installation on the playtest device.
+
+The December 29 promotion check used main at `b773bbe` and board version 96. Only the local app build number and version differed on main. The separate card-density work (97) also edits 020, 052, 142, shared supply, saves and teaching. Animal gilding (98) overlaps the shared deal, presentation and saves. Reconcile those changes with 96 and repeat the affected checks on each combined catalog when integrating those branches. The separate artwork and Sulfur effects are outside this review.
+
+Analysis and the campaign, blind-player, historical replay and compatibility checks passed. Both full runs found zero confirmed misses across 260 levels. No win on the nine reviewed levels took four or fewer independent moves. Review 020 in particular, below the normal band in both runs (73.44% and 72.46%). The smaller deviations on 249 (73.83% at offset zero) and 011 (85.16% at offset 2000000) occurred in only one run each.
+
+Each row combines two groups of 256 average players on the [campaign protocol](../product-requirements.md#level-validation). Add the indicated offset to 0–255 and 10000–10255. Rates include 95% Wilson intervals. Move counts cover wins. Free moves exclude compulsory strokes and independent moves also exclude exact hint matches. Recovery counts the first passed scoring opportunity, subsequent progress, median delay and eventual wins. Retry and control share a fresh draw after each loss.
+
+| Deal | Offset | Group wins | Clear % (95%) | Total min / median | Free min / median | Independent min / p05 / median | Free / independent ≤4 | Stars 1 / 2 / 3 |
+|---|---|---|---|---|---|---|---|---|
+| 005 | 0 | 221 / 216 | 85.35 (82.03–88.15) | 17 / 30.0 | 10 / 23.0 | 10 / 15 / 23.0 | 0 / 0 | 252 / 134 / 51 |
+| 011 | 0 | 201 / 213 | 80.86 (77.23–84.03) | 13 / 26.0 | 10 / 23.0 | 8 / 15 / 22.0 | 0 / 0 | 259 / 107 / 48 |
+| 013 | 0 | 205 / 210 | 81.05 (77.43–84.21) | 14 / 24.0 | 14 / 24.0 | 13 / 17 / 23.0 | 0 / 0 | 69 / 135 / 211 |
+| 020 | 0 | 193 / 183 | 73.44 (69.45–77.08) | 11 / 21.0 | 11 / 21.0 | 11 / 14 / 21.0 | 0 / 0 | 69 / 53 / 254 |
+| 052 | 0 | 191 / 194 | 75.20 (71.28–78.74) | 12 / 24.0 | 10 / 22.0 | 10 / 14 / 22.0 | 0 / 0 | 105 / 118 / 162 |
+| 142 | 0 | 213 / 208 | 82.23 (78.68–85.29) | 14 / 22.0 | 13 / 21.0 | 13 / 16 / 21.0 | 0 / 0 | 268 / 120 / 33 |
+| 162 | 0 | 204 / 189 | 76.76 (72.91–80.21) | 12 / 27.0 | 11 / 26.0 | 11 / 17 / 26.0 | 0 / 0 | 166 / 106 / 121 |
+| 229 | 0 | 194 / 200 | 76.95 (73.11–80.39) | 19 / 30.0 | 19 / 30.0 | 17 / 22 / 29.0 | 0 / 0 | 286 / 92 / 16 |
+| 249 | 0 | 180 / 198 | 73.83 (69.85–77.45) | 15 / 25.0 | 15 / 25.0 | 14 / 18 / 24.0 | 0 / 0 | 259 / 87 / 32 |
+| 005 | 2000000 | 228 / 221 | 87.70 (84.57–90.26) | 17 / 30.0 | 10 / 23.0 | 10 / 15 / 23.0 | 0 / 0 | 290 / 113 / 46 |
+| 011 | 2000000 | 214 / 222 | 85.16 (81.82–87.97) | 13 / 26.0 | 10 / 23.0 | 8 / 14 / 21.0 | 0 / 0 | 260 / 115 / 61 |
+| 013 | 2000000 | 199 / 204 | 78.71 (74.96–82.04) | 14 / 24.0 | 14 / 24.0 | 13 / 17 / 22.0 | 0 / 0 | 72 / 110 / 221 |
+| 020 | 2000000 | 188 / 183 | 72.46 (68.44–76.15) | 10 / 21.0 | 10 / 21.0 | 10 / 14 / 21.0 | 0 / 0 | 61 / 51 / 259 |
+| 052 | 2000000 | 197 / 194 | 76.37 (72.50–79.84) | 13 / 24.0 | 11 / 22.0 | 11 / 15 / 22.0 | 0 / 0 | 99 / 119 / 173 |
+| 142 | 2000000 | 201 / 204 | 79.10 (75.37–82.40) | 13 / 22.0 | 12 / 21.0 | 12 / 16 / 21.0 | 0 / 0 | 259 / 99 / 47 |
+| 162 | 2000000 | 196 / 203 | 77.93 (74.14–81.31) | 9 / 27.0 | 8 / 26.0 | 8 / 16 / 26.0 | 0 / 0 | 163 / 115 / 121 |
+| 229 | 2000000 | 195 / 198 | 76.76 (72.91–80.21) | 18 / 30.0 | 18 / 30.0 | 16 / 22 / 29.0 | 0 / 0 | 286 / 95 / 12 |
+| 249 | 2000000 | 196 / 198 | 76.95 (73.11–80.39) | 13 / 26.0 | 13 / 26.0 | 12 / 18 / 25.0 | 0 / 0 | 287 / 73 / 34 |
+
+| Deal | Offset | Winning openings / most common wins | Progress / opportunities · delay · wins | Retry / control wins of losses | Counters unfinished on losses |
+|---|---|---|---|---|---|
+| 005 | 0 | 183 / 62 | 356 / 356 · 1.0 · 291 | 68 / 64 of 75 | cup=75 |
+| 011 | 0 | 41 / 309 | 412 / 412 · 1.0 · 321 | 84 / 83 of 98 | wand=97 salt=3 |
+| 013 | 0 | 25 / 298 | 493 / 493 · 1.0 · 398 | 88 / 71 of 97 | scroll=95 salt=9 |
+| 020 | 0 | 28 / 134 | 496 / 496 · 1.0 · 363 | 111 / 102 of 136 | scroll=133 salt=4 |
+| 052 | 0 | 33 / 184 | 511 / 511 · 1.0 · 384 | 98 / 97 of 127 | salt=103 scroll=50 sulfur=1 |
+| 142 | 0 | 25 / 161 | 473 / 473 · 1.0 · 384 | 78 / 70 of 91 | sulfur=61 salt=40 shutter=6 silver=4 |
+| 162 | 0 | 31 / 277 | 502 / 502 · 1.0 · 383 | 101 / 94 of 119 | salt=101 lead=49 ink=46 sulfur=25 |
+| 229 | 0 | 30 / 272 | 492 / 492 · 1.0 · 376 | 91 / 101 of 118 | coin=80 lead=55 sword=2 cogwheel=1 |
+| 249 | 0 | 54 / 251 | 408 / 411 · 1.0 · 289 | 116 / 99 of 134 | salt=107 antimony=51 coin=1 |
+| 005 | 2000000 | 177 / 60 | 380 / 380 · 1.0 · 325 | 56 / 57 of 63 | cup=63 |
+| 011 | 2000000 | 40 / 326 | 410 / 410 · 1.0 · 338 | 63 / 62 of 76 | wand=74 salt=7 |
+| 013 | 2000000 | 21 / 290 | 494 / 494 · 1.0 · 386 | 104 / 87 of 109 | scroll=109 salt=9 |
+| 020 | 2000000 | 32 / 126 | 498 / 498 · 1.0 · 358 | 107 / 101 of 141 | scroll=139 salt=4 |
+| 052 | 2000000 | 29 / 181 | 511 / 511 · 1.0 · 391 | 103 / 93 of 121 | salt=96 scroll=38 sulfur=1 |
+| 142 | 2000000 | 27 / 167 | 482 / 482 · 1.0 · 376 | 81 / 79 of 107 | sulfur=71 salt=42 silver=11 shutter=6 |
+| 162 | 2000000 | 40 / 272 | 502 / 502 · 1.0 · 390 | 91 / 85 of 113 | salt=101 lead=46 ink=40 sulfur=21 |
+| 229 | 2000000 | 34 / 260 | 501 / 501 · 1.0 · 382 | 92 / 91 of 119 | coin=86 lead=46 |
+| 249 | 2000000 | 53 / 262 | 426 / 426 · 1.0 · 318 | 98 / 82 of 118 | salt=89 antimony=47 |
+
+## 005 · version 96
+
+The [shorter card lesson](../mechanics.md#refill-variety) changes draws and replay from move four. Version 96 applies the [campaign reset](../mechanics.md#moves-lives-and-progress) to incompatible progress. The following checks cover 005 only.
+
+- [x] In the English Flutter app at 393 × 852, close the Cups square and verify the hint disappears with 28 moves and 32 Cups left on the reference board. Win with the Swords rectangle or F4–F3–F2 as the first free move, then return to the Path. The live supply varies. The former rectangle was available in 30 of 512 draws with seeds 1–512.
+- [x] Run the 30 blind-player checks, then simulate 001–005 in order with campaign history and independent refills. Each row covers two groups of 256. Both clear rates exceed the onboarding floor. Every loss left Cups outstanding. No win needed four or fewer independent moves.
+- [ ] Check the reset and both motion settings on native devices, including physical sound and haptics. Recheck later campaign learning on the combined build.
+
+| Seed offset | Wins by group | Clear rate (95% Wilson) | Total moves min / median | Independent min / p05 / median | Stars 1 / 2 / 3 | Winning openings / most frequent wins | Progress resumed / opportunities · median delay · wins | Retry / control wins |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 221 / 216 | 85.35% (82.03–88.15) | 17 / 30 | 10 / 15 / 23 | 252 / 134 / 51 | 183 / 62 | 356 / 356 · 1 · 291 | 68 / 64 of 75 |
+| 300000 | 222 / 213 | 84.96% (81.60–87.80) | 18 / 30 | 11 / 15 / 23 | 264 / 136 / 35 | 173 / 59 | 368 / 371 · 1 · 303 | 70 / 65 of 77 |
+
 ## Documentation review · version 95
 
 The December 29, 2026 request covered documentation only. The review used local `7bd97e1` and the active catalog. Historical replays and saved deals retain their original rules.

@@ -115,6 +115,14 @@ Future<void> checkScrollLesson(
       find.bySemanticsLabel(words.labelWithDetail('E4', words.boardScroll)),
       findsOneWidget,
     );
+    expect(deal.reclosedScroll, scroll);
+    expect(find.text(words.scrollReturnHint), findsOneWidget);
+    expect(tester.getRect(hint).contains(at(scroll)), isFalse);
+    final next = deal.options().first;
+    await (await trace(next.path)).up();
+    await tester.pumpAndSettle();
+    expect(deal.moves, 3);
+    expect(find.text(words.scrollReturnHint), findsNothing);
     return;
   }
   if (detour) {
@@ -1403,10 +1411,7 @@ Future<void> replayElementChapter(
           }
         }
         if (deal.lesson != null && shapeCascade && puzzle.id == '005') {
-          final hint = deal.moves == 7
-              ? s.elementSquareCardHint
-              : s.elementFireYourTwo;
-          expect(find.text(hint), findsOneWidget);
+          expect(find.text(s.elementFireYourTwo), findsOneWidget);
           final bubble = tester.getRect(
             find.byKey(const Key('fool-help-bubble')),
           );
@@ -1459,10 +1464,6 @@ Future<void> replayElementChapter(
             s.elementSaltHint,
             s.elementSaltAgeHint,
             s.elementSaltHalfHint,
-            s.elementSaltClearCardHint,
-            s.elementSaltCrystalHint,
-            s.elementSaltSoftenCardHint,
-            s.elementSaltEncloseHint,
           ];
           expect(find.text(hints[deal.moves]), findsOneWidget);
         }
@@ -1962,6 +1963,10 @@ Future<void> replayElementChapter(
           if (captureOpening != null && deal.moves == 1) {
             await captureOpening('scenic-filled-card');
           }
+        }
+        if (puzzle.id == '005' && deal.moves == 7) {
+          expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
+          await captureOpening?.call('scenic-005-free-play');
         }
         if (puzzle.id == '001' && deal.moves == 1) {
           expect(find.text(s.elementSquare), findsOneWidget);

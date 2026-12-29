@@ -244,6 +244,11 @@ class _HelpMove {
         final stroke = deal.inspect(path);
         if (stroke == null) break;
         final move = _HelpMove(deal, stroke);
+        if (debuts[HelpMechanic.elementSaltShapes] == puzzle &&
+            stroke.isShape &&
+            move.before[path.first].grain) {
+          examples[HelpMechanic.elementSaltShapes] = [move];
+        }
         if (debuts[HelpMechanic.elementScroll] == puzzle) {
           final lesson = examples.putIfAbsent(
             HelpMechanic.elementScroll,

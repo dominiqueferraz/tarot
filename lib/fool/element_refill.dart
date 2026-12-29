@@ -17,7 +17,7 @@ extension _ElementRefillSupply on ElementDeal {
       case ('005', 2):
         supply('B3', ElementTile.cup);
         supply('B2', ElementTile.blank);
-      case ('005', 4):
+      case ('005', 4) when puzzle.compulsoryMoves == 8:
         supply('F1', ElementTile.sword);
         supply('F2', ElementTile.sword);
       case ('005', 6):

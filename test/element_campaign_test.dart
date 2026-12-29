@@ -1200,7 +1200,14 @@ void main() {
 
   test('005 fires all matching cards from their new positions', () {
     final d = ElementDeal(catalog.puzzles[4]);
-    for (final path in d.level.guide) {
+    final swords = 'A5 F5 F8 A8 A5'.split(' ').map(d.size.parseCell).toList();
+    expect(d.puzzle.compulsoryMoves, 7);
+    for (final path in [...d.level.guide, swords]) {
+      if (d.moves == 7) {
+        expect(d.lesson, isNull);
+        expect(d.suggestedStroke, isNull);
+        expect(d.remaining, 28);
+      }
       final move = d.inspect(path)!;
       if (move.isShape) {
         final suit = d.board[path.first];
@@ -1528,88 +1535,76 @@ void main() {
     },
   );
 
-  test('the Salt lesson follows one full crystal down to a scored grain', () {
-    final d = ElementDeal(catalog.puzzles[10]), at = d.size.parseCell;
-    for (final (turn, expected) in [
-      ElementTile.salt,
-      ElementTile.settling,
-      ElementTile.semi,
-      ElementTile.forming,
-      ElementTile.crystal,
-      ElementTile.semi,
-      ElementTile.salt,
-    ].indexed) {
-      expect(d.board[at('F4')], expected);
-      final stroke = d.inspect(d.lesson!)!;
-      expect(
-        stroke.kind,
-        [
-          ElementMove.trace,
-          ElementMove.trace,
-          ElementMove.trace,
-          ElementMove.tap,
-          ElementMove.trace,
-          ElementMove.tap,
-          ElementMove.rectangle,
-        ][turn],
-      );
-      if (stroke.isShape) {
-        expect(d.board[at('E3')], ElementTile.wand);
-        expect(d.board[at('E4')], ElementTile.blank);
-        expect(stroke.resolutions.single.absorbed, isEmpty);
-        expect(stroke.firstImpact, isNot(contains(at('E4'))));
+  test('011 leaves the first crystal and both Twos for free play', () {
+    final p = catalog.puzzles[10];
+    expect(p.compulsoryMoves, 3);
+    for (final seed in seeds) {
+      final d = ElementDeal(p, refillSeed: seed), at = d.size.parseCell;
+      for (final stage in [
+        ElementTile.salt,
+        ElementTile.settling,
+        ElementTile.semi,
+      ]) {
+        expect(d.board[at('F4')], stage);
+        final stroke = d.inspect(d.lesson!)!;
+        final gain = d.gains(stroke);
+        final before = scoredGoals(d);
+        expect(d.play(stroke.path), isTrue);
+        expect(scoredGoals(d) - before, gain);
       }
-      final gain = d.gains(stroke);
-      final previous = d.progress[ElementTile.salt] ?? 0;
-      final before = scoredGoals(d);
-      expect(d.play(stroke.path), isTrue);
-      expect(scoredGoals(d) - before, gain);
+      expect(d.lesson, isNull);
+      expect(d.remaining, p.limit - 3);
+      expect(d.progress[ElementTile.salt], 2);
+      expect(d.progress[ElementTile.wand], 2);
+      expect(d.board[at('B3')].hits, 1);
+      expect(d.board[at('C3')].hits, 2);
+      expect(d.inspect([at('A3')]), isNotNull);
+      expect(d.inspect([at('F3')]), isNotNull);
+      final stop = d.suggestedStroke!;
+      expect(stop.path, ['G2', 'G3', 'G4'].map(at));
+      expect(d.play(stop.path), isTrue);
+      expect(d.board[at('G4')].hits, 1);
+      expect(d.board[at('F4')], ElementTile.crystal);
+      final square = d.suggestedStroke!;
+      expect(square.kind, ElementMove.rectangle);
+      expect(square.firstImpact, contains(at('F4')));
+      expect(d.play(square.path), isTrue);
+      expect(d.suggestedStroke, isNull);
       expect(
-        (d.progress[ElementTile.salt] ?? 0) - previous,
-        [2, 0, 0, 1, 0, 0, 2][turn],
+        d.level.goals[ElementTile.salt]! - d.progress[ElementTile.salt]!,
+        greaterThanOrEqualTo(10),
       );
+      expect(d.progress[ElementTile.wand], 4);
     }
-    expect(d.board, contains(ElementTile.blank));
-    expect(d.progress[ElementTile.two], isNull);
-    expect(d.lesson, isNull);
-    expect(d.progress[ElementTile.salt], 5);
-    final stop = d.level.suggestions[d.moves];
-    expect(stop, ['A2', 'A3', 'A4', 'B4'].map(at));
-    expect(d.board[at('B4')].hits, 1);
-    expect(d.shutters, isEmpty);
-    expect(d.board[at('C4')].hits, 2);
-    expect(d.inspect('G4 H5 G6 F5 G4'.split(' ').map(at).toList()), isNull);
-    expect(d.play(stop), isTrue);
-    expect(d.progress[ElementTile.salt], 6);
-    expect(d.shutters, isEmpty);
-    expect(d.board[at('C4')].hits, 2);
-    expect(
-      d.inspect(d.level.suggestions[d.moves])!.kind,
-      ElementMove.rectangle,
-    );
     expect(catalog.puzzles[11].elements.suggestions, isEmpty);
-    expect(d.won, isFalse);
   });
 
   test(
-    'the Crossing leaves independent Salt practice after the live hints',
+    'required and optional demonstrations leave every counter unfinished',
     () {
-      final puzzle = catalog.puzzles[10];
-      for (final seed in seeds) {
-        final deal = ElementDeal(puzzle, refillSeed: seed);
-        for (final path in deal.level.guide) {
-          expect(deal.play(path), isTrue, reason: 'refill $seed');
+      for (final puzzle in variants) {
+        final level = puzzle.elements;
+        final count = max(level.guide.length, level.suggestions.length);
+        if (count == 0) continue;
+        for (final pace in RefillPace.values) {
+          final target = pace.targets(puzzle);
+          for (final seed in [null, 1, 123, 3456789, 3999999999]) {
+            final d = ElementDeal(target, pace: pace, refillSeed: seed);
+            final reason = '${puzzle.id} $pace $seed';
+            for (var i = 0; i < count; i++) {
+              final path = d.lesson ?? d.suggestedStroke?.path;
+              expect(path, isNotNull, reason: reason);
+              expect(d.play(path!), isTrue, reason: reason);
+              for (final goal in d.level.goals.entries) {
+                expect(
+                  d.progress[goal.key] ?? 0,
+                  lessThan(goal.value),
+                  reason: '$reason ${goal.key} on move ${d.moves}',
+                );
+              }
+            }
+          }
         }
-        for (var n = 0; n < 2; n++) {
-          final hint = deal.suggestedStroke;
-          expect(hint, isNotNull, reason: 'refill $seed hint $n');
-          expect(deal.play(hint!.path), isTrue, reason: 'refill $seed');
-        }
-        final collected = deal.progress[ElementTile.salt]!;
-        expect(
-          deal.level.goals[ElementTile.salt]! - collected,
-          seed == null ? equals(8) : greaterThan(0),
-        );
       }
     },
   );

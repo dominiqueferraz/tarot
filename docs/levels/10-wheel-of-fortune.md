@@ -1,6 +1,6 @@
 # X · Wheel of Fortune · 221–240
 
-## Playable deals · version 95
+## Playable deals · version 96
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -26,6 +26,8 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 238 | Normal | 8 × 8 | 31 | squirrel, 11 copper ore, 8 cup, 6 salt, 3 vine | 0 |
 | 239 | Normal | 8 × 8 | 32 | 3 phosphorus, 17 cup, 3 cogwheel, 3 ink, 6 sulfur | 0 |
 | 240 | Normal | 8 × 8 | 33 | 3 lead, 48 coin, 3 flower, 3 iron, 3 stone | 0 |
+
+**229 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** The optional B2–C2 trace turns all three upward gaps to the right. Tapping E4 then breaks D4 alone. The remaining two Cogwheels turn again, so the player must time the next strike.
 
 ## Earlier design and playtests
 

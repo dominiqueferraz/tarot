@@ -6,7 +6,7 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 
 ## Companion playtests
 
-The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The [companion checks](../../test/companion_test.dart) exercise escorts, escape and restore on live draws. Older chapter tables describe their own versions. Use [stochastic validation](../product-requirements.md#level-validation) and the [version 95 report](spreading-boards.md#stochastic-campaign--version-95) for current balance. Stored gestures are interaction fixtures only.
+The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The [companion checks](../../test/companion_test.dart) exercise escorts, escape and restore on live draws. Older chapter tables describe their own versions. Use [stochastic validation](../product-requirements.md#level-validation) and the [version 96 tutorial checks](campaign-checklist.md#tutorials--version-96) for the revised deals. Stored gestures are interaction fixtures only.
 
 ### Earlier companion checks
 
@@ -220,7 +220,7 @@ Run `dart test/goal_supply.dart` to write `build/goal-supply.csv`. The audit fol
 
 ### Direct hits and spreading boards · 001–260
 
-See the [version 95 calibration](spreading-boards.md#stochastic-campaign--version-95) and [all 260 results](refills-95.csv). The earlier tables describe different draws. Review the [open campaign checks](campaign-checklist.md) before accepting difficulty tags.
+See the [version 96 tutorial checks](campaign-checklist.md#tutorials--version-96). For the previous campaign see the [version 95 calibration](spreading-boards.md#stochastic-campaign--version-95) and [all 260 results](refills-95.csv). The earlier tables describe different draws. Review the [open campaign checks](campaign-checklist.md) before accepting difficulty tags.
 
 ### Earlier Strength calibration · 001–260
 

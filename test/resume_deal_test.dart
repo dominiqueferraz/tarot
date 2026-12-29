@@ -144,6 +144,7 @@ void main() {
     90,
     93,
     94,
+    95,
   ]) {
     test(
       'historical replay of version $version switches to the current board on restart',
@@ -1486,52 +1487,64 @@ void main() {
     expect(reopened.elements.board, old.elements.board);
   });
 
-  test(
-    'fresh refill seeds vary from the first fall and survive resume',
-    () async {
-      final puzzle = catalog.puzzles.first;
-      final random = Random(14);
-      String? saved;
-      final first = ActiveDeal(puzzle, (value) async {
-        saved = value;
-      }, refillRandom: random);
-      final second = ActiveDeal(puzzle, null, refillRandom: random);
-      final originalSeed = first.elements.refillSeed;
-      expect(second.elements.refillSeed, isNot(originalSeed));
-      expect(first.elements.board, second.elements.board);
+  for (final id in [
+    '001',
+    '005',
+    '011',
+    '020',
+    '052',
+    '142',
+    '162',
+    '229',
+    '249',
+  ]) {
+    test(
+      '$id fresh refill seeds vary from the first fall and survive resume',
+      () async {
+        final puzzle = catalog.puzzles.firstWhere((p) => p.id == id);
+        final random = Random(14);
+        String? saved;
+        final first = ActiveDeal(puzzle, (value) async {
+          saved = value;
+        }, refillRandom: random);
+        final second = ActiveDeal(puzzle, null, refillRandom: random);
+        final originalSeed = first.elements.refillSeed;
+        expect(second.elements.refillSeed, isNot(originalSeed));
+        expect(first.elements.board, second.elements.board);
 
-      for (final path in puzzle.elements.guide) {
-        expect(first.elements.play(path), isTrue);
-        expect(second.elements.play(path), isTrue);
-        first.move(path);
-        if (first.elements.moves == 1) {
-          expect(first.elements.board, isNot(second.elements.board));
+        for (final path in puzzle.elements.guide) {
+          expect(first.elements.play(path), isTrue);
+          expect(second.elements.play(path), isTrue);
+          first.move(path);
+          if (first.elements.moves == 1) {
+            expect(first.elements.board, isNot(second.elements.board));
+          }
         }
-      }
 
-      final normalMove = first.elements
-          .options()
-          .firstWhere((m) => m.kind == ElementMove.trace)
-          .path;
-      expect(first.elements.play(normalMove), isTrue);
-      first.move(normalMove);
-      expect(first.elements.moves, puzzle.compulsoryMoves + 1);
-      await first.pending;
+        final normalMove = first.elements
+            .options()
+            .firstWhere((m) => m.kind == ElementMove.trace)
+            .path;
+        expect(first.elements.play(normalMove), isTrue);
+        first.move(normalMove);
+        expect(first.elements.moves, puzzle.elements.guide.length + 1);
+        await first.pending;
 
-      final resumed = ActiveDeal.restore(
-        saved!,
-        catalog,
-        0,
-        null,
-        refillRandom: random,
-      )!;
-      expect(resumed.elements.board, first.elements.board);
-      expect(resumed.elements.refillSeed, originalSeed);
-      resumed.restart();
-      expect(resumed.elements.refillSeed, isNot(originalSeed));
-      expect(resumed.elements.board, puzzle.elements.opening);
-    },
-  );
+        final resumed = ActiveDeal.restore(
+          saved!,
+          catalog,
+          catalog.puzzles.indexOf(puzzle),
+          null,
+          refillRandom: random,
+        )!;
+        expect(resumed.elements.board, first.elements.board);
+        expect(resumed.elements.refillSeed, originalSeed);
+        resumed.restart();
+        expect(resumed.elements.refillSeed, isNot(originalSeed));
+        expect(resumed.elements.board, puzzle.elements.opening);
+      },
+    );
+  }
 
   test('leaving after resume refunds the original stock and charge', () async {
     String? saved;

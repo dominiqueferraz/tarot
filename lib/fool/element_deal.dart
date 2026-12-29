@@ -359,6 +359,7 @@ class ElementDeal {
   late final scrolls = {...level.scrolls};
   final bool fixedScrolls;
   final halfOpenScrolls = <int>{};
+  int? reclosedScroll;
   final _struckScrolls = <int>{};
   late final shutters = {...level.shutters};
   final openShutters = <int>{};
