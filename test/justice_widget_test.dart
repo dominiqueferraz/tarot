@@ -15,14 +15,15 @@ void main() {
       await rootBundle.loadString(PuzzleCatalog.assetPath),
     );
   });
-  testWidgets('play Justice from the river to the seal', (tester) async {
+  testWidgets('the Gold preview marks the split before release', (
+    tester,
+  ) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(393, 852);
     addTearDown(tester.view.reset);
     await replayElementChapter(
       tester,
-      startAt: '146',
-      endAt: '200',
+      opening: '182',
       loadedArt: art,
       loadedCatalog: catalog,
     );

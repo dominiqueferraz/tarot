@@ -140,9 +140,10 @@ void main() {
     });
   }
 
-  testWidgets('plays every archive deal', (tester) async {
+  testWidgets('preview and first gesture on 053', (tester) async {
     await replayElementChapter(
       tester,
+      opening: '053',
       startAt: '051',
       endAt: '075',
       captureOpening: const bool.fromEnvironment('CAPTURE_TAROT_UI')

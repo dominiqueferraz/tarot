@@ -7,13 +7,12 @@ import 'campaign_capture.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.onlyPumps;
-  testWidgets('break shields, mirrors and cogwheels across the campaign', (
-    tester,
-  ) async {
+  testWidgets('preview and first gesture on 192', (tester) async {
     const capture = bool.fromEnvironment('CAPTURE_OBSTACLES');
     for (final id in capture ? ['056', '176'] : <String?>[null]) {
       await replayElementChapter(
         tester,
+        opening: '192',
         startAt: id ?? '056',
         endAt: id,
         directionalOnly: true,

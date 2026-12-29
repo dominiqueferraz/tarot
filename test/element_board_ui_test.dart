@@ -1553,16 +1553,6 @@ void main() {
       },
     );
   }
-  testWidgets('plays the element chapter at Android phone dimensions', (
-    tester,
-  ) async {
-    debugDefaultTargetPlatformOverride = TargetPlatform.android;
-    addTearDown(() => debugDefaultTargetPlatformOverride = null);
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(393, 852);
-    addTearDown(tester.view.reset);
-    await replayElementChapter(tester, loadedArt: art, loadedCatalog: catalog);
-  });
 }
 
 Future<void> _checkSign(

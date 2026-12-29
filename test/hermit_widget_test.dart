@@ -10,7 +10,6 @@ import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
 import 'app_test.dart' show openPhase;
-import 'element_touch_replay.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -85,16 +84,4 @@ void main() {
       }
     });
   }
-  testWidgets('play the Hermit from the quay to the beacon', (tester) async {
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(393, 852);
-    addTearDown(tester.view.reset);
-    await replayElementChapter(
-      tester,
-      startAt: '201',
-      endAt: '220',
-      loadedArt: art,
-      loadedCatalog: catalog,
-    );
-  });
 }

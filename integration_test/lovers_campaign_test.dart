@@ -9,11 +9,10 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.onlyPumps;
   const capture = bool.fromEnvironment('CAPTURE_TAROT_UI');
-  testWidgets('plays both banks from the looking pool to the river dance', (
-    tester,
-  ) async {
+  testWidgets('preview and first gesture on 141', (tester) async {
     await replayElementChapter(
       tester,
+      opening: '141',
       startAt: '141',
       fastMode: defaultTargetPlatform != TargetPlatform.android,
       endAt: '160',

@@ -94,10 +94,10 @@ void main() {
     expect(held, findsNWidgets(7));
   });
 
-  testWidgets('open and clear every vine deal', (tester) async {
+  testWidgets('preview and first gesture on 092', (tester) async {
     await replayElementChapter(
       tester,
-      startAt: '081',
+      opening: '092',
       vinesOnly: true,
       inspectCascadeFrames: false,
     );

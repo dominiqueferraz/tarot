@@ -8,11 +8,10 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.onlyPumps;
   const capture = bool.fromEnvironment('CAPTURE_TAROT_UI');
-  testWidgets('plays the foundry chapter from the merchant to the first peal', (
-    tester,
-  ) async {
+  testWidgets('preview and first gesture on 121', (tester) async {
     await replayElementChapter(
       tester,
+      opening: '121',
       startAt: '121',
       endAt: '140',
       captureOpening: capture

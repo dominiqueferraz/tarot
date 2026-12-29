@@ -7,17 +7,17 @@ import 'campaign_capture.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.onlyPumps;
-  testWidgets('ring every Bell from its path preview to the win', (
-    tester,
-  ) async {
+  testWidgets('preview and first gesture on 129', (tester) async {
     await replayElementChapter(
       tester,
-      startAt: '136',
+      opening: '129',
+      startAt: '129',
+      endAt: '129',
       bellsOnly: true,
       inspectCascadeFrames: false,
       captureOpening: const bool.fromEnvironment('CAPTURE_BELL')
           ? (name) async {
-              if (name == 'scenic-136-echo') {
+              if (name == 'scenic-129-echo') {
                 await captureCampaignBoard(tester, 'bell');
               }
             }

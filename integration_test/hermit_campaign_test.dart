@@ -7,9 +7,10 @@ import 'campaign_capture.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.onlyPumps;
-  testWidgets('relight the lighthouse with the Hermit', (tester) async {
+  testWidgets('preview and first gesture on 201', (tester) async {
     await replayElementChapter(
       tester,
+      opening: '201',
       startAt: '201',
       endAt: '220',
       inspectCascadeFrames: false,

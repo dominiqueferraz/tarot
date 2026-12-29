@@ -140,9 +140,10 @@ void main() {
       findsNothing,
     );
   });
-  testWidgets('plays the orchard path', (tester) async {
+  testWidgets('preview and first gesture on 076', (tester) async {
     await replayElementChapter(
       tester,
+      opening: '076',
       startAt: '076',
       endAt: '100',
       captureOpening: capture

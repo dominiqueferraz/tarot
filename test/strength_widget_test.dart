@@ -12,8 +12,6 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/lives.dart';
 
-import 'element_touch_replay.dart';
-
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Artwork art;
@@ -313,19 +311,6 @@ void main() {
     expect(
       game.sounds.where((sound) => sound == BoardSound.elastic),
       hasLength(3),
-    );
-  });
-
-  testWidgets('strength chapter touch replays', (tester) async {
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(393, 852);
-    addTearDown(tester.view.reset);
-    await replayElementChapter(
-      tester,
-      startAt: '241',
-      endAt: '260',
-      loadedArt: art,
-      loadedCatalog: catalog,
     );
   });
 }

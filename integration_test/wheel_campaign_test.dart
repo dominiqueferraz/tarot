@@ -7,9 +7,10 @@ import 'campaign_capture.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.onlyPumps;
-  testWidgets('restart the harbour clock', (tester) async {
+  testWidgets('preview and first gesture on 221', (tester) async {
     await replayElementChapter(
       tester,
+      opening: '221',
       startAt: '221',
       endAt: '240',
       inspectCascadeFrames: false,

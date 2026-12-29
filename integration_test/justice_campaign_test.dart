@@ -6,13 +6,10 @@ import '../test/element_touch_replay.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.onlyPumps;
-  testWidgets('follow the ledger from the river to the tribunal', (
-    tester,
-  ) async {
+  testWidgets('preview and first gesture on 182', (tester) async {
     await replayElementChapter(
       tester,
-      startAt: '146',
-      endAt: '200',
+      opening: '182',
       inspectCascadeFrames: false,
     );
   }, timeout: const Timeout(Duration(minutes: 30)));

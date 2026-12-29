@@ -1175,6 +1175,7 @@ Future<void> continueFromFool(WidgetTester tester) async {
 
 Future<void> replayElementChapter(
   WidgetTester tester, {
+  required String opening,
   String? startAt,
   bool directionalOnly = false,
   bool bellsOnly = false,
@@ -1216,22 +1217,35 @@ Future<void> replayElementChapter(
     await tester.pumpAndSettle();
   }
 
-  if (!directionalOnly && !bellsOnly && !vinesOnly) await launch(startAt);
+  final focused = captureOpening == null;
+  if (focused) {
+    await launch(opening);
+  } else if (!directionalOnly && !bellsOnly && !vinesOnly) {
+    await launch(startAt);
+  }
   final freePlayShapeCascades = <ElementMove>{};
-  var sawCascade = startAt != null && int.parse(startAt) > 5;
+  final firstLevel = focused ? opening : startAt;
+  var sawCascade = firstLevel != null && int.parse(firstLevel) > 5;
   var playedWideSwords = false;
   var checkedStraightStroke = false;
   for (final (index, puzzle) in catalog.puzzles.indexed) {
-    if (startAt != null && puzzle.id.compareTo(startAt) < 0) continue;
-    if (endAt != null && puzzle.id.compareTo(endAt) > 0) break;
-    if (directionalOnly &&
-        puzzle.elements.facing.isEmpty &&
-        !const {'178', '182', '183', '201', '234'}.contains(puzzle.id)) {
-      continue;
+    if (focused) {
+      if (puzzle.id != opening) continue;
+      if (vinesOnly) expect(puzzle.elements.vines, isNotEmpty);
+      if (bellsOnly) expect(puzzle.elements.bellCell, greaterThanOrEqualTo(0));
+      if (directionalOnly) expect(puzzle.elements.facing, isNotEmpty);
+    } else {
+      if (startAt != null && puzzle.id.compareTo(startAt) < 0) continue;
+      if (endAt != null && puzzle.id.compareTo(endAt) > 0) break;
+      if (directionalOnly &&
+          puzzle.elements.facing.isEmpty &&
+          !const {'178', '182', '183', '201', '234'}.contains(puzzle.id)) {
+        continue;
+      }
+      if (bellsOnly && puzzle.elements.bellCell < 0) continue;
+      if (vinesOnly && puzzle.elements.vines.isEmpty) continue;
+      if (directionalOnly || bellsOnly || vinesOnly) await launch(puzzle.id);
     }
-    if (bellsOnly && puzzle.elements.bellCell < 0) continue;
-    if (vinesOnly && puzzle.elements.vines.isEmpty) continue;
-    if (directionalOnly || bellsOnly || vinesOnly) await launch(puzzle.id);
     final stop = find.byKey(Key('phase-${puzzle.id}'));
     if (puzzle.id == '121' || puzzle.id == '241') {
       await captureOpening?.call('scenic-${puzzle.id}-path');
@@ -1368,7 +1382,8 @@ Future<void> replayElementChapter(
           referenceRoutes[puzzle.id] ??
           companionReplays[puzzle.id]?.first ??
           elementReplays[puzzle.id]![route]!;
-      for (final move in steps.split(';')) {
+      final routeSteps = steps.split(';');
+      for (final move in focused ? routeSteps.take(1) : routeSteps) {
         gridSize = deal.size;
         measureGrid();
         final cells = move.split(' ').map(deal.size.parseCell).toList();
@@ -2019,7 +2034,7 @@ Future<void> replayElementChapter(
       return deal;
     }
 
-    if (puzzle.id == '002') {
+    if (!focused && puzzle.id == '002') {
       final loss = await replay('loss');
       expect(loss.won, isFalse);
       await tester.pumpAndSettle();
@@ -2061,6 +2076,10 @@ Future<void> replayElementChapter(
       '079' => 'recovery',
       _ => 'clear',
     });
+    if (focused) {
+      expect(deal.moves, 1, reason: puzzle.id);
+      return;
+    }
     expect(deal.won, isTrue);
     if (directionalOnly) expect(deal.facing, isEmpty, reason: puzzle.id);
     await tester.pumpAndSettle();
@@ -2095,7 +2114,7 @@ Future<void> replayElementChapter(
         ),
       );
       expect(award, findsOneWidget);
-      if (puzzle.awardsStrength) await captureOpening?.call('scenic-255-award');
+      if (puzzle.awardsStrength) await captureOpening('scenic-255-award');
       await tester.tap(
         find.descendant(of: award, matching: find.byTooltip(s.close)),
       );
@@ -2128,7 +2147,7 @@ Future<void> replayElementChapter(
       findsNothing,
     );
     if (puzzle.id == '010' || puzzle.id == '140') {
-      await captureOpening?.call('scenic-${puzzle.id}-complete');
+      await captureOpening('scenic-${puzzle.id}-complete');
     }
     expect(
       tester.widget<DialogDeck>(find.byType(DialogDeck)).sideways,
@@ -2154,7 +2173,8 @@ Future<void> replayElementChapter(
       reason: 'scenic after ${puzzle.id}',
     );
   }
-  if (captureOpening != null && startAt != null && startAt == endAt) return;
+  if (focused) fail('Missing opening $opening');
+  if (startAt != null && startAt == endAt) return;
   expect(freePlayShapeCascades, {ElementMove.rectangle});
   if (startAt == null) expect(playedWideSwords, isTrue);
   expect(checkedStraightStroke, isTrue);

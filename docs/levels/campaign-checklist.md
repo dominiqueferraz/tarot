@@ -2,6 +2,14 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Focused interface checks · version 106
+
+On December 29 the owner revised [level validation](../product-requirements.md#level-validation) during promotion of `4f51c6d` onto `9a4034c`. The catalog and save writer are unchanged.
+
+- [x] Stop the redundant full touch replay and layout sweep after more than 11 minutes. Run the recorded outcomes for all 260 boards in the engine and check 36 board layouts across three languages and six sizes. The focused 13-file run took 72 seconds. Flutter analysis passed. Of 155 tests, 153 passed together. Two image-loading failures in the Magician and orchard suites occurred during a concurrent simulator build. Both files passed separately, 10 tests in 8 seconds. The cause was not isolated.
+- [x] Check the 30 move-resolution cases and the Gold preview on 182. A temporary widget probe exercised the other 15 selected openings. The iOS simulator passed the reduced-motion wave on 005 and the opening Zinc gesture on 242. Derive the speed prompt from the selected opening, including when it differs from the start of a chapter capture.
+- [ ] The revised device entry points outside 242 have host coverage only in this run. No bulk captures, physical devices or new Android runs.
+
 ## Move resolution · version 106
 
 The December 29 owner correction requires [one move at a time](../mechanics.md#one-move-at-a-time). On `codex/animation-audit`, base `9a4034c`, remove the touch shortcut that stopped a refill on contact with a settled cell. Apply the same busy state to the reserve, keyboard and accessibility controls. Keep cover feedback concurrent with settlement. The [presentation requirements](../product-requirements.md#one-scene-one-puzzle-state) describe the timing and reduced-motion cues.

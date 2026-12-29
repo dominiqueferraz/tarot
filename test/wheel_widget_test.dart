@@ -11,7 +11,6 @@ import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
 import 'app_test.dart' show openPhase;
-import 'element_touch_replay.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -110,16 +109,4 @@ void main() {
       }
     });
   }
-  testWidgets('restart the harbour clock', (tester) async {
-    tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(393, 852);
-    addTearDown(tester.view.reset);
-    await replayElementChapter(
-      tester,
-      startAt: '221',
-      endAt: '240',
-      loadedArt: art,
-      loadedCatalog: catalog,
-    );
-  });
 }

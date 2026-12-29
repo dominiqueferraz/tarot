@@ -12,7 +12,6 @@ import 'app_test.dart' show openPhase, showPhasePreview;
 import 'board_ui_harness.dart';
 
 import 'package:tarot_squared/fool/chapter_panorama.dart';
-import 'package:tarot_squared/fool/chapter_painting.dart';
 import 'package:tarot_squared/fool/painted_puzzle_scene.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
@@ -303,67 +302,67 @@ void main() {
       }
     });
 
-    for (final chapter in ChapterPainting.values) {
-      testWidgets(
-        'element board composition / ${locale.languageCode} / ${chapter.name}',
-        (tester) async {
-          _prepareView(tester);
-          for (final puzzle in elements.puzzles) {
-            if (ChapterPainting.forLevel(int.parse(puzzle.id)) != chapter) {
-              continue;
-            }
-            _resize(tester, _phone);
-            await tester.pumpWidget(
-              TarotSquaredApp(
-                key: ValueKey(puzzle.id),
-                catalog: elements,
-                artwork: artwork,
-                initialCardEdition: CardEdition.engraved,
-                initialLanguage: locale.languageCode,
-                unlockedPuzzle: puzzle.id,
-              ),
-            );
-            await openPhase(tester, puzzle.id, strings: strings);
-            if (puzzle.awardsFool) await continueFromFool(tester);
-            final objective = elementObjective(strings, puzzle);
-            expect(find.text(objective), findsOneWidget);
-            final deal = ElementDeal(puzzle);
-            for (final viewport in [
-              _phone,
-              _compact,
-              _largeText,
-              _accessibility,
-              _tablet,
-              _wideDuo,
-            ]) {
-              _resize(tester, viewport);
-              await tester.pumpAndSettle();
-              if (viewport.size.shortestSide < 600) {
-                final grid = tester.getRect(
-                  find.byKey(const Key('element-board')),
-                );
-                expect(
-                  grid.left,
-                  greaterThanOrEqualTo(15.99),
-                  reason: puzzle.id,
-                );
-                expect(
-                  grid.right,
-                  closeTo(viewport.size.width - grid.left, .01),
-                  reason: puzzle.id,
-                );
-              }
-              BoardUiHarness.verifyElements(
-                tester,
-                deal,
-                label:
-                    'scenic ${locale.languageCode} ${puzzle.id} ${viewport.name}',
-              );
-            }
-          }
-        },
+    testWidgets('crowded goals and long objectives / ${locale.languageCode}', (
+      tester,
+    ) async {
+      _prepareView(tester);
+      final crowded = elements.puzzles.reduce(
+        (a, b) => a.elements.goals.length >= b.elements.goals.length ? a : b,
       );
-    }
+      final longest = elements.puzzles
+          .where((p) => p != crowded)
+          .reduce(
+            (a, b) =>
+                elementObjective(strings, a).length >=
+                    elementObjective(strings, b).length
+                ? a
+                : b,
+          );
+      for (final puzzle in [crowded, longest]) {
+        _resize(tester, _phone);
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            key: ValueKey(puzzle.id),
+            catalog: elements,
+            artwork: artwork,
+            initialCardEdition: CardEdition.engraved,
+            initialLanguage: locale.languageCode,
+            unlockedPuzzle: puzzle.id,
+          ),
+        );
+        await openPhase(tester, puzzle.id, strings: strings);
+        if (puzzle.awardsFool) await continueFromFool(tester);
+        final objective = elementObjective(strings, puzzle);
+        expect(find.text(objective), findsOneWidget);
+        final deal = ElementDeal(puzzle);
+        for (final viewport in [
+          _phone,
+          _compact,
+          _largeText,
+          _accessibility,
+          _tablet,
+          _wideDuo,
+        ]) {
+          _resize(tester, viewport);
+          await tester.pumpAndSettle();
+          if (viewport.size.shortestSide < 600) {
+            final grid = tester.getRect(find.byKey(const Key('element-board')));
+            expect(grid.left, greaterThanOrEqualTo(15.99), reason: puzzle.id);
+            expect(
+              grid.right,
+              closeTo(viewport.size.width - grid.left, .01),
+              reason: puzzle.id,
+            );
+          }
+          BoardUiHarness.verifyElements(
+            tester,
+            deal,
+            label:
+                'scenic ${locale.languageCode} ${puzzle.id} ${viewport.name}',
+          );
+        }
+      }
+    });
   }
 }
 

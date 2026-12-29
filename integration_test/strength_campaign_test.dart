@@ -7,10 +7,11 @@ import 'campaign_capture.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.onlyPumps;
-  testWidgets('reopen the valley road', (tester) async {
+  testWidgets('preview and first gesture on 242', (tester) async {
     const capture = String.fromEnvironment('STRENGTH_SCENES');
     await replayElementChapter(
       tester,
+      opening: '242',
       startAt: '241',
       endAt: '260',
       inspectCascadeFrames: false,

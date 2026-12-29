@@ -380,9 +380,10 @@ void main() {
     }
   });
   testWidgets(
-    'plays the Fool and Magician paths',
+    'preview and first gesture on 016',
     (tester) => replayElementChapter(
       tester,
+      opening: '016',
       endAt: '050',
       captureOpening: capture
           ? (name) => captureOpening(

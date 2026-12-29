@@ -10,34 +10,34 @@ import 'campaign_capture.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.onlyPumps;
-  testWidgets('live obstacle counts follow each deal from preview to victory', (
-    tester,
-  ) async {
+  testWidgets('obstacle counters after the opening gesture', (tester) async {
     final catalog = PuzzleCatalog.parse(
       await rootBundle.loadString(PuzzleCatalog.assetPath),
     );
     final art = await Artwork.load();
-    for (final puzzle in catalog.puzzles.where(
-      (p) => p.elements.hasObstacleCounter,
-    )) {
+    for (final id in ['125', '152']) {
+      final puzzle = catalog.puzzles.singleWhere((p) => p.id == id);
+      expect(puzzle.elements.hasObstacleCounter, isTrue);
       await replayElementChapter(
         tester,
+        opening: puzzle.id,
         startAt: puzzle.id,
         endAt: puzzle.id,
         loadedArt: art,
         loadedCatalog: catalog,
         inspectCascadeFrames: false,
-        captureOpening: (name) async {
-          if (const bool.fromEnvironment('CAPTURE_OBSTACLE_GOAL') &&
-              const {
-                'scenic-125',
-                'scenic-125-first-move',
-                'scenic-085',
-                'scenic-085-first-move',
-              }.contains(name)) {
-            await captureCampaignBoard(tester, name);
-          }
-        },
+        captureOpening: !const bool.fromEnvironment('CAPTURE_OBSTACLE_GOAL')
+            ? null
+            : (name) async {
+                if (const {
+                  'scenic-125',
+                  'scenic-125-first-move',
+                  'scenic-152',
+                  'scenic-152-first-move',
+                }.contains(name)) {
+                  await captureCampaignBoard(tester, name);
+                }
+              },
       );
     }
   }, timeout: const Timeout(Duration(minutes: 10)));
