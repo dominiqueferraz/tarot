@@ -359,7 +359,8 @@ void main() {
           ),
         );
         await openPhase(tester, '020', strings: words);
-        final traces = elementReplays['020']!['clear']!.split(';');
+        final traces = elementReplays['020']!['clear']!.split(';')
+          ..last = 'C1 D1 D2 C2 C1';
         for (final (i, trace) in traces.indexed) {
           roll.pending = i == traces.length - 1;
           await dragStroke(tester, trace, size: catalog.puzzles[19].size);
@@ -373,6 +374,7 @@ void main() {
         expect(find.text(words.journeyEarned), findsOneWidget);
         expect(find.text(words.journeyKeepPlaying), findsNothing);
         await reserve.pendingSave;
+        expect(roll.pending, isFalse);
         expect(ArcanaReserve(saved: saved).count(closingAward), 1);
         expect(find.text(words.reserveEarned(words.foolChapter)), findsNothing);
         expect(
