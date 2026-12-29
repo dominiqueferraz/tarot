@@ -371,6 +371,7 @@ extension ElementCascade on ElementDeal {
     final stages = <ElementResolution>[];
     final ironSparks = _ironSparkHits(sparkHits);
     var pending = cards.toList();
+    var goldCards = const <int>{};
     ({int origin, ElementTile card, Set<int> cells, _RayFeedback? paths})? echo;
     var active = this;
     var ageing = initialAgeing ?? <int>{};
@@ -648,6 +649,9 @@ extension ElementCascade on ElementDeal {
         );
       }
       stages.add((
+        chainedGold: repeat == null
+            ? goldCards.contains(origin)
+            : stages.last.chainedGold,
         echoOrigin: repeat?.origin,
         zincArcs: arcs,
         pulse: pulse,
@@ -718,6 +722,19 @@ extension ElementCascade on ElementDeal {
         destinations: destinations,
       );
       if (!_guidedSupply) active._limitRefills(drawn);
+      if (level.gilding && connectedGilding) {
+        final shot = stages.last;
+        final spreads =
+            shot.chainedGold ||
+            gilded.contains(shot.origin) ||
+            gilded.contains(shot.echoOrigin);
+        goldCards = {
+          for (final cell in pending)
+            if (goldCards.contains(cell) ||
+                spreads && (targets.contains(cell) || pulse.contains(cell)))
+              destinations[cell]!,
+        };
+      }
       pending = [for (final cell in pending) destinations[cell]!];
       arcs = level.hasZinc ? active._zincArcs() : const [];
       if (finishing) {
@@ -768,6 +785,7 @@ extension ElementCascade on ElementDeal {
     legacyIntervals: legacyIntervals,
     legacySupply: legacySupply,
     legacyGilding: legacyGilding,
+    connectedGilding: connectedGilding,
     fixedScrolls: fixedScrolls,
     legacyInteractions: legacyInteractions,
     legacySquirrel: legacySquirrel,

@@ -1593,6 +1593,17 @@ void main() {
             final reason = '${puzzle.id} $pace $seed';
             for (var i = 0; i < count; i++) {
               final path = d.lesson ?? d.suggestedStroke?.path;
+              if (puzzle.id == '021' && path == null) {
+                expect(d.gilded, hasLength(1), reason: reason);
+                expect(
+                  d.options(traceDepth: 4, followOptionalGuide: false).where(
+                    (stroke) => d.gildingWave(stroke, 0).difference(d.gilded).isNotEmpty,
+                  ),
+                  isEmpty,
+                  reason: reason,
+                );
+                break;
+              }
               expect(path, isNotNull, reason: reason);
               expect(d.play(path!), isTrue, reason: reason);
               for (final goal in d.level.goals.entries) {

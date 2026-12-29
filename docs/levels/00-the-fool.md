@@ -74,8 +74,8 @@ With the final opening, the two average-player cohorts cleared 196 and 203 of 25
 | 016 · The Drawbridge | Demonstrate Purification and compare actual first refills. Check whether the player can repeat the taught solution without reading the new board. |
 | 019 · Lamp and Line | Check that guidance ends with the required shuffle. Test the [second Fool](../trumps.md#the-fool-in-the-redesign) with a tap, another trace and a cancelled touch. |
 | 020 · The Mooring | With the [reserve](../mechanics.md#arcana-reserve) unlocked, show the optional charging example. Check charge on a miss, stock on an award, an alternative opening and the earned card at victory. Skip the lesson when playing ahead without the unlock. |
-| 021 · The Landing Light | Suggest E2–D2–D3. This leaves 45 cells and 10 Salt. Starting at A1–A2 instead leaves 46 cells and 10 Salt. Compare a shape edge, an untouched interior cell, a distant suit match and a later blast. Inspect the selection over an already gilded cell. |
-| 022 · Slack Water | Leave the returning puppy board free of the old gauge prompt. |
+| 021 · The Landing Light | Start with 47 ungilded squares. Suggest a legal stroke that spreads gold from the current seed. If none is available, point out the seed. Compare a connected move with an unrelated trace. Check the counter between waves and the settled board. |
+| 022 · Slack Water | Start with 40 ungilded squares. Check the puppy’s return, escape and landing against [Gilding](../mechanics.md#water-and-obstacles). Keep the old gauge prompt off this board. |
 
 ## Earlier design and playtests
 

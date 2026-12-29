@@ -241,6 +241,7 @@ extension _ZincDischarge on ElementDeal {
           (
             origin: null,
             echoOrigin: null,
+            chainedGold: false,
             zincArcs: const [],
             pulse: const {},
             reflections: const {},

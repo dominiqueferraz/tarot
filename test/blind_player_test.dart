@@ -437,10 +437,8 @@ void main() {
         deal.progress.values.fold<int>(0, (a, b) => a + b),
       );
       if (deal.guided == 0) {
-        final quota = puzzle.elements.goals.values.fold<int>(
-          0,
-          (a, b) => a + b,
-        );
+        final quota = remaining(ElementDeal(puzzle)).values
+            .fold<int>(0, (a, b) => a + b);
         final left = run.left.values.fold<int>(0, (a, b) => a + b);
         expect(deal.comboUnits + deal.otherUnits, quota + growth - left);
       }
@@ -644,7 +642,12 @@ void main() {
         }
         expect(first.seed, isNot(b[i].elements.seed));
         final left = visible(ElementDeal(a[i]));
-        final right = visible(ElementDeal(b[i]));
+        final other = ElementDeal(b[i]);
+        expect(other.gilded.length, left.size.gilded.length);
+        other.gilded
+          ..clear()
+          ..addAll(left.size.gilded);
+        final right = visible(other);
         for (final profile in Persona.values) {
           expect(
             BlindPlayer(profile, 42).choose(left),

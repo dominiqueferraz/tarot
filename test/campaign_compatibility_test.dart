@@ -101,8 +101,11 @@ void main() {
           reason: puzzle.id,
         );
         expect(resumed?.elements.refillSeed, active.elements.refillSeed);
-        data[4] = 91;
-        expect(ActiveDeal.restore(encode(), catalog, index, null), isNull);
+        expect(resumed?.elements.gilded, active.elements.gilded);
+        for (final version in [91, 92, 97]) {
+          data[4] = version;
+          expect(ActiveDeal.restore(encode(), catalog, index, null), isNull);
+        }
         data[4] = current;
         for (final field in [4, 0]) {
           final original = data[field] as int;

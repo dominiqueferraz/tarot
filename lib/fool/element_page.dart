@@ -509,6 +509,21 @@ class _ElementPageState extends State<ElementPage>
 
   Map<ElementTile, int> get _displayProgress {
     final earned = currentRefill?.progress ?? deal.progress;
+    final action = firing;
+    if (action != null &&
+        deal.level.gilding &&
+        deal.connectedGilding &&
+        !deal.finished) {
+      final gold = {
+        ...deal.gilded,
+        for (var i = 0; i < _wave; i++) ...deal.gildingWave(action, i),
+      };
+      return {
+        ...earned,
+        ElementTile.gilding: gold.length,
+        if (_ringing) ElementTile.bell: (earned[ElementTile.bell] ?? 0) + 1,
+      };
+    }
     if (!_ringing) return earned;
     return {...earned, ElementTile.bell: (earned[ElementTile.bell] ?? 0) + 1};
   }
@@ -1711,6 +1726,11 @@ class _ElementPageState extends State<ElementPage>
     }
     if (deal.moves != 0) return null;
     final (cell, text) = switch (deal.puzzle.id) {
+      '021'
+          when deal.gilded.isNotEmpty &&
+              _showSuggestions &&
+              _suggestion == null =>
+        (deal.gilded.first, s.gildingHint),
       '029' => (deal.board.indexOf(ElementTile.stone), s.stoneHitHint),
       '057' => (deal.shutters.firstOrNull, s.shutterHint),
       '086' => (deal.board.indexWhere((tile) => tile.rank == 7), s.sevenHint),
@@ -3775,6 +3795,7 @@ class _ElementPageState extends State<ElementPage>
                         reverse: (home == deal.animalCell) != deal.partnerMoved,
                         canEnter: canEnter,
                         persistent: deal.persistentHome,
+                        paintBase: !deal.level.gilding,
                         selected:
                             animalCell != null &&
                             _running == null &&

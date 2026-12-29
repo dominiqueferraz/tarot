@@ -197,6 +197,7 @@ final class BoardUiHarness {
       reason: label,
     );
 
+    final opening = ElementDeal(puzzle);
     final visibleText = [
       for (final text in tester.widgetList<Text>(inside(find.byType(Text))))
         text.data ?? text.textSpan!.toPlainText(),
@@ -234,7 +235,7 @@ final class BoardUiHarness {
         objective,
         for (final goal in elements.goals.entries) ...[
           if (goal.key.numbered) goal.key.symbol,
-          strings.puzzleIndex(goal.value),
+          strings.puzzleIndex(goal.value - (opening.progress[goal.key] ?? 0)),
         ],
         strings.moveLimit(puzzle.limit),
         difficultyName(strings, puzzle.difficulty),
@@ -243,11 +244,7 @@ final class BoardUiHarness {
       reason: label,
     );
 
-    verifyCountdown(
-      tester,
-      ElementDeal(puzzle),
-      inside(find.byType(ElementGoals)),
-    );
+    verifyCountdown(tester, opening, inside(find.byType(ElementGoals)));
   }
 
   static void verifySulfurGuide(WidgetTester tester, ElementDeal deal) {
@@ -279,7 +276,12 @@ final class BoardUiHarness {
         ? strings.elementSulfurFresh
         : strings.elementSulfurKindled;
     for (final cell in watched) {
-      final label = strings.labelWithDetail(deal.size.cellLabel(cell), name);
+      final label = strings.labelWithDetail(
+        deal.size.cellLabel(cell),
+        deal.gilded.contains(cell)
+            ? strings.labelWithDetail(name, strings.gildedCell)
+            : name,
+      );
       final piece = find.descendant(
         of: board,
         matching: find.byWidgetPredicate(

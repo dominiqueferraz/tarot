@@ -14,6 +14,7 @@ class _CompanionTrail extends CustomPainter {
     required this.reverse,
     required this.persistent,
     required this.selected,
+    required this.paintBase,
   }) : super(repaint: run);
   final ui.Image sheet;
   final ui.Image motionSheet;
@@ -26,7 +27,7 @@ class _CompanionTrail extends CustomPainter {
   final bool reverse;
   final bool canEnter;
   final bool persistent;
-  final bool selected;
+  final bool selected, paintBase;
 
   static const _welcome = 1500;
   static const _trumpet = 440;
@@ -89,7 +90,7 @@ class _CompanionTrail extends CustomPainter {
         : (progress - steps + 1).clamp(0.0, 1.0);
     final exit = leaving ? (1 - progress).clamp(0.0, 1.0) : 0.0;
 
-    if (run == null) {
+    if (run == null && paintBase) {
       for (final cell in {home, if (!inside) points.first}) {
         canvas.drawRect(
           Rect.fromCenter(center: cell, width: pitch - 2, height: pitch - 2),
@@ -239,6 +240,7 @@ class _CompanionTrail extends CustomPainter {
       old.reverse != reverse ||
       old.persistent != persistent ||
       old.selected != selected ||
+      old.paintBase != paintBase ||
       old.canEnter != canEnter ||
       old.chapter != chapter ||
       old.pitch != pitch ||

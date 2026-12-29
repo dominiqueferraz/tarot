@@ -19,6 +19,40 @@ void main() {
   ElementDeal open(int level) => ElementDeal(catalog.puzzles[level - 1]);
   List<int> path(ElementDeal deal, String route) =>
       route.split(' ').map(deal.size.parseCell).toList();
+  test('the house connects an escort and keeps its gold after escape', () {
+    final d = ElementDeal(catalog.puzzles[21], refillSeed: 53);
+    expect(d.gilded, path(d, 'A1 A3').toSet());
+    for (final step in ['E3 E2 D2', 'D2 D1', 'D1 C1']) {
+      expect(d.play(path(d, step)), isTrue);
+      expect(d.gilded, path(d, 'A1 A3').toSet());
+    }
+    expect(d.play(path(d, 'C1 B1 A1')), isTrue);
+    expect(d.companionHome, isTrue);
+    expect(d.gilded, path(d, 'A1 A3 B1 C1').toSet());
+    for (final step in ['B1 F1 F2 B2 B1', 'E2 D2 D3 C3 B3', 'B3 G3 G5 B5 B3']) {
+      expect(d.play(path(d, step)), isTrue);
+    }
+    expect(d.escapeTile, isNotNull);
+    expect(d.animalCell, d.size.parseCell('E3'));
+    expect(d.gilded, containsAll([d.homeCell, d.animalCell]));
+    expect(d.progress[ElementTile.gilding], d.gilded.length);
+    expect(visible(d).size.gilded, d.gilded);
+  });
+
+  test('a kitten carries gold only from a gilded square', () {
+    for (final connected in [false, true]) {
+      final d = ElementDeal(catalog.puzzles[24], refillSeed: 57);
+      d.gilded
+        ..clear()
+        ..addAll(path(d, connected ? 'F3 B4' : 'F3 F7'));
+      expect(d.play(path(d, 'A4 B4 C4')), isTrue);
+      expect(d.play(path(d, 'E1 E2 D2')), isTrue);
+      expect(d.wander, path(d, 'C4 D4'));
+      expect(d.gilded, path(d, connected ? 'F3 A4 B4 C4 D4' : 'F3 F7').toSet());
+      expect(d.progress[ElementTile.gilding], d.gilded.length);
+    }
+  });
+
   test('each companion starts on schedule, returns three times and stays in its chapter', () {
     final puzzles = catalog.puzzles;
     expect(
@@ -198,6 +232,7 @@ void main() {
             )!.elements;
             expect(resumed.board, d.board);
             expect(resumed.progress, d.progress);
+            expect(resumed.gilded, d.gilded);
             expect(resumed.stains, d.stains);
             expect(resumed.vines, d.vines);
             expect(resumed.fences, d.fences);

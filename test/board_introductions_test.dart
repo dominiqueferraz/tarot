@@ -1,14 +1,24 @@
+import 'dart:math' show Random;
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
 import 'app_test.dart' show english, openPhase, dragStroke;
+
+class _DealSeed extends Fake implements Random {
+  _DealSeed(this.seed);
+  final int seed;
+  @override
+  int nextInt(int max) => seed;
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -24,6 +34,7 @@ void main() {
     WidgetTester tester,
     String id, [
     String language = 'en',
+    int? seed,
   ]) async {
     tester.view.physicalSize = const Size(393, 852);
     tester.view.devicePixelRatio = 1;
@@ -34,6 +45,7 @@ void main() {
         catalog: catalog,
         artwork: art,
         initialLanguage: language,
+        refillRandom: seed == null ? null : _DealSeed(seed),
         unlockedPuzzle: id,
       ),
     );
@@ -117,7 +129,51 @@ void main() {
     });
   }
   testWidgets(
-    'a different first trace dismisses the suggested move and gilds only its own cells',
+    'an isolated start explains gold without suggesting a false connection',
+    (tester) async {
+      await open(tester, '021', 'en', 123);
+      final deal = tester
+          .widget<ElementPage>(find.byType(ElementPage))
+          .active!
+          .elements;
+      expect(deal.suggestedStroke, isNull);
+      expect(find.text(english.gildingHint), findsOneWidget);
+      await dragStroke(tester, 'A1 A2', size: deal.size);
+      expect(find.text(english.gildingHint), findsNothing);
+      expect(deal.moves, 1);
+    },
+  );
+  testWidgets('the house and puppy keep their visible gold after escape', (
+    tester,
+  ) async {
+    await open(tester, '022', 'en', 53);
+    final deal = tester
+        .widget<ElementPage>(find.byType(ElementPage))
+        .active!
+        .elements;
+    for (final step in [
+      'E3 E2 D2',
+      'D2 D1',
+      'D1 C1',
+      'C1 B1 A1',
+      'B1 F1 F2 B2 B1',
+      'E2 D2 D3 C3 B3',
+      'B3 G3 G5 B5 B3',
+    ]) {
+      await dragStroke(tester, step, size: deal.size);
+    }
+    expect(deal.escapeTile, isNotNull);
+    for (final cell in ['A1', 'E3']) {
+      expect(find.byKey(ValueKey('gilded-$cell')), findsOneWidget);
+    }
+    expect(
+      find.byKey(const ValueKey('puppy-E3')),
+      isNot(paints..rect(color: const Color(0xffffffff))),
+    );
+  });
+
+  testWidgets(
+    'a disconnected trace dismisses the hint without spreading gold',
     (tester) async {
       await open(tester, '021');
       final d = tester
@@ -126,7 +182,7 @@ void main() {
           .elements;
       await dragStroke(tester, 'A1 A2', size: d.size);
       expect(d.moves, 1);
-      expect(d.gilded, {0, 7});
+      expect(d.gilded, {d.size.parseCell('F3')});
       expect(find.text(english.gildingHint), findsNothing);
       expect(find.byKey(const ValueKey('gilded-E2')), findsNothing);
     },
@@ -207,6 +263,9 @@ void main() {
             .widget<ElementPage>(find.byType(ElementPage))
             .active!
             .elements;
+        d.gilded
+          ..remove(d.size.parseCell('D4'))
+          ..add(d.size.parseCell('D3'));
         const stroke = 'A2 D2 D3 A3 A2';
         final action = d.inspect(
           stroke.split(' ').map(d.size.parseCell).toList(),
@@ -224,6 +283,26 @@ void main() {
           for (final cell in later) {
             expect(gold(cell), findsNothing);
           }
+          var counted = false;
+          for (var frame = 0; frame < 30; frame++) {
+            await tester.pump(const Duration(milliseconds: 30));
+            final goals = tester.widget<ElementGoals>(
+              find.byType(ElementGoals),
+            );
+            if (goals.progress![ElementTile.gilding] == d.gilded.length) {
+              continue;
+            }
+            expect(
+              goals.progress![ElementTile.gilding],
+              {...d.gilded, ...edge}.length,
+            );
+            for (final cell in edge) {
+              expect(gold(cell), findsOneWidget);
+            }
+            counted = true;
+            break;
+          }
+          expect(counted, isTrue);
         }
         await tester.pumpAndSettle();
         expect(d.gilded, containsAll({...edge, ...later}));
@@ -237,33 +316,41 @@ void main() {
       },
     );
   }
-  testWidgets('gilding replaces the opening hint with just the traced marks', (
+  testWidgets('gilding keeps the seed and follows the suggested stroke', (
     tester,
   ) async {
     await open(tester, '021');
     final board = tester.getRect(find.byKey(const Key('element-board')));
-    final size = tester
+    final d = tester
         .widget<ElementPage>(find.byType(ElementPage))
-        .puzzle
-        .size;
+        .active!
+        .elements;
+    final size = d.size;
     final pitch = board.width / size.columns;
-    Finder gold(String cell) => find.byKey(ValueKey('gilded-$cell'));
+    final action = d.suggestedStroke!;
+    final start = action.path.first;
+    final seed = d.gilded.single;
+    Finder gold(int i) => find.byKey(ValueKey('gilded-${size.cellLabel(i)}'));
+    expect(gold(seed), findsOneWidget);
     final gesture = await tester.startGesture(
-      board.topLeft + Offset(4.5, 1.5) * pitch,
+      board.topLeft +
+          Offset(size.columnOf(start) + .5, size.rowOf(start) + .5) * pitch,
     );
     await tester.pump();
     expect(find.text(english.gildingHint), findsNothing);
-    expect(gold('E2'), findsNothing);
+    expect(gold(seed), findsOneWidget);
     await gesture.cancel();
     await tester.pumpAndSettle();
     expect(find.text(english.gildingHint), findsNothing);
-    await dragStroke(tester, 'E2 D2 D3', size: size);
-    for (final cell in ['E2', 'D2', 'D3']) {
-      expect(gold(cell), findsOneWidget);
-      expect(tester.getSize(gold(cell)).width, closeTo(pitch, .1));
-    }
-    for (final cell in ['C2', 'F2', 'D1', 'D4']) {
-      expect(gold(cell), findsNothing);
+    await dragStroke(
+      tester,
+      action.path.map(size.cellLabel).join(' '),
+      size: size,
+    );
+    expect(d.gilded.length, greaterThan(1));
+    for (final i in d.gilded) {
+      expect(gold(i), findsOneWidget);
+      expect(tester.getSize(gold(i)).width, closeTo(pitch, .1));
     }
   });
 }

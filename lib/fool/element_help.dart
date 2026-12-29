@@ -313,7 +313,7 @@ class _HelpMove {
         final candidates = [
           if (topic == HelpMechanic.elementGilding &&
               deal.level.suggestions.isNotEmpty)
-            ?deal.inspect(deal.level.suggestions.first),
+            ?deal.suggestedStroke,
           if (deal.lesson case final path?) ?deal.inspect(path),
           ...deal.options(traceDepth: 5),
         ];
@@ -324,7 +324,8 @@ class _HelpMove {
             HelpMechanic.elementShutter => result.openShutters.isNotEmpty,
             HelpMechanic.elementFlower =>
               result.flowers.length < deal.flowers.length,
-            HelpMechanic.elementGilding => result.gilded.isNotEmpty,
+            HelpMechanic.elementGilding =>
+              result.gilded.length > deal.gilded.length,
             HelpMechanic.elementCanal => result.canalGates.any(
               (cell) => !deal.canalGates.contains(cell),
             ),

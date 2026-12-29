@@ -172,8 +172,12 @@ Set<int> gildingEstimate(
         first == Tile.strength)
       ...affected,
   };
+  final connected = (perimeter ?? path).any(size.gilded.contains);
+  if (!connected) reach.clear();
   for (final cell in affected) {
-    if (board[cell].numbered && cell != path.first) {
+    if ((connected || size.gilded.contains(cell)) &&
+        board[cell].numbered &&
+        cell != path.first) {
       reach.addAll(blastEstimate(view, cell, cell, estimate: true));
     }
   }
@@ -531,6 +535,9 @@ final class BlindPlayer {
         final gain = distance(path.first, target) - distance(next, target);
         final value =
             gain +
+            (grid.gilding && route.any(grid.gilded.contains)
+                ? route.where((i) => !grid.gilded.contains(i)).length
+                : 0) +
             (view.goals.containsKey(tile.goalKey) ? .6 : 0) +
             _random.nextDouble();
         if (value > score && tile.hits <= 1) {
@@ -724,6 +731,7 @@ final class BlindPlayer {
           !lapse &&
           (size.gilding &&
                   view.goals.containsKey(Tile.gilding) &&
+                  (perimeter ?? path).any(size.gilded.contains) &&
                   (perimeter ?? (board[path.first].numbered ? hits : path)).any(
                     (i) => !size.gilded.contains(i) && board[i] != Tile.water,
                   ) ||

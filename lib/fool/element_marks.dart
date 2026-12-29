@@ -10,22 +10,40 @@ extension BoardMarks on ElementDeal {
 
   Set<int> gildingWave(ElementStroke action, int index) {
     if (!_marksBoard(action)) return const {};
-    final path = action.path;
-    final gold = <int>{};
-    if (index == 0) {
-      if (action.isShape) {
-        gold.add(path.first);
-        for (var i = 1; i < path.length; i++) {
-          gold.addAll(size.alignedSteps(path[i - 1], path[i]));
-        }
-      } else if (action.kind == ElementMove.trace ||
-          action.kind == ElementMove.spark ||
-          action.kind == ElementMove.make ||
-          action.kind == ElementMove.crackFire ||
-          action.kind == ElementMove.elastic) {
-        gold.addAll(path);
+    final trace = _tracedGold(action);
+    if (connectedGilding && !trace.any(gilded.contains)) {
+      if (action.resolutions.isEmpty) return const {};
+      final shot = action.resolutions[index];
+      if (!shot.chainedGold &&
+          !gilded.contains(shot.origin) &&
+          !gilded.contains(shot.echoOrigin)) {
+        return const {};
       }
     }
+    final gold = index == 0 ? trace : <int>{};
+    _addBlastGold(action, index, gold);
+    return gold..removeAll(masked);
+  }
+
+  Set<int> _tracedGold(ElementStroke action) {
+    final path = action.path;
+    final gold = <int>{};
+    if (action.isShape) {
+      gold.add(path.first);
+      for (var i = 1; i < path.length; i++) {
+        gold.addAll(size.alignedSteps(path[i - 1], path[i]));
+      }
+    } else if (action.kind == ElementMove.trace ||
+        action.kind == ElementMove.spark ||
+        action.kind == ElementMove.make ||
+        action.kind == ElementMove.crackFire ||
+        action.kind == ElementMove.elastic) {
+      gold.addAll(path);
+    }
+    return gold;
+  }
+
+  void _addBlastGold(ElementStroke action, int index, Set<int> gold) {
     if (action.resolutions.isNotEmpty) {
       final wave = action.resolutions[index];
       if (index > 0 || wave.origin != null || wave.zincArcs.isNotEmpty) {
@@ -38,7 +56,6 @@ extension BoardMarks on ElementDeal {
         gold.addAll(hits);
       }
     }
-    return gold..removeAll(masked);
   }
 
   ({Set<int> hits, Set<int> gold}) _markHits(ElementStroke action) {

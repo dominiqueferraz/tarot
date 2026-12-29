@@ -258,6 +258,7 @@ void main() {
             legacyRotation: version < 88,
             legacyIntervals: version < 89,
             legacyGilding: version <= 90,
+            connectedGilding: version >= 98,
             fixedScrolls: version <= 93,
             legacyOpeningRules: version < 74,
             legacyAdjacency: version < 80,
@@ -1425,6 +1426,22 @@ void main() {
     active.restart();
     expect(active.elements.level.goals, catalog.puzzles[12].elements.goals);
     expect(active.elements.puzzle.limit, catalog.puzzles[12].limit);
+  });
+
+  test('version 96 starts empty until a new deal uses connected gold', () {
+    final old = ActiveDeal.restore(
+      '[15,"022",[],53,96,0,0,0,0,0,"standard",0,0,0,false]',
+      catalog,
+      21,
+      null,
+    )!;
+    final route = ['E3', 'E2', 'D2'].map(old.elements.size.parseCell).toList();
+    expect(old.elements.gilded, isEmpty);
+    expect(old.elements.play(route), isTrue);
+    expect(old.elements.gilded, route.toSet());
+    old.restart();
+    expect(old.elements.gilded, hasLength(2));
+    expect(old.elements.gilded, contains(old.elements.homeCell));
   });
 
   test('historical replay keeps version 90 guide supply until retry', () async {

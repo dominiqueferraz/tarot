@@ -35,21 +35,30 @@ void main() {
         '${file == 'ranks' ? 'rank' : ''}${row.first}': int.parse(row[1]),
   };
 
-  test('the first gilding hint and visible coverage match the board', () {
-    final deal = ElementDeal(puzzles[20]);
-    final view = visible(deal);
-    final path = deal.level.suggestions.single;
-    expect(view.hint, path);
-    expect(view.optional, isTrue);
-    expect(gildingEstimate(view, path, {...path, 0}), path.toSet());
-    expect(deal.play(path), isTrue);
-    final next = visible(deal);
-    expect(next.size.gilded, path.toSet());
-    expect(gildingEstimate(next, path, const {}), isEmpty);
-    final edge = [0, 1, 2, 9, 16, 15, 14, 7];
+  test('gilding suggestions and estimates follow the visible gold', () {
+    final seen = <int>{};
+    for (var seed = 0; seed < 1000; seed++) {
+      final d = ElementDeal(puzzles[20], refillSeed: seed);
+      if (!seen.add(d.gilded.single)) continue;
+      final view = visible(d);
+      expect(view.size.gilded, d.gilded);
+      final move = d.suggestedStroke;
+      expect(view.hint, move?.path);
+      if (move == null) continue;
+      expect(view.optional, isTrue);
+      final before = {...d.gilded};
+      expect(d.play(move.path), isTrue);
+      expect(d.gilded.difference(before), isNotEmpty);
+      expect(visible(d).size.gilded, d.gilded);
+    }
+    expect(seen, hasLength(48));
+    final d = ElementDeal(puzzles[20]);
+    final view = visible(d);
+    expect(gildingEstimate(view, [0, 7], {0, 7}), isEmpty);
+    final edge = [15, 16, 17, 18, 19, 20, 27, 26, 25, 24, 23, 22];
     expect(
-      gildingEstimate(view, [0, 2, 16, 14, 0], {...edge, 8}, perimeter: edge),
-      edge.toSet(),
+      gildingEstimate(view, [15, 20, 27, 22, 15], const {}, perimeter: edge),
+      edge.toSet().difference(d.gilded),
     );
   });
 

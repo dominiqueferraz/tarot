@@ -56,6 +56,7 @@ typedef ElementRefill = ({
 typedef ElementResolution = ({
   int? origin,
   int? echoOrigin,
+  bool chainedGold,
   List<List<int>> zincArcs,
   Set<int> pulse,
   Map<int, int> reflections,
@@ -230,6 +231,7 @@ class ElementDeal {
     this.legacyIntervals = false,
     this.legacySupply = false,
     this.legacyGilding = false,
+    this.connectedGilding = true,
     this.fixedScrolls = false,
     this.legacyInteractions = false,
     this.legacySquirrel = false,
@@ -251,6 +253,15 @@ class ElementDeal {
                ? refillSeed
                : null) ??
            puzzle.elements.seed {
+    if (level.gilding && connectedGilding && !legacyGilding) {
+      if (homeCell case final home?) gilded.add(home);
+      final cells = [
+        for (var i = 0; i < board.length; i++)
+          if (!masked.contains(i) && !gilded.contains(i)) i,
+      ];
+      gilded.add(cells[math.Random(_seed).nextInt(cells.length)]);
+      progress[ElementTile.gilding] = gilded.length;
+    }
     if (animalCell case final dog?) {
       board[dog] = board[level.homeCell!] = ElementTile.water;
       for (final i in [?secondFoal, ...level.harnesses]) {
@@ -303,6 +314,7 @@ class ElementDeal {
       legacyIntervals,
       legacySupply,
       legacyGilding;
+  final bool connectedGilding;
   int _substantialRefills = 0;
   final bool legacyInteractions;
   final bool legacySquirrel;
@@ -694,6 +706,15 @@ class ElementDeal {
     if (moves >= level.suggestions.length) return null;
     if (teachesScroll && moves == 1) return scrollReleaseHint;
     final move = inspect(level.suggestions[moves]);
+    if (level.gilding && connectedGilding && puzzle.id == '021') {
+      bool spreads(ElementStroke stroke) =>
+          gildingWave(stroke, 0).difference(gilded).isNotEmpty;
+      if (move != null && spreads(move)) return move;
+      return options(
+        traceDepth: 4,
+        followOptionalGuide: false,
+      ).where(spreads).firstOrNull;
+    }
     if (puzzle.id != '011' || moves < puzzle.compulsoryMoves) return move;
     if (moves == puzzle.compulsoryMoves) {
       if (move != null && endsOnElement(move.path)) return move;
@@ -1732,6 +1753,7 @@ class ElementDeal {
               (
                 origin: origin,
                 echoOrigin: null,
+                chainedGold: false,
                 zincArcs: const [],
                 pulse: const {},
                 reflections: const {},
@@ -2262,6 +2284,13 @@ class ElementDeal {
         stroke.kind == ElementMove.make &&
         formedAt != null) {
       _followCard(formedAt!);
+    }
+    if (level.gilding &&
+        connectedGilding &&
+        wander != null &&
+        gilded.contains(wander!.first)) {
+      gilded.add(wander!.last);
+      progress[ElementTile.gilding] = gilded.length;
     }
     if (adaptRefill &&
         !finished &&

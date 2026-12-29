@@ -33,6 +33,8 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 049 | Extra Hard | 7 × 7 | 12 | 6 salt, 3 scroll, 16 cup | 0 |
 | 050 | Normal | 8 × 8 | 36 | 19 sulfur, 34 cup, 3 scroll | 0 |
 
+On 025, verify that 38 squares remain at the start. Compare the kitten following a card from a gilded square and from an ungilded one. Check the hat after an escape. See [Gilding](../mechanics.md#water-and-obstacles).
+
 ## Earlier design and playtests
 
 The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.

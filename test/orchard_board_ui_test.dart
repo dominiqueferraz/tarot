@@ -160,13 +160,7 @@ Future<void> checkOrchardGestures(
   final card = press.board[press.size.parseCell('D4')];
   expect(card.rank, 4);
   expect(
-    label(
-      'D4',
-      s.labelWithDetail(
-        s.labelWithDetail(s.orchardClamped, elementName(s, card)),
-        s.gildedCell,
-      ),
-    ),
+    label('D4', s.labelWithDetail(s.orchardClamped, elementName(s, card))),
     findsOneWidget,
   );
   await stroke(press, 'D4');

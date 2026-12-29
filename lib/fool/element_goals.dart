@@ -213,7 +213,10 @@ class ElementGoals extends StatelessWidget {
     ElementTile tile,
     int quota,
   ) {
-    final remaining = math.max(0, quota - (progress?[tile] ?? 0));
+    final earned = preview && tile == ElementTile.gilding
+        ? (puzzle.elements.hasCompanion ? 2 : 1)
+        : progress?[tile] ?? 0;
+    final remaining = math.max(0, quota - earned);
     final name = elementGoalName(s, tile);
     final rule = switch (tile) {
       ElementTile.scroll => s.scrollRule,

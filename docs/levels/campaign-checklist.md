@@ -2,6 +2,20 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Connected Gilding · version 98
+
+The December 29 playtest changed [Gilding](../mechanics.md#water-and-obstacles) on all 14 deals that use it. The owner reserved level tuning for combined campaign balance. No catalog changes here. The concentration on 021–023, 025–026 and 028 is still under review.
+
+- [x] On `codex/animal-gilding` after integrating `9b06575`, replay 99 routes across all 14 deals, including losses and last-move clears. Check connected and disconnected gestures, falls and multiple waves. Check the 021 suggestion against all 48 possible starting squares. Ten lack an immediate spreading gesture in the hint search. Point to the seed on those openings.
+- [x] Check the 022 escape on the background iOS 27.0 Tarot Arcana Review simulator with refill seed 53. After `E3 E2 D2;D2 D1;D1 C1;C1 B1 A1;B1 F1 F2 B2 B1;E2 D2 D3 C3 B3;B3 G3 G5 B5 B3` the house at A1 and the puppy at E3 both show gold. Fifteen squares remain. The first visual check caught white backgrounds obscuring credited cells. The repeat check showed gold under both sprites.
+- [x] Play the 14 deals from preview through win and Path return at phone dimensions in Flutter with reduced motion. The 026 check passed on rerun after accounting for the gilded Sulfur label. Check 022 during a cascade in both motion settings. The preview and opening counter must agree, including the house.
+- [x] After the tutorial integration, check historical version 96 replay, current save and restore, and campaign reset. Flutter analysis passed. The earlier simulator and full gesture checks preceded the final refinement for a falling card hit by multiple blasts. The final engine replay includes that refinement and an updated 115 route without a diamond. The 12-file regression run passed 367 tests and failed one audio replay on the previous 115 route. All 22 campaign audio tests passed after updating the route.
+- [x] Verify the initial test base at main `9b06575` (version 96). Version 98 keeps that catalog. All 99 Gilding routes and 420 tests in 14 files passed before integrating the red Sulfur visuals.
+- [x] Rebase onto main at `7c5e537` and verify the red Sulfur and Gilding hints in English, Portuguese and Spanish. Analysis, 18 focused widget tests and all 99 Gilding routes passed on the combined revision.
+- [ ] Reconcile saves, shared deal rules and teaching when integrating card density (97) and campaign balance (99). Repeat calibration and tune the 14 deals on the combined catalog as requested. Physical audio and haptics, Android and a real installed upgrade remain open.
+
+**Balance handoff.** The [per-deal report](gilding-98.csv) comes from `dart test/blind_difficulty.dart --offset=300000` on the version 95 catalog with the version 98 gilding rules, before integrating the version 96 tutorial changes and refining chains with multiple hits. Two groups of 256 average players started at 300000 and 310000 with fresh supplies and campaign history. Each row includes first wins, Wilson limits, move distributions, stars, recovery, unfinished goals and retries. Twelve deals missed low in both groups. The pooled clear rate on 056 was 67.77% without confirmation in both groups. Only 037 was in range. The largest shortfalls were 115 (92/512) and 026 (151/512). These results describe the earlier catalog only.
+
 ## Tutorials · version 96
 
 On December 29 the owner asked to drop the second shape on 005, shorten 011, leave every goal unfinished throughout teaching and show why a Scroll unrolls. The live debut is 013. Level 012 has Salt and Cups. See [teaching](../product-requirements.md#teaching) and the [005 check](#005--version-96).

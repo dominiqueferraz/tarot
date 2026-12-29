@@ -615,8 +615,27 @@ void main() {
       }
     }
   });
+  ElementDeal golden(int start, {bool sulfur = false}) {
+    final d = board('gilding', true, 64, sulfur: sulfur);
+    expect(d.gilded, hasLength(1));
+    expect(d.progress[ElementTile.gilding], 1);
+    d.gilded
+      ..clear()
+      ..add(start);
+    return d;
+  }
+
+  test('adjacency and a blast landing on gold cannot start gilding', () {
+    final d = golden(2);
+    expect(d.play([0, 1]), isTrue);
+    expect(d.gilded, {2});
+    d.board[3] = ElementTile.cup2;
+    expect(d.play([3]), isTrue);
+    expect(d.gilded, {2});
+    expect(d.progress[ElementTile.gilding], 1);
+  });
   test('gilding leaves a covered square blocked', () {
-    final d = board('gilding', true, 64);
+    final d = golden(1);
     d.scrolls.add(2);
     expect(d.play([0, 1, 2]), isTrue);
     expect(d.gilded, contains(2));
@@ -646,9 +665,9 @@ void main() {
     expect(d.covered(2), isTrue);
     expect(d.board[2], ElementTile.salt);
   });
-  test('gilding starts empty, persists and counts each cell once', () {
-    final d = board('gilding', true, 64);
-    expect(d.gilded, isEmpty);
+  test('gilding starts on one square, persists and counts each cell once', () {
+    final d = golden(1);
+    expect(d.gilded, {1});
     final sound = MarkSounds(d);
     expect(d.play([0, 1, 9]), isTrue);
     expect(d.gilded, {0, 1, 9});
@@ -668,27 +687,45 @@ void main() {
       ([0, 3, 19, 16, 0], {0, 1, 2, 3, 8, 11, 16, 17, 18, 19}),
       ([2, 20, 34, 16, 2], {2, 11, 20, 27, 34, 25, 16, 9}),
     ]) {
-      final d = board('gilding', true, 64);
+      final d = golden(edge.last);
       d.board[10] = ElementTile.salt;
       expect(d.play(path), isTrue);
       expect(d.gilded, edge);
     }
   });
   test('gilding follows each blast after the cards fall', () {
-    final d = board('gilding', true, 64);
+    final d = golden(27);
     d.board[27] = ElementTile.cup2;
     d.board[19] = ElementTile.cup3;
     final action = d.inspect([27])!;
     expect(action.cascades, isTrue);
     final hits = {...action.firstImpact, ...action.waveImpact(1)};
     expect(hits.difference(action.firstImpact), isNotEmpty);
-    expect(d.gilded, isEmpty);
+    expect(d.gilded, {27});
     expect(d.play([27]), isTrue);
     expect(d.gilded, hits);
     expect(d.progress[ElementTile.gilding], hits.length);
   });
+  test('an unrelated falling card needs its own gilded origin', () {
+    for (final startsOnGold in [false, true]) {
+      final d = golden(0);
+      d.board[27] = ElementTile.cup2;
+      d.board[19] = ElementTile.cup3;
+      final shot = d.inspect([27])!;
+      final origin = shot.resolutions[1].origin!;
+      expect(origin, isNot(19));
+      if (startsOnGold) {
+        d.gilded
+          ..clear()
+          ..add(origin);
+      }
+      expect(d.gildingWave(shot, 0), isEmpty);
+      expect(d.play([27]), isTrue);
+      expect(d.gilded, startsOnGold ? shot.waveImpact(1) : {0});
+    }
+  });
   test('a spark does not gild untraced members of the group', () {
-    final d = board('gilding', true, 64, sulfur: true);
+    final d = golden(1, sulfur: true);
     d.board[0] = d.board[2] = ElementTile.salt;
     d.board[1] = ElementTile.sulfur;
     expect(d.play([0, 1]), isTrue);
