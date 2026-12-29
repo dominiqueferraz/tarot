@@ -105,6 +105,8 @@ Use `bin/storage apk` for ARM64 or add `--target android-x64` for x86-64. It kee
 
 The Gradle wrapper uses the binary distribution. Matching Flutter launcher and SDK versions share one compiled tool across worktrees under `~/Library/Caches/GameArtifacts/flutter-tool`. If the shared cache is read-only, the launcher reuses a matching snapshot or builds in `.dart_tool/flutter-tool`. Xcode archive intermediates are temporary. The verified archive and build history survive cleanup.
 
+On macOS, `bin/test` shares Flutter’s host build hooks across Tarot worktrees in `~/Library/Caches/GameArtifacts/tarot-host`. The first run compiles the SoLoud C++ audio library. The launcher passes the two known host hooks a stable system tool path and a package configuration for their dependencies. The cache accounts for native sources, hook code, settings, compiler and SDK. Flutter checks dependencies and outputs under its own locks. New hook packages and unsupported layouts fall back to the checkout. Device and archive builds use the normal target-specific hooks. Run `python3 -m unittest discover -s test -p test_host_hooks.py` to check cache selection.
+
 Preview checkout-specific caches and Xcode intermediates with `bin/storage clean`. Inspect the list and run `bin/storage clean --apply` only while idle. Cleanup uses Git and `lsof`. Storage commands warn below 75 GiB free.
 
 ## Archive for iOS

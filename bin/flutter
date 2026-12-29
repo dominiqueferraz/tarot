@@ -73,6 +73,33 @@ PATCH_IOS_PLUGIN = """        final Directory patches = symlinkDirectory.parent.
         }"""
 
 
+HOST_RUNNER = """  final FlutterNativeAssetsBuildRunner buildRunner = FlutterNativeAssetsBuildRunnerImpl(
+    packageConfigPath,"""
+SHARED_HOST_RUNNER = """  var hookConfig = packageConfigPath;
+  var hookPubspec = pubspecPath;
+  final String? helper = globals.platform.environment['TAROT_HOST_HOOKS'];
+  if (helper != null && globals.platform.isMacOS && runPackageName == 'tarot_squared') {
+    final manifest = loadYaml(globals.fs.file(pubspecPath).readAsStringSync()) as Map;
+    final result = await globals.processManager.run(<String>[
+      'python3', helper, packageConfigPath, jsonEncode(manifest['hooks']),
+    ]);
+    if (result.exitCode == 0 && globals.fs.file(result.stdout.toString().trim()).existsSync()) {
+      hookConfig = result.stdout.toString().trim();
+      if (globals.fs.file(hookConfig).absolute.path != globals.fs.file(packageConfigPath).absolute.path) {
+        hookPubspec = globals.fs.file(hookConfig).parent.childFile('pubspec.yaml').path;
+      }
+    } else {
+      globals.logger.printWarning('Using local Flutter hooks: ${result.stderr}');
+    }
+  }
+  final FlutterNativeAssetsBuildRunner buildRunner = FlutterNativeAssetsBuildRunnerImpl(
+    hookConfig,"""
+HOST_ENVIRONMENT = """    hookEnvironment: sharedHost ? <String, String>{
+      'PATH': '/usr/bin:/bin:/usr/sbin:/sbin',
+      'HOME': platform.environment['HOME']!,
+    } : null,"""
+
+
 def flutter_root():
     if configured_root := os.environ.get("FLUTTER_ROOT"):
         return Path(configured_root).resolve()
@@ -131,12 +158,33 @@ def prepare_tool(sdk, dart):
   ];""",
     ).replace(UNPACK_BEFORE_SIGNING, UNPACK_BEFORE_SIGNING + NORMALIZE_FRAMEWORK_IMPORTS)
 
+    relative_host = Path("lib/src/isolated/native_assets/test/native_assets.dart")
+    host = (source / relative_host).read_text(encoding="utf-8")
+    relative_runner = Path("lib/src/isolated/native_assets/native_assets.dart")
+    runner = (source / relative_runner).read_text(encoding="utf-8")
+    runner_edits = {
+        "    required this.includeDevDependencies,": "    this.sharedHost = false,",
+        "  final bool includeDevDependencies;": "  final bool sharedHost;",
+        "  late final _buildRunner = NativeAssetsBuildRunner(": HOST_ENVIRONMENT,
+    }
+    host_args = "    pubspecPath,\n    includeDevDependencies: true,"
+    if (host.count(HOST_RUNNER) == host.count(host_args) == 1
+            and all(runner.count(anchor) == 1 for anchor in runner_edits)):
+        for anchor, extra in runner_edits.items():
+            runner = runner.replace(anchor, anchor + "\n" + extra)
+        host = host.replace(host_args, "    hookPubspec,\n    includeDevDependencies: true,\n"
+                            "    sharedHost: hookPubspec != pubspecPath,")
+        host = host.replace(HOST_RUNNER, SHARED_HOST_RUNNER)
+        host = "import 'dart:convert' show jsonEncode;\nimport 'package:yaml/yaml.dart' show loadYaml;\n" + host
+
     fingerprint = hashlib.sha256()
     for data in (
         Path(__file__).read_bytes(),
         os.fsencode(sdk),
         (sdk / "bin/cache/flutter_tools.stamp").read_bytes(),
         sdk_config.read_bytes(),
+        host.encode(),
+        runner.encode(),
         xcode_project.encode(),
         ios_target.encode(),
         spm.encode(),
@@ -156,6 +204,8 @@ def prepare_tool(sdk, dart):
         with tempfile.TemporaryDirectory(dir=cache) as scratch:
             overlay = Path(scratch)
             shutil.copytree(source / "lib", overlay / "lib")
+            (overlay / relative_runner).write_text(runner, encoding="utf-8")
+            (overlay / relative_host).write_text(host, encoding="utf-8")
             (overlay / relative_project).write_text(
                 xcode_project.replace(REGISTRAR_HOST, APP_REGISTRAR_HOST), encoding="utf-8",
             )
@@ -196,6 +246,8 @@ if __name__ == "__main__":
         snapshot, backend = prepare_tool(sdk, dart)
         args = sys.argv[1:]
         env = {**os.environ, "FLUTTER_ROOT": str(sdk)}
+        if "test" in args and sys.platform == "darwin":
+            env["TAROT_HOST_HOOKS"] = str(ROOT / "bin/host_hooks.py")
         if args[:1] == ["xcode-backend"]:
             env["TAROT_FLUTTER"] = str(ROOT / "bin/flutter")
             os.execve(dart, [str(dart), str(backend), *args[1:], "ios"], env)

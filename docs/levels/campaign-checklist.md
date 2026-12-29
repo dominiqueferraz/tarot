@@ -4,10 +4,12 @@ Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) aut
 
 ## Host test timing · version 106
 
-On December 29 the owner asked to split the interface suite, remove repeated scenarios and measure the result. Checked on `codex/focused-test-timing` from `2c23f7c`. No change to gameplay, catalog or saves.
+On December 29 the owner asked to split the interface suite, remove repeated scenarios and reuse unchanged native audio builds. Checked on `codex/focused-test-timing` from `2c23f7c`. No change to gameplay, catalog or saves.
 
 - [x] Split the element suite into board, Fool, haptics, help, lessons and reserve files. Exercise the help controls once per navigation method, check each demonstration in English and check the complete title order and captions in all three languages with selected live pages. Share the reserve help check, prepare the second Fool lesson in the engine for the alternate interactions, and exercise only iOS and Android haptic branches. Check rotation after a single accepted move.
 - [x] Compare the earlier 155 tests in 13 files (73.4 seconds) with 145 tests in 18 files including the same engine routes, 30 resolution cases and 36 layout cases. Both default runs passed in 26.5 and 45.2 seconds of runner time (28.1 and 47.0 seconds wall time). Eight workers passed in 49.6 seconds (52.2 seconds wall time). The machine was under variable load. Keep the default worker count.
+- [x] Trace host startup. The cold SoLoud hook took 39.3 seconds. With the [shared cache](../../README.md#local-storage), the branch launcher reported a skipped SoLoud build on the main checkout and again on return to the branch. Test reporting started after 1.4 and 1.6 seconds respectively. Check invalidation and fallback with the [cache tests](../../test/test_host_hooks.py).
+- [x] Before local promotion onto `2c23f7c`, reproduce the separate `0.46.0+4640` version edit without staging it. Flutter analysis, four cache checks and all 145 tests passed. Flutter skipped SoLoud compilation. With a one-minute load average near 64, the runner took 70.3 seconds (74.9 seconds wall time). The separate code audit changes `checkLongElementTrace` in the shared test helper and proposes catalog 107. This promotion changes `checkArcanaReserve` and retains 106.
 - [ ] Measurements cover local macOS host tests. Device builds, physical playback and archives were outside this change.
 
 ## Focused interface checks · version 106
