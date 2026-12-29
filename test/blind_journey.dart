@@ -10,7 +10,6 @@ import 'blind_player.dart';
 import 'calibration_profiles.dart';
 
 class JourneyDeal {
-  bool builtRequestedRank = false;
   int comboUnits = 0,
       otherUnits = 0,
       guided = 0,
@@ -48,12 +47,6 @@ class JourneyDeal {
       return;
     }
     free++;
-    if (stroke.kind == ElementMove.make ||
-        stroke.kind == ElementMove.crackFire) {
-      builtRequestedRank |= before.goals.keys.any(
-        (goal) => goal.numbered && goal.rank == stroke.path.length - 1,
-      );
-    }
     final action = gesture(before, stroke.path);
     if (before.hint == null) {
       noticed.addAll(considered);
@@ -139,10 +132,8 @@ class JourneyDeal {
     counts(progress),
     comboUnits,
     otherUnits,
-    builtRequestedRank ? 1 : 0,
     noticed.join(' '),
     unaided.join(' '),
-    result.left.keys.where((t) => t.numbered).map((t) => t.name).join(" "),
   ].join(',');
 }
 
@@ -177,7 +168,7 @@ Future<void> main(List<String> args) async {
   }
   final workers = min(count, max(1, Platform.numberOfProcessors - 4));
   stdout.writeln(
-    'seed,persona,level,tier,size,limit,stars,moves,rejected,guided,guidedCombos,free,combos,big,peak,first,productive,longestDry,multi,choices,stalled,recoveries,follow,echoes,reflections,firstGoal,actions,triggers,progress,comboUnits,otherUnits,builtRequestedRank,noticed,unaided,missingRanks',
+    'seed,persona,level,tier,size,limit,stars,moves,rejected,guided,guidedCombos,free,combos,big,peak,first,productive,longestDry,multi,choices,stalled,recoveries,follow,echoes,reflections,firstGoal,actions,triggers,progress,comboUnits,otherUnits,noticed,unaided',
   );
   for (int start = 0; start < count; start += workers) {
     final rows = await Future.wait([

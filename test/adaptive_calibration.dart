@@ -11,7 +11,6 @@ import 'blind_adapter.dart';
 import 'blind_player.dart';
 import 'calibration_profiles.dart';
 import 'campaign_targets.dart';
-import 'rank_opportunities.dart';
 
 enum System { current, reactive, adaptive, personalised }
 
@@ -28,22 +27,18 @@ class History {
     double expected,
     int stars,
     Map<Tile, int> goals,
-    Map<Tile, int> left, {
-    Map<Tile, RankEvidence> evidence = const {},
-  }) {
+    Map<Tile, int> left,
+  ) {
     if (!remembers) return;
     if (system == System.personalised) {
       for (final entry in goals.entries) {
         final key = entry.key;
         final fraction = (left[key] ?? 0) / entry.value;
-        final signal = key.numbered
-            ? evidence[key]?.difficulty
-            : fraction > 0
+        final signal = fraction > 0
             ? min(1.0, .5 + fraction)
             : stars == 3
             ? -.5
             : 0.0;
-        if (signal == null) continue;
         skill[key] = (skill[key] ?? 0) * .65 + signal * .35;
       }
     }
@@ -76,59 +71,9 @@ class TrialDeal extends ElementDeal {
       tapsInChains = 0,
       builds = 0;
   bool changed = false;
-  final evidence = <Tile, RankEvidence>{};
-  int rankChecks = 0,
-      unavailable = 0,
-      buildable = 0,
-      readyOnly = 0,
-      taken = 0,
-      deferred = 0,
-      missed = 0,
-      shortageTurns = 0;
-  void assess(
-    List<Opportunity> options,
-    View view,
-    List<int> path,
-    Map<Tile, int> left,
-    bool gained,
-    bool build,
-  ) {
-    final formed = build ? path.length - 1 : 0;
-    for (final o in options) {
-      final state = evidence.putIfAbsent(o.goal, RankEvidence.new);
-      final possible = o.buildable || o.ready;
-      final advanced =
-          formed == o.goal.rank || (left[o.goal] ?? 0) < view.goals[o.goal]!;
-      final other = gained || build;
-      rankChecks++;
-      if (o.buildable) {
-        buildable++;
-      } else if (o.ready) {
-        readyOnly++;
-      } else {
-        unavailable++;
-      }
-      if (possible) {
-        if (advanced) {
-          taken++;
-        } else if (other) {
-          deferred++;
-        } else {
-          missed++;
-        }
-      }
-      state.record(
-        possible: possible,
-        advanced: advanced,
-        otherProgress: other,
-      );
-    }
-  }
-
   double weight(Tile key) => history.skill[key] ?? 0;
 
   int get persistentSupport => history.support;
-  int get shortageThreshold => 2;
 
   void prepare(View view, List<int> path) {
     levelShift = 0;
@@ -223,38 +168,11 @@ class TrialDeal extends ElementDeal {
     track(() => super.supportNextMove(incoming));
   }
 
-  @override
-  void supportCardTrace(Set<int> incoming) {
-    final ranks = level.goals.keys
-        .where((t) => t.numbered && (progress[t] ?? 0) < level.goals[t]!)
-        .map((t) => t.visibleTile)
-        .toList();
-    final shortage =
-        history.remembers &&
-        ranks.any((r) => (evidence[r]?.drought ?? 0) >= shortageThreshold);
-    if (shortage) shortageTurns++;
-    final needsHelp = ranks.any((r) => weight(r) > .2);
-    final fluent = ranks.isNotEmpty && ranks.every((r) => weight(r) < -.25);
-    final shift =
-        levelShift +
-        (needsHelp
-            ? 1
-            : fluent
-            ? -1
-            : 0);
-    if (!shortage &&
-        (shift <= -2 && moves % 3 != 0 || shift == -1 && moves.isEven)) {
-      return;
-    }
-    track(() => super.supportCardTrace(incoming));
-  }
-
   void run(BlindPlayer player, {void Function(View)? onView}) {
     var showSuggestions = true;
     while (!finished) {
       final view = visible(this, null, const {}, showSuggestions);
       onView?.call(view);
-      final options = opportunities(view);
       final rejected = <List<int>>[];
       changed = false;
       while (true) {
@@ -296,7 +214,6 @@ class TrialDeal extends ElementDeal {
           final gained = view.goals.entries.any(
             (g) => (left[g.key] ?? 0) < g.value,
           );
-          assess(options, view, path, left, gained, build);
           dry = gained || build ? 0 : dry + 1;
         }
         break;
@@ -307,7 +224,7 @@ class TrialDeal extends ElementDeal {
 
 typedef Table = Map<String, List<int>>;
 const fields =
-    'first_wins,first_three,second_wins,third_wins,attempts,free_moves,assisted_moves,rescues,easier_moves,harder_moves,builds,chain_taps,changes,first_moves,first_rank_losses,rank_checks,unavailable,buildable,ready_only,taken,deferred,missed,shortage_turns';
+    'first_wins,first_three,second_wins,third_wins,attempts,free_moves,assisted_moves,rescues,easier_moves,harder_moves,builds,chain_taps,changes,first_moves';
 Table simulate(
   int start,
   int end, {
@@ -332,7 +249,7 @@ Table simulate(
           final prefix = individual ? '$n,' : '';
           final key =
               '$prefix${puzzle.id},${puzzle.difficulty.name},${persona.name},${system.name}';
-          final r = rows.putIfAbsent(key, () => List.filled(23, 0));
+          final r = rows.putIfAbsent(key, () => List.filled(14, 0));
           for (var retry = 0; retry < 3; retry++) {
             player.beginDeal(
               n * 100000 + i * 10 + retry,
@@ -348,11 +265,9 @@ Table simulate(
                 deal.stars,
                 visibleGoals(deal.level.goals),
                 left,
-                evidence: deal.evidence,
               );
               r[12] += history.changes - old;
               r[13] += deal.moves;
-              if (left.keys.any((g) => g.numbered)) r[14]++;
               if (deal.won) r[0]++;
               if (deal.stars == 3) r[1]++;
             } else if (deal.won) {
@@ -366,19 +281,6 @@ Table simulate(
             r[9] += deal.harder;
             r[10] += deal.builds;
             r[11] += deal.tapsInChains;
-            final extra = [
-              deal.rankChecks,
-              deal.unavailable,
-              deal.buildable,
-              deal.readyOnly,
-              deal.taken,
-              deal.deferred,
-              deal.missed,
-              deal.shortageTurns,
-            ];
-            for (final (i, value) in extra.indexed) {
-              r[15 + i] += value;
-            }
             if (deal.won) break;
           }
         }

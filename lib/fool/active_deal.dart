@@ -241,7 +241,6 @@ class ActiveDeal {
           for (final (a, b) in deal.fences)
             [deal.size.cellLabel(a), deal.size.cellLabel(b)],
         ],
-      'roots': deal.rooted.map(deal.size.cellLabel).toList(),
       'presses': deal.presses.map(deal.size.cellLabel).toList(),
       if (reserve != null)
         'reserve': {
@@ -646,7 +645,7 @@ class ActiveDeal {
       }
 
       final original = catalog.savedDealPuzzle(puzzle, version);
-      final trial = catalog.savedDealPuzzle(puzzle, 17);
+      late final trial = catalog.savedDealPuzzle(puzzle, 17);
       final sharedVersion =
           version >= 11 &&
           version <= 15 &&

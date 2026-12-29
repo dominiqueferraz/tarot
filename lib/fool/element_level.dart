@@ -9,9 +9,6 @@ enum ElementTile {
   coin('O'),
   water('.'),
   blank('_'),
-  two('2', null, 2),
-  three('3', null, 3),
-  four('4', null, 4),
   fool('F'),
   salt('a'),
   settling('b'),
@@ -43,11 +40,6 @@ enum ElementTile {
   cracked('!'),
   popessRow('P'),
   popessColumn('Q'),
-  frozenWand('w', wand),
-  frozenCup('j', cup),
-  frozenSword('s', sword),
-  frozenCoin('o', coin),
-  five('5', null, 5),
   wand5('W5', wand, 5),
   cup5('C5', cup, 5),
   sword5('S5', sword, 5),
@@ -55,11 +47,6 @@ enum ElementTile {
   copperOre('r'),
   moltenCopper('l'),
   copperIngot('i'),
-  rootedWand('A', wand),
-  rootedCup('B', cup),
-  rootedSword('D', sword),
-  rootedCoin('G', coin),
-  six('6', null, 6),
   wand6('W6', wand, 6),
   cup6('C6', cup, 6),
   sword6('S6', sword, 6),
@@ -71,14 +58,12 @@ enum ElementTile {
   warpedIron('J'),
   tin('t'),
   pope('V'),
-  seven('7', null, 7),
   wand7('W7', wand, 7),
   cup7('C7', cup, 7),
   sword7('S7', sword, 7),
   coin7('O7', coin, 7),
   silver('z'),
   lovers('L'),
-  eight('8', null, 8),
   wand8('W8', wand, 8),
   cup8('C8', cup, 8),
   sword8('S8', sword, 8),
@@ -89,13 +74,11 @@ enum ElementTile {
   stampedCoin('N', coin),
   lead('p'),
   chariot('T'),
-  nine('9', null, 9),
   wand9('W9', wand, 9),
   cup9('C9', cup, 9),
   sword9('S9', sword, 9),
   coin9('O9', coin, 9),
   justice('U'),
-  ten('X', null, 10),
   wand10('W10', wand, 10),
   cup10('C10', cup, 10),
   sword10('S10', sword, 10),
@@ -147,8 +130,6 @@ enum ElementTile {
       this == gilding ||
       this == flower;
   bool get growingObstacle => this == fence || this == ink || this == vine;
-  bool get frozen => index >= frozenWand.index && index <= frozenCoin.index;
-  bool get rooted => index >= rootedWand.index && index <= rootedCoin.index;
   bool get rotates => this == cogwheel || this == mirror;
   bool get directional => this == shield || rotates;
   bool get isIron => this == iron || this == warpedIron;
@@ -185,18 +166,7 @@ enum ElementTile {
       : isPhosphorus
       ? phosphorus
       : this;
-  ElementTile get goalKey => switch (rank) {
-    2 => two,
-    3 => three,
-    4 => four,
-    5 => five,
-    6 => six,
-    7 => seven,
-    8 => eight,
-    9 => nine,
-    10 => ten,
-    _ => isIron ? iron : base,
-  };
+  ElementTile get goalKey => isIron ? iron : base;
   int get hits => switch (this) {
     phosphorus => 4,
     phosphorusViolet => 2,
@@ -227,10 +197,7 @@ enum ElementTile {
   ElementTile? get grown {
     if (pip) return filledCard(2);
     if (!numbered || rank >= 10) return null;
-    if (cardSuit case final suit?) return suit.filledCard(rank + 1);
-    return values.firstWhere(
-      (tile) => tile.cardSuit == null && tile.rank == rank + 1,
-    );
+    return cardSuit!.filledCard(rank + 1);
   }
 
   static ElementTile read(String value) => values.firstWhere(
@@ -353,16 +320,10 @@ class ElementLevel {
          for (final label in data['vines'] as List? ?? const [])
            size.parseCell(label as String),
        }),
-       roots = Set.unmodifiable({
-         for (final (cell, tile) in tiles.indexed)
-           if (tile.rooted) cell,
-       }),
        opening = List.unmodifiable(
          tiles.map(
            (tile) => tile.grain || (tile.isSulfur && !archiveLevel(data))
                ? tile.base
-               : tile.rooted
-               ? tile.cardSuit!
                : tile,
          ),
        ),
@@ -604,21 +565,17 @@ class ElementLevel {
               tile != ElementTile.nugget &&
               tile != ElementTile.lead &&
               tile != ElementTile.mercury &&
-              tile != ElementTile.copperOre &&
-              !(tile.numbered && tile.cardSuit == null && tile.rank <= maxRank),
+              tile != ElementTile.copperOre,
         ) ||
         goals.containsKey(ElementTile.salt) && saltEvery == 0 ||
         opening.any((tile) => tile.grain) && saltEvery == 0 ||
         stagedRefills &&
-            (opening.any(
-                  (tile) => tile.numbered && goals.containsKey(tile.goalKey),
-                ) ||
-                stagedElements.any(
-                  (element) =>
-                      (goals[element] ?? 0) > stagedSupplyLimit ||
-                      opening.where((tile) => tile.goalKey == element).length >
-                          stagedSupplyLimit,
-                )) ||
+            stagedElements.any(
+              (element) =>
+                  (goals[element] ?? 0) > stagedSupplyLimit ||
+                  opening.where((tile) => tile.goalKey == element).length >
+                      stagedSupplyLimit,
+            ) ||
         guide.any((path) => path.isEmpty) ||
         !{0, 3, 4, 5, 6, 7, 8, 9, 10}.contains(maxRank) ||
         saltEvery < 0 ||
@@ -757,7 +714,6 @@ class ElementLevel {
                 fenceBetween(turn.cell(a), turn.cell(b)),
             },
       vines = turn == null ? source.vines : source.vines.map(turn.cell).toSet(),
-      roots = turn == null ? source.roots : source.roots.map(turn.cell).toSet(),
       guide = source.guide,
       suggestions = source.suggestions;
 
@@ -912,7 +868,6 @@ class ElementLevel {
   final int popessArrival, copperEvery, empressArrival, emperorArrival;
   final Set<Fence> fences;
   final Set<int> vines;
-  final Set<int> roots;
   late final Set<int> presses = Set.unmodifiable({
     for (final (cell, tile) in opening.indexed)
       if (tile == ElementTile.press) cell,

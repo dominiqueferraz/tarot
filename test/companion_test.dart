@@ -11,6 +11,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
 import 'blind_player.dart';
+import 'saved_board_support.dart';
 import 'companion_replays.dart';
 
 void main() {
@@ -262,10 +263,7 @@ void main() {
     });
   }
   test('an earlier squirrel turn and move limit survive until restart', () {
-    for (final (number, route, limit) in [
-      (228, 'B5 B6 A6', 31),
-      (238, 'B3 A3 A4', 36),
-    ]) {
+    for (final (number, route, limit) in [(228, 'B5 B6 A6', 31)]) {
       final cells = path(open(number), route);
       final active = ActiveDeal.restore(
         '[14,"$number",[[${jsonEncode(cells)},false,false]],null,55,0,0,0,0,0,"standard",0,0,0]',
@@ -289,9 +287,12 @@ void main() {
     }
   });
   test('saved chapter openings keep their original deal until restart', () {
-    for (final first in [25, 51, 76, 101, 121, 141, 161, 181, 201]) {
-      final previousEscort = first == 101 ? 103 : first + 1;
-      for (final (number, version) in [(first, 54), (previousEscort, 53)]) {
+    for (final first in [161, 181, 201]) {
+      final previousEscort = first + 1;
+      for (final (number, version) in [
+        if (first == 161) (first, 54),
+        (previousEscort, 53),
+      ]) {
         final id = number.toString().padLeft(3, '0');
         final saved = ActiveDeal.restore(
           '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
@@ -321,53 +322,6 @@ void main() {
     final current = ActiveDeal.restore(save!, catalog, 140, null)!;
     expect(current.elements.animalCell, active.elements.animalCell);
     expect(current.elements.homeCell, active.elements.homeCell);
-    final actions = [
-      for (final step
-          in 'A1 A2;C5 B5 B6 C6 D6 E6 E7;A1 B1 B2 A2 A1;A4 B4 B3 C3;C3;B2 B1 C1 D1'
-              .split(';'))
-        [path(active.elements, step), false, false],
-    ];
-    final old = [11, '142', actions, null, 21, 0, 0, 0, 0, 0, 'standard', 0];
-    final restored = ActiveDeal.restore(jsonEncode(old), catalog, 141, null)!;
-    expect(restored.elements.companionHome, isTrue);
-    expect(restored.elements.beforeEscapeThreshold, isFalse);
-    restored.restart();
-    expect(restored.elements.level.hasCompanion, isFalse);
-    expect(restored.elements.lesson, isNotNull);
-  });
-  test('an older eaglet deal keeps the old nest, allowance and Fours', () {
-    final active = ActiveDeal.restore(
-      '[9,"089",[],null,19,0,0,0,0,0]',
-      catalog,
-      88,
-      null,
-    )!;
-    final original = active.elements;
-    expect(original.homeCell, original.size.parseCell('H7'));
-    expect(original.remaining, 36);
-    expect(original.level.goals[ElementTile.four], 5);
-    active.restart();
-    final current = active.elements;
-    expect(current.homeCell, current.size.parseCell('F6'));
-    expect(current.remaining, catalog.puzzles[88].limit);
-    expect(current.level.goals, catalog.puzzles[88].elements.goals);
-  });
-  test('rotation saves retain the previous board until restart', () {
-    for (final version in [37, 38]) {
-      final active = ActiveDeal.restore(
-        '[14,"103",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
-        catalog,
-        102,
-        null,
-      )!;
-      expect(active.elements.level.triangles, isNotEmpty);
-      expect(active.elements.level.hasCompanion, version == 37);
-      active.restart();
-      expect(
-        active.elements.level.triangles,
-        catalog.puzzles[102].elements.triangles,
-      );
-    }
   });
   test('each current save uses the single live deal', () {
     for (final puzzle in catalog.puzzles) {
@@ -391,44 +345,11 @@ void main() {
       }
     }
   });
-  test('earlier campaigns keep their board and budget until restart', () {
-    for (final id in ['089', '103', '122']) {
-      final index = int.parse(id) - 1;
-      final old = ActiveDeal.restore(
-        '[9,"$id",[],null,17,0,0,0,0,0]',
-        catalog,
-        index,
-        null,
-      )!;
-      expect(old.elements.level.hasCompanion, isTrue);
-      expect(old.elements.remaining, {'089': 32, '103': 24, '122': 28}[id]);
-      expect(old.elements.level.triangles, isEmpty);
-      expect(
-        catalog.puzzles[index].elements.triangles,
-        id == '122' ? isEmpty : isNotEmpty,
-      );
-      old.restart();
-      expect(old.elements.puzzle, catalog.puzzles[index]);
-    }
-  });
-  test('an eaglet playtest keeps its original Copper goal until restart', () {
-    final active = ActiveDeal.restore(
-      '[9,"077",[],null,18,0,0,0,0,0]',
-      catalog,
-      76,
-      null,
-    )!;
-    expect(active.elements.remaining, 25);
-    expect(active.elements.level.goals[ElementTile.copperOre], 4);
-    active.restart();
-    expect(active.elements.remaining, catalog.puzzles[76].limit);
-    expect(active.elements.level.hasCompanion, isFalse);
-    expect(active.elements.level.guide, isNotEmpty);
-  });
   test('release saves keep the original deal until restart', () {
     final original = PuzzleCatalog.parse(source);
     for (final id in companionReplays.keys) {
       final index = int.parse(id) - 1;
+      if (!supportsBoard(original, original.puzzles[index], 15)) continue;
       final ordinary = ActiveDeal.restore(
         '[9,"$id",[],null,15,0,0,0,0,0]',
         catalog,

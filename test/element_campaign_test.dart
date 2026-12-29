@@ -40,7 +40,14 @@ Iterable<ElementTile> survivingCards(ElementDeal deal) => [
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final catalog = PuzzleCatalog.parse(source);
-  final plainFixture = catalog.savedDealPuzzle(catalog.puzzles[21], 80);
+  final plainFixture = PuzzleDefinition.fromSavedBoard(
+    {
+      ...jsonDecode(source)['savedDealOverrides']['80']['022'],
+      'goals': <String, dynamic>{'a': 9},
+    },
+    allowsDiamonds: true,
+    companions: false,
+  );
   final playable = catalog;
   final variants = catalog.puzzles;
   final draws = Random(38);
@@ -320,7 +327,6 @@ void main() {
       ]);
       expect(deal.playPrepared(blast), isTrue);
       expect(blast.stroke.cascades, isTrue);
-      expect(deal.progress[ElementTile.four], isNull);
       expect(deal.progress[ElementTile.salt], 2);
     }
   });
@@ -437,7 +443,14 @@ void main() {
   });
 
   test('a fifth Coin in a column is replaced across separate clears', () {
-    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[10], 80);
+    final puzzle = PuzzleDefinition.fromSavedBoard(
+      {
+        ...jsonDecode(source)['savedDealOverrides']['80']['011'],
+        'goals': <String, dynamic>{'a': 13},
+      },
+      allowsDiamonds: false,
+      companions: false,
+    );
     final deal = ElementDeal(puzzle, legacyCardSupply: true);
     for (final path in deal.level.guide) {
       expect(deal.play(path), isTrue);
@@ -505,7 +518,7 @@ void main() {
   test(
     'pre-cooldown refills cannot put Salt in the same gaps three moves running',
     () {
-      final puzzle = refillFixture('022', 30, {'a': 18, '3': 5});
+      final puzzle = refillFixture('022', 30, {'a': 18});
       final deal = ElementDeal(
         puzzle,
         elementCooldown: false,
@@ -528,7 +541,7 @@ void main() {
     final puzzle = refillFixture(
       '019',
       24,
-      {'a': 13, '2': 6, '3': 3},
+      {'a': 13},
       board: ['S_C_OW_', 'SCaSSaS', 'WaSSCCa', 'CaaOWOa', 'SSOSSWC', 'CCOC.Sa'],
     );
     final at = puzzle.size.parseCell;
@@ -547,7 +560,19 @@ void main() {
   });
 
   test('the cooldown breaks a second full Sulfur refill', () {
-    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[131], 40);
+    final puzzle = PuzzleDefinition.fromSavedBoard({
+      'id': '132',
+      'scene': 'foundry132',
+      'textKey': 'foundry132',
+      'lesson': <String>[],
+      ...jsonDecode(source)['savedDealOverrides']['42']['132'],
+      ...jsonDecode(source)['savedDealOverrides']['40']['132'],
+      'goals': <String, dynamic>{'a': 7, 'u': 10, 't': 9},
+      'maxRank': 7,
+      'sulfurEvery': 5,
+      'seed': 298565,
+      'foolArrival': 0,
+    }, allowsDiamonds: true);
     final deal = ElementDeal(puzzle);
     for (final step in ['E2 F2', 'F1 G1', 'A3 A4', 'C4 C5', 'A2 A3', 'A1 A2']) {
       final before = deal.arrivals;
@@ -660,7 +685,7 @@ void main() {
         greaterThanOrEqualTo(goals[ElementTile.iron] ?? 0),
         reason: puzzle.id,
       );
-      final cardGoals = goals.keys.where((tile) => tile.pip || tile.numbered);
+      final cardGoals = goals.keys.where((tile) => tile.pip);
       final count = switch (number) {
         4 || 6 || 8 => 2,
         10 => 3,
@@ -670,7 +695,6 @@ void main() {
       if (number > 10) {
         expect(goals.length, greaterThanOrEqualTo(2), reason: puzzle.id);
       }
-      final ranks = goals.keys.where((tile) => tile.numbered);
       expect(
         goals.values,
         everyElement(greaterThanOrEqualTo(3)),
@@ -696,56 +720,19 @@ void main() {
         );
         continue;
       }
-      for (final rank in ranks) {
-        expect(rank.cardSuit, isNull, reason: puzzle.id);
-        expect(
-          level.opening.where((tile) => tile.rank == rank.rank).length,
-          lessThan(goals[rank]!),
-          reason: puzzle.id,
-        );
-        if (int.parse(puzzle.id) <= 180) {
-          expect(rank.rank, lessThanOrEqualTo(6), reason: puzzle.id);
-        }
-        expect(
-          rank.rank,
-          inInclusiveRange(2, level.maxRank),
-          reason: puzzle.id,
-        );
-      }
     }
   });
 
-  test(
-    'the 113 former rank goals are gone and suit quotas accompany mechanics',
-    () {
-      final previous =
-          jsonDecode(
-                File(PuzzleCatalog.assetPath).readAsStringSync(),
-              )['savedDealOverrides']['80']
-              as Map;
-      final replaced = <String>{};
-      for (final puzzle in variants) {
-        final goals = puzzle.elements.goals;
-        expect(
-          goals.keys.where((tile) => tile.numbered),
-          isEmpty,
-          reason: puzzle.id,
-        );
-        final old = previous[puzzle.id];
-        if (old == null) continue;
-        final prior = <String, dynamic>{
-          ...old['goals'],
-          if (puzzle.elements.hasCompanion) ...?old['companion']?['goals'],
-        };
-        final earlier = prior.keys.map(ElementTile.read).toSet();
-        if (!earlier.any((t) => t.numbered)) continue;
-        replaced.add(puzzle.id);
-        expect(goals.keys.any((t) => !t.pip), isTrue, reason: puzzle.id);
-        expect(goals.keys.where((t) => t.pip).length, lessThanOrEqualTo(2));
-      }
-      expect(replaced, hasLength(113));
-    },
-  );
+  test('campaign counters exclude numbered cards', () {
+    for (final puzzle in variants) {
+      final goals = puzzle.elements.goals;
+      expect(
+        goals.keys.where((tile) => tile.numbered),
+        isEmpty,
+        reason: puzzle.id,
+      );
+    }
+  });
 
   test('optional guidance leaves the supply alone and earlier saves keep their guides', () {
     final boards = jsonDecode(source)['puzzles'] as List;
@@ -1640,23 +1627,6 @@ void main() {
     },
   );
 
-  test('the saved Crossing pauses Salt refills while the guide leaves surplus grains', () {
-    final deal = ElementDeal(
-      catalog.savedDealPuzzle(catalog.puzzles[10], 22),
-      legacyConnectedSalt: true,
-    );
-    while (deal.lesson != null) {
-      expect(deal.play(deal.lesson!), isTrue);
-    }
-    final at = deal.size.parseCell;
-    final ordinary = ['A2', 'A3'].map(at).toList();
-    expect(deal.board[ordinary.first].pip, isTrue);
-    expect(deal.play(ordinary), isTrue);
-
-    expect(deal.board.where((tile) => tile.grain), hasLength(9));
-    expect(deal.level.saltStock, 4);
-  });
-
   test(
     'an ordinary suit trace refills a fresh Salt pair with room in stock',
     () {
@@ -1916,7 +1886,18 @@ void main() {
   });
 
   test('ordinary refills stop supplying completed Salt and Sulfur goals', () {
-    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[139], 40);
+    final puzzle = PuzzleDefinition.fromSavedBoard({
+      'id': '140',
+      'scene': 'foundry140',
+      'textKey': 'foundry140',
+      'lesson': <String>[],
+      ...jsonDecode(source)['savedDealOverrides']['42']['140'],
+      ...jsonDecode(source)['savedDealOverrides']['40']['140'],
+      'goals': <String, dynamic>{'a': 8, 'u': 10, 't': 8},
+      'maxRank': 7,
+      'seed': 304381,
+      'foolArrival': 0,
+    }, allowsDiamonds: true);
     final deal = ElementDeal(puzzle);
     for (final goal in [ElementTile.salt, ElementTile.sulfur]) {
       deal.progress[goal] = deal.level.goals[goal]!;
@@ -1961,11 +1942,6 @@ void main() {
             droppedCard = true;
             expect(tile.rank, inInclusiveRange(2, opening.level.maxRank));
             expect(tile.cardSuit?.pip, isTrue);
-            expect(
-              opening.level.goals.containsKey(tile.goalKey),
-              isFalse,
-              reason: '${puzzle.id} dealt ${tile.name}',
-            );
           }
         }
       }
@@ -2011,13 +1987,13 @@ void main() {
           reason: puzzle.id,
         );
       }
-      final eligibleRanks = Iterable<int>.generate(opening.level.maxRank + 1)
-          .skip(2)
-          .where(
-            (rank) =>
-                opening.level.goals.keys.every((goal) => goal.rank != rank),
-          );
-      if (droppedCard) expect(eligibleRanks, isNotEmpty, reason: puzzle.id);
+      if (droppedCard) {
+        expect(
+          opening.level.maxRank,
+          greaterThanOrEqualTo(2),
+          reason: puzzle.id,
+        );
+      }
     }
   });
 

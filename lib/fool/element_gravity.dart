@@ -3,7 +3,6 @@ part of 'element_deal.dart';
 extension _ElementGravity on ElementDeal {
   void _turn(BoardTurn turn) {
     for (final cells in [
-      rooted,
       presses,
       stains,
       vines,
@@ -145,7 +144,7 @@ extension _ElementGravity on ElementDeal {
       int? pip;
       for (final j in size.neighbours(i)) {
         if (heldByCover(j)) continue;
-        if (board[j].pip && !rooted.contains(j)) {
+        if (board[j].pip) {
           pip ??= j;
         }
         if (legacyInteractions &&
@@ -171,10 +170,7 @@ extension _ElementGravity on ElementDeal {
             if (i != null && board[i].isIron) {
               ironHits.update(i, (n) => n + 1, ifAbsent: () => 1);
             }
-            if (legacyMercury &&
-                i != null &&
-                board[i].pip &&
-                !rooted.contains(i)) {
+            if (legacyMercury && i != null && board[i].pip) {
               converted.add(i);
             }
           }
@@ -325,10 +321,6 @@ extension _ElementGravity on ElementDeal {
         progress.update(tile, (n) => n + 1, ifAbsent: () => 1);
         continue;
       }
-      if (tile.frozen) {
-        board[i] = tile.cardSuit!;
-        continue;
-      }
       if (tile.isIron && tile.hits > (ironHits[i] ?? 1)) {
         board[i] = ElementTile.warpedIron;
         continue;
@@ -456,7 +448,6 @@ extension _ElementGravity on ElementDeal {
       if (level.hasObstacleCounter) _countObstacles();
       held.addAll(vines);
     }
-    rooted.removeAll(holes);
     if (fences.isNotEmpty) {
       fences.removeWhere((e) => holes.contains(e.$1) || holes.contains(e.$2));
       if (level.hasObstacleCounter) _countObstacles();
@@ -467,7 +458,6 @@ extension _ElementGravity on ElementDeal {
       }
     }
     presses.removeAll(holes);
-    held.addAll(rooted);
     held.addAll(presses);
     fallRows.clear();
     for (final cell in held) {

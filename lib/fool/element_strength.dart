@@ -85,7 +85,6 @@ extension StrengthMoves on ElementDeal {
     final tile = board[i];
     return tile.pip ||
         tile.numbered ||
-        tile.frozen ||
         tile.blankCard ||
         tile == ElementTile.wild ||
         !_canHit(tile) &&

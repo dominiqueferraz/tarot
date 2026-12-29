@@ -114,9 +114,6 @@ enum Tile {
   coin,
   water,
   blank,
-  two(null, 2),
-  three(null, 3),
-  four(null, 4),
   fool,
   salt,
   semi,
@@ -142,11 +139,6 @@ enum Tile {
   cracked,
   popessRow,
   popessColumn,
-  frozenWand(wand),
-  frozenCup(cup),
-  frozenSword(sword),
-  frozenCoin(coin),
-  five(null, 5),
   wand5(wand, 5),
   cup5(cup, 5),
   sword5(sword, 5),
@@ -154,7 +146,6 @@ enum Tile {
   copperOre,
   moltenCopper,
   copperIngot,
-  six(null, 6),
   wand6(wand, 6),
   cup6(cup, 6),
   sword6(sword, 6),
@@ -166,14 +157,12 @@ enum Tile {
   warpedIron,
   tin,
   pope,
-  seven(null, 7),
   wand7(wand, 7),
   cup7(cup, 7),
   sword7(sword, 7),
   coin7(coin, 7),
   silver,
   lovers,
-  eight(null, 8),
   wand8(wand, 8),
   cup8(cup, 8),
   sword8(sword, 8),
@@ -184,13 +173,11 @@ enum Tile {
   stampedCoin(coin),
   lead,
   chariot,
-  nine(null, 9),
   wand9(wand, 9),
   cup9(cup, 9),
   sword9(sword, 9),
   coin9(coin, 9),
   justice,
-  ten(null, 10),
   wand10(wand, 10),
   cup10(cup, 10),
   sword10(sword, 10),
@@ -223,7 +210,6 @@ enum Tile {
   const Tile([this.cardSuit, this.rank = 0]);
   final Tile? cardSuit;
   final int rank;
-  bool get frozen => index >= frozenWand.index && index <= frozenCoin.index;
   bool get isIron => this == iron || this == warpedIron;
   bool get isCopper => index >= copperOre.index && index <= copperIngot.index;
   bool get popess => this == popessRow || this == popessColumn;
@@ -258,18 +244,7 @@ enum Tile {
       : isPhosphorus
       ? phosphorus
       : this;
-  Tile get goalKey => switch (rank) {
-    2 => two,
-    3 => three,
-    4 => four,
-    5 => five,
-    6 => six,
-    7 => seven,
-    8 => eight,
-    9 => nine,
-    10 => ten,
-    _ => isIron ? iron : base,
-  };
+  Tile get goalKey => isIron ? iron : base;
   int get hits => switch (this) {
     phosphorus => 4,
     crystal || phosphorusRed => 3,

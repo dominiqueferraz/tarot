@@ -52,23 +52,8 @@ class _FenceGoal extends CustomPainter {
   bool shouldRepaint(_FenceGoal oldDelegate) => false;
 }
 
-enum _Fastening { roots, press }
-
-class _OrchardFastening extends CustomPainter {
-  const _OrchardFastening(this.kind);
-  final _Fastening kind;
-
-  static _OrchardFastening? forCell(
-    int cell,
-    Set<int> roots,
-    Set<int> presses,
-  ) {
-    if (roots.contains(cell)) return const _OrchardFastening(_Fastening.roots);
-    if (presses.contains(cell)) {
-      return const _OrchardFastening(_Fastening.press);
-    }
-    return null;
-  }
+class _PressJaws extends CustomPainter {
+  const _PressJaws();
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -77,59 +62,30 @@ class _OrchardFastening extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
-    if (kind == _Fastening.roots) {
-      final roots = Path()
-        ..moveTo(.40, .67)
-        ..quadraticBezierTo(.44, .77, .51, .80)
-        ..quadraticBezierTo(.43, .85, .28, .89)
-        ..lineTo(.17, .87)
-        ..moveTo(.40, .85)
-        ..lineTo(.36, .93)
-        ..moveTo(.50, .80)
-        ..quadraticBezierTo(.63, .84, .74, .91)
-        ..lineTo(.84, .89)
-        ..moveTo(.68, .87)
-        ..lineTo(.68, .94)
-        ..moveTo(.50, .80)
-        ..lineTo(.51, .93);
-      canvas.drawPath(
-        roots,
-        pen
-          ..color = const Color(0xfff5e5c3)
-          ..strokeWidth = .068,
-      );
-      canvas.drawPath(
-        roots,
-        pen
-          ..color = const Color(0xff704628)
-          ..strokeWidth = .035,
-      );
-    } else {
-      for (final y in [.20, .80]) {
-        for (final x in [.21, .79]) {
-          final jaw = RRect.fromRectAndRadius(
-            Rect.fromCenter(center: Offset(x, y), width: .19, height: .095),
-            const Radius.circular(.025),
-          );
-          canvas.drawRRect(jaw, Paint()..color = const Color(0xffc7965e));
-          canvas.drawRRect(
-            jaw,
-            pen
-              ..color = const Color(0xff66462b)
-              ..strokeWidth = .025,
-          );
-          canvas.drawCircle(
-            Offset(x, y),
-            .021,
-            Paint()..color = const Color(0xff58423c),
-          );
-        }
+    for (final y in [.20, .80]) {
+      for (final x in [.21, .79]) {
+        final jaw = RRect.fromRectAndRadius(
+          Rect.fromCenter(center: Offset(x, y), width: .19, height: .095),
+          const Radius.circular(.025),
+        );
+        canvas.drawRRect(jaw, Paint()..color = const Color(0xffc7965e));
+        canvas.drawRRect(
+          jaw,
+          pen
+            ..color = const Color(0xff66462b)
+            ..strokeWidth = .025,
+        );
+        canvas.drawCircle(
+          Offset(x, y),
+          .021,
+          Paint()..color = const Color(0xff58423c),
+        );
       }
     }
   }
 
   @override
-  bool shouldRepaint(_OrchardFastening old) => old.kind != kind;
+  bool shouldRepaint(_PressJaws old) => false;
 }
 
 class _OrchardFence extends CustomPainter {

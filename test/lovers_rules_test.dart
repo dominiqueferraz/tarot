@@ -15,7 +15,7 @@ void main() {
     final rows = List.generate(7, (_) => List.filled(7, 'C'));
     for (final entry in layout.entries) {
       final i = size.parseCell(entry.key);
-      rows[size.rowOf(i)][size.columnOf(i)] = entry.value;
+      rows[size.rowOf(i)][size.columnOf(i)] = entry.value[0];
     }
     data.remove('savedDealOverrides');
     data['diamondFrom'] = '151';
@@ -24,8 +24,13 @@ void main() {
         'id': '151',
         'scene': 'lovers151',
         'textKey': 'lovers151',
+        'openingValues': {
+          for (final e in layout.entries)
+            if (e.value.length == 2 && int.tryParse(e.value[1]) != null)
+              e.key: int.parse(e.value[1]),
+        },
         'board': [for (final row in rows) row.join()],
-        'goals': {'2': 10, '3': 10, 't': 12, 'z': 10, 'r': 10},
+        'goals': {'t': 12, 'z': 10, 'r': 10},
         'maxRank': 8,
         'saltEvery': 0,
         'foolArrival': 0,
@@ -40,7 +45,7 @@ void main() {
 
   final at = size.parseCell;
   test('opposing Silver reflects in both directions exactly once', () {
-    final d = board({'C4': '2', 'B4': 'z', 'D4': 'z', 'E4': '.', 'F4': 'z'});
+    final d = board({'C4': 'W2', 'B4': 'z', 'D4': 'z', 'E4': '.', 'F4': 'z'});
     final path = [at('C4')];
     final wave = d.inspect(path)!.resolutions.single;
     expect(wave.reflections, {at('B4'): at('F4'), at('F4'): at('B4')});
@@ -50,7 +55,7 @@ void main() {
 
   test('Silver skips gaps, blanks and trumps', () {
     for (final tile in ['.', '_', 'V', 'L']) {
-      final d = board({'C4': '2', 'B4': 'z', 'F4': tile});
+      final d = board({'C4': 'W2', 'B4': 'z', 'F4': tile});
       final wave = d.inspect([at('C4')])!.resolutions.single;
       expect(wave.reflections, isEmpty);
       expect(wave.targets, isNot(contains(at('F4'))));
@@ -58,19 +63,18 @@ void main() {
   });
 
   test('Silver arms a remote card and resonates through Tin', () {
-    final d = board({'C4': '2', 'B4': 'z', 'F4': '3'});
+    final d = board({'C4': 'W2', 'B4': 'z', 'F4': 'W3'});
     final path = [at('C4')];
     expect(d.inspect(path)!.resolutions.length, 2);
     expect(d.play(path), isTrue);
-    expect(d.progress[ElementTile.three], 1);
-    final tin = board({'C4': '2', 'B4': 'z', 'F4': 't', 'F7': 'r'});
+    final tin = board({'C4': 'W2', 'B4': 'z', 'F4': 't', 'F7': 'r'});
     expect(tin.play(path), isTrue);
     expect(tin.progress[ElementTile.tin], 1);
     expect(tin.progress[ElementTile.copperOre], 1);
   });
 
   test('Tin reaches Silver and a second Tin without doubling Salt hits', () {
-    final d = board({'C4': '2', 'B4': 't', 'B6': 'z', 'F6': 't'});
+    final d = board({'C4': 'W2', 'B4': 't', 'B6': 'z', 'F6': 't'});
     d.board[at('F4')] = ElementTile.crystal;
     final path = [at('C4')];
     final wave = d.inspect(path)!.resolutions.single;
@@ -82,7 +86,7 @@ void main() {
   });
 
   test('Attraction previews across water, preserving suit and rank', () {
-    final d = board({'C4': 'L', 'D3': '_', 'E4': '.', 'G4': '3', 'B3': 'z'});
+    final d = board({'C4': 'L', 'D3': '_', 'E4': '.', 'G4': 'W3', 'B3': 'z'});
     d.board[at('G4')] = ElementTile.wand3;
     final path = [at('C4'), at('G4')];
     for (final invalid in [
@@ -106,16 +110,14 @@ void main() {
     expect(d.board[at('G4')], ElementTile.wand3);
     expect(d.play(path), isTrue);
     expect(d.moves, 1);
-    expect(d.progress[ElementTile.three], 1);
     expect(d.board, isNot(contains(ElementTile.lovers)));
   });
 
-  test('Rite repeats at the heart without double credit', () {
-    final d = board({'C4': 'L', 'B4': 'V', 'G1': '2'});
+  test('Rite repeats at the heart in one move', () {
+    final d = board({'C4': 'L', 'B4': 'V', 'G1': 'W2'});
     final path = [at('C4'), at('G1')];
     expect(d.inspect(path)!.resolutions[1].echoOrigin, at('C4'));
     expect(d.play(path), isTrue);
-    expect(d.progress[ElementTile.two], 1);
     expect(d.moves, 1);
   });
 }

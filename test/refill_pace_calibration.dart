@@ -8,7 +8,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'blind_calibration.dart';
 import 'blind_player.dart';
 
-enum _Policy { alwaysSupport, previous, current, persistent }
+enum _Policy { alwaysSupport, current, persistent }
 
 void main() {
   final catalog = PuzzleCatalog.parse(
@@ -31,9 +31,7 @@ void main() {
           attempts++;
           final refill = seed * 1000 + int.parse(p.id);
           final d = ElementDeal(
-            policy == _Policy.current || policy == _Policy.persistent
-                ? history?.paceFor(p).targets(p) ?? p
-                : catalog.savedDealPuzzle(p, 10),
+            history?.paceFor(p).targets(p) ?? p,
             pace: history?.paceFor(p) ?? RefillPace.standard,
             practicedShapes: history?.practicedShapes ?? false,
             refillSeed: refill,

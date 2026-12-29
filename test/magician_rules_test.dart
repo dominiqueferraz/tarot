@@ -63,89 +63,17 @@ void main() {
     expect(stroke.waveImpact(1), isNot(contains(at('D4'))));
   });
 
-  test('forming a rank earns credit only when the formed card fires', () {
-    for (final rank in [2, 3, 4]) {
-      final d = _deal(['WWWW_', 'SCOOC', 'OWOWS'], goals: {'$rank': 2});
-      final at = d.size.parseCell;
-      final make = [for (var x = 4 - rank; x <= 4; x++) x];
-      expect(d.gains(d.inspect(make)!), 0);
-      expect(d.play(make), true);
-      final card = d.board[d.formedAt!];
-      expect(card.rank, rank);
-      expect(card.cardSuit, ElementTile.wand);
-      expect(d.progress, isEmpty);
-      final tap = [d.formedAt!];
-      expect(d.gains(d.inspect(tap)!), 1);
-      expect(d.play(tap), true);
-      expect(d.progress, {card.goalKey: 1});
-      d.board[at('A3')] = ElementTile.read('$rank');
-      final plainTap = [at('A3')];
-      expect(d.gains(d.inspect(plainTap)!), 1);
-      expect(d.play(plainTap), true);
-      expect(d.won, true);
-    }
-  });
-
-  test(
-    'matching cards advance their rank once per firing after every fall',
-    () {
-      final d = _deal(
-        ['WWW', 'OWO', 'WWW'],
-        goals: {'2': 2, '3': 1},
-        cards: {'B1': 2, 'B2': 3, 'B3': 2},
-      );
-      final path = [
-        'A1',
-        'C1',
-        'C3',
-        'A3',
-        'A1',
-      ].map(d.size.parseCell).toList();
-      final action = d.inspect(path)!;
-      expect(d.gains(action), 3);
-      expect(d.progress, isEmpty);
-      final fired = <ElementTile, int>{};
-      for (final wave in action.resolutions.skip(1)) {
-        final before = wave.refillBefore!;
-        expect(before.progress, fired);
-        final rank = before.board[wave.origin!].goalKey;
-        fired.update(rank, (v) => v + 1, ifAbsent: () => 1);
-      }
-      expect(fired, {ElementTile.two: 2, ElementTile.three: 1});
-      expect(d.play(path), true);
-      expect(d.progress, fired);
-      expect(d.won, true);
-    },
-  );
-
   test('mixed fire leaves adjacent numbered cards unarmed', () {
     final d = _deal(
       ['CCOS', 'auW.', 'OCSW', 'SSWu'],
       cards: {'C2': 2, 'C3': 3},
       mixed: true,
-      goals: {'2': 1, '3': 1},
+      goals: {'O': 3},
     );
     final path = ['A2', 'B2'].map(d.size.parseCell).toList();
     expect(d.gains(d.inspect(path)!), 0);
     expect(d.play(path), true);
-    expect(d.progress[ElementTile.two] ?? 0, 0);
-    expect(d.progress[ElementTile.three] ?? 0, 0);
-  });
-
-  test('entering a wildcard and dealing a trump grant no rank progress', () {
-    final d = _deal(['W**C', 'WWMS', '3SCC'], goals: {'3': 1});
-    final at = d.size.parseCell;
-    expect(d.gains(d.inspect([at('C2')])!), 0);
-    expect(d.play([at('C2')]), true);
-    expect(d.progress, isEmpty);
-    final stroke = d.options().firstWhere(
-      (a) =>
-          a.kind == ElementMove.trace &&
-          a.path.any((i) => d.board[i] == ElementTile.wild),
-    );
-    expect(d.gains(stroke), 0);
-    expect(d.play(stroke.path), true);
-    expect(d.progress, isEmpty);
+    expect(d.board.where((t) => t.numbered), hasLength(2));
   });
 
   test(

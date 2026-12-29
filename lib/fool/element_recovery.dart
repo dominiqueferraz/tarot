@@ -13,13 +13,7 @@ extension _ElementRecovery on ElementDeal {
         .toList();
     if (suits.isEmpty) return;
     final donors = incoming
-        .where(
-          (i) =>
-              !covered(i) &&
-              !occupied(i) &&
-              !rooted.contains(i) &&
-              !presses.contains(i),
-        )
+        .where((i) => !covered(i) && !occupied(i) && !presses.contains(i))
         .toList();
     for (final goal in level.goals.keys) {
       final left = _owed(goal);
@@ -106,7 +100,6 @@ extension _ElementRecovery on ElementDeal {
         if (board[cell].goalKey != goal ||
             covered(cell) ||
             occupied(cell) ||
-            rooted.contains(cell) ||
             presses.contains(cell)) {
           continue;
         }
@@ -148,7 +141,6 @@ extension _ElementRecovery on ElementDeal {
               board[i].pip &&
               !covered(i) &&
               !occupied(i) &&
-              !rooted.contains(i) &&
               !presses.contains(i),
         )
         .toSet();
@@ -174,9 +166,7 @@ extension _ElementRecovery on ElementDeal {
           if (board[near] == board[far]) ready = true;
           if (slot != null) continue;
           for (final cell in [near, far]) {
-            if (!incoming.contains(cell) ||
-                rooted.contains(cell) ||
-                presses.contains(cell)) {
+            if (!incoming.contains(cell) || presses.contains(cell)) {
               continue;
             }
             slot = cell;
@@ -227,10 +217,8 @@ extension _ElementRecovery on ElementDeal {
       void credit(ElementTile tile) {
         final goal = tile.goalKey;
         if (needed.containsKey(goal) &&
-            !tile.frozen &&
             tile != ElementTile.burning &&
-            (!tile.grain || tile.hits == 1 || _mixedRefill) &&
-            (!tile.numbered || stroke.kind == ElementMove.tap)) {
+            (!tile.grain || tile.hits == 1 || _mixedRefill)) {
           advances.update(goal, (n) => n + 1, ifAbsent: () => 1);
         }
       }
@@ -324,62 +312,6 @@ extension _ElementRecovery on ElementDeal {
     }
   }
 
-  void _supportCardTrace(Set<int> incoming) {
-    if (incoming.isEmpty || level.goals.keys.every((g) => g.rank < 3)) return;
-    final ranks = [
-      for (final goal in level.goals.keys)
-        if (goal.numbered &&
-            _owed(goal) > 0 &&
-            !board.any((tile) => tile.rank == goal.rank))
-          goal.rank,
-    ];
-    if (ranks.isEmpty) return;
-    final slots = incoming.where((i) => board[i].pip).toSet();
-    if (slots.isEmpty) return;
-    final blanks = [
-      for (var i = 0; i < board.length; i++)
-        if (board[i].blankCard) i,
-    ];
-    final path = <int>[];
-    bool extend(int cell, int length, ElementTile? suit) {
-      if (length == 0) {
-        for (final i in path) {
-          if (slots.contains(i)) board[i] = suit ?? board[path.first];
-        }
-        return true;
-      }
-      for (final i in size.neighbours(cell)) {
-        if (fenced(cell, i) || !board[i].pip || path.contains(i)) continue;
-        final fixed = !slots.contains(i);
-        if (fixed && suit != null && board[i] != suit) continue;
-        path.add(i);
-        if (extend(i, length - 1, fixed ? board[i] : suit)) return true;
-        path.removeLast();
-      }
-      return false;
-    }
-
-    for (final rank in ranks) {
-      var found = false;
-      for (final blank in blanks) {
-        if (!extend(blank, rank, board[blank].cardSuit)) continue;
-        if (found || !_longStall || !_rankBehind) return;
-        found = true;
-        slots.removeAll(path);
-        path.clear();
-      }
-
-      if (blanks.length < blankLimit) {
-        for (final cell in slots) {
-          final tile = board[cell];
-          board[cell] = ElementTile.blank;
-          if (extend(cell, rank, null)) return;
-          board[cell] = tile;
-        }
-      }
-    }
-  }
-
   bool _breakable(ElementTile goal) =>
       _ranksInRefill.isNotEmpty &&
       (goal == ElementTile.stone || goal == ElementTile.iron);
@@ -393,7 +325,6 @@ extension _ElementRecovery on ElementDeal {
       if (!board[end].pip ||
           covered(end) ||
           occupied(end) ||
-          rooted.contains(end) ||
           presses.contains(end)) {
         continue;
       }
@@ -533,7 +464,7 @@ extension _ElementRecovery on ElementDeal {
         return 1;
       }
     }
-    if (tile == ElementTile.burning || tile.frozen || tile.blankCard) return 0;
+    if (tile == ElementTile.burning || tile.blankCard) return 0;
     final key = tile.goalKey;
     if (_owed(key) <= 0) return 0;
     if (tile == ElementTile.stone) return 1 / math.max(1, wallStrengthAt(cell));
@@ -541,12 +472,6 @@ extension _ElementRecovery on ElementDeal {
   }
 
   bool get _oneInTwenty => (_seed >>> 8) % 20 == 0;
-
-  bool get _rankBehind => level.goals.entries.any(
-    (e) =>
-        e.key.numbered &&
-        (progress[e.key] ?? 0) * _refillBudget < e.value * moves,
-  );
 
   bool get _longStall =>
       _openingSalt && _scorelessMoves >= 2 * refillPace.scoreless;
@@ -575,9 +500,7 @@ extension _ElementRecovery on ElementDeal {
       !level.goals.containsKey(ElementTile.sulfur);
 
   bool _rescueRefill(Set<int> incoming, ElementStroke previous) {
-    final slots = incoming
-        .where((i) => board[i].pip && !rooted.contains(i))
-        .toSet();
+    final slots = incoming.where((i) => board[i].pip).toSet();
     if (slots.isEmpty) return false;
     if (!legacyObstacleHits && !legacyAdjacency) {
       for (final end in [
@@ -660,7 +583,6 @@ extension _ElementRecovery on ElementDeal {
       final corners = o.path.take(4).toList();
       if (_blocked(o) ||
           !corners.any(slots.contains) ||
-          corners.any((i) => !slots.contains(i) && rooted.contains(i)) ||
           previousCorners != null && corners.every(previousCorners.contains)) {
         continue;
       }

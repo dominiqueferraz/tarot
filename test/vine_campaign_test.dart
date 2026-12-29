@@ -14,24 +14,22 @@ void main() {
   final catalog = PuzzleCatalog.parse(source);
   final deals = catalog.puzzles.where((p) => p.elements.vines.isNotEmpty);
   test('former fence deals retain one spreading obstacle', () {
-    final former = jsonDecode(source)['savedDealOverrides']['70'] as Map;
+    final history = jsonDecode(source)['savedDealOverrides'];
+    final former = history['70'] as Map;
     for (final id in former.keys) {
-      final p = catalog.puzzles[int.parse(id) - 1];
-      final original = catalog.savedDealPuzzle(p, 70);
-      final replaced = catalog.savedDealPuzzle(p, 78);
-      expect(original.elements.fences, isNotEmpty, reason: id);
-      expect(replaced.elements.vines, isNotEmpty, reason: id);
-      expect(replaced.elements.fences, isEmpty, reason: id);
+      final replacement = history['78'][id] ?? history['80'][id];
+      expect(former[id]['fences'], isNotEmpty, reason: id);
+      expect(replacement['vines'], isNotEmpty, reason: id);
+      expect(replacement['fences'] ?? [], isEmpty, reason: id);
     }
     for (final puzzle in catalog.puzzles) {
       expect(puzzle.elements.fences, isEmpty);
       expect(puzzle.elements.goals, isNot(contains(ElementTile.fence)));
     }
     for (final p in deals.where((p) => former.containsKey(p.id))) {
-      final old = catalog.savedDealPuzzle(p, 70);
-      expect(old.elements.fences, isNotEmpty);
-      expect(old.elements.vines, isEmpty);
-      if (old.elements.goals.containsKey(ElementTile.fence)) {
+      expect(former[p.id]['fences'], isNotEmpty);
+      expect(former[p.id]['vines'] ?? [], isEmpty);
+      if (former[p.id]['goals'].containsKey('fence')) {
         expect(p.elements.goals[ElementTile.vine], p.elements.vines.length);
       }
     }

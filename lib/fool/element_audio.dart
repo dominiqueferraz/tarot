@@ -153,7 +153,6 @@ BoardSound? _detail(
     return null;
   }
   final presses = wave?.refillBefore?.presses ?? deal.presses;
-  final roots = wave?.refillBefore?.rooted ?? deal.rooted;
   final fences = wave?.refillBefore?.fences ?? deal.fences;
   final targets = wave?.targets ?? move.cells;
   final hits = <BoardSound>{
@@ -184,14 +183,11 @@ BoardSound? _detail(
     if (tile == ElementTile.stone) {
       hits.add(gone ? BoardSound.breakStone : BoardSound.stone);
     }
-    if (tile.frozen) hits.add(BoardSound.ice);
     if (tile == ElementTile.mirror) hits.add(BoardSound.shatter);
     if (tile == ElementTile.shield) hits.add(BoardSound.shield);
     if (tile == ElementTile.cogwheel) hits.add(BoardSound.cogwheel);
     if (tile == ElementTile.antimony) hits.add(BoardSound.antimony);
-    if (gone &&
-        (roots.contains(cell) ||
-            fences.any((e) => e.$1 == cell || e.$2 == cell))) {
+    if (gone && (fences.any((e) => e.$1 == cell || e.$2 == cell))) {
       hits.add(BoardSound.root);
     }
     if (tile == ElementTile.wild) hits.add(BoardSound.wild);
@@ -230,7 +226,6 @@ const _accents = [
   BoardSound.block,
   BoardSound.breakIron,
   BoardSound.breakStone,
-  BoardSound.ice,
   BoardSound.root,
   BoardSound.absorb,
   BoardSound.bend,

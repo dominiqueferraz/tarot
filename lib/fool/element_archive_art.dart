@@ -1,71 +1,5 @@
 part of 'element_page.dart';
 
-class _ArchiveMark extends CustomPainter {
-  const _ArchiveMark(this.tile);
-  final ElementTile tile;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final side = size.shortestSide;
-    canvas.translate(size.width / 2, size.height / 2);
-    canvas.scale(side);
-    final ink = Paint()
-      ..color = const Color(0xff354657)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = .045
-      ..strokeJoin = StrokeJoin.round
-      ..strokeCap = StrokeCap.round;
-    final fill = Paint();
-    if (tile.frozen) {
-      final ice = Path()
-        ..moveTo(-.43, -.28)
-        ..lineTo(-.30, -.43)
-        ..lineTo(.42, -.40)
-        ..lineTo(.45, .25)
-        ..lineTo(.28, .42)
-        ..lineTo(-.43, .37)
-        ..close();
-      canvas.drawPath(ice, fill..color = const Color(0x458fd3e7));
-      canvas.drawPath(ice, ink..color = const Color(0xff477e95));
-      canvas.drawPath(
-        Path()
-          ..moveTo(-.4, .22)
-          ..lineTo(-.26, .11)
-          ..lineTo(-.26, -.02)
-          ..moveTo(.38, -.26)
-          ..lineTo(.20, -.13),
-        ink
-          ..color = const Color(0xffeaf6fa)
-          ..strokeWidth = .06,
-      );
-    } else if (tile == ElementTile.cracked) {
-      final card = RRect.fromRectAndRadius(
-        const Rect.fromLTWH(-.32, -.44, .64, .88),
-        const Radius.circular(.045),
-      );
-      canvas.drawRRect(card, fill..color = paper);
-      canvas.drawRRect(card, ink);
-      canvas.drawPath(
-        Path()
-          ..moveTo(.11, -.42)
-          ..lineTo(-.08, -.12)
-          ..lineTo(.09, -.025)
-          ..lineTo(-.12, .25)
-          ..lineTo(-.11, .42)
-          ..moveTo(-.025, .12)
-          ..lineTo(.17, .15)
-          ..lineTo(.28, .07),
-        ink
-          ..color = const Color(0xff704635)
-          ..strokeWidth = .055,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ArchiveMark old) => old.tile != tile;
-}
-
 class _MercuryReaction extends CustomPainter {
   _MercuryReaction(
     this.artwork,
@@ -146,4 +80,115 @@ class _MercuryReaction extends CustomPainter {
       old.pitch != pitch ||
       old.columns != columns ||
       old.phase != phase;
+}
+
+class _CardStock extends CustomPainter {
+  const _CardStock(this.tile);
+
+  final ElementTile tile;
+  bool get ornamented =>
+      tile.numbered || tile.stamped || tile == ElementTile.cracked;
+
+  static const ink = Color(0xff42281d);
+  static const gilt = Color(0xffcfaa71);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 78, size.height / 100);
+    final face = RRect.fromRectAndRadius(
+      const Rect.fromLTWH(2, 2, 74, 94),
+      const Radius.circular(11),
+    );
+    final fill = Paint();
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeJoin = StrokeJoin.round
+      ..strokeCap = StrokeCap.round;
+    canvas.drawRRect(
+      face.shift(const Offset(0, 3)),
+      fill..color = const Color(0x42684123),
+    );
+    canvas.drawRRect(
+      face,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xfffffaf0), Color(0xfffffdf6), Color(0xffffedcc)],
+        ).createShader(face.outerRect),
+    );
+    canvas.drawRRect(
+      face,
+      line
+        ..strokeWidth = 2.4
+        ..color = const Color(0xffb69573),
+    );
+    if (ornamented) {
+      final ornament = Path()
+        ..moveTo(11, 23)
+        ..quadraticBezierTo(11, 14, 19, 14)
+        ..lineTo(29, 14)
+        ..moveTo(49, 14)
+        ..lineTo(59, 14)
+        ..quadraticBezierTo(67, 14, 67, 23);
+      final star = Path()
+        ..moveTo(39, 7)
+        ..quadraticBezierTo(40, 13, 46, 14)
+        ..quadraticBezierTo(40, 15, 39, 21)
+        ..quadraticBezierTo(38, 15, 32, 14)
+        ..quadraticBezierTo(38, 13, 39, 7);
+      for (var end = 0; end < 2; end++) {
+        canvas.drawPath(
+          ornament,
+          line
+            ..strokeWidth = 2
+            ..color = gilt,
+        );
+        canvas.drawPath(star, fill..color = gilt);
+        canvas.translate(78, 98);
+        canvas.scale(-1, -1);
+      }
+      if (tile.stamped) {
+        const center = Offset(39, 50);
+        canvas.drawCircle(center, 22, fill..color = const Color(0xffffedc9));
+        canvas.drawCircle(center, 22, line..strokeWidth = 2.5);
+      } else if (tile == ElementTile.cracked) {
+        canvas.clipRRect(face);
+        final split = Path()
+          ..moveTo(0, 66)
+          ..lineTo(26, 54)
+          ..lineTo(22, 43)
+          ..lineTo(48, 49)
+          ..lineTo(57, 35)
+          ..lineTo(78, 30)
+          ..moveTo(48, 49)
+          ..lineTo(44, 60)
+          ..lineTo(54, 69);
+        canvas.drawPath(
+          split.shift(const Offset(3, 1)),
+          line
+            ..strokeWidth = 6
+            ..color = const Color(0xffeac68e),
+        );
+        canvas.drawPath(
+          split,
+          line
+            ..strokeWidth = 4.5
+            ..color = ink,
+        );
+      }
+    } else if (!tile.numbered) {
+      canvas.drawRRect(
+        face.deflate(7),
+        line
+          ..strokeWidth = 2
+          ..color = gilt,
+      );
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_CardStock old) => old.tile != tile;
 }

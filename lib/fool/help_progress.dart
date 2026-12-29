@@ -26,10 +26,8 @@ enum HelpMechanic {
   elementIron,
   elementSpark,
   elementMagician,
-  elementRankGoals,
   arcanaReserve,
   elementMercury,
-  elementIce,
   elementFive,
   elementPopess,
   elementStamped,
@@ -127,7 +125,6 @@ enum HelpMechanic {
       if (level.maxRank >= 7) elementSeven,
       if (level.maxRank >= 6) elementSix,
       if (level.presses.isNotEmpty) elementPress,
-      if (level.opening.any((tile) => tile.frozen)) elementIce,
       if (level.maxRank >= 5) elementFive,
       ..._pieces(level.opening),
       if (level.opening.any((tile) => tile.stamped)) elementStamped,
@@ -146,7 +143,6 @@ enum HelpMechanic {
         elementSaltShapes,
       },
       if (level.maxRank >= 4) elementFour,
-      if (level.goals.keys.any((tile) => tile.numbered)) elementRankGoals,
       if (level.opening.any((tile) => tile.isSulfur) || level.sulfurEvery > 0)
         elementSulfur,
       if (level.ironCells.isNotEmpty) elementIron,
@@ -192,13 +188,11 @@ enum HelpMechanic {
       if (showsRank(7)) elementSeven,
       if (showsRank(6)) elementSix,
       if (deal.presses.isNotEmpty) elementPress,
-      if (deal.board.any((tile) => tile.frozen)) elementIce,
       if (showsRank(5)) elementFive,
       ..._pieces(deal.board),
       if (deal.board.any((tile) => tile.stamped)) elementStamped,
       if (deal.puzzle.masked.any(deal.puzzle.isWaterGap)) elementWater,
       if (deal.board.any((tile) => tile.grain)) elementSalt,
-      if (deal.level.goals.keys.any((tile) => tile.numbered)) elementRankGoals,
       if (deal.board.any((tile) => tile.isSulfur)) elementSulfur,
       if (deal.level.ironCells.isNotEmpty) elementIron,
       if (deal.level.triangles.isNotEmpty) elementSlide,
@@ -232,14 +226,12 @@ class HelpProgress {
     this.save,
   }) : _revealed = {
          for (final mechanic in HelpMechanic.values)
-           if (mechanic != HelpMechanic.elementIce &&
-                   mechanic != HelpMechanic.elementFence &&
+           if (mechanic != HelpMechanic.elementFence &&
                    saved.contains(mechanic.name) ||
                (mechanic == HelpMechanic.elementScroll &&
                    saved.contains('elementKnot')) ||
                (mechanic == HelpMechanic.elementVine &&
-                   (saved.contains("elementRoot") ||
-                       saved.contains("elementFence"))) ||
+                   saved.contains("elementFence")) ||
                (mechanic == HelpMechanic.elementPopess &&
                    saved.contains("elementPriestess")))
              mechanic,

@@ -92,15 +92,6 @@ class ElementGlyph extends StatelessWidget {
       );
     }
     if (tile == ElementTile.water) return const SizedBox.shrink();
-    if (tile.frozen) {
-      return CustomPaint(
-        foregroundPainter: const _ArchiveMark(ElementTile.frozenCup),
-        child: Padding(
-          padding: const EdgeInsets.all(3),
-          child: ElementGlyph(tile.cardSuit!, artwork)._face(context),
-        ),
-      );
-    }
     if (ArcanaReserve.cards.contains(tile)) {
       return ArcanaSymbol(_displayCard(tile));
     }
@@ -110,9 +101,6 @@ class ElementGlyph extends StatelessWidget {
     if (tile.directional) return wheelPiece(tile, facing: facing);
     if (tile == ElementTile.wild || tile == ElementTile.elastic) {
       return boardIcon(tile);
-    }
-    if (tile == ElementTile.cracked) {
-      return CustomPaint(painter: _ArchiveMark(tile));
     }
     if (goalScale case final scale?) {
       final bounds = _goalBounds(tile);
@@ -156,54 +144,58 @@ class ElementGlyph extends StatelessWidget {
         painter: _StoneWall(artwork, strength: 1, remaining: 1),
       );
     }
-    final chapter = ChapterTheme.of(context);
-    return Center(
+    final stock = _CardStock(tile);
+    final card = Center(
       child: AspectRatio(
-        aspectRatio: .73,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: Color.lerp(Colors.white, chapter.tint, .42),
-            borderRadius: BorderRadius.circular(3),
-            border: Border.all(
-              color: Color.lerp(chapter.accent, rule, .55)!,
-              width: 1.35,
-            ),
-          ),
-          child: tile.stamped
+        aspectRatio: .76,
+        child: CustomPaint(
+          painter: stock,
+          child: tile.numbered
+              ? FractionallySizedBox(
+                  widthFactor: .84,
+                  heightFactor: .52,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        flex: tile.rank == 10 ? 53 : 42,
+                        child: FittedBox(
+                          child: Text(
+                            '${tile.rank}',
+                            style: boardValueType(32, color: _CardStock.ink),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: tile.rank == 10 ? 47 : 58,
+                        child: Center(
+                          child: AspectRatio(
+                            aspectRatio: .84,
+                            child: CustomPaint(
+                              painter: ScoringSuitPainter(
+                                artwork,
+                                Suit.read(tile.cardSuit!.symbol),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : tile.stamped
               ? Center(
                   child: FractionallySizedBox(
-                    widthFactor: .84,
-                    heightFactor: .68,
+                    widthFactor: .46,
+                    heightFactor: .34,
                     child: Opacity(
-                      opacity: .62,
-                      child: ElementGlyph(
-                        tile.cardSuit!,
-                        artwork,
-                      )._face(context),
-                    ),
-                  ),
-                )
-              : tile.cardSuit != null
-              ? Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 1),
-                  child: CustomPaint(
-                    painter: RankedPipsPainter(
-                      artwork,
-                      Suit.read(tile.cardSuit!.symbol),
-                      tile.rank,
-                    ),
-                  ),
-                )
-              : tile.numbered
-              ? Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 3,
-                    vertical: 2,
-                  ),
-                  child: FittedBox(
-                    child: Text(
-                      tile.symbol,
-                      style: boardValueType(28, color: chapter.ink),
+                      opacity: .7,
+                      child: CustomPaint(
+                        painter: ScoringSuitPainter(
+                          artwork,
+                          Suit.read(tile.cardSuit!.symbol),
+                        ),
+                      ),
                     ),
                   ),
                 )
@@ -211,6 +203,7 @@ class ElementGlyph extends StatelessWidget {
         ),
       ),
     );
+    return stock.ornamented ? Transform.scale(scale: 1.1, child: card) : card;
   }
 }
 

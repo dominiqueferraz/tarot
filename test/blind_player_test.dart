@@ -326,7 +326,7 @@ void main() {
         Tile.blank,
         Tile.water,
       ],
-      goals: {Tile.four: 1},
+      goals: {Tile.sword: 4},
       moves: 6,
       hint: null,
       optional: false,
@@ -548,7 +548,7 @@ void main() {
           Tile.cup,
           Tile.iron,
           Tile.warpedIron,
-          Tile.frozenSword,
+          Tile.sword,
           Tile.cup,
           Tile.stone,
           Tile.wand,
@@ -761,50 +761,6 @@ void main() {
       contains(equals([0, 1, 4, 3, 0])),
     );
     expect(scan([c, x, c, x, x, x, c, x, c]), isEmpty);
-  });
-
-  test('interest keeps long builds in contention without forcing them', () {
-    final view = (
-      size: const VisibleSize(6, 3),
-      board: [
-        Tile.cup,
-        Tile.cup,
-        Tile.cup,
-        Tile.cup,
-        Tile.blank,
-        Tile.water,
-        ...List.filled(12, Tile.coin2),
-      ],
-      goals: {Tile.four: 1},
-      moves: 6,
-      hint: null,
-      optional: false,
-      rank: 4,
-      diamonds: false,
-      sparks: false,
-      anchored: <int>{},
-    );
-    int fours(bool engaged) {
-      var built = 0;
-      for (var seed = 0; seed < 256; seed++) {
-        final player = BlindPlayer(
-          Persona.average,
-          seed,
-          interest: engaged ? 100 : 0,
-        );
-        final move = player.choose(view)!;
-        if (move.last == 4) {
-          expect(move.length, inInclusiveRange(3, 5));
-          expect(move, [for (var i = 5 - move.length; i <= 4; i++) i]);
-          if (move.length == 5) built++;
-        }
-      }
-      return built;
-    }
-
-    final interested = fours(true);
-    expect(interested, greaterThan(fours(false)));
-    expect(interested, lessThan(256));
   });
 
   test(

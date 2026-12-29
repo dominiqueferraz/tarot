@@ -34,7 +34,6 @@ String gesture(View view, List<int> path) {
   }
   if (view.size.scrolls.contains(path.last)) return 'scroll';
   if (last == Tile.bell) return 'bell';
-  if (last.frozen) return 'ice';
   if (first.traceableElement &&
       path.any(
         (i) =>
@@ -426,7 +425,6 @@ final class BlindPlayer {
           if (!(tile.pip ||
               tile.numbered ||
               tile.blankCard ||
-              tile.frozen ||
               tile == Tile.wild)) {
             break;
           }
@@ -663,7 +661,7 @@ final class BlindPlayer {
       1.0,
       p.attention + (_practice[goals.firstOrNull] ?? 0) * .003,
     );
-    final depth = goals.fold(p.depth, (depth, g) => max(depth, g.rank));
+    final depth = p.depth;
     final recall = attention * (1 - .7 * _rust);
     final seeDiamond =
         _random.nextDouble() <
@@ -747,17 +745,11 @@ final class BlindPlayer {
           ? gesture(view, path)
           : null;
       final familiar = kind != null && _lessons.contains(kind);
-      final learnedFill =
-          familiar &&
-          board[path.last].blankCard &&
-          focus.any((g) => g.numbered && g.rank == path.length - 1);
       var remember = false;
       if (familiar) {
         final target = board[path.first];
         final relevant =
-            learnedFill && view.moves > 1 ||
-            (target.numbered || target.traceableElement) &&
-                focus.contains(target.goalKey);
+            target.traceableElement && focus.contains(target.goalKey);
         final weight = kind == _recent || demonstrated
             ? 3
             : relevant
@@ -849,8 +841,7 @@ final class BlindPlayer {
       if (focus.contains(Tile.fence) ||
           focus.contains(Tile.vine) ||
           focus.contains(Tile.ink)) {
-        bool clears(int i) =>
-            affected.contains(i) && board[i].hits == 1 && !board[i].frozen;
+        bool clears(int i) => affected.contains(i) && board[i].hits == 1;
         if (focus.contains(Tile.fence)) {
           value += size.fences
               .where((e) => clears(e.$1) || clears(e.$2))
@@ -893,14 +884,13 @@ final class BlindPlayer {
       for (final g in focus) {
         counts[g.index] = 0;
       }
-      final setupWeight = learnedFill ? max(.5, planning) : planning;
       final score = noticed
           ? 1 +
                 (lapse
                     ? _random.nextDouble()
                     : sqrt(value) +
                           volume * .035 +
-                          setup * (view.moves > 1 ? setupWeight : 0) +
+                          setup * (view.moves > 1 ? planning : 0) +
                           (shape ? .2 : 0) +
                           (demonstrated && familiar ? .35 : 0) +
                           _random.nextDouble() * (1.25 - attention))
@@ -1073,21 +1063,14 @@ final class BlindPlayer {
               next.acceptsTrace(t) &&
               path.length >= 2 &&
               path.length <= view.rank) {
-            final needed = focus.any((g) => g.rank == path.length);
-            consider(
-              [...path, j],
-              path,
-              setup: needed ? 2.8 : .25,
-              challenge: needed && path.length >= 4 ? 2 : 0,
-            );
+            consider([...path, j], path, setup: .25);
           } else if (path.length >= 2 &&
               t.pip &&
               (next == Tile.bell ||
                   next.pipTarget ||
                   markedSide(path.last, j))) {
             consider([...path, j], [...path, j]);
-          } else if (t.pip && next == Tile.mirror && path.length >= 2 ||
-              next.frozen && next.cardSuit == t) {
+          } else if (t.pip && next == Tile.mirror && path.length >= 2) {
             consider([...path, j], [...path, j], setup: .4);
           } else if (path.length < depth &&
               (t.tracesWith(next) ||

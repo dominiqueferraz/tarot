@@ -56,7 +56,7 @@ Future<void> checkEarnedWheel(
       find.byKey(ValueKey('arcana-choice-${card.name}'));
   final legal = [
     for (var i = 0; i < opening.length; i++)
-      if (opening[i].pip && !puzzle.elements.roots.contains(i)) i,
+      if (opening[i].pip) i,
   ];
   final heldPip = await tester.startGesture(center(legal.first));
   await tester.pump(const Duration(milliseconds: 650));

@@ -163,7 +163,6 @@ enum BoardSound {
   tin('tin'),
   stone('stone'),
   breakStone('breakStone'),
-  ice('ice'),
   root('root'),
   bend('bend'),
   breakIron('breakIron'),

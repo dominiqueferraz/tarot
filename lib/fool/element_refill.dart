@@ -107,7 +107,18 @@ extension _ElementRefillSupply on ElementDeal {
       return slot < width;
     }
     final block = draw ~/ interval;
-    final seed = refillSeed! ^ (goal.index * 0x9e3779b9) ^ (block * 0x85ebca6b);
+    final stream = switch (goal) {
+      ElementTile.salt => 10,
+      ElementTile.sulfur => 29,
+      ElementTile.copperOre => 49,
+      ElementTile.tin => 66,
+      ElementTile.silver => 73,
+      ElementTile.phosphorus => 99,
+      ElementTile.antimony => 104,
+      ElementTile.zinc => 113,
+      _ => throw StateError('No refill stream for $goal'),
+    };
+    final seed = refillSeed! ^ (stream * 0x9e3779b9) ^ (block * 0x85ebca6b);
     final offset =
         ((seed ^ (seed >>> 16)) * 0x45d9f3b >>> 16) %
         math.min(3, interval - width + 1);
@@ -211,12 +222,7 @@ extension _ElementRefillSupply on ElementDeal {
         final draw = _seed >> 20;
         return suit.filledCard(_ranksInRefill[draw % _ranksInRefill.length]);
       }
-      final needsBlank =
-          !_guidedSupply &&
-          blanks == 0 &&
-          level.goals.keys.any((g) => _owed(g) > 0 && g.numbered);
       if (blanks < blankLimit) {
-        if (needsBlank) return ElementTile.blank;
         if (level.saltEvery == 0 || saltLane) {
           if (legacyCardSupply) {
             if (arrivals % 11 == 5) return ElementTile.blank;
@@ -255,7 +261,7 @@ extension _ElementRefillSupply on ElementDeal {
     final mixed = _mixedWave;
     return () {
       final slots = incoming
-          .where((i) => board[i].pip && !rooted.contains(i) && !heldByCover(i))
+          .where((i) => board[i].pip && !heldByCover(i))
           .toSet();
       if (slots.isEmpty || finished) return;
       final candidates = <({ElementOutline shape, ElementTile suit})>[];
@@ -386,10 +392,7 @@ extension _ElementRefillSupply on ElementDeal {
             level.guide[moves].contains(cell)) {
           continue;
         }
-        if (!pip.pip ||
-            pip == before[cell] ||
-            heldByCover(cell) ||
-            rooted.contains(cell)) {
+        if (!pip.pip || pip == before[cell] || heldByCover(cell)) {
           continue;
         }
         for (var step = 1; step <= 3; step++) {
@@ -416,7 +419,7 @@ extension _ElementRefillSupply on ElementDeal {
     if (outlines.any(_matching)) return;
     for (final cell in incoming) {
       final original = board[cell];
-      if (!original.pip || heldByCover(cell) || rooted.contains(cell)) {
+      if (!original.pip || heldByCover(cell)) {
         continue;
       }
       final adjacent = size

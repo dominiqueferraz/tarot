@@ -505,13 +505,6 @@ void main() {
         expect(deal.won, isTrue, reason: puzzle.id);
       }
     }
-    final legacy = ElementDeal(catalog.puzzles.first);
-    legacy.board[0] = ElementTile.wand2;
-    legacy.board[1] = ElementTile.frozenWand;
-    final thaw = CascadeSounds(1)
-        .stroke(legacy, legacy.inspect([0])!, Duration.zero);
-    expect(thaw.first.detail?.sound, BoardSound.ice);
-    heard.add(thaw.first.detail!.sound);
     final archive = ElementDeal(catalog.puzzles[55]);
     final book = archive.board.indexWhere((tile) => tile.pip);
     archive.board[book] = ElementTile.popessRow;
@@ -531,10 +524,8 @@ void main() {
     ), Duration.zero);
     expect(blast?.sound, BoardSound.explosion);
     heard.add(blast!.sound);
-    final quarry = ElementDeal(
-      catalog.savedDealPuzzle(catalog.puzzles[30], 15),
-    );
-    final column = quarry.size.parseCell('C1');
+    final quarry = ElementDeal(catalog.puzzles[46]);
+    final column = quarry.size.parseCell('E3');
     quarry.board[column] = ElementTile.popessColumn;
     final hit = CascadeSounds(31)
         .stroke(quarry, quarry.inspect([column])!, Duration.zero);

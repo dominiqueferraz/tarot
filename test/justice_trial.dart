@@ -59,8 +59,7 @@ class Trial extends ElementDeal {
     return best;
   }
 
-  bool eligible(int c) =>
-      board[c].pip && !rooted.contains(c) && !ink.contains(c);
+  bool eligible(int c) => board[c].pip && !ink.contains(c);
   bool openRoute() {
     final start = animalCell!;
     final home = homeCell!;

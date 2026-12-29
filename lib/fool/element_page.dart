@@ -73,9 +73,6 @@ String elementName(
   if (tile.stamped) {
     return s.labelWithDetail(s.elementStamped, elementName(s, tile.cardSuit!));
   }
-  if (tile.frozen) {
-    return s.labelWithDetail(s.archiveIce, elementName(s, tile.cardSuit!));
-  }
   if (tile.cardSuit case final suit?) {
     return rankedPieceName(s, Suit.read(suit.symbol), tile.rank);
   }
@@ -122,8 +119,6 @@ String elementName(
     ElementTile.phosphorusViolet => s.phosphorusViolet,
     ElementTile.phosphorusBlack => s.phosphorusBlack,
     ElementTile.chariot => s.chariotCard,
-    ElementTile.nine => s.chariotNine,
-    ElementTile.ten => s.justiceTen,
     ElementTile.silver => s.loversSilver,
     ElementTile.lovers => s.riderLoversCard,
     ElementTile.tin => s.foundryTin,
@@ -152,13 +147,6 @@ String elementGoalName(AppLocalizations s, ElementTile tile) {
   if (tile.isPhosphorus) return s.hermitPhosphorus;
   if (tile.isSulfur) return s.elementSulfur;
   return switch (tile) {
-    ElementTile.two => s.helpTwoTitle,
-    ElementTile.three => s.helpThreeTitle,
-    ElementTile.four => s.helpFourTitle,
-    ElementTile.five => s.archiveFive,
-    ElementTile.six => s.orchardSix,
-    ElementTile.seven => s.foundrySeven,
-    ElementTile.eight => s.loversEight,
     ElementTile.copperOre => s.orchardCopper,
     _ => elementName(s, tile),
   };
@@ -1792,8 +1780,6 @@ class _ElementPageState extends State<ElementPage>
     _ when deal.board[action.path.last].stamped => s.elementStampedHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.archive051 =>
       deal.moves == 0 ? s.archiveMercuryHint : s.archiveMercuryTrace,
-    _ when widget.puzzle.id == '169' =>
-      deal.moves == 0 ? s.archiveIceRule : s.archiveIceCorner,
     ElementMove.make when widget.puzzle.id == '043' => s.makeFiveHint,
     ElementMove.tap when widget.puzzle.id == '043' => s.fireFiveHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.orchard076 =>
@@ -1801,11 +1787,7 @@ class _ElementPageState extends State<ElementPage>
     _ when deal.puzzle.id == '092' && deal.level.vines.isNotEmpty =>
       deal.moves == 0 ? s.orchardVineHint : s.orchardVineOpen,
     _ when widget.puzzle.id == '092' =>
-      deal.level.roots.isNotEmpty
-          ? s.orchardRootHint
-          : deal.moves == 0
-          ? s.orchardFenceHint
-          : s.orchardFenceOpen,
+      deal.moves == 0 ? s.orchardFenceHint : s.orchardFenceOpen,
     ElementMove.make when widget.puzzle.id == '067' => s.makeSixHint,
     ElementMove.tap when widget.puzzle.id == '067' => s.fireSixHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.foundry121 => s.foundryTinHint,
@@ -2792,7 +2774,6 @@ class _ElementPageState extends State<ElementPage>
           : card;
     }
 
-    final roots = currentRefill?.rooted ?? deal.rooted;
     final presses = currentRefill?.presses ?? deal.presses;
     ElementTile? growthAt(int i) =>
         held?.resolutions.firstOrNull?.absorbed[i] == ElementTile.nugget
@@ -2851,12 +2832,6 @@ class _ElementPageState extends State<ElementPage>
             : words.home;
       }
       if (i == deal.animalCell) return deal.animal!.words(s).name;
-      if (roots.contains(i)) {
-        return s.labelWithDetail(
-          s.orchardRoot,
-          elementName(s, tiles[i], tradition),
-        );
-      }
       if (growthAt(i) case final promoted?) {
         if (promoted == ElementTile.nugget) {
           return s.labelWithDetail(
@@ -3343,11 +3318,9 @@ class _ElementPageState extends State<ElementPage>
                           : tiles[i].isIron
                           ? behindCover(i, _ironCell(i, tiles))
                           : CustomPaint(
-                              foregroundPainter: _OrchardFastening.forCell(
-                                i,
-                                roots,
-                                presses,
-                              ),
+                              foregroundPainter: presses.contains(i)
+                                  ? const _PressJaws()
+                                  : null,
                               child: _PieceInset(
                                 pitch: pitch,
                                 underScroll: scrolls.contains(i),

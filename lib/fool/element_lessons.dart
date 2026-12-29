@@ -37,12 +37,6 @@ void showElementHelp(
         s.helpDiamondsTitle,
         '${s.elementDiamond} ${s.elementStrokeDirection}',
       ),
-    if (revealed.contains(HelpMechanic.elementRankGoals))
-      (
-        HelpMechanic.elementRankGoals,
-        s.elementRankGoals,
-        s.elementRankGoalRule,
-      ),
     if (revealed.contains(HelpMechanic.elementSalt))
       (HelpMechanic.elementSalt, s.elementSalt, s.elementSaltRule),
     if (revealed.contains(HelpMechanic.elementSaltShapes))
@@ -75,14 +69,6 @@ void showElementHelp(
       (HelpMechanic.elementMercury, s.archiveMercury, s.archiveMercuryRule),
     if (revealed.contains(HelpMechanic.elementShield))
       (HelpMechanic.elementShield, s.shield, s.shieldRule),
-    if (revealed.contains(HelpMechanic.elementIce))
-      (
-        HelpMechanic.elementIce,
-        s.archiveIce,
-        revealed.contains(HelpMechanic.elementPopess)
-            ? '${s.archiveIceRule} ${s.archiveIceBook}'
-            : s.archiveIceRule,
-      ),
     if (revealed.contains(HelpMechanic.elementShutter))
       (HelpMechanic.elementShutter, s.boardShutter, s.shutterRule),
     if (revealed.contains(HelpMechanic.elementFive))
@@ -257,7 +243,6 @@ void showElementHelp(
               if (topic == HelpMechanic.arcanaReserve) Text(s.reserveDrawRule),
               if (topic == HelpMechanic.elementMagician)
                 Text(s.elementWildcardRule),
-              if (topic == HelpMechanic.elementIce) Text(s.archiveIceLimits),
               if (topic == HelpMechanic.elementRevolution &&
                   revealed.contains(HelpMechanic.elementShield) &&
                   revealed.contains(HelpMechanic.elementMirror) &&

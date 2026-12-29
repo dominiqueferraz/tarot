@@ -60,7 +60,6 @@ class SulfurStages extends StatelessWidget {
 
 String elementGoalHint(AppLocalizations s, ElementTile tile) {
   if (tile.pip) return s.goalSuitHint(elementGoalName(s, tile));
-  if (tile.numbered) return s.goalRankHint;
   return switch (tile.base) {
     ElementTile.salt => s.goalSaltHint,
     ElementTile.sulfur => s.goalSulfurHint,
@@ -441,9 +440,7 @@ class ElementGoals extends BoardGoals {
     final rule = elementGoalHint(s, tile);
     final goal = Semantics(
       hint: rule,
-      label: tile.numbered
-          ? s.elementRankGoalRemaining(name, remaining)
-          : s.elementGoalRemaining(name, remaining),
+      label: s.elementGoalRemaining(name, remaining),
       excludeSemantics: true,
       child: Transform.translate(
         offset: Offset(0, preview ? 0 : 1.5),

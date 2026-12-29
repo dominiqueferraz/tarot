@@ -16,7 +16,7 @@ void main() {
     final size = puzzles[125].size;
     for (final entry in layout.entries) {
       final i = size.parseCell(entry.key);
-      rows[size.rowOf(i)][size.columnOf(i)] = entry.value;
+      rows[size.rowOf(i)][size.columnOf(i)] = entry.value[0];
     }
     data.remove('savedDealOverrides');
     data['diamondFrom'] = '131';
@@ -25,8 +25,13 @@ void main() {
         'id': '131',
         'scene': 'foundry131',
         'textKey': 'foundry131',
+        'openingValues': {
+          for (final e in layout.entries)
+            if (e.value.length == 2 && int.tryParse(e.value[1]) != null)
+              e.key: int.parse(e.value[1]),
+        },
         'board': [for (final row in rows) row.join()],
-        'goals': {'2': 10, '3': 10, 't': 12, 'r': 10},
+        'goals': {'t': 12, 'r': 10},
         'maxRank': maxRank,
         'saltEvery': rows.any((r) => r.contains('e')) ? 98 : 0,
         'foolArrival': 0,
@@ -97,7 +102,6 @@ void main() {
       expect(l.guide.isNotEmpty, i == 122 || i == 135 || i == 129);
       expect(l.maxRank, anyOf(0, 8));
     }
-    expect(puzzles[126].elements.goals.containsKey(ElementTile.seven), isFalse);
     expect(puzzles[126].elements.maxRank, greaterThanOrEqualTo(7));
     expect(catalog.unlockedIndex('cleared:120'), 120);
   });
@@ -124,14 +128,14 @@ void main() {
 
   test('Tin turns corners through more Tin and arms cards once', () {
     final d = board({
-      'D4': '2',
+      'D4': 'W2',
       'D3': 't',
       'B3': 't',
       'B6': 't',
       'G3': 'i',
       'D7': 'l',
       'D1': 'r',
-      'F3': '3',
+      'F3': 'W3',
     });
     final at = d.size.parseCell;
     final path = [at('D4')];
@@ -169,7 +173,7 @@ void main() {
   test(
     'Seven combines Three and Four and leaves the second diagonal alone',
     () {
-      final d = board({'D4': '7'});
+      final d = board({'D4': 'W7'});
       final at = d.size.parseCell;
       expect(
         d.inspect([at('D4')])!.resolutions.first.footprint,
@@ -188,7 +192,7 @@ void main() {
         }
       }
       for (final cap in [6, 7]) {
-        final grow = board({'C4': 'E', 'D4': '6'}, maxRank: cap);
+        final grow = board({'C4': 'E', 'D4': 'W6'}, maxRank: cap);
         expect(grow.inspect([at('C4')])!.cells.contains(at('D4')), cap == 7);
       }
     },
@@ -199,8 +203,8 @@ void main() {
     () {
       final d = board({
         'C4': 'V',
-        'D4': '2',
-        'E4': '3',
+        'D4': 'W2',
+        'E4': 'W3',
         'D5': 'I',
         'D2': 't',
         'G3': 'r',
@@ -217,8 +221,6 @@ void main() {
       expect(waves[2].origin, isNotNull);
       expect(d.play(path), isTrue);
       expect(d.moves, 1);
-      expect(d.progress[ElementTile.two], 1);
-      expect(d.progress[ElementTile.three], 1);
       expect(d.board, isNot(contains(ElementTile.pope)));
     },
   );
@@ -236,11 +238,10 @@ void main() {
     expect(d.play(path), isTrue);
     expect(d.board[at('C4')], ElementTile.wand);
     expect(d.board[at('E4')], ElementTile.pope);
-    expect(d.progress[ElementTile.two], 1);
   });
 
   test('a repeat gathers the metals that line up after the fall', () {
-    final d = board({'D4': '2', 'C4': 'V', 'C3': 't', 'A4': 'l', 'A3': 'r'});
+    final d = board({'D4': 'W2', 'C4': 'V', 'C3': 't', 'A4': 'l', 'A3': 'r'});
     final at = d.size.parseCell;
     final waves = d.inspect([at('D4')])!.resolutions;
     expect(waves.first.targets, isNot(contains(at('A4'))));

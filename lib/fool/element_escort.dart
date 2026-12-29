@@ -103,7 +103,6 @@ extension ElementEscort on ElementDeal {
         if (steps < 4 ||
             !board[cell].pip ||
             stains.contains(cell) ||
-            rooted.contains(cell) ||
             covered(cell)) {
           continue;
         }
@@ -152,7 +151,6 @@ extension ElementEscort on ElementDeal {
             !board[cell].pip ||
             trace.path.contains(cell) ||
             distance(trace.path.last, home) >= steps ||
-            rooted.contains(cell) ||
             _canReturnFrom(cell)) {
           continue;
         }
@@ -175,7 +173,6 @@ extension ElementEscort on ElementDeal {
     final from = animalCell!;
     for (final cell in size.neighbours(from)) {
       if (!board[cell].pip ||
-          rooted.contains(cell) ||
           covered(cell) ||
           enclosedByFence(cell) ||
           distance(cell, target) >= distance(from, target)) {

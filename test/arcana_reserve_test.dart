@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
@@ -48,9 +49,15 @@ void main() {
   final mooring = catalog.puzzles.firstWhere(
     (p) => p.id == ArcanaReserve.debut,
   );
-  final slackWater = catalog.savedDealPuzzle(
-    catalog.puzzles.firstWhere((p) => p.id == '022'),
-    80,
+  final slackWater = PuzzleDefinition.fromSavedBoard(
+    {
+      ...jsonDecode(
+        File(PuzzleCatalog.assetPath).readAsStringSync(),
+      )['savedDealOverrides']['80']['022'],
+      'goals': <String, dynamic>{'a': 9},
+    },
+    allowsDiamonds: true,
+    companions: false,
   );
   ElementStroke strongCascade() {
     final deal = ElementDeal(slackWater);

@@ -72,7 +72,6 @@ void main() {
       );
       expect(first.board[at('G3')], ElementTile.sulfur);
       final nine = chapter.firstWhere((p) => p.id == '149').elements;
-      expect(nine.goals.containsKey(ElementTile.nine), isFalse);
       expect(nine.opening.any((tile) => tile.rank == 9), isTrue);
     },
   );
@@ -87,7 +86,6 @@ void main() {
     expect(reverse.inspect(back)!.firstImpact, move.firstImpact);
     expect(deal.board[move.attractedCard].rank, 5);
     expect(deal.play(move.path), isTrue);
-    expect(deal.progress[ElementTile.five], isNull);
     expect(reverse.play(back), isTrue);
     expect(deal.moves, 1);
     expect(reverse.moves, deal.moves);

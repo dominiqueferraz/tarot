@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tarot_squared/fool/active_deal.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
@@ -74,43 +73,6 @@ void main() {
     expect(a.freeMoves, 1);
     expect(a.combinations, 1);
     expect(replay(8, 3863995058, route).board, a.board);
-  });
-
-  test('version 72 keeps the old opening until restart', () {
-    final puzzle = catalog.puzzles[94];
-    final path = 'B2 E2 E5 B5 B2'
-        .split(' ')
-        .map(catalog.savedDealPuzzle(puzzle, 72).size.parseCell)
-        .toList();
-    final active = ActiveDeal.restore(
-      jsonEncode([
-        15,
-        '095',
-        [
-          [path, false, false],
-        ],
-        3863995058,
-        72,
-        0,
-        0,
-        0,
-        0,
-        0,
-        'standard',
-        0,
-        0,
-        0,
-        false,
-      ]),
-      catalog,
-      94,
-      null,
-    )!;
-    expect(active.elements.combinations, 0);
-    active.restart();
-    expect(active.elements.level, same(puzzle.elements));
-    expect(active.elements.play(active.elements.lesson!), isTrue);
-    expect(active.elements.moves, 1);
   });
 
   test('only current move limits define star thresholds', () {

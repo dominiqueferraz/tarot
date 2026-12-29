@@ -9,7 +9,6 @@ extension OrchardVine on ElementDeal {
           return !covered(i) &&
               !occupied(i) &&
               !masked.contains(i) &&
-              !rooted.contains(i) &&
               !presses.contains(i) &&
               !stains.contains(i) &&
               tile.canHoldVine &&

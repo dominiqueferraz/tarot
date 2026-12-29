@@ -10,6 +10,7 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
+import 'saved_board_support.dart';
 import '../bin/playthrough_analysis.dart' as analysis;
 
 PuzzleCatalog _catalog(
@@ -259,7 +260,7 @@ void main() {
         _catalog(
           ['CCWOO', 'WCSCO', 'CCOOW', 'SW@OO', 'CCSOW'],
           ranks: {'B4': 2, 'C2': 2},
-          goals: {'@': 1, '2': 2, 'W': 40},
+          goals: {'@': 1, 'W': 40},
         ).puzzles.single,
       );
       final shot = d.inspect([16])!;
@@ -268,7 +269,6 @@ void main() {
       expect(shot.resolutions.last.origin, 17);
       expect(d.play(shot.path), isTrue);
       expect(d.progress[ElementTile.antimony], 1);
-      expect(d.progress[ElementTile.two], 2);
       expect(d.moves, 1);
     },
   );
@@ -500,32 +500,28 @@ void main() {
     expect(d.facing, {9: 1, 26: 3});
   });
 
-  test(
-    'a counterclockwise turn moves the animal, home, blanks, walls and roots',
-    () {
-      final d = ElementDeal(
-        _catalog([
-          '&CWO.CW',
-          'WC#2COCW',
-          'C=_OWWW',
-          'SWCOCOO',
-          'CCSOWWW',
-          'WCWACCW',
-        ], squirrel: true).puzzles.single,
-      );
-      expect(d.play([0, 0, 0]), isTrue);
-      final at = d.size.parseCell;
-      expect(d.animalCell, at('D6'));
-      expect(d.homeCell, at('D2'));
-      expect(d.masked, {at('A3')});
-      expect(d.wallStrengthAt(at('B5')), 2);
-      expect(d.presses, {at('C6')});
-      expect(d.rooted, {at('F4')});
-      expect(d.board[at('C5')], ElementTile.blank);
-      expect(d.board[at('A7')], ElementTile.cup);
-      expect(d.outlines.expand((o) => o.path), isNot(contains(at('A3'))));
-    },
-  );
+  test('a counterclockwise turn moves the animal, home, blanks and walls', () {
+    final d = ElementDeal(
+      _catalog([
+        '&CWO.CW',
+        'WC#2COCW',
+        'C=_OWWW',
+        'SWCOCOO',
+        'CCSOWWW',
+        'WCWWCCW',
+      ], squirrel: true).puzzles.single,
+    );
+    expect(d.play([0, 0, 0]), isTrue);
+    final at = d.size.parseCell;
+    expect(d.animalCell, at('D6'));
+    expect(d.homeCell, at('D2'));
+    expect(d.masked, {at('A3')});
+    expect(d.wallStrengthAt(at('B5')), 2);
+    expect(d.presses, {at('C6')});
+    expect(d.board[at('C5')], ElementTile.blank);
+    expect(d.board[at('A7')], ElementTile.cup);
+    expect(d.outlines.expand((o) => o.path), isNot(contains(at('A3'))));
+  });
 
   test('a turned ingot exits at the screen bottom', () {
     final d = ElementDeal(
@@ -594,6 +590,26 @@ void main() {
     },
   );
 
+  test('an unsupported historical board leaves the log readable', () {
+    final catalog = PuzzleCatalog.parse(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    );
+    final result = analysis.replay(
+      {
+        'build': {'catalogSha256': 'test'},
+        'initial': {'moves': 0},
+        'level': <String, dynamic>{
+          'id': '022',
+          'boardVersion': 80,
+          'refillPace': 'standard',
+        },
+      },
+      catalog,
+      'test',
+    );
+    expect(result['status'], 'missingRules');
+  });
+
   test('reserve turns preserve refill lanes on earlier and saved hatch layouts', () async {
     final catalog = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
@@ -603,7 +619,8 @@ void main() {
       if (puzzle.scene.isWheel || puzzle.elements.triangles.isEmpty) continue;
       for (final version in [null, 31, 54]) {
         if (version != null &&
-            identical(catalog.savedDealPuzzle(puzzle, version), puzzle)) {
+            (!supportsBoard(catalog, puzzle, version) ||
+                identical(catalog.savedDealPuzzle(puzzle, version), puzzle))) {
           continue;
         }
         for (final count in [2, 3]) {

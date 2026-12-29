@@ -265,8 +265,6 @@ void main() {
     for (final tile in ElementTile.values) {
       if (tile.pip ||
           tile.numbered ||
-          tile.frozen ||
-          tile.rooted ||
           tile.isIron ||
           tile == ElementTile.nugget ||
           tile.isCopper ||
@@ -295,9 +293,7 @@ void main() {
           .where((r) => int.parse(r[1]) <= puzzles.length)
           .map((row) => int.parse(row.first)),
       unorderedEquals(
-        ElementTile.values
-            .where((t) => t.numbered && t.cardSuit == null)
-            .map((t) => t.rank),
+        ElementTile.values.where((t) => t.numbered).map((t) => t.rank).toSet(),
       ),
     );
     for (final row in registry) {
@@ -640,7 +636,7 @@ void main() {
     final used = <String>{};
     for (final p in puzzles) {
       final level = p.elements;
-      if (level.goals.keys.any((g) => g.numbered) || level.hasCompanion) {
+      if (level.hasCompanion) {
         continue;
       }
       if (!level.opening.any((t) => t.blankCard && t != ElementTile.blank)) {

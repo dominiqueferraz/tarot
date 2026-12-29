@@ -180,14 +180,14 @@ void main() {
         lessThanOrEqualTo(5),
       );
       audio.playEffect(
-        const BoardNote(BoardSound.ice, layer: SoundLayer.detail),
+        const BoardNote(BoardSound.root, layer: SoundLayer.detail),
       );
       audio.playEffect(
         const BoardNote(BoardSound.turn, layer: SoundLayer.motion),
       );
       audio.setLevels((music: 60, effects: 40));
       await until(() => chime.handles.isEmpty);
-      expect(source('ice')!.handles, isEmpty);
+      expect(source('root')!.handles, isEmpty);
       expect(source('turn')!.handles, isEmpty);
       await until(
         () =>

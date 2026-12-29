@@ -88,7 +88,7 @@ void main() {
   test(
     'Purification hits exposed elements and keeps the ordinary suit clear',
     () {
-      final deal = fixture(['I#2j.B', 'SSCWS', 'SCICS', 'SSCWS', 'JaCSW']);
+      final deal = fixture(['I#2_.C', 'SSCWS', 'SCICS', 'SSCWS', 'JaCSW']);
       final at = deal.size.parseCell;
       final path = 'C2 D3 C4 B3 C2'.split(' ').map(at).toList();
       final move = deal.inspect(path)!;
@@ -102,8 +102,6 @@ void main() {
       expect(deal.board[at('A1')], ElementTile.iron);
       expect(deal.board[at('C3')], ElementTile.iron);
       expect(deal.board[at('A5')], ElementTile.warpedIron);
-      expect(deal.board.where((tile) => tile.frozen), isNotEmpty);
-      expect(deal.rooted, isEmpty);
       expect(deal.board[at('D1')], ElementTile.water);
       expect(deal.board[at('B5')].grain, isFalse);
       expect(move.resolutions.first.disappearing, contains(at('C5')));

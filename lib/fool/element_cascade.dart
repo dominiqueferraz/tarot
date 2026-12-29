@@ -193,7 +193,6 @@ extension ElementCascade on ElementDeal {
   bool _canHit(ElementTile tile) =>
       _elementTarget(tile) ||
       tile.numbered ||
-      tile.frozen ||
       tile.pip ||
       tile == ElementTile.bell ||
       tile == ElementTile.stone ||
@@ -307,7 +306,6 @@ extension ElementCascade on ElementDeal {
     board: List.of(board),
     falls: Map.of(falls),
     wallStrength: Map.of(_wallStrength),
-    rooted: Set.of(rooted),
     fences: Set.of(fences),
     vines: Set.of(vines),
     stains: Set.of(stains),
@@ -339,7 +337,6 @@ extension ElementCascade on ElementDeal {
                   !hits.contains(i) &&
                   !changes.containsKey(i) &&
                   !occupied(i) &&
-                  !rooted.contains(i) &&
                   !covered(i))
                 i,
           ]..sort((a, b) {
@@ -503,7 +500,6 @@ extension ElementCascade on ElementDeal {
               (tile.traceableElement ||
                   tile.isIron ||
                   tile.numbered ||
-                  tile.frozen ||
                   tile.pip ||
                   tile == ElementTile.silver ||
                   tile == ElementTile.tin ||
@@ -556,8 +552,7 @@ extension ElementCascade on ElementDeal {
               ? active.wallStrengthAt(cell) <= damage
               : active.board[cell].grain && _burnsThroughSalt(kind) ||
                     active.board[cell].hits <=
-                            (isShape ? ironSparks[cell] ?? 1 : 1) &&
-                        !active.board[cell].frozen);
+                        (isShape ? ironSparks[cell] ?? 1 : 1));
       bool hit(int i) =>
           targets.contains(i) ||
           absorbed.containsKey(i) ||
@@ -847,9 +842,6 @@ extension ElementCascade on ElementDeal {
     fences
       ..clear()
       ..addAll(other.fences);
-    rooted
-      ..clear()
-      ..addAll(other.rooted);
     presses
       ..clear()
       ..addAll(other.presses);

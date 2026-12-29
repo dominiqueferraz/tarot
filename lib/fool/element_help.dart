@@ -8,7 +8,6 @@ class _HelpMove {
       ink = InkPool(deal.size, deal.stains),
       beforeVines = Set.of(deal.vines),
       beforeFences = Set.of(deal.fences),
-      beforeRoots = Set.of(deal.rooted),
       beforePresses = Set.of(deal.presses),
       wildcardShapes = {
         for (final cell in stroke.path)
@@ -27,7 +26,6 @@ class _HelpMove {
     afterVines = Set.of(deal.vines);
     afterInk = InkPool(deal.size, deal.stains);
     afterFences = Set.of(deal.fences);
-    afterRoots = Set.of(deal.rooted);
     afterPresses = Set.of(deal.presses);
     afterStrength = {
       for (final cell in deal.level.stones.keys)
@@ -49,8 +47,8 @@ class _HelpMove {
   late final Set<int> afterVines;
   final Set<Fence> beforeFences;
   late final Set<Fence> afterFences;
-  final Set<int> beforeRoots, beforePresses;
-  late final Set<int> afterRoots, afterPresses;
+  final Set<int> beforePresses;
+  late final Set<int> afterPresses;
   final Map<int, ElementTile> wildcardShapes;
   late final List<ElementTile> after;
   late final Map<int, int> falls, afterStrength;
@@ -116,15 +114,6 @@ class _HelpMove {
           if (deal.board[route.last] == ElementTile.bell)
             HelpMechanic.elementBell,
           if (action.cascades) HelpMechanic.elementCascade,
-          if (action.resolutions.any((resolution) {
-            final origin = resolution.origin;
-            if (origin == null) return false;
-            final rank =
-                (resolution.refillBefore?.board ?? deal.board)[origin].rank;
-            return rank > 0 &&
-                deal.level.goals.keys.any((goal) => goal.rank == rank);
-          }))
-            HelpMechanic.elementRankGoals,
           if (action.kind == ElementMove.diamond) HelpMechanic.elementDiamond,
           if (action.kind == ElementMove.trace &&
               tile.grain &&
@@ -185,7 +174,6 @@ class _HelpMove {
             HelpMechanic.elementMercury,
           if (action.cells.any((i) => deal.board[i] == ElementTile.shield))
             HelpMechanic.elementShield,
-          if (deal.board[route.last].frozen) HelpMechanic.elementIce,
           if (action.kind == ElementMove.sweep) HelpMechanic.elementPopess,
           if (action.kind == ElementMove.crackFire) HelpMechanic.elementCracked,
           if (action.kind == ElementMove.transmute)
@@ -418,7 +406,6 @@ class _ElementDemo extends StatelessWidget {
     final board = landed ? move.after : refill?.board ?? move.before;
     final marks = landed ? move.afterMarks : move.beforeMarks;
     final vines = landed ? move.afterVines : refill?.vines ?? move.beforeVines;
-    final roots = landed ? move.afterRoots : refill?.rooted ?? move.beforeRoots;
     final presses = landed
         ? move.afterPresses
         : refill?.presses ?? move.beforePresses;
@@ -610,12 +597,9 @@ class _ElementDemo extends StatelessWidget {
                                           grid,
                                         )
                                       : CustomPaint(
-                                          foregroundPainter:
-                                              _OrchardFastening.forCell(
-                                                i,
-                                                roots,
-                                                presses,
-                                              ),
+                                          foregroundPainter: presses.contains(i)
+                                              ? const _PressJaws()
+                                              : null,
                                           child: _PieceInset(
                                             pitch: pitch,
                                             canal: false,

@@ -29,10 +29,6 @@ def summary(rows):
         if r["firstGoal"]:
             goals.add(r["firstGoal"])
     return dict(
-        rank_unfinished=mean(bool(r["missingRanks"]) for r in rows),
-        chain_and_rank_unfinished=mean(
-            r["big"] > 0 and bool(r["missingRanks"]) for r in rows
-        ),
         clear=mean(r["stars"] > 0 for r in rows),
         combo=mean(r["combos"] > 0 for r in rows),
         three_waves=mean(r["big"] > 0 for r in rows),
@@ -40,7 +36,6 @@ def summary(rows):
         other_units_per_level=sum(r["otherUnits"] for r in rows) / len(rows),
         productive_combos_per_level=sum(r["productive"] for r in rows) / len(rows),
         other_turns_per_level=(free - combos) / len(rows),
-        built_requested_rank=mean(r["builtRequestedRank"] for r in rows),
         productive_combo=mean(r["productive"] > 0 for r in rows),
         combos_per_level=combos / len(rows),
         combos_per_turn=combos / free if free else 0,
@@ -78,7 +73,7 @@ def windows(source):
                 r[key] = counts(r[key])
             for key in ("free", "combos", "stars", "big", "productive", "first",
                         "peak", "longestDry", "multi", "choices", "stalled",
-                        "moves", "limit", "comboUnits", "otherUnits", "builtRequestedRank"):
+                        "moves", "limit", "comboUnits", "otherUnits"):
                 r[key] = int(r[key])
         for width in (1, 5, 10, 20):
             for start in range(end + 1 - width):

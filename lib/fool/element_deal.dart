@@ -43,7 +43,6 @@ typedef ElementRefill = ({
   List<ElementTile> board,
   Map<int, int> falls,
   Map<int, int> wallStrength,
-  Set<int> rooted,
   Set<Fence> fences,
   Set<int> vines,
   Set<int> stains,
@@ -245,7 +244,6 @@ class ElementDeal {
        board = [...puzzle.elements.opening],
        fences = Set.of(puzzle.elements.fences),
        vines = Set.of(puzzle.elements.vines),
-       rooted = Set.of(puzzle.elements.roots),
        presses = Set.of(puzzle.elements.presses),
        _wallStrength = Map.of(puzzle.elements.stones),
        _seed =
@@ -397,7 +395,7 @@ class ElementDeal {
       level.canals.any((route) => route[0] == cell || route[1] == cell);
   final gilded = <int>{};
   final Set<int> vines;
-  final Set<int> rooted, presses;
+  final Set<int> presses;
   final progress = <ElementTile, int>{};
   int moves = 0, arrivals = 0;
   bool practiceFoolArrived = false;
@@ -514,7 +512,6 @@ class ElementDeal {
                     !vines.contains(i) &&
                     !stains.contains(i) &&
                     board[i].pip &&
-                    !rooted.contains(i) &&
                     !result.containsValue(i),
               ),
       };
@@ -542,7 +539,6 @@ class ElementDeal {
       if (!cleaned &&
           target != null &&
           board[target].pip &&
-          !rooted.contains(target) &&
           pool.any(next.contains)) {
         next.add(target);
       }
@@ -662,8 +658,7 @@ class ElementDeal {
       cell >= 0 &&
       cell < board.length &&
       board[cell].pip &&
-      !covered(cell) &&
-      !rooted.contains(cell);
+      !covered(cell);
   int get freeMoves => math.max(0, moves - puzzle.compulsoryMoves);
   final _score = DealScore();
   int get points => _score.total(stars: stars, movesLeft: remaining);
@@ -981,13 +976,11 @@ class ElementDeal {
     }
     yield* _wallStrength.keys;
     if (hasBell) yield level.bellCell;
-    yield* rooted;
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
-      if (tile.frozen ||
-          (legacyInteractions
-              ? tile.grain || tile.isPhosphorus || tile.isIron
-              : _elementTarget(tile))) {
+      if (legacyInteractions
+          ? tile.grain || tile.isPhosphorus || tile.isIron
+          : _elementTarget(tile)) {
         yield i;
       }
     }
@@ -1155,7 +1148,7 @@ class ElementDeal {
     final pips = <int>[], spare = <int>[];
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
-      if (covered(i) || rooted.contains(i) || presses.contains(i)) {
+      if (covered(i) || presses.contains(i)) {
         continue;
       }
       if (tile.pip) {
@@ -1258,7 +1251,6 @@ class ElementDeal {
           !board[i].isIron &&
           !board[i].directional &&
           board[i] != ElementTile.lead &&
-          !rooted.contains(i) &&
           !heldByCover(i) &&
           !enclosedByFence(i) &&
           !presses.contains(i))
@@ -1413,7 +1405,6 @@ class ElementDeal {
   Iterable<int> get solitudeTargets sync* {
     for (final (i, tile) in board.indexed) {
       if (tile.pip &&
-          !rooted.contains(i) &&
           !covered(i) &&
           !size.neighbours(i).any((j) => board[j] == tile)) {
         yield i;
@@ -1468,10 +1459,7 @@ class ElementDeal {
     if (tile == ElementTile.justice && path.length == 1) {
       final upgrades = {
         for (final (i, card) in board.indexed)
-          if (card.numbered &&
-              card.rank < level.maxRank &&
-              !covered(i) &&
-              !rooted.contains(i))
+          if (card.numbered && card.rank < level.maxRank && !covered(i))
             i: card.grown!,
       };
       return upgrades.isEmpty
@@ -1529,7 +1517,6 @@ class ElementDeal {
         final targets = {
           for (final cell in size.neighbours(start))
             if (!covered(cell) &&
-                !rooted.contains(cell) &&
                 board[cell].rank < math.max(6, level.maxRank) &&
                 board[cell].grown != null)
               cell,
@@ -1613,10 +1600,7 @@ class ElementDeal {
     for (var i = 1; i < path.length; i++) {
       if ((i < pipCount &&
               !_extends(path, path[i]) &&
-              !_endsAtMirror(path, i) &&
-              !(i == path.length - 1 &&
-                  board[path[i]].frozen &&
-                  board[path[i]].cardSuit == tile)) ||
+              !_endsAtMirror(path, i)) ||
           !size.neighbours(path[i - 1]).contains(path[i])) {
         return null;
       }
@@ -1784,7 +1768,6 @@ class ElementDeal {
   Iterable<int> cardDestinations(List<int> pips) sync* {
     if (pips.length < 2 ||
         !board[pips.first].pip ||
-        board[pips.last].frozen ||
         board[pips.last] == ElementTile.mirror ||
         pips.length > level.maxRank) {
       return;
@@ -1937,9 +1920,8 @@ class ElementDeal {
     for (final i in size.neighbours(path.last)) {
       if (covered(i) || fenced(path.last, i)) continue;
       if ((legacyAdjacency || board[path.first].pip) &&
-              path.length >= 2 &&
-              board[i] == ElementTile.mirror ||
-          board[i].frozen && board[i].cardSuit == board[path.first]) {
+          path.length >= 2 &&
+          board[i] == ElementTile.mirror) {
         yield _trace([...path, i]);
         continue;
       }
@@ -1973,8 +1955,7 @@ class ElementDeal {
       ? ElementLevel.stagedSupplyLimit - _elementSupply[element]!
       : board.length;
   late final _ranksInRefill = [
-    for (var rank = 2; rank <= level.maxRank; rank++)
-      if (!level.goals.keys.any((goal) => goal.rank == rank)) rank,
+    for (var rank = 2; rank <= level.maxRank; rank++) rank,
   ];
 
   late final _rankSupply = RankSupply(_ranksInRefill);
@@ -1986,8 +1967,6 @@ class ElementDeal {
       _paceGoalSupply(incoming, before);
 
   void supportNextMove(Set<int> incoming) => _supportNextMove(incoming);
-
-  void supportCardTrace(Set<int> incoming) => _supportCardTrace(incoming);
 
   ({double margin, int scoreless, int cooldown, double value}) get refillPace =>
       _standardRefillPace;
@@ -2220,11 +2199,6 @@ class ElementDeal {
             challenge != RefillPace.standard &&
             (blazing || _scorelessMoves == 0);
         if (!ahead && !reduce) supportNextMove(incoming);
-        if ((!ahead || !level.reduceSetup) &&
-            (!(skilled && reduce && (blazing || freeMoves.isEven)) ||
-                _openingSalt && _rankBehind)) {
-          supportCardTrace(incoming);
-        }
       }
     }
     void Function()? finishShapes;
@@ -2450,13 +2424,7 @@ class ElementDeal {
                   (cell) => _owed(board[cell].goalKey) > 0,
                 ) ||
             (!o.diamond || moves > legacyShapeMoves) &&
-                (scoringSuits.contains(suit) ||
-                    board.any(
-                      (tile) =>
-                          tile.numbered &&
-                          tile.cardSuit == suit &&
-                          _owed(tile.goalKey) > 0,
-                    ));
+                scoringSuits.contains(suit);
         if (advancesGoal) priority += 2;
         final preferDiamond = practiceDiamonds ? moves % 3 == 0 : allowDiamond;
         if (puzzle.allowsDiamonds && o.diamond == preferDiamond) priority++;
@@ -2523,10 +2491,6 @@ class ElementDeal {
     var suit = ElementTile.wand, score = 100;
     for (final o in candidates) {
       for (final t in ElementTile.values.take(4)) {
-        if (rooted.isNotEmpty &&
-            o.path.any((i) => rooted.contains(i) && board[i] != t)) {
-          continue;
-        }
         final n = cost(o, t);
         if (n < score) {
           score = n;
@@ -2546,7 +2510,6 @@ class ElementDeal {
       for (final j in size.neighbours(i)) {
         if (!fenced(i, j) &&
             !covered(j) &&
-            !rooted.contains(j) &&
             (board[j].pip || board[j] == ElementTile.blank)) {
           board[j] = board[i];
           return;
@@ -2576,7 +2539,6 @@ class ElementDeal {
                 board[j] != ElementTile.stone &&
                 !board[j].isIron &&
                 !board[j].directional &&
-                !rooted.contains(j) &&
                 !presses.contains(j),
           )
           .firstOrNull;
@@ -2584,7 +2546,6 @@ class ElementDeal {
           .where(
             (p) =>
                 p.$1 != i &&
-                !rooted.contains(p.$1) &&
                 !covered(p.$1) &&
                 !enclosedByFence(p.$1) &&
                 (preservePieces ? board[i].tracesWith(p.$2) : p.$2.pip),
@@ -2669,8 +2630,7 @@ class ElementDeal {
         : const <int, int>{};
     for (final cell in action._finalClear) {
       final t = (tail?.state.board ?? board)[cell];
-      if (t.frozen ||
-          t.isPhosphorus && t.hits > 1 ||
+      if (t.isPhosphorus && t.hits > 1 ||
           t.grain && t.hits > 1 && !_burnsThroughSalt(action.kind) ||
           t.isIron && t.hits > (ironSparks[cell] ?? 1)) {
         continue;

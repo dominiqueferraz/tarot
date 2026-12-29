@@ -6,7 +6,6 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'adaptive_calibration.dart';
 import 'blind_calibration.dart';
 import 'blind_player.dart';
-import 'rank_opportunities.dart';
 import 'return_calibration.dart';
 
 void main() {
@@ -14,7 +13,6 @@ void main() {
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
   final puzzles = catalog.puzzles;
-  final legacy = puzzles.map((p) => catalog.savedDealPuzzle(p, 81));
   test('shorter breaks preserve existing extra support', () {
     for (final pair in {
       0: -2,
@@ -65,18 +63,13 @@ void main() {
     },
   );
   test('the first free move has standard assistance until there is evidence of struggle', () {
-    final puzzle = legacy.firstWhere(
-      (p) =>
-          p.elements.guide.isEmpty &&
-          p.elements.goals.keys.any((g) => g.numbered),
-    );
+    final puzzle = puzzles.firstWhere((p) => p.elements.guide.isEmpty);
     for (final base in [-2, 0, 2]) {
       final h = History(System.adaptive)..support = base;
       final d = ReturnDeal(puzzle, h, 0, ReturnWindow(180));
       final view = visible(d);
       d.prepare(view, [0]);
       expect(d.levelShift, 0);
-      expect(d.shortageThreshold, 2);
       expect(
         d.refillPace,
         TrialDeal(puzzle, History(System.adaptive), 0).refillPace,
@@ -85,11 +78,6 @@ void main() {
       d.dry = 1;
       d.prepare(view, [0]);
       expect(d.levelShift, 0);
-      final key = view.goals.keys.firstWhere((g) => g.numbered);
-      d.evidence[key] = RankEvidence()..missed = 1;
-      d.prepare(view, [0]);
-      expect(d.levelShift, 1);
-      expect(d.shortageThreshold, 1);
       expect(h.support, base);
       expect(visible(d).hint, isNull);
     }
@@ -154,21 +142,5 @@ void main() {
       expect(gap.support, plain.support);
       visit(puzzles[i], i, 11, player, old, 0);
     }
-  });
-  test('rank recovery can respond to a missed opportunity without a hint', () {
-    final puzzle = legacy.firstWhere(
-      (p) =>
-          p.elements.guide.isEmpty &&
-          p.elements.goals.keys.any((t) => t.numbered),
-    );
-    final h = History(System.adaptive)..support = -2;
-    final d = ReturnDeal(puzzle, h, 0, ReturnWindow(60))..dry = 1;
-    final key = d.level.goals.keys.firstWhere((g) => g.numbered);
-    d.evidence[key.visibleTile] = RankEvidence()..missed = 1;
-    d.prepare(visible(d), [0]);
-    expect(d.levelShift, 1);
-    expect(h.support, -2);
-    expect(visible(d).hint, isNull);
-    expect(d.board, puzzle.elements.opening);
   });
 }

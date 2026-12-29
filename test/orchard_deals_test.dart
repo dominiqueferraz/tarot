@@ -82,7 +82,6 @@ void main() {
     expect(d.shutters, contains(at('D4')));
     expect(d.openShutters, isEmpty);
     expect(d.progress[ElementTile.copperOre], isNull);
-    expect(d.progress[ElementTile.six], isNull);
   });
 
   test('growing a Five can exchange a near copper harvest for a distant Three chain', () {
@@ -144,7 +143,6 @@ void main() {
       expect(d.play([at('D4')]), isTrue);
       expect(d.wallStrengthAt(at('F4')), 2);
       expect(d.progress[ElementTile.stone], isNull);
-      expect(d.progress[ElementTile.four], isNull);
       expect(d.presses, isNot(contains(at('D4'))));
     },
   );

@@ -2,6 +2,36 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Board card retirement · version 106
+
+On December 29 the owner confirmed that the [retirement](../mechanics.md#campaign-goals) includes legacy implementation and tests. Reviewed on `codex/card-illustrations` at `b268759` with the card revisions.
+
+- [x] Check all 260 current deals and their companion overrides. No retired tiles or rank-only goals occur. Keep the live catalog, checkpoint version and refill sequences unchanged.
+- [x] Inspect the remaining faces together on Tarot Arcana Review. Verify all suited ranks, inset stamps and the edge-to-edge split. Check the goal tooltips in English, Portuguese and Spanish.
+- [x] Run Flutter analysis, the blind player and mechanic checks, the affected game and widget suites and the Python rotation tests. Check compatible replay and rejection of unsupported boards. Version 82 is the first archived set with all 260 boards readable.
+- [x] Check the promotion against local main at `b268759`. The separate animation audit remains outside this change. Its edits to `element_effects.dart` and `element_page.dart` merge cleanly in a preview. Its extra opening values belong to the retired rank-counter test in `magician_board_ui_test.dart`.
+- [ ] When integrating the animation audit, keep the retired test removed, retain both documentation entries in the checklist and mechanics reference, and rerun the affected checks together. Android gameplay and device audio checks remain outstanding on this revision.
+
+## Board card illustrations · version 100
+
+On December 29 the owner requested clearer illustrations for card types and ranks. The [board card presentation](../product-requirements.md#cards-on-the-board) on `codex/card-illustrations` keeps the Fine Ink suit assets and changes only the faces drawn in play, goals and guide diagrams.
+
+The owner found the repeated pips difficult to read and the border too sharp, then specified `Nsuit`. The owner then pointed out that the horizontal pieces had lost their card shape. The upright revision keeps the number and suit together across the middle of a portrait card. The owner then requested clear space around the required suit and matching frames for stamped and broken cards. The owner clarified that the break must still reach the borders.
+
+- [x] Check the revised split on 112 on Tarot Arcana Review and the Android phone. Verify dark ink at both side borders in the painter test and inspect the gold ornaments above and below. All 15 focused tests passed.
+- [x] Reconcile the card revisions with campaign 106 at `b268759`. See the retirement review above.
+
+**Earlier spacing checks**
+
+- [x] Check portrait proportions, cell clearance and the order, separation and alignment of the number and suit for all 36 ranked cards in a 42-point cell. Check all four stamps for clearance inside the seal and the cracked card for matching proportions. Flutter analysis and 20 focused tests passed.
+- [x] Check the upright faces in 017, 112, 124 and 244 on Tarot Arcana Review and the Android test phone. Inspect the split and stamped Coin together on 112, the stamped Wand on 124 and Tens on 244.
+
+**Earlier presentations**
+
+- [x] Open the horizontal design in 017, 112, 124 and 244 on Tarot Arcana Review and the Android test phone. Inspect the rank and suit side by side on 124 and the two-digit Tens on 244 on both devices.
+- [x] The wider run started before the final pip contrast adjustment. The 260-deal layout checks in six layouts and three languages and the Android-size replay passed. Of 212 tests, 211 passed together. The English award test could not load the Material ink sparkle shader. All three award language cases passed on a separate rerun.
+- [ ] Recheck the cards with the new chapter paintings on main at `0151463`. This review used `37e7b17` as its base. No rules, saves or deal data changed.
+
 ## Building numbered cards · version 106
 
 On December 29 the owner asked to reduce ready-made cards and separate what a level offers from how players clear it. This work on `codex/full-campaign-balance` keeps the version 105 plan and distinguishes three checks.

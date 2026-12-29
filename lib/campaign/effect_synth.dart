@@ -426,9 +426,6 @@ class _Sound {
           bell(.101, 193, .214, partial: 3.5);
           grains(.115, 6, .106, 610, length: .04);
         }
-      case BoardSound.ice:
-        tone(0, 974, .092, .69, end: 1500);
-        grains(.026, 10, .111, 2020, length: .052);
       case BoardSound.root:
         for (final at in [0.0, .046, .119]) {
           brush(at, .071, 135, 1420, 1.2, crest: .3);

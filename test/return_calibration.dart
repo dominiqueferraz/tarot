@@ -63,24 +63,12 @@ class ReturnDeal extends TrialDeal {
   @override
   int get persistentSupport => window.adjust(history.support, free);
   @override
-  int get shortageThreshold =>
-      window.active && (!window.standardReturn || levelShift > 0) ? 1 : 2;
-  @override
   void prepare(View view, List<int> path) {
     super.prepare(view, path);
     if (!window.active || view.hint != null) return;
     if (window.standardReturn && free == 0 && retry == 0) {
       levelShift = persistentSupport;
-      return;
     }
-    final building = path.length >= 3 && view.board[path.last].blankCard;
-    final missedRank = evidence.entries.any(
-      (e) =>
-          view.goals.containsKey(e.key) &&
-          e.value.missed > 0 &&
-          e.value.used == 0,
-    );
-    if (!building && dry >= 1 && missedRank) levelShift = max(1, levelShift);
   }
 }
 
@@ -93,13 +81,10 @@ typedef Visit = ({
   int stars,
   int attempts,
   bool cleared,
-  int missed,
-  int taken,
   int moves,
   int helpers,
   int assisted,
   int reduced,
-  int rankLoss,
 });
 Visit visit(
   PuzzleDefinition puzzle,
@@ -110,14 +95,7 @@ Visit visit(
   double rust, [
   ReturnWindow? window,
 ]) {
-  int stars = 0,
-      missed = 0,
-      taken = 0,
-      moves = 0,
-      helpers = 0,
-      assisted = 0,
-      reduced = 0,
-      rankLoss = 0;
+  int stars = 0, moves = 0, helpers = 0, assisted = 0, reduced = 0;
   for (var retry = 0; retry < 3; retry++) {
     player.beginDeal(
       seed * 100000 + index * 10 + retry,
@@ -132,7 +110,6 @@ Visit visit(
     if (retry == 0) {
       stars = d.stars;
       final left = remaining(d);
-      if (left.keys.any((g) => g.numbered)) rankLoss = 1;
       h.record(
         CampaignTarget.forPuzzle(puzzle).rate,
         stars,
@@ -141,8 +118,6 @@ Visit visit(
       );
       window?.finish(stars, quotaShortfall(d.level.goals, left));
     }
-    missed += d.missed;
-    taken += d.taken;
     moves += d.free;
     helpers += d.assisted;
     assisted += d.easier;
@@ -152,13 +127,10 @@ Visit visit(
         stars: stars,
         attempts: retry + 1,
         cleared: d.won,
-        missed: missed,
-        taken: taken,
         moves: moves,
         helpers: helpers,
         assisted: assisted,
         reduced: reduced,
-        rankLoss: rankLoss,
       );
     }
   }
@@ -215,9 +187,6 @@ List<String> simulateReturns(int seed) {
                   outcome.stars,
                   outcome.attempts,
                   outcome.cleared ? 1 : 0,
-                  outcome.rankLoss,
-                  outcome.missed,
-                  outcome.taken,
                   outcome.moves,
                   outcome.helpers,
                   outcome.assisted,
@@ -244,7 +213,7 @@ Future<void> main(List<String> args) async {
   if (count < 1) throw ArgumentError('At least one seed required');
   final workers = max(1, Platform.numberOfProcessors - 4);
   stdout.writeln(
-    'seed,persona,start,recovery,days,visit,level,previous_support,opening_support,active,first_stars,attempts,cleared,rank_loss,missed,taken,free_moves,helpers,easier,harder,restored_by_wins',
+    'seed,persona,start,recovery,days,visit,level,previous_support,opening_support,active,first_stars,attempts,cleared,free_moves,helpers,easier,harder,restored_by_wins',
   );
   for (var start = 0; start < count; start += workers) {
     final batch = await Future.wait([

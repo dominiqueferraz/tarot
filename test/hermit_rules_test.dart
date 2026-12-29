@@ -21,7 +21,7 @@ void main() {
           .map((p) => p.id),
       ['201', '208', '214', '218'],
     );
-    expect(chapter.where((p) => p.awardsHermit).single.id, '211');
+    expect(chapter.where((p) => p.awardsHermit).single.id, '215');
     expect(
       chapter.map((p) => p.chapterArcana),
       everyElement(ElementTile.hermit),
@@ -158,7 +158,7 @@ void main() {
   });
 
   test('Solitude checks side neighbours before any falls', () {
-    final d = deal(211);
+    final d = deal(215);
     final start = d.lesson!.single;
     final at = d.size.parseCell;
     for (final (i, t) in d.board.indexed) {
@@ -176,21 +176,20 @@ void main() {
     expect(d.board[at('D5')], ElementTile.phosphorusViolet);
   });
 
-  test('Solitude spares pairs, Ink, roots and numbered cards', () {
-    final d = deal(211);
+  test('Solitude spares pairs, Ink and numbered cards', () {
+    final d = deal(215);
     final at = d.size.parseCell;
     final protected = ['C3', 'D3', 'E3', 'F3', 'G3'].map(at).toList();
     d.board[protected[0]] = d.board[protected[1]] = ElementTile.coin;
     d.board[protected[2]] = ElementTile.cup;
-    d.board[protected[3]] = ElementTile.wand;
+    d.board[protected[3]] = ElementTile.blank;
     d.board[protected[4]] = ElementTile.sword2;
     d.stains.add(protected[2]);
-    d.rooted.add(protected[3]);
     expect(d.solitudeTargets.where(protected.contains), isEmpty);
   });
 
   test('an empty Solitude tap preserves the lantern and the move', () {
-    final d = deal(211);
+    final d = deal(215);
     final start = d.lesson!.single;
     for (final (i, t) in d.board.indexed) {
       if (t.pip) d.board[i] = ElementTile.phosphorus;

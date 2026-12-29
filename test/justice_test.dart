@@ -76,7 +76,6 @@ void main() {
       final origin = at('D4');
       d.board[origin] = ElementTile.cup.filledCard(rank);
       d.board[at('E3')] = ElementTile.gold;
-      d.rooted.add(at('F4'));
       d.stains.add(at('E2'));
       final wave = d.inspect([origin])!.resolutions.first;
       final hits = [at('E3'), at('E4')].where(wave.footprint.contains);
@@ -90,15 +89,18 @@ void main() {
       expect(wave.absorbed.keys, containsAll(hits));
       for (final i in wave.absorbed.keys) {
         expect(d.board[i].pip || d.board[i] == ElementTile.gold, isTrue);
-        expect(d.rooted.contains(i) || d.stains.contains(i), isFalse);
+        expect(d.stains.contains(i), isFalse);
       }
     }
     final d = deal(182);
     d.board.fillRange(0, d.board.length, ElementTile.blank);
-    d.board[d.size.parseCell('D4')] = ElementTile.five;
+    d.board[d.size.parseCell('D4')] = ElementTile.cup5;
     d.board[d.size.parseCell('E4')] = ElementTile.gold;
     final shot = d.inspect(d.lesson!)!;
-    expect(shot.resolutions.single.absorbed, isEmpty);
+    expect(
+      shot.resolutions.single.absorbed.values,
+      isNot(contains(ElementTile.nugget)),
+    );
     expect(
       shot.resolutions.single.disappearing,
       isNot(contains(d.size.parseCell('E4'))),
@@ -157,10 +159,10 @@ void main() {
     for (final id in [181, 182, 186, 197]) {
       final current = catalog.puzzles[id - 1];
       expect(current.elements.hasGold, id == 182 || id == 197);
-      final prior = catalog.savedDealPuzzle(current, id == 182 ? 43 : 46);
+      if (id != 182) continue;
+      final prior = catalog.savedDealPuzzle(current, 43);
       expect(prior.elements.hasGold, isFalse);
       expect(prior.elements.hasCompanion, id == 182);
-      if (id == 181) expect(prior.elements.hasLead, isTrue);
     }
   });
 
@@ -203,29 +205,6 @@ void main() {
     expect(d.board, isNot(contains(ElementTile.justice)));
     expect(d.moves, 1);
   });
-  test('146 and 173 preserve pre-Ink checkpoints', () {
-    final catalog = PuzzleCatalog.parse(
-      File(PuzzleCatalog.assetPath).readAsStringSync(),
-    );
-    for (final id in [146, 173]) {
-      final current = catalog.puzzles[id - 1];
-      final old = catalog.savedDealPuzzle(current, 34);
-      expect(old.elements.stains, isEmpty);
-      expect(current.elements.stains.isNotEmpty, id == 173);
-      expect(catalog.savedDealPuzzle(current, 36).elements.stains, isNotEmpty);
-    }
-  });
-
-  test('148 resumes the original serpent deal before the river change', () {
-    final catalog = PuzzleCatalog.parse(
-      File(PuzzleCatalog.assetPath).readAsStringSync(),
-    );
-    final current = catalog.puzzles[147];
-    expect(catalog.savedDealPuzzle(current, 33).limit, 33);
-    expect(catalog.savedDealPuzzle(current, 35).limit, 36);
-    expect(catalog.savedDealPuzzle(current, 34).elements.hasCompanion, isFalse);
-  });
-
   test('the river example clears one stain and cancels spread in its pool', () {
     final d = deal(152);
     final blocked = d.size.parseCell('B4');

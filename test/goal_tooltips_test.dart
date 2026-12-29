@@ -5,7 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/fool/arcana_reserve.dart';
-import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
@@ -47,9 +46,6 @@ void goalTooltipTests({Set<String>? deviceSample}) {
         addTearDown(tester.view.reset);
       }
       final seen = <Object>{};
-      for (final tile in ElementTile.values.where((t) => t.numbered)) {
-        expect(elementGoalHint(s, tile), s.goalRankHint);
-      }
       for (final p in catalog.puzzles) {
         if (deviceSample != null && !deviceSample.contains(p.id)) continue;
         final tips = <String, String>{};

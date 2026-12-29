@@ -25,7 +25,6 @@ BoardImpact _impact(BoardSound? sound) => switch (sound) {
   BoardSound.stone ||
   BoardSound.bend ||
   BoardSound.shatter ||
-  BoardSound.ice ||
   BoardSound.root ||
   BoardSound.press ||
   BoardSound.stamp ||

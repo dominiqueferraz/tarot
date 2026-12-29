@@ -9,14 +9,13 @@ import 'adaptive_calibration.dart';
 import 'blind_calibration.dart';
 import 'blind_player.dart';
 import 'campaign_targets.dart';
-import 'rank_opportunities.dart';
 
 void main() {
   final catalog = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
   final puzzles = catalog.puzzles;
-  const goals = {Tile.salt: 5, Tile.three: 3};
+  const goals = {Tile.salt: 5, Tile.cup: 3};
   test('legacy 015 withholds Salt only when ahead on the fourth move', () {
     final puzzle = catalog.savedDealPuzzle(puzzles[14], 81);
     final current = ElementDeal(
@@ -78,39 +77,6 @@ void main() {
     expect(deal.play(pair), isTrue);
   });
 
-  test('legacy 019 can leave a Three to build on the sixth move', () {
-    final puzzle = catalog.savedDealPuzzle(puzzles[18], 81);
-    final previous = ElementDeal(
-      catalog.savedDealPuzzle(puzzle, 9),
-      legacyObstacleHits: true,
-      legacySupply: true,
-      refillSeed: 3174456136,
-    );
-    final current = ElementDeal(
-      puzzle,
-      legacyObstacleHits: true,
-      legacySupply: true,
-      refillSeed: 3174456136,
-    );
-    for (final stroke in [
-      'B3 B4 C4',
-      'C5',
-      'E1 D1 D2 D3',
-      'D3',
-      'A3 B3 B4 B5',
-      'B5',
-    ]) {
-      final path = stroke.split(' ').map(current.size.parseCell).toList();
-      expect(current.board, previous.board);
-      expect(previous.play(path), isTrue);
-      expect(current.play(path), isTrue);
-    }
-    expect(current.progress, previous.progress);
-    expect(current.progress, {ElementTile.three: 3, ElementTile.salt: 4});
-    expect(current.board.first, ElementTile.coin);
-    expect(previous.board.first, ElementTile.cup);
-  });
-
   test('all policies begin on 001, preserving its opening and guide', () {
     for (final system in System.values) {
       final h = History(system);
@@ -158,16 +124,12 @@ void main() {
   test('only personalised support distinguishes missed goals', () {
     for (final system in System.values) {
       final h = History(system);
-      final missed = RankEvidence()
-        ..record(possible: true, advanced: false, otherProgress: false);
-      h.record(.75, 0, goals, {Tile.three: 2}, evidence: {Tile.three: missed});
+      h.record(.75, 0, goals, {Tile.cup: 2});
       if (system == System.personalised) {
-        expect(h.skill[Tile.three], greaterThan(.2));
+        expect(h.skill[Tile.cup], greaterThan(.2));
         expect(h.skill[Tile.salt], 0);
-        final used = RankEvidence()
-          ..record(possible: true, advanced: true, otherProgress: false);
-        h.record(.75, 3, goals, {}, evidence: {Tile.three: used});
-        expect(h.skill[Tile.three], lessThan(.2));
+        h.record(.75, 3, goals, {});
+        expect(h.skill[Tile.cup], lessThan(.2));
       } else {
         expect(h.skill, isEmpty);
       }

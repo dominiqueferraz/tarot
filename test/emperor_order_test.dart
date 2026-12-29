@@ -21,7 +21,7 @@ ElementDeal orderDeal({int emperorArrival = 0}) {
     'scene': 'farBank',
     'textKey': 'gatedCrossing',
     'board': List.filled(6, 'CCCCCC'),
-    'goals': {'2': 20, '3': 20},
+    'goals': {'W': 40},
     'maxRank': 6,
     'saltEvery': 0,
     'foolArrival': 0,
@@ -128,8 +128,6 @@ void main() {
       expect(deal.play([crown]), isTrue);
       expect(deal.moves, 1);
       expect(deal.board, isNot(contains(ElementTile.emperor)));
-      expect(deal.progress[ElementTile.two], 2);
-      expect(deal.progress[ElementTile.three], 2);
       expect(deal.puzzle.awardsEmperor, isTrue);
       expect(deal.puzzle.chapterArcana, ElementTile.emperor);
     },
@@ -149,7 +147,6 @@ void main() {
       expect(deal.play([crown]), isTrue);
       expect(deal.board[crown], isNot(ElementTile.emperor));
       expect(deal.board, isNot(contains(ElementTile.emperor)));
-      expect(deal.progress[ElementTile.two], 1);
     },
   );
 }

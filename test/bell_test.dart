@@ -26,13 +26,16 @@ void main() {
     const size = BoardSize(7, 7);
     final cells = List.filled(49, background);
     cells[size.parseCell('D4')] = '|';
-    pieces.forEach((k, v) => cells[size.parseCell(k)] = v);
+    pieces.forEach((k, v) => cells[size.parseCell(k)] = v[0]);
     final puzzle = PuzzleDefinition.fromSavedBoard({
       'id': '136',
       'scene': 'foundry136',
       'textKey': 'foundry136',
       'board': [for (var i = 0; i < 49; i += 7) cells.sublist(i, i + 7).join()],
-      'openingValues': <String, dynamic>{},
+      'openingValues': <String, dynamic>{
+        for (final e in pieces.entries)
+          if (e.value.length == 2) e.key: int.parse(e.value[1]),
+      },
       'goals': <String, dynamic>{...goals, '|': marks},
       'maxRank': 7,
       'saltEvery': 0,
@@ -104,7 +107,7 @@ void main() {
   });
 
   test('Echo skips both the newly freed card and the trapped card', () {
-    final d = board({'C3': '5', 'D3': '2', 'G7': '3'});
+    final d = board({'C3': 'W5', 'D3': 'W2', 'G7': 'W3'});
     final at = d.size.parseCell;
     d.vines.addAll([at('D3'), at('G7')]);
     final shot = d.inspect([at('C3')])!;
@@ -117,7 +120,7 @@ void main() {
   });
 
   test('Tin cuts a vine even when the blank underneath resists the hit', () {
-    final d = board({'B2': '5', 'B3': 't', 'G3': '_'});
+    final d = board({'B2': 'W5', 'B3': 't', 'G3': '_'});
     final at = d.size.parseCell;
     d.vines.add(at('G3'));
     final shot = d.inspect([at('B2')])!;
@@ -128,7 +131,7 @@ void main() {
   });
 
   test('Tin cannot hit a card in the wave that cuts its vine', () {
-    final d = board({'B2': '5', 'B3': 't', 'C3': 'C'}, goals: {'C': 1});
+    final d = board({'B2': 'W5', 'B3': 't', 'C3': 'C'}, goals: {'C': 1});
     final at = d.size.parseCell;
     d.vines.add(at('C3'));
     final shot = d.inspect([at('B2')])!;
@@ -142,10 +145,10 @@ void main() {
     for (final seed in [1, 2, 300]) {
       final d = board(
         {
-          'A1': '2',
-          'C1': '2',
-          'E1': '2',
-          'G1': '2',
+          'A1': 'W2',
+          'C1': 'W2',
+          'E1': 'W2',
+          'G1': 'W2',
           'A2': 'C',
           'C2': 'C',
           'E2': 'W',
@@ -161,10 +164,10 @@ void main() {
     }
     final d = board(
       {
-        'A1': '2',
-        'C1': '2',
-        'E1': '2',
-        'G1': '2',
+        'A1': 'W2',
+        'C1': 'W2',
+        'E1': 'W2',
+        'G1': 'W2',
         'B1': 'C',
         'E2': 'W',
         'G2': 'S',
@@ -180,10 +183,12 @@ void main() {
   test(
     'two armed blasts ring again and the last Echo resolves before victory',
     () {
-      final d = board(
-        {'E4': '2', 'D5': '2', 'D6': '_', 'D7': '_'},
-        goals: {'2': 2},
-      );
+      final d = board({
+        'E4': 'W2',
+        'D5': 'W2',
+        'D6': '_',
+        'D7': '_',
+      }, goals: {});
       final route = path(d, 'B4 C4 D4');
       final waves = d.inspect(route)!.resolutions;
       expect(waves.first.pulse.toList(), path(d, 'E4 D5'));
@@ -194,7 +199,6 @@ void main() {
       expect(d.moves, 1);
       expect(d.hasBell, isFalse);
       expect(d.progress[bell], 3);
-      expect(d.progress[ElementTile.two], 2);
       expect(d.won, isTrue);
     },
   );
@@ -231,7 +235,7 @@ void main() {
     'fallback excludes the triggering clear and samples only ordinary pips',
     () {
       final d = board(
-        {'B4': 'O', 'C4': 'O', 'A1': 'C', 'B1': 'C', 'C1': 'B', 'D1': 'j'},
+        {'B4': 'O', 'C4': 'O', 'A1': 'C', 'B1': 'C', 'C1': '_', 'D1': '='},
         background: '_',
         goals: {'C': 4},
       );
@@ -285,7 +289,7 @@ void main() {
       ids.where((p) => int.parse(p.id) <= 160).length,
       inInclusiveRange(6, 8),
     );
-    var rite = false;
+    var trumpet = false;
     for (final p in ids) {
       final runs = [
         ...?companionReplays[p.id],
@@ -304,9 +308,7 @@ void main() {
             expect(tiles.indexOf(bell), d.level.bellCell);
             expect(tiles.where((t) => t == bell), hasLength(1));
             if (wave.targets.contains(d.level.bellCell)) {
-              rite |=
-                  p.id == '138' &&
-                  m.resolutions.any((r) => r.echoOrigin != null);
+              trumpet |= p.id == '139' && d.leadsCompanion(m);
             }
           }
           expect(d.play(cells), isTrue, reason: '${p.id} $text');
@@ -316,21 +318,13 @@ void main() {
         expect(d.won, isTrue);
       }
     }
-    final elephant = ElementDeal(catalog.puzzles[138]);
-    for (final move in ['D3 C3', 'C4 D5 C6 B5 C4']) {
-      expect(elephant.play(path(elephant, move)), isTrue);
-    }
-    final trumpet = elephant.inspect(path(elephant, 'C3 C2 D2'))!;
-    expect(elephant.leadsCompanion(trumpet), isTrue);
-    expect(
-      trumpet.resolutions.any(
-        (wave) => wave.targets.contains(elephant.level.bellCell),
-      ),
-      isTrue,
-    );
-    final hits = elephant.progress[bell] ?? 0;
-    expect(elephant.play(trumpet.path), isTrue);
-    expect(elephant.progress[bell], greaterThan(hits));
-    expect(rite, isTrue);
+    expect(trumpet, isTrue);
+    final rite = ElementDeal(catalog.puzzles[137]);
+    final origin = rite.size.parseCell('E2');
+    rite.board[origin] = ElementTile.wand2;
+    final action = rite.inspect([origin])!;
+    expect(action.resolutions.any((wave) => wave.echoOrigin != null), isTrue);
+    expect(rite.play([origin]), isTrue);
+    expect(rite.progress[bell], greaterThan(0));
   });
 }

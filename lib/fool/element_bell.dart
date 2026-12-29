@@ -17,7 +17,7 @@ extension _Bell on ElementDeal {
           tile == ElementTile.silver ||
           tile == ElementTile.antimony) {
         candidates.add(i);
-      } else if (tile.pip && !rooted.contains(i) && !stains.contains(i)) {
+      } else if (tile.pip && !stains.contains(i)) {
         ordinary.add(i);
       }
     }

@@ -110,42 +110,6 @@ void main() {
     expect(find.text(strings.elementStampedRule), findsOneWidget);
   });
 
-  testWidgets('a chained Two counts toward its rank in the orchard', (
-    tester,
-  ) async {
-    final source = jsonDecode(catalogSource);
-    final orchard = source['puzzles'][79];
-    orchard['goals']['2'] = 3;
-    final original = catalog;
-    addTearDown(() => catalog = original);
-    catalog = PuzzleCatalog.parse(jsonEncode(source));
-    final deal = await open(tester, '080');
-    final route = [deal.size.parseCell('E2')];
-    final action = deal.inspect(route)!;
-    final chain = [
-      for (final wave in action.resolutions)
-        if (wave.origin case final at?)
-          (wave.refillBefore?.board ?? deal.board)[at].rank,
-    ];
-    expect(chain, [4, 2]);
-    final target = deal.level.goals[ElementTile.two]!;
-    expect(
-      label(strings.elementRankGoalRemaining(strings.helpTwoTitle, target)),
-      findsOneWidget,
-    );
-    final drag = await trace(tester, deal, route);
-    await drag.up();
-    await tester.pumpAndSettle();
-    expect(
-      label(strings.elementRankGoalRemaining(strings.helpTwoTitle, target - 1)),
-      findsOneWidget,
-    );
-    await tester.tap(find.byTooltip(strings.howToPlay));
-    await tester.pumpAndSettle();
-    await selectHelpLesson(tester, strings, strings.elementRankGoals);
-    expect(find.text(strings.elementRankGoalRule), findsOneWidget);
-  });
-
   testWidgets('City Gate teaches Sulfur collection, kindling and burnout', (
     tester,
   ) async {

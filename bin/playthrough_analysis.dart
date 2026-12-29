@@ -61,10 +61,6 @@ bool matches(ElementDeal deal, Json state) {
     return false;
   }
   return deal.arrivals == state['arrivals'] &&
-      deal.rooted.length == state['roots'].length &&
-      deal.rooted.every(
-        (i) => state['roots'].contains(deal.size.cellLabel(i)),
-      ) &&
       deal.presses.length == state['presses'].length &&
       deal.presses.every(
         (i) => state['presses'].contains(deal.size.cellLabel(i)),
@@ -167,10 +163,13 @@ Json replay(Json attempt, PuzzleCatalog catalog, String hash) {
   final puzzle = catalog.puzzles.firstWhere((p) => p.id == level['id']);
   final pace = RefillPace.values.byName(level['refillPace']);
   final legacyPace = level['legacyPace'] as bool? ?? true;
-  final board = pace.targets(
-    catalog.savedDealPuzzle(puzzle, level['boardVersion']),
-    legacy: legacyPace,
-  );
+  final PuzzleDefinition saved;
+  try {
+    saved = catalog.savedDealPuzzle(puzzle, level['boardVersion']);
+  } on FormatException {
+    return {'status': 'missingRules'};
+  }
+  final board = pace.targets(saved, legacy: legacyPace);
   if (board.limit != level['moveLimit'] ||
       board.elements.goals.entries.any(
         (g) => _recordedGoal(level['goals'], g.key) != g.value,

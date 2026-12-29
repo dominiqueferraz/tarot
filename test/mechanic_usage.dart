@@ -28,8 +28,6 @@ class MechanicUsage {
   void _hit(ElementTile tile) {
     if (tile.isIron) {
       used.add('iron');
-    } else if (tile.frozen) {
-      used.add('ice');
     } else if (tile.isCopper) {
       used.add('copper');
     } else if (tile == ElementTile.nugget) {

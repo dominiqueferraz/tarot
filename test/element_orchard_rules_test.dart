@@ -25,7 +25,7 @@ void main() {
     int sulfurEvery = 0,
     int? sulfurStock,
     bool stagedRefills = false,
-    Map<String, int> goals = const {'r': 40, '2': 50, '3': 50, '6': 50},
+    Map<String, int> goals = const {'r': 40},
   }) {
     final board = List.filled(36, 'C');
     final ranks = <String, int>{};
@@ -645,8 +645,6 @@ void main() {
     expect(deal.play(route('C3')), isTrue);
     expect(deal.moves, 1);
     expect(deal.progress[ElementTile.copperOre], 2);
-    expect(deal.progress[ElementTile.six], 1);
-    expect(deal.progress[ElementTile.two], greaterThanOrEqualTo(1));
     expect(deal.board[at('F6')], ElementTile.moltenCopper);
   });
   test('Mercury reads the ordinary pips before an ingot becomes one', () {
@@ -657,23 +655,10 @@ void main() {
     expect(deal.board[at('A6')], ElementTile.mercury);
     expect(deal.progress, isEmpty);
   });
-  test('a rooted pip stays while the column falls past it and clears as a rectangle corner', () {
-    final deal = fixture({'C3': 'B', 'C2': 'W'});
-    expect(deal.canPlaceArcana(at('C3')), isFalse);
-    expect(deal.play(route('C5 C6')), isTrue);
-    expect(deal.rooted, {at('C3')});
-    expect(deal.board[at('C3')], ElementTile.cup);
-    expect(deal.board[at('C5')], ElementTile.wand);
-    expect(deal.fallRows[at('C5')], 3);
-    expect(deal.play(route('A3 C3 C4 A4 A3')), isTrue);
-    expect(deal.rooted, isEmpty);
-  });
-  test('unfilled press and rooted pip survive the Fool shuffle in place', () {
-    final deal = fixture({'A1': 'F', 'B4': 'A', 'C3': '='});
+  test('an unfilled press survives the Fool shuffle in place', () {
+    final deal = fixture({'A1': 'F', 'C3': '='});
     expect(deal.play(route('A1')), isTrue);
-    expect(deal.board[at('B4')], ElementTile.wand);
     expect(deal.board[at('C3')], ElementTile.press);
-    expect(deal.rooted, {at('B4')});
     expect(deal.presses, {at('C3')});
   });
   test('a reserve Empress can grow up to Six on an unnumbered board', () {
@@ -693,13 +678,13 @@ void main() {
     expect(stroke.cells, isNot(contains(cells.last)));
   });
 
-  test('Grow previews eligible neighbours, preserves suit, settles and spends one move without rank credit', () {
+  test('Grow previews eligible neighbours, preserves suit, settles and spends one move', () {
     final deal = fixture({
       'C5': 'E',
       'C4': 'W',
       'B5': 'W4',
       'C6': 'O5',
-      'D5': 'B',
+      'D5': 'C6',
     });
     final stroke = deal.inspect(route('C5'))!;
     expect(stroke.kind, ElementMove.grow);
@@ -711,17 +696,16 @@ void main() {
     expect(deal.board[at('C5')], ElementTile.wand2);
     expect(deal.board[at('B5')], ElementTile.wand5);
     expect(deal.board[at('C6')], ElementTile.coin6);
-    expect(deal.board[at('D5')], ElementTile.cup);
-    expect(deal.rooted, {at('D5')});
+    expect(deal.board[at('D5')], ElementTile.cup6);
     expect(deal.progress, isEmpty);
   });
-  test('Grow with a capped Six, a root, ice and a press leaves the board, move budget and supply intact', () {
+  test('Grow with capped Sixes, a blank and a press leaves the board, move budget and supply intact', () {
     final deal = fixture({
       'C5': 'E',
       'C4': '=',
-      'B5': 'w',
+      'B5': '_',
       'C6': 'O6',
-      'D5': 'B',
+      'D5': 'C6',
     });
     final before = [...deal.board];
     expect(deal.inspect(route('C5')), isNull);
@@ -750,7 +734,6 @@ void main() {
     expect(queued.footprint, route('B2 D2 B4 D4').toSet());
     expect(press.play(route('D4')), isTrue);
     expect(press.presses, isEmpty);
-    expect(press.progress[ElementTile.three], 2);
   });
   test('the press holds a formed card through a subsequent flame fall, and cannot be used for reserve placement', () {
     final deal = fixture({'C3': '=', 'C6': 'h'});
@@ -786,7 +769,7 @@ void main() {
     },
   );
   test('reserve placement respects anchors and Grow promotes a pressed Three in place', () {
-    final deal = fixture({'B5': 'B', 'C3': '=', 'A6': 'r'});
+    final deal = fixture({'B5': '_', 'C3': '=', 'A6': 'r'});
     final reserve = ArcanaReserve(saved: ['0', '0', '0', '0', '1']);
     expect(reserve.place(deal, at('B5'), ElementTile.empress), isFalse);
     expect(reserve.place(deal, at('C3'), ElementTile.empress), isFalse);

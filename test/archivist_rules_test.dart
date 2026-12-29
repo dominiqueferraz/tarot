@@ -22,7 +22,7 @@ void main() {
       'scrolls': [],
       'lesson': [],
       'openingValues': {},
-      'goals': {'a': 99, 'u': 99, 'm': 99, 'r': 99, '3': 99, '5': 99},
+      'goals': {'a': 99, 'u': 99, 'm': 99, 'r': 99},
       'saltEvery': 99,
       'sulfurEvery': 99,
       'popessArrival': 0,
@@ -194,29 +194,10 @@ void main() {
     );
     expect(shot.resolutions.length, 2);
     expect(d.play(tap), isTrue);
-    expect(d.progress[ElementTile.five], 1);
     expect(d.board.where((t) => t == ElementTile.mercury).length, 2);
     expect(d.board[d.size.parseCell('D6')], ElementTile.popessColumn);
     expect(d.moves, 1);
   });
-
-  test(
-    'matching terminal trace, numbered hit and sweep each leave the thawed pip',
-    () {
-      for (final route in ['B6 C6', 'C5', 'A6']) {
-        final d = fixture({
-          'C6': ElementTile.frozenCup,
-          'A6': ElementTile.popessRow,
-          'C5': ElementTile.wand2,
-          'D6': ElementTile.wand,
-        });
-        expect(d.inspect(path(d, 'D6 C6')), isNull);
-        expect(d.inspect(path(d, 'B6 C6 D6')), isNull);
-        expect(d.play(path(d, route)), isTrue);
-        expect(d.board[d.size.parseCell('C6')], ElementTile.cup);
-      }
-    },
-  );
 
   test('the cracked blank fires once at its original height before the pip below falls', () {
     final d = fixture({
@@ -234,7 +215,6 @@ void main() {
     expect(shot.resolutions.single.footprint, path(d, 'B2 D2 B4 D4').toSet());
     expect(d.play(stroke), isTrue);
     expect(d.progress[ElementTile.mercury], 1);
-    expect(d.progress[ElementTile.three], 1);
     expect(d.board.any((t) => t.rank == 3), isFalse);
     expect(d.moves, 1);
   });
