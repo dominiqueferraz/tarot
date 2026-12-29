@@ -195,16 +195,32 @@ void showElementHelp(
               if (topic == null) ...[
                 if (revealed.contains(HelpMechanic.elementSalt))
                   Text(s.elementTraceStop),
-                if (companion != null)
-                  Text(
-                    companion == Companion.serpents ||
-                            companion == Companion.lion ||
-                            companion == Companion.magpie ||
-                            companion == Companion.moth ||
-                            companion == Companion.squirrel && !legacySquirrel
-                        ? companion.words(s).hint
-                        : s.companionRule,
-                  ),
+                if (companion != null) ...[
+                  if (companion == Companion.puppy ||
+                      companion == Companion.squirrel && legacySquirrel ||
+                      const {
+                        Companion.kitten,
+                        Companion.owlet,
+                        Companion.ram,
+                        Companion.elephant,
+                      }.contains(companion))
+                    Text(s.companionRule),
+                  if (companion != Companion.puppy &&
+                      !(companion == Companion.squirrel && legacySquirrel))
+                    Text(companion.words(s).hint),
+                  if (companion == Companion.ram &&
+                      revealed.contains(HelpMechanic.elementIron))
+                    Text(s.ramIronRule),
+                  if (companion == Companion.lion) Text(s.lionLandingRule),
+                  if (companion == Companion.serpents)
+                    Text(s.serpentsEscapeRule)
+                  else if (companion == Companion.eaglet ||
+                      companion == Companion.magpie ||
+                      companion == Companion.moth ||
+                      companion == Companion.lion ||
+                      companion == Companion.squirrel && !legacySquirrel)
+                    Text(s.companionEscapeRule),
+                ],
                 Text(s.elementGoalRule),
                 Text(s.resultScoreRule),
                 if (revealed.contains(HelpMechanic.elementShapes))

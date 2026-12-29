@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' show Random;
 
 import 'package:flutter/services.dart';
@@ -24,11 +25,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Artwork art;
   late PuzzleCatalog catalog;
+  late String catalogSource;
   setUpAll(() async {
     art = await Artwork.load();
-    catalog = PuzzleCatalog.parse(
-      await rootBundle.loadString(PuzzleCatalog.assetPath),
-    );
+    catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
+    catalog = PuzzleCatalog.parse(catalogSource);
   });
   Future<void> open(
     WidgetTester tester,
@@ -143,34 +144,42 @@ void main() {
       expect(deal.moves, 1);
     },
   );
-  testWidgets('the house and puppy keep their visible gold after escape', (
-    tester,
-  ) async {
-    await open(tester, '022', 'en', 53);
-    final deal = tester
-        .widget<ElementPage>(find.byType(ElementPage))
-        .active!
-        .elements;
-    for (final step in [
-      'E3 E2 D2',
-      'D2 D1',
-      'D1 C1',
-      'C1 B1 A1',
-      'B1 F1 F2 B2 B1',
-      'E2 D2 D3 C3 B3',
-      'B3 G3 G5 B5 B3',
-    ]) {
-      await dragStroke(tester, step, size: deal.size);
-    }
-    expect(deal.escapeTile, isNotNull);
-    for (final cell in ['A1', 'E3']) {
-      expect(find.byKey(ValueKey('gilded-$cell')), findsOneWidget);
-    }
-    expect(
-      find.byKey(const ValueKey('puppy-E3')),
-      isNot(paints..rect(color: const Color(0xffffffff))),
-    );
-  });
+  testWidgets(
+    'historical gilded puppy and house keep their gold after escape',
+    (tester) async {
+      final source = jsonDecode(catalogSource);
+      final original = catalog;
+      addTearDown(() => catalog = original);
+      final board = source['puzzles'][21] as Map;
+      board.addAll(source['savedDealOverrides']['101']['022'] as Map);
+      board.removeWhere((key, value) => value == null);
+      catalog = PuzzleCatalog.parse(jsonEncode(source));
+      await open(tester, '022', 'en', 53);
+      final deal = tester
+          .widget<ElementPage>(find.byType(ElementPage))
+          .active!
+          .elements;
+      for (final step in [
+        'E3 E2 D2',
+        'D2 D1',
+        'D1 C1',
+        'C1 B1 A1',
+        'B1 F1 F2 B2 B1',
+        'E2 D2 D3 C3 B3',
+        'B3 G3 G5 B5 B3',
+      ]) {
+        await dragStroke(tester, step, size: deal.size);
+      }
+      expect(deal.escapeTile, isNotNull);
+      for (final cell in ['A1', 'E3']) {
+        expect(find.byKey(ValueKey('gilded-$cell')), findsOneWidget);
+      }
+      expect(
+        find.byKey(const ValueKey('puppy-E3')),
+        isNot(paints..rect(color: const Color(0xffffffff))),
+      );
+    },
+  );
 
   testWidgets(
     'a disconnected trace dismisses the hint without spreading gold',
@@ -251,22 +260,22 @@ void main() {
       },
     );
     testWidgets(
-      'Gilding waits for the later blast on 022 with reduced motion $reduced',
+      'Gilding waits for the later blast on 023 with reduced motion $reduced',
       (tester) async {
         tester.platformDispatcher.accessibilityFeaturesTestValue =
             FakeAccessibilityFeatures(disableAnimations: reduced);
         addTearDown(
           tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
         );
-        await open(tester, '022');
+        await open(tester, '023');
         final d = tester
             .widget<ElementPage>(find.byType(ElementPage))
             .active!
             .elements;
         d.gilded
-          ..remove(d.size.parseCell('D4'))
-          ..add(d.size.parseCell('D3'));
-        const stroke = 'A2 D2 D3 A3 A2';
+          ..clear()
+          ..add(d.size.parseCell('A1'));
+        const stroke = 'A1 B1 B2 A2 A1';
         final action = d.inspect(
           stroke.split(' ').map(d.size.parseCell).toList(),
         )!;

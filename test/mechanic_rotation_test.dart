@@ -46,16 +46,13 @@ Set<String> mechanics(ElementLevel level) {
     if (tiles.any((t) => t.stamped)) 'stamp',
     if (tiles.contains(ElementTile.cracked)) 'cracked',
     if (level.presses.isNotEmpty) 'press',
-    if (tiles.contains(ElementTile.fool) || level.foolArrival > 0) 'fool',
-    if (tiles.contains(ElementTile.magician) || level.magicianArrival > 0)
-      'magician',
-    if (tiles.any((t) => t.popess) || level.popessArrival > 0) 'popess',
-    if (tiles.contains(ElementTile.empress) || level.empressArrival > 0)
-      'empress',
-    if (tiles.contains(ElementTile.emperor) || level.emperorArrival > 0)
-      'emperor',
-    if (tiles.contains(ElementTile.pope) || level.popeArrival > 0) 'pope',
-    if (tiles.contains(ElementTile.lovers) || level.loversArrival > 0) 'lovers',
+    if (tiles.contains(ElementTile.fool)) 'fool',
+    if (tiles.contains(ElementTile.magician)) 'magician',
+    if (tiles.any((t) => t.popess)) 'popess',
+    if (tiles.contains(ElementTile.empress)) 'empress',
+    if (tiles.contains(ElementTile.emperor)) 'emperor',
+    if (tiles.contains(ElementTile.pope)) 'pope',
+    if (tiles.contains(ElementTile.lovers)) 'lovers',
     if (tiles.contains(ElementTile.chariot)) 'chariot',
     if (tiles.contains(ElementTile.justice)) 'justice',
     if (tiles.contains(ElementTile.hermit)) 'hermit',
@@ -86,6 +83,48 @@ void main() {
   };
   final rotation = [for (final mix in mixes) mix.difference(arcana)];
   final core = [for (final mix in mixes) mix.difference(variants)];
+  test('chapter tables describe every playable deal in order', () {
+    final chapters =
+        Directory('docs/levels')
+            .listSync()
+            .whereType<File>()
+            .where((file) => RegExp(r'/\d\d-.*\.md$').hasMatch(file.path))
+            .toList()
+          ..sort((a, b) => a.path.compareTo(b.path));
+    final rows = <String>[];
+    for (final chapter in chapters) {
+      final lines = chapter.readAsLinesSync();
+      final heading =
+          '## Playable deals · version ${PuzzleCatalog.boardVersion}';
+      expect(lines, contains(heading), reason: chapter.path);
+      final table = lines
+          .skip(lines.indexOf(heading) + 1)
+          .skipWhile((line) => !line.startsWith('| Deal |'));
+      rows.addAll(table.skip(2).takeWhile((line) => line.startsWith('|')));
+    }
+    expect(rows, hasLength(puzzles.length));
+    for (final (i, puzzle) in puzzles.indexed) {
+      final level = puzzle.elements;
+      final tier = switch (puzzle.difficulty) {
+        PuzzleDifficulty.normal => 'Normal',
+        PuzzleDifficulty.hard => 'Hard',
+        PuzzleDifficulty.superHard => 'Extra Hard',
+      };
+      final objectives = [
+        if (level.companion case final animal?) animal.name,
+        for (final entry in level.goals.entries)
+          '${entry.value} ${entry.key == ElementTile.copperOre ? 'copper ore' : entry.key.name}',
+      ];
+      final compulsory = level.optionalGuide ? 0 : level.guide.length;
+      expect(
+        rows[i],
+        '| ${puzzle.id} | $tier | ${level.size.columns} × ${level.size.rows} | '
+        '${puzzle.limit} | ${objectives.join(', ')} | $compulsory |',
+        reason: puzzle.id,
+      );
+    }
+  });
+
   test('deals mix elements and obstacles after the opening ten', () {
     for (final (i, puzzle) in puzzles.indexed.skip(10)) {
       final kinds = {
@@ -102,23 +141,38 @@ void main() {
     }
   });
 
-  test('spreaders have a full-size board and no competing growth', () {
+  test('companion boards exclude automatic and player-driven spreaders', () {
     for (final (i, puzzle) in puzzles.indexed) {
-      final spread = mixes[i].intersection({
-        'vine',
-        'ink',
-        'mercury',
-        'flower',
-      });
-      if (spread.isEmpty) continue;
-      expect(spread, hasLength(1), reason: puzzle.id);
-      expect(
-        (puzzle.size.columns, puzzle.size.rows),
-        (8, 8),
-        reason: puzzle.id,
-      );
+      if (puzzle.elements.hasCompanion) {
+        expect(
+          mixes[i].intersection({'vine', 'ink', 'gilding'}),
+          isEmpty,
+          reason: puzzle.id,
+        );
+      }
     }
   });
+
+  test(
+    'automatic spreaders and contaminators share one full-size growth slot',
+    () {
+      for (final (i, puzzle) in puzzles.indexed) {
+        final spread = mixes[i].intersection({
+          'vine',
+          'ink',
+          'mercury',
+          'flower',
+        });
+        if (spread.isEmpty) continue;
+        expect(spread, hasLength(1), reason: puzzle.id);
+        expect(
+          (puzzle.size.columns, puzzle.size.rows),
+          (8, 8),
+          reason: puzzle.id,
+        );
+      }
+    },
+  );
 
   test('the tray varies its objective count and never exceeds six', () {
     final counts = {
@@ -341,6 +395,27 @@ void main() {
     });
   }
 
+  test('all rotating mechanics stay within their offer gap from debut', () {
+    for (final row in registry.where((r) => r[2] != 'arcana')) {
+      final name = row.first;
+      final rate = double.parse(row[3]);
+      final limit = (rate * .75).clamp(0, 2);
+      var gap = 0.0;
+      for (var i = int.parse(row[1]) - 1; i < puzzles.length; i++) {
+        final target = name == 'companion'
+            ? 4 / chapters[puzzles[i].chapterArcana]!.length
+            : rate / 20;
+        gap += target - (mixes[i].contains(name) ? 1 : 0);
+        if (gap < 0) gap = 0;
+        expect(
+          gap,
+          lessThanOrEqualTo(limit + 1e-8),
+          reason: '$name at ${puzzles[i].id}',
+        );
+      }
+    }
+  });
+
   test('every element returns within twenty levels across chapters', () {
     for (final row in registry.where(
       (r) => r[2] == 'element' || r.first == 'iron',
@@ -444,14 +519,22 @@ void main() {
       if (entry.key == 'fool') {
         expect(next.id, ArcanaReserve.debut);
         expect(level.guide, isEmpty);
-        expect(level.suggestions, isNotEmpty);
+        expect(level.suggestions, hasLength(2));
+        expect(mixes[entry.value], isNot(contains('fool')));
+        final practice = ElementDeal(puzzles[entry.value - 1]);
+        expect(practice.level.practiceFool, isTrue);
+        expect(practice.level.foolArrival, 7);
+      } else {
+        final otherLesson =
+            next.id != ArcanaReserve.debut &&
+            (level.guide.isNotEmpty || level.suggestions.isNotEmpty);
+        final practice =
+            entry.value +
+            (entry.key == 'gilding' || arcana.contains(entry.key) && otherLesson
+                ? 1
+                : 0);
+        expect(mixes[practice], contains(entry.key), reason: entry.key);
       }
-      final otherLesson =
-          next.id != ArcanaReserve.debut &&
-          (level.guide.isNotEmpty || level.suggestions.isNotEmpty);
-      final practice =
-          entry.value + (arcana.contains(entry.key) && otherLesson ? 1 : 0);
-      expect(mixes[practice], contains(entry.key), reason: entry.key);
     }
     expect(ranks.map((r) => int.parse(r[1])), [
       5,
@@ -469,10 +552,7 @@ void main() {
       final path = p.elements.guide.single;
       expect(p.elements.opening[path.single].rank, rank);
       expect(ElementDeal(p).inspect(path)!.kind, ElementMove.tap);
-      expect(
-        puzzles[first].elements.opening.any((t) => t.rank == rank),
-        isTrue,
-      );
+      expect(puzzles[first].elements.maxRank >= rank, isTrue);
     }
     expect(puzzles.indexWhere((p) => p.allowsDiamonds) + 1, 16);
     for (int start = 101; start <= 241; start += 20) {
@@ -625,7 +705,7 @@ void main() {
       final first = mixes.indexWhere((m) => m.contains(name));
       if (first + 1 == mixes.length) continue;
       expect(
-        mixes[first + 1],
+        mixes[first + (name == 'gilding' ? 2 : 1)],
         contains(name),
         reason: 'After ${puzzles[first].id}',
       );

@@ -84,18 +84,25 @@ void main() {
     final data = (source['puzzles'] as List).singleWhere(
       (p) => p['id'] == '031',
     );
-    final rows = data['board'] as List;
-    rows[0] = '#1#2#3#4#5#6.';
-    rows[2] = 'W#1#2#1SWW';
-    rows[3] = 'WSSWuuW';
-    data['openingValues']['B4'] = 3;
-    data['lesson'].add('B4');
-    data['goals']['#'] = 2;
-    data['goals']['3'] = 1;
+    data.remove('gilding');
+    data['board'] = [
+      '#1#2#3#4#5#6.',
+      'OuuOS_S',
+      'W#1#2#1SWW',
+      'WSSWuuW',
+      'WSOOCaa',
+      '.SOWWCC',
+    ];
+    data['maxRank'] = 5;
+    data['openingValues'] = {'E3': 4, 'B4': 5};
+    data['lesson'] = ['E3', 'B4'];
+    data['goals'] = {'#': 3, 'u': 7};
     final gasworks = (source['puzzles'] as List).singleWhere(
       (p) => p['id'] == '036',
     );
-    gasworks['saltEvery'] = 5;
+    gasworks['openingValues'] = {};
+    gasworks['lesson'] = [];
+    gasworks['board'][4] = 'WS#2OCaa';
     gasworks['board'][2] = '>au..W<';
     gasworks['board'][3] = 'WOaCOCC';
     catalog = PuzzleCatalog.parse(jsonEncode(source));
@@ -211,7 +218,7 @@ void main() {
           ),
           findsOneWidget,
         );
-        expectRemaining(tester, 2);
+        expectRemaining(tester, 3);
         await gesture(tester, deal);
         await tester.pump(Duration(milliseconds: fast ? 125 : 250));
         final during = await marks(tester, 'D3');
@@ -241,7 +248,7 @@ void main() {
           findsOneWidget,
         );
         expectRefilled(tester, deal, 'D3');
-        expectRemaining(tester, 1);
+        expectRemaining(tester, 2);
         expect(tester.getRect(wall('C3')), face);
         await gesture(tester, deal);
         await tester.pump(Duration(milliseconds: fast ? 125 : 250));

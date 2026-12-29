@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../hint_bubble.dart';
 import '../artwork.dart';
 import '../dialogs.dart';
 import '../diagnostics/playthrough_log.dart';
@@ -253,7 +254,7 @@ class _CampaignPageState extends State<CampaignPage> {
     AppLocalizations strings,
     DisplayCard card,
     Widget title,
-  ) => Tooltip(
+  ) => HintBubble.tooltip(
     message: card == DisplayCard.fool
         ? strings.openFoolCard
         : card.localizedTitle(context)!,
@@ -275,14 +276,16 @@ class _CampaignPageState extends State<CampaignPage> {
     required Widget title,
   }) {
     Widget control(TrailArt art, String label, VoidCallback action) =>
-        IconButton(
-          tooltip: label,
-          onPressed: action,
-          style: IconButton.styleFrom(
-            fixedSize: const Size.square(48),
-            padding: EdgeInsets.zero,
+        HintBubble.tooltip(
+          message: label,
+          child: IconButton(
+            onPressed: action,
+            style: IconButton.styleFrom(
+              fixedSize: const Size.square(48),
+              padding: EdgeInsets.zero,
+            ),
+            icon: PaintedIcon(art, size: 34),
           ),
-          icon: PaintedIcon(art, size: 34),
         );
 
     final home = control(

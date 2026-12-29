@@ -34,7 +34,7 @@ void main() {
       for (final (id, hint) in [
         ('222', s.antimonyHint),
         ('221', s.squirrelHint),
-        ('235', s.revolutionRule),
+        ('235', s.wheelTurnHint),
       ]) {
         await tester.pumpWidget(
           TarotSquaredApp(

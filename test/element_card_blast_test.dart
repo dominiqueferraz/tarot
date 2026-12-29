@@ -72,7 +72,7 @@ void main() {
           ? 'closing cascade keeps the win and stops drawing'
           : 'a loss leaves numbered cards in place',
       () {
-        final deal = ElementDeal(fixture(rankGoals: false));
+        final deal = ElementDeal(fixture(rankGoals: false), refillSeed: 0);
         for (final label in ['A1', 'D1', 'H2', 'A6', 'D6', 'H8']) {
           deal.board[at(label)] = ElementTile.wand4;
         }
@@ -403,7 +403,7 @@ void main() {
   });
 
   test('a non-target Three joins the chain and fires after its own fall', () {
-    final deal = ElementDeal(fixture(rankGoals: false));
+    final deal = ElementDeal(fixture(rankGoals: false), refillSeed: 2235);
     deal.board[at('D2')] = ElementTile.wand4;
     for (final (i, tile) in deal.board.indexed) {
       if (tile.pip && (i % 8 > 3 || i ~/ 8 > 4)) {

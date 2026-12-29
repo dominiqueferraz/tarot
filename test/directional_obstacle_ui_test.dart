@@ -125,8 +125,8 @@ void main() {
             findsOneWidget,
           );
           final strokes = id == '169'
-              ? ['A3 C3 C6 A6 A3', 'C4', 'H6 H5 G5', 'C4 C3 D3 D4']
-              : ['E2 D2 D1 C1 C2', 'D7 D6 E6 F6', 'D1 D2 D3'];
+              ? ['F4 F5 E5', 'E3 D3 D4']
+              : ['D1 E1', 'D1 D2 D3'];
           for (final (index, stroke) in strokes.indexed) {
             await dragStroke(tester, stroke, size: deal.size);
             expect(deal.moves, index + 1);

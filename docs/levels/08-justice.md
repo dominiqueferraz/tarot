@@ -1,31 +1,31 @@
 # VIII · Justice · 181–200
 
-## Playable deals · version 100
+## Playable deals · version 106
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 181 | Hard | 8 × 8 | 24 | magpie, 5 salt, 16 coin, 3 ink | 0 |
+| 181 | Hard | 8 × 8 | 22 | magpie, 5 salt, 3 mercury, 3 scroll | 0 |
 | 182 | Normal | 8 × 7 | 29 | 3 nugget, 13 sulfur, 13 cup, 3 shield, 3 shutter | 1 |
 | 183 | Normal | 8 × 7 | 28 | 7 silver, 27 coin, 3 nugget, 3 shield | 0 |
-| 184 | Normal | 8 × 8 | 33 | 7 sulfur, 28 coin, 3 iron, 3 mercury, 17 cup | 0 |
+| 184 | Normal | 8 × 8 | 27 | 3 sulfur, 18 coin, 3 iron, 3 copper ore, 3 ink | 0 |
 | 185 | Normal | 8 × 8 | 36 | 5 salt, 13 coin, 3 stone, 3 iron, 3 vine, 12 cup | 0 |
-| 186 | Normal | 8 × 8 | 32 | 3 stone, 3 mercury, 42 coin | 0 |
-| 187 | Normal | 8 × 8 | 24 | 33 coin, 3 iron, 3 ink, 28 wand, 8 canal | 0 |
-| 188 | Hard | 8 × 8 | 21 | magpie, 7 cup, 3 shield, 3 ink, 22 coin | 0 |
+| 186 | Normal | 8 × 8 | 36 | 3 stone, 55 gilding, 4 salt | 0 |
+| 187 | Normal | 8 × 8 | 32 | 33 coin, 3 ink, 28 wand, 8 canal, 3 lead | 0 |
+| 188 | Hard | 8 × 8 | 18 | magpie, 12 cup, 3 shield, 22 coin, 3 mercury | 0 |
 | 189 | Normal | 8 × 8 | 27 | 4 sulfur, 20 sword, 3 stone, 3 vine, 24 cup | 0 |
-| 190 | Normal | 8 × 8 | 30 | 45 sword, 3 shutter, 3 vine, 17 wand, 7 canal | 0 |
-| 191 | Normal | 8 × 7 | 28 | 7 copper ore, 38 cup, 3 iron, 18 wand | 0 |
-| 192 | Normal | 8 × 7 | 31 | 7 copper ore, 10 cup, 3 bell, 3 iron, 3 mirror, 11 sword | 0 |
+| 190 | Normal | 8 × 8 | 36 | 38 sword, 17 wand, 7 canal, 3 mercury, 3 scroll | 0 |
+| 191 | Normal | 8 × 7 | 24 | 38 cup, 3 iron, 18 wand, 5 sulfur | 0 |
+| 192 | Normal | 8 × 7 | 35 | 10 cup, 3 bell, 3 mirror, 11 sword, 7 salt, 3 shutter | 0 |
 | 193 | Normal | 8 × 8 | 36 | 4 salt, 6 coin, 3 iron, 3 vine, 3 mirror, 5 sword | 0 |
-| 194 | Hard | 8 × 7 | 18 | magpie, 3 lead, 4 copper ore, 3 shutter, 16 coin | 0 |
+| 194 | Hard | 8 × 7 | 21 | magpie, 3 lead, 4 copper ore, 16 coin, 3 scroll | 0 |
 | 195 | Normal | 8 × 8 | 29 | 9 salt, 9 sulfur, 3 ink, 10 wand, 10 coin | 0 |
-| 196 | Normal | 8 × 8 | 25 | 7 sulfur, 4 nugget, 3 vine, 31 wand | 0 |
-| 197 | Normal | 8 × 7 | 29 | 10 sulfur, 4 nugget, 3 mirror, 33 wand | 0 |
-| 198 | Normal | 8 × 8 | 34 | magpie, 22 cup, 17 coin, 3 vine | 0 |
+| 196 | Normal | 8 × 8 | 24 | 7 sulfur, 4 nugget, 3 iron, 3 mercury, 27 coin | 0 |
+| 197 | Normal | 8 × 7 | 36 | 10 sulfur, 4 nugget, 3 mirror, 3 shield, 12 coin | 0 |
+| 198 | Normal | 8 × 8 | 36 | magpie, 22 cup, 4 salt, 3 shutter | 0 |
 | 199 | Normal | 8 × 7 | 30 | 38 cup, 3 mirror | 0 |
-| 200 | Normal | 8 × 8 | 36 | 4 copper ore, 3 salt, 3 bell, 3 stone, 3 vine, 13 wand | 0 |
+| 200 | Normal | 8 × 8 | 35 | 4 copper ore, 3 bell, 3 stone, 48 gilding, 3 ink, 10 cup | 0 |
 
 ## Earlier design and playtests
 

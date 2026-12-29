@@ -71,6 +71,7 @@ class ActiveDeal {
          legacyRotation: _boardVersion < 88,
          legacyIntervals: _boardVersion < 89,
          legacySupply: _boardVersion < 95,
+         legacyCardSupply: _boardVersion < 106,
          legacyShapeRefill: _boardVersion < 100,
          legacyGilding: _boardVersion <= 90,
          connectedGilding: _boardVersion >= 98,
@@ -593,6 +594,12 @@ class ActiveDeal {
           version != 95 &&
           version != 96 &&
           version != 98 &&
+          version != 100 &&
+          version != 101 &&
+          version != 102 &&
+          version != 103 &&
+          version != 104 &&
+          version != 105 &&
           version != _currentBoardVersion &&
           !catalog.savedDealPuzzle(puzzle, version).elements.hasCompanion) {
         return null;

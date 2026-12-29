@@ -117,6 +117,11 @@ class MechanicUsage {
       for (final i in stroke.waveImpact(index)) {
         _hit(board[i]);
       }
+      for (final entry in wave.absorbed.entries) {
+        if (!board[entry.key].blankCard) continue;
+        if (board[entry.key].stamped) used.add('stamp');
+        if (entry.value.numbered) _rank(entry.value.rank);
+      }
       if (wave.absorbed.values.contains(ElementTile.nugget)) used.add('gold');
     }
   }

@@ -36,31 +36,34 @@ class _ReserveGaugeButton extends StatelessWidget {
       child: Semantics(
         hint: s.reserveChoose,
         value: ready ? s.reserveReady : null,
-        child: IconButton(
-          key: const Key('reserve-gauge'),
-          tooltip: s.labelWithDetail(s.reserveTitle, state),
-          onPressed: () {
-            final box = context.findRenderObject() as RenderBox;
-            onOpen(box.localToGlobal(Offset.zero) & box.size);
-          },
-          style: IconButton.styleFrom(
-            fixedSize: const Size.square(BoardStyle.statusHeight),
-            padding: EdgeInsets.zero,
-          ),
-          icon: TweenAnimationBuilder<double>(
-            duration: MediaQuery.disableAnimationsOf(context)
-                ? Duration.zero
-                : const Duration(milliseconds: 300),
-            tween: Tween(end: chance / 100),
-            builder: (_, fill, _) => SizedBox(
-              key: const Key('reserve-gauge-face'),
-              height: height,
-              width: BoardControlFace.width * height / BoardStyle.readoutHeight,
-              child: FittedBox(
-                child: _ReserveGauge(
-                  fill,
-                  flash: flash && ready,
-                  chapter: chapter,
+        child: HintBubble.tooltip(
+          message: s.labelWithDetail(s.reserveTitle, state),
+          child: IconButton(
+            key: const Key('reserve-gauge'),
+            onPressed: () {
+              final box = context.findRenderObject() as RenderBox;
+              onOpen(box.localToGlobal(Offset.zero) & box.size);
+            },
+            style: IconButton.styleFrom(
+              fixedSize: const Size.square(BoardStyle.statusHeight),
+              padding: EdgeInsets.zero,
+            ),
+            icon: TweenAnimationBuilder<double>(
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 300),
+              tween: Tween(end: chance / 100),
+              builder: (_, fill, _) => SizedBox(
+                key: const Key('reserve-gauge-face'),
+                height: height,
+                width:
+                    BoardControlFace.width * height / BoardStyle.readoutHeight,
+                child: FittedBox(
+                  child: _ReserveGauge(
+                    fill,
+                    flash: flash && ready,
+                    chapter: chapter,
+                  ),
                 ),
               ),
             ),

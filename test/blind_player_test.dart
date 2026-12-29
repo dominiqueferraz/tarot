@@ -177,6 +177,37 @@ void main() {
     }
   });
 
+  test(
+    'delayed recognition needs feedback and survives independent retry copies',
+    () {
+      final p = BlindPlayer(Persona.average, 21, delayedLearning: true);
+      final lesson = visible(ElementDeal(puzzles.first));
+      final route = lesson.hint!;
+      final kind = gesture(lesson, route);
+      p.choose(lesson);
+      expect(p.recalls(kind), isFalse);
+      p.accepted(lesson, route, lesson.goals, followed: true);
+      p.observe(lesson.goals);
+      expect(p.recalls(kind), isTrue);
+      final retry = p.fork()..beginDeal(22, retry: true);
+      final free = visible(ElementDeal(puzzles[16]));
+      expect(free.goals.length, greaterThanOrEqualTo(2));
+      final goal = free.goals.keys.first;
+      for (var i = 0; i < 3; i++) {
+        expect(retry.recognition(goal), closeTo(.5 + i / 6, 1e-8));
+        final path = retry.choose(free)!;
+        retry.accepted(free, path, const {}, followed: false);
+        retry.observe(const {});
+      }
+      retry.beginDeal(23);
+      expect(retry.recognition(goal), 1);
+      expect(retry.focusBonus, 1);
+      expect(p.recognition(goal), .5);
+      expect(p.focusBonus, 0);
+      expect(BlindPlayer(Persona.average, 21).recognition(goal), 1);
+    },
+  );
+
   test('practice requires visible progress and retries count only once', () {
     final lesson = visible(ElementDeal(puzzles.first));
     final free = visible(ElementDeal(puzzles[11]));

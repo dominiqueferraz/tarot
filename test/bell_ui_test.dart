@@ -41,10 +41,10 @@ void main() {
             artwork: art,
             initialCardEdition: CardEdition.engraved,
             initialLanguage: language,
-            unlockedPuzzle: '136',
+            unlockedPuzzle: '129',
           ),
         );
-        await openPhase(tester, '136', strings: s);
+        await openPhase(tester, '129', strings: s);
         final d = tester
             .widget<ElementPage>(find.byType(ElementPage))
             .active!

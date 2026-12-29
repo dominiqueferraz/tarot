@@ -19,29 +19,42 @@ void main() {
   ElementDeal open(int level) => ElementDeal(catalog.puzzles[level - 1]);
   List<int> path(ElementDeal deal, String route) =>
       route.split(' ').map(deal.size.parseCell).toList();
-  test('the house connects an escort and keeps its gold after escape', () {
-    final d = ElementDeal(catalog.puzzles[21], refillSeed: 53);
-    expect(d.gilded, path(d, 'A1 A3').toSet());
-    for (final step in ['E3 E2 D2', 'D2 D1', 'D1 C1']) {
-      expect(d.play(path(d, step)), isTrue);
+  test(
+    'the historical house connects an escort and keeps its gold after escape',
+    () {
+      final d = ElementDeal(
+        catalog.savedDealPuzzle(catalog.puzzles[21], 101),
+        refillSeed: 53,
+      );
       expect(d.gilded, path(d, 'A1 A3').toSet());
-    }
-    expect(d.play(path(d, 'C1 B1 A1')), isTrue);
-    expect(d.companionHome, isTrue);
-    expect(d.gilded, path(d, 'A1 A3 B1 C1').toSet());
-    for (final step in ['B1 F1 F2 B2 B1', 'E2 D2 D3 C3 B3', 'B3 G3 G5 B5 B3']) {
-      expect(d.play(path(d, step)), isTrue);
-    }
-    expect(d.escapeTile, isNotNull);
-    expect(d.animalCell, d.size.parseCell('E3'));
-    expect(d.gilded, containsAll([d.homeCell, d.animalCell]));
-    expect(d.progress[ElementTile.gilding], d.gilded.length);
-    expect(visible(d).size.gilded, d.gilded);
-  });
+      for (final step in ['E3 E2 D2', 'D2 D1', 'D1 C1']) {
+        expect(d.play(path(d, step)), isTrue);
+        expect(d.gilded, path(d, 'A1 A3').toSet());
+      }
+      expect(d.play(path(d, 'C1 B1 A1')), isTrue);
+      expect(d.companionHome, isTrue);
+      expect(d.gilded, path(d, 'A1 A3 B1 C1').toSet());
+      for (final step in [
+        'B1 F1 F2 B2 B1',
+        'E2 D2 D3 C3 B3',
+        'B3 G3 G5 B5 B3',
+      ]) {
+        expect(d.play(path(d, step)), isTrue);
+      }
+      expect(d.escapeTile, isNotNull);
+      expect(d.animalCell, d.size.parseCell('E3'));
+      expect(d.gilded, containsAll([d.homeCell, d.animalCell]));
+      expect(d.progress[ElementTile.gilding], d.gilded.length);
+      expect(visible(d).size.gilded, d.gilded);
+    },
+  );
 
-  test('a kitten carries gold only from a gilded square', () {
+  test('a historical kitten carries gold only from a gilded square', () {
     for (final connected in [false, true]) {
-      final d = ElementDeal(catalog.puzzles[24], refillSeed: 57);
+      final d = ElementDeal(
+        catalog.savedDealPuzzle(catalog.puzzles[24], 101),
+        refillSeed: 57,
+      );
       d.gilded
         ..clear()
         ..addAll(path(d, connected ? 'F3 B4' : 'F3 F7'));
@@ -433,14 +446,14 @@ void main() {
   });
 
   test(
-    'the puppy board keeps its cascade without repeating the gauge lesson',
+    'the puppy board offers a rectangle without repeating the gauge lesson',
     () {
       final deal = open(22);
       expect(deal.level.suggestions, isEmpty);
       final route = path(deal, 'A2 D2 D3 A3 A2');
       final rectangle = deal.inspect(route)!;
       expect(rectangle.kind, ElementMove.rectangle);
-      expect(rectangle.resolutions, hasLength(2));
+      expect(rectangle.resolutions, hasLength(1));
       expect(deal.play(route), isTrue);
       expect(deal.animalCell, isNotNull);
     },
@@ -540,6 +553,7 @@ void main() {
   test('trumpet fires adjacent numbers and reserves the landing throughout the cascade', () {
     final d = open(121);
     final route = path(d, 'C5 D5 D6');
+    d.board[d.size.parseCell('E6')] = ElementTile.wand4;
     final action = d.inspect(route)!;
     expect(action.cascades, isTrue);
     expect(

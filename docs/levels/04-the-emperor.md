@@ -1,30 +1,30 @@
 # IV · The Emperor · 101–120
 
-## Playable deals · version 100
+## Playable deals · version 106
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 101 | Normal | 8 × 8 | 36 | ram, 3 mercury, 3 shutter, 20 cup | 0 |
+| 101 | Normal | 8 × 8 | 25 | ram, 3 mercury, 20 cup, 3 stone | 0 |
 | 102 | Normal | 6 × 6 | 25 | 7 salt, 11 sulfur, 3 iron, 13 wand | 2 |
-| 103 | Hard | 8 × 8 | 17 | 6 sulfur, 3 iron, 27 cup | 0 |
-| 104 | Normal | 8 × 8 | 30 | 7 copper ore, 6 sulfur, 19 wand, 3 shutter, 3 mercury | 0 |
-| 105 | Normal | 8 × 8 | 27 | 6 copper ore, 38 coin, 3 stone, 3 mercury | 0 |
-| 106 | Normal | 7 × 7 | 26 | 14 copper ore, 3 iron | 0 |
-| 107 | Normal | 8 × 8 | 33 | 26 cup, 26 sword, 3 iron, 3 mercury | 0 |
-| 108 | Hard | 8 × 8 | 24 | ram, 3 sulfur, 8 wand, 3 vine, 3 scroll | 0 |
+| 103 | Hard | 8 × 8 | 19 | 3 iron, 13 copper ore | 0 |
+| 104 | Normal | 8 × 8 | 30 | 9 canal, 7 salt | 0 |
+| 105 | Normal | 8 × 8 | 25 | 6 copper ore, 40 coin, 15 wand, 3 vine | 0 |
+| 106 | Normal | 7 × 7 | 34 | 3 iron, 7 salt | 0 |
+| 107 | Normal | 8 × 8 | 30 | 26 cup, 26 sword, 3 iron, 4 sulfur | 0 |
+| 108 | Hard | 8 × 8 | 21 | ram, 3 sulfur, 8 wand, 3 mercury, 3 shutter | 0 |
 | 109 | Normal | 8 × 8 | 36 | 6 salt, 26 wand, 3 stone | 0 |
-| 110 | Normal | 8 × 8 | 35 | 45 cup, 36 wand, 3 mercury, 8 canal | 0 |
+| 110 | Normal | 8 × 8 | 33 | 45 cup, 36 wand, 3 mercury, 8 canal | 0 |
 | 111 | Normal | 8 × 8 | 36 | 7 salt, 4 sulfur, 3 shutter, 13 coin | 0 |
 | 112 | Normal | 8 × 8 | 36 | 10 cup, 3 stone, 3 vine, 8 sword, 3 scroll | 0 |
 | 113 | Hard | 7 × 7 | 24 | ram, 3 salt, 3 sulfur, 3 iron, 13 cup | 0 |
 | 114 | Normal | 8 × 8 | 29 | 29 coin, 3 vine | 0 |
-| 115 | Normal | 7 × 6 | 28 | 9 salt, 9 sulfur, 4 iron, 38 gilding, 13 wand | 0 |
-| 116 | Normal | 8 × 8 | 31 | 9 sulfur, 28 coin, 3 shutter, 25 wand | 0 |
-| 117 | Normal | 7 × 7 | 30 | 4 copper ore, 7 salt, 3 iron, 12 wand | 0 |
+| 115 | Normal | 7 × 6 | 36 | 3 salt, 3 sulfur, 4 iron, 38 gilding, 13 wand | 0 |
+| 116 | Normal | 8 × 8 | 26 | 9 sulfur, 28 coin, 25 wand, 3 stone | 0 |
+| 117 | Normal | 7 × 7 | 34 | 7 salt, 3 iron, 12 wand, 13 cup | 0 |
 | 118 | Normal | 8 × 8 | 28 | ram, 4 copper ore, 8 coin, 3 shutter, 18 sword | 0 |
-| 119 | Normal | 8 × 8 | 24 | 6 salt, 16 wand, 3 vine | 0 |
+| 119 | Normal | 8 × 8 | 29 | 51 gilding, 3 mercury | 0 |
 | 120 | Normal | 8 × 8 | 36 | 3 salt, 9 sword, 3 stone, 3 vine, 7 canal, 7 coin | 0 |
 
 ## Earlier design and playtests

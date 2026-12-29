@@ -12,6 +12,7 @@ import 'package:tarot_squared/fool/stroke.dart';
 import 'campaign_targets.dart';
 import 'blind_calibration.dart';
 import 'blind_player.dart';
+import 'mechanic_usage.dart';
 
 class _FirstFall extends ElementDeal {
   _FirstFall(super.puzzle, {required super.refillSeed});
@@ -204,7 +205,9 @@ void main() {
       }.contains(tile);
 
   test('a prepared cascade belongs to its unchanged deal and plays once', () {
-    final puzzle = playable.puzzles[235];
+    final puzzle = playable.puzzles.firstWhere(
+      (p) => ElementDeal(p).options().any((move) => move.cascades),
+    );
     final deal = ElementDeal(puzzle);
     final other = ElementDeal(puzzle);
     final route = deal
@@ -435,7 +438,7 @@ void main() {
 
   test('a fifth Coin in a column is replaced across separate clears', () {
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles[10], 80);
-    final deal = ElementDeal(puzzle);
+    final deal = ElementDeal(puzzle, legacyCardSupply: true);
     for (final path in deal.level.guide) {
       expect(deal.play(path), isTrue);
     }
@@ -1217,7 +1220,10 @@ void main() {
         };
         expect(matching, isNotEmpty);
         expect(move.cells.where((i) => d.board[i].numbered).toSet(), matching);
-        expect(move.resolutions.first.absorbed, isEmpty);
+        expect(
+          move.resolutions.first.absorbed.values,
+          everyElement(suit.filledCard(2)),
+        );
         final refill = move.resolutions[1].refillBefore!;
         expect(
           refill.armed.map((i) => i - (refill.falls[i] ?? 0) * d.size.columns),
@@ -1299,6 +1305,13 @@ void main() {
           at('D3'): ElementTile.wand2,
           at('D2'): ElementTile.wand2,
         });
+        final usage = MechanicUsage()..before(d, stroke);
+        expect(usage.used, containsAll(['stamp', 'rank2']));
+        expect(usage.used, isNot(contains('make')));
+        d.board[at('D2')] = ElementTile.stampedCup;
+        final mismatch = MechanicUsage()..before(d, d.inspect(path)!);
+        expect(mismatch.used, isNot(contains('stamp')));
+        d.board[at('D2')] = ElementTile.stampedWand;
         expect(stroke.resolutions[1].refillBefore!.armed, hasLength(1));
         expect(d.play(path), isTrue);
         expect(d.moves, 1);
@@ -1535,49 +1548,51 @@ void main() {
     },
   );
 
-  test('011 leaves the first crystal and both Twos for free play', () {
-    final p = catalog.puzzles[10];
-    expect(p.compulsoryMoves, 3);
-    for (final seed in seeds) {
-      final d = ElementDeal(p, refillSeed: seed), at = d.size.parseCell;
-      for (final stage in [
-        ElementTile.salt,
-        ElementTile.settling,
-        ElementTile.semi,
-      ]) {
-        expect(d.board[at('F4')], stage);
-        final stroke = d.inspect(d.lesson!)!;
-        final gain = d.gains(stroke);
-        final before = scoredGoals(d);
-        expect(d.play(stroke.path), isTrue);
-        expect(scoredGoals(d) - before, gain);
+  test(
+    '011 leaves the first crystal for free play without handing out Twos',
+    () {
+      final p = catalog.puzzles[10];
+      expect(p.compulsoryMoves, 3);
+      for (final seed in seeds) {
+        final d = ElementDeal(p, refillSeed: seed), at = d.size.parseCell;
+        for (final stage in [
+          ElementTile.salt,
+          ElementTile.settling,
+          ElementTile.semi,
+        ]) {
+          expect(d.board[at('F4')], stage);
+          final stroke = d.inspect(d.lesson!)!;
+          final gain = d.gains(stroke);
+          final before = scoredGoals(d);
+          expect(d.play(stroke.path), isTrue);
+          expect(scoredGoals(d) - before, gain);
+        }
+        expect(d.lesson, isNull);
+        expect(d.remaining, p.limit - 3);
+        expect(d.progress[ElementTile.salt], 2);
+        expect(d.progress[ElementTile.wand], 2);
+        expect(d.board[at('B3')].hits, 1);
+        expect(d.board[at('C3')].hits, 2);
+        expect(d.level.opening.where((t) => t.numbered), isEmpty);
+        final stop = d.suggestedStroke!;
+        expect(stop.path, ['G2', 'G3', 'G4'].map(at));
+        expect(d.play(stop.path), isTrue);
+        expect(d.board[at('G4')].hits, 1);
+        expect(d.board[at('F4')], ElementTile.crystal);
+        final square = d.suggestedStroke!;
+        expect(square.kind, ElementMove.rectangle);
+        expect(square.firstImpact, contains(at('F4')));
+        expect(d.play(square.path), isTrue);
+        expect(d.suggestedStroke, isNull);
+        expect(
+          d.level.goals[ElementTile.salt]! - d.progress[ElementTile.salt]!,
+          greaterThanOrEqualTo(10),
+        );
+        expect(d.progress[ElementTile.wand], 4);
       }
-      expect(d.lesson, isNull);
-      expect(d.remaining, p.limit - 3);
-      expect(d.progress[ElementTile.salt], 2);
-      expect(d.progress[ElementTile.wand], 2);
-      expect(d.board[at('B3')].hits, 1);
-      expect(d.board[at('C3')].hits, 2);
-      expect(d.inspect([at('A3')]), isNotNull);
-      expect(d.inspect([at('F3')]), isNotNull);
-      final stop = d.suggestedStroke!;
-      expect(stop.path, ['G2', 'G3', 'G4'].map(at));
-      expect(d.play(stop.path), isTrue);
-      expect(d.board[at('G4')].hits, 1);
-      expect(d.board[at('F4')], ElementTile.crystal);
-      final square = d.suggestedStroke!;
-      expect(square.kind, ElementMove.rectangle);
-      expect(square.firstImpact, contains(at('F4')));
-      expect(d.play(square.path), isTrue);
-      expect(d.suggestedStroke, isNull);
-      expect(
-        d.level.goals[ElementTile.salt]! - d.progress[ElementTile.salt]!,
-        greaterThanOrEqualTo(10),
-      );
-      expect(d.progress[ElementTile.wand], 4);
-    }
-    expect(catalog.puzzles[11].elements.suggestions, isEmpty);
-  });
+      expect(catalog.puzzles[11].elements.suggestions, isEmpty);
+    },
+  );
 
   test(
     'required and optional demonstrations leave every counter unfinished',
@@ -1596,9 +1611,14 @@ void main() {
               if (puzzle.id == '021' && path == null) {
                 expect(d.gilded, hasLength(1), reason: reason);
                 expect(
-                  d.options(traceDepth: 4, followOptionalGuide: false).where(
-                    (stroke) => d.gildingWave(stroke, 0).difference(d.gilded).isNotEmpty,
-                  ),
+                  d
+                      .options(traceDepth: 4, followOptionalGuide: false)
+                      .where(
+                        (stroke) => d
+                            .gildingWave(stroke, 0)
+                            .difference(d.gilded)
+                            .isNotEmpty,
+                      ),
                   isEmpty,
                   reason: reason,
                 );
@@ -1920,8 +1940,12 @@ void main() {
         opening.board.where((t) => t.grain),
         everyElement(ElementTile.salt),
       );
-      if (!opening.level.stagedRefills) {
-        expect(opening.board.any((t) => t.numbered), opening.level.maxRank > 0);
+      for (final tile in opening.board.where((tile) => tile.numbered)) {
+        expect(
+          tile.rank,
+          inInclusiveRange(2, opening.level.maxRank),
+          reason: puzzle.id,
+        );
       }
       final saltStages = <ElementTile>{};
       var droppedCard = false;
@@ -1993,7 +2017,7 @@ void main() {
             (rank) =>
                 opening.level.goals.keys.every((goal) => goal.rank != rank),
           );
-      expect(droppedCard, eligibleRanks.isNotEmpty, reason: puzzle.id);
+      if (droppedCard) expect(eligibleRanks, isNotEmpty, reason: puzzle.id);
     }
   });
 

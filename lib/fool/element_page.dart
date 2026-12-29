@@ -16,6 +16,7 @@ import '../diagnostics/board_metrics.dart';
 import '../diagnostics/touch_trace.dart';
 import '../dialogs.dart';
 import '../display_card.dart';
+import '../hint_bubble.dart';
 import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../lives.dart';
@@ -833,14 +834,18 @@ class _ElementPageState extends State<ElementPage>
               mainAxisSize: MainAxisSize.min,
               children: [
                 for (final right in [false, true])
-                  IconButton(
-                    key: Key(right ? 'turn-right' : 'turn-left'),
-                    iconSize: 38,
-                    padding: const EdgeInsets.all(14),
-                    color: chapter.ink,
-                    tooltip: right ? s.turnRight : s.turnLeft,
-                    icon: Icon(right ? Icons.rotate_right : Icons.rotate_left),
-                    onPressed: () => Navigator.pop(context, right),
+                  HintBubble.tooltip(
+                    message: right ? s.turnRight : s.turnLeft,
+                    child: IconButton(
+                      key: Key(right ? 'turn-right' : 'turn-left'),
+                      iconSize: 38,
+                      padding: const EdgeInsets.all(14),
+                      color: chapter.ink,
+                      icon: Icon(
+                        right ? Icons.rotate_right : Icons.rotate_left,
+                      ),
+                      onPressed: () => Navigator.pop(context, right),
+                    ),
                   ),
               ],
             ),
@@ -1711,9 +1716,15 @@ class _ElementPageState extends State<ElementPage>
   }
 
   ({int cell, String text})? _openingHint(AppLocalizations s) {
-    if (_openingHintDismissed || resolving || path.isNotEmpty) return null;
+    if (_openingHintDismissed ||
+        deal.finished ||
+        resolving ||
+        path.isNotEmpty) {
+      return null;
+    }
     if (deal.animalCell case final cell?
-        when widget.helpProgress.introducesCompanion(widget.puzzle)) {
+        when deal.moves == 0 &&
+            widget.helpProgress.introducesCompanion(widget.puzzle)) {
       return (
         cell: cell,
         text: deal.animal == Companion.squirrel && deal.legacySquirrel
@@ -1757,10 +1768,10 @@ class _ElementPageState extends State<ElementPage>
     ElementMove.whirlwind => s.whirlwindHint,
     ElementMove.elastic => s.elasticHint,
     _ when widget.puzzle.id == '242' => s.zincHint,
-    ElementMove.revolution => s.revolutionRule,
+    ElementMove.revolution => s.wheelTurnHint,
     _ when deal.board[action.path.last] == ElementTile.bell =>
       s.foundryBellHint,
-    _ when deal.level.canals.isNotEmpty => s.canalRule,
+    _ when deal.puzzle.id == '072' => s.canalHint,
     _ when deal.puzzle.id == '192' =>
       deal.board.contains(ElementTile.mirror) ? s.mirrorHint : s.shieldHint,
     _
@@ -1783,7 +1794,8 @@ class _ElementPageState extends State<ElementPage>
       deal.moves == 0 ? s.archiveMercuryHint : s.archiveMercuryTrace,
     _ when widget.puzzle.id == '169' =>
       deal.moves == 0 ? s.archiveIceRule : s.archiveIceCorner,
-    _ when widget.puzzle.id == '043' => s.archiveFiveRule,
+    ElementMove.make when widget.puzzle.id == '043' => s.makeFiveHint,
+    ElementMove.tap when widget.puzzle.id == '043' => s.fireFiveHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.orchard076 =>
       s.orchardCopperHint,
     _ when deal.puzzle.id == '092' && deal.level.vines.isNotEmpty =>
@@ -1794,7 +1806,8 @@ class _ElementPageState extends State<ElementPage>
           : deal.moves == 0
           ? s.orchardFenceHint
           : s.orchardFenceOpen,
-    _ when widget.puzzle.id == '067' => s.orchardSixRule,
+    ElementMove.make when widget.puzzle.id == '067' => s.makeSixHint,
+    ElementMove.tap when widget.puzzle.id == '067' => s.fireSixHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.foundry121 => s.foundryTinHint,
     _ when widget.puzzle.id == '135' => s.foundryRiteHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.bridge101 =>
@@ -1804,15 +1817,15 @@ class _ElementPageState extends State<ElementPage>
     _ when widget.puzzle.id == "152" => s.justiceInkHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.chariot161 => s.chariotLeadHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.justice181 => s.justiceGoldHint,
-    ElementMove.equalize => s.justiceEqualizeRule,
+    ElementMove.equalize => s.justiceHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.hermit201 => s.phosphorusHint,
-    ElementMove.solitude => s.hermitSolitudeRule,
-    ElementMove.advance => s.chariotAdvanceRule,
+    ElementMove.solitude => s.hermitHint,
+    ElementMove.advance => s.chariotHint,
     ElementMove.attract => s.loversAttractionHint,
     ElementMove.order => s.emperorOrderHint,
     ElementMove.grow => s.orchardGrowHint,
-    ElementMove.sweep => s.archivePopessRule,
-    ElementMove.crackFire => s.archiveCrackedRule,
+    ElementMove.sweep => s.openBookHint,
+    ElementMove.crackFire => s.crackedHint,
     ElementMove.transmute => s.elementMagicianHint,
     ElementMove.spark when deal.puzzle.textKey == PuzzleTextKey.firstEmber =>
       s.elementFirstSpark,
@@ -2441,9 +2454,14 @@ class _ElementPageState extends State<ElementPage>
     final w = pitch * size.columns, h = pitch * size.rows;
     _metrics?.data['cellDp'] = (pitch * 10).round() / 10;
     final tutorial = deal.tutorialStep;
-    final guided = !resolving && path.isEmpty
+    final guided = !deal.finished && !resolving && path.isEmpty
         ? (tutorial == null ? _suggestion : deal.inspect(tutorial))
         : null;
+    final guidedText = guided == null
+        ? null
+        : _showSuggestions && widget.puzzle.id == ArcanaReserve.debut
+        ? (deal.moves == 0 ? s.reserveSetup : s.reserveCascade)
+        : hint(s, guided);
     final preview = path.isEmpty ? null : deal.inspect(path);
     final openingHint = guided == null ? _openingHint(s) : null;
     final displayed = guided ?? preview;
@@ -2638,7 +2656,7 @@ class _ElementPageState extends State<ElementPage>
     final sideCards = guided?.kind == ElementMove.rectangle
         ? guided!.cells.where((i) => deal.board[i].numbered)
         : const <int>[];
-    final guidePlacement = guided == null
+    final effectPlacement = guided == null
         ? null
         : _hintPlacement(
             (guided.kind == ElementMove.tap ||
@@ -2673,6 +2691,18 @@ class _ElementPageState extends State<ElementPage>
           );
     Offset centerOf(int i) =>
         Offset((size.columnOf(i) + .5) * pitch, (size.rowOf(i) + .5) * pitch);
+    final guidePlacement = guided == null
+        ? null
+        : GuideHint.clearPlacement(
+            context,
+            Size(w, h),
+            pitch,
+            guidedText!,
+            guided.path.map(centerOf),
+            effectPlacement!,
+            _hintPlacement(guided.path, pitch),
+            centerTail: sideCards.isNotEmpty,
+          );
     final highlighted =
         !_falling &&
             (shot?.echoOrigin != null ||
@@ -3264,6 +3294,8 @@ class _ElementPageState extends State<ElementPage>
                     label: s.labelWithDetail(size.cellLabel(i), cellName(i)),
                     hint: openingHint?.cell == i
                         ? openingHint!.text
+                        : guided?.path.first == i
+                        ? guidedText
                         : scrolls.contains(i)
                         ? null
                         : landings.contains(i)
@@ -3274,19 +3306,6 @@ class _ElementPageState extends State<ElementPage>
                         ? s.elasticHint
                         : tiles[i] == ElementTile.strength
                         ? s.whirlwindHint
-                        : guided != null &&
-                              (guided.path.first == i &&
-                                      (deal.puzzle.id == '021' ||
-                                          deal.board[guided.path.last] ==
-                                              ElementTile.bell ||
-                                          deal.scrolls.contains(
-                                            guided.path.last,
-                                          )) ||
-                                  guided.kind == ElementMove.tap &&
-                                      guided.path.first == i &&
-                                      tiles[i].rank == 2 &&
-                                      deal.facing.isNotEmpty)
-                        ? hint(s, guided)
                         : null,
                     onTap: canVisit(i) ? () => accessibleVisit(i) : null,
                     child: DecoratedBox(
@@ -3864,12 +3883,10 @@ class _ElementPageState extends State<ElementPage>
                   child: GuideHint(
                     pitch: pitch,
                     placement: guidePlacement!,
-                    centerTail: sideCards.isNotEmpty,
-                    explanation:
-                        _showSuggestions &&
-                            widget.puzzle.id == ArcanaReserve.debut
-                        ? (deal.moves == 0 ? s.reserveSetup : s.reserveCascade)
-                        : hint(s, guided),
+                    centerTail:
+                        sideCards.isNotEmpty &&
+                        guidePlacement == effectPlacement,
+                    explanation: guidedText!,
                   ),
                 ),
             ],

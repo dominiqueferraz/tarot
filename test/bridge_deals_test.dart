@@ -5,7 +5,7 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'bridge_replays.dart';
+import 'element_replays.dart';
 
 void main() {
   final levels = PuzzleCatalog.parse(
@@ -68,7 +68,7 @@ void main() {
     final puzzle = levels[115];
     List<int> firings(String key) {
       final deal = ElementDeal(puzzle), turns = <int>[];
-      for (final step in bridgeReplays['116']![key]!.split(';')) {
+      for (final step in elementReplays['116']![key]!.split(';')) {
         final path = step.split(' ').map(puzzle.size.parseCell).toList();
         if (deal.inspect(path)!.kind == ElementMove.order) {
           turns.add(deal.moves + 1);
@@ -79,7 +79,7 @@ void main() {
       return turns;
     }
 
-    expect(firings('withEmperor').first, 1);
+    expect(firings('clear').first, 1);
     expect(firings('goalFirst').first, greaterThan(1));
     expect(firings('withoutEmperor'), isEmpty);
   });

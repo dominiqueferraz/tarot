@@ -1,31 +1,31 @@
 # VII · The Chariot · 161–180
 
-## Playable deals · version 100
+## Playable deals · version 106
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 161 | Normal | 8 × 8 | 28 | foals, 10 sulfur, 16 sword, 3 shutter, 29 cup | 0 |
+| 161 | Normal | 8 × 8 | 30 | foals, 10 sulfur, 31 sword, 3 shutter, 15 wand | 0 |
 | 162 | Normal | 8 × 8 | 36 | 3 lead, 7 salt, 8 sulfur, 10 cup, 3 ink | 1 |
 | 163 | Hard | 8 × 8 | 24 | 3 copper ore, 3 salt, 3 lead, 3 vine, 10 cup | 0 |
-| 164 | Normal | 8 × 8 | 24 | 4 ink, 10 sulfur, 17 cup | 0 |
-| 165 | Normal | 8 × 8 | 27 | 15 copper ore, 3 vine | 0 |
-| 166 | Normal | 8 × 7 | 30 | 5 copper ore, 4 salt, 9 sword, 3 shutter, 3 scroll | 0 |
-| 167 | Normal | 8 × 7 | 24 | 7 sulfur, 34 sword, 7 canal | 0 |
+| 164 | Normal | 8 × 8 | 30 | 4 ink, 10 sulfur, 3 iron | 0 |
+| 165 | Normal | 8 × 8 | 32 | 17 salt, 3 ink | 0 |
+| 166 | Normal | 8 × 7 | 27 | 9 copper ore, 8 salt, 11 sword, 3 shutter, 3 stone | 0 |
+| 167 | Normal | 8 × 7 | 26 | 34 sword, 7 canal, 5 silver | 0 |
 | 168 | Hard | 8 × 8 | 24 | foals, 5 wand, 3 mercury, 11 sword, 3 scroll | 0 |
-| 169 | Normal | 8 × 7 | 33 | 7 sulfur, 26 wand, 3 iron, 3 shield, 21 cup | 0 |
-| 170 | Normal | 8 × 7 | 27 | 6 sulfur, 33 wand, 18 cup, 3 shield | 0 |
-| 171 | Normal | 8 × 8 | 34 | 3 bell, 3 mercury, 43 coin | 0 |
+| 169 | Normal | 8 × 7 | 35 | 7 sulfur, 26 wand, 3 iron, 3 shield, 21 cup | 0 |
+| 170 | Normal | 8 × 7 | 36 | 6 sulfur, 27 wand, 3 shield, 51 gilding | 0 |
+| 171 | Normal | 8 × 8 | 34 | 3 bell, 3 salt, 3 vine | 0 |
 | 172 | Normal | 8 × 7 | 24 | 7 copper ore, 41 coin, 3 iron | 0 |
-| 173 | Hard | 8 × 8 | 17 | 3 lead, 3 ink, 25 cup | 0 |
-| 174 | Normal | 8 × 8 | 35 | foals, 3 sulfur, 18 cup, 3 stone, 5 vine, 12 sword | 0 |
+| 173 | Hard | 8 × 8 | 18 | 3 lead, 3 ink, 5 canal, 24 tin, 87 wand | 0 |
+| 174 | Normal | 8 × 8 | 29 | foals, 3 sulfur, 18 cup, 3 stone, 13 sword, 3 mercury | 0 |
 | 175 | Normal | 8 × 7 | 36 | 3 lead, 6 salt, 4 sulfur, 3 scroll, 9 coin | 0 |
-| 176 | Normal | 8 × 7 | 24 | 3 lead, 10 sulfur, 10 silver, 3 shutter, 10 coin | 0 |
-| 177 | Normal | 8 × 7 | 26 | 7 sulfur, 28 coin, 21 cup, 3 shield | 0 |
+| 176 | Normal | 8 × 7 | 24 | 3 lead, 10 silver, 3 shutter, 10 coin, 10 wand | 0 |
+| 177 | Normal | 8 × 7 | 26 | 3 shield, 6 copper ore, 7 salt, 12 sword | 0 |
 | 178 | Normal | 8 × 7 | 27 | foals, 3 lead, 10 sulfur, 9 cup, 3 shutter | 0 |
-| 179 | Normal | 8 × 7 | 25 | 17 tin, 74 coin, 3 bell | 0 |
-| 180 | Normal | 8 × 8 | 33 | 13 copper ore, 7 sulfur, 3 iron, 3 ink, 18 coin | 0 |
+| 179 | Normal | 8 × 7 | 24 | 3 bell, 7 salt, 3 stone, 54 wand | 0 |
+| 180 | Normal | 8 × 8 | 25 | 3 copper ore, 3 iron, 19 coin, 3 vine, 16 sword | 0 |
 
 **162 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** Tap the Five at D4 to clear space under the Lead. D3, C4 and D5 hold Salt and C5 is a plain Cup. The first blast leaves all three deliveries to the player and a Salt trace at B2–B3 using the grain moved from C6. Normal Salt refills use an interval of six.
 

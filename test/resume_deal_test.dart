@@ -91,13 +91,9 @@ void main() {
     final reopened = ActiveDeal.restore(saved!, catalog, 12, null)!;
     expect(reopened.elements.scrolls, d.scrolls);
     expect(reopened.elements.board, d.board);
-    final landed = d.size.parseCell('C4');
-    expect(reopened.elements.halfOpenScrolls, contains(landed));
-    final release = reopened.elements.scrollReleaseHint!.path;
-    expect(release.last, landed);
-    expect(reopened.elements.play(release), isTrue);
-    expect(reopened.elements.progress[ElementTile.scroll], 1);
-    expect(current.elements.scrolls, contains(d.size.parseCell('E5')));
+    expect(reopened.elements.halfOpenScrolls, d.halfOpenScrolls);
+    expect(current.elements.scrolls, contains(d.size.parseCell('C3')));
+    expect(current.elements.scrolls, contains(d.size.parseCell('B2')));
     expect(current.elements.board, d.board);
     final previous = jsonDecode(saved!) as List;
     for (final version in [91, 92]) {
@@ -147,6 +143,9 @@ void main() {
     95,
     96,
     98,
+    100,
+    101,
+    105,
   ]) {
     test(
       'historical replay of version $version switches to the current board on restart',
@@ -260,6 +259,7 @@ void main() {
             legacyGoalSupply: version < 86,
             legacyRotation: version < 88,
             legacyIntervals: version < 89,
+            legacyCardSupply: version < 106,
             legacyShapeRefill: version < 100,
             legacyGilding: version <= 90,
             connectedGilding: version >= 98,
@@ -1040,11 +1040,13 @@ void main() {
       final old = ElementDeal(
         puzzle,
         legacyFireMoves: 3,
+        legacyCardSupply: true,
         legacyConnectedSalt: true,
       );
       final fresh = ElementDeal(
         puzzle,
         legacyConnectedSalt: true,
+        legacyCardSupply: true,
         legacyInteractions: true,
       );
       final actions = <List<Object>>[];
@@ -1075,8 +1077,12 @@ void main() {
 
   test('a saved diamond refill survives migration and another save', () async {
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles[17], 42);
-    final old = ElementDeal(puzzle, legacyDiamondMoves: 6);
-    final current = ElementDeal(puzzle);
+    final old = ElementDeal(
+      puzzle,
+      legacyDiamondMoves: 6,
+      legacyCardSupply: true,
+    );
+    final current = ElementDeal(puzzle, legacyCardSupply: true);
     final actions = <List<Object>>[];
     for (final step in [
       'B5 C5 C4',
@@ -1432,7 +1438,7 @@ void main() {
     expect(active.elements.puzzle.limit, catalog.puzzles[12].limit);
   });
 
-  test('version 96 starts empty until a new deal uses connected gold', () {
+  test('version 96 gold ends when the puppy restarts without Gilding', () {
     final old = ActiveDeal.restore(
       '[15,"022",[],53,96,0,0,0,0,0,"standard",0,0,0,false]',
       catalog,
@@ -1444,8 +1450,12 @@ void main() {
     expect(old.elements.play(route), isTrue);
     expect(old.elements.gilded, route.toSet());
     old.restart();
-    expect(old.elements.gilded, hasLength(2));
-    expect(old.elements.gilded, contains(old.elements.homeCell));
+    expect(old.elements.gilded, isEmpty);
+    expect(old.elements.level.gilding, isFalse);
+    expect(old.elements.level.hasCompanion, isTrue);
+    expect(old.elements.level.scrolls, hasLength(3));
+    final practice = ElementDeal(catalog.puzzles[22]);
+    expect(practice.gilded, hasLength(1));
   });
 
   test('historical replay keeps version 90 guide supply until retry', () async {
@@ -1453,6 +1463,7 @@ void main() {
     final path = p.elements.guide.single;
     final before = ElementDeal(
       catalog.savedDealPuzzle(p, 90),
+      legacyCardSupply: true,
       refillSeed: 98,
       legacySupply: true,
       legacyGilding: true,
@@ -1659,7 +1670,7 @@ void main() {
     await tester.tap(find.text(english.play));
     await tester.pumpAndSettle();
     final after = page().active!.elements;
-    expect(find.text(english.puppyHint), findsOneWidget);
+    expect(find.text(english.puppyHint), findsNothing);
     expect(after, isNot(same(before)));
     expect(after.board, before.board);
     expect(after.progress, before.progress);

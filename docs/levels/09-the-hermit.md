@@ -1,31 +1,31 @@
 # IX · The Hermit · 201–220
 
-## Playable deals · version 100
+## Playable deals · version 106
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 201 | Hard | 8 × 8 | 17 | moth, 3 lead, 37 wand, 3 stone, 3 mercury | 0 |
-| 202 | Normal | 8 × 7 | 31 | 5 phosphorus, 10 sulfur, 18 cup, 3 stone, 3 shield | 0 |
-| 203 | Normal | 8 × 7 | 27 | 9 sulfur, 30 sword, 3 iron, 3 shield, 17 wand | 0 |
-| 204 | Normal | 8 × 7 | 30 | 6 phosphorus, 5 tin, 50 cup, 3 shield | 0 |
-| 205 | Normal | 8 × 8 | 24 | 41 wand, 3 vine, 7 canal | 0 |
-| 206 | Normal | 8 × 7 | 24 | 3 shutter, 74 coin, 13 silver, 10 tin | 0 |
-| 207 | Hard | 8 × 7 | 24 | 5 phosphorus, 3 mirror | 0 |
-| 208 | Normal | 8 × 8 | 36 | moth, 4 phosphorus, 20 coin, 3 shield, 3 vine, 15 cup | 0 |
-| 209 | Normal | 8 × 8 | 36 | 3 salt, 4 copper ore, 4 phosphorus, 3 stone, 3 vine, 10 wand | 0 |
-| 210 | Normal | 8 × 7 | 26 | 38 wand, 3 mirror, 3 nugget, 17 sword | 0 |
-| 211 | Normal | 8 × 7 | 36 | 3 phosphorus, 4 sulfur, 3 bell, 3 shield, 10 wand, 10 coin | 0 |
-| 212 | Normal | 8 × 8 | 29 | 7 salt, 3 copper ore, 3 flower, 10 wand | 0 |
-| 213 | Hard | 8 × 8 | 17 | 3 sulfur, 3 salt, 13 coin, 3 shield, 3 flower | 0 |
-| 214 | Normal | 8 × 8 | 36 | moth, 3 phosphorus, 3 copper ore, 18 cup, 3 stone, 3 ink | 0 |
+| 201 | Hard | 8 × 8 | 19 | moth, 3 lead, 37 wand, 3 stone, 3 mercury | 0 |
+| 202 | Normal | 8 × 7 | 36 | 5 phosphorus, 10 sulfur, 18 cup, 3 stone, 3 shield | 0 |
+| 203 | Normal | 8 × 7 | 28 | 9 sulfur, 30 sword, 3 iron, 3 shield, 17 wand | 0 |
+| 204 | Normal | 8 × 7 | 36 | 6 phosphorus, 5 tin, 7 salt, 3 scroll, 10 coin | 0 |
+| 205 | Normal | 8 × 8 | 27 | 7 canal, 3 salt, 23 wand, 3 vine | 0 |
+| 206 | Normal | 8 × 8 | 27 | 8 silver, 3 iron, 3 ink, 51 wand | 0 |
+| 207 | Hard | 8 × 7 | 20 | 3 mirror, 11 sulfur, 16 wand | 0 |
+| 208 | Normal | 8 × 8 | 35 | moth, 4 phosphorus, 20 coin, 3 shield, 15 cup, 3 mercury | 0 |
+| 209 | Normal | 8 × 8 | 28 | 4 salt, 3 stone, 3 vine, 3 shutter, 13 cup | 0 |
+| 210 | Normal | 8 × 7 | 24 | 3 mirror, 3 nugget, 3 lead, 5 canal, 90 sword | 0 |
+| 211 | Normal | 8 × 7 | 36 | 3 phosphorus, 4 sulfur, 3 bell, 10 wand, 10 coin, 3 iron | 0 |
+| 212 | Normal | 8 × 8 | 24 | 7 salt, 3 flower, 70 wand | 0 |
+| 213 | Hard | 8 × 8 | 18 | 8 sulfur, 9 salt, 3 flower | 0 |
+| 214 | Normal | 8 × 8 | 29 | moth, 3 copper ore, 28 cup, 3 stone, 28 sword, 3 mercury | 0 |
 | 215 | Normal | 8 × 8 | 36 | 4 phosphorus, 14 sulfur, 3 shield, 3 mercury, 27 cup | 0 |
-| 216 | Normal | 8 × 7 | 25 | 3 lead, 9 silver, 38 sword, 3 mirror | 0 |
-| 217 | Normal | 8 × 8 | 33 | 3 lead, 10 sulfur, 36 coin, 3 flower | 0 |
-| 218 | Normal | 8 × 8 | 31 | moth, 35 cup, 39 sword, 3 vine | 0 |
-| 219 | Normal | 8 × 8 | 25 | 44 sword, 3 iron, 3 vine, 23 wand, 10 canal | 0 |
-| 220 | Normal | 8 × 8 | 36 | 3 salt, 3 phosphorus, 3 bell, 3 ink, 13 wand | 0 |
+| 216 | Normal | 8 × 7 | 30 | 3 lead, 13 sword, 3 mirror, 7 salt, 50 gilding | 0 |
+| 217 | Normal | 8 × 8 | 36 | 3 lead, 7 sulfur, 3 flower, 3 scroll | 0 |
+| 218 | Normal | 8 × 8 | 36 | moth, 26 cup, 29 sword, 3 scroll | 0 |
+| 219 | Normal | 8 × 8 | 31 | 44 sword, 3 iron, 23 wand, 10 canal, 3 ink | 0 |
+| 220 | Normal | 8 × 8 | 32 | 3 salt, 3 phosphorus, 3 bell, 11 coin, 3 vine | 0 |
 
 ## Earlier design and playtests
 

@@ -23,8 +23,8 @@ void main() {
     return d;
   }
 
-  test('a direct hit washes Ink independently of the covered piece on 239', () {
-    final d = ElementDeal(catalog.puzzles[238], refillSeed: 1234);
+  test('a direct hit washes Ink independently of the covered piece on 164', () {
+    final d = ElementDeal(catalog.puzzles[163], refillSeed: 1234);
     final cell = d.size.parseCell('C3');
     expect(d.stains, contains(cell));
     d.board[d.size.parseCell('C1')] = d.board[d.size.parseCell('C2')] =
@@ -36,12 +36,12 @@ void main() {
   });
 
   test('Echo skips trapped cards even beside the ringing trace', () {
-    final d = ElementDeal(catalog.puzzles[199]);
+    final d = ElementDeal(catalog.puzzles[129]);
     final at = d.size.parseCell;
-    final trapped = at('C4');
+    final trapped = at('C3');
     d.board[trapped] = ElementTile.wand7;
     d.vines.add(trapped);
-    final path = [at('B5'), at('C5'), at('D5')];
+    final path = [at('B4'), at('C4'), at('D4')];
     d.board[path.first] = d.board[path[1]] = ElementTile.wand;
     final wave = d.inspect(path)!.resolutions.first;
     expect(wave.pulse, isNotEmpty);

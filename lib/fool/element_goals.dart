@@ -58,6 +58,50 @@ class SulfurStages extends StatelessWidget {
   }
 }
 
+String elementGoalHint(AppLocalizations s, ElementTile tile) {
+  if (tile.pip) return s.goalSuitHint(elementGoalName(s, tile));
+  if (tile.numbered) return s.goalRankHint;
+  return switch (tile.base) {
+    ElementTile.salt => s.goalSaltHint,
+    ElementTile.sulfur => s.goalSulfurHint,
+    ElementTile.copperOre => s.goalCopperHint,
+    ElementTile.mercury => s.goalMercuryHint,
+    ElementTile.tin => s.goalTinHint,
+    ElementTile.silver => s.goalSilverHint,
+    ElementTile.lead => s.goalLeadHint,
+    ElementTile.nugget || ElementTile.gold => s.goalNuggetHint,
+    ElementTile.phosphorus => s.goalPhosphorusHint,
+    ElementTile.antimony => s.goalAntimonyHint,
+    ElementTile.zinc => s.goalZincHint,
+    ElementTile.stone => s.goalStoneHint,
+    ElementTile.iron || ElementTile.warpedIron => s.goalIronHint,
+    ElementTile.bell => s.goalBellHint,
+    ElementTile.vine => s.goalVineHint,
+    ElementTile.ink => s.goalInkHint,
+    ElementTile.shield => s.shieldHint,
+    ElementTile.mirror => s.mirrorHint,
+    ElementTile.cogwheel => s.goalCogwheelHint,
+    ElementTile.elastic => s.goalElasticHint,
+    ElementTile.scroll => s.goalScrollHint,
+    ElementTile.gilding => s.goalGildingHint,
+    ElementTile.canal => s.goalCanalHint,
+    ElementTile.shutter => s.shutterHint,
+    ElementTile.flower => s.goalFlowerHint,
+    ElementTile.fence => s.orchardFenceRule,
+    _ => s.elementGoalRule,
+  };
+}
+
+class _GoalTip extends StatelessWidget {
+  const _GoalTip(this.message, this.child);
+  final String message;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      HintBubble.tooltip(tap: true, message: message, child: child);
+}
+
 Rect _goalBounds(Enum piece) => switch (piece) {
   Companion.puppy => const Rect.fromLTWH(.02, .00, .95, 1.00),
   ElementTile.salt => const Rect.fromLTWH(.10, .33, .80, .53),
@@ -248,17 +292,21 @@ class ElementGoals extends BoardGoals {
               if (animal != null)
                 SizedBox(
                   width: column,
-                  child: Semantics(
-                    label: animal.words(s).name,
-                    checked: companionHome,
-                    child: Center(
-                      child: SizedBox.square(
-                        dimension: portrait,
-                        key: const Key('companion-goal'),
-                        child: _fitGoal(
-                          _goalBounds(animal),
-                          portraitScale,
-                          _companionIcon(animal.goal, portrait),
+                  child: _GoalTip(
+                    animal.words(s).hint,
+                    Semantics(
+                      hint: animal.words(s).hint,
+                      label: animal.words(s).name,
+                      checked: companionHome,
+                      child: Center(
+                        child: SizedBox.square(
+                          dimension: portrait,
+                          key: const Key('companion-goal'),
+                          child: _fitGoal(
+                            _goalBounds(animal),
+                            portraitScale,
+                            _companionIcon(animal.goal, portrait),
+                          ),
                         ),
                       ),
                     ),
@@ -390,14 +438,7 @@ class ElementGoals extends BoardGoals {
         : progress?[tile] ?? 0;
     final remaining = math.max(0, quota - earned);
     final name = elementGoalName(s, tile);
-    final rule = switch (tile) {
-      ElementTile.scroll => s.scrollRule,
-      ElementTile.shutter => s.shutterRule,
-      ElementTile.canal => s.canalRule,
-      ElementTile.gilding => s.gildingRule,
-      ElementTile.flower => s.flowerRule,
-      _ => null,
-    };
+    final rule = elementGoalHint(s, tile);
     final goal = Semantics(
       hint: rule,
       label: tile.numbered
@@ -433,12 +474,6 @@ class ElementGoals extends BoardGoals {
         ),
       ),
     );
-    return rule == null
-        ? goal
-        : Tooltip(
-            message: rule,
-            triggerMode: TooltipTriggerMode.tap,
-            child: goal,
-          );
+    return _GoalTip(rule, goal);
   }
 }

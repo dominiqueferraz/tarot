@@ -7,6 +7,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'chariot_replays.dart';
+import 'companion_replays.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
@@ -28,7 +29,7 @@ void main() {
       expect(level.guide.isNotEmpty, [162, 175].contains(n));
       expect(level.optionalGuide, n == 175);
       expect(p.awardsChariot, n == 175);
-      expect(level.maxRank, level.opening.any((t) => t.numbered) ? (9) : 0);
+      expect(level.maxRank, anyOf(0, 9));
       expect(level.goals[ElementTile.lead], level.hasLead ? 3 : null);
       if (n < 175) expect(level.opening, isNot(contains(ElementTile.chariot)));
     }
@@ -85,7 +86,7 @@ void main() {
   test('each harness stays occupied and the goal needs both foals', () {
     final deal = open(161);
     final attached = <int, bool>{};
-    for (final step in foalReplays['161']!.first.split(';')) {
+    for (final step in companionReplays['161']!.first.split(';')) {
       expect(
         deal.play(step.split(' ').map(deal.size.parseCell).toList()),
         isTrue,

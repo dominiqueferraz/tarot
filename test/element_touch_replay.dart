@@ -19,6 +19,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
+import 'hint_checks.dart';
 import 'app_test.dart' show openPhase, selectHelpLesson;
 import 'companion_replays.dart';
 import 'element_replays.dart';
@@ -130,21 +131,13 @@ Future<void> checkScrollLesson(
       ['C2', 'E2', 'E3', 'C3', 'C2'].map(deal.size.parseCell).toList(),
     )).up();
     await _pumpToAnimationFrame(tester, () {
-      return find.byKey(const ValueKey('scroll-fall-E5')).evaluate().isNotEmpty;
-    }, 'the covered Salt falling to E5');
+      return find.byKey(const ValueKey('scroll-fall-C3')).evaluate().isNotEmpty;
+    }, 'the covered Salt falling to C3');
     await tester.pumpAndSettle();
     expect(deal.moves, 1);
-    expect(deal.scrolls, contains(deal.size.parseCell('E5')));
-    expect(deal.board[deal.size.parseCell('E5')], ElementTile.salt);
-    final landed = deal.size.parseCell('C4');
-    expect(deal.halfOpenScrolls, contains(landed));
-    expect(find.text(words.scrollReleaseHint), findsOneWidget);
-    final next = deal.scrollReleaseHint!.path;
-    expect(next.last, landed);
-    await (await trace(next)).up();
-    await tester.pumpAndSettle();
-    expect(deal.progress[ElementTile.scroll], 1);
-    expect(deal.scrolls, isNot(contains(landed)));
+    expect(deal.scrolls, contains(deal.size.parseCell('C3')));
+    expect(deal.board[deal.size.parseCell('C3')], ElementTile.salt);
+    expect(deal.halfOpenScrolls, isEmpty);
     expect(hint, findsNothing);
     return;
   }
@@ -442,7 +435,7 @@ Future<void> checkCardTaps(
   final catalog =
       loadedCatalog ??
       PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
-  final puzzle = catalog.puzzles.firstWhere((p) => p.id == '006');
+  final puzzle = catalog.puzzles.firstWhere((p) => p.id == '041');
   final deal = ElementDeal(puzzle);
   await tester.pumpWidget(
     TarotSquaredApp(
@@ -457,8 +450,8 @@ Future<void> checkCardTaps(
   await openPhase(tester, puzzle.id);
   final rect = tester.getRect(find.byKey(const Key('element-board')));
   final pitch = rect.width / puzzle.size.columns;
-  final card = puzzle.size.parseCell('F4');
-  final center = rect.topLeft + Offset(5.5 * pitch, 3.5 * pitch);
+  final card = puzzle.size.parseCell('E1');
+  final center = rect.topLeft + Offset(4.5 * pitch, .5 * pitch);
   final s = lookupAppLocalizations(const Locale('en'));
   final drag = await tester.startGesture(center);
   await drag.moveTo(center + Offset(pitch, 0));
@@ -949,6 +942,7 @@ Future<void> checkClosingCascade(
     ..remove('suggestions')
     ..remove('openingValues')
     ..remove('saltStock')
+    ..remove('scrolls')
     ..addAll({
       'moves': 1,
       'par': 1,
@@ -1745,6 +1739,10 @@ Future<void> replayElementChapter(
                 Key('armed-fall-${deal.size.cellLabel(landed)}'),
               );
               final distance = refill.falls[landed]!;
+              final endY = center(landed).dy;
+              final startY = endY - distance * pitch;
+              final lowerY = distance < 0 ? endY : startY;
+              final upperY = distance < 0 ? startY : endY;
               final glyph = find.descendant(
                 of: falling,
                 matching: find.byType(ElementGlyph),
@@ -1753,8 +1751,7 @@ Future<void> replayElementChapter(
                 if (glyph.evaluate().length != 1) return false;
                 if (distance == 0) return true;
                 final dy = tester.getCenter(glyph).dy;
-                return dy > center(landed).dy - distance * pitch &&
-                    dy < center(landed).dy;
+                return dy > lowerY && dy < upperY;
               }, 'falling card at ${puzzle.id} wave $index');
               expect(
                 find.byKey(const Key('numbered-card-burst')),
@@ -1777,13 +1774,7 @@ Future<void> replayElementChapter(
               if (distance == 0) {
                 expect(dy, closeTo(center(landed).dy, .1));
               } else {
-                expect(
-                  dy,
-                  inExclusiveRange(
-                    center(landed).dy - distance * pitch,
-                    center(landed).dy,
-                  ),
-                );
+                expect(dy, inExclusiveRange(lowerY, upperY));
               }
               await tester.tapAt(center(landed));
               if (captureOpening != null) {
@@ -2242,6 +2233,7 @@ Future<void> checkArcanaReserve(
       find.descendant(of: hint, matching: find.text(message)),
       findsOneWidget,
     );
+    expectSharedHint(tester, message);
     final tip = tester.getRect(hint).bottomCenter;
     final tray = tester.getRect(find.byKey(const Key('puzzle-board-tray')));
     final anchor = Offset(

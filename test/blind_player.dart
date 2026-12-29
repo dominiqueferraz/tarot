@@ -257,12 +257,43 @@ Set<int> blastEstimate(View view, int origin, int i, {required bool estimate}) {
 }
 
 final class BlindPlayer {
-  BlindPlayer(this.persona, int seed, {int interest = 0})
-    : assert(interest >= 0 && interest <= 100),
-      _interest = interest,
-      _attentionDraw = Random(seed ^ 0xace),
-      _random = Random(seed);
+  BlindPlayer(
+    this.persona,
+    int seed, {
+    int interest = 0,
+    this.delayedLearning = false,
+  }) : assert(interest >= 0 && interest <= 100),
+       _interest = interest,
+       _attentionDraw = Random(seed ^ 0xace),
+       _random = Random(seed);
   final Persona persona;
+  final bool delayedLearning;
+  int _coordinated = 0;
+  int get focusBonus => delayedLearning && _coordinated >= 3 ? 1 : 0;
+  bool recalls(String kind) => _lessons.contains(kind);
+  double recognition(Tile goal) =>
+      delayedLearning ? .5 + min(3, _practice[goal] ?? 0) / 6 : 1.0;
+
+  void accepted(
+    View view,
+    List<int> path,
+    Map<Tile, int> left, {
+    required bool followed,
+  }) {
+    if (!delayedLearning) return;
+    if (followed) {
+      _learn(view, path);
+    } else {
+      _lessons.add(gesture(view, path));
+      if (view.goals.entries
+              .where((e) => (left[e.key] ?? 0) < e.value)
+              .length >=
+          2) {
+        _coordinated++;
+      }
+    }
+  }
+
   int _interest;
   Random _attentionDraw;
   Random _random;
@@ -277,14 +308,21 @@ final class BlindPlayer {
   String? _recent;
   int _dealsSinceLesson = 0;
 
-  BlindPlayer fork() => BlindPlayer(persona, 0, interest: _interest)
-    .._practisedDeals = _practisedDeals
-    .._madeProgress = _madeProgress
-    .._practice.addAll(_practice)
-    .._lessons.addAll(_lessons)
-    .._blastTargets.addAll(_blastTargets)
-    .._recent = _recent
-    .._dealsSinceLesson = _dealsSinceLesson;
+  BlindPlayer fork() =>
+      BlindPlayer(
+          persona,
+          0,
+          interest: _interest,
+          delayedLearning: delayedLearning,
+        )
+        .._coordinated = _coordinated
+        .._practisedDeals = _practisedDeals
+        .._madeProgress = _madeProgress
+        .._practice.addAll(_practice)
+        .._lessons.addAll(_lessons)
+        .._blastTargets.addAll(_blastTargets)
+        .._recent = _recent
+        .._dealsSinceLesson = _dealsSinceLesson;
 
   void beginDeal(
     int seed, {
@@ -566,7 +604,7 @@ final class BlindPlayer {
   }) {
     final p = _skill, board = view.board, size = view.size;
     _before = view.goals;
-    if (view.hint case final hint? when rejected.isEmpty) {
+    if (view.hint case final hint? when rejected.isEmpty && !delayedLearning) {
       _learn(view, hint);
     }
     if (view.hint != null &&
@@ -609,9 +647,16 @@ final class BlindPlayer {
       );
     }
     final planning = p.planning * (1 - .8 * _rust);
-    final focus = goals
+    final noticed = delayedLearning
+        ? goals
+              .where((goal) => _attentionDraw.nextDouble() <= recognition(goal))
+              .toList()
+        : goals;
+    final focus = noticed
         .take(
-          goals.length <= 2 ? 2 : max(1, (p.focus * (1 - .85 * _rust)).round()),
+          goals.length <= 2
+              ? 2
+              : max(1, ((p.focus + focusBonus) * (1 - .85 * _rust)).round()),
         )
         .toSet();
     final attention = min(

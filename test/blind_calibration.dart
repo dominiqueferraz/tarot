@@ -118,6 +118,7 @@ Result playBlind(
         }
         if (track) usage.after(d, ink, delivered);
         left = remaining(d);
+        player.accepted(view, path, left, followed: followed);
         if (passedAt != null &&
             turnsToProgress == null &&
             view.goals.entries.any((g) => (left[g.key] ?? 0) < g.value)) {

@@ -39,15 +39,19 @@ void main() {
     return ElementDeal(PuzzleCatalog.parse(jsonEncode(data)).puzzles.single);
   }
 
-  test('127 clears the Vine over Tin only on the final cascade hit', () {
-    final deal = ElementDeal(puzzles[126]);
+  test('253 clears the Vine over Tin only on the final cascade hit', () {
+    final deal = ElementDeal(puzzles[252]);
+    for (final e in {'C4': 6, 'G3': 9, 'E5': 7, 'H4': 10, 'F7': 10}.entries) {
+      final cell = deal.size.parseCell(e.key);
+      deal.board[cell] = deal.board[cell].filledCard(e.value);
+    }
     final at = deal.size.parseCell;
-    final cell = at('C6');
+    final cell = at('F5');
     expect(deal.vines, hasLength(3));
     expect(deal.vines, contains(cell));
     expect(deal.board[cell], ElementTile.tin);
-    final path = 'C1 D2 C3 B2 C1'.split(' ').map(at).toList();
-    expect(deal.inspect(path)!.kind, ElementMove.diamond);
+    final path = [at('H4')];
+    expect(deal.inspect(path)!.kind, ElementMove.tap);
     final waves = deal.inspect(path)!.resolutions;
     expect(waves, hasLength(3));
     expect(waves.take(2).expand((w) => w.vineHits), isNot(contains(cell)));
@@ -91,10 +95,10 @@ void main() {
       expect(p.chapterArcana, ElementTile.pope);
       expect(p.awardsPope, i == 135);
       expect(l.guide.isNotEmpty, i == 122 || i == 135 || i == 129);
-      expect(l.maxRank, l.opening.any((t) => t.numbered) ? 8 : 0);
+      expect(l.maxRank, anyOf(0, 8));
     }
-    expect(puzzles[125].elements.goals.containsKey(ElementTile.seven), isFalse);
-    expect(puzzles[125].elements.opening.any((t) => t.rank == 7), isTrue);
+    expect(puzzles[126].elements.goals.containsKey(ElementTile.seven), isFalse);
+    expect(puzzles[126].elements.maxRank, greaterThanOrEqualTo(7));
     expect(catalog.unlockedIndex('cleared:120'), 120);
   });
 
@@ -258,8 +262,9 @@ void main() {
     }
   });
 
-  test('the Pope offers two first rites', () {
+  test('the Pope can repeat two different cards', () {
     final d = ElementDeal(puzzles.singleWhere((p) => p.awardsPope));
+    d.board[d.size.parseCell('E4')] = ElementTile.coin4;
     final rites = d
         .options(followOptionalGuide: false)
         .expand((a) => a.resolutions)

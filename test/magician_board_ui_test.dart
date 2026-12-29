@@ -79,7 +79,7 @@ void main() {
   testWidgets('the stamped blank shows its suit and accepts the guided fill', (
     tester,
   ) async {
-    final deal = await open(tester, '041');
+    final deal = await open(tester, '039');
     final path = deal.level.suggestions.single;
     expect(find.text(strings.elementStampedHint), findsOneWidget);
     expect(
@@ -194,11 +194,17 @@ void main() {
   testWidgets('Copper, Sulfur and Salt spark together in the orchard', (
     tester,
   ) async {
+    final source = jsonDecode(catalogSource);
+    source['puzzles'][76]['scrolls'][0] = 'A3';
+    source['puzzles'][76]['board'][3] = 'CruWSu';
+    final original = catalog;
+    addTearDown(() => catalog = original);
+    catalog = PuzzleCatalog.parse(jsonEncode(source));
     final deal = await open(tester, '077');
     final path = 'B3 B4 C4'.split(' ').map(deal.size.parseCell).toList();
     expect(
       deal.inspect(path)!.cells,
-      'B3 B4 C4 D4 C5 D5'.split(' ').map(deal.size.parseCell).toSet(),
+      'B3 B4 C4 C5 D5'.split(' ').map(deal.size.parseCell).toSet(),
     );
     final pointer = await trace(tester, deal, path);
     await pointer.up();
@@ -216,9 +222,16 @@ void main() {
   });
 
   testWidgets('mixed fire leaves the cracked stone intact', (tester) async {
+    final source = jsonDecode(catalogSource);
+    source['puzzles'][43]['saltEvery'] = 5;
+    source['puzzles'][43]['goals']['a'] = 3;
+    source['puzzles'][43]['board'][2] = 'OauOSS';
+    final original = catalog;
+    addTearDown(() => catalog = original);
+    catalog = PuzzleCatalog.parse(jsonEncode(source));
     final deal = await open(tester, '044');
     expect(deal.lesson, isNull);
-    final path = ['B3', 'C3', 'D3'].map(deal.size.parseCell).toList();
+    final path = ['B3', 'C3'].map(deal.size.parseCell).toList();
     final move = deal.inspect(path)!;
     expect(move.kind, ElementMove.spark);
     final stone = deal.size.parseCell('B4');
@@ -267,7 +280,7 @@ void main() {
   testWidgets('backtracking past a wildcard restores its original shape', (
     tester,
   ) async {
-    final deal = await open(tester, '046');
+    final deal = await open(tester, '045');
     final tap = deal.lesson!;
     expect(deal.inspect(tap)!.kind, ElementMove.transmute);
     final grid = find.byKey(const Key('element-board'));

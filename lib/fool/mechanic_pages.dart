@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../hint_bubble.dart';
 import '../chapter_icon.dart';
 import '../dialogs.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -127,19 +128,23 @@ class _MechanicPagesState extends State<MechanicPages> {
           const Divider(height: 8, color: rule),
           Row(
             children: [
-              IconButton(
-                tooltip: s.helpIndex,
-                isSelected: indexOpen,
-                icon: const PaintedIcon(TrailArt.helpIndex),
-                onPressed: () => indexOpen
-                    ? select(selected)
-                    : setState(() => indexOpen = true),
+              HintBubble.tooltip(
+                message: s.helpIndex,
+                child: IconButton(
+                  isSelected: indexOpen,
+                  icon: const PaintedIcon(TrailArt.helpIndex),
+                  onPressed: () => indexOpen
+                      ? select(selected)
+                      : setState(() => indexOpen = true),
+                ),
               ),
               const Spacer(),
-              IconButton(
-                tooltip: material.previousPageTooltip,
-                onPressed: selected > 0 ? () => select(selected - 1) : null,
-                icon: PaintedIcon(TrailArt.previous, enabled: selected > 0),
+              HintBubble.tooltip(
+                message: material.previousPageTooltip,
+                child: IconButton(
+                  onPressed: selected > 0 ? () => select(selected - 1) : null,
+                  icon: PaintedIcon(TrailArt.previous, enabled: selected > 0),
+                ),
               ),
               Flexible(
                 flex: 5,
@@ -154,14 +159,16 @@ class _MechanicPagesState extends State<MechanicPages> {
                   ),
                 ),
               ),
-              IconButton(
-                tooltip: material.nextPageTooltip,
-                onPressed: selected + 1 < lessons.length
-                    ? () => select(selected + 1)
-                    : null,
-                icon: PaintedIcon(
-                  TrailArt.next,
-                  enabled: selected + 1 < lessons.length,
+              HintBubble.tooltip(
+                message: material.nextPageTooltip,
+                child: IconButton(
+                  onPressed: selected + 1 < lessons.length
+                      ? () => select(selected + 1)
+                      : null,
+                  icon: PaintedIcon(
+                    TrailArt.next,
+                    enabled: selected + 1 < lessons.length,
+                  ),
                 ),
               ),
             ],

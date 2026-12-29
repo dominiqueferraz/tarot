@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 100
+## Playable deals · version 106
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -26,9 +26,9 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 018 | Normal | 8 × 8 | 36 | 10 salt, 15 coin, 3 scroll | 0 |
 | 019 | Normal | 8 × 6 | 36 | 10 salt, 3 scroll | 1 |
 | 020 | Normal | 8 × 8 | 36 | 6 salt, 3 scroll, 9 wand | 0 |
-| 021 | Normal | 7 × 7 | 32 | 10 salt, 48 gilding | 0 |
-| 022 | Normal | 7 × 6 | 36 | puppy, 9 salt, 42 gilding | 0 |
-| 023 | Normal | 7 × 7 | 35 | 7 salt, 43 gilding | 0 |
+| 021 | Normal | 7 × 7 | 36 | 9 salt, 48 gilding | 0 |
+| 022 | Normal | 7 × 6 | 34 | puppy, 10 salt, 3 scroll | 0 |
+| 023 | Normal | 7 × 7 | 36 | 4 salt, 43 gilding | 0 |
 | 024 | Hard | 8 × 8 | 23 | 9 salt, 3 scroll | 0 |
 
 ### 005 · The Ferryman’s Fare

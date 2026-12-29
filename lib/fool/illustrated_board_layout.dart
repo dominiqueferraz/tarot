@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../hint_bubble.dart';
 import '../dialogs.dart';
 import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -295,31 +296,35 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
       Widget icon, {
       EdgeInsets padding = EdgeInsets.zero,
     }) {
-      return IconButton(
-        tooltip: tooltip,
-        onPressed: action,
-        style: IconButton.styleFrom(
-          foregroundColor: chapter.ink,
-          fixedSize: Size.square(controlSize),
-          padding: padding,
+      return HintBubble.tooltip(
+        message: tooltip,
+        child: IconButton(
+          onPressed: action,
+          style: IconButton.styleFrom(
+            foregroundColor: chapter.ink,
+            fixedSize: Size.square(controlSize),
+            padding: padding,
+          ),
+          icon: icon,
         ),
-        icon: icon,
       );
     }
 
     final settings = Builder(
-      builder: (context) => IconButton(
-        tooltip: strings.settings,
-        onPressed: () => SettingsScope.show(context),
-        style: IconButton.styleFrom(
-          fixedSize: const Size.square(settingsSize),
-          padding: inline
-              ? const EdgeInsets.only(
-                  left: 2 * iconGap + gearWidth - settingsSize,
-                )
-              : EdgeInsets.only(top: compact ? 6 : 0),
+      builder: (context) => HintBubble.tooltip(
+        message: strings.settings,
+        child: IconButton(
+          onPressed: () => SettingsScope.show(context),
+          style: IconButton.styleFrom(
+            fixedSize: const Size.square(settingsSize),
+            padding: inline
+                ? const EdgeInsets.only(
+                    left: 2 * iconGap + gearWidth - settingsSize,
+                  )
+                : EdgeInsets.only(top: compact ? 6 : 0),
+          ),
+          icon: const PaintedIcon(TrailArt.settings, size: 32),
         ),
-        icon: const PaintedIcon(TrailArt.settings, size: 32),
       ),
     );
     return ConstrainedBox(

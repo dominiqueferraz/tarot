@@ -384,7 +384,47 @@ extension _ElementRecovery on ElementDeal {
       _ranksInRefill.isNotEmpty &&
       (goal == ElementTile.stone || goal == ElementTile.iron);
 
+  bool _offerBlank(Set<int> slots, {Set<int>? targets}) {
+    if (level.maxRank < 2 ||
+        board.where((tile) => tile.blankCard).length >= blankLimit) {
+      return false;
+    }
+    for (final end in slots) {
+      if (!board[end].pip ||
+          covered(end) ||
+          occupied(end) ||
+          rooted.contains(end) ||
+          presses.contains(end)) {
+        continue;
+      }
+      for (final middle in size.neighbours(end)) {
+        if (!board[middle].pip ||
+            fenced(middle, end) ||
+            covered(middle) ||
+            occupied(middle)) {
+          continue;
+        }
+        for (final start in size.neighbours(middle)) {
+          if (start == end ||
+              board[start] != board[middle] ||
+              fenced(start, middle) ||
+              covered(start) ||
+              occupied(start)) {
+            continue;
+          }
+          if (targets != null && !size.neighbours(end).any(targets.contains)) {
+            continue;
+          }
+          board[end] = ElementTile.blank;
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   bool _dropBreaker(Set<int> slots, Set<int> targets) {
+    if (!legacyCardSupply) return _offerBlank(slots, targets: targets);
     for (final cell in slots) {
       final pip = board[cell];
       for (final rank in _ranksInRefill) {
@@ -684,6 +724,7 @@ extension _ElementRecovery on ElementDeal {
     if (_ranksInRefill.isEmpty || board.any((tile) => tile.numbered)) {
       return false;
     }
+    if (!legacyCardSupply) return _offerBlank(slots);
     int? cardCell;
     var cardRank = 0;
     var cardValue = refillPace.value;

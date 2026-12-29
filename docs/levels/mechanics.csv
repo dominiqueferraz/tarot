@@ -10,14 +10,14 @@ sulfur,026,element,7,6,
 stone,029,obstacle,4,2.5,
 stamp,039,card_variant,3,1,numbered
 magician,045,arcana,,,
-mercury,052,element,5,4,
+mercury,052,element,4,3.5,
 shutter,057,obstacle,2,1,
 cracked,062,card_variant,3,1.25,numbered
 popess,070,arcana,,,
 canal,072,obstacle,2,1.5,
 copper,077,element,4,3.5,
 press,082,card_variant,3,2,numbered
-vine,092,obstacle,4,3.5,
+vine,092,obstacle,3,2.5,
 empress,095,arcana,,,numbered
 iron,102,obstacle,4,2.5,
 emperor,115,arcana,,,numbered
@@ -25,7 +25,7 @@ tin,122,element,3,2.5,numbered
 bell,129,obstacle,2,2,
 pope,135,arcana,,,numbered
 silver,142,element,3,2.5,numbered
-ink,152,obstacle,4,3.5,
+ink,152,obstacle,3,2.5,
 lovers,155,arcana,,,numbered
 lead,162,element,3,2.5,
 shield,169,obstacle,4,3,

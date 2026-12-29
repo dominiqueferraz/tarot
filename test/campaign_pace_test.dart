@@ -66,6 +66,7 @@ void main() {
       refillSeed: seed,
       pace: RefillPace.confident,
       legacySupply: true,
+      legacyCardSupply: true,
     );
     for (final path in paths) {
       expect(fresh.play(path), isTrue);
@@ -90,6 +91,7 @@ void main() {
       legacyGoalSupply: true,
       legacyIntervals: true,
       legacySupply: true,
+      legacyCardSupply: true,
       pace: RefillPace.blazing,
       refillSeed: 3319448294,
     );
@@ -118,6 +120,7 @@ void main() {
       legacyGoalSupply: true,
       legacyIntervals: true,
       legacySupply: true,
+      legacyCardSupply: true,
       pace: RefillPace.skilled,
       refillSeed: 1361326145,
     );

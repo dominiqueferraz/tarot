@@ -47,7 +47,7 @@ The Fool introduces the puppy at 003. Each later playable chapter opens with its
 | 016 | Diamonds and Purification |
 | 019 | The Fool |
 | 020 | [Arcana reserve](mechanics.md#arcana-reserve) |
-| 021 | Gilding |
+| 021 | Gilding · practice on 023 after the puppy on 022 |
 
 [Teaching and practice checks](levels/00-the-fool.md#teaching-and-practice)
 

@@ -1,3 +1,4 @@
+import 'package:tarot_squared/hint_bubble.dart';
 import 'package:tarot_squared/campaign/cascade_audio.dart';
 import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_level.dart';
@@ -11,7 +12,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart'
-    show MaterialLocalizations, SwitchListTile, Theme;
+    show IconButton, MaterialLocalizations, SwitchListTile, Theme, Tooltip;
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/help_progress.dart';
@@ -25,6 +26,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/dialogs.dart' show SettingsScope;
 
+import 'hint_checks.dart';
 import 'app_test.dart' show dragStroke, openPhase;
 import 'element_touch_replay.dart';
 
@@ -505,6 +507,10 @@ void main() {
     );
     final style = tester.widget<Text>(message).style!;
     expect(style.fontSize, 16);
+    expect(style.color, tooltip.textStyle!.color);
+    expect(tooltip, HintBubble.theme);
+    expect(tester.widget<DecoratedBox>(bubble).decoration, isA<HintBubble>());
+    expect(style, same(HintBubble.textStyle));
     expect(style.fontSize, tooltip.textStyle!.fontSize);
     expect(style.height, tooltip.textStyle!.height);
     final bounds = tester.getRect(bubble);
@@ -516,6 +522,17 @@ void main() {
     expect(
       tooltip.padding,
       const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    );
+    final label = AppLocalizations.of(context)!.howToPlay;
+    final control = find.byWidgetPredicate(
+      (w) => w is Tooltip && w.message == label,
+    );
+    await tester.longPress(control);
+    await tester.pump(const Duration(milliseconds: 240));
+    expectSharedHint(
+      tester,
+      label,
+      target: find.descendant(of: control, matching: find.byType(IconButton)),
     );
   });
 
@@ -1425,118 +1442,121 @@ void main() {
     expect(time, closeTo(.1, .001));
   });
 
-  testWidgets('each revealed mechanic has a navigable board demonstration', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      TarotSquaredApp(
-        catalog: catalog,
-        artwork: art,
-        initialLanguage: 'en',
-        initialCardEdition: CardEdition.engraved,
-        unlockedPuzzle: '260',
-      ),
-    );
-    final s = lookupAppLocalizations(const Locale('en'));
-    await tester.tap(find.text(s.play));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip(s.howToPlay));
-    await tester.pumpAndSettle();
-    final guide = find.byType(MechanicPages);
-    final next = MaterialLocalizations.of(tester.element(guide))
-        .nextPageTooltip;
-    final titles = [
-      s.helpTraceTab,
-      s.helpRectanglesTitle,
-      s.elementWater,
-      s.elementSlide,
-      s.elementBlank,
-      s.helpTwoTitle,
-      s.helpThreeTitle,
-      s.helpCascadesTitle,
-      s.helpDiamondsTitle,
-      s.elementSalt,
-      s.helpSaltShapesTitle,
-      s.boardScroll,
-      s.foolChapter,
-      s.reserveTitle,
-      s.reservePlacementTitle,
-      s.boardGilding,
-      s.helpFourTitle,
-      s.elementSulfur,
-      s.elementSpark,
-      s.elementStone,
-      s.elementStamped,
-      s.elementTransmute,
-      s.archiveMercury,
-      s.shield,
-      s.boardShutter,
-      s.archiveFive,
-      s.popessCard,
-      s.archiveCracked,
-      s.orchardCopper,
-      s.orchardVine,
-      s.orchardSix,
-      s.empressCard,
-      s.orchardPress,
-      s.bridgeIron,
-      s.emperorOrder,
-      s.foundryTin,
-      s.foundrySeven,
-      s.foundryRite,
-      s.foundryBell,
-      s.loversSilver,
-      s.boardCanal,
-      s.justiceInk,
-      s.loversEight,
-      s.loversAttraction,
-      s.chariotLead,
-      s.chariotNine,
-      s.chariotAdvance,
-      s.mirror,
-      s.justiceGold,
-      s.justiceTen,
-      s.justiceEqualize,
-      s.hermitPhosphorus,
-      s.cogwheel,
-      s.boardFlower,
-      s.hermitSolitude,
-      s.antimony,
-      s.revolution,
-      s.zinc,
-      s.elasticBand,
-      s.whirlwind,
-    ];
-    for (final (page, title) in titles.indexed) {
-      expect(
-        find.descendant(of: guide, matching: find.text(title)),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: guide, matching: find.byType(ElementGlyph)),
-        findsWidgets,
-        reason: title,
-      );
+  for (final language in ['en', 'pt', 'es']) {
+    testWidgets(
+      'each revealed mechanic has a navigable board demonstration in $language',
+      (tester) async {
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            catalog: catalog,
+            artwork: art,
+            initialLanguage: language,
+            initialCardEdition: CardEdition.engraved,
+            unlockedPuzzle: '260',
+          ),
+        );
+        final s = lookupAppLocalizations(Locale(language));
+        await tester.tap(find.text(s.play));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip(s.howToPlay));
+        await tester.pumpAndSettle();
+        final guide = find.byType(MechanicPages);
+        final next = MaterialLocalizations.of(tester.element(guide))
+            .nextPageTooltip;
+        final titles = [
+          s.helpTraceTab,
+          s.helpRectanglesTitle,
+          s.elementWater,
+          s.elementSlide,
+          s.elementBlank,
+          s.helpTwoTitle,
+          s.helpThreeTitle,
+          s.helpCascadesTitle,
+          s.helpDiamondsTitle,
+          s.elementSalt,
+          s.helpSaltShapesTitle,
+          s.boardScroll,
+          s.foolChapter,
+          s.reserveTitle,
+          s.reservePlacementTitle,
+          s.boardGilding,
+          s.helpFourTitle,
+          s.elementSulfur,
+          s.elementSpark,
+          s.elementStone,
+          s.elementStamped,
+          s.elementTransmute,
+          s.archiveMercury,
+          s.shield,
+          s.boardShutter,
+          s.archiveFive,
+          s.popessCard,
+          s.archiveCracked,
+          s.orchardCopper,
+          s.orchardVine,
+          s.orchardSix,
+          s.empressCard,
+          s.orchardPress,
+          s.bridgeIron,
+          s.emperorOrder,
+          s.foundryTin,
+          s.foundrySeven,
+          s.foundryRite,
+          s.foundryBell,
+          s.loversSilver,
+          s.boardCanal,
+          s.justiceInk,
+          s.loversEight,
+          s.loversAttraction,
+          s.chariotLead,
+          s.chariotNine,
+          s.chariotAdvance,
+          s.mirror,
+          s.justiceGold,
+          s.justiceTen,
+          s.justiceEqualize,
+          s.hermitPhosphorus,
+          s.cogwheel,
+          s.boardFlower,
+          s.hermitSolitude,
+          s.antimony,
+          s.revolution,
+          s.zinc,
+          s.elasticBand,
+          s.whirlwind,
+        ];
+        for (final (page, title) in titles.indexed) {
+          expect(
+            find.descendant(of: guide, matching: find.text(title)),
+            findsOneWidget,
+          );
+          expect(
+            find.descendant(of: guide, matching: find.byType(ElementGlyph)),
+            findsWidgets,
+            reason: title,
+          );
 
-      if (title == s.helpRectanglesTitle) {
-        expect(find.text(s.shapeCardsRule), findsOneWidget);
-      }
-      if (page == 0) {
-        await tester.drag(find.byType(PageView), const Offset(-350, 0));
-      } else if (page < titles.length - 1) {
-        await tester.tap(find.byTooltip(next));
-      }
-      await tester.pumpAndSettle();
-    }
-    await tester.tap(find.byTooltip(s.helpIndex));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text(s.elementWater));
-    await tester.tap(find.text(s.elementWater));
-    await tester.pumpAndSettle();
-    expect(find.text(s.elementWaterRule), findsOneWidget);
-    await tester.tap(find.byTooltip(s.close));
-    await tester.pumpAndSettle();
-  });
+          if (title == s.helpRectanglesTitle) {
+            expect(find.text(s.shapeCardsRule), findsOneWidget);
+          }
+          if (page == 0) {
+            await tester.drag(find.byType(PageView), const Offset(-350, 0));
+          } else if (page < titles.length - 1) {
+            await tester.tap(find.byTooltip(next));
+          }
+          await tester.pumpAndSettle();
+        }
+        await tester.tap(find.byTooltip(s.helpIndex));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text(s.elementWater));
+        await tester.tap(find.text(s.elementWater));
+        await tester.pumpAndSettle();
+        expect(find.text(s.elementWaterRule), findsOneWidget);
+        await tester.tap(find.byTooltip(s.close));
+        await tester.pumpAndSettle();
+      },
+    );
+  }
   testWidgets('plays the element chapter at Android phone dimensions', (
     tester,
   ) async {

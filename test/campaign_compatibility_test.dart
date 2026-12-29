@@ -102,6 +102,12 @@ void main() {
         );
         expect(resumed?.elements.refillSeed, active.elements.refillSeed);
         expect(resumed?.elements.gilded, active.elements.gilded);
+        for (final version in [current - 1, current + 1]) {
+          prefs.values.addAll(before);
+          prefs.values[versionKey] = version;
+          expect(await prepareCampaign(prefs), isNull, reason: puzzle.id);
+          expect(prefs.values, fresh, reason: puzzle.id);
+        }
         for (final version in [91, 92, 97, 99]) {
           data[4] = version;
           expect(ActiveDeal.restore(encode(), catalog, index, null), isNull);

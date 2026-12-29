@@ -3,6 +3,7 @@ import 'dart:ui' as ui show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'hint_bubble.dart';
 import 'fool/chapter_painting.dart';
 import 'fool/puzzle_definition.dart';
 import 'fool/puzzle_presentation.dart';
@@ -337,26 +338,31 @@ class DialogCloseButton extends StatelessWidget {
         ? onPressed ?? () => Navigator.of(context).maybePop()
         : null;
     final label = AppLocalizations.of(context)!.close;
-    return IconButton(
-      tooltip: label,
-      onPressed: close,
-      style: IconButton.styleFrom(
-        minimumSize: const Size.square(48),
-        alignment: alignEnd ? AlignmentDirectional.centerEnd : null,
-        padding: EdgeInsets.zero,
-        foregroundColor: chapter.ink,
-        disabledForegroundColor: rule,
-      ),
-      icon: DecoratedBox(
-        decoration: BoxDecoration(
-          color: chapter.mist,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: enabled ? chapter.accent : rule, width: .9),
+    return HintBubble.tooltip(
+      message: label,
+      child: IconButton(
+        onPressed: close,
+        style: IconButton.styleFrom(
+          minimumSize: const Size.square(48),
+          alignment: alignEnd ? AlignmentDirectional.centerEnd : null,
+          padding: EdgeInsets.zero,
+          foregroundColor: chapter.ink,
+          disabledForegroundColor: rule,
         ),
-        child: SizedBox.square(
-          dimension: 34,
-          child: Center(
-            child: PaintedIcon(TrailArt.close, size: 20, enabled: enabled),
+        icon: DecoratedBox(
+          decoration: BoxDecoration(
+            color: chapter.mist,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: enabled ? chapter.accent : rule,
+              width: .9,
+            ),
+          ),
+          child: SizedBox.square(
+            dimension: 34,
+            child: Center(
+              child: PaintedIcon(TrailArt.close, size: 20, enabled: enabled),
+            ),
           ),
         ),
       ),

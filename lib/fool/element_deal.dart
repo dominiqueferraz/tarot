@@ -230,6 +230,7 @@ class ElementDeal {
     this.legacyRotation = false,
     this.legacyIntervals = false,
     this.legacySupply = false,
+    this.legacyCardSupply = false,
     this.legacyShapeRefill = false,
     this.legacyGilding = false,
     this.connectedGilding = true,
@@ -314,6 +315,7 @@ class ElementDeal {
       legacyRotation,
       legacyIntervals,
       legacySupply,
+      legacyCardSupply,
       legacyShapeRefill,
       legacyGilding;
   final bool connectedGilding;
@@ -1975,6 +1977,9 @@ class ElementDeal {
       if (!level.goals.keys.any((goal) => goal.rank == rank)) rank,
   ];
 
+  late final _rankSupply = RankSupply(_ranksInRefill);
+  late final _cardPhase = int.parse(puzzle.id);
+
   bool canExtendEscort(List<int> path) => _validEscort(path);
 
   void paceGoalSupply(Set<int> incoming, Map<ElementTile, int> before) =>
@@ -2302,7 +2307,8 @@ class ElementDeal {
         incoming.isNotEmpty) {
       _supportHalfOpenScroll(incoming);
     }
-    if (_randomSupply && moves < puzzle.compulsoryMoves) {
+    if ((_randomSupply || !legacyCardSupply) &&
+        moves < puzzle.compulsoryMoves) {
       _prepareLesson(incoming);
     }
     if (!finished && !_guidedSupply && options(traceDepth: 2).isEmpty) {

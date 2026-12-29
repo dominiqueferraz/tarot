@@ -546,7 +546,8 @@ extension _ElementGravity on ElementDeal {
           if (tile.grain) grains++;
           if (tile.isSulfur) sulfur++;
           if (tile.isCopper) copper++;
-          if (tile == ElementTile.blank) blanks++;
+          if (tile.blankCard) blanks++;
+          if (tile == ElementTile.press) presses.add(cells[j]);
           incoming.add(cells[j]);
         } else {
           board[cells[j]] = ElementTile.water;

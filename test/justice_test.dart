@@ -27,7 +27,7 @@ void main() {
       expect(chapter.where((p) => p.awardsJustice).single.id, '195');
       final stained = chapter.where((p) => p.elements.stains.isNotEmpty);
       expect(stained.length, inInclusiveRange(2, 7));
-      expect(stained.any((p) => p.elements.hasCompanion), isTrue);
+      expect(stained.any((p) => p.elements.hasCompanion), isFalse);
       for (final p in chapter) {
         expect(p.chapterArcana, ElementTile.justice);
       }
@@ -135,6 +135,7 @@ void main() {
 
   test('197 Equalize turns a three-nugget Seven into a four-nugget Eight', () {
     final d = deal(197);
+    d.board[d.size.parseCell('G1')] = ElementTile.cup7;
     final at = d.size.parseCell;
     int count() => d
         .inspect([at('G1')])!
@@ -183,6 +184,9 @@ void main() {
     final path = d.lesson!;
     expect(path, [at('E4')]);
     d.board[at('A4')] = ElementTile.sword10;
+    d.board[at('F4')] = ElementTile.wand8;
+    d.board[at('D3')] = ElementTile.coin6;
+    d.board[at('E5')] = ElementTile.wand9;
     expect(d.inspect([path.first, at('D3')]), isNull);
     expect(d.inspect(path)!.resolutions.single.absorbed, {
       at('C4'): ElementTile.wand6,
@@ -293,7 +297,15 @@ void main() {
       d.board[path[2]] = ElementTile.coin;
       expect(d.play(path), isTrue);
       expect(d.companionHome, isTrue);
-      expect(d.progress[ElementTile.coin], 2);
+      expect(d.progress[ElementTile.coin], isNull);
+      final counted = deal(188);
+      expect(
+        counted.play(
+          'G3 F3 E3'.split(' ').map(counted.size.parseCell).toList(),
+        ),
+        isTrue,
+      );
+      expect(counted.progress[ElementTile.coin], 1);
     },
   );
 }

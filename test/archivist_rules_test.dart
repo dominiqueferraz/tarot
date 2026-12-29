@@ -17,6 +17,7 @@ void main() {
     final level = {
       ...(data['puzzles'] as List).singleWhere((p) => p['id'] == '075') as Map,
       'board': List.filled(6, 'CCCCCC'),
+      'maxRank': 5,
       'facing': {},
       'scrolls': [],
       'lesson': [],
@@ -316,9 +317,8 @@ void main() {
       later.inspect(path(later, 'D4'))!.firstImpact,
       contains(later.size.parseCell('D7')),
     );
-    for (final (s, rank) in [('D2 C2 C3 C4', 3), ('D3 D2 C2 C3 C4', 4)]) {
-      final d = open('075');
-      d.board[d.size.parseCell('D3')] = ElementTile.wand;
+    for (final (s, rank) in [('H3 G3 F3 F4', 3), ('H4 H3 G3 F3 F4', 4)]) {
+      final d = open('074');
       expect(d.inspect(path(d, s))!.kind, ElementMove.make);
       expect(d.play(path(d, s)), isTrue);
       expect(d.board[d.formedAt!].rank, rank);

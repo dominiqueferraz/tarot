@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../hint_bubble.dart';
 import '../visuals.dart';
 import 'puzzle_definition.dart';
 
@@ -25,16 +26,51 @@ class GuideHint extends StatelessWidget {
   final Widget? leading;
   final List<Widget> actions;
 
+  static HintPlacement clearPlacement(
+    BuildContext context,
+    Size board,
+    double pitch,
+    String text,
+    Iterable<Offset> path,
+    HintPlacement preferred,
+    HintPlacement fallback, {
+    required bool centerTail,
+  }) {
+    if (preferred == fallback) return preferred;
+    final layout = _HintPosition(
+      Offset(preferred.x, preferred.y) * pitch,
+      preferred.tail,
+      centerTail: centerTail,
+    );
+    final padding = layout.padding;
+    final constraints = layout.getConstraintsForChild(
+      BoxConstraints.tight(board),
+    );
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: HintBubble.textStyle),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      textWidthBasis: TextWidthBasis.longestLine,
+    )..layout(maxWidth: constraints.deflate(padding).maxWidth);
+    final size = constraints.constrain(padding.inflateSize(painter.size));
+    painter.dispose();
+    final bubble = layout.getPositionForChild(board, size) & size;
+    return path.any(bubble.inflate(pitch * .15).contains)
+        ? fallback
+        : preferred;
+  }
+
   @override
   Widget build(BuildContext context) {
     final (:x, :y, :tail) = placement;
     final anchor = Offset(x * pitch, y * pitch);
+    final layout = _HintPosition(anchor, tail, centerTail: centerTail);
     final hasActions = actions.isNotEmpty;
     final text = Text(
       explanation,
-      textAlign: hasActions ? TextAlign.center : TextAlign.start,
+      textAlign: TextAlign.start,
       textWidthBasis: TextWidthBasis.longestLine,
-      style: tooltipType,
+      style: HintBubble.textStyle,
     );
     final message = leading == null
         ? text
@@ -49,22 +85,15 @@ class GuideHint extends StatelessWidget {
     return IgnorePointer(
       ignoring: !hasActions,
       child: CustomSingleChildLayout(
-        delegate: _HintPosition(anchor, tail, centerTail: centerTail),
+        delegate: layout,
         child: Semantics(
           container: true,
           liveRegion: true,
-          child: CustomPaint(
+          child: DecoratedBox(
             key: bubbleKey,
-            painter: _HintOutline(tail),
+            decoration: HintBubble(layout.pointer),
             child: Padding(
-              padding:
-                  BoardStyle.hintPadding +
-                  EdgeInsets.fromLTRB(
-                    tail == HintTail.left ? BoardStyle.hintTail : 0,
-                    tail == HintTail.top ? BoardStyle.hintTail : 0,
-                    tail == HintTail.right ? BoardStyle.hintTail : 0,
-                    tail == HintTail.bottom ? BoardStyle.hintTail : 0,
-                  ),
+              padding: layout.padding,
               child: !hasActions
                   ? message
                   : SingleChildScrollView(
@@ -101,9 +130,20 @@ class GuideHint extends StatelessWidget {
 }
 
 class _HintPosition extends SingleChildLayoutDelegate {
-  const _HintPosition(this.anchor, this.tail, {required this.centerTail});
+  _HintPosition(this.anchor, this.tail, {required this.centerTail})
+    : pointer = HintAnchor(tail);
+  final HintAnchor pointer;
 
   final bool centerTail;
+
+  EdgeInsets get padding =>
+      BoardStyle.hintPadding +
+      EdgeInsets.fromLTRB(
+        tail == HintTail.left ? BoardStyle.hintTail : 0,
+        tail == HintTail.top ? BoardStyle.hintTail : 0,
+        tail == HintTail.right ? BoardStyle.hintTail : 0,
+        tail == HintTail.bottom ? BoardStyle.hintTail : 0,
+      );
 
   final Offset anchor;
   final HintTail tail;
@@ -135,7 +175,7 @@ class _HintPosition extends SingleChildLayoutDelegate {
       HintTail.left => Offset(x, y - childSize.height / 2),
       HintTail.bottom => Offset(x - childSize.width / 2, y - childSize.height),
     };
-    return Offset(
+    final position = Offset(
       origin.dx.clamp(
         BoardStyle.hintMargin,
         math.max(
@@ -151,69 +191,11 @@ class _HintPosition extends SingleChildLayoutDelegate {
         ),
       ),
     );
+    pointer.align(anchor - position, childSize);
+    return position;
   }
 
   @override
   bool shouldRelayout(_HintPosition oldDelegate) =>
-      anchor != oldDelegate.anchor ||
-      tail != oldDelegate.tail ||
-      centerTail != oldDelegate.centerTail;
-}
-
-class _HintOutline extends CustomPainter {
-  const _HintOutline(this.tail);
-
-  final HintTail tail;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final body = Rect.fromLTRB(
-      tail == HintTail.left ? BoardStyle.hintTail : .6,
-      tail == HintTail.top ? BoardStyle.hintTail : .6,
-      size.width - (tail == HintTail.right ? BoardStyle.hintTail : 2),
-      size.height - (tail == HintTail.bottom ? BoardStyle.hintTail : 2),
-    );
-    final outline = Path()
-      ..addPolygon([
-        body.topLeft,
-        if (tail == HintTail.top) ...[
-          body.topCenter - const Offset(5, 0),
-          Offset(body.center.dx, .6),
-          body.topCenter + const Offset(5, 0),
-        ],
-        body.topRight,
-        if (tail == HintTail.right) ...[
-          body.centerRight - const Offset(0, 5),
-          Offset(size.width - 2, body.center.dy),
-          body.centerRight + const Offset(0, 5),
-        ],
-        body.bottomRight,
-        if (tail == HintTail.bottom) ...[
-          body.bottomCenter + const Offset(5, 0),
-          Offset(body.center.dx, size.height - 2),
-          body.bottomCenter - const Offset(5, 0),
-        ],
-        body.bottomLeft,
-        if (tail == HintTail.left) ...[
-          body.centerLeft + const Offset(0, 5),
-          Offset(.6, body.center.dy),
-          body.centerLeft - const Offset(0, 5),
-        ],
-      ], true);
-    canvas.drawPath(
-      outline.shift(const Offset(1.5, 1.5)),
-      Paint()..color = const Color(0xFFC3B292),
-    );
-    canvas.drawPath(outline, Paint()..color = paper);
-    canvas.drawPath(
-      outline,
-      Paint()
-        ..color = ink
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_HintOutline oldDelegate) => tail != oldDelegate.tail;
+      pointer != oldDelegate.pointer;
 }

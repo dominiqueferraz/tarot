@@ -39,8 +39,8 @@ void main() {
   test('the second Zinc board offers two ways to align different spans', () {
     final p = puzzles[242];
     for (final (trace, span) in [
-      ('C3', 'C3 D3 E3 F3 G3'),
-      ('H2 H3 H4 G4', 'C2 D2 E2 F2 G2'),
+      ('B6 C6', 'C3 D3 E3 F3 G3'),
+      ('G2 H2', 'C2 D2 E2 F2 G2 H2'),
     ]) {
       final d = ElementDeal(p);
       List<int> path(String cells) =>
@@ -55,6 +55,7 @@ void main() {
 
   test('the shorter band on 249 leaves the Seven for later', () {
     final d = ElementDeal(puzzles[248]);
+    d.board[d.size.parseCell('D4')] = ElementTile.cup7;
     final short = 'B2 C2 D2 E2 F2'.split(' ').map(d.size.parseCell).toList();
     expect(d.play(short), isTrue);
     expect(d.board[d.size.parseCell('D4')].rank, 7);

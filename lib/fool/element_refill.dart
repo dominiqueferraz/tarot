@@ -11,6 +11,33 @@ class ShapeRefillRoll {
   late final bool square, diamond;
 }
 
+class RankSupply {
+  RankSupply(this.ranks)
+    : total = ranks.fold<int>(0, (sum, rank) => sum + weights[rank - 2]);
+
+  static ElementTile blank(int phase, int slot, ElementTile suit) {
+    if (slot == 28 && phase >= 82) return ElementTile.press;
+    if (slot >= 26 && slot < 28 && phase >= 62) return ElementTile.cracked;
+    if (slot >= 22 && slot < 26 && phase >= 39) {
+      return ElementTile.values[ElementTile.stampedWand.index + suit.index];
+    }
+    return ElementTile.blank;
+  }
+
+  static const weights = [55, 34, 21, 13, 8, 5, 3, 2, 1];
+  final List<int> ranks;
+  final int total;
+
+  int draw(int roll) {
+    var slot = roll % total;
+    for (final rank in ranks) {
+      slot -= weights[rank - 2];
+      if (slot < 0) return rank;
+    }
+    throw StateError('No eligible rank');
+  }
+}
+
 extension _ElementRefillSupply on ElementDeal {
   void _prepareLesson(Set<int> incoming) {
     void supply(String cell, ElementTile tile) {
@@ -31,6 +58,8 @@ extension _ElementRefillSupply on ElementDeal {
       case ('005', 4) when puzzle.compulsoryMoves == 8:
         supply('F1', ElementTile.sword);
         supply('F2', ElementTile.sword);
+      case ('005', 5) when !legacyCardSupply:
+        supply('C1', ElementTile.cup);
       case ('005', 6):
         supply('A1', ElementTile.cup);
       case ('026', 2):
@@ -90,7 +119,10 @@ extension _ElementRefillSupply on ElementDeal {
     final columnDraw = _columnArrivals[x]++;
 
     _seed = (1664525 * _seed + 1013904223) & 0xffffffff;
-    if (_randomSupply && puzzle.id == '005' && arrivals == 17 && moves == 4) {
+    if ((_randomSupply || !legacyCardSupply) &&
+        puzzle.id == '005' &&
+        arrivals == 17 &&
+        moves == 4) {
       return ElementTile.cup2;
     }
     if (arrivals == level.foolArrival &&
@@ -169,7 +201,13 @@ extension _ElementRefillSupply on ElementDeal {
     }
     final suit = ElementTile.values[(_seed >> 16) % 4];
     if (level.maxRank > 0) {
-      if (arrivals % 23 == 17 && _ranksInRefill.isNotEmpty) {
+      final slot = ((_seed >>> 18) * 200) >>> 14;
+      if (!legacyCardSupply && slot < 2 && _ranksInRefill.isNotEmpty) {
+        return suit.filledCard(_rankSupply.draw(_seed & 0xffff));
+      }
+      if (legacyCardSupply &&
+          arrivals % 23 == 17 &&
+          _ranksInRefill.isNotEmpty) {
         final draw = _seed >> 20;
         return suit.filledCard(_ranksInRefill[draw % _ranksInRefill.length]);
       }
@@ -177,10 +215,15 @@ extension _ElementRefillSupply on ElementDeal {
           !_guidedSupply &&
           blanks == 0 &&
           level.goals.keys.any((g) => _owed(g) > 0 && g.numbered);
-      if (blanks < blankLimit &&
-          (needsBlank ||
-              (level.saltEvery == 0 || saltLane) && arrivals % 11 == 5)) {
-        return ElementTile.blank;
+      if (blanks < blankLimit) {
+        if (needsBlank) return ElementTile.blank;
+        if (level.saltEvery == 0 || saltLane) {
+          if (legacyCardSupply) {
+            if (arrivals % 11 == 5) return ElementTile.blank;
+          } else if (slot >= 2 && slot < 29) {
+            return RankSupply.blank(_cardPhase, slot, suit);
+          }
+        }
       }
     }
     if (!_randomSupply &&

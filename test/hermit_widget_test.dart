@@ -33,7 +33,7 @@ void main() {
       for (final (id, hint) in [
         ('202', s.phosphorusHint),
         ('201', s.mothHint),
-        ('211', s.hermitSolitudeRule),
+        ('215', s.hermitHint),
       ]) {
         await tester.pumpWidget(
           TarotSquaredApp(
@@ -79,7 +79,7 @@ void main() {
         expect(deal.moves, 1, reason: id);
         if (id == '202') expect(deal.progress[ElementTile.phosphorus], 1);
         if (id == '201') expect(deal.animalCell, route.last);
-        if (id == '211') {
+        if (id == '215') {
           expect(deal.board, isNot(contains(ElementTile.hermit)));
         }
       }

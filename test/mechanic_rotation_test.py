@@ -3,8 +3,10 @@ import io
 import random
 import unittest
 
-from bin.mechanic_balance import audit, trajectory
-from bin.mechanic_rotation import directory, load_plan, priority, registry, rotation, validate_rates
+from bin.mechanic_balance import audit, rotation_baseline, targets, trajectory
+from bin.mechanic_rotation import board_sizes, distribution, practice_limit, rank_schedule, rate_at
+from bin.mechanic_rotation import GROWTH, PLAYER_DRIVEN_SPREADERS, SPREADERS
+from bin.mechanic_rotation import directory, load_plan, priority, registry, rotation, slot_shares, validate_rates
 
 
 def schedule(**debuts):
@@ -16,6 +18,180 @@ def schedule(**debuts):
 
 
 class MechanicRotationTest(unittest.TestCase):
+    def test_availability_needs_no_player_or_solution(self):
+        rules = schedule(salt=1)
+        rows = {i: ["salt"] for i in range(1, 21)}
+        report = io.StringIO()
+        self.assertEqual(audit(rows, None, rules, report), [])
+        fields = csv.DictReader(io.StringIO(report.getvalue()))
+        self.assertNotIn("use_pct", fields.fieldnames)
+        self.assertEqual(float(list(fields)[-1]["offer_pct"]), 100)
+        ignored = {i: (16, {}, {}) for i in rows}
+        self.assertTrue(any("improve use" in f for f in audit(rows, ignored, rules, io.StringIO())))
+        empty = {i: [] for i in rows}
+        self.assertTrue(any("offer more" in f for f in audit(empty, None, rules, io.StringIO())))
+
+    def test_unlocked_refills_do_not_count_as_planned_openings(self):
+        rows = {i: ["numbered"] for i in range(1, 40)}
+        obs = {i: (1, {"stamp": 1} if i == 39 else {}, {}) for i in rows}
+        series = list(trajectory(rows, obs, "stamp", registry()["stamp"]))
+        self.assertEqual(series[-1]["offered"], 0)
+        self.assertEqual(series[-1]["players"], 1)
+        rows[39] = []
+        with self.assertRaises(ValueError):
+            list(trajectory(rows, obs, "stamp", registry()["stamp"]))
+
+    def test_rank_use_is_observed_without_affecting_balance(self):
+        plan = load_plan()
+        rules = targets()
+        for rank in rank_schedule():
+            self.assertNotIn("uses20", rules[f"rank{rank}"])
+        results = []
+        for count in (0, 1):
+            observations = {i: (1, {"rank10": count} if i >= 189 and "numbered" in row else {}, {})
+                            for i, row in plan.items()}
+            report = io.StringIO()
+            failures = audit(plan, observations, rules, report)
+            self.assertNotIn("rank10,", report.getvalue())
+            self.assertIn("numbered,", report.getvalue())
+            results.append((failures, report.getvalue()))
+        self.assertEqual(*results)
+
+    def test_every_pool_matches_the_available_slots_and_lessons(self):
+        plan, rules, sizes, ranks = load_plan(), registry(), board_sizes(), rank_schedule()
+        core = {m for m, r in rules.items() if r["kind"] in {"element", "obstacle", "card"}}
+        pools = distribution(plan, rules, sizes, ranks)
+        for name, rule in rules.items():
+            if rule["kind"] != "obstacle":
+                continue
+            start = int(rule["debut"])
+            levels = range(start, min(start + 25, max(plan) + 1))
+            expected = sum(pools[i][name] for i in levels)
+            self.assertLessEqual(expected, practice_limit(name, rules) + 1e-6)
+            self.assertGreaterEqual(expected + 25 - len(levels), 6 - 1e-6)
+        for i, row in plan.items():
+            with self.subTest(level=i):
+                pool = pools[i]
+                self.assertAlmostEqual(sum(pool.get(m, 0) for m in core), len(core.intersection(row)))
+                for name, share in pool.items():
+                    self.assertLessEqual(int(rules[name]["debut"]), i)
+                    self.assertTrue(0 <= share <= 1 + 1e-9)
+                if sizes[i] != (8, 8):
+                    self.assertFalse(any(pool.get(m) for m in GROWTH))
+                if "companion" in row:
+                    self.assertFalse(any(pool.get(m) for m in SPREADERS))
+                if "numbered" not in row:
+                    self.assertFalse(any(pool.get(m) for m in ("press", "stamp", "cracked")))
+                if 13 <= i <= 20:
+                    self.assertAlmostEqual(pool["scroll"], 1)
+                if i in (21, 23):
+                    self.assertAlmostEqual(pool["gilding"], 1)
+
+    def test_published_distribution_covers_every_rolling_window(self):
+        plan, rules = load_plan(), registry()
+        pools = distribution(plan, rules, board_sizes(), rank_schedule())
+        deviations = []
+        for name, rule in rules.items():
+            if rule["kind"] in {"arcana", "layout"}:
+                continue
+            first = int(rule["debut"])
+            for end in range(first, max(plan) + 1):
+                levels = range(max(first, end - 19), end + 1)
+                deviation = sum((name in plan[i]) - pools[i].get(name, rate_at(rule, i))
+                                for i in levels)
+                deviations.append(deviation)
+        metrics = (min(deviations), max(deviations),
+                   sum(abs(v) for v in deviations) / len(deviations))
+        notes = (directory / "README.md").read_text()
+        self.assertIn("Rolling deviations (minimum, maximum, mean absolute) | "
+                      + " | ".join(f"{v:.4f}" for v in metrics) + " |", notes)
+
+    def test_published_return_windows_match_the_live_campaign(self):
+        plan, rules = load_plan(), registry()
+        pools = distribution(plan, rules, board_sizes(), rank_schedule())
+        notes = (directory / "README.md").read_text()
+        table = notes.split("| Mechanic | Levels | 104 offers |", 1)[1].split("\n\n", 1)[0]
+        rows = table.splitlines()[2:]
+        self.assertTrue(rows)
+        for row in rows:
+            name, span, _, _, count, expected = row.strip("| ").split(" | ")
+            with self.subTest(mechanic=name, levels=span):
+                start, end = map(int, span.split("–"))
+                self.assertEqual(start, max(end - 19, int(rules[name]["debut"])))
+                levels = range(start, end + 1)
+                self.assertEqual(int(count), sum(name in plan[i] for i in levels))
+                target = sum(pools[i].get(name, rate_at(rules[name], i)) for i in levels)
+                self.assertEqual(expected, f"{target:.2f}")
+
+    def test_rolling_report_distinguishes_excess_from_minimum_coverage(self):
+        plan = {i: ["salt"] for i in range(1, 22)}
+        observations = {i: (1, {"salt": 1}, {}) for i in plan}
+        report = io.StringIO()
+        audit(plan, observations, schedule(salt=1, sulfur=11), report)
+        rows = {(r["entity"], int(r["level"])): r
+                for r in csv.DictReader(io.StringIO(report.getvalue()))}
+        self.assertEqual(rows["salt", 10]["distribution"], "at pool")
+        self.assertEqual(rows["salt", 21]["distribution"], "above pool")
+        self.assertEqual(rows["salt", 21]["review"], "minimum met")
+        self.assertEqual(float(rows["salt", 21]["offer_delta"]), 5.5)
+        self.assertEqual(float(rows["sulfur", 21]["offer_delta"]), -5.5)
+
+    def test_core_mix_varies_between_deals_and_across_recent_windows(self):
+        rules = registry()
+        core = {m for m, r in rules.items() if r["kind"] in {"card", "element", "obstacle"}}
+        mixes = [frozenset(core.intersection(row)) for row in load_plan().values()]
+        changes = sum(a != b for a, b in zip(mixes, mixes[1:]))
+        diversity = [len(set(mixes[end - 20:end])) for end in range(20, len(mixes) + 1)]
+        self.assertGreaterEqual(changes, 0.9 * (len(mixes) - 1))
+        self.assertGreaterEqual(sum(diversity) * 241, 4115 * len(diversity))
+
+    def test_previous_mercury_cluster_fails_even_when_minimums_pass(self):
+        plan, rules = load_plan(), registry()
+        for i, replacement in [(72, "scroll"), (73, "salt")]:
+            plan[i].remove(replacement)
+            plan[i].append("mercury")
+        uses = {i: (1, dict.fromkeys(row, 1), {}) for i, row in plan.items()}
+        report = io.StringIO()
+        issues = audit(plan, uses, rules, report, baseline=rotation_baseline())
+        self.assertTrue(any("mercury on" in issue and "excess" in issue for issue in issues), issues)
+        self.assertFalse(any("mercury at" in issue for issue in issues), issues)
+
+    def test_surplus_and_deficit_fail_independently_from_the_first_window(self):
+        plan = {i: ["salt"] for i in range(1, 5)}
+        observations = {i: (1, {"salt": 1}, {}) for i in plan}
+        bounds = {"salt": (-1, 1), "sulfur": (-1, 1)}
+        issues = audit(plan, observations, schedule(salt=1, sulfur=1), io.StringIO(),
+                       baseline=bounds)
+        self.assertIn("salt on 001–003: excess (+1.5)", issues)
+        self.assertIn("sulfur on 001–003: shortfall (-1.5)", issues)
+
+    def test_campaign_stays_inside_reviewed_rolling_extremes(self):
+        plan = load_plan()
+        observations = {i: (1, dict.fromkeys(row, 1), {}) for i, row in plan.items()}
+        self.assertEqual(audit(plan, observations, registry(), io.StringIO(),
+                               baseline=rotation_baseline()), [])
+
+    def test_published_offers_follow_the_live_plan(self):
+        plan = load_plan()
+        last = max(plan)
+        notes = (directory / "README.md").read_text()
+        section = notes.split("## Mechanic rotation\n", 1)[1].split(" offers\n", 1)[1]
+        table = section.split("\n### ", 1)[0]
+        rows = [line.strip("|").split("|") for line in table.splitlines()
+                if line.startswith("| ")][1:]
+        scheduled = [(key, int(rule["debut"])) for key, rule in registry().items()
+                     if int(rule["debut"]) <= last]
+        self.assertEqual(len(rows), len(scheduled))
+        for (name, first), row in zip(scheduled, rows):
+            with self.subTest(mechanic=name):
+                levels = sorted(i for i, mix in plan.items() if name in mix)
+                self.assertEqual(levels[0], first)
+                gap = max(b - a - 1 for a, b in zip(levels, levels[1:] + [last + 1]))
+                self.assertEqual([cell.strip() for cell in row[1:]], [
+                    f"{first:03}", str(len(levels)), f"{len(levels)/(last-first+1):.1%}",
+                    str(sum(i >= 101 for i in levels)), str(gap),
+                ])
+
     def test_a_streak_cannot_bank_credit_for_a_later_gap(self):
         rule = dict(kind="element", debut=1, boards20=4, uses20=2)
         rows = {i: ["salt"] if i <= 5 else [] for i in range(1, 21)}
@@ -24,6 +200,72 @@ class MechanicRotationTest(unittest.TestCase):
         self.assertGreater(series[-1]["uses"], series[-1]["expected_uses"])
         self.assertAlmostEqual(series[-1]["use_gap"], 1.5)
         self.assertAlmostEqual(series[-1]["board_gap"], 3)
+
+        self.assertEqual(audit(rows, samples, {"salt": rule}, io.StringIO()),
+                         ["salt at 16: offer more"])
+
+    def test_original_campaign_droughts_fail_before_the_old_cutoff(self):
+        for name, first, last, missed in [
+            ("gilding", 127, 230, 142),
+            ("scroll", 176, 223, 191),
+        ]:
+            with self.subTest(mechanic=name):
+                rule = registry()[name]
+                rows = {
+                    i: [name] if int(rule["debut"]) <= i < first or i > last else []
+                    for i in range(1, 261)
+                }
+                samples = {i: (1, dict.fromkeys(row, 1), {}) for i, row in rows.items()}
+                self.assertEqual(
+                    audit(rows, samples, {name: rule}, io.StringIO()),
+                    [f"{name} at {missed}: offer more"],
+                )
+
+    def test_use_and_planner_debt_cross_the_old_cutoff(self):
+        rule = dict(kind="element", debut=205, boards20=4, uses20=4)
+        rows = {i: ["salt"] for i in range(1, 222)}
+        samples = {i: (1, {} if 211 <= i <= 220 else {"salt": 1}, {}) for i in rows}
+        self.assertEqual(audit(rows, samples, {"salt": rule}, io.StringIO()), [])
+        samples[221] = (1, {}, {})
+        self.assertEqual(audit(rows, samples, {"salt": rule}, io.StringIO()),
+                         ["salt at 221: improve use"])
+        for i in range(211, 221):
+            rows[i] = []
+        self.assertGreater(priority(rows, "salt", 221, rule), 10)
+
+    def test_rolling_rates_follow_chapter_lengths_without_resetting(self):
+        rows = load_plan()
+        observations = {i: (1, dict.fromkeys(v, 1), {}) for i, v in rows.items()}
+        series = {r["level"]: r for r in trajectory(
+            rows, observations, "companion", registry()["companion"])}
+        self.assertEqual(series[3]["window_levels"], 1)
+        self.assertEqual(series[25]["window_start"], 6)
+        self.assertAlmostEqual(series[25]["target_pct"], 5 * (19 * 4 / 24 + 4 / 26))
+        self.assertEqual(series[25]["offer_pct"], 20)
+        self.assertAlmostEqual(series[120]["use_target_pct"], 20)
+        self.assertAlmostEqual(series[260]["expected_boards"], 48 - 2 * 4 / 24)
+
+    def test_early_slot_shares_count_only_unlocked_core_mechanics(self):
+        rules = registry()
+        early = slot_shares(13, load_plan()[13], rules)
+        self.assertEqual(early, {"salt": 1, "scroll": 1, "numbered": 1})
+        later = slot_shares(26, ["salt", "scroll", "numbered", "slide", "fool"], rules)
+        self.assertAlmostEqual(sum(later.values()), 3)
+        self.assertEqual(later["salt"], later["sulfur"])
+        self.assertLess(later["salt"], early["salt"])
+
+    def test_mixed_traces_are_measured_as_a_shared_action(self):
+        rule = targets()["spark"]
+        self.assertEqual(rule["kind"], "shared_action")
+        self.assertNotIn("spark", registry())
+        rows = {i: [] for i in range(1, 51)}
+        samples = {i: (2, {"spark": 1} if i == 50 else {}, {}) for i in rows}
+        output = io.StringIO()
+        self.assertEqual(audit(rows, samples, {"spark": rule}, output), [])
+        result = list(csv.DictReader(io.StringIO(output.getvalue())))
+        self.assertEqual(result[0]["level"], "26")
+        self.assertEqual(float(result[-1]["use_pct"]), 2.5)
+        self.assertEqual(result[-1]["use_target_pct"], "")
 
     def test_arcana_are_never_drawn_or_due_after_unlock(self):
         rules = registry()
@@ -48,6 +290,28 @@ class MechanicRotationTest(unittest.TestCase):
         self.assertIn("tin", failures[0])
         self.assertIn("improve use", failures[0])
 
+    def test_gilding_spreads_without_using_the_automatic_growth_slot(self):
+        self.assertEqual(PLAYER_DRIVEN_SPREADERS, {"gilding"})
+        self.assertEqual(SPREADERS, {"vine", "ink", "gilding"})
+        self.assertEqual(GROWTH, {"vine", "ink", "mercury", "flower"})
+
+    def test_animal_compatibility_and_gilding_practice(self):
+        rows = load_plan()
+        for i, mix in rows.items():
+            if "companion" in mix:
+                self.assertFalse({"vine", "ink", "gilding"}.intersection(mix), i)
+        for growth in ("mercury", "flower"):
+            required, _ = rotation(rows, 265, None, ["companion", growth], set(), random.Random(2))
+            self.assertIn(growth, required)
+        for blocked in ("ink", "vine", "gilding"):
+            with self.assertRaisesRegex(ValueError, blocked):
+                rotation(rows, 265, None, ["companion", blocked], set(), random.Random(2))
+        required, optional = rotation(rows, 22, None, [], set(), random.Random(2))
+        self.assertIn("companion", required)
+        self.assertNotIn("gilding", required + optional)
+        required, _ = rotation(rows, 23, None, [], set(), random.Random(2))
+        self.assertIn("gilding", required)
+
     def test_extended_plan_keeps_older_mechanics_in_rotation(self):
         rows = load_plan()
         rules = registry()
@@ -55,6 +319,8 @@ class MechanicRotationTest(unittest.TestCase):
             fixed = ["companion"] if i % 5 == 2 else []
             required, optional = rotation(rows, i, None, fixed, set(), random.Random(i))
             rows[i] = required + optional
+            if fixed:
+                self.assertFalse({"vine", "ink", "gilding"}.intersection(rows[i]), i)
             kinds = {rules[m]["kind"] for m in rows[i]}
             self.assertTrue({"element", "obstacle"} <= kinds, i)
             self.assertLessEqual(len({"mercury", "ink", "vine", "flower"} & set(rows[i])), 1, i)

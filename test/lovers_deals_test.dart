@@ -33,10 +33,7 @@ void main() {
         if (!p.scene.isLovers) continue;
         expect(p.chapterArcana, ElementTile.lovers);
         expect(p.awardsLovers, id == 155);
-        expect(
-          level.maxRank,
-          level.opening.any((t) => t.numbered) ? (id < 149 ? 8 : 9) : 0,
-        );
+        expect(level.maxRank, anyOf(0, id < 149 ? 8 : 9));
         expect(
           level.guide.isNotEmpty,
           id == 142 || [149, 152, 155].contains(id),
@@ -99,12 +96,16 @@ void main() {
     expect(reverse.fallRows, deal.fallRows);
   });
 
-  test('Attraction has different rank targets on its debut', () {
-    final opening = ElementDeal(chapter.singleWhere((p) => p.awardsLovers));
-    final targets = opening
-        .options(followOptionalGuide: false)
-        .where((a) => a.kind == ElementMove.attract)
-        .map((a) => a.attractedCard);
-    expect(targets.toSet().length, greaterThanOrEqualTo(2));
-  });
+  test(
+    'Attraction accepts a second card alongside its demonstration target',
+    () {
+      final opening = ElementDeal(chapter.singleWhere((p) => p.awardsLovers));
+      opening.board[opening.size.parseCell('F3')] = ElementTile.cup8;
+      final targets = opening
+          .options(followOptionalGuide: false)
+          .where((a) => a.kind == ElementMove.attract)
+          .map((a) => a.attractedCard);
+      expect(targets.toSet().length, greaterThanOrEqualTo(2));
+    },
+  );
 }

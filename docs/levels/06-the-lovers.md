@@ -1,31 +1,31 @@
 # VI · The Lovers · 141–160
 
-## Playable deals · version 100
+## Playable deals · version 106
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 141 | Hard | 7 × 7 | 24 | serpents, 4 salt, 5 sulfur, 3 scroll, 10 cup | 0 |
+| 141 | Hard | 7 × 7 | 24 | serpents, 3 salt, 5 sulfur, 3 scroll, 8 cup | 0 |
 | 142 | Normal | 8 × 6 | 32 | 9 salt, 9 sulfur, 8 silver, 3 shutter, 8 cup | 1 |
 | 143 | Normal | 8 × 8 | 31 | 6 sulfur, 27 wand, 3 vine, 22 cup | 0 |
-| 144 | Normal | 8 × 8 | 32 | 4 salt, 22 sword, 3 mercury, 12 canal | 0 |
-| 145 | Normal | 8 × 8 | 24 | 33 sword, 27 wand, 3 stone, 3 vine | 0 |
-| 146 | Normal | 8 × 8 | 30 | 3 mercury, 3 scroll, 28 wand | 0 |
-| 147 | Normal | 8 × 8 | 33 | 26 cup, 21 coin, 3 iron, 3 vine, 3 stone | 0 |
-| 148 | Hard | 8 × 8 | 22 | serpents, 3 copper ore, 12 cup, 3 vine, 3 scroll | 0 |
+| 144 | Normal | 8 × 8 | 30 | 4 salt, 25 sword, 3 mercury, 12 canal | 0 |
+| 145 | Normal | 8 × 8 | 36 | 29 sword, 18 wand, 56 gilding, 3 mercury | 0 |
+| 146 | Normal | 8 × 8 | 34 | 3 scroll, 28 wand, 6 salt | 0 |
+| 147 | Normal | 8 × 8 | 34 | 26 cup, 21 coin, 3 iron, 3 stone, 3 vine | 0 |
+| 148 | Hard | 8 × 8 | 24 | serpents, 3 copper ore, 12 cup, 30 wand, 3 shutter | 0 |
 | 149 | Normal | 8 × 8 | 28 | 11 sulfur, 38 sword, 3 iron, 3 stone | 0 |
-| 150 | Normal | 7 × 7 | 28 | 6 silver, 20 coin, 16 cup, 3 scroll | 0 |
-| 151 | Normal | 7 × 7 | 24 | 3 copper ore, 24 wand, 3 bell, 3 stone, 16 coin | 0 |
+| 150 | Normal | 7 × 7 | 31 | 10 coin, 3 scroll, 5 salt, 11 sword | 0 |
+| 151 | Normal | 7 × 7 | 24 | 3 copper ore, 26 wand, 3 bell, 16 coin, 5 canal | 0 |
 | 152 | Normal | 8 × 8 | 36 | 5 salt, 5 sulfur, 4 silver, 3 ink, 9 wand | 0 |
-| 153 | Normal | 8 × 8 | 24 | 38 cup, 10 wand, 3 stone, 3 ink | 0 |
-| 154 | Normal | 8 × 8 | 30 | serpents, 6 sulfur, 33 sword, 3 stone | 0 |
+| 153 | Normal | 8 × 8 | 24 | 78 cup, 36 wand, 3 ink, 5 tin | 0 |
+| 154 | Normal | 8 × 8 | 34 | serpents, 3 sulfur, 3 mercury, 3 scroll | 0 |
 | 155 | Normal | 8 × 7 | 36 | 5 salt, 5 sulfur, 4 silver, 3 scroll, 10 sword | 0 |
-| 156 | Normal | 8 × 8 | 24 | 280 cup, 3 stone, 11 tin | 0 |
-| 157 | Hard | 8 × 8 | 20 | 10 sulfur, 8 silver, 3 ink, 10 wand, 10 sword | 0 |
-| 158 | Normal | 7 × 7 | 32 | serpents, 5 salt, 6 silver, 3 shutter, 12 wand | 0 |
-| 159 | Normal | 8 × 8 | 32 | 9 sulfur, 16 wand, 3 bell, 3 stone, 3 iron, 3 ink | 0 |
-| 160 | Normal | 8 × 8 | 28 | 6 sulfur, 31 wand, 3 stone, 3 mercury, 7 canal | 0 |
+| 156 | Normal | 8 × 8 | 30 | 37 cup, 3 stone, 3 mercury | 0 |
+| 157 | Hard | 8 × 8 | 24 | 4 silver, 12 wand, 3 tin, 59 gilding | 0 |
+| 158 | Normal | 7 × 7 | 31 | serpents, 5 salt, 3 shutter, 12 wand, 7 copper ore | 0 |
+| 159 | Normal | 8 × 8 | 27 | 3 sulfur, 18 wand, 3 bell, 3 stone, 3 iron, 3 vine | 0 |
+| 160 | Normal | 8 × 8 | 30 | 31 wand, 3 stone, 3 mercury, 7 canal, 3 iron, 15 sword | 0 |
 
 **142 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** Tap the Two at C3. Silver at B3 reflects the hit onto Sulfur at G3. D3 is a plain Cup, so the lesson ends after that reflection. Seven Silver remain.
 

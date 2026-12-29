@@ -451,7 +451,20 @@ void main() {
             if ((card == ElementTile.emperor ||
                     card == ElementTile.pope ||
                     card == ElementTile.lovers) &&
-                deal.level.maxRank == 0) {
+                !deal.board.any((t) => t.numbered)) {
+              final fill = deal
+                  .options(traceDepth: 3)
+                  .where((s) => s.kind == ElementMove.make)
+                  .firstOrNull;
+              if (fill != null && deal.remaining > 1) {
+                if (!deal.play(fill.path) || deal.finished) continue;
+              }
+            }
+            if ((card == ElementTile.emperor ||
+                    card == ElementTile.pope ||
+                    card == ElementTile.lovers ||
+                    card == ElementTile.justice) &&
+                !deal.board.any((t) => t.numbered)) {
               final grow = pickPip();
               if (grow == null) continue;
               expect(reserve.place(deal, grow, ElementTile.empress), isTrue);

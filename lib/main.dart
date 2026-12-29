@@ -24,6 +24,7 @@ import 'fool/help_progress.dart';
 import 'fool/puzzle_definition.dart';
 import 'fool/shape_feedback.dart';
 import 'game_audio.dart';
+import 'hint_bubble.dart';
 import 'home_title.dart';
 import 'illustrated_chrome.dart';
 import 'l10n/generated/app_localizations.dart';
@@ -351,11 +352,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
           surface: paper,
           onSurface: ink,
         ),
-        tooltipTheme: TooltipThemeData(
-          textStyle: tooltipType.copyWith(color: paper),
-          padding: BoardStyle.hintPadding,
-          constraints: const BoxConstraints(maxWidth: BoardStyle.hintWidth),
-        ),
+        tooltipTheme: HintBubble.theme,
         scaffoldBackgroundColor: paper,
         splashFactory: InkRipple.splashFactory,
       ),
@@ -502,13 +499,15 @@ class _HomePage extends StatelessWidget {
               Positioned(
                 top: titleTop + titleWidth * HomeTitle.plaqueTop - 50,
                 right: safe.right + (width - titleWidth) / 2 - 8,
-                child: IconButton(
-                  tooltip: strings.settings,
-                  onPressed: () => SettingsScope.show(context),
-                  icon: const PaintedIcon(TrailArt.settings, size: 29),
-                  style: IconButton.styleFrom(
-                    fixedSize: const Size.square(48),
-                    padding: EdgeInsets.zero,
+                child: HintBubble.tooltip(
+                  message: strings.settings,
+                  child: IconButton(
+                    onPressed: () => SettingsScope.show(context),
+                    icon: const PaintedIcon(TrailArt.settings, size: 29),
+                    style: IconButton.styleFrom(
+                      fixedSize: const Size.square(48),
+                      padding: EdgeInsets.zero,
+                    ),
                   ),
                 ),
               ),

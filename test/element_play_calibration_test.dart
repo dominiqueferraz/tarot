@@ -79,7 +79,7 @@ void main() {
         final name = '$prefix${fields.first}';
         final debut = int.parse(fields[1]);
         final series = balance.where((row) => row.first == name);
-        if (fields[2] == 'arcana') {
+        if (file == 'ranks' || fields[2] == 'arcana') {
           expect(series, isEmpty);
           continue;
         }
