@@ -121,7 +121,7 @@ The catalog owns the board data. Each chapter’s **Playable deals** table is a 
 ```sh
 bin/flutter analyze
 bin/test test/campaign_audio_test.dart
-bin/test test/element_board_ui_test.dart --name 'impact|haptic|reduced motion spaces'
+bin/test test/element_haptics_ui_test.dart
 ```
 
 For playback changes, run `bin/test integration_test/campaign_audio_test.dart --flavor 'Tarot Squared' -d <device-id>` on a separate test iPhone simulator. Omit the flavor on Android. Verify vibration strength and feel on physical hardware.

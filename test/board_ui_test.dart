@@ -8,7 +8,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
-import 'app_test.dart' show openPhase, showPhasePreview;
+import 'app_test.dart' show dragStroke, openPhase, showPhasePreview;
 import 'board_ui_harness.dart';
 
 import 'package:tarot_squared/fool/chapter_panorama.dart';
@@ -16,7 +16,7 @@ import 'package:tarot_squared/fool/painted_puzzle_scene.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 
-import 'element_touch_replay.dart' show checkQuickTraces, continueFromFool;
+import 'element_touch_replay.dart' show continueFromFool;
 
 typedef _Viewport = ({
   String name,
@@ -130,7 +130,20 @@ void main() {
   ) async {
     _prepareView(tester);
     _resize(tester, _wideDuo);
-    await checkQuickTraces(tester, loadedArt: artwork, loadedCatalog: elements);
+    final puzzle = elements.puzzles.singleWhere((p) => p.id == '003');
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: elements,
+        artwork: artwork,
+        initialLanguage: 'en',
+        initialCardEdition: CardEdition.engraved,
+        unlockedPuzzle: puzzle.id,
+      ),
+    );
+    await openPhase(tester, puzzle.id);
+    final active = tester.widget<ElementPage>(find.byType(ElementPage)).active!;
+    await dragStroke(tester, 'A4 B4 C4 D4 E4 F4', size: puzzle.size);
+    expect(active.elements.moves, 1);
     final moves = find.byKey(const Key('board-moves'));
     final remaining = tester.widget<Text>(moves).data;
     final board = find.byKey(const Key('element-board'));

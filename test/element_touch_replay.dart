@@ -2185,6 +2185,7 @@ Future<void> checkArcanaReserve(
   bool reducedMotion = false,
   int priorAwards = 0,
   bool miss = false,
+  bool checkHelp = false,
   bool loseAfterAward = false,
   Future<void> Function(String)? captureState,
   Artwork? loadedArt,
@@ -2222,23 +2223,25 @@ Future<void> checkArcanaReserve(
     find.byTooltip(s.labelWithDetail(s.reserveTitle, s.reserveEmpty)),
     findsOneWidget,
   );
-  await tester.tap(find.byTooltip(s.howToPlay));
-  await tester.pumpAndSettle();
-  await selectHelpLesson(tester, s, s.reserveTitle);
-  expect(find.text(s.howToPlay), findsOneWidget);
-  expect(find.text(s.reserveTitle).hitTestable(), findsOneWidget);
-  await captureState?.call('help-earn');
-  await tester.ensureVisible(find.text(s.reserveDrawRule));
-  expect(find.text(s.reserveDrawRule).hitTestable(), findsOneWidget);
-  await tester.tap(find.byTooltip(s.close));
-  await tester.pumpAndSettle();
-  await tester.tap(find.byTooltip(s.howToPlay));
-  await tester.pumpAndSettle();
-  await selectHelpLesson(tester, s, s.reservePlacementTitle);
-  expect(find.text(s.reservePlacementRule), findsOneWidget);
-  await captureState?.call('help-place');
-  await tester.tap(find.byTooltip(s.close));
-  await tester.pumpAndSettle();
+  if (checkHelp || captureState != null) {
+    await tester.tap(find.byTooltip(s.howToPlay));
+    await tester.pumpAndSettle();
+    await selectHelpLesson(tester, s, s.reserveTitle);
+    expect(find.text(s.howToPlay), findsOneWidget);
+    expect(find.text(s.reserveTitle).hitTestable(), findsOneWidget);
+    await captureState?.call('help-earn');
+    await tester.ensureVisible(find.text(s.reserveDrawRule));
+    expect(find.text(s.reserveDrawRule).hitTestable(), findsOneWidget);
+    await tester.tap(find.byTooltip(s.close));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(s.howToPlay));
+    await tester.pumpAndSettle();
+    await selectHelpLesson(tester, s, s.reservePlacementTitle);
+    expect(find.text(s.reservePlacementRule), findsOneWidget);
+    await captureState?.call('help-place');
+    await tester.tap(find.byTooltip(s.close));
+    await tester.pumpAndSettle();
+  }
   final board = tester.getRect(find.byKey(const Key('element-board')));
   final pitch = board.width / deal.size.columns;
   Offset center(int i) =>

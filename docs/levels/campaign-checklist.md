@@ -2,6 +2,14 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Host test timing · version 106
+
+On December 29 the owner asked to split the interface suite, remove repeated scenarios and measure the result. Checked on `codex/focused-test-timing` from `2c23f7c`. No change to gameplay, catalog or saves.
+
+- [x] Split the element suite into board, Fool, haptics, help, lessons and reserve files. Exercise the help controls once per navigation method, check each demonstration in English and check the complete title order and captions in all three languages with selected live pages. Share the reserve help check, prepare the second Fool lesson in the engine for the alternate interactions, and exercise only iOS and Android haptic branches. Check rotation after a single accepted move.
+- [x] Compare the earlier 155 tests in 13 files (73.4 seconds) with 145 tests in 18 files including the same engine routes, 30 resolution cases and 36 layout cases. Both default runs passed in 26.5 and 45.2 seconds of runner time (28.1 and 47.0 seconds wall time). Eight workers passed in 49.6 seconds (52.2 seconds wall time). The machine was under variable load. Keep the default worker count.
+- [ ] Measurements cover local macOS host tests. Device builds, physical playback and archives were outside this change.
+
 ## Focused interface checks · version 106
 
 On December 29 the owner revised [level validation](../product-requirements.md#level-validation) during promotion of `4f51c6d` onto `9a4034c`. The catalog and save writer are unchanged.
