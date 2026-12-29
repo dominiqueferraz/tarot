@@ -738,6 +738,9 @@ class _CampaignPageState extends State<CampaignPage> {
       ),
       builder: (context, child) {
         final visibleTop = route.visibleTop(_scroll);
+        if ((bend.dy - visibleTop).abs() > route.viewport.height + height) {
+          return const SizedBox.shrink();
+        }
         final ground = route.project(bend, visibleTop);
         final depth = route.depthAt(bend.dy, visibleTop);
         final scale = height * depth / art.rasterSize.height;

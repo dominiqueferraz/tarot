@@ -69,11 +69,7 @@ extension ElementCascade on ElementDeal {
       }
       path.add(cell);
       if (!tile.directional || _exposed(cell, previous, paths)) yield cell;
-      if (antimony &&
-          (tile == ElementTile.stone ||
-              tile.isIron ||
-              tile == ElementTile.bell ||
-              tile.directional)) {
+      if (antimony && tile.stopsAntimony) {
         return;
       }
     }
@@ -88,10 +84,7 @@ extension ElementCascade on ElementDeal {
       final tile = board[i];
       if (tile == ElementTile.water) break;
       yield i;
-      if (tile == ElementTile.stone ||
-          tile.isIron ||
-          tile == ElementTile.bell ||
-          tile.directional) {
+      if (tile.stopsAntimony) {
         break;
       }
     }
@@ -241,12 +234,8 @@ extension ElementCascade on ElementDeal {
     void Function(int, int) reflect, {
     List<Set<int>>? reactions,
   }) {
-    if (!level.hasSilver && !level.hasTin && !level.hasAntimony) return direct;
-    bool reacts(int i) =>
-        !covered(i) &&
-        (board[i] == ElementTile.tin ||
-            board[i] == ElementTile.silver ||
-            board[i] == ElementTile.antimony);
+    if (!level.hasReactions) return direct;
+    bool reacts(int i) => !covered(i) && board[i].reactsOnHit;
     final queue = direct.where(reacts).toList();
     if (queue.isEmpty) return direct;
     final reached = {...direct};
@@ -409,20 +398,7 @@ extension ElementCascade on ElementDeal {
           : isShape
           ? kind == ElementMove.sweep
                 ? blast
-                      .where(
-                        (i) =>
-                            active.board[i] != ElementTile.pope &&
-                            active.board[i] != ElementTile.lovers &&
-                            active.board[i] != ElementTile.justice &&
-                            active.board[i] != ElementTile.wheel &&
-                            active.board[i] != ElementTile.elastic &&
-                            active.board[i] != ElementTile.strength &&
-                            active.board[i] != ElementTile.hermit &&
-                            active.board[i] != ElementTile.chariot &&
-                            (!legacyInteractions ||
-                                active.board[i] != ElementTile.gold &&
-                                    active.board[i] != ElementTile.lead),
-                      )
+                      .where((i) => i == path.first || _canHit(active.board[i]))
                       .toSet()
                 : blast
           : blast.where((cell) {
@@ -513,7 +489,11 @@ extension ElementCascade on ElementDeal {
       }
       final reactions =
           !legacyOpeningRules &&
-              (active.vines.isNotEmpty || active.stains.isNotEmpty)
+              (active.vines.isNotEmpty ||
+                  active.stains.isNotEmpty ||
+                  active.flowers.isNotEmpty ||
+                  active.scrolls.isNotEmpty ||
+                  active.shutters.isNotEmpty)
           ? <Set<int>>[]
           : null;
       final resonant = legacyInteractions
@@ -752,40 +732,11 @@ extension ElementCascade on ElementDeal {
     }
   }
 
-  ElementDeal _previewDeal({bool forGains = false}) => ElementDeal(
+  ElementDeal _previewDeal() => ElementDeal._configured(
     puzzle,
+    _rules,
+    legacyKennel: _legacyKennel,
     settleOpening: false,
-    pace: forGains ? pace : RefillPace.standard,
-    adaptiveRecovery: !forGains || adaptiveRecovery,
-    practicedShapes: forGains && practicedShapes,
-    refillSeed: forGains || !legacyIntervals ? refillSeed : null,
-    refillBudget: _refillBudget,
-    elementCooldown: elementCooldown,
-    persistentHome: persistentHome,
-    legacyPowerMoves: legacyPowerMoves,
-    legacyShapeMoves: legacyShapeMoves,
-    legacySaltMoves: legacySaltMoves,
-    legacySparkMoves: legacySparkMoves,
-    legacyStoneMoves: legacyStoneMoves,
-    legacyFireMoves: legacyFireMoves,
-    legacyDiamondMoves: legacyDiamondMoves,
-    legacyFollowUpMoves: legacyFollowUpMoves,
-    legacyMercury: legacyMercury,
-    legacyConnectedSalt: legacyConnectedSalt,
-    legacyOpeningRules: legacyOpeningRules,
-    legacyAdjacency: legacyAdjacency,
-    legacyObstacleHits: legacyObstacleHits,
-    legacyGoalSupply: legacyGoalSupply,
-    legacyRotation: legacyRotation,
-    legacyIntervals: legacyIntervals,
-    legacySupply: legacySupply,
-    legacyCardSupply: legacyCardSupply,
-    legacyShapeRefill: legacyShapeRefill,
-    legacyGilding: legacyGilding,
-    connectedGilding: connectedGilding,
-    fixedScrolls: fixedScrolls,
-    legacyInteractions: legacyInteractions,
-    legacySquirrel: legacySquirrel,
   );
 
   void _copySupplyAndBoard(ElementDeal other) {

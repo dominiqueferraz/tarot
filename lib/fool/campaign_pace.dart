@@ -36,26 +36,10 @@ extension CampaignTargets on RefillPace {
     return restore ? RefillPace.standard : RefillPace.blazing;
   }
 
-  int _masterLimit(PuzzleDefinition puzzle) =>
-      max(puzzle.limit - 5, switch (puzzle.id) {
-        '035' || '144' => 21,
-        '017' || '159' => 20,
-        '024' || '043' || '104' => 19,
-        '054' || '245' => 18,
-        '124' => max(16, puzzle.limit - 5),
-        '138' => 17,
-        '154' => 17,
-        '075' || '205' || '210' => 16,
-        '250' || '260' => 15,
-        '049' => 14,
-        '088' when puzzle.elements.scrolls.length == 3 => 14,
-        '109' => 13,
-        '066' || '083' || '088' || '149' => 12,
-        '097' || '129' || '255' => 11,
-        '216' => 10,
-        '117' => 9,
-        _ => max(24, puzzle.limit - 2),
-      });
+  int _masterLimit(PuzzleDefinition puzzle) => max(
+    puzzle.limit - 5,
+    puzzle.elements.tuning.masterFloor ?? max(24, puzzle.limit - 2),
+  );
 
   PuzzleDefinition targets(PuzzleDefinition puzzle, {bool legacy = false}) {
     final relief = switch (this) {
@@ -73,21 +57,25 @@ extension CampaignTargets on RefillPace {
       return puzzle.withTargets(limit, puzzle.elements.goals);
     }
     if (this == RefillPace.supported) {
-      if (puzzle.id == '017' || puzzle.id == '024') {
+      final tuning = puzzle.elements.tuning;
+      if (tuning.supportSalt != 0) {
         final goals = Map.of(puzzle.elements.goals);
-        goals[ElementTile.salt] = goals[ElementTile.salt]! - 1;
+        goals[ElementTile.salt] = goals[ElementTile.salt]! + tuning.supportSalt;
         return puzzle.withTargets(puzzle.limit, goals);
       }
-      if (puzzle.id == '088' || puzzle.id == '129') {
-        return puzzle.withTargets(puzzle.limit + 1, puzzle.elements.goals);
+      if (tuning.supportMoves == 0) return puzzle;
+      if (tuning.supportMoves != null &&
+          puzzle.difficulty != PuzzleDifficulty.hard) {
+        return puzzle.withTargets(
+          puzzle.limit + tuning.supportMoves!,
+          puzzle.elements.goals,
+        );
       }
-      if (puzzle.difficulty != PuzzleDifficulty.hard ||
-          puzzle.limit >= 24 ||
-          const {'075', '124', '138'}.contains(puzzle.id)) {
+      if (puzzle.difficulty != PuzzleDifficulty.hard || puzzle.limit >= 24) {
         return puzzle;
       }
       return puzzle.withTargets(
-        min(24, puzzle.limit + (puzzle.id == '054' ? 1 : 2)),
+        min(24, puzzle.limit + (tuning.supportMoves ?? 2)),
         puzzle.elements.goals,
       );
     }
@@ -111,7 +99,10 @@ extension CampaignTargets on RefillPace {
       puzzle.limit,
       master
           ? _masterLimit(puzzle)
-          : max(blazing && puzzle.id == '042' ? 21 : floor, puzzle.limit - cut),
+          : max(
+              blazing ? puzzle.elements.tuning.blazingFloor ?? floor : floor,
+              puzzle.limit - cut,
+            ),
     );
     final goals = Map.of(puzzle.elements.goals);
     if (puzzle.difficulty == PuzzleDifficulty.normal &&
@@ -215,17 +206,14 @@ class CampaignPace {
 
   RefillPace paceFor(PuzzleDefinition p) {
     if (p.tutorial) return pace;
-    final support = switch (p.id) {
-      '017' => (15, 73),
-      '024' => (15, 68),
-      '088' || '129' => (32, 82),
-      '035' => null,
-      _ when p.difficulty == PuzzleDifficulty.hard => (15, 78),
-      _ => null,
-    };
-    if (support != null &&
-        _samples.length >= support.$1 &&
-        _meanEffort >= support.$2) {
+    final tuning = p.elements.tuning;
+    final effort =
+        tuning.supportEffort ??
+        (p.difficulty == PuzzleDifficulty.hard ? 78 : null);
+    if (!tuning.supportDisabled &&
+        effort != null &&
+        _samples.length >= tuning.supportAfter &&
+        _meanEffort >= effort) {
       return RefillPace.supported;
     }
     if (!_master) return pace;

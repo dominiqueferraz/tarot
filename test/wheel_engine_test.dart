@@ -11,6 +11,9 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'saved_board_support.dart';
+import 'saved_puzzles.dart';
+import 'historical_deal.dart';
+import 'replay_deal.dart';
 import '../bin/playthrough_analysis.dart' as analysis;
 
 PuzzleCatalog _catalog(
@@ -22,7 +25,7 @@ PuzzleCatalog _catalog(
   bool squirrel = false,
   bool optional = false,
   int antimonyEvery = 0,
-}) => PuzzleCatalog.parse(
+}) => replayCatalog(
   jsonEncode({
     'version': 3,
     'diamondFrom': '240',
@@ -53,6 +56,7 @@ PuzzleCatalog _catalog(
       },
     ],
   }),
+  overrides: const {},
 );
 
 void main() {
@@ -302,7 +306,7 @@ void main() {
       }
 
       expect(stock(ElementDeal(puzzle)), 2);
-      expect(stock(ElementDeal(puzzle, legacyGoalSupply: true)), 3);
+      expect(stock(ReplayDeal(puzzle, legacyGoalSupply: true)), 3);
       expect(stock(ElementDeal(puzzle, pace: RefillPace.retryAgain)), 3);
       expect(stock(ElementDeal(puzzle)..moves = puzzle.limit - 5), 3);
     },
@@ -591,7 +595,7 @@ void main() {
   );
 
   test('an unsupported historical board leaves the log readable', () {
-    final catalog = PuzzleCatalog.parse(
+    final catalog = replayCatalog(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     final result = analysis.replay(
@@ -611,7 +615,7 @@ void main() {
   });
 
   test('reserve turns preserve refill lanes on earlier and saved hatch layouts', () async {
-    final catalog = PuzzleCatalog.parse(
+    final catalog = replayCatalog(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     var rectangular = 0, sloped = 0, historical = 0;
@@ -631,7 +635,7 @@ void main() {
 
           final active = version == null
               ? ActiveDeal(puzzle, save)
-              : ActiveDeal.restore(
+              : HistoricalDeal.restore(
                   '[14,"${puzzle.id}",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
                   catalog,
                   index,
@@ -686,7 +690,7 @@ void main() {
           active.move(next.path, kind: next.kind.name);
           await active.pending;
           expect(saved, isNotNull, reason: reason);
-          final copy = ActiveDeal.restore(
+          final copy = HistoricalDeal.restore(
             saved!,
             catalog,
             index,
@@ -711,7 +715,7 @@ void main() {
       ['&CWO.', 'WCWCO', 'C[@OW', 'SWCO]', 'CCSOW', 'WCWCC'],
       facing: {'B3': 1, 'E4': 0},
     );
-    final restored = ActiveDeal.restore(
+    final restored = HistoricalDeal.restore(
       '[14,"240",[],null,87,0,0,0,0,0,"standard",0,0,0]',
       catalog,
       0,
@@ -740,7 +744,7 @@ void main() {
       expect(d.play(path), isTrue);
       active.move(path, kind: ElementMove.revolution.name);
       await active.pending;
-      final copy = ActiveDeal.restore(saved!, catalog, 0, null)!.elements;
+      final copy = HistoricalDeal.restore(saved!, catalog, 0, null)!.elements;
       expect(copy.board, d.board);
       expect(copy.facing, d.facing);
       expect(copy.masked, d.masked);

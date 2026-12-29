@@ -8,12 +8,13 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/game_audio.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
+
+import 'saved_puzzles.dart';
+import 'replay_deal.dart';
+
 import 'package:tarot_squared/fool/stroke.dart';
 
 void main() {
-  final rules = jsonDecode(
-    File(PuzzleCatalog.assetPath).readAsStringSync(),
-  )['rules'];
   const size = BoardSize(6, 6);
   final at = size.parseCell;
   ElementDeal fixture(
@@ -35,12 +36,11 @@ void main() {
         ranks[entry.key] = int.parse(entry.value.substring(1));
       }
     }
-    return ElementDeal(
-      PuzzleCatalog.parse(
+    return ReplayDeal(
+      replayCatalog(
         jsonEncode({
           'version': 3,
           'diamondFrom': '100',
-          'rules': rules,
           'puzzles': [
             {
               'id': '100',
@@ -192,8 +192,8 @@ void main() {
     final p = fixture({}, fences: ['C3 D3']).puzzle;
     final edges = <Fence>{};
     for (var seed = 1; seed <= 32; seed++) {
-      final d = ElementDeal(p, refillSeed: seed);
-      final other = ElementDeal(p, refillSeed: seed);
+      final d = ReplayDeal(p, refillSeed: seed);
+      final other = ReplayDeal(p, refillSeed: seed);
       final path = route('A6 B6');
       expect(d.prepareMove(path), isNotNull);
       expect(d.fences, hasLength(1));
@@ -286,7 +286,7 @@ void main() {
       int towardWands(bool completed) {
         var hits = 0;
         for (var seed = 0; seed < 192; seed++) {
-          final d = ElementDeal(p, refillSeed: seed);
+          final d = ReplayDeal(p, refillSeed: seed);
           if (completed) d.progress[ElementTile.wand] = 1;
           expect(d.play(route('A6 B6')), isTrue);
           final added = d.fences.difference(p.elements.fences).single;
@@ -418,10 +418,11 @@ void main() {
       if (corner.isCopper) deal.board[path[1]] = ElementTile.copperIngot;
       expect(deal.canContinueElementStroke(route('A1 B1 C1 D1 E1 E2')), isTrue);
       expect(deal.inspect(path)?.kind, ElementMove.rectangle);
-      for (final other in [ElementTile.wild, ElementTile.salt]) {
-        deal.board[path[2]] = other;
-        expect(deal.inspect(path), isNull);
-      }
+      deal.board[path[2]] = ElementTile.wild;
+      expect(deal.inspect(path)?.kind, ElementMove.rectangle);
+      expect(deal.inheritedTile(path, path[2]), corner);
+      deal.board[path[2]] = ElementTile.salt;
+      expect(deal.inspect(path), isNull);
     }
   });
 
@@ -662,7 +663,7 @@ void main() {
     expect(deal.presses, {at('C3')});
   });
   test('a reserve Empress can grow up to Six on an unnumbered board', () {
-    final catalog = PuzzleCatalog.parse(
+    final catalog = replayCatalog(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles[2], 80);
@@ -743,17 +744,15 @@ void main() {
     expect(deal.board[at('C3')], ElementTile.cup3);
     expect(deal.presses, {at('C3')});
   });
-  test(
-    'the Popess sweeps Copper and an empty press with ordinary hit rules',
-    () {
-      final deal = fixture({'A3': 'P', 'C3': '=', 'D3': 'l'});
-      final sweep = deal.inspect(route('A3'))!;
-      expect(sweep.cells, containsAll(route('C3 D3')));
-      expect(deal.play(route('A3')), isTrue);
-      expect(deal.progress[ElementTile.copperOre], 1);
-      expect(deal.presses, isEmpty);
-    },
-  );
+  test('the Popess sweeps Copper and preserves an empty press', () {
+    final deal = fixture({'A3': 'P', 'C3': '=', 'D3': 'l'});
+    final sweep = deal.inspect(route('A3'))!;
+    expect(sweep.cells, containsAll(route('D3')));
+    expect(sweep.cells, isNot(containsAll(route('C3'))));
+    expect(deal.play(route('A3')), isTrue);
+    expect(deal.progress[ElementTile.copperOre], 1);
+    expect(deal.presses, route('C3').toSet());
+  });
   test(
     'a rectangle collects an ingot and leaves an enclosed press blank fixed',
     () {

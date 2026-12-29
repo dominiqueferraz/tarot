@@ -97,23 +97,7 @@ class ArcanaReserve {
   }
 
   static bool supports(ElementDeal deal, ElementTile card) {
-    final level = deal.level;
-    return switch (card) {
-      ElementTile.justice => level.maxRank > 0,
-      ElementTile.chariot =>
-        level.hasTin ||
-            level.hasSilver ||
-            level.hasPhosphorus ||
-            level.hasAntimony ||
-            level.hasZinc ||
-            level.hasLead ||
-            !deal.legacyInteractions && level.hasGold ||
-            level.saltEvery > 0 ||
-            level.sulfurEvery > 0 ||
-            level.copperEvery > 0 ||
-            level.opening.any((t) => t.traceableElement || t.isIron),
-      _ => true,
-    };
+    return card != ElementTile.justice || deal.level.maxRank > 0;
   }
 
   int? placeRandomly(ElementDeal deal, ElementTile card) {

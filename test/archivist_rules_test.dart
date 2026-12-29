@@ -103,8 +103,8 @@ void main() {
     });
     expect(d.inspect(path(d, 'B2 C2 D2'))!.kind, ElementMove.trace);
     expect(d.inspect(path(d, 'B3 C3 D3'))!.kind, ElementMove.trace);
-    expect(d.inspect(path(d, 'B3 C3 C2')), isNull);
-    expect(d.inspect(path(d, 'C2 C3 B3')), isNull);
+    expect(d.inspect(path(d, 'B3 C3 C2'))!.kind, ElementMove.spark);
+    expect(d.inspect(path(d, 'C2 C3 B3'))!.kind, ElementMove.spark);
     expect(d.inspect(path(d, 'B2 C2 C3 B3 B2')), isNull);
   });
 

@@ -197,11 +197,11 @@ level,mechanics
 196,gold iron justice mercury numbered sulfur
 197,gold justice mirror numbered press shield sulfur
 198,companion numbered popess salt shutter
-199,emperor magician mirror numbered silver tin
-200,bell copper cracked gilding ink numbered slide stone
+199,emperor gilding magician numbered silver tin
+200,bell copper cracked ink numbered slide stone
 201,chariot companion lead mercury slide stone
 202,numbered phosphorus shield stamp stone sulfur
-203,iron numbered phosphorus press shield sulfur
+203,gilding iron numbered phosphorus press shield sulfur
 204,empress numbered phosphorus press salt scroll slide stamp tin
 205,canal cracked emperor magician numbered salt vine
 206,cracked gold ink iron numbered silver slide
@@ -221,7 +221,7 @@ level,mechanics
 220,bell hermit phosphorus salt vine
 221,companion cracked gold mercury numbered shutter
 222,antimony numbered shield silver stamp tin
-223,antimony mirror salt slide stone sulfur vine
+223,antimony bell salt slide stone sulfur vine
 224,copper ink iron lead numbered salt
 225,cracked flower gold numbered press shield slide sulfur tin
 226,antimony flower numbered phosphorus press salt silver
@@ -250,7 +250,7 @@ level,mechanics
 249,antimony elastic numbered salt sulfur
 250,copper cracked elastic flower lead numbered salt
 251,canal cracked numbered salt shield slide sulfur
-252,cogwheel ink numbered press shield stone zinc
+252,bell cogwheel numbered press shield stone zinc
 253,canal iron mirror numbered press slide stamp tin vine
 254,companion copper cracked numbered phosphorus shutter silver stamp
 255,iron numbered salt strength sulfur

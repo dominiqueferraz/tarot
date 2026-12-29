@@ -6,9 +6,10 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_adapter.dart';
+import 'replay_deal.dart';
 import 'blind_player.dart';
 
-class Trial extends ElementDeal {
+class Trial extends ReplayDeal {
   Trial(super.puzzle, int seed)
     : super(refillSeed: seed, puppyOnlyEscape: true);
   final ink = <int>{};

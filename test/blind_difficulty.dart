@@ -27,7 +27,10 @@ Future<void> main(List<String> args) async {
     throw ArgumentError('Expected [--check] [--choices] [--offset=N]');
   }
   final choices = args.contains('--choices');
+  final source = File(PuzzleCatalog.assetPath).readAsStringSync();
+  final puzzles = PuzzleCatalog.parse(source).puzzles;
   final reports = await runReports(
+    source,
     choices ? profileAttempts : 0,
     audit: true,
     offsetSeed: offset,
@@ -35,12 +38,12 @@ Future<void> main(List<String> args) async {
   if (choices) {
     final file = File('build/element-choices.csv');
     file.parent.createSync(recursive: true);
-    file.writeAsStringSync(choiceReport(reports.choices, profileAttempts));
+    file.writeAsStringSync(
+      choiceReport(puzzles, reports.choices, profileAttempts),
+    );
   }
   final [first, second] = reports.cohorts;
-  final puzzles = PuzzleCatalog.parse(
-    File(PuzzleCatalog.assetPath).readAsStringSync(),
-  ).puzzles;
+
   if (choices) {
     final output = StringBuffer('level,attempts,wins,used,winning_uses\n');
     for (final (i, puzzle) in puzzles.indexed) {

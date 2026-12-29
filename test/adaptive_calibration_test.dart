@@ -1,37 +1,38 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'adaptive_calibration.dart';
 import 'blind_calibration.dart';
 import 'blind_player.dart';
+import 'saved_puzzles.dart';
+import 'replay_deal.dart';
 import 'campaign_targets.dart';
 
 void main() {
-  final catalog = PuzzleCatalog.parse(
+  final catalog = replayCatalog(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
   final puzzles = catalog.puzzles;
   const goals = {Tile.salt: 5, Tile.cup: 3};
   test('legacy 015 withholds Salt only when ahead on the fourth move', () {
     final puzzle = catalog.savedDealPuzzle(puzzles[14], 81);
-    final current = ElementDeal(
+    final current = ReplayDeal(
       puzzle,
       legacyObstacleHits: true,
       legacySupply: true,
       refillSeed: 5015,
     );
-    final assisted = ElementDeal(
+    final assisted = ReplayDeal(
       puzzle,
       legacyObstacleHits: true,
       legacySupply: true,
       refillSeed: 5015,
       legacyRefills: true,
     );
-    final onPace = ElementDeal(
+    final onPace = ReplayDeal(
       puzzle,
       legacyObstacleHits: true,
       legacySupply: true,
@@ -54,7 +55,7 @@ void main() {
   });
 
   test('legacy 015 still offers Salt after passing up the early pair', () {
-    final deal = ElementDeal(
+    final deal = ReplayDeal(
       catalog.savedDealPuzzle(puzzles[14], 81),
       legacyObstacleHits: true,
       legacySupply: true,

@@ -1,21 +1,16 @@
 part of 'element_deal.dart';
 
 extension OrchardVine on ElementDeal {
+  bool _canGrowVine(int i) {
+    final tile = board[i];
+    return _canSpread(i) &&
+        (!legacyObstacleHits || !tile.coverElement || tile.traceableElement);
+  }
+
   void _extendVine() {
     final choices = vines
         .expand(size.neighbours)
-        .where((i) {
-          final tile = board[i];
-          return !covered(i) &&
-              !occupied(i) &&
-              !masked.contains(i) &&
-              !presses.contains(i) &&
-              !stains.contains(i) &&
-              tile.canHoldVine &&
-              (!legacyObstacleHits ||
-                  !tile.coverElement ||
-                  tile.traceableElement);
-        })
+        .where(_canGrowVine)
         .toSet()
         .toList();
     if (choices.isEmpty) return;
@@ -29,11 +24,8 @@ extension OrchardVine on ElementDeal {
 
     choices.shuffle(random);
     if (!legacyObstacleHits) {
-      for (final cell in _coverOrder(choices)) {
-        vines.add(cell);
-        if (options(traceDepth: 2).isNotEmpty) return;
-        vines.remove(cell);
-      }
+      vines.add(_coverOrder(choices).first);
+      if (!_hasMove) _takeOver(vines);
       return;
     }
     while (choices.isNotEmpty) {

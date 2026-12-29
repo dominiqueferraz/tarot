@@ -774,7 +774,18 @@ void main() {
           player.beginDeal(33);
           final run = playBlind(puzzle, player);
           expect(run.left.isEmpty && !run.away, run.stars > 0);
-          if (run.stars == 0) expect(run.moves, puzzle.limit);
+          if (run.stars == 0) {
+            if (run.takenOver) {
+              expect(
+                puzzle.elements.vines.isNotEmpty ||
+                    puzzle.elements.stains.isNotEmpty,
+                isTrue,
+              );
+              expect(run.moves, lessThan(puzzle.limit));
+            } else {
+              expect(run.moves, puzzle.limit);
+            }
+          }
         }
       }
     },
@@ -799,7 +810,18 @@ void main() {
         final run = playBlind(puzzle, persistent);
         expect(run.moves, lessThanOrEqualTo(puzzle.limit));
         expect(run.left.isEmpty && !run.away, run.stars > 0);
-        if (run.stars == 0) expect(run.moves, puzzle.limit);
+        if (run.stars == 0) {
+          if (run.takenOver) {
+            expect(
+              puzzle.elements.vines.isNotEmpty ||
+                  puzzle.elements.stains.isNotEmpty,
+              isTrue,
+            );
+            expect(run.moves, lessThan(puzzle.limit));
+          } else {
+            expect(run.moves, puzzle.limit);
+          }
+        }
       }
       final a = playBlind(puzzles.last, BlindPlayer(p, 300));
       final b = playBlind(puzzles.last, BlindPlayer(p, 300));

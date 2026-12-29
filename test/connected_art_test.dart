@@ -79,7 +79,7 @@ void main() {
         .getClip(const Size.square(50));
     await show();
     expect(revealed().width, 0);
-    await tester.pump(const Duration(milliseconds: 240));
+    await tester.pump(vineGrowth ~/ 4);
     final part = revealed();
     expect(part.left, 0);
     expect(part.height, 50);

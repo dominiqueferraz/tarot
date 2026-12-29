@@ -42,7 +42,7 @@ Several crosses caught together give one repeat. A repeat cannot spend another c
 
 ## The Chariot in the element campaign
 
-**Advance.** Tap the Chariot to give each element one hit towards clearing it. Lead takes a step towards delivery. The first clear of 175 adds the Chariot to the album and unlocks it in the reserve. [Resolution](mechanics.md#playable-harbour-road) · [Schedule](campaign.md#playable-chariot-schedule)
+**Advance.** Tap the Chariot to apply Purification’s hit to each exposed element. Lead takes a step towards delivery. The first clear of 175 adds the Chariot to the album and unlocks it in the reserve. [Resolution](mechanics.md#playable-harbour-road) · [Schedule](campaign.md#playable-chariot-schedule)
 
 ## Justice in the element campaign
 

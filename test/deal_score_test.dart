@@ -53,16 +53,16 @@ void main() {
     );
     final deal = ElementDeal(catalog.puzzles[5]);
     var waves = 0;
-    for (final route in elementReplays['006']!['alternate']!.split(';')) {
+    for (final route in elementReplays['006']!['lastMove']!.split(';')) {
       final path = route.split(' ').map(deal.size.parseCell).toList();
       final count = deal.inspect(path)!.resolutions.length;
       if (count > waves) waves = count;
       expect(deal.play(path), isTrue);
     }
     expect(waves, 2);
-    expect(deal.points, 3475);
+    expect(deal.points, 645);
     expect(deal.finishCascade()!.resolutions, hasLength(4));
-    expect(deal.points, 3475);
+    expect(deal.points, 645);
   });
 
   test(

@@ -12,6 +12,8 @@ import 'package:tarot_squared/fool/stroke.dart';
 import 'campaign_targets.dart';
 import 'blind_calibration.dart';
 import 'blind_player.dart';
+import 'saved_puzzles.dart';
+import 'replay_deal.dart';
 import 'mechanic_usage.dart';
 
 class _FirstFall extends ElementDeal {
@@ -39,10 +41,10 @@ Iterable<ElementTile> survivingCards(ElementDeal deal) => [
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
-  final catalog = PuzzleCatalog.parse(source);
+  final catalog = replayCatalog(source);
   final plainFixture = PuzzleDefinition.fromSavedBoard(
     {
-      ...jsonDecode(source)['savedDealOverrides']['80']['022'],
+      ...savedDealOverrides['80']['022'],
       'goals': <String, dynamic>{'a': 9},
     },
     allowsDiamonds: true,
@@ -113,8 +115,8 @@ void main() {
     for (final seed in seeds.whereType<int>()) {
       final current = ElementDeal(puzzle, refillSeed: seed);
       final baseline = ElementDeal(original, refillSeed: seed);
-      final legacy = ElementDeal(puzzle, refillSeed: seed, legacySupply: true);
-      final saved = ElementDeal(original, refillSeed: seed, legacySupply: true);
+      final legacy = ReplayDeal(puzzle, refillSeed: seed, legacySupply: true);
+      final saved = ReplayDeal(original, refillSeed: seed, legacySupply: true);
       for (var i = 0; i < 6; i++) {
         final path = saved.options().first.path;
         expect(saved.play(path), isTrue);
@@ -158,9 +160,9 @@ void main() {
           'puzzles': [board],
         });
         if (width == 5 && height == 5) {
-          expect(PuzzleCatalog.parse(data).puzzles.single.size.columns, 5);
+          expect(replayCatalog(data).puzzles.single.size.columns, 5);
         } else {
-          expect(() => PuzzleCatalog.parse(data), throwsFormatException);
+          expect(() => replayCatalog(data), throwsFormatException);
           expect(
             PuzzleDefinition.fromSavedBoard(
               board,
@@ -248,7 +250,7 @@ void main() {
     List<String> patterns(bool legacy) {
       final locations = <String>[];
       for (var seed = 0; seed < 24; seed++) {
-        final d = ElementDeal(
+        final d = ReplayDeal(
           catalog.puzzles[27],
           refillSeed: seed,
           legacyIntervals: legacy,
@@ -304,7 +306,7 @@ void main() {
     }
   });
   test('the first puppy routes after High Water need multiple leads', () {
-    final live = PuzzleCatalog.parse(
+    final live = replayCatalog(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     for (final number in [9, 17]) {
@@ -332,7 +334,7 @@ void main() {
   });
   test('Hard and Extra Hard boards have four Normal boards between them', () {
     var previous = -5;
-    final live = PuzzleCatalog.parse(
+    final live = replayCatalog(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     expect(live.puzzles[16].difficulty, PuzzleDifficulty.hard);
@@ -445,13 +447,13 @@ void main() {
   test('a fifth Coin in a column is replaced across separate clears', () {
     final puzzle = PuzzleDefinition.fromSavedBoard(
       {
-        ...jsonDecode(source)['savedDealOverrides']['80']['011'],
+        ...savedDealOverrides['80']['011'],
         'goals': <String, dynamic>{'a': 13},
       },
       allowsDiamonds: false,
       companions: false,
     );
-    final deal = ElementDeal(puzzle, legacyCardSupply: true);
+    final deal = ReplayDeal(puzzle, legacyCardSupply: true);
     for (final path in deal.level.guide) {
       expect(deal.play(path), isTrue);
     }
@@ -494,7 +496,7 @@ void main() {
     if (id == '022' || id == '019') {
       row
         ..clear()
-        ..addAll(data['savedDealOverrides']['80'][id]);
+        ..addAll(savedDealOverrides['80'][id]);
     }
     if (board != null) row['board'] = board;
     row['saltEvery'] = 5;
@@ -511,7 +513,7 @@ void main() {
     row.remove('saltStock');
     row['moves'] = moves;
     row['goals'] = goals;
-    return PuzzleCatalog.parse(jsonEncode(data)).puzzles
+    return replayCatalog(jsonEncode(data)).puzzles
         .singleWhere((p) => p.id == id);
   }
 
@@ -519,7 +521,7 @@ void main() {
     'pre-cooldown refills cannot put Salt in the same gaps three moves running',
     () {
       final puzzle = refillFixture('022', 30, {'a': 18});
-      final deal = ElementDeal(
+      final deal = ReplayDeal(
         puzzle,
         elementCooldown: false,
         legacyConnectedSalt: true,
@@ -565,8 +567,8 @@ void main() {
       'scene': 'foundry132',
       'textKey': 'foundry132',
       'lesson': <String>[],
-      ...jsonDecode(source)['savedDealOverrides']['42']['132'],
-      ...jsonDecode(source)['savedDealOverrides']['40']['132'],
+      ...savedDealOverrides['42']['132'],
+      ...savedDealOverrides['40']['132'],
       'goals': <String, dynamic>{'a': 7, 'u': 10, 't': 9},
       'maxRank': 7,
       'sulfurEvery': 5,
@@ -615,7 +617,7 @@ void main() {
       },
     ];
     data['diamondFrom'] = '010';
-    return PuzzleCatalog.parse(jsonEncode(data)).puzzles.single;
+    return replayCatalog(jsonEncode(data)).puzzles.single;
   }
 
   test('a sparse refill extends a pair without dealing a shape', () {
@@ -739,7 +741,7 @@ void main() {
 
     for (final puzzle in catalog.puzzles) {
       final authored = ElementDeal(puzzle);
-      final varied = ElementDeal(
+      final varied = ReplayDeal(
         puzzle,
         refillSeed: 4310,
         legacySupply: puzzle.compulsoryMoves > 0,
@@ -1475,7 +1477,7 @@ void main() {
     for (final route in ['C4 E4 E5 C5 C4', 'E1 G3 E5 C3 E1']) {
       final data = jsonDecode(File(PuzzleCatalog.assetPath).readAsStringSync());
       data['diamondFrom'] = '011';
-      final d = ElementDeal(PuzzleCatalog.parse(jsonEncode(data)).puzzles[10]);
+      final d = ElementDeal(replayCatalog(jsonEncode(data)).puzzles[10]);
       final path = route.split(' ').map(d.size.parseCell).toList();
       for (final cell in path) {
         d.board[cell] = ElementTile.salt;
@@ -1630,7 +1632,7 @@ void main() {
   test(
     'an ordinary suit trace refills a fresh Salt pair with room in stock',
     () {
-      final deal = ElementDeal(
+      final deal = ReplayDeal(
         catalog.savedDealPuzzle(catalog.puzzles[32], 82),
         refillSeed: 8,
         legacySupply: true,
@@ -1653,13 +1655,9 @@ void main() {
 
   group('Matching elements rest for one paid move', () {
     ElementDeal deal(Map<String, int> supply, {bool assisted = false}) {
-      final rules = jsonDecode(
-        File(PuzzleCatalog.assetPath).readAsStringSync(),
-      )['rules'];
-      final puzzle = PuzzleCatalog.parse(
+      final puzzle = replayCatalog(
         jsonEncode({
           'version': 3,
-          'rules': rules,
           'puzzles': [
             {
               'id': '101',
@@ -1785,13 +1783,13 @@ void main() {
       version >= 90;
       version--
     ) {
-      if (data['savedDealOverrides']['$version']?['019'] case final Map patch) {
+      if (savedDealOverrides['$version']?['019'] case final Map patch) {
         level.addAll(patch.cast<String, dynamic>());
       }
     }
     level['board'][2] = 'W.CbcdCC';
     level['board'][3] = 'SOeOfggW';
-    final d = ElementDeal(PuzzleCatalog.parse(jsonEncode(data)).puzzles[18]);
+    final d = ElementDeal(replayCatalog(jsonEncode(data)).puzzles[18]);
     expect(d.board.where((t) => t.grain), everyElement(ElementTile.salt));
   });
 
@@ -1885,14 +1883,14 @@ void main() {
     }
   });
 
-  test('ordinary refills stop supplying completed Salt and Sulfur goals', () {
+  test('ordinary refills keep supplying completed Salt and Sulfur goals', () {
     final puzzle = PuzzleDefinition.fromSavedBoard({
       'id': '140',
       'scene': 'foundry140',
       'textKey': 'foundry140',
       'lesson': <String>[],
-      ...jsonDecode(source)['savedDealOverrides']['42']['140'],
-      ...jsonDecode(source)['savedDealOverrides']['40']['140'],
+      ...savedDealOverrides['42']['140'],
+      ...savedDealOverrides['40']['140'],
       'goals': <String, dynamic>{'a': 8, 'u': 10, 't': 8},
       'maxRank': 7,
       'seed': 304381,
@@ -1902,6 +1900,7 @@ void main() {
     for (final goal in [ElementTile.salt, ElementTile.sulfur]) {
       deal.progress[goal] = deal.level.goals[goal]!;
     }
+    final supplied = <ElementTile>{};
     for (var turn = 0; turn < 5; turn++) {
       final path = <int>[];
       for (final (i, tile) in deal.board.indexed) {
@@ -1910,8 +1909,9 @@ void main() {
         if (deal.size.rowOf(i) == 2) path.add(i);
       }
       expect(deal.play(path), isTrue);
-      expect(deal.board.any((tile) => tile.grain || tile.isSulfur), isFalse);
+      supplied.addAll(deal.board.map((tile) => tile.goalKey));
     }
+    expect(supplied, containsAll([ElementTile.salt, ElementTile.sulfur]));
   });
 
   test('drops use their authored Salt stages and unlocked suited cards', () {
@@ -2145,7 +2145,7 @@ void main() {
       var improved = 0;
       for (var seed = 1; seed <= 256; seed++) {
         level['seed'] = seed;
-        final puzzle = PuzzleCatalog.parse(jsonEncode(data)).puzzles.single;
+        final puzzle = replayCatalog(jsonEncode(data)).puzzles.single;
         final deal = ElementDeal(puzzle), base = ElementDeal(puzzle);
         final cap = deal.board.indexOf(ElementTile.fool);
         for (final (i, tile) in base.board.indexed) {

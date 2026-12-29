@@ -7,6 +7,10 @@ import 'package:crypto/crypto.dart';
 import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
+
+import '../test/saved_puzzles.dart';
+import '../test/replay_deal.dart';
+
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 typedef Json = Map<String, dynamic>;
@@ -176,7 +180,7 @@ Json replay(Json attempt, PuzzleCatalog catalog, String hash) {
       )) {
     return {'status': 'targetMismatch'};
   }
-  final deal = ElementDeal(
+  final deal = ReplayDeal(
     board,
     pace: pace,
     refillSeed: level['refillSeed'],
@@ -481,7 +485,13 @@ void main(List<String> args) {
   final source = File.fromUri(
     Platform.script.resolve('../${PuzzleCatalog.assetPath}'),
   ).readAsBytesSync();
-  final catalog = PuzzleCatalog.parse(utf8.decode(source));
+  final catalog = replayCatalog(
+    utf8.decode(source),
+    overrides: jsonDecode(
+      File.fromUri(Platform.script.resolve('../test/fixtures/saved_deals.json'))
+          .readAsStringSync(),
+    ),
+  );
   final hash = sha256.convert(source).toString();
   final attempts = <String, Json>{};
   for (final name in args) {

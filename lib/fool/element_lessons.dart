@@ -85,8 +85,6 @@ void showElementHelp(
       (HelpMechanic.elementCopper, s.orchardCopper, s.orchardCopperRule),
     if (revealed.contains(HelpMechanic.elementVine))
       (HelpMechanic.elementVine, s.orchardVine, s.orchardVineRule),
-    if (revealed.contains(HelpMechanic.elementFence))
-      (HelpMechanic.elementFence, s.orchardFence, s.orchardFenceRule),
     if (revealed.contains(HelpMechanic.elementSix))
       (HelpMechanic.elementSix, s.orchardSix, s.orchardSixRule),
     if (revealed.contains(HelpMechanic.elementEmpress))

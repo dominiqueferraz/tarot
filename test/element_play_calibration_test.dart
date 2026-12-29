@@ -61,6 +61,20 @@ void main() {
       'test/blind_difficulty.dart',
       '--choices',
     ]);
+    final csv = run.stdout as String;
+    final rows = const LineSplitter()
+        .convert(csv)
+        .skip(1)
+        .map((r) => r.split(','))
+        .toList();
+    expect(
+      rows.map((r) => r.first),
+      catalog.puzzles.map((p) => p.id),
+      reason: run.stderr as String,
+    );
+    final file = File('build/element-targets.csv');
+    file.parent.createSync(recursive: true);
+    file.writeAsStringSync(csv);
     expect(run.exitCode, 0, reason: run.stderr as String);
     final balance = File('build/mechanic-balance.csv')
         .readAsLinesSync()
@@ -121,16 +135,6 @@ void main() {
         if (p != Persona.beginner) expect(row.last, isEmpty);
       }
     }
-    final csv = run.stdout as String;
-    final rows = const LineSplitter()
-        .convert(csv)
-        .skip(1)
-        .map((r) => r.split(','))
-        .toList();
-    expect(rows.map((r) => r.first), catalog.puzzles.map((p) => p.id));
-    final file = File('build/element-targets.csv');
-    file.parent.createSync(recursive: true);
-    file.writeAsStringSync(csv);
     final columns = const LineSplitter().convert(csv).first.split(',');
     for (final row in rows) {
       int value(String name) => int.parse(row[columns.indexOf(name)]);

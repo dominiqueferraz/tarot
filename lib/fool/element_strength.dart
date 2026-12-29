@@ -12,7 +12,7 @@ extension StrengthMoves on ElementDeal {
       !fenced(from, cell);
 
   bool canExtendElastic(List<int> path) {
-    if (path.isEmpty || !_anchoredEnd(path.first)) {
+    if (path.isEmpty || !_anchoredEnd(path.first) || covered(path.first)) {
       return false;
     }
     final seen = {path.first};
@@ -30,7 +30,7 @@ extension StrengthMoves on ElementDeal {
   Iterable<List<int>> get elasticPaths sync* {
     if (!hasElastic) return;
     for (final start in level.elasticEnds) {
-      if (!_anchoredEnd(start)) continue;
+      if (!_anchoredEnd(start) || covered(start)) continue;
       final routes = <String>{};
       for (final first in size.neighbours(start)) {
         if (!_bandStep(start, first)) continue;
@@ -75,7 +75,9 @@ extension StrengthMoves on ElementDeal {
       for (var dy = -2; dy <= 2; dy++) {
         if (dx.abs() + dy.abs() == 4) continue;
         final cell = size.cellAt(x + dx, y + dy);
-        if (cell != null && _canHit(board[cell])) targets.add(cell);
+        if (cell != null && (covered(cell) || _canHit(board[cell]))) {
+          targets.add(cell);
+        }
       }
     }
     return _resolve(ElementMove.whirlwind, path, targets, {});

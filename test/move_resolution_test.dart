@@ -34,11 +34,11 @@ void checkMoveResolution({
     ('057', 'clear', 2),
     ('192', 'turn', 1),
     ('229', 'turn', 1),
-    ('053', 'fillStamp', 14),
+    ('053', 'fillStamp', 9),
     ('072', 'withoutDiamond', 14),
-    ('092', 'longFill', 18),
-    ('153', 'loss', 14),
-    ('240', 'loss', 17),
+    ('092', 'vine', 7),
+    ('153', 'longFill', 9),
+    ('240', 'flower', 3),
   ]) {
     for (final (fast, reduced) in [
       (true, false),
@@ -53,7 +53,18 @@ void checkMoveResolution({
           final active = ActiveDeal(puzzle, null);
           final deal = active.elements;
           final steps = switch (id) {
+            '092' => [
+              'B6 B5 B4',
+              'B4 E4 E6 B6 B4',
+              'F6 E6 E5 D5 C5',
+              'E7 G7 G8 E8 E7',
+              'D4 D5 D6 C6',
+              'G2 F2 F3',
+              'A2 B2 B4 A4 A2',
+              'B1 C1',
+            ],
             '192' => ['A5 B5', 'D1 D2 D3'],
+            '240' => ['C5 G5 G8 C8 C5', 'F5 E5 E6', 'C8 D8 D7 E7 E8', 'B2 C2'],
             '229' => ['B2 C2', 'E4'],
             _ => elementReplays[id]![route]!.split(';'),
           };
@@ -232,11 +243,14 @@ void checkMoveResolution({
               await capture(tester, effect);
             }
           }
+          if (id == '092') {
+            expect(deal.vines, contains(deal.size.parseCell('G6')));
+          }
           if (id == '240') {
-            expect(deal.flowers, contains(deal.size.parseCell('G4')));
+            expect(deal.flowers, contains(deal.size.parseCell('E3')));
             if (!fast) await capture?.call(tester, 'flower');
             expect(
-              find.byKey(Key(reduced ? 'still-hit-G4' : 'flower-block-G4')),
+              find.byKey(Key(reduced ? 'still-hit-E3' : 'flower-block-E3')),
               findsOneWidget,
             );
           }

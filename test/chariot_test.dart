@@ -72,8 +72,9 @@ void main() {
               .map((e) => e.$1)
               .toList()) {
         deal.board[i] = ElementTile.cup;
-        deal.board[i + deal.size.columns * (deal.size.rows - 2)] =
-            ElementTile.lead;
+        final exit = i + deal.size.columns * (deal.size.rows - 1);
+        deal.board[exit] = ElementTile.cup;
+        deal.board[exit - deal.size.columns] = ElementTile.lead;
       }
       final salt = deal.board.indexWhere((e) => e.grain);
       expect(salt, isNonNegative);

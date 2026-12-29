@@ -112,6 +112,28 @@ enum ElementTile {
   final ElementTile? cardSuit;
   final int rank;
   final String symbol;
+  bool get trump =>
+      popess ||
+      switch (this) {
+        fool ||
+        magician ||
+        empress ||
+        emperor ||
+        pope ||
+        lovers ||
+        chariot ||
+        justice ||
+        hermit ||
+        wheel ||
+        strength => true,
+        _ => false,
+      };
+  bool get fixedObstacle =>
+      isIron || this == stone || this == elastic || this == bell || directional;
+  bool get tapAction =>
+      numbered ||
+      this == antimony ||
+      trump && this != pope && this != lovers && this != wheel;
   bool get coverElement =>
       traceableElement ||
       this == tin ||
@@ -121,8 +143,27 @@ enum ElementTile {
       this == antimony ||
       this == zinc;
 
-  bool get canHoldVine =>
-      pip || numbered || blankCard || coverElement || this == magician;
+  bool get card => pip || numbered || blankCard || this == wild;
+  bool get canHoldScroll => pip || numbered || blankCard || coverElement;
+  bool get canHoldSpread => card || coverElement;
+  bool get reactsOnHit => this == tin || this == silver || this == antimony;
+  bool get campaignGoal =>
+      pip ||
+      growingObstacle ||
+      boardMark ||
+      goalKey == this && (fixedObstacle || coverElement && this != gold);
+  bool get pulseOnTouch =>
+      traceable ||
+      blankCard ||
+      this == wild ||
+      this == elastic ||
+      tapAction && !numbered ||
+      this == lovers ||
+      this == wheel;
+  bool get traceable => pip || traceableElement;
+  bool get canBloom => pip || coverElement;
+  bool get material => coverElement || isIron;
+  bool get stopsAntimony => fixedObstacle && this != elastic;
   bool get boardMark =>
       this == canal ||
       this == scroll ||
@@ -282,7 +323,96 @@ Set<Fence> _readFences(List? data, BoardSize size, List<ElementTile> tiles) {
   return Set.unmodifiable(edges);
 }
 
+enum LessonHint {
+  mercury,
+  copper,
+  tin,
+  iron,
+  silver,
+  lead,
+  gold,
+  phosphorus,
+  sulfur,
+  trace,
+  square,
+  slide,
+  blank,
+  salt,
+  purification,
+  gilding,
+  stone,
+  four,
+  five,
+  shutter,
+  six,
+  canal,
+  press,
+  seven,
+  vine,
+  eight,
+  rite,
+  nine,
+  ink,
+  shield,
+  ten,
+  mirror,
+  flower,
+  cogwheel,
+  zinc,
+}
+
+final class LevelTuning {
+  LevelTuning(Map<String, dynamic> data)
+    : followUpChances = data['followUpChances'] as int? ?? 1,
+      scrollRelease = data['scrollRelease'] as bool? ?? false,
+      supportedMargin = data['supportedMargin'] as double? ?? .05,
+      lessonCard = switch (data['lessonCard']) {
+        {
+          'move': final int move,
+          'arrival': final int arrival,
+          'piece': final String name,
+        } =>
+          (
+            move: move,
+            arrival: arrival,
+            piece: ElementTile.values.byName(name),
+          ),
+        null => null,
+        _ => throw const FormatException('Invalid lesson card'),
+      },
+      lessonSupply = {
+        for (final e
+            in (data['lessonSupply'] as Map<String, dynamic>? ?? const {})
+                .entries)
+          int.parse(e.key): {
+            for (final item in (e.value as Map<String, dynamic>).entries)
+              item.key: ElementTile.values.byName(item.value as String),
+          },
+      },
+      hint = data['hint'] == null
+          ? null
+          : LessonHint.values.byName(data['hint'] as String),
+      masterFloor = data['masterFloor'] as int?,
+      blazingFloor = data['blazingFloor'] as int?,
+      supportMoves = data['supportMoves'] as int?,
+      supportSalt = data['supportSalt'] as int? ?? 0,
+      supportAfter = data['supportAfter'] as int? ?? 15,
+      supportEffort = data['supportEffort'] as int?,
+      supportDisabled = data['supportDisabled'] as bool? ?? false;
+
+  final LessonHint? hint;
+  final int followUpChances;
+  final bool scrollRelease;
+  final double supportedMargin;
+  final ({int move, int arrival, ElementTile piece})? lessonCard;
+  final Map<int, Map<String, ElementTile>> lessonSupply;
+  final int? masterFloor, blazingFloor, supportMoves, supportEffort;
+  final int supportSalt, supportAfter;
+  final bool supportDisabled;
+}
+
 class ElementLevel {
+  final LevelTuning tuning;
   static const stagedSupplyLimit = 15;
   static const stagedElements = {
     ElementTile.salt,
@@ -365,6 +495,9 @@ class ElementLevel {
        emperorArrival = data['emperorArrival'] as int? ?? 0,
        empressArrival = data['empressArrival'] as int? ?? 0,
        popessArrival = data['popessArrival'] as int? ?? 0,
+       tuning = LevelTuning(
+         data['tuning'] as Map<String, dynamic>? ?? const {},
+       ),
        seed = data['seed'] as int,
        randomIntervals = Map.unmodifiable({
          for (final entry
@@ -421,7 +554,7 @@ class ElementLevel {
         scrolls.length != ((data['scrolls'] as List?)?.length ?? 0) ||
         scrolls.any(
           (i) =>
-              !tiles[i].canHoldVine ||
+              !tiles[i].canHoldScroll ||
               flowers.contains(i) ||
               shutters.contains(i) ||
               vines.contains(i) ||
@@ -451,27 +584,23 @@ class ElementLevel {
         (goals[ElementTile.ink] ?? stains.length) != stains.length) {
       throw const FormatException('Obstacle goals must match the opening.');
     }
+    bool blocked(int i) =>
+        scrolls.contains(i) ||
+        flowers.contains(i) ||
+        shutters.contains(i) ||
+        i == start ||
+        i == homeCell ||
+        i == secondStart ||
+        harnesses.contains(i);
     if (vines.length != ((data['vines'] as List?)?.length ?? 0) ||
         vines.any(
-          (i) =>
-              !tiles[i].canHoldVine ||
-              tiles[i] == ElementTile.press ||
-              i == start ||
-              i == homeCell ||
-              i == secondStart,
+          (i) => !tiles[i].canHoldSpread || blocked(i) || stains.contains(i),
         )) {
-      throw const FormatException('Vines need distinct uncovered cards.');
+      throw const FormatException('Vines need distinct exposed pieces.');
     }
     if (stains.length != ((data['ink'] as List?)?.length ?? 0) ||
-        stains.any(
-          (i) =>
-              tiles[i] == ElementTile.water ||
-              i == start ||
-              i == homeCell ||
-              i == secondStart ||
-              harnesses.contains(i),
-        )) {
-      throw const FormatException('Ink needs distinct playable cells.');
+        stains.any((i) => !tiles[i].canHoldSpread || blocked(i))) {
+      throw const FormatException('Ink needs distinct exposed pieces.');
     }
     for (final entry in triangles.entries) {
       final cell = entry.key;
@@ -545,28 +674,7 @@ class ElementLevel {
     }
     if (goals.isEmpty ||
         goals.values.any((n) => n <= 0) ||
-        goals.keys.any(
-          (tile) =>
-              !tile.pip &&
-              !tile.growingObstacle &&
-              !tile.boardMark &&
-              tile != ElementTile.salt &&
-              tile != ElementTile.sulfur &&
-              tile != ElementTile.bell &&
-              tile != ElementTile.elastic &&
-              tile != ElementTile.stone &&
-              tile != ElementTile.iron &&
-              tile != ElementTile.tin &&
-              tile != ElementTile.phosphorus &&
-              tile != ElementTile.zinc &&
-              tile != ElementTile.antimony &&
-              !tile.directional &&
-              tile != ElementTile.silver &&
-              tile != ElementTile.nugget &&
-              tile != ElementTile.lead &&
-              tile != ElementTile.mercury &&
-              tile != ElementTile.copperOre,
-        ) ||
+        goals.keys.any((tile) => !tile.campaignGoal) ||
         goals.containsKey(ElementTile.salt) && saltEvery == 0 ||
         opening.any((tile) => tile.grain) && saltEvery == 0 ||
         stagedRefills &&
@@ -679,6 +787,7 @@ class ElementLevel {
                 turn.legacyRotation ? -direction : direction,
               ),
             ),
+      tuning = source.tuning,
       seed = source.seed,
       randomIntervals = source.randomIntervals,
       maxRank = source.maxRank,
@@ -782,17 +891,19 @@ class ElementLevel {
   }
 
   bool get hasCompanion => companion != null;
-  bool refills(ElementTile tile) => switch (tile) {
-    ElementTile.salt => saltEvery > 0,
-    ElementTile.sulfur => sulfurEvery > 0,
-    ElementTile.copperOre => copperEvery > 0,
-    ElementTile.tin => tinEvery > 0,
-    ElementTile.silver => silverEvery > 0,
-    ElementTile.phosphorus => phosphorusEvery > 0,
-    ElementTile.antimony => antimonyEvery > 0,
-    ElementTile.zinc => zincEvery > 0,
-    _ => tile.pip,
+  int? refillInterval(ElementTile tile) => switch (tile) {
+    ElementTile.salt => saltEvery,
+    ElementTile.sulfur => sulfurEvery,
+    ElementTile.copperOre => copperEvery,
+    ElementTile.tin => tinEvery,
+    ElementTile.silver => silverEvery,
+    ElementTile.phosphorus => phosphorusEvery,
+    ElementTile.antimony => antimonyEvery,
+    ElementTile.zinc => zincEvery,
+    _ => null,
   };
+
+  bool refills(ElementTile tile) => tile.pip || (refillInterval(tile) ?? 0) > 0;
 
   final Map<ElementTile, int> goals;
   late final hasObstacleCounter = goals.keys.any((t) => t.growingObstacle);
@@ -859,6 +970,9 @@ class ElementLevel {
   bool get legacyElastic =>
       elasticEnds.length == 2 && goals[ElementTile.elastic] == 2;
   bool get hasElastic => elasticEnds.isNotEmpty;
+  late final hasReactions =
+      opening.any((t) => t.reactsOnHit) ||
+      ElementTile.values.any((t) => t.reactsOnHit && refills(t));
   late final bool hasAntimony =
       antimonyEvery > 0 || opening.contains(ElementTile.antimony);
   late final bool hasPhosphorus =

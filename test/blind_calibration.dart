@@ -20,6 +20,7 @@ export 'blind_adapter.dart';
 typedef Result = ({
   PuzzleDefinition puzzle,
   bool away,
+  bool takenOver,
   Choices choices,
   int stars,
   int moves,
@@ -148,6 +149,7 @@ Result playBlind(
   return (
     puzzle: d.puzzle,
     away: d.animalCell != null,
+    takenOver: d.takenOver,
     choices: choices,
     stars: d.stars,
     moves: d.moves,
@@ -346,6 +348,7 @@ final auditAttempts = calibrationAttempts * calibrationSeeds.length;
 const profileAttempts = 128;
 
 Reports _batch(
+  String source,
   int worker,
   int workers,
   int count,
@@ -355,10 +358,7 @@ Reports _batch(
   int? dealSeed,
   int offsetSeed,
 ) {
-  final puzzles = blindDeals(
-    File(PuzzleCatalog.assetPath).readAsStringSync(),
-    dealSeed,
-  );
+  final puzzles = blindDeals(source, dealSeed);
   final reports = Reports(puzzles.length, audit: audit, profiles: count > 0);
   void run(int offset, int length, bool profiles) {
     final end = offset + (worker + 1) * length ~/ workers;
@@ -418,6 +418,7 @@ Reports _batch(
 }
 
 Future<Reports> runReports(
+  String source,
   int count, {
   bool audit = false,
   int offsetSeed = 0,
@@ -441,6 +442,7 @@ Future<Reports> runReports(
     for (var i = 0; i < workers; i++)
       Isolate.run(
         () => _batch(
+          source,
           i,
           workers,
           count,
@@ -483,7 +485,9 @@ Future<void> main(List<String> args) async {
     throw ArgumentError('Interest must be between 0 and 100');
   }
 
+  final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final reports = await runReports(
+    source,
     count,
     campaign: campaign,
     interest: interest,
@@ -491,6 +495,7 @@ Future<void> main(List<String> args) async {
   );
   stdout.write(
     choiceReport(
+      PuzzleCatalog.parse(source).puzzles,
       reports.choices,
       count,
       campaign: campaign,
@@ -501,6 +506,7 @@ Future<void> main(List<String> args) async {
 }
 
 String choiceReport(
+  List<PuzzleDefinition> puzzles,
   List<ProfileStats> totals,
   int count, {
   bool campaign = true,
@@ -508,9 +514,7 @@ String choiceReport(
   int? dealSeed,
 }) {
   final output = StringBuffer();
-  final puzzles = PuzzleCatalog.parse(
-    File(PuzzleCatalog.assetPath).readAsStringSync(),
-  ).puzzles;
+
   output.writeln(
     'level,tier,mode,persona,attempts,wins,three_stars,winning_moves,rejected,unfinished,'
     'usage,winning_families,families,winning_openings,leader,win_share,leader_rate,other_rate,leader_moves,other_moves,experienced_minus_casual,effective_families,quota_completion,beginner_review',

@@ -9,10 +9,12 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
 import 'blind_player.dart';
+import 'saved_puzzles.dart';
+import 'replay_deal.dart';
 import 'campaign_targets.dart';
 
 void main() {
-  final catalog = PuzzleCatalog.parse(
+  final catalog = replayCatalog(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
   ElementDeal afterGuide() {
@@ -55,7 +57,7 @@ void main() {
   test('010 can now supply a winning Wands square after the third move', () {
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles[9], 27);
     final current = ElementDeal(puzzle, refillSeed: 3281074554);
-    final previous = ElementDeal(
+    final previous = ReplayDeal(
       puzzle,
       refillSeed: 3281074554,
       legacyFollowUpMoves: 3,
@@ -198,7 +200,7 @@ void main() {
         final makeSquare = square && puzzle != early;
         final makeDiamond = diamond && puzzle == both;
         if (!makeSquare && !makeDiamond) {
-          final control = ElementDeal(
+          final control = ReplayDeal(
             puzzle,
             refillSeed: seed,
             legacyShapeRefill: true,

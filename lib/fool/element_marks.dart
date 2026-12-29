@@ -163,17 +163,16 @@ extension BoardMarks on ElementDeal {
     if (flowers.isNotEmpty && initialFlowers == flowers.length) {
       final eligible = [
         for (final (i, tile) in board.indexed)
-          if ((tile.pip || tile.coverElement) &&
+          if (tile.canBloom &&
               !occupied(i) &&
               !covered(i) &&
-              !shutters.contains(i) &&
               flowers.every(
                 (j) =>
                     (size.rowOf(i) - size.rowOf(j)).abs() > 1 ||
                     (size.columnOf(i) - size.columnOf(j)).abs() > 1,
               ))
             i,
-      ]..shuffle(math.Random(level.seed + 31 * moves));
+      ]..shuffle(math.Random((refillSeed ?? level.seed) + 31 * moves));
       flowers.addAll(_coverOrder(eligible).take(2));
     }
     for (final goal in level.goals.keys) {

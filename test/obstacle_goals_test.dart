@@ -137,16 +137,25 @@ void main() {
             return d.play(move.path) && live(d) > opening;
           });
         }
-        if (!grew && id == '092') {
-          final d = ElementDeal(puzzle, refillSeed: 3);
-          for (final step in ['B6 B5 B4', 'B4 E4 E6 B6 B4', 'E3 E2']) {
-            expect(
-              d.play(step.split(' ').map(d.size.parseCell).toList()),
-              isTrue,
-            );
+        for (var seed = 0; !grew && seed < 6; seed++) {
+          final d = ElementDeal(puzzle, refillSeed: seed);
+          while (!d.finished && live(d) > 0 && !grew) {
+            final path =
+                d.lesson ??
+                d
+                    .options()
+                    .where((move) {
+                      return move.resolutions.every(
+                        (wave) => wave.vineHits.isEmpty && wave.inkHits.isEmpty,
+                      );
+                    })
+                    .firstOrNull
+                    ?.path;
+            if (path == null) break;
+            expect(d.play(path), isTrue);
             expect(opening - d.progress[goal]!, live(d));
+            grew = live(d) > opening;
           }
-          grew = live(d) > opening;
         }
         expect(grew, isTrue);
       },

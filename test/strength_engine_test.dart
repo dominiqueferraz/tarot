@@ -364,7 +364,7 @@ void main() {
     final action = deal.inspect(path)!;
     expect(
       action.resolutions.where((w) => w.zincArcs.isNotEmpty),
-      hasLength(2),
+      hasLength(24),
     );
     final option = deal
         .options(traceDepth: 2, includeShapes: false)
@@ -374,17 +374,17 @@ void main() {
         );
     expect(option.resolutions.length, action.resolutions.length);
     expect(deal.play(path), isTrue);
-    expect(deal.progress[ElementTile.zinc], 4);
+    expect(deal.progress[ElementTile.zinc], 48);
     expect(deal.moves, 1);
   });
 
   test('a lion jump and its Zinc refill share the same preview and move', () {
-    final deal = _deal({'B1': '+'}, den: 'G7', zincEvery: 1, goals: {'+': 2});
+    final deal = _deal({'B1': '+'}, den: 'G7', zincEvery: 1, goals: {'+': 3});
     final path = _path('A4 B4 C4 D4');
     final action = deal.inspect(path)!;
     expect(action.effect.resolutions.last.zincArcs, [_path('A1 B1')]);
     expect(deal.play(path), isTrue);
-    expect(deal.progress[ElementTile.zinc], 2);
+    expect(deal.progress[ElementTile.zinc], 50);
     expect(deal.animalCell, _i('D4'));
     expect(deal.moves, 1);
   });

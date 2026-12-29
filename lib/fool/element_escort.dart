@@ -8,10 +8,7 @@ extension ElementEscort on ElementDeal {
       final queue = <List<int>>[
         [start],
       ];
-      final visited =
-          <
-            ({int cell, ElementTile? first, bool flew, bool wild, bool metal})
-          >{};
+      final visited = <({int cell, ElementTile? first, bool flew})>{};
       for (var i = 0; i < queue.length; i++) {
         final path = queue[i];
         for (final cell in flightSteps(path.last)) {
@@ -35,13 +32,6 @@ extension ElementEscort on ElementDeal {
             cell: cell,
             first: cards.firstOrNull?.base,
             flew: next.skip(1).any(isFlight),
-            wild: cards.contains(ElementTile.wild),
-            metal: cards.any(
-              (t) =>
-                  t.isCopper ||
-                  t == ElementTile.nugget ||
-                  t == ElementTile.mercury,
-            ),
           ))) {
             queue.add(next);
           }
@@ -167,6 +157,21 @@ extension ElementEscort on ElementDeal {
     animalCell = landing;
     board[landing] = ElementTile.water;
     fallRows.remove(landing);
+  }
+
+  void _followHighestCard() {
+    final from = animalCell!;
+    int? best;
+    for (var i = 0; i < board.length; i++) {
+      if (!board[i].numbered || covered(i)) continue;
+      if (best == null ||
+          board[i].rank > board[best].rank ||
+          board[i].rank == board[best].rank &&
+              distance(from, i) < distance(from, best)) {
+        best = i;
+      }
+    }
+    if (best != null) _followCard(best);
   }
 
   void _followCard(int target) {

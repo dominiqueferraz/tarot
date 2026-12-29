@@ -323,6 +323,7 @@ class MechanicRotationTest(unittest.TestCase):
                 self.assertFalse({"vine", "ink", "gilding"}.intersection(rows[i]), i)
             kinds = {rules[m]["kind"] for m in rows[i]}
             self.assertTrue({"element", "obstacle"} <= kinds, i)
+            self.assertLessEqual(len(SPREADERS & set(rows[i])), 1, i)
             self.assertLessEqual(len({"mercury", "ink", "vine", "flower"} & set(rows[i])), 1, i)
         samples = {i: (1, dict.fromkeys(row, 1), {}) for i, row in rows.items()}
         self.assertEqual(audit(rows, samples, rules, io.StringIO()), [])

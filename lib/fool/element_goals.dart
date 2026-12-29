@@ -86,7 +86,6 @@ String elementGoalHint(AppLocalizations s, ElementTile tile) {
     ElementTile.canal => s.goalCanalHint,
     ElementTile.shutter => s.shutterHint,
     ElementTile.flower => s.goalFlowerHint,
-    ElementTile.fence => s.orchardFenceRule,
     _ => s.elementGoalRule,
   };
 }
@@ -123,7 +122,7 @@ Rect _goalBounds(Enum piece) => switch (piece) {
   ElementTile.bell => const Rect.fromLTWH(.14, .08, .75, .82),
   Companion.serpents => const Rect.fromLTWH(.00, .03, 1.00, .95),
   ElementTile.silver => const Rect.fromLTWH(.09, .13, .80, .76),
-  ElementTile.ink => const Rect.fromLTWH(.00, .00, .93, .93),
+  ElementTile.ink => const Rect.fromLTWH(.01, .03, .98, .98),
   Companion.foals => const Rect.fromLTWH(.03, .02, .93, .96),
   ElementTile.lead => const Rect.fromLTWH(.08, .09, .84, .81),
   ElementTile.shield => const Rect.fromLTWH(.04, .02, .89, .95),
@@ -192,7 +191,7 @@ class ElementGoals extends BoardGoals {
   double _span(ElementTile tile, bool signs) {
     final face = tile.isPhosphorus ? ElementTile.phosphorusBlack : tile;
     return _goalBounds(face).size.aspectRatio +
-        (signs && (tile.coverElement || tile.isIron) ? .66 : 0);
+        (signs && tile.material ? .66 : 0);
   }
 
   ({double size, double portrait, double portraitScale}) _layout(
@@ -411,7 +410,7 @@ class ElementGoals extends BoardGoals {
 
   Widget _goalIcon(ElementTile tile, double scale) {
     final face = tile.isPhosphorus ? ElementTile.phosphorusBlack : tile;
-    if (tile.coverElement || tile.isIron) {
+    if (tile.material) {
       return ElementGlyph(face, artwork, goalScale: scale);
     }
     final glyph = tile.pip

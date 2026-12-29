@@ -6,10 +6,14 @@ import 'package:tarot_squared/fool/active_deal.dart';
 import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
+
+import 'saved_puzzles.dart';
+import 'historical_deal.dart';
+
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 void main() {
-  final catalog = PuzzleCatalog.parse(
+  final catalog = replayCatalog(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
   final puzzles = catalog.puzzles;
@@ -99,7 +103,7 @@ void main() {
       }
       await a.pending;
       h.reset();
-      final restored = ActiveDeal.restore(
+      final restored = HistoricalDeal.restore(
         saved!,
         catalog,
         12,
@@ -110,7 +114,7 @@ void main() {
       expect(restored.puzzle.limit, d.puzzle.limit);
       expect(restored.board, d.board);
       expect(restored.combinations, d.combinations);
-      final old = ActiveDeal.restore(
+      final old = HistoricalDeal.restore(
         '[14,"013",[],null,31,0,0,0,0,0,"blazing",0,0,0]',
         catalog,
         12,
@@ -120,7 +124,12 @@ void main() {
       old.checkpoint();
       await old.pending;
       expect(
-        ActiveDeal.restore(saved!, catalog, 12, null)!.elements.puzzle.limit,
+        HistoricalDeal.restore(
+          saved!,
+          catalog,
+          12,
+          null,
+        )!.elements.puzzle.limit,
         31,
       );
       expect(old.elements.level.goals[ElementTile.wand], 37);
@@ -316,7 +325,7 @@ void main() {
         active.move(path);
         await active.pending;
         history.reset();
-        final resumed = ActiveDeal.restore(
+        final resumed = HistoricalDeal.restore(
           saved!,
           catalog,
           index,
@@ -445,7 +454,7 @@ void main() {
     'a previous format save keeps its targets through another save',
     () async {
       String? saved;
-      final active = ActiveDeal.restore(
+      final active = HistoricalDeal.restore(
         '[13,"006",[],515882292,27,0,0,0,0,0,"blazing",0,0,0]',
         catalog,
         5,
@@ -454,7 +463,7 @@ void main() {
       )!;
       active.checkpoint();
       await active.pending;
-      final restored = ActiveDeal.restore(
+      final restored = HistoricalDeal.restore(
         saved!,
         catalog,
         5,
@@ -553,7 +562,7 @@ void main() {
       }
       await active.pending;
       final afterRestart = CampaignPace(saved: ['confident']);
-      final resumed = ActiveDeal.restore(
+      final resumed = HistoricalDeal.restore(
         saved!,
         catalog,
         5,
@@ -576,7 +585,7 @@ void main() {
       resumed.restart();
       expect(resumed.elements.pace, RefillPace.standard);
       expect(resumed.elements.puzzle, practice);
-      final replay = ActiveDeal.restore(
+      final replay = HistoricalDeal.restore(
         saved!,
         catalog,
         6,

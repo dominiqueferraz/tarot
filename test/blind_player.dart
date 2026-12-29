@@ -558,10 +558,9 @@ final class BlindPlayer {
         if (moth
             ? !tile.pip || tile == board[last]
             : first == null
-            ? !(tile.pip ||
-                  elements && tile.traceableElement && !tile.isPhosphorus)
+            ? !(tile.pip || elements && tile.traceableElement)
             : !(first.tracesWith(tile) ||
-                  first.pip && tile == Tile.wild ||
+                  (first.pip || first.traceableElement) && tile == Tile.wild ||
                   first.traceableElement &&
                       tile.traceableElement &&
                       view.sparks)) {
@@ -929,8 +928,7 @@ final class BlindPlayer {
       if (!t.pip && !t.traceableElement) continue;
       var match = true;
       for (final j in c) {
-        if (!t.tracesWith(board[j]) &&
-            !(board[j] == Tile.wild && (t.pip || t.element))) {
+        if (!t.tracesWith(board[j]) && board[j] != Tile.wild) {
           match = false;
           break;
         }
@@ -1021,13 +1019,11 @@ final class BlindPlayer {
             .length;
         if (targets > 0) consider([i], const [], setup: targets * .6);
       } else if (t == Tile.chariot) {
-        consider(
-          [i],
-          [
-            for (final (j, piece) in board.indexed)
-              if (piece.pipTarget) j,
-          ],
-        );
+        final exposed = [
+          for (final (j, piece) in board.indexed)
+            if (piece.purifiable) j,
+        ];
+        consider([i], exposed);
       } else if (t == Tile.lovers && !view.size.enclosed(i)) {
         for (var j = 0; j < board.length; j++) {
           if (board[j].numbered && !view.size.enclosed(j)) considerCard(i, j);
@@ -1074,21 +1070,8 @@ final class BlindPlayer {
             consider([...path, j], [...path, j], setup: .4);
           } else if (path.length < depth &&
               (t.tracesWith(next) ||
-                  next == Tile.wild &&
-                      (t.pip ||
-                          t.element &&
-                              !path.any(
-                                (i) =>
-                                    board[i].isPhosphorus ||
-                                    board[i] == Tile.nugget ||
-                                    board[i].isCopper ||
-                                    board[i] == Tile.mercury,
-                              )) ||
-                  view.sparks &&
-                      t.traceableElement &&
-                      next.traceableElement &&
-                      (next.element ||
-                          !path.any((i) => board[i] == Tile.wild)))) {
+                  next == Tile.wild ||
+                  view.sparks && t.traceableElement && next.traceableElement)) {
             path.add(j);
             var setup = 0.0;
             if (planning >= .75 && view.moves > 1) {

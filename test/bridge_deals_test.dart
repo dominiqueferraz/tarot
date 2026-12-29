@@ -14,7 +14,7 @@ void main() {
 
   test('the gatehouse opens a free-play rectangle across the grille', () {
     final deal = ElementDeal(levels[101]), at = deal.size.parseCell;
-    final rectangle = 'C2 E2 E4 C4 C2'.split(' ').map(at).toList();
+    final rectangle = 'B4 F4 F6 B6 B4'.split(' ').map(at).toList();
     expect(deal.inspect(rectangle), isNull);
     expect(deal.play(deal.lesson!), isTrue);
     expect(deal.board[at('D4')].hits, 1);
@@ -64,11 +64,11 @@ void main() {
     expect(masks.length, 20);
   });
 
-  test('116 can call Order immediately, delay it, or clear without it', () {
-    final puzzle = levels[115];
-    List<int> firings(String key) {
+  test('Order can fire immediately, after a fill, later or never', () {
+    List<int> firings(String id, String key) {
+      final puzzle = levels[int.parse(id) - 1];
       final deal = ElementDeal(puzzle), turns = <int>[];
-      for (final step in elementReplays['116']![key]!.split(';')) {
+      for (final step in elementReplays[id]![key]!.split(';')) {
         final path = step.split(' ').map(puzzle.size.parseCell).toList();
         if (deal.inspect(path)!.kind == ElementMove.order) {
           turns.add(deal.moves + 1);
@@ -79,8 +79,13 @@ void main() {
       return turns;
     }
 
-    expect(firings('clear').first, 1);
-    expect(firings('goalFirst').first, greaterThan(1));
-    expect(firings('withoutEmperor'), isEmpty);
+    expect(firings('115', 'immediateOrder').first, 1);
+    final opening = ElementDeal(levels[115]);
+    final crown = opening.board.indexOf(ElementTile.emperor);
+    expect(crown, greaterThanOrEqualTo(0));
+    expect(opening.inspect([crown]), isNull);
+    expect(firings('116', 'firstOrder'), [2]);
+    expect(firings('116', 'delayedOrder').first, greaterThan(2));
+    expect(firings('116', 'withoutEmperor'), isEmpty);
   });
 }

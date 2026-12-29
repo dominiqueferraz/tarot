@@ -1,38 +1,40 @@
 # II · The Popess · 051–075
 
-## Playable deals · version 106
+## Playable deals · version 107
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 051 | Normal | 7 × 6 | 34 | owlet, 6 sulfur, 3 scroll, 20 sword | 0 |
-| 052 | Normal | 8 × 8 | 36 | 6 salt, 6 sulfur, 3 mercury, 3 scroll | 2 |
-| 053 | Normal | 8 × 8 | 36 | 20 coin, 3 mercury, 59 gilding | 0 |
-| 054 | Hard | 8 × 8 | 19 | 12 sulfur, 13 cup, 3 stone, 6 salt | 0 |
-| 055 | Normal | 8 × 8 | 36 | 3 salt, 18 coin, 3 scroll, 3 mercury | 0 |
-| 056 | Normal | 6 × 6 | 27 | 4 sulfur, 34 gilding, 15 wand, 15 cup | 0 |
-| 057 | Normal | 8 × 8 | 25 | 26 coin, 3 mercury, 3 shutter | 0 |
-| 058 | Normal | 7 × 8 | 32 | owlet, 5 salt, 6 sulfur, 3 shutter | 0 |
+| 051 | Normal | 7 × 6 | 36 | owlet, 3 sulfur, 3 scroll, 11 sword | 0 |
+| 052 | Normal | 8 × 8 | 36 | 3 salt, 3 sulfur, 3 mercury, 3 scroll | 2 |
+| 053 | Normal | 8 × 8 | 36 | 5 coin, 3 mercury, 59 gilding | 0 |
+| 054 | Hard | 8 × 8 | 22 | 7 sulfur, 13 cup, 3 stone, 5 salt | 0 |
+| 055 | Normal | 8 × 8 | 36 | 3 salt, 17 coin, 3 scroll, 3 mercury | 0 |
+| 056 | Normal | 6 × 6 | 33 | 3 sulfur, 34 gilding, 9 wand, 10 cup | 0 |
+| 057 | Normal | 8 × 8 | 26 | 24 coin, 3 mercury, 3 shutter | 0 |
+| 058 | Normal | 7 × 8 | 34 | owlet, 4 salt, 5 sulfur, 3 shutter | 0 |
 | 059 | Normal | 8 × 8 | 35 | 32 cup, 3 stone, 6 salt | 0 |
-| 060 | Normal | 8 × 8 | 36 | 18 cup, 3 scroll, 26 sword, 9 sulfur | 0 |
-| 061 | Hard | 8 × 8 | 24 | 18 coin, 29 cup, 3 stone, 4 sulfur | 0 |
-| 062 | Normal | 7 × 7 | 36 | 3 salt, 5 sulfur, 3 scroll, 12 wand | 0 |
-| 063 | Normal | 6 × 7 | 24 | 6 salt, 3 stone, 27 sword | 0 |
-| 064 | Normal | 8 × 8 | 34 | owlet, 18 coin, 3 stone, 5 salt | 0 |
-| 065 | Normal | 6 × 7 | 34 | 15 sulfur, 37 cup, 39 gilding | 0 |
+| 060 | Normal | 8 × 8 | 36 | 18 cup, 3 scroll, 26 sword, 7 sulfur | 0 |
+| 061 | Hard | 8 × 8 | 24 | 18 coin, 24 cup, 3 stone, 4 sulfur | 0 |
+| 062 | Normal | 7 × 7 | 36 | 4 salt, 3 sulfur, 3 scroll, 11 wand | 0 |
+| 063 | Normal | 6 × 7 | 36 | 3 salt, 3 stone, 9 sword | 0 |
+| 064 | Normal | 8 × 8 | 33 | owlet, 18 coin, 3 stone, 5 salt | 0 |
+| 065 | Normal | 6 × 7 | 34 | 12 sulfur, 32 cup, 39 gilding | 0 |
 | 066 | Extra Hard | 8 × 8 | 12 | 22 coin, 3 mercury, 7 sword, 3 stone | 0 |
-| 067 | Normal | 7 × 7 | 26 | 6 salt, 8 sulfur, 3 shutter, 13 wand | 2 |
-| 068 | Normal | 8 × 8 | 36 | 4 salt, 7 sword, 3 scroll | 0 |
+| 067 | Normal | 7 × 7 | 29 | 6 salt, 8 sulfur, 3 shutter, 13 wand | 2 |
+| 068 | Normal | 8 × 8 | 36 | 3 salt, 6 sword, 3 scroll | 0 |
 | 069 | Normal | 7 × 6 | 36 | owlet, 24 wand, 3 shutter, 5 salt | 0 |
-| 070 | Normal | 8 × 8 | 36 | 4 salt, 8 sulfur, 3 shutter, 3 mercury | 0 |
+| 070 | Normal | 8 × 8 | 36 | 3 salt, 4 sulfur, 3 shutter, 3 mercury | 0 |
 | 071 | Normal | 8 × 8 | 33 | 40 sword, 6 sulfur, 3 stone | 0 |
-| 072 | Normal | 8 × 8 | 28 | 10 sulfur, 28 cup, 5 canal, 3 scroll | 0 |
+| 072 | Normal | 8 × 8 | 29 | 10 sulfur, 27 cup, 5 canal, 3 scroll | 0 |
 | 073 | Normal | 8 × 8 | 33 | 36 cup, 6 canal, 6 salt | 0 |
-| 074 | Normal | 8 × 8 | 29 | 5 salt, 12 sword, 3 stone | 0 |
+| 074 | Normal | 8 × 8 | 34 | 4 salt, 10 sword, 3 stone | 0 |
 | 075 | Hard | 8 × 8 | 24 | 17 cup, 3 mercury, 15 sword, 3 stone | 0 |
 
 **052 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** After A1–A2 turns B6 into a bead, trace B6–C6. This collects two of three Mercury. The player decides how to contain the remaining spill.
+
+On 055, the [wildcard](../mechanics.md#wildcard-balls) regression uses supply seed 3. Tap A3 and trace G8–G7 to collect two Mercury. This is a test draw only. The 066 clear route was renewed after correcting how Transmute compares element corners.
 
 ## Earlier design and playtests
 

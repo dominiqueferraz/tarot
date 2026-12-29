@@ -38,7 +38,16 @@ Future<void> checkNames(
     );
     await tester.pumpAndSettle();
     expect(find.text(s.play), findsOneWidget);
-    expect(find.text(s.chooseCardTheme), findsNothing);
+    expect(
+      find.text(
+        {
+          "en": "Choose your deck",
+          "pt": "Escolha seu baralho",
+          "es": "Elige tu baraja",
+        }[language]!,
+      ),
+      findsNothing,
+    );
     await tester.tap(find.byTooltip(s.settings));
     await tester.pumpAndSettle();
     expect(find.text(s.slowModeDescription).hitTestable(), findsOneWidget);
@@ -51,10 +60,46 @@ Future<void> checkNames(
       tester.getTopLeft(firstOption).dx,
       closeTo(tester.getTopLeft(find.text(s.language)).dx, .01),
     );
-    expect(find.text(s.cardTheme), findsNothing);
-    expect(find.text(s.deckType), findsNothing);
-    expect(find.text(s.marseilleDeck), findsNothing);
-    expect(find.text(s.riderWaiteSmithDeck), findsNothing);
+    expect(
+      find.text(
+        {
+          "en": "Card theme",
+          "pt": "Tema das cartas",
+          "es": "Tema de las cartas",
+        }[language]!,
+      ),
+      findsNothing,
+    );
+    expect(
+      find.text(
+        {
+          "en": "Deck type",
+          "pt": "Tipo de baralho",
+          "es": "Tipo de baraja",
+        }[language]!,
+      ),
+      findsNothing,
+    );
+    expect(
+      find.text(
+        {
+          "en": "Tarot de Marseille",
+          "pt": "Tarô de Marselha",
+          "es": "Tarot de Marsella",
+        }[language]!,
+      ),
+      findsNothing,
+    );
+    expect(
+      find.text(
+        {
+          "en": "Rider–Waite–Smith",
+          "pt": "Rider–Waite–Smith",
+          "es": "Rider–Waite–Smith",
+        }[language]!,
+      ),
+      findsNothing,
+    );
     if (language == 'en') await capture?.call('display-language');
     final context = tester.element(find.text(s.language));
     expect(DisplayCard.popess.localizedTitle(context), s.popessCard);

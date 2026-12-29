@@ -359,8 +359,7 @@ void main() {
           ),
         );
         await openPhase(tester, '020', strings: words);
-        final traces = elementReplays['020']!['clear']!.split(';')
-          ..last = 'C1 D1 D2 C2 C1';
+        final traces = elementReplays['020']!['closingAward']!.split(';');
         for (final (i, trace) in traces.indexed) {
           roll.pending = i == traces.length - 1;
           await dragStroke(tester, trace, size: catalog.puzzles[19].size);
@@ -711,8 +710,8 @@ void main() {
       await tester.tap(find.text(english.settingsDisplay));
       await tester.pumpAndSettle();
       expect(styleOf(english.language).fontFamily, title.fontFamily);
-      expect(find.text(english.deckType), findsNothing);
-      expect(find.text(english.cardTheme), findsNothing);
+      expect(find.text("Deck type"), findsNothing);
+      expect(find.text("Card theme"), findsNothing);
       await tester.tap(find.byTooltip(english.close));
       await tester.pumpAndSettle();
       await openPhase(tester, '001');
@@ -739,7 +738,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text(english.play), findsOneWidget);
-    expect(find.text(english.chooseCardTheme), findsNothing);
+    expect(find.text("Choose your deck"), findsNothing);
   });
 
   testWidgets('centers the Fool and fixes plaque widths', (tester) async {
@@ -1937,7 +1936,7 @@ void main() {
     await tester.tap(help);
     await tester.pumpAndSettle();
     expect(find.text(english.elementTrace), findsOneWidget);
-    expect(find.text(english.helpShapesTab), findsNothing);
+    expect(find.text("Shapes"), findsNothing);
     await tester.tap(find.byTooltip(english.close));
     await tester.pumpAndSettle();
     final chapter = find.widgetWithText(StoryPlaque, english.foolChapter);
@@ -2724,8 +2723,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(DialogDeck), findsOneWidget);
       expect(find.text(portuguese.helpTraceTab), findsOneWidget);
-      expect(find.text(portuguese.helpShapesTab), findsNothing);
-      expect(find.text(portuguese.linkPower), findsNothing);
+      expect(find.text("Formas"), findsNothing);
+      expect(find.text("Vínculo"), findsNothing);
     }
   });
 

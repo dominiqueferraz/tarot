@@ -12,11 +12,13 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'blind_calibration.dart';
 import 'blind_player.dart';
 import 'saved_board_support.dart';
+import 'saved_puzzles.dart';
+import 'historical_deal.dart';
 import 'companion_replays.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
-  final catalog = PuzzleCatalog.parse(source);
+  final catalog = replayCatalog(source);
   ElementDeal open(int level) => ElementDeal(catalog.puzzles[level - 1]);
   List<int> path(ElementDeal deal, String route) =>
       route.split(' ').map(deal.size.parseCell).toList();
@@ -35,11 +37,7 @@ void main() {
       expect(d.play(path(d, 'C1 B1 A1')), isTrue);
       expect(d.companionHome, isTrue);
       expect(d.gilded, path(d, 'A1 A3 B1 C1').toSet());
-      for (final step in [
-        'B1 F1 F2 B2 B1',
-        'E2 D2 D3 C3 B3',
-        'B3 G3 G5 B5 B3',
-      ]) {
+      for (final step in ['B1 F1 F2 B2 B1', 'B3 G3 G5 B5 B3']) {
         expect(d.play(path(d, step)), isTrue);
       }
       expect(d.escapeTile, isNotNull);
@@ -60,6 +58,7 @@ void main() {
         ..clear()
         ..addAll(path(d, connected ? 'F3 B4' : 'F3 F7'));
       expect(d.play(path(d, 'A4 B4 C4')), isTrue);
+      d.board[d.size.parseCell('D3')] = ElementTile.cup3;
       expect(d.play(path(d, 'E1 E2 D2')), isTrue);
       expect(d.wander, path(d, 'C4 D4'));
       expect(d.gilded, path(d, connected ? 'F3 A4 B4 C4 D4' : 'F3 F7').toSet());
@@ -101,10 +100,7 @@ void main() {
         (p) => p['id'] == '113',
       );
       ram['companion']['home'] = 'G2';
-      expect(
-        () => PuzzleCatalog.parse(jsonEncode(data)),
-        throwsFormatException,
-      );
+      expect(() => replayCatalog(jsonEncode(data)), throwsFormatException);
     },
   );
 
@@ -238,7 +234,7 @@ void main() {
             if (d.finished) continue;
             active.move(cells);
             await active.pending;
-            final resumed = ActiveDeal.restore(
+            final resumed = HistoricalDeal.restore(
               save!,
               catalog,
               catalog.puzzles.length - 1,
@@ -265,7 +261,7 @@ void main() {
   test('an earlier squirrel turn and move limit survive until restart', () {
     for (final (number, route, limit) in [(228, 'B5 B6 A6', 31)]) {
       final cells = path(open(number), route);
-      final active = ActiveDeal.restore(
+      final active = HistoricalDeal.restore(
         '[14,"$number",[[${jsonEncode(cells)},false,false]],null,55,0,0,0,0,0,"standard",0,0,0]',
         catalog,
         number - 1,
@@ -273,7 +269,7 @@ void main() {
       )!;
       expect(active.elements.animalCell, cells.last);
       expect(active.elements.remaining, limit - 1);
-      final straight = ActiveDeal.restore(
+      final straight = HistoricalDeal.restore(
         '[14,"$number",[],null,57,0,0,0,0,0,"standard",0,0,0]',
         catalog,
         number - 1,
@@ -294,7 +290,7 @@ void main() {
         (previousEscort, 53),
       ]) {
         final id = number.toString().padLeft(3, '0');
-        final saved = ActiveDeal.restore(
+        final saved = HistoricalDeal.restore(
           '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
           catalog,
           number - 1,
@@ -319,7 +315,7 @@ void main() {
       active.move(cells);
     }
     await active.pending;
-    final current = ActiveDeal.restore(save!, catalog, 140, null)!;
+    final current = HistoricalDeal.restore(save!, catalog, 140, null)!;
     expect(current.elements.animalCell, active.elements.animalCell);
     expect(current.elements.homeCell, active.elements.homeCell);
   });
@@ -346,11 +342,11 @@ void main() {
     }
   });
   test('release saves keep the original deal until restart', () {
-    final original = PuzzleCatalog.parse(source);
+    final original = replayCatalog(source);
     for (final id in companionReplays.keys) {
       final index = int.parse(id) - 1;
       if (!supportsBoard(original, original.puzzles[index], 15)) continue;
-      final ordinary = ActiveDeal.restore(
+      final ordinary = HistoricalDeal.restore(
         '[9,"$id",[],null,15,0,0,0,0,0]',
         catalog,
         index,
@@ -381,7 +377,7 @@ void main() {
   );
 
   test('a saved serpent pair retains its earlier positions and counters', () {
-    final old = ActiveDeal.restore(
+    final old = HistoricalDeal.restore(
       '[9,"155",[],null,17,0,0,0,0,0]',
       catalog,
       154,
@@ -449,7 +445,7 @@ void main() {
     expect(d.progress[ElementTile.salt], greaterThan(0));
   });
   test('a straight ram charge cracks only one wall stud', () {
-    final walls = PuzzleCatalog.parse(
+    final walls = replayCatalog(
       source.replaceFirst(
         'CCCII..',
         'CCC#3I..',

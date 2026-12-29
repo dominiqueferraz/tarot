@@ -8,11 +8,14 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
 
+import 'saved_puzzles.dart';
+import 'historical_deal.dart';
+import 'replay_deal.dart';
 import 'puppy_replays.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
-  final catalog = PuzzleCatalog.parse(source);
+  final catalog = replayCatalog(source);
   final puzzle = catalog.puzzles[2];
   final original = catalog.savedDealPuzzle(puzzle, 81);
   final board = puzzle.size;
@@ -43,7 +46,7 @@ void main() {
       0,
       0,
     ]);
-    final resumed = ActiveDeal.restore(old, catalog, 2, null)!;
+    final resumed = HistoricalDeal.restore(old, catalog, 2, null)!;
     expect(resumed.elements.animalCell, isNull);
     expect(resumed.elements.moves, 1);
   });
@@ -72,7 +75,7 @@ void main() {
       0,
       0,
     ]);
-    final resumed = ActiveDeal.restore(old, catalog, 2, null)!;
+    final resumed = HistoricalDeal.restore(old, catalog, 2, null)!;
     expect(resumed.elements.animalCell, board.parseCell('A3'));
   });
   test('resume and restart', () async {
@@ -84,7 +87,7 @@ void main() {
     expect(active.elements.play(route), isTrue);
     active.move(route);
     await active.pending;
-    final resumed = ActiveDeal.restore(saved!, catalog, 2, null)!;
+    final resumed = HistoricalDeal.restore(saved!, catalog, 2, null)!;
     expect(resumed.elements.animalCell, board.parseCell('A3'));
     resumed.restart();
     expect(resumed.elements.animalCell, board.parseCell('B1'));
@@ -184,7 +187,7 @@ void main() {
     });
   }
   test('a trace has to reach the door and cannot cross it', () {
-    final d = ElementDeal(original, legacyObstacleHits: true);
+    final d = ReplayDeal(original, legacyObstacleHits: true);
     expect(d.play(path('C6 C7 D7 E7 F7')), isFalse);
     expect(d.play(path('B1 B2 A2 A3')), isTrue);
     expect(d.play(path('A3 A4 B4 B5 B6')), isTrue);
@@ -214,13 +217,13 @@ void main() {
     ];
     final old = jsonEncode([9, '003', actions, null, 11, 0, 0, 0, 0, 0]);
     String? saved;
-    final active = ActiveDeal.restore(old, catalog, 2, (s) async {
+    final active = HistoricalDeal.restore(old, catalog, 2, (s) async {
       saved = s;
     })!;
     expect(active.elements.companionHome, isTrue);
     active.checkpoint();
     await active.pending;
-    final resumed = ActiveDeal.restore(saved!, catalog, 2, null)!;
+    final resumed = HistoricalDeal.restore(saved!, catalog, 2, null)!;
     expect(resumed.elements.companionHome, isTrue);
     expect(resumed.elements.progress[ElementTile.cup], 7);
     expect(resumed.elements.board, active.elements.board);
@@ -234,7 +237,7 @@ void main() {
     ];
     final old = jsonEncode([9, '003', actions, null, 12, 0, 0, 0, 0, 0]);
     String? saved;
-    final active = ActiveDeal.restore(old, catalog, 2, (s) async {
+    final active = HistoricalDeal.restore(old, catalog, 2, (s) async {
       saved = s;
     })!;
     final deal = active.elements;
@@ -244,7 +247,7 @@ void main() {
     expect(deal.play(step), isTrue);
     active.move(step);
     await active.pending;
-    final resumed = ActiveDeal.restore(saved!, catalog, 2, null)!.elements;
+    final resumed = HistoricalDeal.restore(saved!, catalog, 2, null)!.elements;
     expect(resumed.board, deal.board);
     expect(resumed.arrivals, deal.arrivals);
     expect(resumed.moves, 6);
@@ -253,7 +256,7 @@ void main() {
     'the puppy leaves once at halfway and stays home after returning',
     () async {
       String? saved;
-      final active = ActiveDeal.restore(
+      final active = HistoricalDeal.restore(
         '[18,"003",[],null,81,0,0,0,0,0,"standard",0,0,0,false,0]',
         catalog,
         2,
@@ -272,7 +275,12 @@ void main() {
       expect(d.animalCell, board.parseCell('D3'));
       expect(d.won, isFalse);
       await active.pending;
-      final resumed = ActiveDeal.restore(saved!, catalog, 2, null)!.elements;
+      final resumed = HistoricalDeal.restore(
+        saved!,
+        catalog,
+        2,
+        null,
+      )!.elements;
       expect(resumed.board, d.board);
       expect(resumed.animalCell, d.animalCell);
       expect(
@@ -299,7 +307,7 @@ void main() {
     'only crossing halfway can trigger an escape, even on a large trace',
     () {
       for (final remaining in [21, 15]) {
-        final d = ElementDeal(original, legacyObstacleHits: true);
+        final d = ReplayDeal(original, legacyObstacleHits: true);
         for (final step in left.split(';')) {
           expect(d.play(path(step)), isTrue);
         }
@@ -359,7 +367,7 @@ void main() {
     expect(escapes, greaterThan(0));
   });
   test('a board connected all the way to the door keeps the puppy home', () {
-    final d = ElementDeal(original, legacyObstacleHits: true);
+    final d = ReplayDeal(original, legacyObstacleHits: true);
     for (final step in left.split(';')) {
       expect(d.play(path(step)), isTrue);
     }
@@ -373,7 +381,7 @@ void main() {
   });
   test('no escape in the final five moves or on a winning clearance', () {
     for (final late in [false, true]) {
-      final d = ElementDeal(original, legacyObstacleHits: true);
+      final d = ReplayDeal(original, legacyObstacleHits: true);
       final steps = puppyReplays.first.split(';');
       for (final step in steps.take(5)) {
         expect(d.play(path(step)), isTrue);
@@ -398,7 +406,7 @@ void main() {
         ];
         final old = jsonEncode([9, '003', actions, null, 15, 0, 0, 0, 0, 0]);
         String? saved;
-        final active = ActiveDeal.restore(old, catalog, 2, (s) async {
+        final active = HistoricalDeal.restore(old, catalog, 2, (s) async {
           saved = s;
         })!;
         active.checkpoint();
@@ -417,14 +425,14 @@ void main() {
       for (final step in steps) [path(step), false, false],
     ];
     final old = jsonEncode([9, '003', actions, null, 14, 0, 0, 0, 0, 0]);
-    final saved = ActiveDeal.restore(old, catalog, 2, null)!;
+    final saved = HistoricalDeal.restore(old, catalog, 2, null)!;
     expect(saved.elements.companionHome, isTrue);
     expect(saved.elements.homeCell, isNull);
     saved.restart();
     expect(saved.elements.persistentHome, isTrue);
   });
   test('a late first arrival never triggers an immediate escape', () {
-    final d = ElementDeal(original, legacyObstacleHits: true);
+    final d = ReplayDeal(original, legacyObstacleHits: true);
     for (final step in left.split(';').take(2)) {
       expect(d.play(path(step)), isTrue);
     }
@@ -435,14 +443,14 @@ void main() {
     expect(d.companionHome, isTrue);
   });
   test('Cups alone cannot win', () {
-    final d = ElementDeal(original, legacyObstacleHits: true);
+    final d = ReplayDeal(original, legacyObstacleHits: true);
     d.progress[ElementTile.cup] = 38;
     expect(d.finished, isFalse);
   });
   test('the original two objectives are required on the winning move', () {
     for (final (i, route) in puppyReplays.indexed) {
       var escapes = 0;
-      final d = ElementDeal(original, legacyObstacleHits: true);
+      final d = ReplayDeal(original, legacyObstacleHits: true);
       for (final step in route.split(';')) {
         expect(d.finished, isFalse);
         final wasHome = d.companionHome;

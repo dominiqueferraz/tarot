@@ -3,10 +3,13 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
+
+import 'saved_puzzles.dart';
+
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 void main() {
-  final campaign = PuzzleCatalog.parse(
+  final campaign = replayCatalog(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
   final puzzles = campaign.puzzles;
@@ -153,7 +156,7 @@ void main() {
   });
 
   test('pre-Gold saves keep the original opening and companion', () {
-    final catalog = PuzzleCatalog.parse(
+    final catalog = replayCatalog(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     for (final id in [181, 182, 186, 197]) {
@@ -265,7 +268,7 @@ void main() {
     'the magpie crosses only adjacent uncovered Coins and can turn diagonally',
     () {
       final d = deal(181);
-      final path = 'B3 C2 D3 E4'.split(' ').map(d.size.parseCell).toList();
+      final path = 'B3 C3 D3 E4'.split(' ').map(d.size.parseCell).toList();
       expect(d.inspect(path), isNotNull);
       expect(d.inspect([path.first, path[2]]), isNull);
       d.stains.add(path[2]);

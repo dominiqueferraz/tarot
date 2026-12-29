@@ -10,6 +10,7 @@ import 'package:tarot_squared/fool/stroke.dart';
 
 import 'companion_replays.dart';
 import 'element_replays.dart';
+import 'replay_deal.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
@@ -22,6 +23,7 @@ void main() {
     String background = 'O',
     int marks = 3,
     int? seed,
+    bool historical = false,
   }) {
     const size = BoardSize(7, 7);
     final cells = List.filled(49, background);
@@ -44,6 +46,7 @@ void main() {
       'seed': 197,
       'lesson': <String>[],
     }, allowsDiamonds: true);
+    if (historical) return ReplayDeal(puzzle, refillSeed: seed);
     return ElementDeal(puzzle, refillSeed: seed);
   }
 
@@ -51,7 +54,7 @@ void main() {
       text.split(' ').map(d.size.parseCell).toList();
 
   test('a trace may ring the Bell only across an open side', () {
-    final d = board({});
+    final d = board({}, historical: true);
     final stroke = path(d, 'B4 C4 D4');
     expect(d.inspect(stroke), isNotNull);
     d.fences.add(fenceBetween(stroke[1], stroke[2]));

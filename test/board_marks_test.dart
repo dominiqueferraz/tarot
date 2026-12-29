@@ -8,6 +8,10 @@ import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_audio.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
+
+import 'saved_puzzles.dart';
+import 'replay_deal.dart';
+
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 ElementDeal board(
@@ -15,8 +19,10 @@ ElementDeal board(
   Object cells,
   int amount, {
   bool sulfur = false,
+  ElementTile first = ElementTile.cup,
+  String? extraCover,
 }) => ElementDeal(
-  PuzzleCatalog.parse(
+  replayCatalog(
     jsonEncode({
       'version': 3,
       'diamondFrom': '240',
@@ -25,7 +31,8 @@ ElementDeal board(
           'id': '240',
           'scene': 'wheel240',
           'textKey': 'wheel240',
-          'board': List.filled(8, 'CCCCCCCC'),
+          'board': ['${first.symbol}CCCCCCC', ...List.filled(7, 'CCCCCCCC')],
+          ?extraCover: ['A1'],
           'maxRank': 10,
           'seed': 41,
           'goals': {'W': 40, if (sulfur) 'u': 8, mark: amount},
@@ -44,7 +51,7 @@ ElementDeal board(
 
 void main() {
   test('longer canal routes keep independent gates and preserve old saves', () {
-    final catalog = PuzzleCatalog.parse(
+    final catalog = replayCatalog(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     final levels = catalog.puzzles.where((p) => p.elements.canals.isNotEmpty);
@@ -85,7 +92,7 @@ void main() {
     expect(counts, {1, 2, 3});
   });
   test('resuming 253 preserves the three independent canal gates', () async {
-    final catalog = PuzzleCatalog.parse(
+    final catalog = replayCatalog(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     final puzzle = catalog.puzzles[252];
@@ -273,7 +280,7 @@ void main() {
   test(
     'opening covers prefer available goal elements, then other elements',
     () {
-      final puzzles = PuzzleCatalog.parse(
+      final puzzles = replayCatalog(
         File(PuzzleCatalog.assetPath).readAsStringSync(),
       ).puzzles;
       for (final p in puzzles) {
@@ -358,9 +365,7 @@ void main() {
       };
       source['puzzles'] = [level];
       source['diamondFrom'] = '240';
-      final d = ElementDeal(
-        PuzzleCatalog.parse(jsonEncode(source)).puzzles.single,
-      );
+      final d = ElementDeal(replayCatalog(jsonEncode(source)).puzzles.single);
       if (piece != '#2') expect(d.inspect([4, 3, 2]), isNull);
       expect(d.inspect([1, 2]), isNull);
       expect(d.play([0, 1, 2]), isTrue);
@@ -372,7 +377,7 @@ void main() {
     }
   });
   test('the same animal objectives are used on start, save and restart', () {
-    final catalog = PuzzleCatalog.parse(
+    final catalog = replayCatalog(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     for (final puzzle in catalog.puzzles.where(
@@ -389,7 +394,7 @@ void main() {
   });
 
   test('013 teaches both hits on the covered Salt at every pace', () {
-    final puzzle = PuzzleCatalog.parse(
+    final puzzle = replayCatalog(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     ).puzzles[12];
     for (final pace in RefillPace.values) {
@@ -451,39 +456,42 @@ void main() {
     expect(d.progress[ElementTile.scroll], 1);
   });
 
-  test('historical 049 tracks the same scroll across hits in separate waves', () {
-    final catalog = PuzzleCatalog.parse(
-      File(PuzzleCatalog.assetPath).readAsStringSync(),
-    );
-    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[48], 94);
-    final d = ElementDeal(puzzle, legacySupply: true);
-    final cell = d.size.parseCell;
-    List<int> path(String s) => s.split(' ').map(cell).toList();
-    expect(d.play(path('A3 G3 G6 A6 A3')), isTrue);
-    final before = MarkSounds(d);
-    final stroke = d.inspect(path('D4'))!;
-    expect(stroke.resolutions.first.vineHits, contains(cell('C4')));
-    final last = stroke.resolutions.last;
-    expect(last.refillBefore!.scrolls, {cell('C5')});
-    expect(last.vineHits, contains(cell('C5')));
-    expect(d.play(stroke.path), isTrue);
-    expect(d.halfOpenScrolls, {cell('C7')});
-    expect(d.board[cell('C7')], ElementTile.salt);
-    expect(d.progress[ElementTile.scroll], 0);
-    expect(before.changes(d), [BoardSound.root]);
-    final halfOpen = MarkSounds(d);
-    expect(d.play(path('B6 C6 C7')), isTrue);
-    expect(d.scrolls, isEmpty);
-    expect(halfOpen.changes(d), [BoardSound.root]);
-    expect(d.progress[ElementTile.scroll], 1);
-  });
+  test(
+    'historical 049 tracks the same scroll across hits in separate waves',
+    () {
+      final catalog = replayCatalog(
+        File(PuzzleCatalog.assetPath).readAsStringSync(),
+      );
+      final puzzle = catalog.savedDealPuzzle(catalog.puzzles[48], 94);
+      final d = ReplayDeal(puzzle, legacySupply: true);
+      final cell = d.size.parseCell;
+      List<int> path(String s) => s.split(' ').map(cell).toList();
+      expect(d.play(path('A3 G3 G6 A6 A3')), isTrue);
+      final before = MarkSounds(d);
+      final stroke = d.inspect(path('D4'))!;
+      expect(stroke.resolutions.first.vineHits, contains(cell('C4')));
+      final last = stroke.resolutions.last;
+      expect(last.refillBefore!.scrolls, {cell('C5')});
+      expect(last.vineHits, contains(cell('C5')));
+      expect(d.play(stroke.path), isTrue);
+      expect(d.halfOpenScrolls, {cell('C7')});
+      expect(d.board[cell('C7')], ElementTile.salt);
+      expect(d.progress[ElementTile.scroll], 0);
+      expect(before.changes(d), [BoardSound.root]);
+      final halfOpen = MarkSounds(d);
+      expect(d.play(path('B6 C6 C7')), isTrue);
+      expect(d.scrolls, isEmpty);
+      expect(halfOpen.changes(d), [BoardSound.root]);
+      expect(d.progress[ElementTile.scroll], 1);
+    },
+  );
 
   test('historical 049 never redraws a released scroll in the next wave', () {
-    final catalog = PuzzleCatalog.parse(
+    final catalog = replayCatalog(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles[48], 94);
-    final d = ElementDeal(puzzle, legacySupply: true);
+    final d = ReplayDeal(puzzle, legacySupply: true);
     final cell = d.size.parseCell;
     expect(d.play('A3 G3 G6 A6 A3'.split(' ').map(cell).toList()), isTrue);
     d.halfOpenScrolls.add(cell('C4'));
@@ -655,14 +663,91 @@ void main() {
       expect(d.progress[ElementTile.sulfur] ?? 0, 0, reason: mark);
     }
   });
-  test('ink absorbs the hit before an underlying scroll or element', () {
-    final d = board('scroll', ['C1'], 1);
-    d.stains.add(2);
+  for (final mark in ['vine', 'ink']) {
+    test('$mark needs an unobstructed opening', () {
+      for (final tile in [
+        ...ElementTile.values.where((t) => t.trump),
+        ElementTile.iron,
+        ElementTile.warpedIron,
+        ElementTile.stone,
+        ElementTile.elastic,
+      ]) {
+        expect(
+          () => board(mark, ['A1'], 1, first: tile),
+          throwsFormatException,
+          reason: tile.name,
+        );
+      }
+      for (final cover in [
+        'scrolls',
+        'shutters',
+        'flowers',
+        mark == 'vine' ? 'ink' : 'vines',
+      ]) {
+        expect(
+          () => board(mark, ['A1'], 1, extraCover: cover),
+          throwsFormatException,
+          reason: cover,
+        );
+      }
+      expect(
+        board(mark, ['A1'], 1, first: ElementTile.wild).covered(0),
+        isTrue,
+      );
+    });
+
+    test('$mark skips every trump and accepts every card variant', () {
+      for (final tile in ElementTile.values.where((t) => t.card || t.trump)) {
+        final d = board(mark, ['A1'], 1);
+        final spread = mark == 'vine' ? d.vines : d.stains;
+        d.board[1] = tile;
+        d.board[8] = ElementTile.iron;
+        if (tile == ElementTile.press) d.presses.add(1);
+        expect(d.play([62, 63]), isTrue, reason: tile.name);
+        expect(spread, tile.trump ? {0} : {0, 1}, reason: tile.name);
+      }
+    });
+
+    test('$mark releases a clamped blank or numbered card in place', () {
+      for (final tile in [ElementTile.press, ElementTile.cup2]) {
+        final d = board(mark, ['A1'], 1, first: ElementTile.press);
+        d.board[0] = tile;
+        expect(d.play([2, 1, 0]), isTrue);
+        expect(d.covered(0), isFalse);
+        expect(d.presses, contains(0));
+        expect(d.board[0], tile);
+      }
+    });
+
+    test('$mark skips every fixed obstacle and other cover during growth', () {
+      for (final tile in ElementTile.values.where((t) => t.fixedObstacle)) {
+        final d = board(mark, ['A1'], 1);
+        final spread = mark == 'vine' ? d.vines : d.stains;
+        d.board[1] = d.board[8] = tile;
+        expect(d.play([62, 63]), isTrue, reason: tile.name);
+        expect(spread, {0}, reason: tile.name);
+      }
+      for (final cover in ['scroll', 'shutter', 'flower']) {
+        final d = board(mark, ['A1'], 1);
+        final spread = mark == 'vine' ? d.vines : d.stains;
+        final blocked = switch (cover) {
+          'scroll' => d.scrolls,
+          'shutter' => d.shutters,
+          _ => d.flowers,
+        };
+        blocked.addAll([1, 8]);
+        expect(d.play([62, 63]), isTrue, reason: cover);
+        expect(spread, {0}, reason: cover);
+      }
+    });
+  }
+
+  test('ink absorbs the hit before an underlying element', () {
+    final d = board('ink', ['C1'], 1);
     d.board[2] = ElementTile.salt;
     expect(d.play([0, 1, 2]), isTrue);
     expect(d.stains, isEmpty);
-    expect(d.halfOpenScrolls, isEmpty);
-    expect(d.covered(2), isTrue);
+    expect(d.covered(2), isFalse);
     expect(d.board[2], ElementTile.salt);
   });
   test('gilding starts on one square, persists and counts each cell once', () {

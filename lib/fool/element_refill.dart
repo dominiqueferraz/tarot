@@ -40,30 +40,11 @@ class RankSupply {
 
 extension _ElementRefillSupply on ElementDeal {
   void _prepareLesson(Set<int> incoming) {
-    void supply(String cell, ElementTile tile) {
-      final i = size.parseCell(cell);
-      if (incoming.contains(i)) board[i] = tile;
-    }
-
-    switch ((puzzle.id, moves)) {
-      case ('001', 1):
-        supply('A1', ElementTile.sword);
-      case ('001', 2):
-        supply('A2', ElementTile.sword);
-      case ('005', 1):
-        supply('A1', ElementTile.cup);
-      case ('005', 2):
-        supply('B3', ElementTile.cup);
-        supply('B2', ElementTile.blank);
-      case ('005', 4) when puzzle.compulsoryMoves == 8:
-        supply('F1', ElementTile.sword);
-        supply('F2', ElementTile.sword);
-      case ('005', 5) when !legacyCardSupply:
-        supply('C1', ElementTile.cup);
-      case ('005', 6):
-        supply('A1', ElementTile.cup);
-      case ('026', 2):
-        supply('C2', ElementTile.coin);
+    final pieces = level.tuning.lessonSupply[moves];
+    if (pieces == null) return;
+    for (final entry in pieces.entries) {
+      final i = size.parseCell(entry.key);
+      if (incoming.contains(i)) board[i] = entry.value;
     }
   }
 
@@ -77,7 +58,7 @@ extension _ElementRefillSupply on ElementDeal {
   }
 
   ElementTile _refillTile(ElementTile element, int slot) {
-    if (level.stagedRefills) {
+    if (level.stagedRefills && _elementSupply.containsKey(element)) {
       _elementSupply.update(element, (count) => count + 1);
     }
     if (!_mixedRefill) return element;
@@ -130,11 +111,12 @@ extension _ElementRefillSupply on ElementDeal {
     final columnDraw = _columnArrivals[x]++;
 
     _seed = (1664525 * _seed + 1013904223) & 0xffffffff;
+    final lessonCard = level.tuning.lessonCard;
     if ((_randomSupply || !legacyCardSupply) &&
-        puzzle.id == '005' &&
-        arrivals == 17 &&
-        moves == 4) {
-      return ElementTile.cup2;
+        lessonCard != null &&
+        arrivals == lessonCard.arrival &&
+        moves == lessonCard.move) {
+      return lessonCard.piece;
     }
     if (arrivals == level.foolArrival &&
         (_legacyPowerRules || puzzle.awardsFool && level.practiceFool)) {
@@ -148,10 +130,7 @@ extension _ElementRefillSupply on ElementDeal {
       if (arrivals == level.empressArrival) return ElementTile.empress;
       if (arrivals == level.magicianArrival) return ElementTile.magician;
     }
-    final sulfurEvery = _goalRefillInterval(
-      ElementTile.sulfur,
-      level.sulfurEvery,
-    );
+    final sulfurEvery = level.sulfurEvery;
     final sulfurStock = _sulfurStock;
     if (sulfurEvery > 0 &&
         _remainingElementSupply(ElementTile.sulfur) > 0 &&
@@ -160,7 +139,7 @@ extension _ElementRefillSupply on ElementDeal {
       return _refillTile(ElementTile.sulfur, x);
     }
     final saltLane = _saltLane(x);
-    final saltEvery = _goalRefillInterval(ElementTile.salt, level.saltEvery);
+    final saltEvery = level.saltEvery;
     if (saltEvery > 0 &&
         _remainingElementSupply(ElementTile.salt) > 0 &&
         saltLane &&
@@ -173,25 +152,19 @@ extension _ElementRefillSupply on ElementDeal {
         )) {
       return _refillTile(ElementTile.salt, x);
     }
-    final phosphorusEvery = _goalRefillInterval(
-      ElementTile.phosphorus,
-      level.phosphorusEvery,
-    );
+    final phosphorusEvery = level.phosphorusEvery;
     if (phosphorusEvery > 0 &&
         _due(ElementTile.phosphorus, columnDraw + 3 * x + 2, phosphorusEvery)) {
       return ElementTile.phosphorus;
     }
-    final zincEvery = _goalRefillInterval(ElementTile.zinc, level.zincEvery);
+    final zincEvery = level.zincEvery;
     if (zincEvery > 0 &&
         _due(ElementTile.zinc, columnDraw + x + 1, zincEvery) &&
         _zincDraws < board.length) {
       _zincDraws++;
       return ElementTile.zinc;
     }
-    final antimonyEvery = _goalRefillInterval(
-      ElementTile.antimony,
-      level.antimonyEvery,
-    );
+    final antimonyEvery = level.antimonyEvery;
     if (antimonyEvery > 0 &&
         _due(ElementTile.antimony, columnDraw + x + 1, antimonyEvery)) {
       return ElementTile.antimony;
@@ -375,13 +348,7 @@ extension _ElementRefillSupply on ElementDeal {
   void _reduceFollowUpSquares(List<ElementTile> before) {
     final exceptions = moves <= legacyFollowUpMoves
         ? 1
-        : switch (puzzle.id) {
-            '003' => 8,
-            '005' || '008' => 4,
-            '009' => 6,
-            final id when id.compareTo('010') <= 0 => 5,
-            _ => 1,
-          };
+        : level.tuning.followUpChances;
     if ((_seed >>> 8) % 20 < exceptions) return;
     for (final shape in outlines) {
       if (shape.diamond || !_matching(shape)) continue;
@@ -437,11 +404,7 @@ extension _ElementRefillSupply on ElementDeal {
 
   bool _joinsElement(int cell) {
     final tile = board[cell].base;
-    return (tile.traceableElement ||
-            tile == ElementTile.silver ||
-            tile == ElementTile.tin ||
-            tile == ElementTile.antimony ||
-            tile == ElementTile.zinc) &&
+    return (tile.traceableElement || level.refillInterval(tile) != null) &&
         size.neighbours(cell).any((i) => board[i].base == tile);
   }
 
@@ -460,14 +423,7 @@ extension _ElementRefillSupply on ElementDeal {
       final repeatsSalt =
           tile == ElementTile.salt && _repeatedSalt.contains(cell);
       final repeated =
-          (tile.pip ||
-              tile.element ||
-              tile.isPhosphorus ||
-              tile.isCopper ||
-              tile == ElementTile.silver ||
-              tile == ElementTile.tin ||
-              tile == ElementTile.antimony ||
-              tile == ElementTile.zinc) &&
+          (tile.pip || level.refillInterval(tile) != null) &&
           (repeatsSalt || tile == avoid || run.tile == tile && run.count >= 4);
       if (repeated || _pairCooldown && _joinsElement(cell)) {
         if (level.stagedRefills && _elementSupply.containsKey(tile)) {

@@ -3,8 +3,6 @@ import 'dart:convert';
 import 'stroke.dart';
 import 'element_level.dart';
 
-part 'saved_puzzles.dart';
-
 enum Suit {
   wand('W'),
   cup('C'),
@@ -723,13 +721,16 @@ class PuzzleDefinition {
         },
       };
     }
-    final base = PuzzleDefinition._read(data, allowsDiamonds: allowsDiamonds);
+    final base = PuzzleDefinition.readBoard(
+      data,
+      allowsDiamonds: allowsDiamonds,
+    );
     return companions && data['companion'] != null
-        ? _withCompanion(data, base)
+        ? readCompanionBoard(data, base)
         : base;
   }
 
-  factory PuzzleDefinition._read(
+  factory PuzzleDefinition.readBoard(
     Map<String, Object?> data, {
     required bool allowsDiamonds,
   }) {
@@ -831,7 +832,7 @@ List<String> _boardRows(List<Object?> rows) {
   return rows.cast<String>();
 }
 
-PuzzleDefinition _withCompanion(
+PuzzleDefinition readCompanionBoard(
   Map<String, dynamic> board,
   PuzzleDefinition puzzle,
 ) {
@@ -855,7 +856,7 @@ PuzzleDefinition _withCompanion(
   if (animal != expected) {
     throw const FormatException('Companion outside its chapter.');
   }
-  return PuzzleDefinition._read({
+  return PuzzleDefinition.readBoard({
     ...board,
     'activeCompanion': animal,
     'moves': settings['moves'] ?? board['moves'],
@@ -872,27 +873,19 @@ PuzzleDefinition _withCompanion(
 }
 
 class PuzzleCatalog {
-  PuzzleCatalog._(this.puzzles, this._savedDeals);
+  PuzzleCatalog._(this.puzzles);
 
-  static const boardVersion = 106;
+  static const boardVersion = 107;
   static const assetPath = 'assets/puzzles/elements.json';
   static const _clearedPrefix = 'cleared:';
   final List<PuzzleDefinition> puzzles;
-  final _SavedPuzzles _savedDeals;
-
-  PuzzleDefinition savedDealPuzzle(PuzzleDefinition current, int version) =>
-      _savedDeals.lookup(current, version);
-
   factory PuzzleCatalog.parse(String source) {
     final data = _object(jsonDecode(source), 'catalog');
     if (data['version'] != 3) {
       throw const FormatException('Unknown puzzle format version.');
     }
     final puzzles = <PuzzleDefinition>[];
-    final boards = <String, Map<String, dynamic>>{};
-    final savedDealOverrides = data['savedDealOverrides'] == null
-        ? const <String, Object?>{}
-        : _object(data['savedDealOverrides'], 'saved deal overrides');
+    final ids = <String>{};
     final diamondFrom = data['diamondFrom'] == null
         ? null
         : _field<String>(data, 'diamondFrom');
@@ -901,16 +894,24 @@ class PuzzleCatalog {
       final currentBoard = _object(entry, 'puzzle');
 
       final id = _field<String>(currentBoard, 'id');
-      if (id.isEmpty || boards.containsKey(id)) {
+      if (id.isEmpty || !ids.add(id)) {
         throw const FormatException('Puzzle IDs must be unique and nonempty.');
       }
-      boards[id] = currentBoard;
       allowsDiamonds = allowsDiamonds || id == diamondFrom;
       try {
         final base = PuzzleDefinition.fromSavedBoard(
           currentBoard,
           allowsDiamonds: allowsDiamonds,
         );
+        final level = base.elements;
+        if ([
+              level.gilding,
+              level.stains.isNotEmpty,
+              level.vines.isNotEmpty,
+            ].where((present) => present).length >
+            1) {
+          throw const FormatException('Only one spreader per board.');
+        }
         if (base.size.columns < 5 || base.size.rows < 5) {
           throw const FormatException(
             'Campaign boards need at least 5 columns and 5 rows.',
@@ -935,10 +936,7 @@ class PuzzleCatalog {
     if (puzzles.isEmpty) {
       throw const FormatException('The catalog needs a puzzle.');
     }
-    return PuzzleCatalog._(
-      List.unmodifiable(puzzles),
-      _SavedPuzzles(boards, savedDealOverrides),
-    );
+    return PuzzleCatalog._(List.unmodifiable(puzzles));
   }
 
   PuzzleDefinition? next(PuzzleDefinition puzzle) {

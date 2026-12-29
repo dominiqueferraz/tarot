@@ -1,5 +1,9 @@
+import 'saved_puzzles.dart';
+
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tarot_squared/fool/active_deal.dart';
+
+import 'historical_deal.dart';
+
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 bool supportsBoard(
@@ -16,7 +20,7 @@ bool supportsBoard(
     final id = puzzle.id;
     final checkpoint = '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]';
     expect(
-      ActiveDeal.restore(checkpoint, catalog, int.parse(id) - 1, null),
+      HistoricalDeal.restore(checkpoint, catalog, int.parse(id) - 1, null),
       isNull,
     );
     return false;

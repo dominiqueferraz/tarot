@@ -208,14 +208,10 @@ Future<void> checkLongElementTrace(
     'D6',
     'E6',
   ];
-  final source = jsonDecode(
-    loadedCatalogSource ?? await rootBundle.loadString(PuzzleCatalog.assetPath),
-  );
   final catalog = PuzzleCatalog.parse(
     jsonEncode({
       'version': 3,
       'diamondFrom': id,
-      'rules': source['rules'],
       'puzzles': [
         {
           'id': id,

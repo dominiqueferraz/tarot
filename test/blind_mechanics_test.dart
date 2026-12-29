@@ -124,6 +124,9 @@ void main() {
     final deal = ElementDeal(board);
     deal.vines.clear();
     deal.stains.clear();
+    deal.flowers.clear();
+    deal.scrolls.clear();
+    deal.shutters.clear();
     deal.facing.clear();
     deal.board.fillRange(0, deal.board.length, ElementTile.cup);
     final origin = deal.size.parseCell('D4');

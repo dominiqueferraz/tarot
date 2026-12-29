@@ -81,6 +81,13 @@ class GameplayPainting extends StatefulWidget {
 
 class _GameplayPaintingState extends State<GameplayPainting> {
   final _world = GlobalKey();
+  final _layout = ValueNotifier<_GameplayStage?>(null);
+  void _checkLayout(Duration _) {
+    if (!mounted) return;
+    final box = _world.currentContext?.findRenderObject();
+    if (box is RenderBox && box.hasSize) _layout.value = _stage(box.size);
+  }
+
   ImageStream? _stream;
   ImageInfo? _picture;
   late final _listener = ImageStreamListener(_receiveImage);
@@ -116,6 +123,7 @@ class _GameplayPaintingState extends State<GameplayPainting> {
   void dispose() {
     _stream?.removeListener(_listener);
     _picture?.dispose();
+    _layout.dispose();
     super.dispose();
   }
 
@@ -144,6 +152,7 @@ class _GameplayPaintingState extends State<GameplayPainting> {
   @override
   Widget build(BuildContext context) {
     MediaQuery.paddingOf(context);
+    WidgetsBinding.instance.addPostFrameCallback(_checkLayout);
     final image = _picture?.image;
     final chapter = widget.chapter;
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -172,7 +181,12 @@ class _GameplayPaintingState extends State<GameplayPainting> {
               IgnorePointer(
                 child: RepaintBoundary(
                   child: CustomPaint(
-                    painter: _SceneryPainter(image, _stage, widget.panorama),
+                    painter: _SceneryPainter(
+                      image,
+                      _stage,
+                      widget.panorama,
+                      _layout,
+                    ),
                   ),
                 ),
               ),
@@ -185,7 +199,8 @@ class _GameplayPaintingState extends State<GameplayPainting> {
 }
 
 class _SceneryPainter extends CustomPainter {
-  const _SceneryPainter(this.image, this.stage, this.panorama);
+  _SceneryPainter(this.image, this.stage, this.panorama, Listenable layout)
+    : super(repaint: layout);
   final ChapterPanorama panorama;
 
   final ui.Image image;
@@ -215,5 +230,8 @@ class _SceneryPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_SceneryPainter oldDelegate) => true;
+  bool shouldRepaint(_SceneryPainter oldDelegate) =>
+      image != oldDelegate.image ||
+      panorama != oldDelegate.panorama ||
+      stage != oldDelegate.stage;
 }

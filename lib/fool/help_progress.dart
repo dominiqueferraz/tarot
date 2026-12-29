@@ -33,7 +33,6 @@ enum HelpMechanic {
   elementStamped,
   elementCracked,
   elementCopper,
-  elementFence,
   elementVine,
   elementSix,
   elementEmperor,
@@ -70,6 +69,16 @@ enum HelpMechanic {
   elementCanal;
 
   static const _pieceLessons = {
+    ElementTile.salt: elementSalt,
+    ElementTile.sulfur: elementSulfur,
+    ElementTile.copperOre: elementCopper,
+    ElementTile.tin: elementTin,
+    ElementTile.silver: elementSilver,
+    ElementTile.iron: elementIron,
+    ElementTile.gold: elementGold,
+    ElementTile.nugget: elementGold,
+    ElementTile.lead: elementLead,
+    ElementTile.phosphorus: elementPhosphorus,
     ElementTile.justice: elementEqualize,
     ElementTile.hermit: elementSolitude,
     ElementTile.antimony: elementAntimony,
@@ -95,38 +104,33 @@ enum HelpMechanic {
     ElementTile.popessColumn: elementPopess,
   };
 
-  static Set<HelpMechanic> _pieces(List<ElementTile> board) => {
-    for (final tile in board) ?_pieceLessons[tile],
+  static HelpMechanic? forPiece(ElementTile tile) =>
+      _pieceLessons[tile.goalKey];
+
+  static Set<HelpMechanic> _pieces(Iterable<ElementTile> board) => {
+    for (final tile in board) ?forPiece(tile),
   };
 
   static Set<HelpMechanic> completedElements(PuzzleDefinition puzzle) {
     final level = puzzle.elements;
     return {
       if (puzzle.id == ArcanaReserve.debut) arcanaReserve,
-      if (level.opening.any((tile) => tile.isCopper) || level.copperEvery > 0)
-        elementCopper,
       if (level.vines.isNotEmpty) elementVine,
-      if (level.fences.isNotEmpty) elementFence,
       if (level.stains.isNotEmpty) elementInk,
       if (level.canals.isNotEmpty) elementCanal,
       if (level.goals.containsKey(ElementTile.scroll)) elementScroll,
       if (level.goals.containsKey(ElementTile.gilding)) elementGilding,
       if (level.goals.containsKey(ElementTile.shutter)) elementShutter,
       if (level.goals.containsKey(ElementTile.flower)) elementFlower,
-      if (level.hasZinc) elementZinc,
-      if (level.hasGold) elementGold,
-      if (level.hasLead) elementLead,
       if (level.maxRank >= 10) elementTen,
-      if (level.hasPhosphorus) elementPhosphorus,
       if (level.maxRank >= 9) elementNine,
-      if (level.hasSilver) elementSilver,
       if (level.maxRank >= 8) elementEight,
-      if (level.hasTin) elementTin,
       if (level.maxRank >= 7) elementSeven,
       if (level.maxRank >= 6) elementSix,
       if (level.presses.isNotEmpty) elementPress,
       if (level.maxRank >= 5) elementFive,
       ..._pieces(level.opening),
+      ..._pieces(ElementTile.values.where(level.refills)),
       if (level.opening.any((tile) => tile.stamped)) elementStamped,
       elementShapes,
       if (puzzle.masked.any(puzzle.isWaterGap)) elementWater,
@@ -143,9 +147,6 @@ enum HelpMechanic {
         elementSaltShapes,
       },
       if (level.maxRank >= 4) elementFour,
-      if (level.opening.any((tile) => tile.isSulfur) || level.sulfurEvery > 0)
-        elementSulfur,
-      if (level.ironCells.isNotEmpty) elementIron,
       if (level.triangles.isNotEmpty) elementSlide,
       if (level.sulfurLines) elementSpark,
     };
@@ -164,25 +165,16 @@ enum HelpMechanic {
     bool showsRank(int rank) =>
         madeRank == rank || deal.board.any((tile) => tile.rank == rank);
     return {
-      if (deal.board.any((tile) => tile.isCopper)) elementCopper,
       if (deal.level.vines.isNotEmpty) elementVine,
-      if (deal.fences.isNotEmpty) elementFence,
-      if (deal.board.contains(ElementTile.tin)) elementTin,
-      if (deal.board.contains(ElementTile.silver)) elementSilver,
       if (deal.stains.isNotEmpty) elementInk,
       if (deal.level.canals.isNotEmpty) elementCanal,
       if (deal.level.goals.containsKey(ElementTile.scroll)) elementScroll,
       if (deal.level.goals.containsKey(ElementTile.gilding)) elementGilding,
       if (deal.level.goals.containsKey(ElementTile.shutter)) elementShutter,
       if (deal.level.goals.containsKey(ElementTile.flower)) elementFlower,
-      if (deal.board.any(
-        (tile) => tile == ElementTile.gold || tile == ElementTile.nugget,
-      ))
-        elementGold,
       if (deal.level.hasZinc) elementZinc,
       if (deal.level.hasLead) elementLead,
       if (showsRank(10)) elementTen,
-      if (deal.board.any((tile) => tile.isPhosphorus)) elementPhosphorus,
       if (showsRank(9)) elementNine,
       if (showsRank(8)) elementEight,
       if (showsRank(7)) elementSeven,
@@ -192,8 +184,6 @@ enum HelpMechanic {
       ..._pieces(deal.board),
       if (deal.board.any((tile) => tile.stamped)) elementStamped,
       if (deal.puzzle.masked.any(deal.puzzle.isWaterGap)) elementWater,
-      if (deal.board.any((tile) => tile.grain)) elementSalt,
-      if (deal.board.any((tile) => tile.isSulfur)) elementSulfur,
       if (deal.level.ironCells.isNotEmpty) elementIron,
       if (deal.level.triangles.isNotEmpty) elementSlide,
       if (stroke?.kind == ElementMove.spark) elementSpark,
@@ -226,8 +216,7 @@ class HelpProgress {
     this.save,
   }) : _revealed = {
          for (final mechanic in HelpMechanic.values)
-           if (mechanic != HelpMechanic.elementFence &&
-                   saved.contains(mechanic.name) ||
+           if (saved.contains(mechanic.name) ||
                (mechanic == HelpMechanic.elementScroll &&
                    saved.contains('elementKnot')) ||
                (mechanic == HelpMechanic.elementVine &&

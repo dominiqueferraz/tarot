@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -138,6 +139,36 @@ void main() {
       } else {
         expect(kinds, contains('obstacle'), reason: puzzle.id);
       }
+    }
+  });
+
+  test('a second spreader is rejected before play', () {
+    final catalog = jsonDecode(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    );
+    final board = (catalog['puzzles'] as List).firstWhere(
+      (row) => row['ink'] != null,
+    );
+    board['gilding'] = true;
+    expect(
+      () => PuzzleCatalog.parse(jsonEncode(catalog)),
+      throwsA(
+        isA<FormatException>().having(
+          (error) => error.message,
+          'message',
+          contains('Only one spreader'),
+        ),
+      ),
+    );
+  });
+
+  test('every board offers at most one spreader', () {
+    for (final (i, puzzle) in puzzles.indexed) {
+      expect(
+        mixes[i].intersection({'vine', 'ink', 'gilding'}).length,
+        lessThanOrEqualTo(1),
+        reason: puzzle.id,
+      );
     }
   });
 

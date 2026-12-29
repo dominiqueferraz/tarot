@@ -12,10 +12,7 @@ extension _Bell on ElementDeal {
           trapped.contains(i)) {
         continue;
       }
-      if (tile.numbered ||
-          tile == ElementTile.tin ||
-          tile == ElementTile.silver ||
-          tile == ElementTile.antimony) {
+      if (tile.numbered || tile.reactsOnHit) {
         candidates.add(i);
       } else if (tile.pip && !stains.contains(i)) {
         ordinary.add(i);

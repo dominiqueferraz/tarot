@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
@@ -9,9 +8,6 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 enum _Trigger { tap, square, diamond, chain }
 
 void main() {
-  final catalog = jsonDecode(
-    File(PuzzleCatalog.assetPath).readAsStringSync(),
-  ) as Map<String, dynamic>;
   PuzzleDefinition fixture({
     int? wallStrength,
     ElementTile? openingTarget,
@@ -19,7 +15,6 @@ void main() {
   }) => PuzzleCatalog.parse(
     jsonEncode({
       'version': 3,
-      'rules': catalog['rules'],
       'diamondFrom': '001',
       'puzzles': [
         {

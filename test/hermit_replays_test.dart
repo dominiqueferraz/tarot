@@ -43,15 +43,38 @@ void main() {
                       tile.popess && card == ElementTile.popessRow);
             }
 
-            final use = choices.where(fires).firstOrNull;
-            final wait = choices.where((m) => !fires(m)).firstOrNull;
-            if (use == null || wait == null) continue;
-            for (final move in [use, wait]) {
-              final copy = ElementDeal(puzzle, refillSeed: seed);
-              for (final path in [...prefix, move.path]) {
-                expect(copy.play(path), isTrue);
+            bool exercise(List<List<int>> setup, List<ElementStroke> options) {
+              final use = options.where(fires).firstOrNull;
+              final wait = options.where((m) => !fires(m)).firstOrNull;
+              if (use == null || wait == null) return false;
+              for (final move in [use, wait]) {
+                final copy = ElementDeal(puzzle, refillSeed: seed);
+                for (final path in [...prefix, ...setup, move.path]) {
+                  expect(copy.play(path), isTrue);
+                }
+                expect(copy.moves, d.moves + setup.length + 1);
               }
-              expect(copy.moves, d.moves + 1);
+              return true;
+            }
+
+            if (!exercise([], choices)) {
+              if (card != ElementTile.pope) continue;
+              var found = false;
+              for (final build in choices.where(
+                (m) => m.kind == ElementMove.make,
+              )) {
+                final next = ElementDeal(puzzle, refillSeed: seed);
+                for (final path in [...prefix, build.path]) {
+                  expect(next.play(path), isTrue);
+                }
+                if (exercise([
+                  build.path,
+                ], next.options(followOptionalGuide: false).toList())) {
+                  found = true;
+                  break;
+                }
+              }
+              if (!found) continue;
             }
             pending.remove(card);
           }

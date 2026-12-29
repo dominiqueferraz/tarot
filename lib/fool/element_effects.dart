@@ -150,14 +150,7 @@ class ElementGlyph extends StatelessWidget {
       );
     }
     if (tile.grain) return _SaltGlyph(tile.hits);
-    if (tile.traceableElement ||
-        tile.isIron ||
-        tile == ElementTile.zinc ||
-        tile == ElementTile.antimony ||
-        tile == ElementTile.tin ||
-        tile == ElementTile.silver ||
-        tile == ElementTile.gold ||
-        tile == ElementTile.lead) {
+    if (tile.material) {
       return _MaterialGlyph(switch (tile) {
         ElementTile.kindling => ElementTile.sulfur,
         ElementTile.burning => ElementTile.kindled,

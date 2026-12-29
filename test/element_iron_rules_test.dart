@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
@@ -7,15 +6,11 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 void main() {
-  final rules = jsonDecode(
-    File(PuzzleCatalog.assetPath).readAsStringSync(),
-  )['rules'];
   ElementDeal fixture(List<String> rows, {Map<String, int> ranks = const {}}) {
     return ElementDeal(
       PuzzleCatalog.parse(
         jsonEncode({
           'version': 3,
-          'rules': rules,
           'diamondFrom': '101',
           'puzzles': [
             {

@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 106
+## Playable deals · version 107
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -16,20 +16,20 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 008 | Normal | 6 × 7 | 24 | 16 coin, 19 cup | 0 |
 | 009 | Normal | 8 × 8 | 36 | puppy, 29 coin | 0 |
 | 010 | Normal | 8 × 8 | 24 | 18 wand, 9 sword, 16 coin | 0 |
-| 011 | Normal | 8 × 6 | 30 | 17 salt, 19 wand | 3 |
-| 012 | Normal | 6 × 5 | 36 | 10 salt, 20 cup | 0 |
-| 013 | Normal | 6 × 6 | 36 | 6 salt, 14 wand, 3 scroll | 0 |
-| 014 | Normal | 6 × 5 | 33 | 7 salt, 3 scroll | 0 |
-| 015 | Normal | 7 × 5 | 36 | 8 salt, 7 coin, 3 scroll | 0 |
-| 016 | Normal | 7 × 7 | 33 | 15 salt, 3 scroll | 1 |
-| 017 | Hard | 7 × 6 | 24 | puppy, 5 salt, 3 scroll | 0 |
+| 011 | Normal | 8 × 6 | 32 | 16 salt, 18 wand | 3 |
+| 012 | Normal | 6 × 5 | 36 | 10 salt, 18 cup | 0 |
+| 013 | Normal | 6 × 6 | 36 | 5 salt, 12 wand, 3 scroll | 0 |
+| 014 | Normal | 6 × 5 | 36 | 5 salt, 3 scroll | 0 |
+| 015 | Normal | 7 × 5 | 36 | 5 salt, 3 coin, 3 scroll | 0 |
+| 016 | Normal | 7 × 7 | 33 | 12 salt, 3 scroll | 1 |
+| 017 | Hard | 7 × 6 | 24 | puppy, 4 salt, 3 scroll | 0 |
 | 018 | Normal | 8 × 8 | 36 | 10 salt, 15 coin, 3 scroll | 0 |
 | 019 | Normal | 8 × 6 | 36 | 10 salt, 3 scroll | 1 |
 | 020 | Normal | 8 × 8 | 36 | 6 salt, 3 scroll, 9 wand | 0 |
 | 021 | Normal | 7 × 7 | 36 | 9 salt, 48 gilding | 0 |
-| 022 | Normal | 7 × 6 | 34 | puppy, 10 salt, 3 scroll | 0 |
-| 023 | Normal | 7 × 7 | 36 | 4 salt, 43 gilding | 0 |
-| 024 | Hard | 8 × 8 | 23 | 9 salt, 3 scroll | 0 |
+| 022 | Normal | 7 × 6 | 36 | puppy, 9 salt, 3 scroll | 0 |
+| 023 | Normal | 7 × 7 | 36 | 3 salt, 43 gilding | 0 |
+| 024 | Hard | 8 × 8 | 24 | 9 salt, 3 scroll | 0 |
 
 ### 005 · The Ferryman’s Fare
 
@@ -37,7 +37,7 @@ The seventh stroke closes the Cups square and fires its numbered cards. Free pla
 
 ### 011 · The Crossing
 
-Trace C1–C2 to collect fresh Salt, then A2–B2 to let untouched grains harden. Trace B3–B4 to take a layer off each grain. Free play starts with 27 standard moves, 15 Salt and 17 Wands still owed. Both Twos remain available.
+Trace C1–C2 to collect fresh Salt, then A2–B2 to let untouched grains harden. Trace B3–B4 to take a layer off each grain. Free play starts with 29 standard moves, 14 Salt and 16 Wands still owed.
 
 The optional Wands trace G2–G3–G4 stops at the first grain. The suggested B3–C3–C4–B4 square then hits every grain, including the full crystals. A different move dismisses the suggestions. See the [version 96 checks](campaign-checklist.md#tutorials--version-96).
 
@@ -47,17 +47,17 @@ The Scroll lesson explains the deadline as soon as the first hit rolls the sheet
 
 ### 016 · The Drawbridge
 
-The opening Cups diamond purifies four grains. Eleven more Salt and three Scrolls remain on Standard. The 33 moves include the diamond. Five numbered cards leave room for another diamond. The Wand from A4 falls to A5, completing B4–C5–B6–A5–B4. Players can use it immediately or choose another move. No refill placement or hint is required. Check that the player can finish a half-open Scroll before it closes.
+The opening Cups diamond purifies four grains. Eight more Salt and three Scrolls remain on Standard. The 33 moves include the diamond. The Wand from A4 falls to A5, completing B4–C5–B6–A5–B4. Players can use it immediately or choose another move. No refill placement or hint is required. Check that the player can finish a half-open Scroll before it closes.
 
 ### 019 · Lamp and Line
 
-Keep the 8 × 6 board. The only compulsory gesture is the first Fool shuffle at A2. The player can then trace a Salt diamond or take a different action. Clear ten Salt and three Scrolls. The next Fool is optional. Measure each independent attempt with a fresh supply.
+Keep the 8 × 6 board. The only compulsory gesture is the first Fool shuffle at A2. The player can then trace a Salt diamond or take a different action. Clear ten Salt and three Scrolls. The Scrolls at C2, D2 and E2 cover Salt along one row. The next Fool is optional. Measure each independent attempt with a fresh supply.
 
 ### 020 · The Mooring
 
 The December 28 playtest request moved the [reserve lesson](../mechanics.md#arcana-reserve) from 022 to the deal immediately after earning the Fool. The gauge could already charge here. The change moves the optional example, the first missed draw explanation and guide recovery together. It leaves the unlock, rewards and move budget unchanged.
 
-The optional example begins with F7–G7. B2 and B5 are Coins so the Wands rectangle can charge the gauge while leaving Wands to collect. A different opening dismisses the suggestion. The player can choose when to use a charged reserve. Check the first missed draw, the award and placement through the board controls.
+The optional example begins with F7–G7. Close D2–G2–G3–D3–D2 to charge the gauge while leaving Wands to collect. A different opening dismisses the suggestion. The player can choose when to use a charged reserve. Check the first missed draw, the award and placement through the board controls.
 
 ## Teaching and practice
 

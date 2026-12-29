@@ -33,6 +33,10 @@ GROWTH = AUTOMATIC_SPREADERS | CONTAMINATORS
 VARIANTS = {"fixed_variant", "card_variant"}
 
 
+def conflicts(selected):
+    return len(GROWTH & selected) > 1 or len(SPREADERS & selected) > 1
+
+
 def validate_rates(rules):
     total = 0
     for name, rule in rules.items():
@@ -104,16 +108,17 @@ def feasible_mix(options, slots, need_element, need_obstacle):
         name, kind, rate, fixed, prerequisite = options[index]
         without, a = (0, (0,) * (len(options) - index - 1)) if fixed else totals(
             index + 1, left, element, obstacle, growth, numbered)
-        if growth and name in GROWTH or prerequisite and not numbered:
+        combined = growth | {name} if name in GROWTH or name in SPREADERS else growth
+        if conflicts(combined) or prerequisite and not numbered:
             return without, (0, *a)
         with_it, b = totals(index + 1, left - 1, element and kind != "element",
-                            obstacle and kind != "obstacle", growth or name in GROWTH,
+                            obstacle and kind != "obstacle", combined,
                             numbered or name == "numbered")
         weight = rate / (1 - rate) if rate < 1 else 1
         return (without + weight * with_it,
                 (weight * with_it, *(x + weight * y for x, y in zip(a, b))))
 
-    total, mass = totals(0, slots, need_element, need_obstacle, False, False)
+    total, mass = totals(0, slots, need_element, need_obstacle, frozenset(), False)
     if not total:
         raise ValueError("No feasible mix for the scheduled supply and footprint")
     return {option[0]: value / total for option, value in zip(options, mass)}
@@ -205,8 +210,9 @@ def priority(rows, name, level, rule):
         debt = max(0, debt + rate_at(rule, i) - int(name in rows.get(i, ())))
     limit = min(1, float(rule["boards20"]) * 0.75)
     due = debt + rate
-    if due + rate > min(2, rate * 15) + 1e-8:
-        return 10 + due
+    lead = max((len(pool) - 1 for pool in (GROWTH, SPREADERS) if name in pool), default=1)
+    if due + lead * rate > min(2, rate * 15) + 1e-8:
+        return 10 + due / min(2, rate * 15)
     return min(1.5, due) / limit
 
 
@@ -246,7 +252,7 @@ def paced_draw(rows, level, rules, required, eligible, variants, slots, rng, mix
                 if any(rules[m]["kind"] == kind for m in required.union(selected)):
                     continue
                 pick = next((m for m in pool if rules[m]["kind"] == kind and
-                             not (m in GROWTH and GROWTH & required.union(selected))), None)
+                             not conflicts(required.union(selected, {m}))), None)
                 if pick is not None:
                     selected.append(pick)
             if not all(any(rules[m]["kind"] == k for m in required.union(selected))
@@ -255,10 +261,10 @@ def paced_draw(rows, level, rules, required, eligible, variants, slots, rng, mix
         for m in pool:
             if len(selected) >= slots:
                 break
-            if m in selected or (m in GROWTH and GROWTH & required.union(selected)):
+            if m in selected or conflicts(required.union(selected, {m})):
                 continue
             selected.append(m)
-        if len(selected) != slots or len(GROWTH & required.union(selected)) > 1:
+        if len(selected) != slots or conflicts(required.union(selected)):
             continue
         core = required.union(selected)
         extras = [m for m in sorted(variants) if scores[m] >= 0.5 and

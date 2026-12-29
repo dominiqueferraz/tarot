@@ -5,9 +5,8 @@ class _HelpMove {
     : puzzle = deal.puzzle.oriented(deal.level, deal.masked),
       beforeFacing = Map.of(deal.facing),
       before = List.of(deal.board),
-      ink = InkPool(deal.size, deal.stains),
+      ink = _ink(deal),
       beforeVines = Set.of(deal.vines),
-      beforeFences = Set.of(deal.fences),
       beforePresses = Set.of(deal.presses),
       wildcardShapes = {
         for (final cell in stroke.path)
@@ -24,8 +23,7 @@ class _HelpMove {
     bellHits = deal.progress[ElementTile.bell] ?? 0;
     after = List.of(deal.board);
     afterVines = Set.of(deal.vines);
-    afterInk = InkPool(deal.size, deal.stains);
-    afterFences = Set.of(deal.fences);
+    afterInk = _ink(deal);
     afterPresses = Set.of(deal.presses);
     afterStrength = {
       for (final cell in deal.level.stones.keys)
@@ -33,6 +31,14 @@ class _HelpMove {
     };
     falls = Map.of(deal.fallRows);
   }
+
+  static InkPool _ink(ElementDeal deal) => InkPool(
+    deal.size,
+    deal.stains,
+    tiles: deal.board,
+    covers: {...deal.scrolls, ...deal.flowers, ...deal.shutters, ...deal.vines},
+  );
+
   ElementDeal? beforeMarks, afterMarks;
   final Map<int, int> beforeFacing;
   late final Map<int, int> afterFacing;
@@ -45,8 +51,6 @@ class _HelpMove {
   final List<ElementTile> before;
   final Set<int> beforeVines;
   late final Set<int> afterVines;
-  final Set<Fence> beforeFences;
-  late final Set<Fence> afterFences;
   final Set<int> beforePresses;
   late final Set<int> afterPresses;
   final Map<int, ElementTile> wildcardShapes;
@@ -126,24 +130,24 @@ class _HelpMove {
           if (action.kind == ElementMove.tap &&
               action.cells.any((i) => deal.board[i] == ElementTile.stone))
             HelpMechanic.elementStone,
-          if (puzzle.textKey == PuzzleTextKey.bridge101 &&
+          if (puzzle.elements.tuning.hint == LessonHint.iron &&
               action.cells.any((i) => deal.board[i].isIron))
             HelpMechanic.elementIron,
           if (action.kind == ElementMove.spark) HelpMechanic.elementSpark,
-          if (puzzle.textKey == PuzzleTextKey.orchard076 && deal.moves == 0)
+          if (puzzle.elements.tuning.hint == LessonHint.copper &&
+              deal.moves == 0)
             HelpMechanic.elementCopper,
-          if (puzzle.id == '092' && deal.moves == 0)
-            deal.vines.isEmpty
-                ? HelpMechanic.elementFence
-                : HelpMechanic.elementVine,
-          if (puzzle.id == "152") HelpMechanic.elementInk,
+          if (puzzle.elements.tuning.hint == LessonHint.vine && deal.moves == 0)
+            HelpMechanic.elementVine,
+          if (puzzle.elements.tuning.hint == LessonHint.ink)
+            HelpMechanic.elementInk,
           if (deal.canalGates.any(action.firstImpact.contains))
             HelpMechanic.elementCanal,
           if (action.resolutions.any(
             (wave) => wave.absorbed.containsValue(ElementTile.nugget),
           ))
             HelpMechanic.elementGold,
-          if (puzzle.textKey == PuzzleTextKey.chariot161)
+          if (puzzle.elements.tuning.hint == LessonHint.lead)
             HelpMechanic.elementLead,
           if (action.kind == ElementMove.equalize) HelpMechanic.elementEqualize,
           if (action.resolutions.any((wave) => wave.zincArcs.isNotEmpty))
@@ -155,7 +159,7 @@ class _HelpMove {
           if (action.kind == ElementMove.revolution)
             HelpMechanic.elementRevolution,
           if (action.kind == ElementMove.solitude) HelpMechanic.elementSolitude,
-          if (puzzle.textKey == PuzzleTextKey.hermit201)
+          if (puzzle.elements.tuning.hint == LessonHint.phosphorus)
             HelpMechanic.elementPhosphorus,
           if (action.kind == ElementMove.advance) HelpMechanic.elementAdvance,
           if (action.kind == ElementMove.attract) HelpMechanic.elementLovers,
@@ -170,7 +174,8 @@ class _HelpMove {
           if (action.kind == ElementMove.make &&
               deal.presses.contains(route.last))
             HelpMechanic.elementPress,
-          if (puzzle.textKey == PuzzleTextKey.archive051 && deal.moves == 0)
+          if (puzzle.elements.tuning.hint == LessonHint.mercury &&
+              deal.moves == 0)
             HelpMechanic.elementMercury,
           if (action.cells.any((i) => deal.board[i] == ElementTile.shield))
             HelpMechanic.elementShield,
@@ -351,10 +356,10 @@ class _HelpMove {
         puzzle.scene.isWheel ||
         stroke.kind == ElementMove.renew ||
         {
-          PuzzleTextKey.archive051,
-          PuzzleTextKey.orchard076,
-          PuzzleTextKey.orchard082,
-        }.contains(puzzle.textKey)) {
+          LessonHint.mercury,
+          LessonHint.copper,
+          LessonHint.press,
+        }.contains(puzzle.elements.tuning.hint)) {
       return math.Rectangle(0, 0, grid.columns, grid.rows);
     }
     final cells = {
@@ -646,21 +651,6 @@ class _ElementDemo extends StatelessWidget {
                           growing: landed
                               ? vines.difference(move.beforeVines)
                               : const {},
-                        ),
-                      ),
-                    if (move.beforeFences.isNotEmpty)
-                      Positioned.fill(
-                        child: CustomPaint(
-                          painter: _OrchardFence(
-                            grid,
-                            landed ? move.afterFences : move.beforeFences,
-                            pitch,
-                            board,
-                            origin: Offset(
-                              -window.left * pitch,
-                              -window.top * pitch,
-                            ),
-                          ),
                         ),
                       ),
                     if (move.ink.stains.isNotEmpty)

@@ -1,78 +1,29 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/widgets.dart' hide Gradient;
 
 import '../design_tokens.dart';
+import 'element_level.dart';
 import 'stroke.dart';
 
-Path _blot(int seed, double radius, double raggedness) {
-  final random = math.Random(seed);
-  final phase = random.nextDouble() * math.pi;
-  final path = Path();
-  for (var i = 0; i < 240; i++) {
-    final angle = i * math.pi / 120;
-    final r =
-        radius *
-        (1 +
-            .15 * math.sin(3 * angle + phase) +
-            .09 * math.sin(5 * angle - phase) +
-            .07 * math.cos(9 * angle) +
-            .04 * math.sin(19 * angle + phase) +
-            raggedness * (random.nextDouble() - .5));
-    final x = r * math.cos(angle);
-    final y = r * math.sin(angle);
-    if (i == 0) {
-      path.moveTo(x, y);
-    } else {
-      path.lineTo(x, y);
-    }
-  }
-  return path..close();
-}
-
-final _washes = [for (var i = 0; i < 4; i++) _blot(67 + i, 29, .19)];
-final _bodies = [for (var i = 0; i < 4; i++) _blot(67 + i, 24, .13)];
-final _cores = [for (var i = 0; i < 4; i++) _blot(67 + i, 19, .06)];
-final _spatter = Path()
-  ..addOval(const Rect.fromLTWH(46, 5, 5.3, 4.8))
-  ..addOval(const Rect.fromLTWH(54, 2, 1.7, 1.7))
-  ..addOval(const Rect.fromLTWH(51, 12, 1.3, 1.4))
-  ..addOval(const Rect.fromLTWH(57, 29, 2.6, 2.4))
-  ..addOval(const Rect.fromLTWH(49, 43, 4.3, 4.6))
-  ..addOval(const Rect.fromLTWH(54, 50, 1.6, 1.8))
-  ..addOval(const Rect.fromLTWH(16, 55, 3.8, 4.2))
-  ..addOval(const Rect.fromLTWH(8, 58, 1.5, 1.7));
-
-void _wash(Canvas canvas, int variant) {
-  final paint = Paint();
-  canvas.drawPath(_washes[variant], paint..color = const Color(0x3838475b));
-  canvas.drawPath(
-    _bodies[variant],
-    paint
-      ..shader = Gradient.radial(
-        const Offset(-4, -5),
-        32,
-        const [
-          Color(0xff080e19),
-          Color(0xfa0c1420),
-          Color(0xd9222d3d),
-          Color(0x66485870),
-        ],
-        const [0, .54, .79, 1],
-      ),
-  );
-  canvas.drawPath(
-    _cores[variant],
-    paint
-      ..shader = null
-      ..color = const Color(0x99060a10),
-  );
-}
-
 class InkPool {
-  InkPool(this.grid, Set<int> cells) : stains = Set.unmodifiable(cells);
+  InkPool(
+    this.grid,
+    Set<int> cells, {
+    List<ElementTile> tiles = const [],
+    Set<int> covers = const {},
+  }) : stains = Set.unmodifiable(cells),
+       clearance = Set.unmodifiable(
+         {
+           ...covers,
+           for (final (i, tile) in tiles.indexed)
+             if (!tile.pip) i,
+         }..removeAll(cells),
+       );
+  final Set<int> clearance;
   final BoardSize grid;
   final Set<int> stains;
   bool matches(InkPool other) =>
@@ -145,193 +96,280 @@ class InkPoolPainter extends CustomPainter {
       old.pitch != pitch ||
       old.origin != origin ||
       !pool.matches(old.pool) ||
+      !setEquals(pool.clearance, old.pool.clearance) ||
       old.motion != motion;
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (pool.stains.isEmpty) return;
     final grid = pool.grid;
+    final wet = _Wash(grid);
+    final drops = Path();
+    final pigment = <Offset>[];
     final t = motion.value;
     final old = previous;
+    for (final cell in pool.stains) {
+      final x = grid.columnOf(cell), y = grid.rowOf(cell);
+      final phase = cell * 2.399963;
+      final center = Offset(x + .5, y + .5);
+      final site =
+          center + Offset(math.sin(phase), math.cos(phase * 1.7)) * .052;
+      final fresh = old != null && !old.stains.contains(cell) && t < 1;
+      if (fresh && t == 0) continue;
+      final growth = fresh ? Curves.easeInOut.transform(t) : 1.0;
+      var start = site;
+      if (fresh) {
+        for (final neighbour in grid.neighbours(cell)) {
+          if (old.stains.contains(neighbour) &&
+              pool.stains.contains(neighbour)) {
+            start = Offset(
+              grid.columnOf(neighbour) + .5,
+              grid.rowOf(neighbour) + .5,
+            );
+            break;
+          }
+        }
+      }
+      final reach = fresh
+          ? Curves.easeOut.transform((t * 1.65).clamp(0, 1))
+          : 1.0;
+      final point = Offset.lerp(start, site, reach)!;
+      wet.occupied.add(cell);
+      wet.add(point, start == site ? growth : .46 + .54 * growth);
+      if (cell % 3 == 0) pigment.add(point * 64);
+      if (!fresh && cell.isEven) {
+        for (var j = 0; j < 4; j++) {
+          final corner = (cell ~/ 2 + j) % 4;
+          final dx = corner.isEven ? 1 : -1;
+          final dy = corner < 2 ? 1 : -1;
+          final next = grid.cellAt(x + dx, y + dy);
+          if (next == null ||
+              pool.stains.contains(next) ||
+              pool.clearance.contains(next) ||
+              pool.stains.contains(grid.cellAt(x + dx, y)) ||
+              pool.stains.contains(grid.cellAt(x, y + dy))) {
+            continue;
+          }
+          final edge =
+              center +
+              Offset(
+                dx * (.56 + .02 * math.cos(phase)),
+                dy * (.57 + .02 * math.sin(phase)),
+              );
+          drops.addOval(
+            Rect.fromCircle(
+              center: edge * 64,
+              radius: 2 + .6 * math.cos(phase),
+            ),
+          );
+          break;
+        }
+      }
+    }
+    for (final cell in pool.clearance) {
+      wet.leaveSpace(cell);
+    }
+    final path = wet.contour();
+    final paint = Paint();
     canvas.save();
     canvas.translate(origin.dx, origin.dy);
     canvas.scale(pitch / 64);
-    Offset center(int i) =>
-        Offset(grid.columnOf(i) * 64 + 32, grid.rowOf(i) * 64 + 32);
-    int variant(int i) => (grid.columnOf(i) + 3 * grid.rowOf(i)) % 4;
-    bool fresh(int i) => old != null && !old.stains.contains(i);
-    double phase(double start, double end) =>
-        Curves.easeInOut.transform(((t - start) / (end - start)).clamp(0, 1));
-    double arrival(int i) => fresh(i) ? phase(.33 + (i % 4) * .025, 1) : 1;
-    for (final cell in pool.stains) {
-      for (final next in grid.neighbours(cell)) {
-        if (next <= cell || !pool.stains.contains(next)) continue;
-        final target = fresh(cell) ? cell : next;
-        final source = target == cell ? next : cell;
-        final reach = fresh(source) && fresh(target)
-            ? phase(.5, .95)
-            : fresh(target)
-            ? phase(0, .4)
-            : 1.0;
-        if (reach > 0) {
-          _flow(
-            canvas,
-            center(source),
-            center(target),
-            reach,
-            arrival(target),
-            cell * 37 + next,
-          );
-        }
-      }
-      final adjacent = grid.neighbours(cell).where(pool.stains.contains);
-      for (final horizontal in adjacent.where(
-        (j) => grid.rowOf(j) == grid.rowOf(cell),
-      )) {
-        for (final vertical in adjacent.where(
-          (j) => grid.columnOf(j) == grid.columnOf(cell),
-        )) {
-          final wet = math.min(
-            arrival(cell),
-            math.min(arrival(horizontal), arrival(vertical)),
-          );
-          if (wet == 0) continue;
-          final c = center(cell);
-          final dx = (center(horizontal).dx - c.dx).sign;
-          final dy = (center(vertical).dy - c.dy).sign;
-          canvas.save();
-          canvas.translate(c.dx, c.dy);
-          canvas.scale(dx * wet, dy * wet);
-          _corner(canvas, variant(cell));
-          canvas.restore();
-        }
-      }
+    canvas.drawPath(drops, paint..color = const Color(0xff262953));
+    canvas.drawPath(
+      path,
+      paint
+        ..shader = Gradient.linear(
+          Offset.zero,
+          const Offset(280, 360),
+          const [
+            Color(0xff1c1b38),
+            Color(0xff303869),
+            Color(0xff24264a),
+            Color(0xff2a325c),
+            Color(0xff18172f),
+          ],
+          const [0, .26, .54, .8, 1],
+          TileMode.mirror,
+        ),
+    );
+    canvas.clipPath(path);
+    for (final point in pigment) {
+      final radius = 87 + 24 * math.sin(point.dx * .19);
+      final color = math.sin(point.dy * .12 + point.dx) > .15
+          ? const Color(0x66415390)
+          : const Color(0x6013112b);
+      canvas.drawCircle(
+        point,
+        radius,
+        paint
+          ..shader = Gradient.radial(point, radius, [
+            color,
+            color.withAlpha(0),
+          ]),
+      );
     }
-    for (final i in pool.stains) {
-      final scale = arrival(i);
-      if (scale == 0) continue;
-      final c = center(i);
-      final source = old == null
-          ? null
-          : grid.neighbours(i).where(old.stains.contains).firstOrNull;
-      final root = source == null
-          ? c
-          : Offset.lerp(c, center(source), .22 * (1 - scale))!;
-      canvas.save();
-      canvas.translate(root.dx, root.dy);
-      if (source != null && scale < 1) {
-        final long = math.sqrt(scale);
-        final across = scale * (.75 + .25 * scale);
-        final horizontal = grid.rowOf(source) == grid.rowOf(i);
-        canvas.scale(horizontal ? long : across, horizontal ? across : long);
-      } else {
-        canvas.scale(scale);
-      }
-      canvas.rotate(variant(i) * math.pi / 2);
-      canvas.translate(-32, -32);
-      canvas.drawPath(_spatter, Paint()..color = const Color(0xf2101926));
-      canvas.save();
-      canvas.translate(25, 26);
-      _wash(canvas, variant(i));
-      canvas.restore();
-      canvas.translate(33, 40);
-      canvas.scale(.43, .58);
-      _wash(canvas, (variant(i) + 1) % 4);
-      canvas.restore();
-    }
+    canvas.drawPath(
+      path.shift(const Offset(1.8, 2.1)),
+      paint
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.65
+        ..shader = Gradient.linear(
+          Offset.zero,
+          const Offset(41, 54),
+          const [
+            Color(0x00ecf6ff),
+            Color(0x00ecf6ff),
+            Color(0xe8ecf6ff),
+            Color(0x00ecf6ff),
+            Color(0x00ecf6ff),
+          ],
+          const [0, .23, .43, .63, 1],
+          TileMode.mirror,
+        ),
+    );
     canvas.restore();
   }
 }
 
-void _corner(Canvas canvas, int variant) {
-  final radius = 39.0 + variant * 3;
-  final edge = Path()
-    ..moveTo(0, 0)
-    ..lineTo(radius, 6)
-    ..cubicTo(22, 13, 14, 17, 7, radius)
-    ..lineTo(0, radius)
-    ..close();
-  canvas.drawPath(
-    edge,
-    Paint()
-      ..color = const Color(0x96202b3c)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.6),
-  );
-  canvas.translate(16, 16);
-  canvas.rotate(math.pi / 4);
-  canvas.scale(.49, .83);
-  _wash(canvas, variant);
-}
-
-void _flow(
-  Canvas canvas,
-  Offset from,
-  Offset to,
-  double reach,
-  double width,
-  int seed,
-) {
-  final forward = from.dx < to.dx || from.dy < to.dy;
-  final length = reach * 64;
-  final phase = (seed % 23) * .71;
-  final direction = forward ? 1.0 : -1.0;
-  canvas.save();
-  canvas.translate(from.dx, from.dy);
-  canvas.rotate((to - from).direction);
-  double along(double x) => forward ? x : 64 - x;
-  double axis(double x) {
-    final u = along(x) / 64;
-    return direction *
-        (5.5 * math.sin(math.pi * u + phase) +
-            2.2 * math.sin(7 * u + phase * 2));
+class _Wash {
+  _Wash(this.grid);
+  final BoardSize grid;
+  static const samples = 12;
+  late final width = grid.columns * samples + 3;
+  late final height = grid.rows * samples + 3;
+  late final density = Float64List(width * height);
+  void add(Offset site, double radius) {
+    if (radius <= 0) return;
+    final x = site.dx * samples + 1, y = site.dy * samples + 1;
+    final limit = radius * samples * 1.4;
+    final falloff = -3.6 / (radius * radius * samples * samples);
+    for (
+      var j = math.max(1, (y - limit).floor());
+      j <= math.min(height - 2, (y + limit).ceil());
+      j++
+    ) {
+      final dy = j - y;
+      for (
+        var i = math.max(1, (x - limit).floor());
+        i <= math.min(width - 2, (x + limit).ceil());
+        i++
+      ) {
+        final dx = i - x;
+        density[j * width + i] += math.exp((dx * dx + dy * dy) * falloff);
+      }
+    }
   }
 
-  final radius = 5.7 + 8 * width;
-  for (final (extra, color) in const [
-    (4.0, Color(0x49374760)),
-    (1.0, Color(0xbf192538)),
-    (-3.0, Color(0xb407101d)),
-  ]) {
-    final path = Path();
-    for (final side in [-1, 1]) {
-      for (var i = 0; i <= length.ceil(); i++) {
-        final x = side == -1
-            ? math.min(i.toDouble(), length)
-            : math.max(0.0, length - i);
-        final u = along(x);
-        final a = phase + direction * side * 2.3;
-        final ripple =
-            2.6 * math.sin(.16 * u + a) +
-            1.6 * math.sin(.43 * u + a) +
-            .88 * math.sin(2.2 * u + a);
-        final taper = (1 - width) * (1 - x / length);
-        final r = radius + extra + taper * 11 + ripple * (.55 + .45 * width);
-        final y = axis(x) + side * r;
-        if (i == 0 && side == -1) {
-          path.moveTo(x, y);
-        } else if (i == 0) {
-          path.quadraticBezierTo(x + radius + extra, axis(x), x, y);
+  void leaveSpace(int cell) {
+    final cx = grid.columnOf(cell) * samples + samples ~/ 2 + 1;
+    final cy = grid.rowOf(cell) * samples + samples ~/ 2 + 1;
+    final extent = samples ~/ 2 + 3;
+    for (
+      var j = math.max(1, cy - extent);
+      j <= math.min(height - 2, cy + extent);
+      j++
+    ) {
+      for (
+        var i = math.max(1, cx - extent);
+        i <= math.min(width - 2, cx + extent);
+        i++
+      ) {
+        final k = j * width + i;
+        if (density[k] == 0) continue;
+        final dx = math.max(0.0, (i - cx).abs() / samples - .41);
+        final dy = math.max(0.0, (j - cy).abs() / samples - .41);
+        final distance = math.sqrt(dx * dx + dy * dy) - .18;
+        density[k] = math.min(density[k], .46 + distance * 3.5);
+      }
+    }
+  }
+
+  Path contour() {
+    final path = Path()..fillType = PathFillType.evenOdd;
+    for (var k = 0; k < density.length; k++) {
+      final x = (k % width - 1) / samples, y = (k ~/ width - 1) / samples;
+      var d = density[k] - .46;
+      if (d > -.33) {
+        final wave =
+            .082 * math.sin(5 * x + 3 * y) +
+            .045 * math.cos(7 * y - 4 * x) +
+            .018 * math.sin(12 * x + 11 * y);
+        d += wave;
+        final cell = grid.cellAt(x.floor(), y.floor());
+        if (cell != null && !occupied.contains(cell)) {
+          final distance = math.max((x % 1 - .5).abs(), (y % 1 - .5).abs());
+          d = math.min(d, (distance - .44) * 3 + wave * .13);
+        }
+      }
+      density[k] = d;
+    }
+    final links = <int, List<int>>{};
+    void link(int a, int b) {
+      (links[a] ??= []).add(b);
+      (links[b] ??= []).add(a);
+    }
+
+    for (var y = 0; y < height - 1; y++) {
+      for (var x = 0; x < width - 1; x++) {
+        final k = y * width + x;
+        final a = density[k] > 0,
+            b = density[k + 1] > 0,
+            c = density[k + width + 1] > 0,
+            d = density[k + width] > 0;
+        if (a == b && b == c && c == d) continue;
+        final top = k * 2,
+            right = top + 3,
+            bottom = top + width * 2,
+            left = top + 1;
+        if (a != b) {
+          if (b != c) {
+            link(top, right);
+            if (c != d) link(bottom, left);
+          } else {
+            link(top, c != d ? bottom : left);
+          }
+        } else if (b != c) {
+          link(right, c != d ? bottom : left);
         } else {
-          path.lineTo(x, y);
+          link(bottom, left);
         }
       }
     }
-    canvas.drawPath(path..close(), Paint()..color = color);
+    while (links.isNotEmpty) {
+      final start = links.keys.first;
+      var edge = start, previous = -1;
+      final points = <Offset>[];
+      do {
+        final k = edge ~/ 2;
+        final other = k + (edge.isEven ? 1 : width);
+        final f = density[k] / (density[k] - density[other]);
+        points.add(
+          Offset(
+                k % width - 1 + (edge.isEven ? f : 0),
+                k ~/ width - 1 + (edge.isOdd ? f : 0),
+              ) *
+              (64 / samples),
+        );
+        final pair = links.remove(edge)!;
+        final next = pair.first == previous ? pair.last : pair.first;
+        previous = edge;
+        edge = next;
+      } while (edge != start);
+      _smoothLoop(path, points);
+    }
+    return path;
   }
-  if (width < 1) {
-    canvas.translate(length, axis(length));
-    final scale = (1 - width) * .32;
-    canvas.scale(scale);
-    _wash(canvas, seed % 4);
-    canvas.drawCircle(
-      const Offset(25, -22),
-      5,
-      Paint()..color = const Color(0xce101926),
-    );
-    canvas.drawCircle(
-      const Offset(32, -6),
-      3,
-      Paint()..color = const Color(0xb8101926),
-    );
+
+  final occupied = <int>{};
+}
+
+void _smoothLoop(Path path, List<Offset> points) {
+  final start = (points.last + points.first) / 2;
+  path.moveTo(start.dx, start.dy);
+  for (var i = 0; i < points.length; i++) {
+    final point = points[i];
+    final end = (point + points[(i + 1) % points.length]) / 2;
+    path.quadraticBezierTo(point.dx, point.dy, end.dx, end.dy);
   }
-  canvas.restore();
+  path.close();
 }

@@ -72,15 +72,7 @@ extension _ElementRecovery on ElementDeal {
       final left = entry.value;
       if (left <= 0 ||
           _owed(goal) != left ||
-          !(goal.pip ||
-              goal.grain ||
-              goal.isSulfur ||
-              goal.isCopper ||
-              goal == ElementTile.phosphorus ||
-              goal == ElementTile.tin ||
-              goal == ElementTile.silver ||
-              goal == ElementTile.antimony ||
-              goal == ElementTile.zinc)) {
+          !goal.pip && level.refillInterval(goal) == null) {
         continue;
       }
       final quota = level.goals[goal]!;
@@ -187,10 +179,7 @@ extension _ElementRecovery on ElementDeal {
     final needed = <ElementTile, int>{
       for (final goal in level.goals.keys)
         if (_owed(goal) > 0 &&
-            (_breakable(goal) ||
-                goal == ElementTile.salt && level.saltEvery > 0 ||
-                goal == ElementTile.sulfur && level.sulfurEvery > 0 ||
-                goal == ElementTile.copperOre && level.copperEvery > 0))
+            (_breakable(goal) || !goal.pip && level.refills(goal)))
           goal: _breakable(goal)
               ? 1
               : _mixedRefill && goal == ElementTile.salt
@@ -316,6 +305,9 @@ extension _ElementRecovery on ElementDeal {
       _ranksInRefill.isNotEmpty &&
       (goal == ElementTile.stone || goal == ElementTile.iron);
 
+  bool _connectedToGold(Iterable<int> cells) =>
+      !level.gilding || !connectedGilding || cells.any(gilded.contains);
+
   bool _offerBlank(Set<int> slots, {Set<int>? targets}) {
     if (level.maxRank < 2 ||
         board.where((tile) => tile.blankCard).length >= blankLimit) {
@@ -346,6 +338,7 @@ extension _ElementRecovery on ElementDeal {
           if (targets != null && !size.neighbours(end).any(targets.contains)) {
             continue;
           }
+          if (!_connectedToGold([start, middle, end])) continue;
           board[end] = ElementTile.blank;
           return true;
         }
@@ -376,9 +369,7 @@ extension _ElementRecovery on ElementDeal {
       value: 2,
     ),
     PuzzleDifficulty.hard => (
-      margin: pace == RefillPace.supported
-          ? (puzzle.id == '017' ? .10 : .05)
-          : .15,
+      margin: pace == RefillPace.supported ? level.tuning.supportedMargin : .15,
       scoreless: pace == RefillPace.supported ? 2 : 3,
       cooldown: pace == RefillPace.supported ? 1 : 2,
       value: pace == RefillPace.supported ? 2 : 3,
@@ -543,6 +534,10 @@ extension _ElementRecovery on ElementDeal {
                 board[end] != ElementTile.stone) {
               if (board[end] != board[near]) continue;
             }
+            if (board[slot] == board[near] ||
+                !_connectedToGold([slot, near, end])) {
+              continue;
+            }
             board[slot] = board[near];
             return true;
           }
@@ -582,6 +577,7 @@ extension _ElementRecovery on ElementDeal {
       if (o.diamond && !allowDiamond) continue;
       final corners = o.path.take(4).toList();
       if (_blocked(o) ||
+          level.gilding && connectedGilding && !gilded.any(o.onEdge) ||
           !corners.any(slots.contains) ||
           previousCorners != null && corners.every(previousCorners.contains)) {
         continue;
@@ -599,7 +595,9 @@ extension _ElementRecovery on ElementDeal {
         final changes = corners
             .where((i) => slots.contains(i) && board[i] != mark)
             .length;
-        if (mark == ElementTile.salt && changes > saltRoom) continue;
+        if (changes == 0 || mark == ElementTile.salt && changes > saltRoom) {
+          continue;
+        }
         double value = -.25 * changes;
         double add(int cell) {
           final tile = corners.contains(cell) && slots.contains(cell)

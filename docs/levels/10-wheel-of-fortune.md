@@ -1,31 +1,35 @@
 # X · Wheel of Fortune · 221–240
 
-## Playable deals · version 106
+## Playable deals · version 107
+
+On 224, check the Ink over the three Lead entrances. The Eight at F1 can fire immediately. Keep the delivery lanes open when revising the Iron group.
+
+On 223, trace D2–D3 into the Bell at E3. Its pulse can reach the exposed Antimony at E6.
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 221 | Hard | 8 × 8 | 23 | squirrel, 17 coin, 3 shutter, 3 nugget, 3 mercury, 10 wand | 0 |
-| 222 | Normal | 7 × 7 | 26 | 10 antimony, 10 cup, 3 shield, 10 silver, 10 tin | 0 |
-| 223 | Normal | 8 × 8 | 32 | 3 salt, 3 sulfur, 3 antimony, 3 stone, 3 mirror, 3 vine | 0 |
-| 224 | Normal | 8 × 8 | 34 | 3 lead, 3 iron, 3 copper ore, 3 salt, 9 cup, 3 ink | 0 |
+| 221 | Hard | 8 × 8 | 24 | squirrel, 5 coin, 3 shutter, 3 nugget, 3 mercury, 3 wand | 0 |
+| 222 | Normal | 7 × 7 | 25 | 10 antimony, 10 cup, 3 shield, 10 silver, 10 tin | 0 |
+| 223 | Normal | 8 × 8 | 36 | 3 salt, 3 sulfur, 3 antimony, 3 stone, 3 bell, 3 vine | 0 |
+| 224 | Normal | 8 × 8 | 27 | 3 lead, 3 iron, 3 copper ore, 3 salt, 3 cup, 3 ink | 0 |
 | 225 | Normal | 8 × 8 | 25 | 10 tin, 10 sulfur, 3 shield, 3 flower, 3 nugget, 10 sword | 0 |
-| 226 | Hard | 8 × 8 | 17 | 9 salt, 6 antimony, 8 sword, 3 flower, 3 silver | 0 |
-| 227 | Normal | 8 × 8 | 36 | 3 mirror, 3 stone, 3 ink | 0 |
-| 228 | Normal | 8 × 8 | 31 | squirrel, 4 sulfur, 26 cup, 3 mercury, 3 shutter | 0 |
-| 229 | Normal | 8 × 7 | 34 | 3 lead, 39 coin, 3 stone, 3 cogwheel, 3 shutter, 13 sword | 0 |
-| 230 | Normal | 7 × 7 | 24 | 11 tin, 74 wand, 3 iron, 3 cogwheel, 3 shield | 0 |
-| 231 | Normal | 8 × 7 | 28 | 32 wand, 3 bell, 3 iron, 3 nugget, 47 gilding, 15 cup | 0 |
-| 232 | Normal | 8 × 8 | 36 | 3 lead, 3 sulfur, 10 sword, 3 flower, 3 iron, 3 salt | 0 |
+| 226 | Hard | 8 × 8 | 23 | 4 salt, 5 antimony, 3 sword, 3 flower, 3 silver | 0 |
+| 227 | Normal | 8 × 8 | 29 | 3 mirror, 3 stone, 3 ink | 0 |
+| 228 | Normal | 8 × 8 | 33 | squirrel, 4 sulfur, 22 cup, 3 mercury, 3 shutter | 0 |
+| 229 | Normal | 8 × 7 | 36 | 3 lead, 14 coin, 3 stone, 3 cogwheel, 3 shutter, 7 sword | 0 |
+| 230 | Normal | 7 × 7 | 28 | 8 tin, 54 wand, 3 iron, 3 cogwheel, 3 shield | 0 |
+| 231 | Normal | 8 × 7 | 35 | 9 wand, 3 bell, 3 iron, 3 nugget, 47 gilding, 11 cup | 0 |
+| 232 | Normal | 8 × 8 | 36 | 3 lead, 3 sulfur, 3 sword, 3 flower, 3 iron, 3 salt | 0 |
 | 233 | Normal | 8 × 8 | 36 | 3 sulfur, 3 salt, 11 coin, 3 shield, 5 canal, 3 vine | 0 |
 | 234 | Normal | 8 × 8 | 32 | squirrel, 3 lead, 4 copper ore, 8 sword, 3 scroll, 3 mercury | 0 |
 | 235 | Normal | 8 × 8 | 36 | 3 salt, 3 antimony, 3 mirror, 3 ink, 13 cup | 0 |
-| 236 | Normal | 8 × 8 | 25 | 3 sulfur, 8 coin, 3 stone, 3 nugget, 8 cup, 3 vine | 0 |
-| 237 | Extra Hard | 8 × 8 | 11 | 7 antimony, 22 coin, 3 bell, 3 cogwheel, 19 sword | 0 |
-| 238 | Normal | 8 × 8 | 34 | squirrel, 3 copper ore, 8 cup, 3 salt, 3 scroll | 0 |
-| 239 | Normal | 8 × 8 | 24 | 3 phosphorus, 3 cogwheel, 6 sulfur, 10 wand, 10 coin | 0 |
-| 240 | Normal | 8 × 8 | 36 | 3 lead, 30 coin, 3 flower, 3 iron, 5 silver | 0 |
+| 236 | Normal | 8 × 8 | 36 | 3 sulfur, 7 coin, 3 stone, 3 nugget, 7 cup, 3 vine | 0 |
+| 237 | Extra Hard | 8 × 8 | 14 | 4 antimony, 15 coin, 3 bell, 3 cogwheel, 15 sword | 0 |
+| 238 | Normal | 8 × 8 | 36 | squirrel, 3 copper ore, 3 cup, 3 salt, 3 scroll | 0 |
+| 239 | Normal | 8 × 8 | 31 | 3 phosphorus, 3 cogwheel, 4 sulfur, 9 wand, 8 coin | 0 |
+| 240 | Normal | 8 × 8 | 36 | 3 lead, 3 coin, 3 flower, 3 iron, 3 silver | 0 |
 
 **229 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** The optional B2–C2 trace turns all three upward gaps to the right. Tapping E4 then breaks D4 alone. The remaining two Cogwheels turn again, so the player must time the next strike.
 

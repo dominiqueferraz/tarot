@@ -1,4 +1,48 @@
-part of 'puzzle_definition.dart';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart';
+
+Map<String, dynamic> _object(Object? value, String label) {
+  if (value is! Map<String, dynamic>) {
+    throw FormatException('Expected a $label object.');
+  }
+  return value;
+}
+
+final savedDealOverrides = _object(
+  jsonDecode(File('test/fixtures/saved_deals.json').readAsStringSync()),
+  'history',
+);
+
+PuzzleCatalog replayCatalog(String source, {Map<String, dynamic>? overrides}) {
+  final data = _object(jsonDecode(source), 'catalog');
+  final boards = {
+    for (final board in (data['puzzles'] as List).cast<Map<String, dynamic>>())
+      board['id'] as String: board,
+  };
+  final history = _SavedPuzzles(
+    boards,
+    overrides ?? data['savedDealOverrides'] ?? savedDealOverrides,
+  );
+  final catalog = PuzzleCatalog.parse(source);
+  _archives[catalog] = history;
+  return catalog;
+}
+
+final _archives = Expando<_SavedPuzzles>();
+
+extension ReplayBoards on PuzzleCatalog {
+  PuzzleDefinition savedDealPuzzle(PuzzleDefinition current, int version) {
+    if (version == PuzzleCatalog.boardVersion) return current;
+    final history = _archives[this];
+    if (history == null) {
+      throw const FormatException('Historical catalog required.');
+    }
+    return history.lookup(current, version);
+  }
+}
 
 class _SavedPuzzles {
   _SavedPuzzles(this.boards, this.overrides);
@@ -318,7 +362,7 @@ class _SavedPuzzles {
       _SavedBoard withCompanion(Map<String, dynamic> board) => _SavedBoard(
         puzzle.id,
         true,
-        () => _withCompanion(board, livePuzzle),
+        () => readCompanionBoard(board, livePuzzle),
       );
 
       if (currentPlan['companion'] case final Map settings) {
@@ -805,7 +849,7 @@ class _SavedBoard {
     : this(
         data['id'] as String,
         data['activeCompanion'] != null,
-        () => PuzzleDefinition._read(data, allowsDiamonds: allowsDiamonds),
+        () => PuzzleDefinition.readBoard(data, allowsDiamonds: allowsDiamonds),
       );
 
   _SavedBoard.fromSavedBoard(

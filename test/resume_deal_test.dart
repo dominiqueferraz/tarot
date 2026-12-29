@@ -18,6 +18,9 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/main.dart';
 
 import 'saved_board_support.dart';
+import 'saved_puzzles.dart';
+import 'historical_deal.dart';
+import 'replay_deal.dart';
 import 'app_test.dart' show english, openPhase, showPhasePreview;
 
 void main() {
@@ -25,7 +28,7 @@ void main() {
   late PuzzleCatalog catalog;
   late Artwork art;
   setUpAll(() async {
-    catalog = PuzzleCatalog.parse(
+    catalog = replayCatalog(
       await rootBundle.loadString(PuzzleCatalog.assetPath),
     );
     art = await Artwork.load();
@@ -61,7 +64,7 @@ void main() {
           expect(deal.play(path), isTrue);
           active.move(path);
           await active.pending;
-          active = ActiveDeal.restore(saved!, catalog, index, save)!;
+          active = HistoricalDeal.restore(saved!, catalog, index, save)!;
           expect(active.elements.board, deal.board);
           expect(active.elements.progress[ElementTile.elastic], count);
           expect(
@@ -84,12 +87,12 @@ void main() {
     active.move(path);
     await active.pending;
     expect(jsonDecode(saved!)[4], PuzzleCatalog.boardVersion);
-    final current = ActiveDeal.restore(saved!, catalog, 12, (value) async {
+    final current = HistoricalDeal.restore(saved!, catalog, 12, (value) async {
       saved = value;
     })!;
     current.checkpoint();
     await current.pending;
-    final reopened = ActiveDeal.restore(saved!, catalog, 12, null)!;
+    final reopened = HistoricalDeal.restore(saved!, catalog, 12, null)!;
     expect(reopened.elements.scrolls, d.scrolls);
     expect(reopened.elements.board, d.board);
     expect(reopened.elements.halfOpenScrolls, d.halfOpenScrolls);
@@ -100,12 +103,12 @@ void main() {
     for (final version in [91, 92]) {
       previous[4] = version;
       expect(
-        ActiveDeal.restore(jsonEncode(previous), catalog, 12, null),
+        HistoricalDeal.restore(jsonEncode(previous), catalog, 12, null),
         isNull,
       );
     }
     previous[4] = 93;
-    final earlier = ActiveDeal.restore(
+    final earlier = HistoricalDeal.restore(
       jsonEncode(previous),
       catalog,
       12,
@@ -155,7 +158,7 @@ void main() {
           await rootBundle.loadString(PuzzleCatalog.assetPath),
         );
         final patchVersion = version == 96 ? 98 : version;
-        final previous = source['savedDealOverrides']['$patchVersion'] as Map;
+        final previous = savedDealOverrides['$patchVersion'] as Map;
         expect(previous, isNotEmpty);
         var incompatible = 0;
         for (final entry in previous.entries) {
@@ -168,7 +171,7 @@ void main() {
                     v >= version;
                     v--
                   )
-                    ...?source['savedDealOverrides']['$v']?[entry.key]
+                    ...?savedDealOverrides['$v']?[entry.key]
                         as Map<String, dynamic>?,
                 }
               : entry.value;
@@ -190,7 +193,7 @@ void main() {
           }
           final index = int.parse(old.id) - 1;
           final puzzle = catalog.puzzles[index];
-          final before = ElementDeal(
+          final before = ReplayDeal(
             old,
             legacyGoalSupply: version < 86,
             legacyRotation: version < 88,
@@ -207,7 +210,7 @@ void main() {
           final path = before.options().first.path;
           expect(before.play(path), isTrue, reason: old.id);
           String? saved;
-          final active = ActiveDeal.restore(
+          final active = HistoricalDeal.restore(
             jsonEncode([
               index < 10 ? 18 : 15,
               old.id,
@@ -265,7 +268,7 @@ void main() {
             version <= 80 && old.elements.hasCompanion ? version + 1 : version,
           );
           expect(ActiveDeal.isCurrentCheckpoint(saved!), isFalse);
-          final resumed = ActiveDeal.restore(saved!, catalog, index, null)!;
+          final resumed = HistoricalDeal.restore(saved!, catalog, index, null)!;
           expect(resumed.elements.board, before.board, reason: old.id);
           expect(resumed.elements.progress, before.progress, reason: old.id);
           expect(resumed.elements.remaining, before.remaining, reason: old.id);
@@ -273,7 +276,7 @@ void main() {
           await active.pending;
           expect(jsonDecode(saved!)[4], PuzzleCatalog.boardVersion);
           expect(ActiveDeal.isCurrentCheckpoint(saved!), isTrue);
-          final fresh = ActiveDeal.restore(
+          final fresh = HistoricalDeal.restore(
             saved!,
             catalog,
             index,
@@ -327,7 +330,7 @@ void main() {
     expect(current.elements.play(first), isTrue);
     current.move(first);
     await current.pending;
-    final resumed = ActiveDeal.restore(
+    final resumed = HistoricalDeal.restore(
       saved!,
       catalog,
       int.parse(puzzle.id) - 1,
@@ -347,7 +350,7 @@ void main() {
       ('194', 36, 2, false),
     ]) {
       final index = int.parse(id) - 1;
-      final active = ActiveDeal.restore(
+      final active = HistoricalDeal.restore(
         '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
         catalog,
         index,
@@ -372,7 +375,7 @@ void main() {
     expect(current.elements.play(liveFirst), isTrue);
     current.move(liveFirst);
     await current.pending;
-    final resumed = ActiveDeal.restore(saved!, catalog, 36, null)!;
+    final resumed = HistoricalDeal.restore(saved!, catalog, 36, null)!;
     final liveNext = current.elements.options().first.path;
     for (final active in [current, resumed]) {
       expect(active.elements.play(liveNext), isTrue);
@@ -383,7 +386,7 @@ void main() {
   test('Gold saves keep their boards and connected Salt until restart', () {
     for (final (id, version) in [('182', 47)]) {
       final index = int.parse(id) - 1;
-      final active = ActiveDeal.restore(
+      final active = HistoricalDeal.restore(
         '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
         catalog,
         index,
@@ -405,7 +408,7 @@ void main() {
   test('saved Salt deals keep their supply and quotas until retry', () {
     for (final (id, version, salt, stock) in [('155', 24, 3, 4)]) {
       final index = int.parse(id) - 1;
-      final active = ActiveDeal.restore(
+      final active = HistoricalDeal.restore(
         '[13,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
         catalog,
         index,
@@ -425,7 +428,7 @@ void main() {
 
   test('a pre-plan save keeps its numbers and escort until retry', () {
     for (final version in [41, 42]) {
-      final active = ActiveDeal.restore(
+      final active = HistoricalDeal.restore(
         '[14,"194",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
         catalog,
         193,
@@ -483,7 +486,7 @@ void main() {
       ActiveDeal? resume({
         bool bypass = false,
         Map<String, int> stars = const {},
-      }) => ActiveDeal.restore(
+      }) => HistoricalDeal.restore(
         saved!,
         catalog,
         0,
@@ -549,7 +552,7 @@ void main() {
       final source = jsonDecode(
         await rootBundle.loadString(PuzzleCatalog.assetPath),
       ) as Map<String, dynamic>;
-      final puzzle = PuzzleCatalog.parse(
+      final puzzle = replayCatalog(
         jsonEncode({
           ...source,
           'savedDealOverrides': {},
@@ -576,7 +579,7 @@ void main() {
       final past = ['E4', 'E5'].map(size.parseCell).toList();
       final next = ['C2', 'D3', 'C4', 'B3', 'C2'].map(size.parseCell).toList();
       String? saved;
-      final active = ActiveDeal.restore(
+      final active = HistoricalDeal.restore(
         jsonEncode([
           3,
           '022',
@@ -596,7 +599,7 @@ void main() {
       expect(deal.board, isNot(contains(ElementTile.magician)));
       active.move(next);
       await active.pending;
-      final resumed = ActiveDeal.restore(saved!, puzzle, 0, null)!.elements;
+      final resumed = HistoricalDeal.restore(saved!, puzzle, 0, null)!.elements;
       expect(resumed.board, deal.board);
       expect(resumed.remaining, deal.remaining);
     },
@@ -606,12 +609,12 @@ void main() {
     'version seven keeps previous square refills through a second save',
     () async {
       final puzzle = catalog.savedDealPuzzle(catalog.puzzles.first, 8);
-      final old = ElementDeal(
+      final old = ReplayDeal(
         puzzle,
         legacyObstacleHits: true,
         legacySquareMoves: 4,
       );
-      final current = ElementDeal(puzzle, legacyObstacleHits: true);
+      final current = ReplayDeal(puzzle, legacyObstacleHits: true);
       final actions = <List<Object>>[];
       for (final step in [
         'A4 B4',
@@ -626,7 +629,7 @@ void main() {
       }
       expect(old.board, isNot(current.board));
       String? saved;
-      final active = ActiveDeal.restore(
+      final active = HistoricalDeal.restore(
         jsonEncode([7, '001', actions, null, 8, 0, 0, 0]),
         catalog,
         0,
@@ -639,7 +642,12 @@ void main() {
       expect(deal.play(next), isTrue);
       active.move(next);
       await active.pending;
-      final restored = ActiveDeal.restore(saved!, catalog, 0, null)!.elements;
+      final restored = HistoricalDeal.restore(
+        saved!,
+        catalog,
+        0,
+        null,
+      )!.elements;
       expect(restored.board, deal.board);
       expect(restored.legacySquareMoves, 4);
     },
@@ -649,13 +657,13 @@ void main() {
     'a saved fire keeps its original Salt damage until the next move',
     () async {
       final puzzle = catalog.savedDealPuzzle(catalog.puzzles[28], 15);
-      final old = ElementDeal(
+      final old = ReplayDeal(
         puzzle,
         legacyFireMoves: 3,
         legacyCardSupply: true,
         legacyConnectedSalt: true,
       );
-      final fresh = ElementDeal(
+      final fresh = ReplayDeal(
         puzzle,
         legacyConnectedSalt: true,
         legacyCardSupply: true,
@@ -670,7 +678,7 @@ void main() {
       }
       expect(old.board, isNot(fresh.board));
       String? saved;
-      final active = ActiveDeal.restore(
+      final active = HistoricalDeal.restore(
         jsonEncode([9, '029', actions, null, 15, 0, 0, 0, 0, 0]),
         catalog,
         28,
@@ -681,7 +689,12 @@ void main() {
       expect(active.elements.play(next), isTrue);
       active.move(next);
       await active.pending;
-      final resumed = ActiveDeal.restore(saved!, catalog, 28, null)!.elements;
+      final resumed = HistoricalDeal.restore(
+        saved!,
+        catalog,
+        28,
+        null,
+      )!.elements;
       expect(resumed.legacyFireMoves, 3);
       expect(resumed.board, active.elements.board);
     },
@@ -689,12 +702,12 @@ void main() {
 
   test('a saved diamond refill survives migration and another save', () async {
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles[17], 42);
-    final old = ElementDeal(
+    final old = ReplayDeal(
       puzzle,
       legacyDiamondMoves: 6,
       legacyCardSupply: true,
     );
-    final current = ElementDeal(puzzle, legacyCardSupply: true);
+    final current = ReplayDeal(puzzle, legacyCardSupply: true);
     final actions = <List<Object>>[];
     for (final step in [
       'B5 C5 C4',
@@ -711,7 +724,7 @@ void main() {
     }
     expect(old.board, isNot(current.board));
     String? saved;
-    final active = ActiveDeal.restore(
+    final active = HistoricalDeal.restore(
       jsonEncode([9, '018', actions, null, 15, 0, 0, 0, 0, 0]),
       catalog,
       17,
@@ -723,13 +736,18 @@ void main() {
     expect(active.elements.play(next), isTrue);
     active.move(next);
     await active.pending;
-    final restored = ActiveDeal.restore(saved!, catalog, 17, null)!.elements;
+    final restored = HistoricalDeal.restore(
+      saved!,
+      catalog,
+      17,
+      null,
+    )!.elements;
     expect(restored.board, old.board);
     expect(restored.legacyDiamondMoves, 6);
   });
 
   test('013 keeps its saved budget until restart', () {
-    final active = ActiveDeal.restore(
+    final active = HistoricalDeal.restore(
       '[15,"013",[],null,44,0,0,0,0,0,"standard",0,0,0,false]',
       catalog,
       12,
@@ -742,12 +760,12 @@ void main() {
 
   test('old opening refills survive a move and a second save', () async {
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles.first, 80);
-    final old = ElementDeal(
+    final old = ReplayDeal(
       puzzle,
       legacyObstacleHits: true,
       legacyFollowUpMoves: 6,
     );
-    final current = ElementDeal(puzzle, legacyObstacleHits: true);
+    final current = ReplayDeal(puzzle, legacyObstacleHits: true);
     final actions = <List<Object>>[];
     for (final step in [
       'A4 B4',
@@ -764,7 +782,7 @@ void main() {
     }
     expect(old.board, isNot(current.board));
     String? saved;
-    final active = ActiveDeal.restore(
+    final active = HistoricalDeal.restore(
       jsonEncode([
         15,
         '001',
@@ -791,12 +809,15 @@ void main() {
     expect(active.elements.play(next), isTrue);
     active.move(next);
     await active.pending;
-    final restored = ActiveDeal.restore(saved!, catalog, 0, null)!.elements;
+    final restored = HistoricalDeal.restore(saved!, catalog, 0, null)!.elements;
     expect(restored.board, active.elements.board);
     expect(restored.legacyFollowUpMoves, 6);
     final invalid = jsonDecode(saved!) as List;
     invalid.last = 8;
-    expect(ActiveDeal.restore(jsonEncode(invalid), catalog, 0, null), isNull);
+    expect(
+      HistoricalDeal.restore(jsonEncode(invalid), catalog, 0, null),
+      isNull,
+    );
   });
 
   test('saved deals keep their original hatch lanes until retry', () {
@@ -810,7 +831,7 @@ void main() {
         _ => 14,
       };
       if (!supportsBoard(catalog, puzzle, version)) continue;
-      final active = ActiveDeal.restore(
+      final active = HistoricalDeal.restore(
         version >= 31
             ? '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]'
             : '[9,"$id",[],null,$version,0,0,0,0,0]',
@@ -836,7 +857,7 @@ void main() {
     expect(active.elements.play(first), isTrue);
     active.move(first);
     await active.pending;
-    final resumed = ActiveDeal.restore(checkpoint!, catalog, 92, null)!;
+    final resumed = HistoricalDeal.restore(checkpoint!, catalog, 92, null)!;
     expect(resumed.elements.board, active.elements.board);
     final next = active.elements.options().first.path;
     expect(active.elements.play(next), isTrue);
@@ -850,7 +871,7 @@ void main() {
       ('009', 26, ElementTile.coin, 20, 'E5'),
     ]) {
       final phase = int.parse(id) - 1;
-      final active = ActiveDeal.restore(
+      final active = HistoricalDeal.restore(
         '[13,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
         catalog,
         phase,
@@ -869,7 +890,7 @@ void main() {
 
   test('version ten keeps its pace and Salt limit until retry', () async {
     String? saved;
-    final active = ActiveDeal.restore(
+    final active = HistoricalDeal.restore(
       '[9,"015",[],3072637405,10,0,0,0,0,0]',
       catalog,
       14,
@@ -885,7 +906,7 @@ void main() {
       active.move(path);
     }
     await active.pending;
-    final restored = ActiveDeal.restore(saved!, catalog, 14, null)!;
+    final restored = HistoricalDeal.restore(saved!, catalog, 14, null)!;
     expect(restored.elements.board, deal.board);
     restored.restart();
     expect(restored.elements.level.reduceSetup, isTrue);
@@ -894,7 +915,7 @@ void main() {
   });
 
   test('version 96 gold ends when the puppy restarts without Gilding', () {
-    final old = ActiveDeal.restore(
+    final old = HistoricalDeal.restore(
       '[15,"022",[],53,96,0,0,0,0,0,"standard",0,0,0,false]',
       catalog,
       21,
@@ -916,7 +937,7 @@ void main() {
   test('historical replay keeps version 90 guide supply until retry', () async {
     final p = catalog.puzzles[15];
     final path = p.elements.guide.single;
-    final before = ElementDeal(
+    final before = ReplayDeal(
       catalog.savedDealPuzzle(p, 90),
       legacyCardSupply: true,
       refillSeed: 98,
@@ -926,7 +947,7 @@ void main() {
     );
     expect(before.play(path), isTrue);
     String? saved;
-    final old = ActiveDeal.restore(
+    final old = HistoricalDeal.restore(
       jsonEncode([
         15,
         p.id,
@@ -959,7 +980,7 @@ void main() {
     await old.pending;
     expect(ActiveDeal.isCurrentCheckpoint(saved!), isFalse);
     expect(
-      ActiveDeal.restore(saved!, catalog, 15, null)!.elements.board,
+      HistoricalDeal.restore(saved!, catalog, 15, null)!.elements.board,
       before.board,
     );
     old.restart();
@@ -969,7 +990,7 @@ void main() {
     old.move(path);
     await old.pending;
     expect(ActiveDeal.isCurrentCheckpoint(saved!), isTrue);
-    final reopened = ActiveDeal.restore(saved!, catalog, 15, null)!;
+    final reopened = HistoricalDeal.restore(saved!, catalog, 15, null)!;
     expect(reopened.elements.refillSeed, old.elements.refillSeed);
     expect(reopened.elements.board, old.elements.board);
   });
@@ -1017,7 +1038,7 @@ void main() {
         expect(first.elements.moves, puzzle.elements.guide.length + 1);
         await first.pending;
 
-        final resumed = ActiveDeal.restore(
+        final resumed = HistoricalDeal.restore(
           saved!,
           catalog,
           catalog.puzzles.indexOf(puzzle),
@@ -1044,7 +1065,7 @@ void main() {
     final cell = reserve.placeRandomly(active.elements, ElementTile.fool)!;
     active.place(ElementTile.fool, cell);
     await active.pending;
-    final restored = ActiveDeal.restore(saved!, catalog, 40, null)!;
+    final restored = HistoricalDeal.restore(saved!, catalog, 40, null)!;
     final next = ArcanaReserve(saved: opening);
     restored.beginReserve(next);
     expect(next.count(ElementTile.fool), 0);
@@ -1064,7 +1085,7 @@ void main() {
     final cell = reserve.placeRandomly(deal, ElementTile.fool)!;
     active.place(ElementTile.fool, cell);
     await active.pending;
-    final restored = ActiveDeal.restore(saved!, catalog, 40, null)!;
+    final restored = HistoricalDeal.restore(saved!, catalog, 40, null)!;
     expect(restored.elements.board, deal.board);
     expect(reserve.count(ElementTile.fool), 0);
   });
@@ -1118,7 +1139,7 @@ void main() {
     final before = page().active!.elements;
     expect(before.moves, 1);
     expect(find.text(english.puppyHint), findsNothing);
-    expect(ActiveDeal.restore(saved!, catalog, 0, null), isNull);
+    expect(HistoricalDeal.restore(saved!, catalog, 0, null), isNull);
     now = now.add(const Duration(minutes: 21));
     await launch();
     expect(find.byType(ElementPage), findsNothing);

@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
@@ -8,6 +7,7 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
+import 'saved_puzzles.dart';
 import 'blind_calibration.dart';
 
 class _HighestRoll extends Fake implements Random {
@@ -51,9 +51,7 @@ void main() {
   );
   final slackWater = PuzzleDefinition.fromSavedBoard(
     {
-      ...jsonDecode(
-        File(PuzzleCatalog.assetPath).readAsStringSync(),
-      )['savedDealOverrides']['80']['022'],
+      ...savedDealOverrides['80']['022'],
       'goals': <String, dynamic>{'a': 9},
     },
     allowsDiamonds: true,
@@ -477,7 +475,15 @@ void main() {
               expect(reserve.place(deal, grow, ElementTile.empress), isTrue);
               if (!deal.play([grow])) continue;
             }
-            final cell = pickPip();
+            final cell = card == ElementTile.pope
+                ? deal
+                          .options()
+                          .where((move) => move.kind == ElementMove.tap)
+                          .expand((move) => move.firstImpact)
+                          .where(deal.canPlaceArcana)
+                          .firstOrNull ??
+                      pickPip()
+                : pickPip();
             if (cell == null) continue;
             expect(reserve.place(deal, cell, card), isTrue, reason: puzzle.id);
             if (card == ElementTile.lovers) {

@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:tarot_squared/fool/campaign_pace.dart';
-import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart' show Companion;
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
+import 'replay_deal.dart';
 import 'blind_player.dart';
 
 enum _Policy { alwaysSupport, current, persistent }
@@ -30,7 +30,7 @@ void main() {
           player.beginDeal(seed);
           attempts++;
           final refill = seed * 1000 + int.parse(p.id);
-          final d = ElementDeal(
+          final d = ReplayDeal(
             history?.paceFor(p).targets(p) ?? p,
             pace: history?.paceFor(p) ?? RefillPace.standard,
             practicedShapes: history?.practicedShapes ?? false,

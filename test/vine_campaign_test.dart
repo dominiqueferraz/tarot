@@ -7,6 +7,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
+import 'saved_puzzles.dart';
 import 'mechanic_usage.dart';
 
 void main() {
@@ -14,7 +15,7 @@ void main() {
   final catalog = PuzzleCatalog.parse(source);
   final deals = catalog.puzzles.where((p) => p.elements.vines.isNotEmpty);
   test('former fence deals retain one spreading obstacle', () {
-    final history = jsonDecode(source)['savedDealOverrides'];
+    final history = savedDealOverrides;
     final former = history['70'] as Map;
     for (final id in former.keys) {
       final replacement = history['78'][id] ?? history['80'][id];
@@ -40,7 +41,10 @@ void main() {
     final board = data['puzzles'][91];
     final vines = board['vines'] as List;
     board['board'][1] = 'SC=CSSCW';
-    for (final invalid in [vines.last, 'A1', 'C2']) {
+    vines[0] = 'C2';
+    final level = PuzzleCatalog.parse(jsonEncode(data)).puzzles[91].elements;
+    expect(level.presses.intersection(level.vines), hasLength(1));
+    for (final invalid in [vines.last, 'A1']) {
       vines[0] = invalid;
       expect(
         () => PuzzleCatalog.parse(jsonEncode(data)),

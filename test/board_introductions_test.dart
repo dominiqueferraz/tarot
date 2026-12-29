@@ -12,6 +12,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
+import 'saved_puzzles.dart';
 import 'app_test.dart' show english, openPhase, dragStroke;
 
 class _DealSeed extends Fake implements Random {
@@ -151,7 +152,15 @@ void main() {
       final original = catalog;
       addTearDown(() => catalog = original);
       final board = source['puzzles'][21] as Map;
-      board.addAll(source['savedDealOverrides']['101']['022'] as Map);
+      for (
+        var version = PuzzleCatalog.boardVersion - 1;
+        version >= 101;
+        version--
+      ) {
+        if (savedDealOverrides['$version']?['022'] case final Map patch) {
+          board.addAll(patch);
+        }
+      }
       board.removeWhere((key, value) => value == null);
       catalog = PuzzleCatalog.parse(jsonEncode(source));
       await open(tester, '022', 'en', 53);
@@ -165,7 +174,6 @@ void main() {
         'D1 C1',
         'C1 B1 A1',
         'B1 F1 F2 B2 B1',
-        'E2 D2 D3 C3 B3',
         'B3 G3 G5 B5 B3',
       ]) {
         await dragStroke(tester, step, size: deal.size);
@@ -225,7 +233,7 @@ void main() {
           settle: false,
         );
         await tester.pump();
-        await tester.pump(const Duration(milliseconds: 180));
+        await tester.pump(const Duration(milliseconds: 65));
         final added = d.flowers.difference(before);
         expect(added, hasLength(2));
         final board = tester.getRect(find.byKey(const Key('element-board')));
@@ -275,6 +283,7 @@ void main() {
         d.gilded
           ..clear()
           ..add(d.size.parseCell('A1'));
+        d.board[d.size.parseCell('C2')] = ElementTile.sword3;
         const stroke = 'A1 B1 B2 A2 A1';
         final action = d.inspect(
           stroke.split(' ').map(d.size.parseCell).toList(),

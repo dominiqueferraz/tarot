@@ -202,7 +202,7 @@ class Artwork {
   static Future<Artwork> _load() async {
     final images = <Art, ui.Image>{};
     await Future.wait(
-      Art.values.map((art) async {
+      Art.values.where((art) => art.soles.isEmpty).map((art) async {
         final data = await rootBundle.load(art.path);
         final codec = await ui.instantiateImageCodec(
           data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
