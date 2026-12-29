@@ -150,6 +150,41 @@ void main() {
       await rootBundle.loadString(PuzzleCatalog.assetPath),
     );
   });
+  testWidgets('a compact six-goal gauge keeps the full tap target', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 640);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: catalog,
+        artwork: art,
+        initialLanguage: 'en',
+        unlockedPuzzle: '174',
+      ),
+    );
+    await tester.pumpAndSettle();
+    await openPhase(tester, '174');
+    final gauge = tester.getRect(find.byKey(const Key('reserve-gauge')));
+    final face = tester.getRect(find.byKey(const Key('reserve-gauge-face')));
+    final moves = tester.getRect(
+      find.byKey(const Key('board-moves-background')),
+    );
+    expect(gauge.size, const Size.square(48));
+    expect(face.height, closeTo(34, .01));
+    expect(moves.height, closeTo(face.height, .01));
+    final point = gauge.centerLeft + const Offset(4, 0);
+    expect(face.contains(point), isFalse);
+    await tester.tapAt(point);
+    await tester.pumpAndSettle();
+    expect(find.byType(ArcanaWheel), findsOneWidget);
+    expect(
+      tester.getCenter(find.byKey(const Key('arcana-wheel-origin'))),
+      gauge.center,
+    );
+  });
+
   testWidgets('earned Arcana selection and placement', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(393, 852);

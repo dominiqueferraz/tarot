@@ -24,6 +24,12 @@ Key gameplaySceneKey(PuzzleScene scene) => ValueKey(switch (scene) {
   final scene => '${scene.name}-scene',
 });
 
+abstract class BoardGoals extends StatelessWidget {
+  const BoardGoals({super.key});
+
+  double contentHeight(BuildContext context, double width);
+}
+
 class IllustratedBoardLayout extends StatefulWidget {
   const IllustratedBoardLayout({
     required this.puzzle,
@@ -44,9 +50,9 @@ class IllustratedBoardLayout extends StatefulWidget {
   final int phase;
   final String title, objective;
   final VoidCallback onBack, onHelp;
-  final Widget Function(double width) goals;
+  final BoardGoals goals;
   final int remaining;
-  final Widget? control;
+  final Widget Function(double height)? control;
   final Widget Function(double width, bool showResult) board;
   final Widget Function()? result;
 
@@ -150,7 +156,15 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: artGap,
-        children: [header, _scene(artWidth, artHeight + 2 * (gap - artGap))],
+        children: [
+          header,
+          _scene(
+            artWidth,
+            artHeight +
+                2 * (gap - artGap) +
+                (split ? 0 : BoardStyle.sceneAllowance),
+          ),
+        ],
       ),
     );
     final tray = _tray(
@@ -189,7 +203,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
         boardWidth >= BoardStyle.resultMinWidth;
     final board = Column(
       children: [
-        _scene(boardWidth, sceneHeight),
+        _scene(boardWidth, sceneHeight + BoardStyle.sceneAllowance),
         const SizedBox(height: BoardStyle.sceneGap),
         _tray(
           boardWidth,
@@ -423,6 +437,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _BoardRail(
+                width: boardWidth,
                 chapter: chapter,
                 goals: widget.goals,
                 remaining: widget.remaining,
@@ -440,21 +455,31 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
 
 class _BoardRail extends StatelessWidget {
   const _BoardRail({
+    required this.width,
     required this.chapter,
     required this.goals,
     required this.remaining,
     required this.control,
   });
 
+  final double width;
   final ChapterPainting chapter;
-  final Widget Function(double width) goals;
+  final BoardGoals goals;
   final int remaining;
-  final Widget? control;
+  final Widget Function(double height)? control;
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final urgent = remaining < 5;
+    final reserved = control == null ? 9.0 : BoardStyle.statusHeight;
+    var diameter = BoardStyle.readoutHeight;
+    for (var pass = 0; pass < 3; pass++) {
+      final height = goals.contentHeight(context, width - reserved - diameter);
+      final next = height.clamp(34.0, BoardStyle.readoutHeight);
+      if (next == diameter) break;
+      diameter = next;
+    }
     return SizedBox(
       key: const Key('board-rail'),
       height: BoardStyle.statusHeight,
@@ -464,29 +489,23 @@ class _BoardRail extends StatelessWidget {
             child: SizedBox(
               key: const Key('board-goals'),
               height: BoardStyle.readoutHeight,
-              child: LayoutBuilder(
-                builder: (context, constraints) => Align(
-                  alignment: Alignment.centerLeft,
-                  child: goals(constraints.maxWidth),
-                ),
-              ),
+              child: Align(alignment: Alignment.centerLeft, child: goals),
             ),
           ),
-          if (control != null) ...[
-            const SizedBox(width: 12),
+          if (control != null)
             SizedBox.square(
               key: const Key('board-control'),
               dimension: BoardStyle.statusHeight,
-              child: control,
-            ),
-          ] else
-            const SizedBox(width: 16),
+              child: control!(diameter),
+            )
+          else
+            const SizedBox(width: 9),
           Semantics(
             label: strings.movesRemaining(remaining),
             excludeSemantics: true,
             child: SizedBox.square(
               key: const Key('board-moves-background'),
-              dimension: BoardStyle.readoutHeight,
+              dimension: diameter,
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
@@ -509,7 +528,7 @@ class _BoardRail extends StatelessWidget {
                         child: Text(
                           strings.puzzleIndex(remaining),
                           style: boardValueType(
-                            23,
+                            23 * diameter / BoardStyle.readoutHeight,
                             color: const Color(0xFFFFFFFF),
                           ),
                           key: const Key('board-moves'),

@@ -1912,7 +1912,7 @@ class _ElementPageState extends State<ElementPage>
                 ),
                 remaining:
                     deal.remaining - (firing != null && !deal.finished ? 1 : 0),
-                goals: (_) => ElementGoals(
+                goals: ElementGoals(
                   puzzle,
                   widget.artwork,
                   companionHome: deal.companionHome || _leavingHome,
@@ -1921,7 +1921,8 @@ class _ElementPageState extends State<ElementPage>
                   progress: _displayProgress,
                 ),
                 control: hasReserve
-                    ? _ReserveGaugeButton(
+                    ? (height) => _ReserveGaugeButton(
+                        height: height,
                         chapter: chapter,
                         chance: _rolledChance ?? widget.reserve!.chance,
                         awardTooltip: _awardTooltip,

@@ -53,7 +53,14 @@ class _CascadeMark extends StatelessWidget {
 }
 
 class ElementGlyph extends StatelessWidget {
-  const ElementGlyph(this.tile, this.artwork, {this.facing = 0, super.key});
+  const ElementGlyph(
+    this.tile,
+    this.artwork, {
+    this.facing = 0,
+    this.goalScale,
+    super.key,
+  });
+  final double? goalScale;
   final int facing;
   final ElementTile tile;
   final Artwork artwork;
@@ -106,6 +113,23 @@ class ElementGlyph extends StatelessWidget {
     }
     if (tile == ElementTile.cracked) {
       return CustomPaint(painter: _ArchiveMark(tile));
+    }
+    if (goalScale case final scale?) {
+      final bounds = _goalBounds(tile);
+      final drawing = _fitGoal(bounds, scale, _materialFace(tile, scale: 1));
+      final sign = _ElementSign.forTile(context, tile, frame: scale);
+      if (sign == null) return drawing;
+      return Stack(
+        fit: StackFit.expand,
+        clipBehavior: Clip.none,
+        children: [
+          drawing,
+          FractionalTranslation(
+            translation: Offset(bounds.size.aspectRatio / 2 - .24, .07) * scale,
+            child: CustomPaint(foregroundPainter: sign),
+          ),
+        ],
+      );
     }
     if (tile.grain) return _SaltGlyph(tile.hits);
     if (tile.traceableElement ||
@@ -815,8 +839,8 @@ class _MaterialGlyph extends StatelessWidget {
   }
 }
 
-Widget _materialFace(ElementTile tile, {double frame = 1}) {
-  final scale = switch (tile) {
+Widget _materialFace(ElementTile tile, {double frame = 1, double? scale}) {
+  scale ??= switch (tile) {
     ElementTile.sulfur ||
     ElementTile.kindled ||
     ElementTile.salt ||

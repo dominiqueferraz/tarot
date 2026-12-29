@@ -244,7 +244,23 @@ final class BoardUiHarness {
       reason: label,
     );
 
-    verifyCountdown(tester, opening, inside(find.byType(ElementGoals)));
+    final goals = inside(find.byType(ElementGoals));
+    final group = tester.getRect(goals);
+    final columns =
+        opening.level.goals.length + (opening.level.hasCompanion ? 1 : 0);
+    expect(group.left, closeTo(objectiveBounds.left, .01), reason: label);
+    expect(
+      group.width,
+      closeTo((77.0 * columns - 1).clamp(0.0, objectiveBounds.width), .01),
+      reason: label,
+    );
+    expect(group.top - objectiveBounds.top, closeTo(4, .01), reason: label);
+    expect(
+      objectiveBounds.bottom - group.bottom,
+      closeTo(4, .01),
+      reason: label,
+    );
+    verifyCountdown(tester, opening, goals);
   }
 
   static void verifySulfurGuide(WidgetTester tester, ElementDeal deal) {
@@ -409,6 +425,34 @@ final class BoardUiHarness {
         deal.level.goals.length - (deal.level.hasCompanion ? 0 : 1),
       ),
     );
+    final row = tester.getRect(goals);
+    final icons = [
+      if (deal.level.hasCompanion) const Key('companion-goal'),
+      for (final tile in deal.level.goals.keys)
+        ValueKey('goal-icon-${tile.symbol}'),
+    ];
+    final strip = tester.getRect(
+      find.descendant(of: goals, matching: find.byType(Row)).first,
+    );
+    final dividers = find.descendant(
+      of: goals,
+      matching: find.byType(VerticalDivider),
+    );
+    final edges = [
+      strip.left,
+      for (var i = 0; i < icons.length - 1; i++)
+        tester.getCenter(dividers.at(i)).dx,
+      strip.right,
+    ];
+    expect(strip.right, lessThanOrEqualTo(row.right + .01));
+    for (final (index, key) in icons.indexed) {
+      final icon = find.descendant(of: goals, matching: find.byKey(key));
+      expect(
+        tester.getCenter(icon).dx,
+        closeTo((edges[index] + edges[index + 1]) / 2, .26),
+        reason: '${deal.puzzle.id} $key',
+      );
+    }
     for (final goal in deal.level.goals.entries) {
       final count = switch (goal.key) {
         ElementTile.ink => deal.stains.length,
@@ -439,11 +483,10 @@ final class BoardUiHarness {
       );
       final glyph = tester.getRect(iconBox);
       if (goal.key == ElementTile.shield) {
-        final box = tester.widget<SizedBox>(iconBox);
-        expect(
-          (box.child as Image).image,
-          AssetImage(AppAssets.board(ElementTile.shield)),
+        final image = tester.widget<Image>(
+          find.descendant(of: iconBox, matching: find.byType(Image)),
         );
+        expect(image.image, AssetImage(AppAssets.board(ElementTile.shield)));
       }
       final value = tester.getRect(remaining);
       expect(glyph.center.dx, closeTo(value.center.dx, .01));
@@ -494,9 +537,10 @@ final class BoardUiHarness {
       lessThanOrEqualTo(screen.width - 12 + .01),
       reason: label,
     );
+    for (final inset in [readout.top - tray.top, bounds.top - readout.bottom]) {
+      expect(inset, closeTo(4, .01), reason: label);
+    }
     for (final inset in [
-      readout.top - tray.top,
-      bounds.top - readout.bottom,
       bounds.left - tray.left,
       tray.right - bounds.right,
       tray.bottom - bounds.bottom,
@@ -518,7 +562,10 @@ final class BoardUiHarness {
       expect(
         art.height,
         lessThanOrEqualTo(
-          BoardStyle.minSceneHeight + (compactInset ? 37 : 0) + .01,
+          BoardStyle.minSceneHeight +
+              BoardStyle.sceneAllowance +
+              (compactInset ? 37 : 0) +
+              .01,
         ),
         reason: label,
       );
@@ -557,23 +604,22 @@ final class BoardUiHarness {
       closeTo(tray.right - BoardStyle.trayInset, .01),
       reason: label,
     );
-    expect(moves.top, closeTo(readout.top, .01), reason: label);
-    expect(moves.bottom, closeTo(readout.bottom, .01), reason: label);
-    expect(moves.width, closeTo(44, .01), reason: label);
-    expect(moves.height, closeTo(44, .01), reason: label);
+    expect(moves.center.dy, closeTo(readout.center.dy, .01), reason: label);
+    expect(moves.width, closeTo(moves.height, .01), reason: label);
+    expect(moves.height, inInclusiveRange(33.99, 44.01), reason: label);
     final style = _readoutStyle(tester, counter, label);
-    expect(style.fontSize, 23, reason: label);
+    expect(style.fontSize, closeTo(23 * moves.height / 44, .01), reason: label);
     expect(style.color, const Color(0xFFFFFFFF), reason: label);
     final slot = find.byKey(const Key('board-control'));
     final control = slot.evaluate().isEmpty ? null : tester.getRect(slot);
     if (control != null) {
       expect(control.width, closeTo(48, .01), reason: label);
       expect(control.height, closeTo(48, .01), reason: label);
-      expect(control.left - readout.right, closeTo(12, .01), reason: label);
+      expect(control.left, closeTo(readout.right, .01), reason: label);
       expect(control.right, closeTo(moves.left, .01), reason: label);
       expect(control.center.dy, closeTo(moves.center.dy, .01), reason: label);
     } else {
-      expect(moves.left - readout.right, closeTo(16, .01), reason: label);
+      expect(moves.left - readout.right, closeTo(9, .01), reason: label);
     }
     final rail = tester.getRect(find.byKey(const Key('board-rail')));
     expect(rail.height, closeTo(BoardStyle.statusHeight, .01), reason: label);
@@ -638,23 +684,37 @@ final class BoardUiHarness {
       expect(face.top, closeTo(moves.top, .01), reason: label);
       expect(face.bottom, closeTo(moves.bottom, .01), reason: label);
       expect(readout.right, lessThan(face.left), reason: label);
-      expect(face.right, closeTo(moves.left - 9, .01), reason: label);
+      expect(face.width, closeTo(30 * moves.height / 44, .01), reason: label);
+      expect(
+        moves.left - face.right,
+        greaterThanOrEqualTo(8.99),
+        reason: label,
+      );
     } else {
       expect(control, isNull, reason: label);
     }
-    final counters = tester.getRect(goals);
     final first = deal.level.goals.keys.first;
-    final firstIcon = deal.level.hasCompanion
-        ? find.byKey(const Key('companion-goal'))
-        : find.byKey(ValueKey('goal-icon-${first.symbol}'));
+    final icon = tester.getRect(
+      find.byKey(ValueKey('goal-icon-${first.symbol}')),
+    );
+    final stackHeight = (icon.height + 20).clamp(34.0, 44.0);
+    final upper = deal.level.hasCompanion && stackHeight < 36
+        ? 36.0
+        : stackHeight;
     expect(
-      tester.getRect(firstIcon).center.dx - bounds.left,
-      lessThanOrEqualTo(BoardStyle.readoutHeight / 2 + .01),
+      moves.height,
+      inInclusiveRange(stackHeight - .25, upper + .25),
       reason: label,
     );
+    final counters = tester.getRect(goals);
+    final columns = deal.level.goals.length + (deal.level.hasCompanion ? 1 : 0);
+    final groupWidth = (53.0 * columns - 1).clamp(0.0, readout.width);
     expect(
-      counters.centerLeft,
-      offsetMoreOrLessEquals(readout.centerLeft, epsilon: .01),
+      counters,
+      rectMoreOrLessEquals(
+        Rect.fromLTWH(readout.left, readout.top, groupWidth, readout.height),
+        epsilon: .01,
+      ),
       reason: label,
     );
     for (final rank in deal.level.goals.keys.where((tile) => tile.numbered)) {

@@ -201,24 +201,38 @@ void companionTouches({bool device = false}) {
         );
         expect(portraits, findsNWidgets(2));
         final size = tester.getSize(portraits.first);
-        expect(size, const Size.square(40));
+        expect(size.width, closeTo(goal.width, .01));
+        expect(size.height, closeTo(goal.height, .01));
         expect(tester.getRect(portraits.last), tester.getRect(portraits.first));
         final profiles = tester
             .widgetList<ClipPath>(portraits)
             .map((p) => p.clipper!.getClip(size));
-        expect(profiles.map((p) => p.contains(const Offset(24, 10))), [
-          true,
-          false,
-        ]);
-        expect(profiles.map((p) => p.contains(const Offset(16, 30))), [
-          false,
-          true,
-        ]);
+        expect(
+          profiles.map(
+            (p) => p.contains(Offset(size.width * .6, size.height * .25)),
+          ),
+          [true, false],
+        );
+        expect(
+          profiles.map(
+            (p) => p.contains(Offset(size.width * .4, size.height * .75)),
+          ),
+          [false, true],
+        );
       }
       final grid = tester.getRect(find.byKey(const Key('element-board')));
-      expect(goal.left, closeTo(grid.left, .01), reason: id);
+      expect(
+        tester.getRect(find.byType(ElementGoals)).left,
+        closeTo(grid.left, .01),
+        reason: id,
+      );
       final firstGoal = p.elements.goals.keys.first.symbol;
       final next = tester.getRect(find.byKey(ValueKey('goal-icon-$firstGoal')));
+      expect(goal.height, greaterThanOrEqualTo(next.height));
+      expect(
+        goal.center.dy,
+        closeTo(tester.getCenter(find.byType(ElementGoals)).dy, .01),
+      );
       final divider = find
           .descendant(
             of: find.byType(ElementGoals),
@@ -227,7 +241,21 @@ void companionTouches({bool device = false}) {
           .first;
       expect(
         tester.getCenter(divider).dx,
-        closeTo((goal.right + next.left) / 2, .01),
+        closeTo(
+          2 * goal.center.dx -
+              tester
+                  .getRect(
+                    find
+                        .descendant(
+                          of: find.byType(ElementGoals),
+                          matching: find.byType(Row),
+                        )
+                        .first,
+                  )
+                  .left +
+              .5,
+          .01,
+        ),
         reason: id,
       );
       var count = 0;

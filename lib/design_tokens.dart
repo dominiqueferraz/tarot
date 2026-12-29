@@ -49,7 +49,9 @@ abstract final class BoardStyle {
   static const minSceneHeight = 54.0;
   static const statusHeight = 48.0;
   static const readoutHeight = statusHeight - 4;
-  static const railGap = trayInset - (statusHeight - readoutHeight) / 2;
+  static const railGap = 2.0;
+  static const sceneAllowance =
+      readoutHeight + 2 * trayInset - statusHeight - 2 * railGap;
   static const goalIconSize = 24.0;
 
   static const controlSize = 56.0;

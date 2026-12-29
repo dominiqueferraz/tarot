@@ -2,6 +2,7 @@ part of 'element_page.dart';
 
 class _ReserveGaugeButton extends StatelessWidget {
   const _ReserveGaugeButton({
+    required this.height,
     required this.chance,
     required this.chapter,
     required this.onOpen,
@@ -12,6 +13,7 @@ class _ReserveGaugeButton extends StatelessWidget {
     this.card,
   });
 
+  final double height;
   final double chance;
   final bool ready, flash;
   final OverlayPortalController awardTooltip;
@@ -50,11 +52,17 @@ class _ReserveGaugeButton extends StatelessWidget {
                 ? Duration.zero
                 : const Duration(milliseconds: 300),
             tween: Tween(end: chance / 100),
-            builder: (_, fill, _) => _ReserveGauge(
-              fill,
-              flash: flash && ready,
-              chapter: chapter,
+            builder: (_, fill, _) => SizedBox(
               key: const Key('reserve-gauge-face'),
+              height: height,
+              width: BoardControlFace.width * height / BoardStyle.readoutHeight,
+              child: FittedBox(
+                child: _ReserveGauge(
+                  fill,
+                  flash: flash && ready,
+                  chapter: chapter,
+                ),
+              ),
             ),
           ),
         ),
@@ -90,7 +98,6 @@ class _ReserveGauge extends StatelessWidget {
     this.fill, {
     this.flash = false,
     this.chapter = ChapterPainting.magician,
-    super.key,
   });
   final ChapterPainting chapter;
   final double fill;
