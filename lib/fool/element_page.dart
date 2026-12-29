@@ -564,10 +564,7 @@ class _ElementPageState extends State<ElementPage>
         ElementTile.semi,
         ElementTile.crystal,
       ],
-      if (level.sulfurEvery > 0 || level.openingHasSulfur) ...[
-        ElementTile.sulfur,
-        ElementTile.kindled,
-      ],
+      if (level.sulfurEvery > 0 || level.openingHasSulfur) ElementTile.sulfur,
       if (level.copperEvery > 0 ||
           level.opening.any((tile) => tile.isCopper)) ...[
         ElementTile.copperOre,

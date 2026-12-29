@@ -647,7 +647,7 @@
   "elementSparkRule": "Ligue elementos diferentes. O fogo passa de lado em lado por todos os elementos que podem ser ligados. Cada um recebe um golpe. O Sal perde uma camada.",
   "elementSulfurHint": "Ligue estas porções de enxofre para recolhê-las.",
   "elementSulfurAgeHint": "Ligue os símbolos. Veja o enxofre fresco virar brasa.",
-  "elementSulfurKindledHint": "Ligue os símbolos. Ainda dá para recolher o enxofre em brasa.",
+  "elementSulfurKindledHint": "Ligue os símbolos. Ainda dá para recolher o enxofre vermelho.",
   "elementSulfurBurnoutHint": "Ligue os símbolos. A chama azul consome o enxofre sem contar para a meta.",
   "elementStoneHint": "Toque no Quatro. Ele racha uma marca de cada muro atingido.",
   "elementSparkHint": "Ligue elementos diferentes para atingir o grupo conectado uma vez.",

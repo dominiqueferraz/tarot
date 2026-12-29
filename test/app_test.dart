@@ -520,7 +520,6 @@ void main() {
         ElementTile.semi,
         ElementTile.crystal,
         ElementTile.sulfur,
-        ElementTile.kindled,
         ElementTile.mercury,
         ElementTile.copperOre,
         ElementTile.moltenCopper,

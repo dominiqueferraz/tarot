@@ -817,7 +817,10 @@ class _MaterialGlyph extends StatelessWidget {
 
 Widget _materialFace(ElementTile tile, {double frame = 1}) {
   final scale = switch (tile) {
-    ElementTile.sulfur || ElementTile.salt || ElementTile.moltenCopper => .98,
+    ElementTile.sulfur ||
+    ElementTile.kindled ||
+    ElementTile.salt ||
+    ElementTile.moltenCopper => .98,
     ElementTile.antimony => .90,
     ElementTile.phosphorus ||
     ElementTile.phosphorusRed ||
@@ -828,7 +831,33 @@ Widget _materialFace(ElementTile tile, {double frame = 1}) {
     ElementTile.gold || ElementTile.copperOre => .79,
     _ => .84,
   };
-  final icon = boardIcon(tile);
+  final icon = tile == ElementTile.kindled
+      ? ColorFiltered(
+          colorFilter: const ColorFilter.matrix([
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            .18,
+            .5,
+            0,
+            0,
+            0,
+            .07,
+            .5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+          ]),
+          child: boardIcon(ElementTile.sulfur),
+        )
+      : boardIcon(tile);
   return FractionallySizedBox(
     widthFactor: scale * frame,
     heightFactor: scale * frame,

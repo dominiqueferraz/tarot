@@ -82,6 +82,13 @@ The December 29, 2026 request covered documentation only. The review used local 
 - [x] Check the ten pace settings with the live target calculation. Replay the 19 compulsory lessons with seeds 123, 3456789 and 3999999999 at each setting. All 570 runs completed the required moves and left the deal open.
 - [ ] Resolve the [pace differences](../mechanics.md#pace-review-95) before changing gameplay. This review did not rerun difficulty calibration or device checks.
 
+## Sulfur artwork · December 29, 2026
+
+- [x] On version 95 from `b773bbe`, verify the [Sulfur correction](../mechanics.md#magician-chapter-elements) with symbols on and off, check the asset bundle and play City Gate through burnout in Flutter and on an iPhone simulator. Fresh and kindled powder appeared together on move three. The flame appeared on release of move four.
+- [ ] Reconcile the Orchard vine fixture with the catalog. On iOS the opening assertion in `orchard_vines_test.dart` expected four held cards on 082. The current gilding board has none, so the test stopped before checking Sulfur.
+- [x] On version 96 with the tutorial changes from `9b06575`, regenerate localizations and rerun Flutter analysis, the asset manifest check, the material stage and symbol test and the City Gate lesson. All passed. The catalog entries for 026 and 082 were unchanged. The artwork change leaves save compatibility intact.
+- [ ] Native verification on the combined version and reduced motion remain open. The iPhone check above used version 95.
+
 ## Stochastic validation · version 95
 
 On December 28, 2026 the owner requested random adaptive play starting at the first refill, revised [campaign validation](../product-requirements.md#level-validation) and a second look at fast clears after teaching. This branch, `codex/random-refills`, includes `codex/goal-minimum` and local main through `d6763bf`. The badge integration followed calibration on `d57b2eb` and left the catalog and play rules unchanged. Reconcile subsequent catalog edits and the version number again before promotion.

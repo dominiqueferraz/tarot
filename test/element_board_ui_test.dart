@@ -676,11 +676,20 @@ void main() {
           ),
         );
         final glyph = find.byType(ElementGlyph);
+        if (tile.isSulfur) {
+          final red =
+              tile == ElementTile.kindled || tile == ElementTile.burning;
+          expect(
+            find.byType(ColorFiltered),
+            red ? findsOneWidget : findsNothing,
+          );
+        }
         final face = switch (tile) {
           ElementTile.settling || ElementTile.legacyFresh => ElementTile.salt,
           ElementTile.forming || ElementTile.legacySemi => ElementTile.semi,
-          ElementTile.kindling => ElementTile.sulfur,
-          ElementTile.burning => ElementTile.kindled,
+          ElementTile.kindling ||
+          ElementTile.kindled ||
+          ElementTile.burning => ElementTile.sulfur,
           _ => tile,
         };
         expect(

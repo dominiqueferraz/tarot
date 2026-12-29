@@ -653,7 +653,7 @@
   "elementSparkRule": "Trace different elements together. Fire follows shared sides through all connected traceable elements. Each takes one hit. Salt loses one layer.",
   "elementSulfurHint": "Trace this Sulfur to collect it.",
   "elementSulfurAgeHint": "Trace the pips. Watch the fresh Sulfur kindle.",
-  "elementSulfurKindledHint": "Trace the pips. The glowing Sulfur can still be collected.",
+  "elementSulfurKindledHint": "Trace the pips. The red Sulfur can still be collected.",
   "elementSulfurBurnoutHint": "Trace the pips. The blue flame burns the Sulfur away without scoring.",
   "elementStoneHint": "Tap the Four. It cracks one stud on each wall it hits.",
   "elementSparkHint": "Join different elements to hit the connected group once.",

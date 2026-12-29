@@ -78,8 +78,14 @@ void main() {
     expect(remaining(), level.limit - 2);
     expect(held, findsNWidgets(6));
     expect(fadedCards, findsNWidgets(6));
-    final flame = find.image(AssetImage(AppAssets.board(ElementTile.kindled)));
-    final painted = find.descendant(of: flame, matching: find.byType(RawImage));
+    final powder = find.descendant(
+      of: find.byType(ColorFiltered),
+      matching: find.image(AssetImage(AppAssets.board(ElementTile.sulfur))),
+    );
+    final painted = find.descendant(
+      of: powder,
+      matching: find.byType(RawImage),
+    );
     expect(tester.widget<RawImage>(painted).image, isNotNull);
     if (const bool.fromEnvironment('CAPTURE_VINE')) {
       await captureCampaignBoard(tester, 'vine');
