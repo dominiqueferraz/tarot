@@ -1,8 +1,8 @@
 # III · The Empress · 076–100
 
-## Playable deals · version 95
+## Playable deals · version 100
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -22,7 +22,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 089 | Normal | 8 × 8 | 35 | eaglet, 16 wand, 3 mercury, 21 sword, 3 stone | 0 |
 | 090 | Normal | 8 × 8 | 30 | 7 salt, 21 wand, 8 canal | 0 |
 | 091 | Normal | 6 × 6 | 25 | 10 sulfur, 8 copper ore, 10 cup, 3 stone, 10 sword | 0 |
-| 092 | Normal | 8 × 8 | 31 | 6 salt, 6 sulfur, 3 scroll, 3 vine, 5 copper ore, 6 sword | 2 |
+| 092 | Normal | 8 × 8 | 36 | 6 salt, 6 sulfur, 3 scroll, 3 vine, 5 copper ore, 6 sword | 2 |
 | 093 | Normal | 8 × 8 | 35 | 5 salt, 12 cup, 3 stone, 8 coin, 3 vine | 0 |
 | 094 | Normal | 7 × 7 | 24 | 9 salt, 3 stone | 0 |
 | 095 | Normal | 7 × 7 | 24 | 10 salt, 10 sulfur, 3 stone, 5 copper ore, 10 sword | 0 |

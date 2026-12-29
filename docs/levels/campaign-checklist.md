@@ -2,6 +2,14 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Card density on connected Gilding · version 100
+
+On December 29 the owner requested local promotion of only the [26 revised openings](spreading-boards.md#shape-refills-and-opening-cards--version-97) and [independent rolls](../mechanics.md#independent-shape-rolls) on top of `9477182`. Keep the separate version 99 rotation and tuning out of this release.
+
+- [x] Reconstruct all 260 version 98 boards from the patches. Check historical replay on 96 and 98, reject incompatible 97 and 99, and verify resume, restart and reset. Refresh the 023 and 056 clears for connected Gilding. All 1,831 stored routes had their expected outcomes.
+- [x] Flutter analysis, 30 blind-player checks and 538 regression checks passed. Exercise 016, 023 and 056 from preview through return to the Path in the Flutter phone harness.
+- [ ] The [version 100 difficulty audit](refills-100.csv) failed on 021, 022, 023, 025, 026, 028, 031, 082, 115, 126, 231, 246. These are the same 12 Gilding levels flagged in the earlier version 98 study, which used a different catalog and draw groups. The 260-level audit used two groups of 256 average players starting at 0 and 10000. Another 30 pooled estimates fell outside their bands without confirmation. Review Gilding separately. Physical feedback, installed upgrades and the complete on-device journey remain open.
+
 ## Connected Gilding · version 98
 
 The December 29 playtest changed [Gilding](../mechanics.md#water-and-obstacles) on all 14 deals that use it. The owner reserved level tuning for combined campaign balance. No catalog changes here. The concentration on 021–023, 025–026 and 028 is still under review.
@@ -15,6 +23,19 @@ The December 29 playtest changed [Gilding](../mechanics.md#water-and-obstacles) 
 - [ ] Reconcile saves, shared deal rules and teaching when integrating card density (97) and campaign balance (99). Repeat calibration and tune the 14 deals on the combined catalog as requested. Physical audio and haptics, Android and a real installed upgrade remain open.
 
 **Balance handoff.** The [per-deal report](gilding-98.csv) comes from `dart test/blind_difficulty.dart --offset=300000` on the version 95 catalog with the version 98 gilding rules, before integrating the version 96 tutorial changes and refining chains with multiple hits. Two groups of 256 average players started at 300000 and 310000 with fresh supplies and campaign history. Each row includes first wins, Wilson limits, move distributions, stars, recovery, unfinished goals and retries. Twelve deals missed low in both groups. The pooled clear rate on 056 was 67.77% without confirmation in both groups. Only 037 was in range. The largest shortfalls were 115 (92/512) and 026 (151/512). These results describe the earlier catalog only.
+
+## Opening cards and shape rolls · version 97
+
+The December 29 calibration started at `b773bbe` and incorporates the shorter lessons in `9b06575`. See [opening counts, trials and evidence](spreading-boards.md#shape-refills-and-opening-cards--version-97) and the [two rolls](../mechanics.md#independent-shape-rolls). The catalog changes and refill sequence require the existing reset for incompatible progress. The version 96 patches preserve the earlier openings and the historical player skips the extra rolls. Current retries start with a fresh draw.
+
+- [x] Verify the 016 practice diamond after 512 first refills and exercise it in English and Spanish. Take a different legal move in Portuguese with reduced motion. Verify a successful square roll at 011 and both rolls at 016 on an open board. Check the 010 boundary and draws without a successful roll.
+- [x] Check the opening ranks against version 96. Keep 001–010 unchanged. Verify that 019 has no ready opening outline and that the optional setup on 020 still charges the gauge.
+- [x] Exercise the required or suggested strokes on all 48 teaching boards at ten paces with an unseeded deal and 512 random draws per pace. All 246,240 sequences remained playable and left each counter unfinished.
+- [x] Run Flutter analysis, 30 blind player and mechanic checks and 549 combined checks including replay, recovery, save compatibility, shape supply and live gestures. Exercise the 26 revised openings from preview through win and return in the Flutter app harness across the calibration passes. Repeat 016, 020, 052 and 142 after merging the shorter lessons.
+- [x] After revising 052 and 141, repeat their Flutter playthroughs and the campaign checks. Both [final simulations](spreading-boards.md#final-simulation-on-version-97) passed the two-group check. Review the smaller misses, especially 141 and 220, with the other balance changes.
+- [ ] Repeat the full 260-level app journey on the final combined build. The Android-size Flutter journey passed on the earlier calibration before the shorter lessons and final adjustments.
+- [ ] Reconcile connected Gilding (98) and red Sulfur on main (`9477182`) with `codex/full-campaign-balance` (99) before integration. The Gilding branch reserved 97 as incompatible. Preserve older save behavior when selecting the combined version. Review the boards, save patches, teaching, help, replay fixtures and the order of operations in the shared deal engine. Repeat the stochastic and compatibility checks on the combined build.
+- [ ] Check native upgrades, physical audio and haptics, and both motion settings on each mobile platform. Flutter widget tests use the running app with simulated platform settings.
 
 ## Tutorials · version 96
 

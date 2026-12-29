@@ -1,13 +1,13 @@
 # VI · The Lovers · 141–160
 
-## Playable deals · version 96
+## Playable deals · version 100
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 141 | Hard | 7 × 7 | 24 | serpents, 4 salt, 6 sulfur, 3 scroll, 10 cup | 0 |
-| 142 | Normal | 8 × 6 | 26 | 9 salt, 9 sulfur, 8 silver, 3 shutter, 8 cup | 1 |
+| 141 | Hard | 7 × 7 | 24 | serpents, 4 salt, 5 sulfur, 3 scroll, 10 cup | 0 |
+| 142 | Normal | 8 × 6 | 32 | 9 salt, 9 sulfur, 8 silver, 3 shutter, 8 cup | 1 |
 | 143 | Normal | 8 × 8 | 31 | 6 sulfur, 27 wand, 3 vine, 22 cup | 0 |
 | 144 | Normal | 8 × 8 | 32 | 4 salt, 22 sword, 3 mercury, 12 canal | 0 |
 | 145 | Normal | 8 × 8 | 24 | 33 sword, 27 wand, 3 stone, 3 vine | 0 |
@@ -22,7 +22,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 154 | Normal | 8 × 8 | 30 | serpents, 6 sulfur, 33 sword, 3 stone | 0 |
 | 155 | Normal | 8 × 7 | 36 | 5 salt, 5 sulfur, 4 silver, 3 scroll, 10 sword | 0 |
 | 156 | Normal | 8 × 8 | 24 | 280 cup, 3 stone, 11 tin | 0 |
-| 157 | Hard | 8 × 8 | 17 | 10 sulfur, 8 silver, 3 ink, 10 wand, 10 sword | 0 |
+| 157 | Hard | 8 × 8 | 20 | 10 sulfur, 8 silver, 3 ink, 10 wand, 10 sword | 0 |
 | 158 | Normal | 7 × 7 | 32 | serpents, 5 salt, 6 silver, 3 shutter, 12 wand | 0 |
 | 159 | Normal | 8 × 8 | 32 | 9 sulfur, 16 wand, 3 bell, 3 stone, 3 iron, 3 ink | 0 |
 | 160 | Normal | 8 × 8 | 28 | 6 sulfur, 31 wand, 3 stone, 3 mercury, 7 canal | 0 |

@@ -233,6 +233,11 @@ void showElementHelp(
                   revealed.contains(HelpMechanic.elementSaltShapes) &&
                   revealed.contains(HelpMechanic.elementTwo))
                 Text(s.elementShapeHits),
+              if (topic == HelpMechanic.elementShapes &&
+                  revealed.contains(HelpMechanic.elementSalt))
+                Text(s.squareRefillRule),
+              if (topic == HelpMechanic.elementDiamond)
+                Text(s.diamondRefillRule),
               if (topic == HelpMechanic.arcanaReserve) Text(s.reserveDrawRule),
               if (topic == HelpMechanic.elementMagician)
                 Text(s.elementWildcardRule),

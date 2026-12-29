@@ -166,13 +166,100 @@ void main() {
     }
   });
 
+  test('square and diamond rolls are independent on a full refill', () {
+    PuzzleDefinition board(String id) => PuzzleDefinition.fromSavedBoard({
+      'id': id,
+      'scene': 'farBank',
+      'textKey': 'gatedCrossing',
+      'moves': 24,
+      'board': List.filled(5, 'WWWWW'),
+      'goals': {'W': 60},
+      'seed': 205,
+      'foolArrival': 0,
+      'maxRank': 0,
+      'saltEvery': 0,
+      'lesson': <String>[],
+    }, allowsDiamonds: id.compareTo('016') >= 0);
+    final early = board('010'), squares = board('011'), both = board('016');
+    final path = 'A1 B1 B2 A2 A1'.split(' ').map(both.size.parseCell).toList();
+    var squareCount = 0, diamondCount = 0, joint = 0;
+    final seeds = Random(907);
+    for (var i = 0; i < 100000; i++) {
+      final seed = seeds.nextInt(1 << 32);
+      final draw = ShapeRefillRoll(both, seed, 1);
+      final square = draw.square, diamond = draw.diamond;
+      if (square) squareCount++;
+      if (diamond) diamondCount++;
+      if (square && diamond) joint++;
+      if (i >= 2000 && !(square && diamond)) continue;
+      for (final puzzle in [early, squares, both]) {
+        final deal = ElementDeal(puzzle, refillSeed: seed);
+        expect(deal.play(path), isTrue);
+        final makeSquare = square && puzzle != early;
+        final makeDiamond = diamond && puzzle == both;
+        if (!makeSquare && !makeDiamond) {
+          final control = ElementDeal(
+            puzzle,
+            refillSeed: seed,
+            legacyShapeRefill: true,
+          );
+          expect(control.play(path), isTrue);
+          expect(deal.board, control.board);
+          continue;
+        }
+        final shapes = deal.options().takeWhile((move) => move.isShape);
+        if (makeSquare) {
+          expect(
+            shapes.any(
+              (m) =>
+                  m.kind == ElementMove.rectangle &&
+                  (deal.size.columnOf(m.path[1]) -
+                              deal.size.columnOf(m.path[0]))
+                          .abs() ==
+                      (deal.size.rowOf(m.path[2]) - deal.size.rowOf(m.path[1]))
+                          .abs(),
+            ),
+            isTrue,
+          );
+        }
+        if (makeDiamond) {
+          expect(shapes.any((m) => m.kind == ElementMove.diamond), isTrue);
+        }
+      }
+    }
+    expect(squareCount, inInclusiveRange(4700, 5300));
+    expect(diamondCount, inInclusiveRange(4700, 5300));
+    expect(joint, inInclusiveRange(180, 320));
+  });
+
+  test('the Drawbridge leaves an optional Wands diamond after the lesson', () {
+    final puzzle = catalog.puzzles[15];
+    final path = 'B4 C5 B6 A5 B4'
+        .split(' ')
+        .map(puzzle.size.parseCell)
+        .toList();
+    final boards = <String>{};
+    final seeds = Random(224);
+    for (var i = 0; i < 512; i++) {
+      final deal = ElementDeal(puzzle, refillSeed: seeds.nextInt(1 << 32));
+      expect(deal.play(deal.lesson!), isTrue);
+      boards.add(deal.board.join());
+      expect(deal.lesson, isNull);
+      expect(deal.suggestedStroke, isNull);
+      expect(deal.inspect(path)?.kind, ElementMove.diamond);
+      expect(deal.play(path), isTrue);
+      expect(deal.finished, isFalse);
+    }
+    expect(boards.length, greaterThan(1));
+  });
+
   test('ordinary refills leave room to build shapes in Normal play', () {
     var turns = 0, rectangles = 0, eligible = 0, diamonds = 0;
     var afterShape = 0, consecutive = 0;
     var afterSquare = 0, newSquares = 0, retained = 0;
     for (final seed in [
       for (final base in calibrationSeeds)
-        for (var offset = 0; offset < 4; offset++) base + offset,
+        for (var offset = 0; offset < 12; offset++) base + offset,
     ]) {
       final player = BlindPlayer(Persona.experienced, seed);
       final history = CampaignPace();
@@ -218,19 +305,22 @@ void main() {
                 .toList();
             final shapes = options.map((move) => move.kind).toSet();
             if (previousSquare) {
-              afterSquare++;
-              final corners = options
-                  .where((move) => move.kind == ElementMove.rectangle)
-                  .map((move) => deal.size.rectangleCorners(move.path)!);
-              if (corners.any(
-                (cells) => cells.any((i) => before[i] != deal.board[i]),
-              )) {
-                newSquares++;
-              }
-              if (corners.any(
-                (cells) => cells.every((i) => before[i] == deal.board[i]),
-              )) {
-                retained++;
+              final draw = ShapeRefillRoll(puzzle, refill, deal.moves);
+              if (!draw.square && !draw.diamond) {
+                afterSquare++;
+                final corners = options
+                    .where((move) => move.kind == ElementMove.rectangle)
+                    .map((move) => deal.size.rectangleCorners(move.path)!);
+                if (corners.any(
+                  (cells) => cells.any((i) => before[i] != deal.board[i]),
+                )) {
+                  newSquares++;
+                }
+                if (corners.any(
+                  (cells) => cells.every((i) => before[i] == deal.board[i]),
+                )) {
+                  retained++;
+                }
               }
             }
             previousSquare = stroke.kind == ElementMove.rectangle;

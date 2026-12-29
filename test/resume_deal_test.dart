@@ -145,6 +145,8 @@ void main() {
     93,
     94,
     95,
+    96,
+    98,
   ]) {
     test(
       'historical replay of version $version switches to the current board on restart',
@@ -152,7 +154,8 @@ void main() {
         final source = jsonDecode(
           await rootBundle.loadString(PuzzleCatalog.assetPath),
         );
-        final previous = source['savedDealOverrides']['$version'] as Map;
+        final patchVersion = version == 96 ? 98 : version;
+        final previous = source['savedDealOverrides']['$patchVersion'] as Map;
         final previousChapters = catalog.puzzles.takeWhile(
           (p) => !p.scene.isStrength,
         );
@@ -257,6 +260,7 @@ void main() {
             legacyGoalSupply: version < 86,
             legacyRotation: version < 88,
             legacyIntervals: version < 89,
+            legacyShapeRefill: version < 100,
             legacyGilding: version <= 90,
             connectedGilding: version >= 98,
             fixedScrolls: version <= 93,

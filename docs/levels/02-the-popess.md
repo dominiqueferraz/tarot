@@ -1,13 +1,13 @@
 # II · The Popess · 051–075
 
-## Playable deals · version 96
+## Playable deals · version 100
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 051 | Normal | 7 × 6 | 34 | owlet, 6 sulfur, 3 scroll, 20 sword | 0 |
-| 052 | Normal | 8 × 8 | 34 | 8 salt, 8 sulfur, 3 mercury, 3 scroll | 2 |
+| 052 | Normal | 8 × 8 | 36 | 6 salt, 6 sulfur, 3 mercury, 3 scroll | 2 |
 | 053 | Normal | 8 × 8 | 30 | 29 coin, 3 scroll, 3 mercury | 0 |
 | 054 | Hard | 8 × 8 | 24 | 15 sulfur, 13 cup, 3 mercury, 3 scroll | 0 |
 | 055 | Normal | 8 × 8 | 36 | 3 salt, 18 coin, 3 scroll, 3 mercury | 0 |
@@ -25,7 +25,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 067 | Normal | 7 × 7 | 26 | 6 salt, 8 sulfur, 3 shutter, 13 wand | 2 |
 | 068 | Normal | 8 × 8 | 36 | 4 salt, 7 sword, 3 scroll | 0 |
 | 069 | Normal | 7 × 6 | 28 | owlet, 6 sulfur, 24 wand, 3 shutter | 0 |
-| 070 | Normal | 8 × 8 | 35 | 4 salt, 8 sulfur, 3 shutter, 3 mercury | 0 |
+| 070 | Normal | 8 × 8 | 36 | 4 salt, 8 sulfur, 3 shutter, 3 mercury | 0 |
 | 071 | Normal | 8 × 8 | 31 | 40 sword, 3 scroll, 3 mercury | 0 |
 | 072 | Normal | 8 × 8 | 30 | 10 sulfur, 42 cup, 3 mercury, 5 canal | 0 |
 | 073 | Normal | 8 × 8 | 31 | 3 mercury, 54 cup, 6 canal | 0 |

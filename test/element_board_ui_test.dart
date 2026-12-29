@@ -130,6 +130,8 @@ void main() {
   }
   for (final (id, language, follow) in [
     ('016', 'en', true),
+    ('016', 'pt', false),
+    ('016', 'es', true),
     ('011', 'en', true),
     ('011', 'pt', false),
     ('011', 'es', true),
@@ -190,6 +192,20 @@ void main() {
       expect(deal.combinations, 0);
       if (id == '016') {
         expect(deal.suggestedStroke, isNull);
+        final practice = 'B4 C5 B6 A5 B4'
+            .split(' ')
+            .map(deal.size.parseCell)
+            .toList();
+        expect(deal.inspect(practice)!.kind, ElementMove.diamond);
+        await play(
+          follow
+              ? practice
+              : deal
+                    .options()
+                    .firstWhere((move) => move.kind == ElementMove.trace)
+                    .path,
+        );
+        expect(deal.lesson, isNull);
         return;
       }
       if (id == '019') {

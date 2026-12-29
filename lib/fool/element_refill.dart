@@ -1,5 +1,16 @@
 part of 'element_deal.dart';
 
+class ShapeRefillRoll {
+  ShapeRefillRoll(PuzzleDefinition puzzle, int seed, int move)
+    : _random = math.Random(seed ^ (move * 0x9e3779b9) ^ 0x73915) {
+    square = puzzle.id.compareTo('011') >= 0 && _random.nextInt(20) == 0;
+    diamond = puzzle.allowsDiamonds && _random.nextInt(20) == 0;
+  }
+
+  final math.Random _random;
+  late final bool square, diamond;
+}
+
 extension _ElementRefillSupply on ElementDeal {
   void _prepareLesson(Set<int> incoming) {
     void supply(String cell, ElementTile tile) {
@@ -179,6 +190,112 @@ extension _ElementRefillSupply on ElementDeal {
       return ElementTile.values[(level.seed + x ~/ 4) % 4];
     }
     return suit;
+  }
+
+  void Function()? _shapeRefill(Set<int> incoming, ElementStroke stroke) {
+    if (!_randomSupply ||
+        legacyShapeRefill ||
+        puzzle.id.compareTo('011') < 0 ||
+        finished ||
+        moves < puzzle.compulsoryMoves ||
+        incoming.isEmpty ||
+        stroke.kind == ElementMove.renew ||
+        stroke.kind == ElementMove.transmute) {
+      return null;
+    }
+    final roll = ShapeRefillRoll(puzzle, refillSeed!, moves);
+    final square = roll.square, diamond = roll.diamond;
+    if (!square && !diamond) return null;
+    final runs = List.of(_columnRuns);
+    final uniform = _uniformMoves;
+    final wave = _waveTile;
+    final mixed = _mixedWave;
+    return () {
+      final slots = incoming
+          .where((i) => board[i].pip && !rooted.contains(i) && !heldByCover(i))
+          .toSet();
+      if (slots.isEmpty || finished) return;
+      final candidates = <({ElementOutline shape, ElementTile suit})>[];
+      for (final shape in outlines) {
+        final path = shape.path;
+        if (shape.diamond ? !diamond : !square) continue;
+        if (!shape.diamond &&
+            size.columnOf(path[1]) - size.columnOf(path[0]) !=
+                size.rowOf(path[2]) - size.rowOf(path[1])) {
+          continue;
+        }
+        if (!path.any(slots.contains) || _blocked(shape) || _matching(shape)) {
+          continue;
+        }
+        final fixed = {
+          for (final cell in path.take(4))
+            if (!slots.contains(cell) && board[cell] != ElementTile.wild)
+              board[cell],
+        };
+        if (fixed.length > 1 || fixed.isNotEmpty && !fixed.single.pip) continue;
+        for (final suit in fixed.isEmpty ? ElementTile.values.take(4) : fixed) {
+          candidates.add((shape: shape, suit: suit));
+        }
+      }
+      candidates.shuffle(roll._random);
+      bool apply(
+        ElementOutline shape,
+        ElementTile suit, [
+        ElementOutline? other,
+        ElementTile? second,
+      ]) {
+        final changes = <int, ElementTile>{};
+        for (final cell in shape.path.take(4)) {
+          if (slots.contains(cell)) changes[cell] = suit;
+        }
+        if (other != null) {
+          for (final cell in other.path.take(4)) {
+            if (!slots.contains(cell)) continue;
+            if (changes.containsKey(cell) && suit != second) return false;
+            changes[cell] = second!;
+          }
+        }
+        final columns = List.of(runs);
+        var first = wave, varied = mixed;
+        for (final cell in incoming) {
+          final tile = changes[cell] ?? board[cell].base;
+          final x = size.columnOf(cell);
+          final run = columns[x];
+          if (run.tile == tile && run.count >= 4) return false;
+          columns[x] = (
+            tile: tile,
+            count: run.tile == tile ? run.count + 1 : 1,
+          );
+          first ??= tile;
+          if (first != tile) varied = true;
+        }
+        if (!varied && uniform.tile == first && uniform.count >= 2) {
+          return false;
+        }
+        changes.forEach((cell, tile) => board[cell] = tile);
+        _columnRuns.setAll(0, columns);
+        _uniformMoves = (
+          tile: varied ? null : first,
+          count: varied
+              ? 0
+              : uniform.tile == first
+              ? uniform.count + 1
+              : 1,
+        );
+        return true;
+      }
+
+      if (square && diamond) {
+        for (final a in candidates.where((a) => a.shape.diamond)) {
+          for (final b in candidates.where((b) => !b.shape.diamond)) {
+            if (apply(a.shape, a.suit, b.shape, b.suit)) return;
+          }
+        }
+      }
+      for (final c in candidates) {
+        if (apply(c.shape, c.suit)) return;
+      }
+    };
   }
 
   void _reduceReadyShapes(

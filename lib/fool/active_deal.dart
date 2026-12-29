@@ -71,6 +71,7 @@ class ActiveDeal {
          legacyRotation: _boardVersion < 88,
          legacyIntervals: _boardVersion < 89,
          legacySupply: _boardVersion < 95,
+         legacyShapeRefill: _boardVersion < 100,
          legacyGilding: _boardVersion <= 90,
          connectedGilding: _boardVersion >= 98,
          fixedScrolls: _boardVersion <= 93,
@@ -530,7 +531,7 @@ class ActiveDeal {
       if (stone < sparkMoves || stone > _paidMoves(actions)) return null;
       final fire = fireMoves ?? _paidMoves(actions);
       if (fire < stone || fire > _paidMoves(actions)) return null;
-      if (version == 91 || version == 92 || version == 97) {
+      if (version == 91 || version == 92 || version == 97 || version == 99) {
         return null;
       }
       if (version >= 20 && stoneMoves == null) return null;
@@ -591,6 +592,7 @@ class ActiveDeal {
           version != 94 &&
           version != 95 &&
           version != 96 &&
+          version != 98 &&
           version != _currentBoardVersion &&
           !catalog.savedDealPuzzle(puzzle, version).elements.hasCompanion) {
         return null;

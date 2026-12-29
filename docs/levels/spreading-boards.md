@@ -1,5 +1,74 @@
 # Spreading boards and direct hits
 
+## Shape refills and opening cards · version 97
+
+On December 29, 2026 the owner reported that numbered cards crowded out Purification at the Drawbridge and requested a campaign calibration. The owner chose [independent shape rolls](../mechanics.md#independent-shape-rolls) during the review. Keep the diamond debut on 016.
+
+The version 96 catalog had a median of three authored numbered cards per opening. We reviewed all 260 boards and selected the 26 starting with at least eight numbered cards. This threshold identifies the upper tenth of openings in that catalog. It sets no future cap. The selected openings went from 294 numbered cards to 155. Each retained every distinct opening rank. We checked the placement against matching corners, compulsory strokes and the supply needed to finish the goals. On 019 the Fool still has to shuffle before the first shape. On 020 the gauge demonstration still sets off three waves.
+
+| Deal | Opening numbered cards | Standard moves | Other adjustments |
+|---|---:|---:|---|
+| 016 | 16 → 5 | 25 → 33 | suits |
+| 017 | 11 → 7 | 24 | salt interval 8 → 4 |
+| 019 | 11 → 5 | 36 | — |
+| 020 | 15 → 6 | 36 | — |
+| 023 | 8 → 5 | 31 → 35 | — |
+| 024 | 8 → 6 | 24 → 23 | — |
+| 027 | 13 → 5 | 36 | Scroll and Sulfur from G5 to F5, salt interval 8 → 5 / sulfur interval 13 → 10 |
+| 034 | 12 → 6 | 28 → 32 | — |
+| 040 | 10 → 5 | 36 | suits |
+| 042 | 8 → 5 | 24 | — |
+| 043 | 8 → 5 | 24 → 32 | — |
+| 045 | 17 → 5 | 24 → 34 | suits |
+| 052 | 18 → 7 | 34 → 36 | Salt 8 → 6 / Sulfur 8 → 6, salt interval 20 → 12 |
+| 056 | 12 → 6 | 36 | — |
+| 068 | 10 → 6 | 36 | — |
+| 070 | 8 → 6 | 35 → 36 | — |
+| 092 | 14 → 6 | 31 → 36 | suits |
+| 112 | 12 → 7 | 36 | suits |
+| 124 | 9 → 8 | 36 | — |
+| 141 | 15 → 9 | 24 | suits, Sulfur 6 → 5 |
+| 142 | 10 → 6 | 26 → 32 | suits |
+| 152 | 8 → 5 | 36 | — |
+| 157 | 8 → 6 | 17 → 20 | — |
+| 168 | 16 → 6 | 24 | suits |
+| 182 | 8 → 5 | 24 → 29 | — |
+| 252 | 9 → 7 | 29 | suits |
+
+### Shape checks
+
+In the previous Drawbridge opening none of 512 Standard first falls offered another diamond. Cutting the cards to five in the first trial yielded two qualifying falls. Changing the suit at A4 let gravity form the [practice diamond](00-the-fool.md#016--the-drawbridge) across all 512 draws. The test uses one full-range 32-bit draw per attempt from `Random(224)`. No production seed list or extra hint is involved.
+
+A separate control used an open 5 × 5 board of Wands, with a goal of 60 Wands and a first square at A1–B1–B2–A2. With refill seeds 0–99,999, the first free board had 4,990 successful square rolls and 4,992 successful diamond rolls. Both rolls succeeded 258 times. Each requested shape was playable. These counts isolate the rolls from the restrictions of individual layouts. The [regression](../../test/shape_availability_test.dart) also checks 010 and 011, a double success and unchanged results when neither roll succeeds.
+
+In the [average player simulation](../product-requirements.md#level-validation), each player attempted 001–016 in sequence with the ordinary pace and lesson history. With decision seeds 0–255 and 10000–10255, independent diamond use on 016 rose from 122 to 180 of 512 attempts. Six players immediately used the second diamond. Wins that included an independent diamond rose from 105 to 147. Total wins changed from 417 to 410. This comparison between versions 96 and 97 includes both the opening and the new shape rolls. It cannot separate their effects or measure human discovery.
+
+### Calibration with the shorter lessons
+
+With the shorter Mercury trace from version 96, 052 initially cleared in 282 of 512 attempts. Of 230 losses, 182 left Scrolls. In a paired comparison with the first 104 players, keeping the Two at C5 brought clears from 58 to 82. That card sits directly above the Mercury row. The final opening keeps it and leaves the second gesture at B6–C6. Both the Mercury target of three and the original Scroll locations remain intact.
+
+At 24 moves, 141 cleared in 214 of 512 reference attempts and only 182 of 512 fresh attempts at offset 600000. The fresh groups both missed low. Among the 330 losses in that sample, 243 left Scrolls and 210 left Sulfur. Comparing limits of 24 to 30 moves on the first 130 reference players gave 61 wins at 24 and 73 at 27. The trial at 27 exceeded the Hard ceiling of 24 and was discarded. Keeping 24 and asking for five Sulfur instead of six gave 71 wins on the same 130 players.
+
+### Final simulation on version 97
+
+Catalog SHA-256 `699fe7f24bdafa70a451d02e6ef5b0fd8c06ac096019dbe66d02164e6f0b22e1`. The [reference run](refills-97.csv) used `bin/test test/element_play_calibration_test.dart`. The [fresh run](refills-97-holdout.csv) used `dart test/blind_difficulty.dart --check --offset=700000`. Each used two groups of 256 average players starting at offsets 0 and 10000 or 700000 and 710000, for 266,240 first attempts across the two runs. The reports include uncertainty, star counts, remaining goals, independent moves, recovery and paired retries. These results describe simulated play on this branch before the connected Gilding changes.
+
+Both runs passed the [two-group check](../product-requirements.md#level-validation) on all 260 boards. Point estimates fell outside the target band on 32 reference boards and 45 fresh boards. Sixteen were outside on the same side both times. Review low results on 017, 148, 170, 220, 224 and 236 and high results on 047, 065, 071, 081, 086, 119, 150, 156, 177 and 225. In particular 220 cleared at 70.31% and 69.53%. Its pooled interval in each run was below the 75% floor. The two individual groups did not both clear the threshold for a confirmed miss in either run.
+
+| Deal | Reference clears | Fresh clears | Median independent moves on wins |
+|---|---:|---:|---:|
+| 016 | 80.08% | 79.10% | 22.0 / 23.0 |
+| 052 | 76.95% | 74.41% | 23.0 / 24.0 |
+| 141 | 49.41% | 40.23% | 19.0 / 19.0 |
+
+Review 141 again after integration. The fresh run was below its band even though the reference result was close to 50%. No production draw was selected or excluded.
+
+### Calibration trials before integrating the shorter lessons
+
+In a paired [average player simulation](../product-requirements.md#level-validation), each player attempted 001–016 in sequence with the ordinary pace and lesson history. With decision seeds 0–255 and 10000–10255, independent diamond use on 016 rose from 126 to 189 of 512 attempts. Six players immediately used the second diamond. Wins that included an independent diamond rose from 107 to 152. Total wins changed from 415 to 406. This comparison used version 95 lessons and includes both the opening and the new shape rolls. It cannot separate their effects or measure human discovery.
+
+The first full run had one confirmed miss. On 124 both groups cleared 170 of 256 attempts. All 172 losses left Scrolls. Moving the middle Scroll from D8 did less to improve clears in 130 trial attempts than keeping the Two on A7, which yielded 101 clears. The three Scrolls stay together at C8–E8. The revised sample also keeps a Two on D2 at 017, moves the rightmost lower Scroll on 027 one cell towards the centre, keeps a Five on G4 and adds one move on 070, and retains the Seven on F4 at 141. These adjustments use existing ranks.
+
 ## Stochastic campaign · version 95
 
 On December 28, 2026 the owner requested stochastic validation, an average-player onboarding check through 010 and a minimum grid of 5 × 5. The [protocol](../product-requirements.md#level-validation) applies each board’s authored difficulty from 011, including compulsory lessons. Earlier versions below used a separate tutorial band.

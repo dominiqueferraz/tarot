@@ -5,7 +5,8 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'magician_replays.dart';
+import 'element_replays.dart';
+import 'magician_replays.dart' show magicianReplays;
 
 void main() {
   final catalog = PuzzleCatalog.parse(
@@ -18,7 +19,7 @@ void main() {
     void Function(ElementDeal, ElementStroke) beforeMove,
   ) {
     final deal = ElementDeal(catalog.puzzles.singleWhere((p) => p.id == id));
-    for (final stroke in magicianReplays[id]![route]!.split(';')) {
+    for (final stroke in elementReplays[id]![route]!.split(';')) {
       final path = stroke.split(' ').map(deal.size.parseCell).toList();
       final action = deal.inspect(path)!;
       beforeMove(deal, action);
@@ -101,7 +102,7 @@ void main() {
 
   test('City Gate refills supply fresh elements throughout every route', () {
     final puzzle = catalog.puzzles.singleWhere((p) => p.id == '026');
-    for (final route in magicianReplays['026']!.values.toSet()) {
+    for (final route in elementReplays['026']!.values.toSet()) {
       final deal = ElementDeal(puzzle);
       void check(List<ElementTile> board, Map<int, int> falls) {
         for (final fall in falls.entries) {
@@ -192,7 +193,7 @@ void main() {
     for (final id in magicianReplays.keys) {
       final p = catalog.puzzles[int.parse(id) - 1];
       final deal = ElementDeal(p);
-      for (final step in magicianReplays[id]!['clear']!.split(';')) {
+      for (final step in elementReplays[id]!['clear']!.split(';')) {
         final before = deal.board.where(trumps.contains).toList();
         expect(
           deal.play(step.split(' ').map(p.size.parseCell).toList()),

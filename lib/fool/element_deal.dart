@@ -230,6 +230,7 @@ class ElementDeal {
     this.legacyRotation = false,
     this.legacyIntervals = false,
     this.legacySupply = false,
+    this.legacyShapeRefill = false,
     this.legacyGilding = false,
     this.connectedGilding = true,
     this.fixedScrolls = false,
@@ -313,6 +314,7 @@ class ElementDeal {
       legacyRotation,
       legacyIntervals,
       legacySupply,
+      legacyShapeRefill,
       legacyGilding;
   final bool connectedGilding;
   int _substantialRefills = 0;
@@ -2220,6 +2222,7 @@ class ElementDeal {
         }
       }
     }
+    void Function()? finishShapes;
     if (adaptRefill) {
       if (!finished &&
           !helpRefill &&
@@ -2243,6 +2246,7 @@ class ElementDeal {
         _balanceGoalStock(incoming);
       }
 
+      finishShapes = _shapeRefill(incoming, stroke);
       if (stroke.kind != ElementMove.renew) _limitRefills(incoming);
       if (!finished && beforeSquare != null) {
         _reduceFollowUpSquares(beforeSquare);
@@ -2312,6 +2316,7 @@ class ElementDeal {
       _extendVine();
       if (level.hasObstacleCounter) _countObstacles();
     }
+    finishShapes?.call();
     if (moves == legacySaltMoves) {
       for (var i = 0; i < board.length; i++) {
         if (board[i] == ElementTile.legacySemi) board[i] = ElementTile.semi;

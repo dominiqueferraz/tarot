@@ -2050,7 +2050,6 @@ Future<void> replayElementChapter(
         'directional',
       '239' when directionalOnly => 'clockwise',
       '012' || '018' || '024' || '143' => 'alternate',
-      '016' => 'fourRemaining',
       '249' => 'guidedA',
       '109' => 'goalOrder',
       '044' || '046' => 'lastMove',
@@ -2133,7 +2132,7 @@ Future<void> replayElementChapter(
     );
     expect(find.text(s.resultScore), findsNothing);
     expect(find.bySemanticsLabel(s.resultScore), findsOneWidget);
-    final expectedStars = puzzle.id == '016' ? 1 : deal.stars;
+    final expectedStars = deal.stars;
     expect(
       find.bySemanticsLabel(s.starRating(expectedStars)),
       findsOneWidget,

@@ -337,11 +337,11 @@ void main() {
   test('the Drawbridge counts its Purification lesson toward stars', () {
     final puzzle = catalog.puzzles.singleWhere((p) => p.id == '016');
     expect(puzzle.compulsoryMoves, 1);
-    expect(puzzle.limit, 25);
-    expect(ElementDeal.starsForClear(puzzle, 16), 3);
-    expect(ElementDeal.starsForClear(puzzle, 17), 2);
-    expect(ElementDeal.starsForClear(puzzle, 20), 2);
-    expect(ElementDeal.starsForClear(puzzle, 21), 1);
+    expect(puzzle.limit, 33);
+    expect(ElementDeal.starsForClear(puzzle, 22), 3);
+    expect(ElementDeal.starsForClear(puzzle, 23), 2);
+    expect(ElementDeal.starsForClear(puzzle, 26), 2);
+    expect(ElementDeal.starsForClear(puzzle, 27), 1);
   });
   test('each board has distinct star cutoffs in total moves', () {
     for (final puzzle in catalog.puzzles) {

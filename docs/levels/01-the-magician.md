@@ -1,8 +1,8 @@
 # I · The Magician · 025–050
 
-## Playable deals · version 95
+## Playable deals · version 100
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -15,7 +15,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 031 | Normal | 8 × 7 | 31 | 5 salt, 7 sulfur, 50 gilding | 0 |
 | 032 | Normal | 7 × 7 | 36 | 5 salt, 9 sulfur, 3 scroll | 0 |
 | 033 | Normal | 6 × 7 | 29 | kitten, 8 salt, 10 sulfur, 3 stone | 0 |
-| 034 | Normal | 8 × 6 | 28 | 5 salt, 3 sulfur, 10 cup, 3 scroll | 2 |
+| 034 | Normal | 8 × 6 | 32 | 5 salt, 3 sulfur, 10 cup, 3 scroll | 2 |
 | 035 | Hard | 7 × 8 | 21 | 16 wand, 8 sulfur, 3 scroll | 0 |
 | 036 | Normal | 7 × 6 | 24 | 11 salt, 13 sulfur, 3 stone | 1 |
 | 037 | Normal | 6 × 7 | 33 | 4 salt, 6 sulfur, 13 sword, 39 gilding | 0 |
@@ -24,9 +24,9 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 040 | Normal | 7 × 7 | 36 | kitten, 10 sword, 4 sulfur, 3 scroll | 0 |
 | 041 | Normal | 6 × 6 | 30 | 19 salt, 3 stone | 0 |
 | 042 | Hard | 6 × 7 | 24 | 12 sulfur, 20 coin, 3 scroll | 0 |
-| 043 | Normal | 7 × 7 | 24 | 6 salt, 11 sulfur, 3 scroll | 2 |
+| 043 | Normal | 7 × 7 | 32 | 6 salt, 11 sulfur, 3 scroll | 2 |
 | 044 | Normal | 6 × 7 | 24 | 16 sulfur, 3 stone | 0 |
-| 045 | Normal | 7 × 6 | 24 | 8 salt, 8 sulfur, 10 cup, 3 scroll | 1 |
+| 045 | Normal | 7 × 6 | 34 | 8 salt, 8 sulfur, 10 cup, 3 scroll | 1 |
 | 046 | Normal | 7 × 7 | 34 | 32 wand, 6 sulfur, 3 scroll | 0 |
 | 047 | Normal | 6 × 7 | 25 | kitten, 12 sulfur, 15 coin, 3 stone | 0 |
 | 048 | Normal | 8 × 8 | 34 | 7 salt, 9 sulfur, 3 scroll, 13 wand | 0 |

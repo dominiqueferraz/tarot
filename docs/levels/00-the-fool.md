@@ -1,8 +1,8 @@
 # The Fool · 001–024
 
-## Playable deals · version 96
+## Playable deals · version 100
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -21,15 +21,15 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 013 | Normal | 6 × 6 | 36 | 6 salt, 14 wand, 3 scroll | 0 |
 | 014 | Normal | 6 × 5 | 33 | 7 salt, 3 scroll | 0 |
 | 015 | Normal | 7 × 5 | 36 | 8 salt, 7 coin, 3 scroll | 0 |
-| 016 | Normal | 7 × 7 | 25 | 15 salt, 3 scroll | 1 |
+| 016 | Normal | 7 × 7 | 33 | 15 salt, 3 scroll | 1 |
 | 017 | Hard | 7 × 6 | 24 | puppy, 5 salt, 3 scroll | 0 |
 | 018 | Normal | 8 × 8 | 36 | 10 salt, 15 coin, 3 scroll | 0 |
 | 019 | Normal | 8 × 6 | 36 | 10 salt, 3 scroll | 1 |
 | 020 | Normal | 8 × 8 | 36 | 6 salt, 3 scroll, 9 wand | 0 |
 | 021 | Normal | 7 × 7 | 32 | 10 salt, 48 gilding | 0 |
 | 022 | Normal | 7 × 6 | 36 | puppy, 9 salt, 42 gilding | 0 |
-| 023 | Normal | 7 × 7 | 31 | 7 salt, 43 gilding | 0 |
-| 024 | Hard | 8 × 8 | 24 | 9 salt, 3 scroll | 0 |
+| 023 | Normal | 7 × 7 | 35 | 7 salt, 43 gilding | 0 |
+| 024 | Hard | 8 × 8 | 23 | 9 salt, 3 scroll | 0 |
 
 ### 005 · The Ferryman’s Fare
 
@@ -47,7 +47,7 @@ The Scroll lesson explains the deadline as soon as the first hit rolls the sheet
 
 ### 016 · The Drawbridge
 
-The opening Cups diamond purifies four grains. Eleven more Salt and three Scrolls remain on Standard. The 25 moves include the diamond. Check that the player can finish a half-open Scroll before it closes.
+The opening Cups diamond purifies four grains. Eleven more Salt and three Scrolls remain on Standard. The 33 moves include the diamond. Five numbered cards leave room for another diamond. The Wand from A4 falls to A5, completing B4–C5–B6–A5–B4. Players can use it immediately or choose another move. No refill placement or hint is required. Check that the player can finish a half-open Scroll before it closes.
 
 ### 019 · Lamp and Line
 

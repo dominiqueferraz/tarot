@@ -1,13 +1,13 @@
 # VIII · Justice · 181–200
 
-## Playable deals · version 95
+## Playable deals · version 100
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 181 | Hard | 8 × 8 | 24 | magpie, 5 salt, 16 coin, 3 ink | 0 |
-| 182 | Normal | 8 × 7 | 24 | 3 nugget, 13 sulfur, 13 cup, 3 shield, 3 shutter | 1 |
+| 182 | Normal | 8 × 7 | 29 | 3 nugget, 13 sulfur, 13 cup, 3 shield, 3 shutter | 1 |
 | 183 | Normal | 8 × 7 | 28 | 7 silver, 27 coin, 3 nugget, 3 shield | 0 |
 | 184 | Normal | 8 × 8 | 33 | 7 sulfur, 28 coin, 3 iron, 3 mercury, 17 cup | 0 |
 | 185 | Normal | 8 × 8 | 36 | 5 salt, 13 coin, 3 stone, 3 iron, 3 vine, 12 cup | 0 |

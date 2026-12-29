@@ -102,7 +102,7 @@ void main() {
         );
         expect(resumed?.elements.refillSeed, active.elements.refillSeed);
         expect(resumed?.elements.gilded, active.elements.gilded);
-        for (final version in [91, 92, 97]) {
+        for (final version in [91, 92, 97, 99]) {
           data[4] = version;
           expect(ActiveDeal.restore(encode(), catalog, index, null), isNull);
         }
