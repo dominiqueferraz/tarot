@@ -1,31 +1,31 @@
 # VII · The Chariot · 161–180
 
-## Playable deals · version 88
+## Playable deals · version 95
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-| Deal | Tier | Moves | Objectives | Reference opening |
-|---|---|---:|---|---|
-| 161 | Normal | 24 | foals, 10 sulfur, 16 sword, 1 shutter, 29 cup | `C2 C3 C4 D4 D5;B2 B3 A3` |
-| 162 | Normal | 36 | 3 lead, 5 salt, 6 sulfur, 10 cup, 1 ink | `D4;G4` |
-| 163 | Hard | 21 | 3 copperOre, 3 salt, 3 lead, 2 vine, 10 cup | `E8 E7 E6 E5;B2 B3 C3 D3` |
-| 164 | Normal | 24 | 4 ink, 10 sulfur, 17 cup | `D1 C1 C2 C3;D2 D3 D4 C4` |
-| 165 | Normal | 26 | 15 copperOre, 1 vine | `D4 D5 C5 C6;F5 E5 E4 E3 D3 D2` |
-| 166 | Normal | 36 | 5 copperOre, 4 salt, 9 sword, 1 shutter, 1 scroll | `G6;H2 H3 G3` |
-| 167 | Normal | 24 | 7 sulfur, 34 sword, 7 canal squares | `C1 F1 F6 C6 C1;E2 D2 D3` |
-| 168 | Hard | 17 | foals, 14 wand, 1 mercury, 17 sword, 1 scroll | `B3 A3 A4 B4;B4 C4` |
-| 169 | Normal | 29 | 7 sulfur, 26 wand, 2 iron, 1 shield, 17 cup | `A3 C3 C6 A6 A3;C4` |
-| 170 | Normal | 27 | 6 sulfur, 33 wand, 18 cup, 1 shield | `D4 G3;B5 B4 B3 C3 D3` |
-| 171 | Normal | 34 | 3 bell, 1 mercury, 42 coin | `G2 H2 H3 G3 F3;E2 F2 F3` |
-| 172 | Normal | 24 | 7 copperOre, 41 coin, 2 iron | `D1 E2 D3 C2 D1;F7` |
-| 173 | Hard | 17 | 3 lead, 1 ink, 34 cup | `C2 D2 D1;E2 G4 E6 C4 E2` |
-| 174 | Normal | 36 | foals, 3 sulfur, 18 cup, 1 stone, 5 vine, 12 sword | `E6 F6 F7 E7 E6;E4 D4 D3 D2` |
-| 175 | Normal | 30 | 3 lead, 7 salt, 4 sulfur, 1 scroll, 10 coin | `D4;F5` |
-| 176 | Normal | 24 | 3 lead, 10 sulfur, 10 silver, 1 shutter, 10 coin | `C5;C7` |
-| 177 | Normal | 24 | 7 sulfur, 28 coin, 21 cup, 1 shield | `E6 F6 F7 E7 E6;D4` |
-| 178 | Normal | 24 | foals, 3 lead, 10 sulfur, 9 cup, 1 shutter | `B4 C4 C5;F2 F3` |
-| 179 | Normal | 24 | 17 tin, 74 coin, 3 bell | `G1;D3 E4 D5 C4 D3` |
-| 180 | Normal | 36 | 6 copperOre, 7 sulfur, 2 iron, 1 ink, 18 coin | `F2 G3 F4 E3 F2;A5 A6 B6 B5` |
+| Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
+|---|---|---|---:|---|---:|
+| 161 | Normal | 8 × 8 | 28 | foals, 10 sulfur, 16 sword, 3 shutter, 29 cup | 0 |
+| 162 | Normal | 8 × 8 | 27 | 3 lead, 7 salt, 8 sulfur, 10 cup, 3 ink | 1 |
+| 163 | Hard | 8 × 8 | 24 | 3 copper ore, 3 salt, 3 lead, 3 vine, 10 cup | 0 |
+| 164 | Normal | 8 × 8 | 24 | 4 ink, 10 sulfur, 17 cup | 0 |
+| 165 | Normal | 8 × 8 | 27 | 15 copper ore, 3 vine | 0 |
+| 166 | Normal | 8 × 7 | 30 | 5 copper ore, 4 salt, 9 sword, 3 shutter, 3 scroll | 0 |
+| 167 | Normal | 8 × 7 | 24 | 7 sulfur, 34 sword, 7 canal | 0 |
+| 168 | Hard | 8 × 8 | 24 | foals, 5 wand, 3 mercury, 11 sword, 3 scroll | 0 |
+| 169 | Normal | 8 × 7 | 33 | 7 sulfur, 26 wand, 3 iron, 3 shield, 21 cup | 0 |
+| 170 | Normal | 8 × 7 | 27 | 6 sulfur, 33 wand, 18 cup, 3 shield | 0 |
+| 171 | Normal | 8 × 8 | 34 | 3 bell, 3 mercury, 43 coin | 0 |
+| 172 | Normal | 8 × 7 | 24 | 7 copper ore, 41 coin, 3 iron | 0 |
+| 173 | Hard | 8 × 8 | 17 | 3 lead, 3 ink, 25 cup | 0 |
+| 174 | Normal | 8 × 8 | 35 | foals, 3 sulfur, 18 cup, 3 stone, 5 vine, 12 sword | 0 |
+| 175 | Normal | 8 × 7 | 36 | 3 lead, 6 salt, 4 sulfur, 3 scroll, 9 coin | 0 |
+| 176 | Normal | 8 × 7 | 24 | 3 lead, 10 sulfur, 10 silver, 3 shutter, 10 coin | 0 |
+| 177 | Normal | 8 × 7 | 26 | 7 sulfur, 28 coin, 21 cup, 3 shield | 0 |
+| 178 | Normal | 8 × 7 | 27 | foals, 3 lead, 10 sulfur, 9 cup, 3 shutter | 0 |
+| 179 | Normal | 8 × 7 | 25 | 17 tin, 74 coin, 3 bell | 0 |
+| 180 | Normal | 8 × 8 | 33 | 13 copper ore, 7 sulfur, 3 iron, 3 ink, 18 coin | 0 |
 
 ## Earlier design and playtests
 

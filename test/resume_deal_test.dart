@@ -30,6 +30,47 @@ void main() {
     art = await Artwork.load();
   });
 
+  test(
+    'elastic goals count pairs on new boards and ends on older deals',
+    () async {
+      for (final number in [249, 250, 257, 260]) {
+        final index = number - 1;
+        final puzzle = catalog.puzzles[index];
+        final old = ElementDeal(catalog.savedDealPuzzle(puzzle, 90));
+        expect(old.level.goals[ElementTile.elastic], 2);
+        expect(old.play(old.elasticPaths.first), isTrue);
+        expect(old.progress[ElementTile.elastic], 2);
+        final ends = puzzle.elements.elasticEnds;
+        expect(ends, hasLength(6));
+        expect(puzzle.elements.goals[ElementTile.elastic], 3);
+        for (final start in ends) {
+          final d = ElementDeal(puzzle);
+          final routes = d.elasticPaths.where((path) => path.first == start);
+          expect(
+            routes.map((path) => path.last).toSet(),
+            ends.difference({start}),
+          );
+        }
+        String? saved;
+        Future<void> save(String? value) async => saved = value;
+        var active = ActiveDeal(puzzle, save, refillRandom: Random(number));
+        for (var count = 1; count <= 3; count++) {
+          final deal = active.elements;
+          final path = deal.elasticPaths.last;
+          expect(deal.play(path), isTrue);
+          active.move(path);
+          await active.pending;
+          active = ActiveDeal.restore(saved!, catalog, index, save)!;
+          expect(active.elements.board, deal.board);
+          expect(active.elements.progress[ElementTile.elastic], count);
+          expect(
+            active.elements.board.where((t) => t == ElementTile.elastic),
+            hasLength(6 - 2 * count),
+          );
+        }
+      }
+    },
+  );
   test('013 resumes a falling scroll and keeps earlier deals fixed', () async {
     final puzzle = catalog.puzzles[12];
     String? saved;
@@ -102,6 +143,7 @@ void main() {
     89,
     90,
     93,
+    94,
   ]) {
     test(
       'historical replay of version $version switches to the current board on restart',
@@ -263,7 +305,7 @@ void main() {
           );
           if (version >= 88) {
             expect(active.elements.level.saltStock, old.elements.saltStock);
-            expect(active.elements.level.refillSeeds, old.elements.refillSeeds);
+            expect(active.elements.level.saltEvery, old.elements.saltEvery);
           }
           expect(active.elements.facing, before.facing, reason: old.id);
           expect(
@@ -1295,8 +1337,8 @@ void main() {
     expect(active.elements.level.goals[ElementTile.two], 5);
     expect(active.elements.board[cell].rank, 3);
     active.restart();
-    expect(active.elements.level.goals[ElementTile.scroll], 1);
-    expect(active.elements.board[cell].rank, 2);
+    expect(active.elements.level.goals[ElementTile.scroll], 3);
+    expect(active.elements.board, ElementDeal(catalog.puzzles[16]).board);
   });
 
   test('version ten keeps its pace and Salt limit until retry', () async {
@@ -1384,8 +1426,68 @@ void main() {
     expect(active.elements.puzzle.limit, catalog.puzzles[12].limit);
   });
 
+  test('historical replay keeps version 90 guide supply until retry', () async {
+    final p = catalog.puzzles[15];
+    final path = p.elements.guide.single;
+    final before = ElementDeal(
+      catalog.savedDealPuzzle(p, 90),
+      refillSeed: 98,
+      legacySupply: true,
+      legacyGilding: true,
+      fixedScrolls: true,
+    );
+    expect(before.play(path), isTrue);
+    String? saved;
+    final old = ActiveDeal.restore(
+      jsonEncode([
+        15,
+        p.id,
+        [
+          [path, false, false],
+        ],
+        98,
+        90,
+        0,
+        0,
+        0,
+        0,
+        0,
+        'standard',
+        0,
+        0,
+        0,
+        false,
+      ]),
+      catalog,
+      15,
+      (s) async => saved = s,
+      refillRandom: Random(21),
+    )!;
+    expect(old.elements.board, before.board);
+    final next = before.options().first.path;
+    expect(before.play(next), isTrue);
+    expect(old.elements.play(next), isTrue);
+    old.move(next);
+    await old.pending;
+    expect(ActiveDeal.isCurrentCheckpoint(saved!), isFalse);
+    expect(
+      ActiveDeal.restore(saved!, catalog, 15, null)!.elements.board,
+      before.board,
+    );
+    old.restart();
+    expect(old.elements.legacySupply, isFalse);
+    expect(old.elements.play(path), isTrue);
+    expect(old.elements.board, isNot((ElementDeal(p)..play(path)).board));
+    old.move(path);
+    await old.pending;
+    expect(ActiveDeal.isCurrentCheckpoint(saved!), isTrue);
+    final reopened = ActiveDeal.restore(saved!, catalog, 15, null)!;
+    expect(reopened.elements.refillSeed, old.elements.refillSeed);
+    expect(reopened.elements.board, old.elements.board);
+  });
+
   test(
-    'fresh refill seeds differ only after the guide and survive resume',
+    'fresh refill seeds vary from the first fall and survive resume',
     () async {
       final puzzle = catalog.puzzles.first;
       final random = Random(14);
@@ -1402,7 +1504,9 @@ void main() {
         expect(first.elements.play(path), isTrue);
         expect(second.elements.play(path), isTrue);
         first.move(path);
-        expect(first.elements.board, second.elements.board);
+        if (first.elements.moves == 1) {
+          expect(first.elements.board, isNot(second.elements.board));
+        }
       }
 
       final normalMove = first.elements
@@ -1411,8 +1515,7 @@ void main() {
           .path;
       expect(first.elements.play(normalMove), isTrue);
       first.move(normalMove);
-      expect(second.elements.play(normalMove), isTrue);
-      expect(first.elements.board, isNot(second.elements.board));
+      expect(first.elements.moves, puzzle.compulsoryMoves + 1);
       await first.pending;
 
       final resumed = ActiveDeal.restore(

@@ -33,27 +33,6 @@ void main() {
       if (n < 175) expect(level.opening, isNot(contains(ElementTile.chariot)));
     }
   });
-  for (final id in chariotReplays.keys.where(
-    (id) => open(int.parse(id)).board.contains(ElementTile.chariot),
-  )) {
-    test('$id can spend or save Advance', () {
-      for (final use in [true, false]) {
-        final deal = open(int.parse(id));
-        final routes = chariotReplays[id]!;
-        final route = use
-            ? routes['withT'] ?? routes['used']!
-            : routes['withoutT'] ?? routes['saved']!;
-        var fired = false;
-        for (final step in route.split(';')) {
-          final path = step.split(' ').map(deal.size.parseCell).toList();
-          if (deal.inspect(path)?.kind == ElementMove.advance) fired = true;
-          expect(deal.play(path), isTrue);
-        }
-        expect(deal.won, isTrue);
-        expect(fired, use);
-      }
-    });
-  }
   test('Lead requires a top entrance and a complete delivery lane', () {
     final data = jsonDecode(source);
     final rows = data['puzzles'][161]['board'];

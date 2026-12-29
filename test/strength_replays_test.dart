@@ -1,61 +1,38 @@
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'strength_replays.dart';
+import 'blind_calibration.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final puzzles = PuzzleCatalog.parse(source).puzzles;
-  for (final entry in strengthReplays.entries) {
-    final puzzle = puzzles.singleWhere((p) => p.id == entry.key);
-    test('${entry.key} has independent clears and practises its mechanics', () {
-      final runs = entry.value;
-      expect({
-        runs['clear'],
-        runs['alternate'],
-        runs['recovery'],
-      }, hasLength(3));
-      final powers = <bool>{};
-      final builds = <int>{};
+  for (final puzzle in puzzles.where((p) => p.scene.isStrength)) {
+    test('${puzzle.id} resolves Zinc arcs and Elastic pairs on live draws', () {
       final level = puzzle.elements;
-      var guided = 0, arc = false, band = false;
-      for (final route in runs.entries) {
-        if (route.key == 'loss') continue;
-        final d = ElementDeal(puzzle);
-        var follows = true, whirlwind = false;
-        for (final step in route.value.split(';')) {
-          final path = step.split(' ').map(d.size.parseCell).toList();
-          if (d.moves < level.guide.length) {
-            follows &= listEquals(level.guide[d.moves], path);
-          }
+      var arc = false, band = false;
+      for (var seed = 0; seed < 12; seed++) {
+        final d = ElementDeal(puzzle, refillSeed: seed);
+        for (final path in sampleMoves(puzzle, seed)) {
           final action = d.inspect(path)!;
-          if (action.kind == ElementMove.make ||
-              action.kind == ElementMove.crackFire) {
-            builds.add(path.length - 1);
-          }
+          final released = action.kind == ElementMove.elastic;
           arc |= action.resolutions.any((w) => w.zincArcs.isNotEmpty);
-          band |= action.kind == ElementMove.elastic;
-          whirlwind |= action.kind == ElementMove.whirlwind;
-          expect(d.play(path), isTrue, reason: step);
+          band |= released;
+          final pairs = d.progress[ElementTile.elastic] ?? 0;
+          expect(d.play(path), isTrue);
+          expect(
+            d.progress[ElementTile.elastic] ?? 0,
+            pairs + (released ? 1 : 0),
+          );
         }
-        expect(d.won, isTrue, reason: route.key);
-        if (follows) guided++;
-        powers.add(whirlwind);
+        expect(d.finished, isTrue);
+        if ((!level.hasZinc || arc) && (!level.hasElastic || band)) break;
       }
-      if (level.guide.isNotEmpty) expect(guided, greaterThanOrEqualTo(2));
-      if (level.hasZinc) expect(arc, isTrue);
-      if (level.hasElastic) expect(band, isTrue);
-      if (level.opening.contains(ElementTile.strength)) {
-        expect(powers, containsAll([true, false]));
-      }
-      for (final goal in level.goals.keys.where((t) => t.numbered)) {
-        expect(builds, contains(goal.rank));
-      }
+      expect(arc, level.hasZinc);
+      expect(band, level.hasElastic);
     });
   }
 

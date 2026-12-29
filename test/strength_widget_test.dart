@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/campaign/cascade_audio.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/help_progress.dart';
@@ -86,8 +87,8 @@ void main() {
       for (final (level, hint, key, cue) in [
         (241, s.lionHint, 'puppy-B4', BoardSound.lionRoar),
         (242, s.zincHint, 'zinc-arcs', BoardSound.zincArc),
-        (246, s.elasticHint, 'elastic-route', BoardSound.elastic),
-        (251, s.whirlwindHint, 'whirlwind', BoardSound.whirlwind),
+        (249, s.elasticHint, 'elastic-route', BoardSound.elastic),
+        (255, s.whirlwindHint, 'whirlwind', BoardSound.whirlwind),
       ]) {
         final game = await open(
           tester,
@@ -119,8 +120,8 @@ void main() {
         }
         await tester.pump();
         expect(game.sounds, isEmpty);
-        if (level == 246) expect(find.byKey(Key(key)), findsOneWidget);
-        if (level == 251) {
+        if (level == 249) expect(find.byKey(Key(key)), findsOneWidget);
+        if (level == 255) {
           final firstHits = tester.widgetList<Semantics>(
             find.byWidgetPredicate(
               (widget) =>
@@ -171,10 +172,14 @@ void main() {
         if (level == 242) {
           expect(deal.progress[ElementTile.zinc], greaterThanOrEqualTo(2));
         }
-        if (level == 246) {
-          expect(deal.board, isNot(contains(ElementTile.elastic)));
+        if (level == 249) {
+          expect(
+            deal.board.where((t) => t == ElementTile.elastic),
+            hasLength(4),
+          );
+          expect(deal.progress[ElementTile.elastic], 1);
         }
-        if (level == 251) {
+        if (level == 255) {
           expect(deal.board, isNot(contains(ElementTile.strength)));
         }
       }
@@ -257,8 +262,8 @@ void main() {
     });
   }
 
-  testWidgets('a band only snaps on release at its partner', (tester) async {
-    final game = await open(tester, 246);
+  testWidgets('a band only snaps on release at another end', (tester) async {
+    final game = await open(tester, 249);
     final deal = game.active.elements;
     final route = deal.lesson!;
     final drag = await tester.startGesture(game.center(route.first));
@@ -277,9 +282,21 @@ void main() {
     await reverse.up();
     await tester.pumpAndSettle();
     expect(deal.moves, 1);
+    expect(deal.progress[ElementTile.elastic], 1);
+    for (var pairs = 2; pairs <= 3; pairs++) {
+      final path = deal.elasticPaths.first;
+      final gesture = await tester.startGesture(game.center(path.first));
+      for (final cell in path.skip(1)) {
+        await gesture.moveTo(game.center(cell));
+      }
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(deal.progress[ElementTile.elastic], pairs);
+    }
+    expect(deal.hasElastic, isFalse);
     expect(
       game.sounds.where((sound) => sound == BoardSound.elastic),
-      hasLength(1),
+      hasLength(3),
     );
   });
 

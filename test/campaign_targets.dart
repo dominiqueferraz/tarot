@@ -18,7 +18,6 @@ const calibrationSeeds = [0, 10000];
 
 enum CampaignTarget {
   onboarding(.99, .75, 1),
-  tutorial(.99, .99, 1),
   normal(.80, .75, .85),
   hard(.50, .45, .55),
   extraHard(.25, .20, .30);
@@ -44,9 +43,6 @@ enum CampaignTarget {
   static CampaignTarget forPuzzle(PuzzleDefinition puzzle) {
     final number = int.parse(puzzle.id);
     if (number <= 10) return onboarding;
-    if (number == 11 || puzzle.compulsoryMoves > 0) {
-      return tutorial;
-    }
     return switch (puzzle.difficulty) {
       PuzzleDifficulty.normal => normal,
       PuzzleDifficulty.hard => hard,

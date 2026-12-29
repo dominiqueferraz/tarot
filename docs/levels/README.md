@@ -6,9 +6,7 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 
 ## Companion playtests
 
-The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The chapter notes give the paid moves for at least three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use selected reference clears to verify a winning alternative on every free turn. They count the final return or reunion when comparing goal order. Each board has a winning replay with an escape. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The original 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
-
-The chapter replay tables record companion routes, limits and first-attempt results for their respective versions. The [companion checks](../../test/companion_test.dart) replay the journeys with the live objectives.
+The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The [companion checks](../../test/companion_test.dart) exercise escorts, escape and restore on live draws. Older chapter tables describe their own versions. Use [stochastic validation](../product-requirements.md#level-validation) and the [version 95 report](spreading-boards.md#stochastic-campaign--version-95) for current balance. Stored gestures are interaction fixtures only.
 
 ### Earlier companion checks
 
@@ -95,7 +93,7 @@ The [moth journeys](09-the-hermit.md#replay-checks), [squirrel journeys](10-whee
 |---|---|
 | Board, supply, goals, moves, guide | [Element campaign](../../assets/puzzles/elements.json) |
 | Titles, goals, hints | [Locale files](../../lib/l10n/) |
-| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [Lovers replays](../../test/lovers_replays.dart), [Chariot replays](../../test/chariot_replays.dart), [Justice replays](../../test/justice_replays.dart), [Hermit replays](../../test/hermit_replays.dart), [Wheel replays](../../test/wheel_replays.dart), [Strength replays](../../test/strength_replays.dart) |
+| Historical routes and interaction fixtures | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [Lovers replays](../../test/lovers_replays.dart), [Chariot replays](../../test/chariot_replays.dart), [Justice replays](../../test/justice_replays.dart), [Hermit replays](../../test/hermit_replays.dart), [Wheel replays](../../test/wheel_replays.dart), [Strength replays](../../test/strength_replays.dart) |
 | What the level is for | The chapter file here |
 | Rules | [Mechanics](../mechanics.md) and [trumps](../trumps.md) |
 
@@ -222,7 +220,7 @@ Run `dart test/goal_supply.dart` to write `build/goal-supply.csv`. The audit fol
 
 ### Direct hits and spreading boards · 001–260
 
-The [provisional results by deal](spreading-boards.md) supersede earlier chapter tables. Review the [open campaign checks](campaign-checklist.md) before accepting difficulty tags.
+See the [version 95 calibration](spreading-boards.md#stochastic-campaign--version-95) and [all 260 results](refills-95.csv). The earlier tables describe different draws. Review the [open campaign checks](campaign-checklist.md) before accepting difficulty tags.
 
 ### Earlier Strength calibration · 001–260
 
@@ -1354,7 +1352,7 @@ The Scenic touch replays cleared 001–120 on the background iPhone 18 Pro simul
 
 In the earlier 001–140 study, all 868 free decisions had a different scoring or setup stroke that still led to a win. Every level also had two independent scoring strokes that could trade places. Where two or more goals remained after teaching, the checks found two that could finish in either order. On 140, tapping F6 and then C2 led to a clear in 12 paid moves. Reversing those taps led to a clear in 17.
 
-The checker now iterates over the full element catalog. See the [Lovers order pairs](06-the-lovers.md) for 141–160 and the [Chariot pairs](07-the-chariot.md#replay-evidence) for 161–180. Run `bin/test test/element_move_orders_test.dart` to generate `build/element-move-orders.md`. It records complete replays for both stroke orders and both goal orders, with paid move counts for the stroke swaps. [Level validation](../product-requirements.md#level-validation)
+These comparisons are historical. The [campaign audit](../../test/element_play_calibration_test.dart) now records free decisions, clears and recovery across live draws. The [observer tests](../../test/element_move_orders_test.dart) check that measurement leaves choices and campaign history unchanged.
 
 ## Entry
 

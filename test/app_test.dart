@@ -159,6 +159,17 @@ Future<void> openPhase(
   await tester.pumpAndSettle();
 }
 
+class _ClosingAward extends Fake implements math.Random {
+  bool pending = false;
+
+  @override
+  int nextInt(int max) {
+    if (!pending) return max - 1;
+    pending = false;
+    return 0;
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Artwork artwork;
@@ -331,8 +342,9 @@ void main() {
           );
         }
         List<String>? saved;
+        final roll = _ClosingAward();
         final reserve = ArcanaReserve(
-          random: math.Random(0),
+          random: roll,
           save: (balance) async {
             saved = balance;
           },
@@ -347,7 +359,9 @@ void main() {
           ),
         );
         await openPhase(tester, '020', strings: words);
-        for (final trace in elementReplays['020']!['clear']!.split(';')) {
+        final traces = elementReplays['020']!['clear']!.split(';');
+        for (final (i, trace) in traces.indexed) {
+          roll.pending = i == traces.length - 1;
           await dragStroke(tester, trace, size: catalog.puzzles[19].size);
         }
         final reward = find.byKey(const Key('fragment-reward-box'));

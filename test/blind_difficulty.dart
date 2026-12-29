@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
@@ -6,12 +7,31 @@ import 'blind_calibration.dart';
 import 'blind_player.dart';
 import 'campaign_targets.dart';
 
+Object median(List<int> values) {
+  if (values.isEmpty) return '';
+  values.sort();
+  final last = values.length - 1;
+  return (values[last ~/ 2] + values[(last + 1) ~/ 2]) / 2;
+}
+
 Future<void> main(List<String> args) async {
-  if (args.any((arg) => arg != '--check' && arg != '--choices')) {
-    throw ArgumentError('Expected [--check] [--choices]');
+  final offsets = args.where((a) => a.startsWith('--offset='));
+  final offset = offsets.isEmpty ? 0 : int.parse(offsets.single.substring(9));
+  if (offset < 0 ||
+      args.any(
+        (arg) =>
+            arg != '--check' &&
+            arg != '--choices' &&
+            !arg.startsWith('--offset='),
+      )) {
+    throw ArgumentError('Expected [--check] [--choices] [--offset=N]');
   }
   final choices = args.contains('--choices');
-  final reports = await runReports(choices ? profileAttempts : 0, audit: true);
+  final reports = await runReports(
+    choices ? profileAttempts : 0,
+    audit: true,
+    offsetSeed: offset,
+  );
   if (choices) {
     final file = File('build/element-choices.csv');
     file.parent.createSync(recursive: true);
@@ -46,15 +66,15 @@ Future<void> main(List<String> args) async {
   }
   final misses = <String>[];
   stdout.writeln(
-    'level,group,authored_tier,compulsory_moves,move_limit,target_pct,lower_pct,upper_pct,first_wins,holdout_wins,attempts,clear_pct,status,confirmed,median_win_moves,three_star_wins,unfinished_on_losses,two_star_wins,quick_wins',
+    'level,group,authored_tier,compulsory_moves,move_limit,target_pct,lower_pct,upper_pct,first_wins,holdout_wins,attempts,clear_pct,status,confirmed,median_win_moves,three_star_wins,unfinished_on_losses,two_star_wins,quick_wins,median_free_moves,free_wins_le4,p05_independent_moves,median_independent_moves,independent_wins_le4,passed_score,progress_resumed,median_turns_to_progress,recovered_wins,winning_openings,top_opening_wins,lower95_pct,upper95_pct,seed_offset,retries,retry_wins,control_wins,repeat_scroll_losses,min_win_moves,min_free_moves,min_independent_moves,cleared_within_two',
   );
   for (final (i, puzzle) in puzzles.indexed) {
     final target = CampaignTarget.forPuzzle(puzzle);
     final sample = first[i];
     final a = sample.turns.length, b = second[i].turns.length;
     sample.merge(second[i]);
-    sample.turns.sort();
-    final last = sample.turns.length - 1;
+    final independent = sample.independentTurns..sort();
+    final interval = clearInterval(a + b, auditAttempts);
     final goals = sample.unfinished.entries.toList()
       ..sort(
         (x, y) => x.value == y.value
@@ -79,10 +99,7 @@ Future<void> main(List<String> args) async {
         (100 * rate).toStringAsFixed(2),
         target.status(rate),
         confirmed,
-        if (sample.turns.isEmpty)
-          ''
-        else
-          (sample.turns[last ~/ 2] + sample.turns[(last + 1) ~/ 2]) / 2,
+        median(sample.turns),
         sample.threeStars,
         [
           if (sample.away > 0) 'animal=${sample.away}',
@@ -90,6 +107,31 @@ Future<void> main(List<String> args) async {
         ].join(' '),
         sample.twoStars,
         sample.turns.where((n) => n <= 4).length,
+        median(sample.freeTurns),
+        sample.freeTurns.where((n) => n <= 4).length,
+        if (independent.isEmpty)
+          ''
+        else
+          independent[(independent.length - 1) ~/ 20],
+        median(independent),
+        independent.where((n) => n <= 4).length,
+        sample.passed,
+        sample.progressDelays.length,
+        median(sample.progressDelays),
+        sample.recovered,
+        sample.openings.length,
+        sample.openings.values.fold<int>(0, max),
+        (100 * interval.$1).toStringAsFixed(2),
+        (100 * interval.$2).toStringAsFixed(2),
+        offset,
+        sample.retries,
+        sample.retryWins,
+        sample.controlWins,
+        sample.repeatScrollLosses,
+        sample.turns.firstOrNull ?? '',
+        sample.freeTurns.firstOrNull ?? '',
+        independent.firstOrNull ?? '',
+        a + b + sample.retryWins,
       ].join(','),
     );
   }

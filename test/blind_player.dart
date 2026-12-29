@@ -263,6 +263,7 @@ final class BlindPlayer {
   Random _attentionDraw;
   Random _random;
   double _rust = 0;
+  Set<Tile> _unfinished = const {};
   int _practisedDeals = 0;
   bool _madeProgress = false;
   late _Skill _skill = _Skill.learned(_practisedDeals, persona);
@@ -286,11 +287,13 @@ final class BlindPlayer {
     int? interest,
     double rust = 0,
     bool retry = false,
+    Iterable<Tile> unfinished = const [],
   }) {
     if (!(rust >= 0 && rust <= 1)) {
       throw RangeError('Rust must be between zero and one');
     }
     _rust = rust;
+    _unfinished = retry ? unfinished.toSet() : const {};
     if (!retry) {
       if (_madeProgress) _practisedDeals++;
       _madeProgress = false;
@@ -392,13 +395,18 @@ final class BlindPlayer {
   }
 
   Iterable<List<int>> _bands(View view, int start) sync* {
+    for (final (end, tile) in view.board.indexed) {
+      if (tile == Tile.elastic && end != start) {
+        yield* _bandRoutes(view, start, end);
+      }
+    }
+  }
+
+  Iterable<List<int>> _bandRoutes(View view, int start, int end) sync* {
     final grid = view.size;
-    final first = view.board.indexOf(Tile.elastic);
-    final end = first == start ? view.board.lastIndexOf(Tile.elastic) : first;
-    if (start == end) return;
 
     List<int>? connect(List<int> prefix, int target) {
-      final seen = {...prefix, if (target != end) end};
+      final seen = {...prefix};
       final queue = [prefix];
       for (var i = 0; i < queue.length; i++) {
         final path = queue[i];
@@ -407,6 +415,7 @@ final class BlindPlayer {
               grid.stains.contains(to) ||
               grid.vines.contains(to) ||
               view.board[to] == Tile.water ||
+              view.board[to] == Tile.elastic && to != target ||
               !seen.add(to)) {
             continue;
           }
@@ -422,7 +431,8 @@ final class BlindPlayer {
     yield direct;
     final routes = [direct.toSet()];
     for (final (i, tile) in view.board.indexed) {
-      if (direct.contains(i) ||
+      if (tile == Tile.elastic ||
+          direct.contains(i) ||
           !(tile.numbered || view.goals.containsKey(tile.goalKey))) {
         continue;
       }
@@ -584,6 +594,13 @@ final class BlindPlayer {
       size.rows,
     ), () => _Grid(size));
     final goals = view.goals.keys.toList()..shuffle(_random);
+    if (_unfinished.isNotEmpty) {
+      goals.sort(
+        (a, b) =>
+            (_unfinished.contains(b) ? 1 : 0) -
+            (_unfinished.contains(a) ? 1 : 0),
+      );
+    }
     final planning = p.planning * (1 - .8 * _rust);
     final focus = goals
         .take(
@@ -652,10 +669,24 @@ final class BlindPlayer {
           board[path.last].blankCard ||
           path.length == 1 ||
           path.length > 5 && !shape;
+      final revisit =
+          _unfinished.isNotEmpty &&
+          !lapse &&
+          hits.any(
+            (i) =>
+                _unfinished.contains(board[i].goalKey) ||
+                _unfinished.contains(Tile.scroll) && size.scrolls.contains(i) ||
+                _unfinished.contains(Tile.shutter) &&
+                    size.shutters.contains(i) ||
+                _unfinished.contains(Tile.flower) && size.flowers.contains(i) ||
+                _unfinished.contains(Tile.vine) && size.vines.contains(i) ||
+                _unfinished.contains(Tile.ink) && size.stains.contains(i),
+          );
       final noticed =
           (!diamond || seeDiamond) &&
           _random.nextDouble() <
-              attention * (1 - _rust * (advanced ? .70 : .20));
+              (revisit ? 1 - pow(1 - attention, 2) : attention) *
+                  (1 - _rust * (advanced ? .70 : .20));
       final slot = noticed
           ? (++seen <= limit ? seen - 1 : _random.nextInt(seen))
           : 0;
@@ -918,7 +949,7 @@ final class BlindPlayer {
         consider([i], blastEstimate(view, i, i, estimate: true));
       } else if (t == Tile.elastic) {
         for (final path in _bands(view, i)) {
-          consider(path, path, challenge: 1);
+          consider(path, path.skip(1), challenge: 1);
         }
       } else if (t == Tile.strength) {
         consider(

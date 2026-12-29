@@ -1,0 +1,37 @@
+profile,tier,attempt,losses,one,two,three,clear_pct,band
+beginner,onboarding,1,10,89,108,113,96.88,in range
+beginner,onboarding,2,1,4,3,2,90.00,retry
+beginner,normal,1,129,162,110,175,77.60,in range
+beginner,normal,2,23,39,31,36,82.17,retry
+beginner,hard,1,27,14,15,8,57.81,high
+beginner,hard,2,8,10,3,6,70.37,retry
+casual,onboarding,1,10,89,108,113,96.88,in range
+casual,onboarding,2,1,4,3,2,90.00,retry
+casual,normal,1,1631,2653,1209,1387,76.29,in range
+casual,normal,2,335,590,332,374,79.46,retry
+casual,hard,1,440,296,86,74,50.89,in range
+casual,hard,2,217,130,48,45,50.68,retry
+casual,extraHard,1,171,43,9,1,23.66,in range
+casual,extraHard,2,130,28,8,5,23.98,retry
+average,onboarding,1,10,89,108,113,96.88,in range
+average,onboarding,2,1,4,3,2,90.00,retry
+average,normal,1,1367,2534,1358,1621,80.13,in range
+average,normal,2,233,494,273,367,82.96,retry
+average,hard,1,445,285,97,69,50.33,in range
+average,hard,2,227,138,43,37,48.99,retry
+average,extraHard,1,177,39,5,3,20.98,in range
+average,extraHard,2,137,28,8,4,22.60,retry
+experienced,onboarding,1,0,32,95,193,100.00,in range
+experienced,normal,1,862,2398,1437,2183,87.47,high
+experienced,normal,2,40,284,223,315,95.36,retry
+experienced,hard,1,293,380,118,105,67.30,high
+experienced,hard,2,96,98,59,40,67.24,retry
+experienced,extraHard,1,137,52,21,14,38.84,high
+experienced,extraHard,2,55,52,19,11,59.85,retry
+expert,onboarding,1,0,32,62,226,100.00,in range
+expert,normal,1,303,1729,1477,3371,95.60,high
+expert,normal,2,10,62,80,151,96.70,retry
+expert,hard,1,142,364,178,212,84.15,high
+expert,hard,2,37,37,31,37,73.94,retry
+expert,extraHard,1,65,81,25,53,70.98,high
+expert,extraHard,2,13,28,14,10,80.00,retry

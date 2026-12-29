@@ -175,6 +175,45 @@ void main() {
     expect(deal.elasticPaths, isNotEmpty);
   });
 
+  test('any two live ends score one pair and leave the others fixed', () {
+    const ends = {
+      'B2': ':',
+      'D2': ':',
+      'F2': ':',
+      'B5': ':',
+      'D5': ':',
+      'F5': ':',
+    };
+    final deal = _deal(ends, goals: {':': 3});
+    expect(() => _deal(ends, goals: {':': 4}), throwsFormatException);
+    expect(deal.canExtendElastic(_path('B2 C2 D2 E2 F2')), isFalse);
+    final pairs = {
+      for (final route in deal.elasticPaths) (route.first, route.last),
+    };
+    expect(pairs, hasLength(30));
+    final live = ends.keys.map(_i).toSet();
+    for (final (i, text) in [
+      'D2 D3 D4 D5',
+      'F2 E2 D2 C2 B2',
+      'B5 C5 D5 E5 F5',
+    ].indexed) {
+      final path = _path(text);
+      final move = deal.inspect(path)!;
+      final gain = deal.gains(move);
+      final before = deal.outstanding;
+      expect(deal.play(path), isTrue);
+      expect(before - deal.outstanding, gain);
+      live.removeAll([path.first, path.last]);
+      expect(deal.progress[ElementTile.elastic], i + 1);
+      expect(deal.hasElastic, live.isNotEmpty);
+      expect({
+        for (final (cell, tile) in deal.board.indexed)
+          if (tile == ElementTile.elastic) cell,
+      }, live);
+      expect(deal.canExtendElastic(path), isFalse);
+    }
+  });
+
   test('elastic follows exactly the traced detour, from either end', () {
     final detour = _path('B2 B3 B4 C4 D4 E4 F4 F3 F2');
     for (final path in [detour, detour.reversed.toList()]) {

@@ -5,6 +5,7 @@ import 'package:tarot_squared/fool/shape_feedback.dart';
 import 'package:tarot_squared/fool/stroke.dart';
 
 import 'dart:convert';
+import 'dart:math' show Random;
 import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
@@ -43,7 +44,7 @@ void main() {
     ('es', 'cancel'),
     ('en', 'shuffle'),
   ]) {
-    testWidgets('019 offers a free Fool on arrival ($choice)', (
+    testWidgets('019 offers the second Fool on arrival seven ($choice)', (
       tester,
     ) async {
       final s = lookupAppLocalizations(Locale(language));
@@ -53,6 +54,7 @@ void main() {
           artwork: art,
           initialLanguage: language,
           unlockedPuzzle: '019',
+          refillRandom: Random(73),
         ),
       );
       await openPhase(tester, '019', strings: s);
@@ -68,8 +70,7 @@ void main() {
       expect(deal.moves, 0);
       await play(deal.lesson!);
       expect(deal.level.suggestions, deal.level.guide);
-      final hint = find.text(s.practiceFoolHint);
-      expect(hint, findsNothing);
+      expect(deal.suggestedStroke, isNull);
       List<int> pipPair() => deal
           .options()
           .firstWhere(
@@ -79,6 +80,8 @@ void main() {
                 deal.board[move.path.first].pip,
           )
           .path;
+      final hint = find.text(s.practiceFoolHint);
+      expect(hint, findsNothing);
       if (choice == 'trace') {
         while (deal.arrivals < deal.level.foolArrival) {
           expect(hint, findsNothing);
@@ -87,7 +90,8 @@ void main() {
           expect(deal.arrivals, greaterThan(before));
         }
       } else {
-        await dragStroke(tester, 'D1 E2 D3 C2 D1', size: size);
+        await play(deal.practiceDiamond!.path);
+        expect(deal.arrivals, deal.level.foolArrival);
       }
       expect(hint, findsOneWidget);
       final arrivalMove = deal.moves;
@@ -122,6 +126,111 @@ void main() {
       expect(deal.moves, arrivalMove + (choice == 'shuffle' ? 1 : 2));
       expect(deal.board, isNot(contains(ElementTile.fool)));
       expect(hint, findsNothing);
+    });
+  }
+  for (final (id, language, follow) in [
+    ('016', 'en', true),
+    ('011', 'en', true),
+    ('011', 'pt', false),
+    ('011', 'es', true),
+    ('019', 'en', true),
+    ('019', 'pt', false),
+    ('019', 'es', true),
+  ]) {
+    testWidgets('live refill on $id in $language with follow=$follow', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(1170, 2532);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      if (!follow) {
+        tester.platformDispatcher.accessibilityFeaturesTestValue =
+            const FakeAccessibilityFeatures(disableAnimations: true);
+        addTearDown(
+          tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+        );
+      }
+      final words = lookupAppLocalizations(Locale(language));
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          catalog: catalog,
+          artwork: art,
+          initialLanguage: language,
+          initialCardEdition: CardEdition.engraved,
+          unlockedPuzzle: id,
+          refillRandom: Random(73),
+        ),
+      );
+      await openPhase(tester, id, strings: words);
+      if (id == '019') await continueFromFool(tester);
+      final page = tester.widget<ElementPage>(find.byType(ElementPage));
+      final deal = page.active!.elements;
+      expect(deal.refillSeed, isNotNull);
+      final rect = tester.getRect(find.byKey(const Key('element-board')));
+      final pitch = rect.width / deal.size.columns;
+      Offset center(int i) =>
+          rect.topLeft +
+          Offset(deal.size.columnOf(i) + .5, deal.size.rowOf(i) + .5) * pitch;
+      Future<void> play(List<int> path) async {
+        final before = deal.moves;
+        final gesture = await tester.startGesture(center(path.first));
+        for (final cell in path.skip(1)) {
+          await gesture.moveTo(center(cell));
+          await tester.pump();
+        }
+        await gesture.up();
+        await tester.pumpAndSettle();
+        expect(deal.moves, before + 1);
+      }
+
+      for (final path in deal.level.guide) {
+        await play(path);
+      }
+      expect(deal.lesson, isNull);
+      expect(deal.combinations, 0);
+      if (id == '016') {
+        expect(deal.suggestedStroke, isNull);
+        return;
+      }
+      if (id == '019') {
+        expect(deal.suggestedStroke, isNull);
+        expect(find.text(words.practiceFoolHint), findsNothing);
+        final diamond = deal.practiceDiamond!;
+        if (follow) {
+          await play(diamond.path);
+          expect(find.text(words.practiceFoolHint), findsOneWidget);
+        } else {
+          await play(
+            deal
+                .options()
+                .firstWhere(
+                  (move) =>
+                      move.kind == ElementMove.trace && move.path.length == 2,
+                )
+                .path,
+          );
+          expect(find.text(words.practiceFoolHint), findsNothing);
+        }
+        expect(deal.finished, isFalse);
+        return;
+      }
+      final hint = deal.suggestedStroke!;
+      expect(find.text(words.elementStopHint), findsOneWidget);
+      expect(hint.path, isNot(deal.level.suggestions[deal.moves]));
+      if (follow) {
+        await play(hint.path);
+        expect(find.text(words.elementSaltEncloseHint), findsOneWidget);
+        await play(deal.suggestedStroke!.path);
+      } else {
+        final other = deal.options().firstWhere(
+          (move) =>
+              move.kind == ElementMove.trace &&
+              !listEquals(move.path, hint.path),
+        );
+        await play(other.path);
+        expect(find.text(words.elementSaltEncloseHint), findsNothing);
+      }
+      expect(deal.finished, isFalse);
     });
   }
   for (final language in ['en', 'pt', 'es']) {
@@ -1112,22 +1221,15 @@ void main() {
       final start = moves();
       await trace('B4 C4 D4');
       expect(moves(), start);
-      for (final step in [
-        'G4',
-        'D4 D3 D2',
-        'B3 D3 D6 B6 B3',
-        'B5 B6 C6',
-        'B3 B4 A4',
-        'B7 B6',
-        'C1 E1 E2 C2 C1',
-        'G4 H4',
-        'D5',
-      ]) {
-        await trace(step);
+      final deal = tester
+          .widget<ElementPage>(find.byType(ElementPage))
+          .active!
+          .elements;
+      for (final corner in ['B2', 'G2', 'B5', 'G5']) {
+        deal.board[size.parseCell(corner)] = ElementTile.cup;
       }
-      expect(moves(), start - 9);
-      await trace('A3 G3 G5 A5 A3');
-      expect(moves(), start - 10);
+      await trace('B2 G2 G5 B5 B2');
+      expect(moves(), start - 1);
     },
   );
 

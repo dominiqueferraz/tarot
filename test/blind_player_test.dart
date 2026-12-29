@@ -62,10 +62,9 @@ void main() {
       final deal = ElementDeal(p);
       final view = visible(deal);
       final ends = p.elements.elasticEnds;
-      final distance = deal.distance(ends.first, ends.last);
       final starts = <int>{};
       var direct = false, detour = false;
-      for (var seed = 0; seed < 64; seed++) {
+      for (var seed = 0; seed < 128; seed++) {
         final paths = <List<int>>[];
         final chosen = BlindPlayer(
           Persona.average,
@@ -75,9 +74,12 @@ void main() {
           expect(deal.inspect(path)?.kind, ElementMove.elastic, reason: p.id);
           expect(path.toSet(), hasLength(path.length));
           starts.add(path.first);
-          if (path.length == distance + 1) direct = true;
+          if (path.length == deal.distance(path.first, path.last) + 1) {
+            direct = true;
+          }
         }
-        if (ends.contains(chosen.first) && chosen.length > distance + 1) {
+        if (ends.contains(chosen.first) &&
+            chosen.length > deal.distance(chosen.first, chosen.last) + 1) {
           expect(deal.inspect(chosen)?.kind, ElementMove.elastic);
           detour = true;
         }
@@ -574,7 +576,7 @@ void main() {
 
   test('choice statistics count attempts, merge equivalent openings and exclude forced play', () {
     final forced = visible(ElementDeal(puzzles.first));
-    final v = visible(ElementDeal(puzzles.last));
+    final v = visible(ElementDeal(puzzles[11]));
     final w = v.size.columns;
     final a = Choices()..record(forced, forced.hint!);
     expect(a.opening, isNull);

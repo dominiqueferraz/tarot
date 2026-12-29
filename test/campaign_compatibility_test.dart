@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' show Random;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -74,7 +75,7 @@ void main() {
         prefs.values[versionKey] = current;
         final active = ActiveDeal(puzzle, (value) async {
           prefs.values[activeKey] = value!;
-        });
+        }, refillRandom: Random(index));
         active.checkpoint();
         await active.pending;
         final data = jsonDecode(prefs.values[activeKey] as String) as List;
@@ -99,6 +100,10 @@ void main() {
           active.elements.level.goals,
           reason: puzzle.id,
         );
+        expect(resumed?.elements.refillSeed, active.elements.refillSeed);
+        data[4] = 91;
+        expect(ActiveDeal.restore(encode(), catalog, index, null), isNull);
+        data[4] = current;
         for (final field in [4, 0]) {
           final original = data[field] as int;
           data[field] = original - 1;

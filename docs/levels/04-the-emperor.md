@@ -1,31 +1,31 @@
 # IV · The Emperor · 101–120
 
-## Playable deals · version 94
+## Playable deals · version 95
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-| Deal | Tier | Moves | Objectives | Reference opening |
-|---|---|---:|---|---|
-| 101 | Normal | 26 | ram, 1 mercury, 1 shutter, 24 cup | `A1 A2;G3` |
-| 102 | Normal | 36 | 5 salt, 11 sulfur, 3 iron, 13 wand | `C4;E4` |
-| 103 | Hard | 16 | 6 sulfur, 2 iron, 27 cup | `C5 E5 E7 C7 C5;F5 G6 F7 E6 F5` |
-| 104 | Normal | 27 | 7 copperOre, 6 sulfur, 19 wand, 1 shutter, 1 mercury | `H3 G3 G2 F2;F1 G1` |
-| 105 | Normal | 26 | 6 copperOre, 38 coin, 1 stone, 1 mercury | `D2 G2 G3 D3 D2;H4 G4` |
-| 106 | Normal | 28 | 14 copperOre, 2 iron | `D5 D6;D3 D2` |
-| 107 | Normal | 30 | 26 cup, 26 sword, 2 iron, 1 mercury | `A4 B4 B5 A5 A4;B3` |
-| 108 | Hard | 24 | ram, 3 sulfur, 14 wand, 1 vine, 1 scroll | `F3 E3 E2;H4 H3 G3 F3 E3` |
-| 109 | Normal | 35 | 6 salt, 26 wand, 1 stone | `F6 G7 F8 E7 F6;D4` |
-| 110 | Normal | 35 | 45 cup, 36 wand, 1 mercury, 8 canal squares | `F6 H6 H7 F7 F6;F6` |
-| 111 | Normal | 32 | 7 salt, 6 sulfur, 1 shutter, 13 coin | `A1 B1 B4 A4 A1;D2 E2 E3 E4 D4` |
-| 112 | Normal | 28 | 26 cup, 1 stone, 1 vine, 17 sword, 1 scroll | `G1 H1 H2 G2 G1;E5 D5 C5 C4` |
-| 113 | Hard | 24 | ram, 3 salt, 3 sulfur, 3 iron, 12 cup | `A5 B5 C5;C5 D5` |
-| 114 | Normal | 27 | 29 coin, 2 vine | `C3 C2 D2 D3;E5` |
-| 115 | Normal | 26 | 9 salt, 9 sulfur, 4 iron, 38 gilding, 13 wand | `A2 D2 D5 A5 A2;D5` |
-| 116 | Normal | 31 | 9 sulfur, 28 coin, 1 shutter, 25 wand | `C4;D4` |
-| 117 | Normal | 24 | 4 copperOre, 7 salt, 2 iron, 12 wand | `B3;F1 G2 F3 E2 F1` |
-| 118 | Normal | 24 | ram, 4 copperOre, 6 coin, 1 shutter, 18 sword | `B4 B5 B6 A6;G3 F3 E3 E4 E5` |
-| 119 | Normal | 25 | 5 salt, 17 wand, 1 vine | `G2 F2 E2;E7 D7 C7 B7 A7` |
-| 120 | Normal | 36 | 4 salt, 9 sword, 1 stone, 1 vine, 7 canal squares, 9 coin | `B6 C6 C7;A3 F3 F4 A4 A3` |
+| Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
+|---|---|---|---:|---|---:|
+| 101 | Normal | 8 × 8 | 36 | ram, 3 mercury, 3 shutter, 20 cup | 0 |
+| 102 | Normal | 6 × 6 | 25 | 7 salt, 11 sulfur, 3 iron, 13 wand | 2 |
+| 103 | Hard | 8 × 8 | 17 | 6 sulfur, 3 iron, 27 cup | 0 |
+| 104 | Normal | 8 × 8 | 30 | 7 copper ore, 6 sulfur, 19 wand, 3 shutter, 3 mercury | 0 |
+| 105 | Normal | 8 × 8 | 27 | 6 copper ore, 38 coin, 3 stone, 3 mercury | 0 |
+| 106 | Normal | 7 × 7 | 26 | 14 copper ore, 3 iron | 0 |
+| 107 | Normal | 8 × 8 | 33 | 26 cup, 26 sword, 3 iron, 3 mercury | 0 |
+| 108 | Hard | 8 × 8 | 24 | ram, 3 sulfur, 8 wand, 3 vine, 3 scroll | 0 |
+| 109 | Normal | 8 × 8 | 36 | 6 salt, 26 wand, 3 stone | 0 |
+| 110 | Normal | 8 × 8 | 35 | 45 cup, 36 wand, 3 mercury, 8 canal | 0 |
+| 111 | Normal | 8 × 8 | 36 | 7 salt, 4 sulfur, 3 shutter, 13 coin | 0 |
+| 112 | Normal | 8 × 8 | 36 | 10 cup, 3 stone, 3 vine, 8 sword, 3 scroll | 0 |
+| 113 | Hard | 7 × 7 | 24 | ram, 3 salt, 3 sulfur, 3 iron, 13 cup | 0 |
+| 114 | Normal | 8 × 8 | 29 | 29 coin, 3 vine | 0 |
+| 115 | Normal | 7 × 6 | 28 | 9 salt, 9 sulfur, 4 iron, 38 gilding, 13 wand | 0 |
+| 116 | Normal | 8 × 8 | 31 | 9 sulfur, 28 coin, 3 shutter, 25 wand | 0 |
+| 117 | Normal | 7 × 7 | 30 | 4 copper ore, 7 salt, 3 iron, 12 wand | 0 |
+| 118 | Normal | 8 × 8 | 28 | ram, 4 copper ore, 8 coin, 3 shutter, 18 sword | 0 |
+| 119 | Normal | 8 × 8 | 24 | 6 salt, 16 wand, 3 vine | 0 |
+| 120 | Normal | 8 × 8 | 36 | 3 salt, 9 sword, 3 stone, 3 vine, 7 canal, 7 coin | 0 |
 
 ## Earlier design and playtests
 

@@ -1,0 +1,261 @@
+level,group,authored_tier,compulsory_moves,move_limit,target_pct,lower_pct,upper_pct,first_wins,holdout_wins,attempts,clear_pct,status,confirmed,median_win_moves,three_star_wins,unfinished_on_losses,two_star_wins,quick_wins
+001,onboarding,normal,3,27,99,75,100,256,255,512,99.80,in range,false,18.0,281,cup=1,131,0
+002,onboarding,normal,1,25,99,75,100,251,252,512,98.24,in range,false,18.0,186,sword=9,176,0
+003,onboarding,normal,0,30,99,75,100,253,254,512,99.02,in range,false,21.0,242,cup=5,170,0
+004,onboarding,normal,0,28,99,75,100,256,253,512,99.41,in range,false,20.0,178,wand=2 sword=1,201,0
+005,onboarding,normal,8,35,99,75,100,226,208,512,84.77,in range,false,30.0,40,cup=78,130,0
+006,onboarding,normal,0,33,99,75,100,255,254,512,99.41,in range,false,23.0,219,cup=2 wand=1,156,0
+007,onboarding,normal,0,35,99,75,100,249,247,512,96.88,in range,false,27.0,108,sword=16,176,0
+008,onboarding,normal,0,24,99,75,100,253,250,512,98.24,in range,false,17.0,208,coin=8 cup=1,145,0
+009,onboarding,normal,0,36,99,75,100,253,253,512,98.83,in range,false,24.0,272,animal=5 coin=1,122,0
+010,onboarding,normal,0,24,99,75,100,237,246,512,94.34,in range,false,18.0,162,wand=16 coin=15 sword=7,153,0
+011,tutorial,normal,7,36,99,99,100,254,255,512,99.41,in range,false,24.0,262,wand=3,137,0
+012,normal,normal,0,36,80,75,85,203,205,512,79.69,in range,false,27.5,86,salt=104,153,0
+013,normal,normal,0,33,80,75,85,236,240,512,92.97,high,true,28.0,44,wand=25 salt=9 knot=2,130,0
+014,normal,normal,0,26,80,75,85,204,204,512,79.69,in range,false,20.0,71,salt=104 knot=2,136,0
+015,normal,normal,0,34,80,75,85,201,184,512,75.20,in range,false,25.0,131,salt=73 knot=66,130,0
+016,tutorial,normal,1,36,99,99,100,254,255,512,99.41,in range,false,11.0,497,salt=3 knot=2,9,0
+017,hard,hard,0,20,50,45,55,138,133,512,52.93,in range,false,17.0,24,animal=49 salt=222 knot=9,89,0
+018,normal,normal,0,34,80,75,85,209,215,512,82.81,in range,false,24.0,174,salt=88,143,0
+019,tutorial,normal,1,36,99,99,100,256,256,512,100.00,in range,false,7.0,512,,0,0
+020,normal,normal,0,36,80,75,85,220,229,512,87.70,high,false,26.0,173,salt=62 wand=1,144,0
+021,normal,normal,0,36,80,75,85,221,225,512,87.11,high,false,24.0,238,salt=66,88,0
+022,normal,normal,0,25,80,75,85,211,223,512,84.77,in range,false,18.0,166,animal=4 salt=65 gilding=17,146,0
+023,normal,normal,0,24,80,75,85,200,207,512,79.49,in range,false,20.0,74,salt=104 gilding=1,128,0
+024,hard,hard,0,18,50,45,55,133,157,512,56.64,high,false,15.0,57,salt=222,70,0
+025,normal,normal,0,28,80,75,85,201,193,512,76.95,in range,false,23.0,38,animal=2 salt=118 cup=1,154,0
+026,tutorial,normal,4,36,99,99,100,256,256,512,100.00,in range,false,15.0,508,,3,0
+027,normal,normal,0,30,80,75,85,208,223,512,84.18,in range,false,20.0,218,salt=79 knot=4,115,0
+028,normal,normal,0,30,80,75,85,219,213,512,84.38,in range,false,21.0,203,salt=79 sulfur=2,142,0
+029,normal,normal,0,28,80,75,85,212,208,512,82.03,in range,false,21.0,92,salt=91 sword=1,173,0
+030,normal,normal,0,24,80,75,85,208,209,512,81.45,in range,false,22.0,1,salt=60 sulfur=51,39,0
+031,normal,normal,0,28,80,75,85,204,206,512,80.08,in range,false,18.0,234,salt=102,103,0
+032,normal,normal,0,24,80,75,85,208,207,512,81.05,in range,false,19.0,103,salt=92 knot=12 sulfur=1,138,0
+033,normal,normal,0,25,80,75,85,210,201,512,80.27,in range,false,21.0,17,animal=33 salt=73 sulfur=13 stone=4,148,0
+034,tutorial,normal,2,36,99,99,100,255,256,512,99.80,in range,false,20.0,433,salt=1,57,0
+035,hard,hard,0,23,50,45,55,132,131,512,51.37,in range,false,21.0,5,wand=236 sulfur=38,35,0
+036,tutorial,normal,1,36,99,99,100,256,256,512,100.00,in range,false,11.0,512,,0,0
+037,normal,normal,0,36,80,75,85,219,219,512,85.55,high,false,21.0,289,salt=74,58,0
+038,normal,normal,0,32,80,75,85,196,198,512,76.95,in range,false,22.0,194,salt=116 knot=13,91,0
+039,normal,normal,0,25,80,75,85,214,212,512,83.20,in range,false,19.5,59,salt=75 sulfur=17 knot=4 wand=3,197,0
+040,normal,normal,0,29,80,75,85,200,203,512,78.71,in range,false,24.0,63,animal=103 sword=22 knot=6 sulfur=2,133,0
+041,normal,normal,0,25,80,75,85,201,207,512,79.69,in range,false,21.0,9,salt=104,188,0
+042,hard,hard,0,21,50,45,55,118,113,512,45.12,in range,false,21.0,1,coin=268 sulfur=39,21,0
+043,tutorial,normal,2,36,99,99,100,256,256,512,100.00,in range,false,7.0,512,,0,3
+044,normal,normal,0,25,80,75,85,214,201,512,81.05,in range,false,22.0,16,sulfur=96 stone=1,119,0
+045,tutorial,normal,1,36,99,99,100,254,252,512,98.83,low,false,23.0,292,knot=3 salt=3,133,0
+046,normal,normal,0,29,80,75,85,209,210,512,81.84,in range,false,26.0,12,wand=93,81,0
+047,normal,normal,0,24,80,75,85,194,199,512,76.76,in range,false,21.0,8,animal=5 sulfur=110 coin=7,79,0
+048,normal,normal,0,31,80,75,85,214,219,512,84.57,in range,false,24.0,77,salt=75 knot=4 sulfur=2 wand=1,155,0
+049,extraHard,superHard,0,9,25,20,30,61,30,512,17.77,low,false,8.0,8,salt=304 cup=295 knot=9,14,1
+050,normal,normal,0,36,80,75,85,206,214,512,82.03,in range,false,32.0,10,cup=90 sulfur=3,52,0
+051,normal,normal,0,24,80,75,85,207,202,512,79.88,in range,false,20.0,35,animal=25 sword=86 sulfur=11 knot=4,123,0
+052,tutorial,normal,2,36,99,99,100,256,256,512,100.00,in range,false,15.5,487,,17,0
+053,normal,normal,0,25,80,75,85,213,210,512,82.62,in range,false,21.0,43,coin=89 knot=1,124,0
+054,hard,hard,0,17,50,45,55,137,133,512,52.73,in range,false,17.0,2,sulfur=219 cup=66,30,0
+055,normal,normal,0,31,80,75,85,210,215,512,83.01,in range,false,21.0,183,salt=87,139,0
+056,normal,normal,0,24,80,75,85,213,221,512,84.77,in range,false,20.0,48,sulfur=55 gilding=25 salt=8 knot=3,130,0
+057,normal,normal,0,25,80,75,85,179,201,512,74.22,low,false,22.0,31,coin=132,91,0
+058,normal,normal,0,28,80,75,85,201,198,512,77.93,in range,false,19.0,184,animal=33 salt=88,96,0
+059,normal,normal,0,24,80,75,85,193,197,512,76.17,in range,false,20.0,89,cup=122,96,0
+060,normal,normal,0,31,80,75,85,221,227,512,87.50,high,false,21.0,196,salt=64,142,0
+061,hard,hard,0,24,50,45,55,137,136,512,53.32,in range,false,22.0,21,cup=239 coin=14,53,0
+062,normal,normal,0,25,80,75,85,197,194,512,76.37,in range,false,21.0,32,salt=97 sulfur=32 wand=1,155,0
+063,normal,normal,0,35,80,75,85,213,204,512,81.45,in range,false,21.0,265,stone=74 salt=25 knot=4,89,0
+064,normal,normal,0,25,80,75,85,206,202,512,79.69,in range,false,21.0,60,animal=49 coin=87,119,0
+065,normal,normal,0,35,80,75,85,215,214,512,83.79,in range,false,31.0,7,cup=83,89,0
+066,extraHard,superHard,0,11,25,20,30,54,59,512,22.07,in range,false,10.0,6,coin=346 sulfur=150 mercury=91 shutter=28,7,0
+067,tutorial,normal,2,36,99,99,100,255,255,512,99.61,in range,false,21.0,377,salt=2,88,0
+068,normal,normal,0,30,80,75,85,201,199,512,78.13,in range,false,19.0,230,salt=108 knot=7,77,0
+069,normal,normal,0,25,80,75,85,208,218,512,83.20,in range,false,22.0,10,animal=3 wand=83 sulfur=3 shutter=1,102,0
+070,normal,normal,0,34,80,75,85,205,211,512,81.25,in range,false,22.0,218,salt=96,104,0
+071,normal,normal,0,29,80,75,85,201,196,512,77.54,in range,false,24.0,81,sword=115,107,0
+072,normal,normal,0,30,80,75,85,209,219,512,83.59,in range,false,24.0,124,cup=82 sulfur=5 canal=1,110,0
+073,normal,normal,0,28,80,75,85,185,189,512,73.05,low,false,23.0,54,cup=138,103,0
+074,normal,normal,0,28,80,75,85,203,202,512,79.10,in range,false,17.0,236,salt=107,88,2
+075,hard,hard,0,20,50,45,55,128,116,512,47.66,in range,false,18.0,16,mercury=165 knot=133 cup=112 stone=2,54,0
+076,normal,normal,0,25,80,75,85,214,213,512,83.40,in range,false,21.0,15,animal=46 cup=44 sulfur=12 shutter=9,139,0
+077,normal,normal,0,24,80,75,85,205,205,512,80.08,in range,false,21.0,25,knot=39 salt=39 cup=37 sulfur=4 copperOre=3,116,0
+078,normal,normal,0,31,80,75,85,217,230,512,87.30,high,false,20.0,261,canal=65,107,0
+079,normal,normal,0,24,80,75,85,219,233,512,88.28,high,false,20.0,86,sword=59 stone=1,122,0
+080,normal,normal,0,24,80,75,85,212,201,512,80.66,in range,false,20.0,85,wand=98 sword=5,104,0
+081,normal,normal,0,29,80,75,85,208,211,512,81.84,in range,false,25.0,37,wand=72 sword=36,117,0
+082,normal,normal,0,32,80,75,85,197,201,512,77.73,in range,false,26.0,48,salt=95 gilding=17 cup=14 sulfur=5 stone=3 copperOre=2,119,0
+083,extraHard,superHard,0,14,25,20,30,70,64,512,26.17,in range,false,13.0,4,coin=292 canal=181 sulfur=29,23,0
+084,normal,normal,0,28,80,75,85,200,198,512,77.73,in range,false,25.0,14,animal=72 wand=56 sulfur=16 shutter=2,71,0
+085,normal,normal,0,36,80,75,85,207,216,512,82.62,in range,false,24.0,224,salt=89,83,0
+086,normal,normal,0,27,80,75,85,213,217,512,83.98,in range,false,18.0,226,shutter=82,89,0
+087,normal,normal,0,24,80,75,85,200,201,512,78.32,in range,false,21.0,50,sulfur=67 wand=45 sword=29 knot=11,96,0
+088,extraHard,superHard,0,14,25,20,30,17,15,512,6.25,low,true,14.0,1,sword=449 salt=116 knot=43,0,0
+089,normal,normal,0,32,80,75,85,211,200,512,80.27,in range,false,26.0,86,animal=87 sword=23 wand=21,118,0
+090,normal,normal,0,30,80,75,85,210,213,512,82.62,in range,false,20.0,231,salt=61 canal=31,97,0
+091,normal,normal,0,25,80,75,85,198,183,512,74.41,low,false,19.0,68,sulfur=94 copperOre=50 sword=5 cup=1,176,0
+092,tutorial,normal,2,36,99,99,100,251,247,512,97.27,low,false,21.0,358,salt=11 vine=8 sulfur=2,86,0
+093,normal,normal,0,34,80,75,85,208,216,512,82.81,in range,false,24.0,176,salt=87 vine=12 cup=1,130,0
+094,normal,normal,0,24,80,75,85,209,221,512,83.98,in range,false,16.0,234,salt=64 stone=20,104,0
+095,normal,normal,0,24,80,75,85,215,222,512,85.35,high,false,19.0,102,salt=60 sword=21 sulfur=1,129,0
+096,normal,normal,0,29,80,75,85,198,193,512,76.37,in range,false,25.0,42,coin=85 cup=64,109,0
+097,extraHard,superHard,0,13,25,20,30,56,62,512,23.05,in range,false,12.0,5,sword=380 copperOre=108 coin=32 vine=10,22,0
+098,normal,normal,0,27,80,75,85,204,198,512,78.52,in range,false,23.0,66,cup=76 wand=42 shutter=8 copperOre=3,78,0
+099,normal,normal,0,27,80,75,85,202,170,512,72.66,low,false,22.0,88,salt=118 cup=20 wand=14,73,0
+100,normal,normal,0,26,80,75,85,197,211,512,79.69,in range,false,21.0,67,animal=55 salt=50 copperOre=13 coin=11 vine=6,110,0
+101,normal,normal,0,26,80,75,85,208,208,512,81.25,in range,false,19.0,138,animal=88 cup=15 mercury=1,127,0
+102,tutorial,normal,2,36,99,99,100,256,256,512,100.00,in range,false,20.0,436,,60,0
+103,hard,hard,0,16,50,45,55,125,138,512,51.37,in range,false,15.0,39,cup=244 sulfur=10 iron=2,50,0
+104,normal,normal,0,27,80,75,85,208,205,512,80.66,in range,false,24.0,40,wand=98 copperOre=2,62,0
+105,normal,normal,0,26,80,75,85,205,210,512,81.05,in range,false,22.0,40,coin=88 copperOre=10,84,0
+106,normal,normal,0,28,80,75,85,206,214,512,82.03,in range,false,22.0,49,iron=92 copperOre=1,194,0
+107,normal,normal,0,30,80,75,85,199,199,512,77.73,in range,false,25.0,67,cup=72 sword=68,102,0
+108,hard,hard,0,24,50,45,55,129,117,512,48.05,in range,false,21.0,34,animal=193 vine=133 wand=78 sulfur=46 knot=4,48,0
+109,normal,normal,0,35,80,75,85,203,205,512,79.69,in range,false,23.0,206,salt=104,101,0
+110,normal,normal,0,35,80,75,85,211,219,512,83.98,in range,false,27.0,138,cup=68 wand=23 canal=9,119,0
+111,normal,normal,0,34,80,75,85,203,195,512,77.73,in range,false,21.0,223,salt=114 shutter=1,88,0
+112,normal,normal,0,28,80,75,85,195,205,512,78.13,in range,false,24.0,42,cup=84 sword=19 vine=18 knot=4 stone=1,102,0
+113,hard,hard,0,24,50,45,55,138,129,512,52.15,in range,false,21.0,22,animal=125 cup=99 iron=66 salt=52 sulfur=18,51,0
+114,normal,normal,0,27,80,75,85,197,199,512,77.34,in range,false,24.0,30,coin=72 vine=44,82,0
+115,normal,normal,0,27,80,75,85,207,194,512,78.32,in range,false,23.0,55,salt=80 wand=33 gilding=12 sulfur=8,112,0
+116,normal,normal,0,31,80,75,85,214,200,512,80.86,in range,false,27.0,23,wand=60 coin=58,80,0
+117,normal,normal,0,24,80,75,85,205,205,512,80.08,in range,false,17.0,182,salt=89 iron=11 wand=9,94,3
+118,normal,normal,0,24,80,75,85,191,178,512,72.07,low,false,21.0,33,animal=93 sword=75 copperOre=20 shutter=5,80,0
+119,normal,normal,0,25,80,75,85,217,216,512,84.57,in range,false,16.0,241,salt=76 vine=7,122,0
+120,normal,normal,0,36,80,75,85,208,212,512,82.03,in range,false,25.0,188,salt=79 canal=24 vine=20,105,0
+121,hard,hard,0,19,50,45,55,105,124,512,44.73,low,false,18.0,12,animal=111 coin=196 cup=158,30,0
+122,tutorial,normal,1,34,99,99,100,256,256,512,100.00,in range,false,15.0,491,,20,1
+123,normal,normal,0,28,80,75,85,224,234,512,89.45,high,false,24.0,44,wand=49 cup=6 sulfur=5,135,0
+124,normal,normal,0,34,80,75,85,201,199,512,78.13,in range,false,23.0,181,salt=112,109,0
+125,normal,normal,0,33,80,75,85,214,216,512,83.98,in range,false,26.0,75,salt=79 vine=10 cup=1,154,0
+126,hard,hard,0,16,50,45,55,141,148,512,56.45,high,false,16.0,1,tin=207 salt=45 copperOre=41 gilding=6,28,0
+127,normal,normal,0,24,80,75,85,188,194,512,74.61,low,false,20.0,78,wand=129 vine=1,83,0
+128,normal,normal,0,24,80,75,85,203,200,512,78.71,in range,false,20.0,85,animal=17 sword=75 tin=67 sulfur=36,110,0
+129,normal,normal,0,24,80,75,85,211,214,512,83.01,in range,false,21.0,42,copperOre=61 bell=28 coin=9 sulfur=1,120,0
+130,normal,normal,0,26,80,75,85,208,203,512,80.27,in range,false,21.0,85,sword=86 vine=12 bell=10 sulfur=6 cup=2,100,0
+131,normal,normal,0,24,80,75,85,217,214,512,84.18,in range,false,19.0,121,sword=41 canal=35 sulfur=17 copperOre=13,125,0
+132,extraHard,superHard,0,15,25,20,30,31,30,512,11.91,low,true,14.0,8,wand=400 salt=169 iron=34,11,0
+133,normal,normal,0,25,80,75,85,215,219,512,84.77,in range,false,21.0,63,coin=77 copperOre=1,135,0
+134,normal,normal,0,36,80,75,85,207,204,512,80.27,in range,false,22.0,282,animal=68 salt=63 vine=19,61,0
+135,normal,normal,0,24,80,75,85,199,202,512,78.32,in range,false,21.0,49,sulfur=104 tin=12 knot=1,74,0
+136,normal,normal,0,29,80,75,85,205,206,512,80.27,in range,false,23.0,104,cup=79 sword=22 copperOre=21 vine=21,105,0
+137,normal,normal,0,24,80,75,85,218,219,512,85.35,high,false,18.0,163,wand=75,101,3
+138,normal,normal,0,24,80,75,85,210,192,512,78.52,in range,false,21.0,58,wand=84 vine=25 bell=8,94,0
+139,normal,normal,0,28,80,75,85,213,215,512,83.59,in range,false,21.0,104,animal=45 bell=49 copperOre=8 wand=8,168,0
+140,normal,normal,0,24,80,75,85,203,216,512,81.84,in range,false,17.0,194,bell=93,109,0
+141,hard,hard,0,22,50,45,55,135,131,512,51.95,in range,false,21.0,17,animal=42 salt=197 cup=69 sulfur=14 knot=4,39,0
+142,tutorial,normal,1,36,99,99,100,253,248,512,97.85,low,false,24.0,282,salt=11,129,0
+143,normal,normal,0,32,80,75,85,215,201,512,81.25,in range,false,26.0,86,vine=77 sulfur=14 wand=13 cup=6,113,0
+144,normal,normal,0,35,80,75,85,219,221,512,85.94,high,false,23.0,226,salt=65 canal=8,111,0
+145,normal,normal,0,24,80,75,85,219,217,512,85.16,high,false,19.0,106,sword=70 wand=17 vine=1,129,0
+146,normal,normal,0,24,80,75,85,210,207,512,81.45,in range,false,20.0,84,wand=95,117,0
+147,normal,normal,0,29,80,75,85,183,202,512,75.20,in range,false,26.0,16,cup=80 coin=58 iron=3 vine=3 stone=1,71,0
+148,hard,hard,0,22,50,45,55,135,131,512,51.95,in range,false,20.0,24,animal=24 cup=229 copperOre=32 vine=6 knot=3,42,0
+149,normal,normal,0,26,80,75,85,202,195,512,77.54,in range,false,22.0,65,sword=111 sulfur=12,82,0
+150,normal,normal,0,25,80,75,85,210,219,512,83.79,in range,false,21.0,50,coin=67 cup=15 knot=5 silver=2,121,0
+151,normal,normal,0,24,80,75,85,205,213,512,81.64,in range,false,21.0,39,wand=79 bell=20 coin=1 copperOre=1,101,0
+152,normal,normal,0,29,80,75,85,208,200,512,79.69,in range,false,19.0,236,salt=103 sulfur=3 ink=1,83,0
+153,normal,normal,0,24,80,75,85,214,205,512,81.84,in range,false,19.0,135,cup=91 ink=2 wand=2,104,0
+154,normal,normal,0,29,80,75,85,208,216,512,82.81,in range,false,25.0,54,animal=5 sword=83 sulfur=2,112,0
+155,normal,normal,0,27,80,75,85,214,226,512,85.94,high,false,14.0,326,salt=72,53,0
+156,normal,normal,0,24,80,75,85,218,228,512,87.11,high,false,15.0,271,cup=66,72,3
+157,hard,hard,0,16,50,45,55,123,124,512,48.24,in range,false,15.0,11,sulfur=244 silver=53 sword=9 wand=8 ink=1,33,0
+158,normal,normal,0,29,80,75,85,194,204,512,77.73,in range,false,21.0,149,animal=61 salt=75 silver=1,130,0
+159,normal,normal,0,27,80,75,85,211,204,512,81.05,in range,false,23.0,44,bell=54 wand=52 sulfur=9 stone=2 iron=1,88,0
+160,normal,normal,0,26,80,75,85,199,217,512,81.25,in range,false,21.0,86,wand=90 canal=8,103,0
+161,normal,normal,0,24,80,75,85,205,177,512,74.61,low,false,21.0,19,cup=107 sulfur=32 sword=3,68,0
+162,tutorial,normal,1,36,99,99,100,255,255,512,99.61,in range,false,13.0,502,ink=2 sulfur=2,3,0
+163,hard,hard,0,22,50,45,55,123,113,512,46.09,in range,false,20.0,19,lead=218 salt=171 cup=31 copperOre=28 vine=6,42,0
+164,normal,normal,0,24,80,75,85,202,208,512,80.08,in range,false,18.0,134,ink=80 sulfur=69 cup=12,127,0
+165,normal,normal,0,26,80,75,85,207,203,512,80.08,in range,false,22.0,24,copperOre=101 vine=6,100,0
+166,normal,normal,0,36,80,75,85,192,201,512,76.76,in range,false,26.0,154,salt=104 knot=32,97,0
+167,normal,normal,0,24,80,75,85,202,193,512,77.15,in range,false,20.0,87,sword=84 canal=39,87,0
+168,hard,hard,0,17,50,45,55,133,126,512,50.59,in range,false,16.0,1,animal=9 wand=168 sword=110 mercury=71 knot=21,26,0
+169,normal,normal,0,29,80,75,85,207,223,512,83.98,in range,false,25.0,38,wand=77 cup=7 shield=3,108,0
+170,normal,normal,0,27,80,75,85,194,207,512,78.32,in range,false,24.0,30,wand=111 cup=1,80,0
+171,normal,normal,0,34,80,75,85,212,203,512,81.05,in range,false,30.0,30,coin=83 bell=14,109,0
+172,normal,normal,0,24,80,75,85,213,201,512,80.86,in range,false,20.0,82,coin=98,107,0
+173,hard,hard,0,17,50,45,55,145,131,512,53.91,in range,false,15.0,28,cup=165 lead=140 ink=8,74,0
+174,normal,normal,0,36,80,75,85,200,204,512,78.91,in range,false,30.0,61,animal=75 vine=42 cup=32 stone=18 sword=14 sulfur=5,102,0
+175,normal,normal,0,30,80,75,85,215,226,512,86.13,high,false,19.0,266,salt=51 lead=26 knot=1,96,0
+176,normal,normal,0,24,80,75,85,208,218,512,83.20,in range,false,21.0,25,silver=79 lead=8 sulfur=1,69,0
+177,normal,normal,0,24,80,75,85,199,202,512,78.32,in range,false,21.0,75,coin=75 cup=38 shield=15,83,0
+178,normal,normal,0,24,80,75,85,211,219,512,83.98,in range,false,20.0,30,animal=2 lead=68 sulfur=19 shutter=1,126,0
+179,normal,normal,0,24,80,75,85,194,203,512,77.54,in range,false,21.0,77,coin=115 tin=16,77,0
+180,normal,normal,0,36,80,75,85,209,218,512,83.40,in range,false,18.0,406,ink=84 copperOre=11 iron=6 sulfur=6,10,0
+181,hard,hard,0,23,50,45,55,124,123,512,48.24,in range,false,20.0,35,animal=192 coin=110 salt=72 ink=1,62,0
+182,tutorial,normal,1,28,99,99,100,256,256,512,100.00,in range,false,14.0,497,,14,0
+183,normal,normal,0,25,80,75,85,198,199,512,77.54,in range,false,22.0,28,coin=77 nugget=29 silver=18 shield=1,107,0
+184,normal,normal,0,30,80,75,85,208,206,512,80.86,in range,false,26.0,55,coin=79 cup=34,100,0
+185,normal,normal,0,36,80,75,85,191,188,512,74.02,low,false,29.0,40,salt=132 vine=4 stone=1,123,0
+186,normal,normal,0,32,80,75,85,198,218,512,81.25,in range,false,26.0,67,coin=96,98,0
+187,normal,normal,0,26,80,75,85,228,222,512,87.89,high,false,20.0,147,coin=35 canal=31 ink=24,110,0
+188,hard,hard,0,17,50,45,55,136,136,512,53.13,in range,false,15.0,49,animal=129 coin=116 shield=49 cup=41,63,0
+189,normal,normal,0,25,80,75,85,214,217,512,84.18,in range,false,20.0,94,cup=44 sword=35 vine=21 sulfur=9,144,0
+190,normal,normal,0,26,80,75,85,192,186,512,73.83,low,false,22.0,50,sword=121 canal=20 vine=8,92,0
+191,normal,normal,0,29,80,75,85,196,210,512,79.30,in range,false,25.0,61,cup=106 wand=1,109,0
+192,normal,normal,0,29,80,75,85,198,197,512,77.15,in range,false,26.0,14,bell=64 sword=36 cup=28 copperOre=9 iron=2,73,0
+193,normal,normal,0,31,80,75,85,200,201,512,78.32,in range,false,25.0,91,salt=94 sword=13 coin=7 vine=7 iron=3,100,0
+194,hard,hard,0,18,50,45,55,131,136,512,52.15,in range,false,16.0,32,animal=89 lead=196 copperOre=24 coin=9 shutter=1,73,0
+195,normal,normal,0,27,80,75,85,196,192,512,75.78,in range,false,19.0,174,salt=124 sulfur=1,101,0
+196,normal,normal,0,24,80,75,85,214,210,512,82.81,in range,false,20.0,81,wand=82 nugget=4 vine=3 sulfur=1,103,0
+197,normal,normal,0,28,80,75,85,210,202,512,80.47,in range,false,25.0,22,wand=88 nugget=11 sulfur=3,87,0
+198,normal,normal,0,36,80,75,85,192,196,512,75.78,in range,false,18.0,319,animal=124,30,0
+199,normal,normal,0,29,80,75,85,211,197,512,79.69,in range,false,25.0,34,cup=104,102,0
+200,normal,normal,0,36,80,75,85,193,193,512,75.39,in range,false,28.0,123,salt=73 bell=69 stone=9 vine=6,87,0
+201,hard,hard,0,19,50,45,55,149,138,512,56.05,high,false,18.0,21,wand=183 lead=86,50,0
+202,normal,normal,0,28,80,75,85,214,224,512,85.55,high,false,23.0,70,phosphorus=53 cup=25 sulfur=4,136,0
+203,normal,normal,0,27,80,75,85,217,223,512,85.94,high,false,23.0,60,sword=51 shield=19 wand=8 sulfur=3,88,0
+204,normal,normal,0,28,80,75,85,193,192,512,75.20,in range,false,23.0,66,cup=122 phosphorus=35 tin=9 shield=1,103,0
+205,normal,normal,0,24,80,75,85,229,219,512,87.50,high,false,19.0,140,vine=29 canal=25 wand=20,118,0
+206,normal,normal,0,24,80,75,85,199,204,512,78.71,in range,false,20.0,124,coin=109 silver=1,66,0
+207,hard,hard,0,20,50,45,55,140,132,512,53.13,in range,false,19.0,6,phosphorus=240,62,0
+208,normal,normal,0,36,80,75,85,201,206,512,79.49,in range,false,32.0,16,animal=15 phosphorus=53 coin=33 cup=24 shield=17 vine=11,67,0
+209,normal,normal,0,31,80,75,85,215,225,512,85.94,high,false,25.0,51,phosphorus=46 salt=33 wand=16 vine=10 stone=2 copperOre=1,139,0
+210,normal,normal,0,27,80,75,85,226,228,512,88.67,high,false,23.0,64,wand=57 sword=2,92,0
+211,normal,normal,0,35,80,75,85,200,200,512,78.13,in range,false,30.0,30,phosphorus=105 bell=11,119,0
+212,normal,normal,0,26,80,75,85,213,203,512,81.25,in range,false,17.0,216,salt=96 flower=17 copperOre=1,90,0
+213,hard,hard,0,16,50,45,55,134,141,512,53.71,in range,false,15.0,47,salt=116 coin=114 shield=53 flower=11 sulfur=6,47,0
+214,normal,normal,0,30,80,75,85,196,202,512,77.73,in range,false,26.0,43,animal=6 phosphorus=86 stone=23 cup=13 ink=6 copperOre=2,108,0
+215,normal,normal,0,36,80,75,85,204,192,512,77.34,in range,false,31.0,30,cup=66 phosphorus=63 sulfur=1,81,0
+216,normal,normal,0,24,80,75,85,203,211,512,80.86,in range,false,20.0,116,sword=98,89,0
+217,normal,normal,0,25,80,75,85,195,191,512,75.39,in range,false,22.0,35,coin=102 lead=26 sulfur=15 flower=1,98,0
+218,normal,normal,0,31,80,75,85,218,228,512,87.11,high,false,25.0,81,animal=23 sword=36 vine=18 cup=17,130,0
+219,normal,normal,0,28,80,75,85,214,211,512,83.01,in range,false,20.0,159,sword=51 vine=45 canal=7 wand=2,124,0
+220,normal,normal,0,34,80,75,85,204,200,512,78.91,in range,false,27.0,64,salt=73 phosphorus=33 bell=29 ink=9,156,0
+221,hard,hard,0,24,50,45,55,114,116,512,44.92,low,false,20.0,39,animal=37 coin=232 wand=115 nugget=92 shutter=2,57,0
+222,normal,normal,0,24,80,75,85,206,214,512,82.03,in range,false,21.0,28,silver=76 tin=41 antimony=6,56,0
+223,normal,normal,0,35,80,75,85,216,218,512,84.77,in range,false,20.0,289,salt=78 vine=7 sulfur=1,91,0
+224,normal,normal,0,29,80,75,85,192,201,512,76.76,in range,false,24.0,61,lead=90 wand=51,98,0
+225,normal,normal,0,25,80,75,85,207,198,512,79.10,in range,false,23.0,2,tin=99 sulfur=11 nugget=7 flower=6 shield=5,16,0
+226,hard,hard,0,16,50,45,55,125,144,512,52.54,in range,false,13.0,93,salt=221 sword=46 silver=35 antimony=30 flower=14,55,1
+227,normal,normal,0,28,80,75,85,197,205,512,78.52,in range,false,24.0,49,coin=110,98,0
+228,normal,normal,0,24,80,75,85,213,215,512,83.59,in range,false,19.0,119,animal=31 cup=55 ink=29 copperOre=12 sulfur=11,102,0
+229,normal,normal,0,30,80,75,85,208,221,512,83.79,in range,false,26.0,33,coin=81 lead=4 sword=1,105,0
+230,normal,normal,0,24,80,75,85,208,209,512,81.45,in range,false,20.0,113,wand=94 tin=5,92,0
+231,normal,normal,0,29,80,75,85,214,209,512,82.62,in range,false,25.0,45,wand=79 nugget=18 bell=3,104,0
+232,normal,normal,0,33,80,75,85,211,215,512,83.20,in range,false,23.0,190,salt=72 lead=37 flower=14 sulfur=11,111,0
+233,normal,normal,0,31,80,75,85,214,232,512,87.11,high,false,21.0,212,salt=51 canal=16 sulfur=1,120,0
+234,normal,normal,0,36,80,75,85,201,201,512,78.52,in range,false,25.0,194,animal=37 lead=100 vine=23,94,0
+235,normal,normal,0,36,80,75,85,170,165,512,65.43,low,true,23.0,193,ink=166 salt=129 cup=23 mirror=7 antimony=2,88,0
+236,normal,normal,0,36,80,75,85,180,183,512,70.90,low,false,26.0,149,ink=123 nugget=79 sulfur=50,103,0
+237,hard,hard,0,18,50,45,55,129,128,512,50.20,in range,false,18.0,3,antimony=228 bell=84 sword=56 coin=18 cogwheel=8,21,0
+238,normal,normal,0,28,80,75,85,202,198,512,78.13,in range,false,23.0,67,animal=38 salt=58 copperOre=46 cup=3,118,0
+239,normal,normal,0,28,80,75,85,202,206,512,79.69,in range,false,22.0,105,phosphorus=99 ink=12 cogwheel=5 sulfur=4 cup=3,124,0
+240,normal,normal,0,28,80,75,85,210,221,512,84.18,in range,false,21.0,132,lead=50 coin=45 flower=14,120,0
+241,normal,normal,0,33,80,75,85,201,204,512,79.10,in range,false,27.0,84,animal=21 wand=94 sword=7 sulfur=1,94,0
+242,normal,normal,0,26,80,75,85,202,209,512,80.27,in range,false,23.0,6,zinc=72 nugget=37,21,0
+243,hard,hard,0,24,50,45,55,126,139,512,51.76,in range,false,18.0,92,salt=237 vine=14 zinc=11 wand=9 copperOre=7,76,0
+244,normal,normal,0,36,80,75,85,213,224,512,85.35,high,false,23.0,252,salt=71 knot=3 sulfur=2,86,0
+245,normal,normal,0,31,80,75,85,197,204,512,78.32,in range,false,24.0,79,phosphorus=80 cup=44,124,0
+246,normal,normal,0,24,80,75,85,196,192,512,75.78,in range,false,22.0,11,silver=114 tin=26,52,0
+247,normal,normal,0,30,80,75,85,198,200,512,77.73,in range,false,26.0,34,cup=95 lead=19 bell=14 ink=2,99,0
+248,hard,hard,0,21,50,45,55,128,126,512,49.61,in range,false,20.0,18,animal=10 wand=248 nugget=34 zinc=5 shutter=1,50,0
+249,normal,normal,0,25,80,75,85,199,198,512,77.54,in range,false,20.0,89,salt=107 antimony=13 coin=6,133,0
+250,normal,normal,0,36,80,75,85,202,210,512,80.47,in range,false,20.0,309,salt=79 flower=75 lead=33,42,0
+251,normal,normal,0,28,80,75,85,214,214,512,83.59,in range,false,20.0,160,shield=44 salt=28 canal=22 sword=1 vine=1,131,0
+252,normal,normal,0,30,80,75,85,203,204,512,79.49,in range,false,25.0,78,coin=83 shield=28 ink=10,106,0
+253,normal,normal,0,36,80,75,85,194,203,512,77.54,in range,false,20.0,276,canal=114 iron=1,55,0
+254,hard,hard,0,24,50,45,55,118,119,512,46.29,in range,false,21.0,28,animal=87 phosphorus=219 sword=19,51,0
+255,normal,normal,0,25,80,75,85,234,241,512,92.77,high,true,15.0,316,salt=37,119,0
+256,normal,normal,0,24,80,75,85,207,212,512,81.84,in range,false,16.0,239,ink=87 cup=26 stone=4 iron=1,98,0
+257,normal,normal,0,30,80,75,85,205,217,512,82.42,in range,false,26.0,37,coin=90,93,0
+258,normal,normal,0,32,80,75,85,202,195,512,77.54,in range,false,27.0,48,animal=19 phosphorus=80 antimony=18 zinc=15 cogwheel=1 cup=1,97,0
+259,normal,normal,0,28,80,75,85,217,220,512,85.35,high,false,18.0,221,lead=71 ink=44 cup=2,114,0
+260,normal,normal,0,29,80,75,85,210,222,512,84.38,in range,false,20.0,209,salt=80,120,0

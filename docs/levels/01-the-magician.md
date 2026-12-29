@@ -1,37 +1,37 @@
 # I · The Magician · 025–050
 
-## Playable deals · version 94
+## Playable deals · version 95
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-| Deal | Tier | Moves | Objectives | Reference opening |
-|---|---|---:|---|---|
-| 025 | Normal | 34 | kitten, 6 salt, 11 cup, 40 gilding | `A4 A3 B3;B3 B4 C4 C5 D5` |
-| 026 | Normal | 36 | 4 salt, 6 sulfur, 40 gilding | `A2 B2;C4 D4` |
-| 027 | Normal | 30 | 7 salt, 8 sulfur, 1 scroll | `D5 E5 E4;A4 A3 B3 C3 C2` |
-| 028 | Normal | 32 | 5 salt, 8 sulfur, 60 gilding | `A5 A4 B4;B2 G2 G6 B6 B2` |
-| 029 | Normal | 28 | 7 salt, 10 sulfur, 13 sword, 1 stone | `B6 C6 C5 D5;F3 F4 F5 E5` |
-| 030 | Normal | 24 | 15 salt, 17 sulfur, 1 stone | `D3;D6 E6` |
-| 031 | Normal | 28 | 5 salt, 7 sulfur, 50 gilding | `B2 C2 C3 D3 D2;E1 H1 H3 E3 E1` |
-| 032 | Normal | 24 | 13 salt, 9 sulfur, 1 scroll | `C2 D3 C4 B3 C2;C1 C2` |
-| 033 | Normal | 25 | kitten, 8 salt, 10 sulfur, 1 stone | `E2 D2 D3 D4;D4` |
-| 034 | Normal | 36 | 8 salt, 5 sulfur, 13 cup, 1 scroll | `A5 B5 C5 D5 E5;E5` |
-| 035 | Hard | 23 | 22 wand, 9 sulfur, 1 scroll | `C5 C4 B4 B3;D5 G5 G6 D6 D5` |
-| 036 | Normal | 36 | 3 salt, 7 sulfur, 3 stone | `E3;F5 F4` |
-| 037 | Normal | 33 | 4 salt, 6 sulfur, 13 sword, 39 gilding | `E5 E4 D4 C4;C7 C6 C5 C4` |
-| 038 | Normal | 32 | 8 salt, 3 cup, 1 scroll | `G6 F6;C4 E6 C8 A6 C4` |
-| 039 | Normal | 25 | 8 salt, 9 sulfur, 1 scroll, 13 wand | `A4 A5 B5 C5 C4;B4 A4 A5 B5` |
-| 040 | Normal | 29 | kitten, 23 sword, 5 sulfur, 1 scroll | `G3 G2;A1 A2 A3 A4` |
-| 041 | Normal | 25 | 19 salt, 1 stone | `E1;F2 F1` |
-| 042 | Hard | 21 | 15 sulfur, 20 coin, 1 scroll | `C2;D1 D2 D3` |
-| 043 | Normal | 36 | 3 salt, 3 sulfur, 1 scroll, 1 stone | `A4 B4 B3 C3 D3 D4;D4` |
-| 044 | Normal | 25 | 16 sulfur, 3 stone | `B5 C5 C6;E5 D5` |
-| 045 | Normal | 36 | 9 salt, 9 sulfur, 13 cup, 1 scroll | `D3;G4 D4 D2 G2 G4` |
-| 046 | Normal | 29 | 32 wand, 6 sulfur, 2 scrolls | `D4;F2` |
-| 047 | Normal | 24 | kitten, 11 sulfur, 15 coin, 1 stone | `E1 D1 C1 B1;B1 B2` |
-| 048 | Normal | 27 | 7 salt, 9 sulfur, 1 scroll, 13 wand | `C6 G6 G7 C7 C6;C5 C6` |
-| 049 | Extra Hard | 9 | 7 salt, 1 scroll, 20 cup | `D3;E1 F2 E3 D2 E1` |
-| 050 | Normal | 36 | 19 sulfur, 42 cup, 1 scroll | `G7 F7 E7 D7 C7;C4 C5 B5 A5` |
+| Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
+|---|---|---|---:|---|---:|
+| 025 | Normal | 6 × 7 | 32 | kitten, 6 salt, 11 cup, 40 gilding | 0 |
+| 026 | Normal | 7 × 6 | 24 | 4 salt, 9 sulfur, 40 gilding | 4 |
+| 027 | Normal | 7 × 7 | 36 | 6 salt, 6 sulfur, 3 scroll | 0 |
+| 028 | Normal | 8 × 8 | 31 | 6 salt, 8 sulfur, 60 gilding | 0 |
+| 029 | Normal | 6 × 7 | 27 | 7 salt, 10 sulfur, 10 sword, 3 stone | 0 |
+| 030 | Normal | 6 × 6 | 30 | 15 salt, 17 sulfur, 3 stone | 0 |
+| 031 | Normal | 8 × 7 | 31 | 5 salt, 7 sulfur, 50 gilding | 0 |
+| 032 | Normal | 7 × 7 | 36 | 5 salt, 9 sulfur, 3 scroll | 0 |
+| 033 | Normal | 6 × 7 | 29 | kitten, 8 salt, 10 sulfur, 3 stone | 0 |
+| 034 | Normal | 8 × 6 | 28 | 5 salt, 3 sulfur, 10 cup, 3 scroll | 2 |
+| 035 | Hard | 7 × 8 | 21 | 16 wand, 8 sulfur, 3 scroll | 0 |
+| 036 | Normal | 7 × 6 | 24 | 11 salt, 13 sulfur, 3 stone | 1 |
+| 037 | Normal | 6 × 7 | 33 | 4 salt, 6 sulfur, 13 sword, 39 gilding | 0 |
+| 038 | Normal | 8 × 8 | 36 | 8 salt, 8 cup, 3 scroll | 0 |
+| 039 | Normal | 7 × 6 | 36 | 4 salt, 5 sulfur, 3 scroll, 13 wand | 0 |
+| 040 | Normal | 7 × 7 | 36 | kitten, 10 sword, 4 sulfur, 3 scroll | 0 |
+| 041 | Normal | 6 × 6 | 30 | 19 salt, 3 stone | 0 |
+| 042 | Hard | 6 × 7 | 24 | 12 sulfur, 20 coin, 3 scroll | 0 |
+| 043 | Normal | 7 × 7 | 24 | 6 salt, 11 sulfur, 3 scroll | 2 |
+| 044 | Normal | 6 × 7 | 24 | 16 sulfur, 3 stone | 0 |
+| 045 | Normal | 7 × 6 | 24 | 8 salt, 8 sulfur, 10 cup, 3 scroll | 1 |
+| 046 | Normal | 7 × 7 | 34 | 32 wand, 6 sulfur, 3 scroll | 0 |
+| 047 | Normal | 6 × 7 | 25 | kitten, 12 sulfur, 15 coin, 3 stone | 0 |
+| 048 | Normal | 8 × 8 | 34 | 7 salt, 9 sulfur, 3 scroll, 13 wand | 0 |
+| 049 | Extra Hard | 7 × 7 | 12 | 6 salt, 3 scroll, 16 cup | 0 |
+| 050 | Normal | 8 × 8 | 36 | 19 sulfur, 34 cup, 3 scroll | 0 |
 
 ## Earlier design and playtests
 

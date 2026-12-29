@@ -5,7 +5,7 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'orchard_replays.dart';
+import 'blind_calibration.dart';
 
 void main() {
   final levels = PuzzleCatalog.parse(
@@ -17,16 +17,17 @@ void main() {
   ElementTile tile(ElementDeal d, String cell) =>
       d.board[d.size.parseCell(cell)];
 
-  test('each orchard has its own shoreline and reproduces its loss on retry', () {
+  test('each orchard has its own shoreline and reproduces a sampled draw', () {
     final masks = <String>{};
     for (final puzzle in levels.skip(75).take(25)) {
-      final first = ElementDeal(puzzle), retry = ElementDeal(puzzle);
+      final seed = int.parse(puzzle.id);
+      final first = ElementDeal(puzzle, refillSeed: seed),
+          retry = ElementDeal(puzzle, refillSeed: seed);
       final signature =
           '${first.size.rows}x${first.size.columns}:${puzzle.masked.toList()..sort()}';
       expect(masks.add(signature), isTrue, reason: puzzle.id);
-      for (final route in orchardReplays[puzzle.id]!['loss']!.split(';')) {
-        final path = stroke(first, route);
-        expect(first.play(path), isTrue, reason: '${puzzle.id} $route');
+      for (final path in sampleMoves(puzzle, seed)) {
+        expect(first.play(path), isTrue, reason: puzzle.id);
         expect(retry.play(path), isTrue);
         expect(retry.board, first.board);
         expect(retry.progress, first.progress);
@@ -34,8 +35,8 @@ void main() {
         expect(retry.vines, first.vines);
         expect(retry.presses, first.presses);
       }
-      expect(retry.won, isFalse);
-      expect(retry.remaining, 0);
+      expect(retry.finished, isTrue);
+      expect(retry.won, first.won);
     }
   });
 
@@ -97,28 +98,18 @@ void main() {
     expect(six.firstImpact, contains(at('G2')));
     expect(six.firstImpact, isNot(contains(at('F4'))));
     expect(six.resolutions.map((wave) => wave.origin), contains(at('G2')));
-    for (final name in ['keepFive', 'growSix']) {
-      final run = deal(95);
-      for (final move in orchardReplays['095']![name]!.split(';')) {
-        expect(run.play(stroke(run, move)), isTrue, reason: '$name $move');
-      }
-      expect(run.won, isTrue);
-    }
   });
-  test('100 clears the Vine from either side of the opening', () {
-    final starts = <int>{};
-    for (final name in ['harvest', 'grow']) {
+  test('100 offers an immediate nursery cut or a different opening', () {
+    final opening = deal(100);
+    final vine = opening.size.parseCell('D2');
+    expect(opening.vines, contains(vine));
+    final cuts = <bool>{};
+    for (final move in opening.options(traceDepth: 6)) {
       final run = deal(100);
-      final steps = orchardReplays['100']![name]!.split(';');
-      starts.add(stroke(run, steps.first).first);
-      expect(run.vines, contains(run.size.parseCell('D2')));
-      for (final move in steps) {
-        expect(run.play(stroke(run, move)), isTrue);
-        if (move == steps.first) expect(run.vines, isEmpty);
-      }
-      expect(run.won, isTrue);
+      expect(run.play(move.path), isTrue);
+      cuts.add(!run.vines.contains(vine));
     }
-    expect(starts, hasLength(2));
+    expect(cuts, {true, false});
   });
 
   test(

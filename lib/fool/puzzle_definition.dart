@@ -874,7 +874,7 @@ PuzzleDefinition _withCompanion(
 class PuzzleCatalog {
   PuzzleCatalog._(this.puzzles, this._savedDeals);
 
-  static const boardVersion = 94;
+  static const boardVersion = 95;
   static const assetPath = 'assets/puzzles/elements.json';
   static const _clearedPrefix = 'cleared:';
   final List<PuzzleDefinition> puzzles;
@@ -911,6 +911,11 @@ class PuzzleCatalog {
           currentBoard,
           allowsDiamonds: allowsDiamonds,
         );
+        if (base.size.columns < 5 || base.size.rows < 5) {
+          throw const FormatException(
+            'Campaign boards need at least 5 columns and 5 rows.',
+          );
+        }
         for (final cell in base.elements.triangles.keys) {
           if (cell < base.size.columns ||
               base.masked.contains(cell - base.size.columns)) {

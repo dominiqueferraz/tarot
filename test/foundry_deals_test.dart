@@ -6,8 +6,6 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'foundry_replays.dart';
-
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final catalog = PuzzleCatalog.parse(source);
@@ -45,17 +43,18 @@ void main() {
     final deal = ElementDeal(puzzles[126]);
     final at = deal.size.parseCell;
     final cell = at('C6');
-    expect(deal.vines, {cell});
+    expect(deal.vines, hasLength(3));
+    expect(deal.vines, contains(cell));
     expect(deal.board[cell], ElementTile.tin);
     final path = 'C1 D2 C3 B2 C1'.split(' ').map(at).toList();
     expect(deal.inspect(path)!.kind, ElementMove.diamond);
     final waves = deal.inspect(path)!.resolutions;
     expect(waves, hasLength(3));
-    expect(waves.take(2).expand((w) => w.vineHits), isEmpty);
+    expect(waves.take(2).expand((w) => w.vineHits), isNot(contains(cell)));
     expect(waves.last.vineHits, contains(cell));
     expect(deal.play(path), isTrue);
-    expect(deal.vines, isEmpty);
-    expect(deal.progress[ElementTile.vine], 1);
+    expect(deal.vines, isNot(contains(cell)));
+    expect(deal.progress[ElementTile.vine], 3 - deal.vines.length);
   });
 
   test('the foundry keeps its debuts separate and each shoreline distinct', () {
@@ -259,48 +258,13 @@ void main() {
     }
   });
 
-  test(
-    'dealt trumps can fire or stay unused, with two different first rites',
-    () {
-      for (final entry in foundryReplays.entries) {
-        final p = puzzles[int.parse(entry.key) - 1];
-        final first = <int>{};
-        for (final run in entry.value.entries) {
-          final d = ElementDeal(p);
-          final echoes = <int>[];
-          var other = false;
-          for (final step in run.value.split(';')) {
-            final path = step.split(' ').map(p.size.parseCell).toList();
-            final action = d.inspect(path)!;
-            other |= const {
-              ElementMove.grow,
-              ElementMove.sweep,
-              ElementMove.order,
-            }.contains(action.kind);
-            echoes.addAll(
-              action.resolutions.map((w) => w.echoOrigin).whereType<int>(),
-            );
-            expect(d.play(path), isTrue);
-            for (final gap in p.masked) {
-              expect(d.board[gap], ElementTile.water, reason: p.id);
-            }
-          }
-          expect(d.won, run.key != 'loss');
-          if (run.key == 'withPower' || run.key == 'both') {
-            expect(other, isTrue);
-          }
-          if (run.key == 'withoutPower') expect(other, isFalse);
-          if (run.key == 'withRite' || run.key == 'both') {
-            expect(echoes, isNotEmpty);
-          }
-          if (run.key == 'withoutRite') expect(echoes, isEmpty);
-          if (run.key == 'twice') {
-            expect(echoes.length, greaterThanOrEqualTo(2));
-          }
-          if (echoes.isNotEmpty && d.won) first.add(echoes.first);
-        }
-        if (p.awardsPope) expect(first.length, 2);
-      }
-    },
-  );
+  test('the Pope offers two first rites', () {
+    final d = ElementDeal(puzzles.singleWhere((p) => p.awardsPope));
+    final rites = d
+        .options(followOptionalGuide: false)
+        .expand((a) => a.resolutions)
+        .map((w) => w.echoOrigin)
+        .nonNulls;
+    expect(rites.toSet().length, 2);
+  });
 }

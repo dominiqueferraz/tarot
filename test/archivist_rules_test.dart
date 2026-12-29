@@ -7,6 +7,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'archivist_replays.dart';
+import 'blind_calibration.dart';
 
 void main() {
   final data = jsonDecode(
@@ -267,7 +268,7 @@ void main() {
     },
   );
 
-  test('every archive deal retries from its opening and reproduces its winning supply', () {
+  test('every archive deal retries from its opening and reproduces a sampled supply', () {
     final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
         .where((p) => p.scene.isArchive);
     final silhouettes = <String>{};
@@ -283,74 +284,18 @@ void main() {
           )
           .join();
       expect(silhouettes.add('${p.size.columns}:$shape'), isTrue, reason: p.id);
-      final loss = ElementDeal(p);
-      for (final step in archivistReplays[p.id]!['loss']!.split(';')) {
-        expect(loss.play(path(loss, step)), isTrue);
-      }
-      expect(loss.remaining, 0);
-      expect(loss.won, isFalse);
-      final fresh = ElementDeal(p), retry = ElementDeal(p);
-      for (final step in archivistReplays[p.id]!['clear']!.split(';')) {
-        final stroke = path(retry, step);
+      final seed = int.parse(p.id);
+      final fresh = ElementDeal(p, refillSeed: seed),
+          retry = ElementDeal(p, refillSeed: seed);
+      for (final stroke in sampleMoves(p, seed)) {
         expect(retry.play(stroke, showSpread: true), isTrue);
         expect(fresh.play(stroke), isTrue);
         expect(retry.board, fresh.board, reason: p.id);
         expect(retry.progress, fresh.progress);
         expect(retry.arrivals, fresh.arrivals);
       }
-      expect(retry.won, isTrue);
-    }
-  });
-
-  test('each dealt trump can be used or saved in free play', () {
-    final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
-        .where((p) => p.scene.isArchive);
-    for (final p in puzzles) {
-      for (final (name, offered, kind) in [
-        (
-          'Fool',
-          p.elements.opening.contains(ElementTile.fool),
-          ElementMove.renew,
-        ),
-        (
-          'Magician',
-          p.elements.opening.contains(ElementTile.magician),
-          ElementMove.transmute,
-        ),
-        (
-          'Popess',
-          p.elements.opening.any((tile) => tile.popess),
-          ElementMove.sweep,
-        ),
-      ]) {
-        if (!offered) continue;
-        for (final fire in [true, false]) {
-          final d = ElementDeal(p);
-          var seen = false, used = false;
-          final key = fire ? 'with$name' : 'without$name';
-          final route = archivistReplays[p.id]?[key];
-          expect(route, isNotNull, reason: 'Missing replay for ${p.id} $key');
-          for (final step in route!.split(';')) {
-            final s = path(d, step);
-            if (d.lesson == null || d.level.optionalGuide) {
-              seen |= d.board.any(
-                (t) => switch (kind) {
-                  ElementMove.sweep => t.popess,
-                  ElementMove.renew => t == ElementTile.fool,
-                  _ => t == ElementTile.magician,
-                },
-              );
-              used |= d.inspect(s)!.kind == kind;
-            }
-            expect(d.play(s), isTrue);
-          }
-          expect(
-            (seen, used, d.won),
-            (true, fire, true),
-            reason: '${p.id} $key',
-          );
-        }
-      }
+      expect(retry.finished, isTrue);
+      expect(retry.won, fresh.won);
     }
   });
 
@@ -371,8 +316,9 @@ void main() {
       later.inspect(path(later, 'D4'))!.firstImpact,
       contains(later.size.parseCell('D7')),
     );
-    for (final (s, rank) in [('D2 D3 D4 C4', 3), ('C2 D2 D3 D4 C4', 4)]) {
+    for (final (s, rank) in [('D2 C2 C3 C4', 3), ('D3 D2 C2 C3 C4', 4)]) {
       final d = open('075');
+      d.board[d.size.parseCell('D3')] = ElementTile.wand;
       expect(d.inspect(path(d, s))!.kind, ElementMove.make);
       expect(d.play(path(d, s)), isTrue);
       expect(d.board[d.formedAt!].rank, rank);

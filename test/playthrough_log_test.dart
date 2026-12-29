@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' show Random;
 import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
@@ -199,7 +200,14 @@ void main() {
 
   test('the export records the pace used for a deal', () async {
     final history = CampaignPace(saved: ['skilled', 'fast+', 'fast+']);
-    final active = ActiveDeal(catalog.puzzles[18], saveDeal, history: history);
+    final puzzle = catalog.puzzles[18];
+    final expected = RefillPace.skilled.targets(puzzle);
+    final active = ActiveDeal(
+      puzzle,
+      saveDeal,
+      history: history,
+      refillRandom: Random(73),
+    );
     await active.recordWith(
       log,
       resumed: false,
@@ -216,14 +224,12 @@ void main() {
     expect(level['refillPace'], 'skilled');
     expect(level['practicedShapes'], isTrue);
     expect(level['legacyPace'], isFalse);
-    final expected = RefillPace.skilled.targets(catalog.puzzles[18]);
+    expect(level['boardVersion'], PuzzleCatalog.boardVersion);
+    expect(level['refillSeed'], deal.refillSeed);
     expect(level['moveLimit'], expected.limit);
     expect(level['par'], expected.par);
     expect(level['twoStarMoves'], expected.twoStarMoves);
-    expect(level['goals'], {
-      for (final goal in expected.elements.goals.entries)
-        goal.key.name: goal.value,
-    });
+    expect(level['goals'], {for (final goal in expected.elements.goals.entries) goal.key.name: goal.value});
   });
 
   test(

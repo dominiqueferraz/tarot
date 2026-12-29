@@ -1,0 +1,261 @@
+level,tier_94,tier_95,moves_94,moves_95,goals_94,goals_95,layout_changes,supply_changes
+001,normal,normal,27,27,C=35,C=35,,
+002,normal,normal,25,25,S=30,S=30,,
+003,normal,normal,30,30,C=38,C=38,,
+004,normal,normal,28,28,W=21 S=20,W=21 S=20,,
+005,normal,normal,35,35,C=62,C=62,,
+006,normal,normal,33,33,W=23 C=29,W=23 C=29,,
+007,normal,normal,35,35,S=33,S=33,,refillSeeds
+008,normal,normal,24,24,O=16 C=19,O=16 C=19,,
+009,normal,normal,36,36,O=29,O=29,,
+010,normal,normal,24,24,W=18 S=9 O=16,W=18 S=9 O=16,,
+011,normal,normal,36,26,a=17 W=19,a=17 W=19,,refillSeeds
+012,normal,normal,36,36,a=10 C=20,a=10 C=20,,refillSeeds
+013,normal,normal,36,36,a=7 W=14 scroll=3,a=6 W=14 scroll=3,,
+014,normal,normal,26,33,a=14 scroll=1,a=7 scroll=3,board openingValues scrolls,randomIntervals refillSeeds
+015,normal,normal,34,36,a=11 O=9 scroll=1,a=8 O=7 scroll=3,board openingValues scrolls,randomIntervals refillSeeds
+016,normal,normal,36,25,a=9 scroll=1,a=15 scroll=3,board openingValues scrolls,randomIntervals refillSeeds saltStock
+017,hard,hard,20,24,a=6 scroll=1,a=5 scroll=3,board companion openingValues scrolls,randomIntervals refillSeeds
+018,normal,normal,34,36,a=13 O=15 scroll=1,a=10 O=15 scroll=3,board scrolls,refillSeeds
+019,normal,normal,36,36,a=7 scroll=1,a=10 scroll=3,board openingValues scrolls,randomIntervals refillSeeds saltStock
+020,normal,normal,36,36,a=11 scroll=1 W=12,a=6 scroll=3 W=9,board openingValues scrolls,randomIntervals refillSeeds saltStock
+021,normal,normal,36,32,a=10 gilding=48,a=10 gilding=48,,refillSeeds
+022,normal,normal,36,36,a=9 gilding=42,a=9 gilding=42,,refillSeeds
+023,normal,normal,31,31,a=7 gilding=43,a=7 gilding=43,,refillSeeds
+024,hard,hard,18,24,a=12 scroll=1,a=9 scroll=3,board openingValues scrolls,randomIntervals refillSeeds
+025,normal,normal,34,32,a=6 C=11 gilding=40,a=6 C=11 gilding=40,,randomIntervals refillSeeds
+026,normal,normal,36,24,a=4 u=6 gilding=40,a=4 u=9 gilding=40,,refillSeeds
+027,normal,normal,30,36,a=7 u=8 scroll=1,a=6 u=6 scroll=3,board openingValues scrolls,randomIntervals refillSeeds saltStock
+028,normal,normal,32,31,a=5 u=8 gilding=60,a=6 u=8 gilding=60,,refillSeeds
+029,normal,normal,28,27,a=7 u=10 S=13 #=1,a=7 u=10 S=10 #=3,board openingValues,randomIntervals refillSeeds
+030,normal,normal,24,30,a=15 u=17 #=1,a=15 u=17 #=3,board,randomIntervals refillSeeds
+031,normal,normal,28,31,a=5 u=7 gilding=50,a=5 u=7 gilding=50,,refillSeeds
+032,normal,normal,24,36,a=13 u=9 scroll=1,a=5 u=9 scroll=3,scrolls,refillSeeds
+033,normal,normal,25,29,a=8 u=10 #=1,a=8 u=10 #=3,board,refillSeeds
+034,normal,normal,36,28,a=8 u=5 C=13 scroll=1,a=5 u=3 C=10 scroll=3,board openingValues scrolls,randomIntervals refillSeeds
+035,hard,hard,23,21,W=22 u=9 scroll=1,W=16 u=8 scroll=3,board openingValues scrolls,refillSeeds
+036,normal,normal,36,24,a=3 u=7 #=3,a=11 u=13 #=3,,randomIntervals refillSeeds
+037,normal,normal,33,33,a=4 u=6 S=13 gilding=39,a=4 u=6 S=13 gilding=39,,refillSeeds
+038,normal,normal,32,36,a=8 C=8 scroll=1,a=8 C=8 scroll=3,board scrolls,refillSeeds
+039,normal,normal,25,36,a=8 u=9 scroll=1 W=13,a=4 u=5 scroll=3 W=13,board openingValues scrolls,randomIntervals refillSeeds
+040,normal,normal,29,36,S=23 u=5 scroll=1,S=10 u=4 scroll=3,board openingValues scrolls,randomIntervals refillSeeds
+041,normal,normal,25,30,a=19 #=1,a=19 #=3,board openingValues,randomIntervals refillSeeds
+042,hard,hard,21,24,u=15 O=20 scroll=1,u=12 O=20 scroll=3,board openingValues scrolls,randomIntervals refillSeeds
+043,normal,normal,36,24,a=3 u=3 scroll=1 #=1,a=6 u=11 scroll=3,board openingValues scrolls,randomIntervals refillSeeds saltStock
+044,normal,normal,25,24,u=16 #=3,u=16 #=3,,refillSeeds
+045,normal,normal,36,24,a=9 u=9 C=13 scroll=1,a=8 u=8 C=10 scroll=3,board openingValues scrolls,randomIntervals refillSeeds saltStock
+046,normal,normal,29,34,W=32 u=6 scroll=2,W=32 u=6 scroll=3,scrolls,randomIntervals
+047,normal,normal,24,25,u=11 O=15 #=1,u=12 O=15 #=3,board openingValues,refillSeeds
+048,normal,normal,31,34,a=7 u=9 scroll=1 W=13,a=7 u=9 scroll=3 W=13,board scrolls,randomIntervals refillSeeds
+049,superHard,superHard,9,12,a=7 scroll=1 C=20,a=6 scroll=3 C=16,board openingValues scrolls,randomIntervals refillSeeds
+050,normal,normal,36,36,u=19 C=42 scroll=1,u=19 C=34 scroll=3,board scrolls,randomIntervals refillSeeds
+051,normal,normal,24,34,u=6 scroll=1 S=20,u=6 scroll=3 S=20,board scrolls,randomIntervals refillSeeds
+052,normal,normal,36,31,a=5 u=6 m=3 scroll=1,a=8 u=8 m=3 scroll=3,board openingValues scrolls,randomIntervals refillSeeds saltStock
+053,normal,normal,25,30,O=29 scroll=2 m=1,O=29 scroll=3 m=3,board scrolls,refillSeeds
+054,hard,hard,17,24,u=15 C=15 m=1 scroll=1,u=15 C=13 m=3 scroll=3,board openingValues scrolls,randomIntervals refillSeeds
+055,normal,normal,31,36,a=5 O=13 scroll=1 m=1,a=3 O=18 scroll=3 m=3,board openingValues scrolls,randomIntervals refillSeeds
+056,normal,normal,36,36,a=7 u=9 scroll=3 gilding=34,a=3 u=4 scroll=3 gilding=34,board openingValues scrolls,randomIntervals refillSeeds saltStock
+057,normal,normal,25,25,O=30 m=1 shutter=1,O=26 m=3 shutter=3,board openingValues shutters,refillSeeds
+058,normal,normal,28,32,a=5 u=6 shutter=1,a=5 u=6 shutter=3,board openingValues shutters,
+059,normal,normal,24,28,C=32 #=1 m=1,C=32 #=3 m=3,board,refillSeeds
+060,normal,normal,31,36,a=5 C=18 m=1 scroll=1,a=3 C=18 m=3 scroll=3,board openingValues scrolls,randomIntervals refillSeeds
+061,hard,hard,24,24,O=22 C=29 #=1 u=4,O=18 C=29 #=3 u=4,board,refillSeeds
+062,normal,normal,25,36,a=3 u=10 scroll=1 W=13,a=3 u=5 scroll=3 W=12,board openingValues scrolls,randomIntervals refillSeeds
+063,normal,normal,35,33,a=6 #=1 S=12 scroll=1,a=6 #=3 S=12 scroll=3,board openingValues scrolls,randomIntervals refillSeeds
+064,normal,normal,25,29,O=23 shutter=1 m=1,O=23 shutter=3 m=3,board shutters,refillSeeds
+065,normal,normal,35,34,u=15 #=1 C=37,u=15 #=3 C=37,board openingValues,randomIntervals refillSeeds
+066,superHard,superHard,11,15,u=5 O=25 m=1 shutter=1,u=5 O=22 m=3 shutter=3,board openingValues shutters,refillSeeds
+067,normal,normal,36,26,a=8 u=8 shutter=1 W=13,a=6 u=8 shutter=3 W=13,board shutters,randomIntervals refillSeeds
+068,normal,normal,30,36,a=4 S=7 scroll=2,a=4 S=7 scroll=3,openingValues scrolls,randomIntervals refillSeeds saltStock
+069,normal,normal,25,28,u=6 W=24 shutter=1,u=6 W=24 shutter=3,board shutters,randomIntervals
+070,normal,normal,34,35,a=7 u=11 shutter=1 m=1,a=4 u=8 shutter=3 m=3,board openingValues shutters,refillSeeds
+071,normal,normal,29,31,S=46 scroll=1 m=1,S=40 scroll=3 m=3,board openingValues scrolls,refillSeeds
+072,normal,normal,30,30,u=10 C=42 m=1 canal=5,u=10 C=42 m=3 canal=5,board,
+073,normal,normal,28,31,m=1 C=52 canal=6,m=3 C=54 canal=6,board,refillSeeds
+074,normal,normal,28,29,a=5 S=12 #=1,a=5 S=12 #=3,board,refillSeeds
+075,hard,hard,20,22,C=32 #=1 m=1 scroll=1,C=23 #=3 m=3 scroll=3,board openingValues scrolls,refillSeeds
+076,normal,normal,25,28,u=10 shutter=1 C=18,u=12 shutter=3 C=15,board openingValues shutters,randomIntervals refillSeeds
+077,normal,normal,24,36,a=6 u=9 r=4 scroll=1 C=10,a=3 u=4 r=4 scroll=3 C=10,board scrolls,randomIntervals refillSeeds
+078,normal,normal,31,28,r=6 u=7 S=10 canal=6 O=10,r=6 u=7 S=10 canal=6 O=10,,randomIntervals refillSeeds
+079,normal,normal,24,25,u=6 #=1 S=31,u=6 #=3 S=31,board,randomIntervals refillSeeds
+080,normal,normal,24,25,S=19 W=26 #=1 m=1,S=18 W=24 #=3 m=3,board openingValues,refillSeeds
+081,normal,normal,29,30,u=6 W=28 S=20 #=1,u=6 W=28 S=20 #=3,board,randomIntervals refillSeeds
+082,normal,normal,33,32,a=7 u=10 #=3 gilding=46 r=4 C=10,a=7 u=10 #=3 gilding=46 r=4 C=10,,refillSeeds
+083,superHard,superHard,14,14,u=6 O=15 canal=4,u=6 O=15 canal=4,,refillSeeds
+084,normal,normal,28,31,u=11 shutter=1 W=21,u=11 shutter=3 W=20,board openingValues shutters,refillSeeds
+085,normal,normal,36,36,a=10 canal=9,a=10 canal=9,,refillSeeds
+086,normal,normal,27,29,u=5 W=21 shutter=1 S=20,u=5 W=18 shutter=3 S=17,board openingValues shutters,refillSeeds
+087,normal,normal,24,26,u=12 scroll=3 W=20 m=1 S=17,u=12 scroll=3 W=20 m=3 S=17,board,refillSeeds
+088,superHard,superHard,14,15,a=3 S=20 #=1 scroll=1,a=3 S=16 #=3 scroll=3,board scrolls,randomIntervals refillSeeds saltStock
+089,normal,normal,32,35,W=15 m=1 S=21 #=1,W=16 m=3 S=21 #=3,board,refillSeeds
+090,normal,normal,30,30,a=7 W=21 canal=8,a=7 W=21 canal=8,,
+091,normal,normal,25,25,u=10 r=7 C=10 #=1 S=10,u=10 r=8 C=10 #=3 S=10,board openingValues,refillSeeds
+092,normal,normal,36,31,a=3 u=3 scroll=1 vine=3 r=3 S=8,a=6 u=6 scroll=3 vine=3 r=5 S=6,board openingValues scrolls vines,randomIntervals refillSeeds saltStock
+093,normal,normal,34,35,a=5 C=12 #=1 O=13 vine=1,a=5 C=12 #=3 O=8 vine=3,board vines,refillSeeds
+094,normal,normal,24,24,a=9 #=1,a=9 #=3,board,randomIntervals refillSeeds
+095,normal,normal,24,24,a=10 u=10 #=3 r=5 S=10,a=10 u=10 #=3 r=5 S=10,,randomIntervals refillSeeds
+096,normal,normal,29,33,u=6 C=25 O=25 shutter=1 m=1,u=7 C=25 O=25 shutter=3 m=3,board shutters,refillSeeds
+097,superHard,superHard,13,14,r=4 vine=2 O=21 S=13,r=4 vine=3 O=21 S=13,vines,refillSeeds
+098,normal,normal,27,32,r=5 C=18 shutter=1 vine=1 W=17,r=5 C=18 shutter=3 vine=3 W=17,shutters vines,refillSeeds
+099,normal,normal,27,27,a=5 C=13 m=1 W=13 #=1,a=5 C=13 m=3 W=13 #=3,board,refillSeeds
+100,normal,normal,26,24,a=5 r=4 O=13 vine=1,a=8 r=5 O=13 vine=3,board openingValues vines,randomIntervals
+101,normal,normal,26,36,m=1 shutter=1 C=24,m=3 shutter=3 C=20,board openingValues shutters,refillSeeds
+102,normal,normal,36,25,a=5 u=11 I=3 W=13,a=7 u=11 I=3 W=13,,refillSeeds
+103,hard,hard,16,17,u=6 I=2 C=27,u=6 I=3 C=27,board,randomIntervals refillSeeds
+104,normal,normal,27,30,r=7 u=6 W=19 shutter=1 m=1,r=7 u=6 W=19 shutter=3 m=3,board shutters,randomIntervals refillSeeds
+105,normal,normal,26,27,r=6 O=38 #=1 m=1,r=6 O=38 #=3 m=3,board,
+106,normal,normal,28,26,r=14 I=2,r=14 I=3,board,randomIntervals
+107,normal,normal,30,33,C=26 S=26 I=2 m=1,C=26 S=26 I=3 m=3,board,refillSeeds
+108,hard,hard,24,24,u=3 W=14 vine=1 scroll=1,u=3 W=8 vine=3 scroll=3,board scrolls vines,randomIntervals refillSeeds
+109,normal,normal,35,36,a=6 W=26 #=1,a=6 W=26 #=3,board,refillSeeds
+110,normal,normal,35,35,C=45 W=36 m=1 canal=8,C=45 W=36 m=3 canal=8,board,refillSeeds
+111,normal,normal,34,36,a=7 u=6 shutter=1 O=13,a=7 u=4 shutter=3 O=13,board shutters,randomIntervals refillSeeds
+112,normal,normal,28,36,C=26 #=1 vine=1 S=17 scroll=1,C=10 #=3 vine=3 S=8 scroll=3,board openingValues scrolls vines,refillSeeds
+113,hard,hard,24,24,a=3 u=3 I=3 C=13,a=3 u=3 I=3 C=13,,refillSeeds
+114,normal,normal,27,29,O=29 vine=2,O=29 vine=3,vines,refillSeeds
+115,normal,normal,26,28,a=9 u=9 I=4 gilding=38 W=13,a=9 u=9 I=4 gilding=38 W=13,,refillSeeds
+116,normal,normal,31,31,u=9 O=28 shutter=1 W=25,u=9 O=28 shutter=3 W=25,board shutters,randomIntervals refillSeeds
+117,normal,normal,24,30,r=4 a=7 I=2 W=12,r=4 a=7 I=3 W=12,board,refillSeeds
+118,normal,normal,24,28,r=4 O=8 shutter=1 S=18,r=4 O=8 shutter=3 S=18,board openingValues shutters,randomIntervals refillSeeds
+119,normal,normal,25,24,a=5 W=17 vine=1,a=6 W=16 vine=3,board openingValues vines,randomIntervals refillSeeds
+120,normal,normal,36,36,a=4 S=9 #=1 vine=1 canal=7 O=9,a=3 S=9 #=3 vine=3 canal=7 O=7,board vines,refillSeeds
+121,hard,hard,19,21,shutter=1 O=23 C=20,shutter=3 O=23 C=20,shutters,refillSeeds
+122,normal,normal,34,24,a=7 u=7 t=6 shutter=1 C=10,a=10 u=10 t=10 shutter=3 C=10,board shutters,randomIntervals refillSeeds
+123,normal,normal,28,26,u=9 W=32 I=2 C=18,u=9 W=30 I=3 C=18,board,randomIntervals refillSeeds
+124,normal,normal,34,36,a=5 W=13 m=1 scroll=1 C=13,a=4 W=9 m=3 scroll=3 C=10,board openingValues scrolls,randomIntervals refillSeeds saltStock
+125,normal,normal,33,33,vine=4 a=5 S=13 C=13,vine=4 a=6 S=13 C=13,,randomIntervals refillSeeds
+126,hard,hard,16,16,a=10 t=10 r=10 gilding=45 C=10,a=10 t=10 r=10 gilding=45 C=10,,randomIntervals refillSeeds
+127,normal,normal,24,28,W=50 vine=1,W=52 vine=3,board vines,refillSeeds
+128,normal,normal,24,25,u=17 t=15 shutter=1 S=55,u=17 t=15 shutter=3 S=55,board shutters,randomIntervals refillSeeds
+129,normal,normal,24,24,r=11 u=10 O=18 |=3 m=1,r=11 u=9 O=18 |=3 m=3,board,randomIntervals refillSeeds
+130,normal,normal,26,26,u=9 S=31 vine=2 C=26 |=3,u=9 S=31 vine=3 C=26 |=3,vines,randomIntervals refillSeeds
+131,normal,normal,24,24,r=7 u=11 m=1 S=21 canal=7,r=7 u=11 m=3 S=21 canal=7,board,randomIntervals refillSeeds
+132,superHard,superHard,15,15,a=3 W=14 I=2 m=1,a=3 W=22 I=3 m=3,board,randomIntervals refillSeeds
+133,normal,normal,25,26,r=8 O=43 #=1,r=8 O=43 #=3,board,randomIntervals refillSeeds
+134,normal,normal,36,36,a=5 W=15 vine=2,a=5 W=15 vine=3,vines,randomIntervals refillSeeds
+135,normal,normal,24,24,u=18 t=10 scroll=3 C=26,u=18 t=10 scroll=3 C=26,,refillSeeds
+136,normal,normal,29,32,r=7 C=27 #=1 vine=1 S=21,r=7 C=27 #=3 vine=3 S=21,board vines,refillSeeds
+137,normal,normal,24,26,W=95 |=3,W=95 |=3,,refillSeeds
+138,normal,normal,24,26,W=38 |=3 vine=2,W=38 |=3 vine=3,vines,refillSeeds
+139,normal,normal,28,28,r=6 |=3 W=22 O=20,r=6 |=3 W=22 O=20,,randomIntervals refillSeeds
+140,normal,normal,24,24,u=7 S=14 |=3 I=2 O=18,u=7 S=14 |=3 I=3 O=18,board,refillSeeds
+141,hard,hard,22,24,a=6 u=6 scroll=1 C=13,a=4 u=6 scroll=3 C=10,board openingValues scrolls,randomIntervals refillSeeds
+142,normal,normal,36,24,a=6 u=5 z=5 shutter=1 C=10,a=9 u=9 z=8 shutter=3 C=8,openingValues shutters,randomIntervals refillSeeds saltStock
+143,normal,normal,32,31,u=6 W=27 vine=2 C=22,u=6 W=27 vine=3 C=22,board vines,refillSeeds
+144,normal,normal,35,32,a=4 S=22 m=1 canal=12,a=4 S=22 m=3 canal=12,board,refillSeeds
+145,normal,normal,24,24,S=33 W=27 #=1 vine=2,S=33 W=27 #=3 vine=3,board vines,refillSeeds
+146,normal,normal,24,30,m=1 scroll=1 W=30,m=3 scroll=3 W=28,board scrolls,refillSeeds
+147,normal,normal,29,33,C=26 O=21 I=2 vine=2 #=1,C=26 O=21 I=3 vine=3 #=3,board vines,refillSeeds
+148,hard,hard,22,22,r=4 C=24 vine=2 scroll=1,r=3 C=12 vine=3 scroll=3,board openingValues scrolls vines,randomIntervals refillSeeds
+149,normal,normal,26,28,u=11 S=38 I=2 #=1,u=11 S=38 I=3 #=3,board,randomIntervals refillSeeds
+150,normal,normal,25,28,z=6 O=20 C=16 scroll=1,z=6 O=20 C=16 scroll=3,board scrolls,randomIntervals refillSeeds
+151,normal,normal,24,24,r=3 W=24 |=3 #=1 O=16,r=3 W=24 |=3 #=3 O=16,board,randomIntervals refillSeeds
+152,normal,normal,29,36,a=6 u=5 z=4 ink=1 W=10,a=5 u=5 z=4 ink=3 W=9,board ink openingValues,randomIntervals refillSeeds saltStock
+153,normal,normal,24,24,C=39 W=17 #=1 ink=1,C=38 W=10 #=3 ink=3,board ink openingValues,refillSeeds
+154,normal,normal,29,30,u=6 S=33 #=1,u=6 S=33 #=3,board,randomIntervals
+155,normal,normal,27,36,a=6 u=5 z=4 scroll=1 S=10,a=5 u=5 z=4 scroll=3 S=10,scrolls,randomIntervals refillSeeds
+156,normal,normal,24,24,C=280 #=1 t=10,C=280 #=3 t=11,board,refillSeeds
+157,hard,hard,16,17,u=10 z=8 ink=1 W=10 S=10,u=10 z=8 ink=3 W=10 S=10,board ink openingValues,randomIntervals refillSeeds
+158,normal,normal,29,32,a=6 z=6 shutter=1 W=13,a=5 z=6 shutter=3 W=12,board openingValues shutters,randomIntervals refillSeeds
+159,normal,normal,27,32,u=9 W=25 |=3 #=1 I=2 ink=1,u=9 W=16 |=3 #=3 I=3 ink=3,board ink,refillSeeds
+160,normal,normal,26,28,u=6 W=31 #=1 m=1 canal=7,u=6 W=31 #=3 m=3 canal=7,board,
+161,normal,normal,24,28,u=10 S=16 shutter=1 C=29,u=10 S=16 shutter=3 C=29,board shutters,refillSeeds
+162,normal,normal,36,27,p=3 a=5 u=6 C=10 ink=1,p=3 a=7 u=8 C=10 ink=3,board ink,randomIntervals
+163,hard,hard,22,24,r=3 a=3 p=3 vine=2 C=10,r=3 a=3 p=3 vine=3 C=10,board vines,randomIntervals refillSeeds
+164,normal,normal,24,24,ink=4 u=10 C=17,ink=4 u=10 C=17,,refillSeeds
+165,normal,normal,26,27,r=15 vine=1,r=15 vine=3,board vines,refillSeeds
+166,normal,normal,36,30,r=5 a=4 S=9 shutter=1 scroll=1,r=5 a=4 S=9 shutter=3 scroll=3,board openingValues scrolls shutters,randomIntervals refillSeeds
+167,normal,normal,24,24,u=7 S=34 canal=7,u=7 S=34 canal=7,,refillSeeds
+168,hard,hard,17,24,W=14 m=1 S=17 scroll=1,W=5 m=3 S=11 scroll=3,board companion openingValues scrolls,refillSeeds
+169,normal,normal,29,33,u=7 W=26 I=2 [=1 C=17,u=7 W=26 I=3 [=3 C=21,board facing,randomIntervals refillSeeds
+170,normal,normal,27,27,u=6 W=33 C=18 [=1,u=6 W=33 C=18 [=3,board facing,randomIntervals refillSeeds
+171,normal,normal,34,34,|=3 m=1 O=42,|=3 m=3 O=43,board,refillSeeds
+172,normal,normal,24,24,r=7 O=41 I=2,r=7 O=41 I=3,board openingValues,refillSeeds
+173,hard,hard,17,17,p=3 ink=1 C=34,p=3 ink=3 C=25,ink,refillSeeds
+174,normal,normal,36,35,u=3 C=18 #=1 vine=5 S=12,u=3 C=18 #=3 vine=5 S=12,board vines,refillSeeds
+175,normal,normal,30,36,p=3 a=7 u=4 scroll=1 O=10,p=3 a=6 u=4 scroll=3 O=9,board scrolls,randomIntervals refillSeeds
+176,normal,normal,24,24,p=3 u=10 z=10 shutter=1 O=10,p=3 u=10 z=10 shutter=3 O=10,board openingValues shutters,randomIntervals refillSeeds
+177,normal,normal,24,26,u=7 O=28 C=21 [=1,u=7 O=28 C=21 [=3,board facing openingValues,randomIntervals refillSeeds
+178,normal,normal,24,27,p=3 u=10 C=9 shutter=1,p=3 u=10 C=9 shutter=3,board openingValues shutters,refillSeeds
+179,normal,normal,24,25,t=17 O=74 |=3,t=17 O=74 |=3,,randomIntervals refillSeeds
+180,normal,normal,36,33,r=6 u=7 I=2 ink=1 O=18,r=13 u=7 I=3 ink=3 O=18,board ink,randomIntervals refillSeeds
+181,hard,hard,23,24,a=5 O=28 ink=1,a=5 O=16 ink=3,board ink,randomIntervals refillSeeds
+182,normal,normal,28,24,n=3 u=6 C=13 [=1 shutter=1,n=3 u=13 C=13 [=3 shutter=3,board facing openingValues shutters,randomIntervals
+183,normal,normal,25,28,z=7 O=27 n=3 [=1,z=7 O=27 n=3 [=3,board facing,refillSeeds
+184,normal,normal,30,33,u=7 O=28 I=2 m=1 C=17,u=7 O=28 I=3 m=3 C=17,board,randomIntervals
+185,normal,normal,36,36,a=5 O=13 #=1 I=2 vine=2 C=12,a=5 O=13 #=3 I=3 vine=3 C=12,board vines,refillSeeds
+186,normal,normal,32,32,#=1 m=1 O=42,#=3 m=3 O=42,board,refillSeeds
+187,normal,normal,26,24,O=31 I=1 ink=1 W=28 canal=8,O=33 I=3 ink=3 W=28 canal=8,board ink openingValues,refillSeeds
+188,hard,hard,17,21,C=8 [=1 ink=1 O=26,C=7 [=3 ink=3 O=22,board facing ink openingValues,
+189,normal,normal,25,27,u=4 S=20 #=1 vine=2 C=24,u=4 S=20 #=3 vine=3 C=24,board vines,randomIntervals refillSeeds
+190,normal,normal,26,30,S=45 shutter=1 vine=2 W=17 canal=7,S=45 shutter=3 vine=3 W=17 canal=7,shutters vines,refillSeeds
+191,normal,normal,29,28,r=7 C=38 I=2 W=18,r=7 C=38 I=3 W=18,board,refillSeeds
+192,normal,normal,29,31,r=5 C=15 |=3 I=2 ?=1 S=17,r=7 C=10 |=3 I=3 ?=3 S=11,board facing,randomIntervals refillSeeds
+193,normal,normal,31,36,a=5 O=13 I=2 vine=2 ?=1 S=13,a=4 O=6 I=3 vine=3 ?=3 S=5,board facing vines,randomIntervals refillSeeds
+194,hard,hard,18,18,p=3 r=4 shutter=1 O=15,p=3 r=4 shutter=3 O=16,board shutters,randomIntervals refillSeeds
+195,normal,normal,27,29,a=9 u=9 ink=1 W=10 O=10,a=9 u=9 ink=3 W=10 O=10,board ink openingValues,refillSeeds
+196,normal,normal,24,25,u=7 n=4 vine=2 W=31,u=7 n=4 vine=3 W=31,board vines,refillSeeds
+197,normal,normal,28,29,u=10 n=4 ?=1 W=33,u=10 n=4 ?=3 W=33,board facing,
+198,normal,normal,36,34,C=22 O=17 vine=1,C=22 O=17 vine=3,board vines,refillSeeds
+199,normal,normal,29,30,C=38 ?=1,C=38 ?=3,board facing,refillSeeds
+200,normal,normal,36,36,r=4 a=5 |=3 #=1 vine=1 W=13,r=4 a=3 |=3 #=3 vine=3 W=13,board vines,randomIntervals refillSeeds
+201,hard,hard,19,17,p=3 W=36 #=1 m=1,p=3 W=37 #=3 m=3,board,refillSeeds
+202,normal,normal,28,31,~=5 u=10 C=24 #=2 [=1,~=5 u=10 C=18 #=3 [=3,board facing openingValues,randomIntervals refillSeeds
+203,normal,normal,27,27,u=9 S=30 I=2 [=1 W=17,u=9 S=30 I=3 [=3 W=17,board facing openingValues,refillSeeds
+204,normal,normal,28,30,~=6 t=5 C=50 [=1,~=6 t=5 C=50 [=3,board facing,refillSeeds
+205,normal,normal,24,24,W=39 vine=2 canal=7,W=41 vine=3 canal=7,vines,refillSeeds
+206,normal,normal,24,24,shutter=1 O=74 z=13 t=10,shutter=3 O=74 z=13 t=10,board shutters,refillSeeds
+207,hard,hard,20,24,~=5 ?=1,~=5 ?=3,board facing,randomIntervals refillSeeds
+208,normal,normal,36,36,~=4 O=24 [=1 vine=2 C=19,~=4 O=20 [=3 vine=3 C=15,board facing vines,randomIntervals refillSeeds
+209,normal,normal,31,36,a=5 r=4 ~=4 #=2 vine=1 W=10,a=3 r=4 ~=4 #=3 vine=3 W=10,board vines,randomIntervals refillSeeds
+210,normal,normal,27,26,W=37 ?=1 n=3 S=17,W=38 ?=3 n=3 S=17,board facing,refillSeeds
+211,normal,normal,35,36,~=5 u=7 |=3 [=1 W=10 O=10,~=3 u=4 |=3 [=3 W=10 O=10,board facing,randomIntervals
+212,normal,normal,26,29,a=7 r=3 flower=1 W=10,a=7 r=3 flower=3 W=10,board flowers,randomIntervals refillSeeds
+213,hard,hard,16,17,u=3 a=3 O=13 [=1 flower=1,u=3 a=3 O=13 [=3 flower=3,board facing flowers openingValues,randomIntervals refillSeeds
+214,normal,normal,30,36,~=3 r=7 C=18 #=1 ink=1,~=3 r=3 C=18 #=3 ink=3,board companion ink,randomIntervals refillSeeds
+215,normal,normal,36,36,~=4 u=14 [=1 m=1 C=29,~=4 u=14 [=3 m=3 C=27,board facing openingValues,refillSeeds
+216,normal,normal,24,25,p=3 z=9 S=38 ?=1,p=3 z=9 S=38 ?=3,board facing,randomIntervals refillSeeds
+217,normal,normal,25,33,p=3 u=10 O=36 flower=1,p=3 u=10 O=36 flower=3,board flowers,randomIntervals refillSeeds
+218,normal,normal,31,31,C=35 S=39 vine=2,C=35 S=39 vine=3,vines,refillSeeds
+219,normal,normal,28,25,S=44 I=1 vine=2 W=23 canal=10,S=44 I=3 vine=3 W=23 canal=10,board openingValues vines,refillSeeds
+220,normal,normal,34,36,a=6 ~=4 |=3 ink=1 W=13,a=3 ~=3 |=3 ink=3 W=13,board ink,randomIntervals refillSeeds
+221,hard,hard,24,23,O=23 shutter=1 n=3 m=1 W=14,O=19 shutter=3 n=3 m=3 W=10,board openingValues shutters,refillSeeds
+222,normal,normal,24,26,@=10 C=10 [=1 z=10 t=10,@=10 C=10 [=3 z=10 t=10,board facing,randomIntervals refillSeeds
+223,normal,normal,35,32,a=5 u=5 @=5 #=1 ?=1 vine=1,a=3 u=3 @=3 #=3 ?=3 vine=3,board facing vines,randomIntervals refillSeeds
+224,normal,normal,29,36,p=3 W=26 I=1 scroll=2 r=3 m=1,p=3 W=22 I=3 scroll=3 r=3 m=3,board scrolls,randomIntervals refillSeeds
+225,normal,normal,25,28,t=10 u=10 [=1 flower=2 n=3 S=10,t=10 u=10 [=3 flower=3 n=3 S=10,board facing flowers,refillSeeds
+226,hard,hard,16,16,a=7 @=6 S=8 flower=1 z=3,a=9 @=6 S=8 flower=3 z=3,board flowers openingValues,randomIntervals refillSeeds
+227,normal,normal,28,31,O=43 ?=1 m=1,O=43 ?=3 m=3,board facing,refillSeeds
+228,normal,normal,24,35,r=4 u=5 ink=1 C=21,r=4 u=4 ink=3 C=21,board ink,refillSeeds
+229,normal,normal,30,34,p=3 O=39 #=2 ]=1 shutter=1 S=13,p=3 O=39 #=3 ]=3 shutter=3 S=13,board facing openingValues shutters,refillSeeds
+230,normal,normal,24,25,t=11 z=10 W=68 I=1 ]=1,t=11 z=10 W=65 I=3 ]=3,board facing openingValues,refillSeeds
+231,normal,normal,29,29,r=6 W=32 |=3 I=3 n=3 gilding=47,r=6 W=32 |=3 I=3 n=3 gilding=47,,
+232,normal,normal,33,32,p=3 u=8 S=10 flower=1 I=1 a=5,p=3 u=8 S=10 flower=3 I=3 a=5,board flowers,refillSeeds
+233,normal,normal,31,31,u=11 a=5 O=13 [=1 m=1 canal=5,u=11 a=5 O=13 [=3 m=3 canal=5,board facing,refillSeeds
+234,normal,normal,36,36,p=3 r=3 S=8 vine=1 scroll=1,p=3 r=4 S=8 vine=3 scroll=3,board maxRank openingValues scrolls vines,phosphorusEvery randomIntervals refillSeeds
+235,normal,normal,36,36,a=3 @=3 ?=1 ink=1 C=13,a=3 @=3 ?=3 ink=3 C=13,board facing ink,randomIntervals refillSeeds
+236,normal,normal,36,36,u=10 O=10 #=1 ink=2 n=3 C=10,u=3 O=8 #=3 ink=3 n=3 C=10,board ink,randomIntervals refillSeeds
+237,hard,superHard,18,15,@=11 O=16 |=3 ]=1 m=1 S=19,@=11 O=16 |=3 ]=3 m=3 S=19,board facing,randomIntervals refillSeeds
+238,normal,normal,28,31,r=11 C=8 a=6 vine=1,r=11 C=8 a=6 vine=3,board vines,randomIntervals refillSeeds
+239,normal,normal,28,32,~=3 C=19 ]=1 ink=1 u=6,~=3 C=17 ]=3 ink=3 u=6,board facing ink openingValues,randomIntervals refillSeeds
+240,normal,normal,28,33,p=3 O=48 flower=2 I=1 #=1,p=3 O=48 flower=3 I=3 #=3,board flowers,
+241,normal,normal,33,35,W=37 [=1 m=1 u=6 S=14,W=36 [=3 m=3 u=6 S=14,board facing,refillSeeds
+242,normal,normal,26,28,+=10 O=10 shutter=1 n=3 m=1 S=10,+=10 O=10 shutter=3 n=3 m=3 S=10,board shutters,randomIntervals refillSeeds
+243,hard,hard,24,24,r=5 +=9 W=10 vine=1 a=5 #=1,r=6 +=9 W=10 vine=3 a=5 #=3,board vines,randomIntervals refillSeeds
+244,normal,normal,36,36,u=11 canal=8 scroll=1 a=4 vine=1,u=7 canal=8 scroll=3 a=4 vine=3,board openingValues scrolls vines,randomIntervals
+245,normal,normal,31,36,~=4 C=44 ?=1 m=1 ]=1 [=1,~=4 C=35 ?=3 m=3 ]=3 [=3,board facing openingValues,refillSeeds
+246,normal,normal,24,24,t=10 z=10 n=3 O=10 I=3 gilding=44,t=10 z=10 n=3 O=10 I=3 gilding=44,,refillSeeds
+247,normal,normal,30,32,p=3 |=3 C=42 ink=1,p=3 |=3 C=35 ink=3,board ink maxRank openingValues,phosphorusEvery
+248,hard,normal,21,28,+=7 shutter=1 n=3 W=23 m=1,+=5 shutter=3 n=3 W=23 m=3,board shutters,refillSeeds
+249,normal,normal,25,25,a=9 u=10 @=10 :=2 O=10,a=10 u=10 @=10 :=3 O=10,board,randomIntervals
+250,normal,normal,36,36,p=3 flower=2 C=10 :=2 a=3 u=4,p=3 flower=3 C=10 :=3 a=5 u=6,board flowers,randomIntervals refillSeeds
+251,normal,hard,28,24,a=4 u=4 vine=1 S=13 canal=8 [=1,a=6 u=7 vine=3 S=12 canal=8 [=3,board facing openingValues vines,randomIntervals
+252,normal,normal,30,29,+=11 O=50 ]=1 ink=2 [=1 #=1,+=4 O=15 ]=3 ink=3 [=3 #=3,board facing ink openingValues,randomIntervals refillSeeds
+253,normal,normal,36,29,W=29 O=32 I=1 ?=1 vine=1 canal=12,W=25 O=28 I=3 ?=3 vine=3 canal=12,board facing openingValues vines,refillSeeds
+254,hard,normal,24,30,~=3 shutter=1 S=18,~=3 shutter=3 S=16,board openingValues shutters,randomIntervals
+255,normal,normal,25,26,a=11 u=6 I=1 C=13,a=10 u=12 I=3 C=13,board,randomIntervals refillSeeds
+256,normal,normal,24,35,+=7 @=4 C=29 #=1 I=1 ink=2,+=7 @=11 C=23 #=3 I=3 ink=3,board ink,randomIntervals
+257,normal,normal,30,28,r=4 u=8 :=2 m=1 O=40,r=7 u=8 :=3 m=3 O=40,board,randomIntervals refillSeeds
+258,normal,normal,32,35,@=6 +=9 ~=3 ]=1 C=10,@=6 +=9 ~=3 ]=3 C=10,board facing,refillSeeds
+259,normal,normal,28,28,p=3 W=19 #=1 ink=2 C=18,p=3 W=19 #=3 ink=3 C=18,board ink,refillSeeds
+260,normal,normal,29,36,u=9 a=7 +=8 :=2 m=1 scroll=1,u=7 a=7 +=8 :=3 m=3 scroll=3,board scrolls,refillSeeds

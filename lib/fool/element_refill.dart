@@ -1,6 +1,32 @@
 part of 'element_deal.dart';
 
 extension _ElementRefillSupply on ElementDeal {
+  void _prepareLesson(Set<int> incoming) {
+    void supply(String cell, ElementTile tile) {
+      final i = size.parseCell(cell);
+      if (incoming.contains(i)) board[i] = tile;
+    }
+
+    switch ((puzzle.id, moves)) {
+      case ('001', 1):
+        supply('A1', ElementTile.sword);
+      case ('001', 2):
+        supply('A2', ElementTile.sword);
+      case ('005', 1):
+        supply('A1', ElementTile.cup);
+      case ('005', 2):
+        supply('B3', ElementTile.cup);
+        supply('B2', ElementTile.blank);
+      case ('005', 4):
+        supply('F1', ElementTile.sword);
+        supply('F2', ElementTile.sword);
+      case ('005', 6):
+        supply('A1', ElementTile.cup);
+      case ('026', 2):
+        supply('C2', ElementTile.coin);
+    }
+  }
+
   bool _saltLane(int column) {
     if (_mixedRefill) {
       final leftBank = column * 2 < size.columns;
@@ -29,6 +55,9 @@ extension _ElementRefillSupply on ElementDeal {
   }
 
   bool _due(ElementTile goal, int draw, int interval, {int width = 1}) {
+    if (_randomSupply && !legacyIntervals) {
+      interval = level.randomIntervals[goal] ?? interval;
+    }
     final slot = draw % interval;
     if (legacyIntervals ||
         refillSeed == null ||
@@ -50,6 +79,9 @@ extension _ElementRefillSupply on ElementDeal {
     final columnDraw = _columnArrivals[x]++;
 
     _seed = (1664525 * _seed + 1013904223) & 0xffffffff;
+    if (_randomSupply && puzzle.id == '005' && arrivals == 17 && moves == 4) {
+      return ElementTile.cup2;
+    }
     if (arrivals == level.foolArrival &&
         (_legacyPowerRules || puzzle.awardsFool && level.practiceFool)) {
       return ElementTile.fool;
@@ -140,7 +172,10 @@ extension _ElementRefillSupply on ElementDeal {
         return ElementTile.blank;
       }
     }
-    if (level.saltEvery > 0 && !saltLane && columnDraw % 6 != 5) {
+    if (!_randomSupply &&
+        level.saltEvery > 0 &&
+        !saltLane &&
+        columnDraw % 6 != 5) {
       return ElementTile.values[(level.seed + x ~/ 4) % 4];
     }
     return suit;
@@ -186,6 +221,11 @@ extension _ElementRefillSupply on ElementDeal {
       if (shape.diamond || !_matching(shape)) continue;
       for (final cell in shape.path.take(4)) {
         final pip = board[cell];
+        if (_randomSupply &&
+            moves < puzzle.compulsoryMoves &&
+            level.guide[moves].contains(cell)) {
+          continue;
+        }
         if (!pip.pip ||
             pip == before[cell] ||
             heldByCover(cell) ||

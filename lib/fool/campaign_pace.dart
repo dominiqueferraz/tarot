@@ -48,6 +48,7 @@ extension CampaignTargets on RefillPace {
         '075' || '205' || '210' => 16,
         '250' || '260' => 15,
         '049' => 14,
+        '088' when puzzle.elements.scrolls.length == 3 => 14,
         '109' => 13,
         '066' || '083' || '088' || '149' => 12,
         '097' || '129' || '255' => 11,

@@ -1,51 +1,53 @@
 # The Fool · 001–024
 
-## Playable deals · version 94
+## Playable deals · version 95
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-| Deal | Tier | Moves | Objectives | Reference opening |
-|---|---|---:|---|---|
-| 001 | Normal | 27 | 35 cup | `A4 B4;A2 C2 C4 A4 A2` |
-| 002 | Normal | 25 | 30 sword | `B2 D2 D4 B4 B2;D5 E5 E6 D6` |
-| 003 | Normal | 30 | puppy, 38 cup | `B1 B2 A2 A3;A3 A4 B4 B5 B6` |
-| 004 | Normal | 28 | 21 wand, 20 sword | `C3 D3;C3 F3 F4 C4 C3` |
-| 005 | Normal | 35 | 62 cup | `A4 B4 B3;B4` |
-| 006 | Normal | 33 | 23 wand, 29 cup | `E2 G2 G4 E4 E2;B5 B4 C4 D4` |
-| 007 | Normal | 35 | 33 sword | `D2 D1;E2 G2 G6 E6 E2` |
-| 008 | Normal | 24 | 16 coin, 19 cup | `B3 D3 D6 B6 B3;F2 F3 F4 E4` |
-| 009 | Normal | 36 | puppy, 29 coin | `B4 B5 C5 D5 E5;E5 E6` |
-| 010 | Normal | 24 | 14 wand, 9 sword, 14 coin | `H7 G7;B2 C2 C4 B4 B2` |
-| 011 | Normal | 36 | 17 salt, 19 wand | `C1 C2;A2 B2` |
-| 012 | Normal | 36 | 10 salt, 20 cup | `B1 C1 D1 E1;C1 B1 A1` |
-| 013 | Normal | 36 | 7 salt, 14 wand, 3 scrolls | `C3 D3 E3 E4;F3 F4 E4` |
-| 014 | Normal | 26 | 14 salt, 1 scroll | `F2 F3;E3` |
-| 015 | Normal | 34 | 11 salt, 9 coin, 1 scroll | `C3 F3 F4 C4 C3;E3 F3 G3 G4 F4` |
-| 016 | Normal | 36 | 9 salt, 1 scroll | `C1 D2 C3 B2 C1;E5 D5 D6` |
-| 017 | Hard | 20 | puppy, 6 salt, 1 scroll | `G1 F1 E1 E2 D2;F3 F2` |
-| 018 | Normal | 34 | 13 salt, 15 coin, 1 scroll | `C6 H6 H7 C7 C6;B1 B2` |
-| 019 | Normal | 36 | 7 salt, 1 scroll | `A2;C3 D4 C5 B4 C3` |
-| 020 | Normal | 36 | 11 salt, 1 scroll, 12 wand | `F7 G7;D2 G2 G3 D3 D2` |
-| 021 | Normal | 36 | 10 salt, 48 gilding | `E2 D2 D3 C3 C2;B3 G3 G4 B4 B3` |
-| 022 | Normal | 36 | puppy, 9 salt, 42 gilding | `E3 E2 D2 D3 C3;F3 F4 G4` |
-| 023 | Normal | 31 | 7 salt, 43 gilding | `C1 F1 F2 C2 C1;D1 F3 D5 B3 D1` |
-| 024 | Hard | 18 | 12 salt, 1 scroll | `E2;D1 E1 F1 F2 F3` |
+| Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
+|---|---|---|---:|---|---:|
+| 001 | Normal | 6 × 6 | 27 | 35 cup | 3 |
+| 002 | Normal | 5 × 6 | 25 | 30 sword | 1 |
+| 003 | Normal | 6 × 7 | 30 | puppy, 38 cup | 0 |
+| 004 | Normal | 6 × 6 | 28 | 21 wand, 20 sword | 0 |
+| 005 | Normal | 8 × 8 | 35 | 62 cup | 8 |
+| 006 | Normal | 8 × 6 | 33 | 23 wand, 29 cup | 0 |
+| 007 | Normal | 7 × 6 | 35 | 33 sword | 0 |
+| 008 | Normal | 6 × 7 | 24 | 16 coin, 19 cup | 0 |
+| 009 | Normal | 8 × 8 | 36 | puppy, 29 coin | 0 |
+| 010 | Normal | 8 × 8 | 24 | 18 wand, 9 sword, 16 coin | 0 |
+| 011 | Normal | 8 × 6 | 26 | 17 salt, 19 wand | 7 |
+| 012 | Normal | 6 × 5 | 36 | 10 salt, 20 cup | 0 |
+| 013 | Normal | 6 × 6 | 36 | 6 salt, 14 wand, 3 scroll | 0 |
+| 014 | Normal | 6 × 5 | 33 | 7 salt, 3 scroll | 0 |
+| 015 | Normal | 7 × 5 | 36 | 8 salt, 7 coin, 3 scroll | 0 |
+| 016 | Normal | 7 × 7 | 25 | 15 salt, 3 scroll | 1 |
+| 017 | Hard | 7 × 6 | 24 | puppy, 5 salt, 3 scroll | 0 |
+| 018 | Normal | 8 × 8 | 36 | 10 salt, 15 coin, 3 scroll | 0 |
+| 019 | Normal | 8 × 6 | 36 | 10 salt, 3 scroll | 1 |
+| 020 | Normal | 8 × 8 | 36 | 6 salt, 3 scroll, 9 wand | 0 |
+| 021 | Normal | 7 × 7 | 32 | 10 salt, 48 gilding | 0 |
+| 022 | Normal | 7 × 6 | 36 | puppy, 9 salt, 42 gilding | 0 |
+| 023 | Normal | 7 × 7 | 31 | 7 salt, 43 gilding | 0 |
+| 024 | Hard | 8 × 8 | 24 | 9 salt, 3 scroll | 0 |
 
 ### 011 · The Crossing
 
-The seven compulsory moves collect five Salt. Following the optional Coins trace to B4 and then the Salt square leaves eight Salt to collect across all six refill patterns. The player can repeat the square while the grains are fresh or take the pair at B3–C3 and work towards a Wands sweep. The higher stock limit gives new Salt room to arrive while older grains harden. Deals already in progress keep their previous goals and supply until restart.
+The seven compulsory moves teach Salt. After those moves the player has up to 19 of the 26 standard moves left and can decline the suggested Coins trace and Salt square. The [campaign report](spreading-boards.md#stochastic-campaign--version-95) measures both the work left after compulsory teaching and the moves made without following hints.
 
-The [reference replay](../../test/element_replays.dart) follows both hints, takes B3–C3 and C3–D3, then sweeps Wands with D1–E1–E3–D3–D1. It wins in 17 moves. Starting free play with G2–G3–F3–F4–G4 wins in 16. The recovery spends a scoreless move on C2–C1 and wins in 19. All three earn three stars. Repeating the Salt square immediately after both hints leads to the fastest recorded clear in 11 moves. Separate replays finish Salt first in 18 moves and Wands first in 17. One last-turn replay wins a single star, while another ends one grain short.
+### 016 · The Drawbridge
 
-The [move-order checks](../../test/element_move_orders_test.dart) found a winning alternative for each of the ten free decisions. Playing G2–G3–F3–F4–G4 before D5–D6–C6 wins in 15 moves. The reverse order wins in 20. The [campaign audit](spreading-boards.md#calibration) recorded a median of 24 moves among wins. Three simulated losses lacked Wands and one lacked Salt.
+The opening Cups diamond purifies four grains. Eleven more Salt and three Scrolls remain on Standard. The 25 moves include the diamond. Check that the player can finish a half-open Scroll before it closes.
 
-The 17-move route passed on the Tarot Duo Tests iPhone simulator with the English engraved deck, from preview through the countdown and back to the Path. Both runs held and cancelled B3–C3 before committing it. The reduced-motion run muted effects. The normal-motion run disabled haptics. A phone-sized Android widget replay checked the Salt animation frames. Sound and vibration on physical hardware remain unverified.
+### 019 · Lamp and Line
+
+Keep the 8 × 6 board. The only compulsory gesture is the first Fool shuffle at A2. The player can then trace a Salt diamond or take a different action. Clear ten Salt and three Scrolls. The next Fool is optional. Measure each independent attempt with a fresh supply.
 
 ### 020 · The Mooring
 
 The December 28 playtest request moved the [reserve lesson](../mechanics.md#arcana-reserve) from 022 to the deal immediately after earning the Fool. The gauge could already charge here. The change moves the optional example, the first missed draw explanation and guide recovery together. It leaves the unlock, rewards and move budget unchanged.
 
-Trace F7–G7 to bring a Wand to G3. Close D2–G2–G3–D3–D2 to sweep Wands and fire the Three at E5. The [reserve replay](../../test/element_replays.dart) uses two moves for the example and another 15 to win three stars. A different opening dismisses the suggestion. The independent clear takes 22 moves. Slack Water at 022 now leaves the player to choose between leading the puppy and making a shape.
+The optional example begins with F7–G7. A different opening dismisses the suggestion. The player can choose when to use a charged reserve. Check the first missed draw, the award and placement through the board controls.
 
 ## Teaching and practice
 

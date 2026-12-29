@@ -41,7 +41,7 @@ level,mechanics
 040,companion numbered scroll stamp sulfur
 041,numbered salt stone
 042,fool numbered scroll stamp sulfur
-043,numbered salt scroll stone sulfur
+043,numbered salt scroll sulfur
 044,numbered stone sulfur
 045,magician numbered salt scroll sulfur
 046,fool magician numbered scroll slide stamp sulfur
@@ -232,7 +232,7 @@ level,mechanics
 231,bell copper cracked gilding gold iron numbered press
 232,flower iron lead numbered press salt sulfur
 233,canal mercury numbered salt shield slide sulfur
-234,companion copper lead phosphorus scroll vine
+234,companion copper lead numbered scroll vine
 235,antimony ink mirror phosphorus salt wheel
 236,cracked gold ink numbered stone sulfur wheel
 237,antimony bell cogwheel mercury numbered stamp wheel
@@ -245,11 +245,11 @@ level,mechanics
 244,canal cracked numbered salt scroll sulfur vine
 245,cogwheel mercury mirror numbered phosphorus shield slide
 246,gilding gold iron numbered press silver stamp tin
-247,bell ink lead
+247,bell ink lead numbered phosphorus stamp
 248,companion gold mercury numbered shutter stamp zinc
 249,antimony elastic numbered salt sulfur
 250,cracked elastic flower lead numbered salt sulfur
-251,canal cracked numbered salt shield slide sulfur vine
+251,canal cracked numbered salt shield slide stamp sulfur vine
 252,cogwheel ink numbered press shield stone zinc
 253,canal iron mirror numbered press slide stamp tin vine
 254,companion copper cracked numbered phosphorus shutter silver stamp

@@ -178,9 +178,7 @@ View visible(
               d.puzzle.id == '021' ||
               d.teachesScroll) &&
           d.moves < d.level.suggestions.length
-      ? d.teachesScroll && d.moves == 1
-            ? d.scrollReleaseHint?.path
-            : d.level.suggestions[d.moves]
+      ? d.suggestedStroke?.path
       : d.moves == 0 &&
             d.level.suggestions.isNotEmpty &&
             d.board[d.level.suggestions.first.last].stamped
@@ -230,9 +228,7 @@ View visible(
     goals: counters ?? remaining(d),
     moves: d.remaining,
     hint: hint == null ? null : List.unmodifiable(hint),
-    optional: d.tutorialStep != null
-        ? d.level.optionalGuide
-        : suggestion != null,
+    optional: d.tutorialStep != null ? d.level.optionalGuide : hint != null,
     rank: d.level.maxRank,
     diamonds: d.puzzle.allowsDiamonds,
     sparks: d.level.sulfurLines,

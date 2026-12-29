@@ -354,6 +354,9 @@ extension _ElementGravity on ElementDeal {
         final key = traceForms[i] ?? tile.goalKey;
         if (score &&
             (collect || tile.isIron || tile.isPhosphorus) &&
+            (tile != ElementTile.elastic ||
+                level.legacyElastic ||
+                i == path.first) &&
             level.goals.containsKey(key)) {
           progress.update(key, (n) => n + 1, ifAbsent: () => 1);
         }
@@ -414,7 +417,9 @@ extension _ElementGravity on ElementDeal {
     if (secondFoal case final second?) held.add(second);
     if (hasBell && !holes.contains(level.bellCell)) held.add(level.bellCell);
     if (hasElastic) {
-      held.addAll(level.elasticEnds.where((i) => !holes.contains(i)));
+      held.addAll(
+        level.elasticEnds.where((i) => _anchoredEnd(i) && !holes.contains(i)),
+      );
     }
     held.addAll(_wallStrength.keys);
     facing.removeWhere((cell, _) => holes.contains(cell));

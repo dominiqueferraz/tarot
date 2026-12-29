@@ -228,6 +228,7 @@ class ElementDeal {
     this.legacyGoalSupply = false,
     this.legacyRotation = false,
     this.legacyIntervals = false,
+    this.legacySupply = false,
     this.legacyGilding = false,
     this.fixedScrolls = false,
     this.legacyInteractions = false,
@@ -244,7 +245,8 @@ class ElementDeal {
        presses = Set.of(puzzle.elements.presses),
        _wallStrength = Map.of(puzzle.elements.stones),
        _seed =
-           (puzzle.elements.guide.isEmpty ||
+           (!legacySupply ||
+                   puzzle.elements.guide.isEmpty ||
                    puzzle.elements.optionalGuide && !legacyOpeningRules
                ? refillSeed
                : null) ??
@@ -299,6 +301,7 @@ class ElementDeal {
       legacyGoalSupply,
       legacyRotation,
       legacyIntervals,
+      legacySupply,
       legacyGilding;
   int _substantialRefills = 0;
   final bool legacyInteractions;
@@ -658,6 +661,9 @@ class ElementDeal {
   List<int>? get lesson =>
       moves < level.guide.length ? level.guide[moves] : null;
 
+  bool get _diamondPractice => level.diamondPractice && !_randomSupply;
+
+  bool get _randomSupply => refillSeed != null && !legacySupply;
   bool get teachesScroll => puzzle.id == '013' && level.suggestions.length == 2;
 
   ElementStroke? get scrollReleaseHint {
@@ -679,7 +685,48 @@ class ElementDeal {
   }
 
   bool get _guidedSupply =>
-      lesson != null && (legacyOpeningRules || !level.optionalGuide);
+      !_randomSupply &&
+      lesson != null &&
+      (legacyOpeningRules || !level.optionalGuide);
+
+  ElementStroke? get suggestedStroke {
+    if (moves >= level.suggestions.length) return null;
+    if (teachesScroll && moves == 1) return scrollReleaseHint;
+    final move = inspect(level.suggestions[moves]);
+    if (puzzle.id != '011' || moves < puzzle.compulsoryMoves) return move;
+    if (moves == puzzle.compulsoryMoves) {
+      if (move != null && endsOnElement(move.path)) return move;
+      return options(includeShapes: false)
+          .where(
+            (candidate) =>
+                candidate.kind == ElementMove.trace &&
+                endsOnElement(candidate.path),
+          )
+          .firstOrNull;
+    }
+    if (move != null &&
+        move.kind == ElementMove.rectangle &&
+        board[move.path.first].grain) {
+      return move;
+    }
+    return options()
+        .where(
+          (candidate) =>
+              candidate.kind == ElementMove.rectangle &&
+              board[candidate.path.first].grain,
+        )
+        .firstOrNull;
+  }
+
+  ElementStroke? get practiceDiamond {
+    if (!level.practiceFool || moves != 1) return null;
+    return options()
+        .where(
+          (move) =>
+              move.kind == ElementMove.diamond && board[move.path.first].grain,
+        )
+        .firstOrNull;
+  }
 
   bool _missedTurn = false;
   List<int>? get tutorialStep => _missedTurn ? null : lesson;
@@ -750,7 +797,7 @@ class ElementDeal {
 
   bool _blocked(ElementOutline shape) =>
       hasBell && shape.onEdge(level.bellCell) ||
-      hasElastic && level.elasticEnds.any(shape.onEdge) ||
+      level.elasticEnds.any((i) => _anchoredEnd(i) && shape.onEdge(i)) ||
       fences.isNotEmpty && _crossesFence(shape._perimeter, closed: true) ||
       scrolls.any(shape.onEdge) ||
       shutters.any(shape.onEdge) ||
@@ -1950,17 +1997,17 @@ class ElementDeal {
     final path = stroke.path;
     final guide = lesson;
     final arrivalsBefore = arrivals;
-    final freePlay = !_guidedSupply;
+    final adaptRefill = !_guidedSupply;
     final trackRecovery =
-        puzzle.difficulty == PuzzleDifficulty.normal && freePlay;
+        puzzle.difficulty == PuzzleDifficulty.normal && adaptRefill;
     final hasSuitGoals = level.goals.keys.any((tile) => tile.pip);
     final scarceSuits = trackRecovery && hasSuitGoals
         ? _unfinishedSuits.where((suit) => _pipCount(suit) < 2).toList()
         : const <ElementTile>[];
-    final before = freePlay ? _remainingGoals : 0;
+    final before = adaptRefill ? _remainingGoals : 0;
     final partialBefore = halfOpenScrolls.length + openShutters.length;
     final counters =
-        freePlay &&
+        adaptRefill &&
             (!legacyObstacleHits || level.hasObstacleCounter || level.hasMarks)
         ? {for (final key in level.goals.keys) key: _owed(key)}
         : null;
@@ -1974,9 +2021,9 @@ class ElementDeal {
     wander = null;
     _aged = showSpread ? <ElementTile>{} : null;
     final beforeSquare =
-        freePlay &&
+        adaptRefill &&
             moves >= legacySquareMoves &&
-            !level.diamondPractice &&
+            !_diamondPractice &&
             stroke.kind == ElementMove.rectangle
         ? List.of(board)
         : null;
@@ -1996,7 +2043,11 @@ class ElementDeal {
             },
       waves: stroke.resolutions.length,
     );
-    if (freePlay && (stroke.isShape || stroke.cascades)) combinations++;
+    if (adaptRefill &&
+        moves >= puzzle.compulsoryMoves &&
+        (stroke.isShape || stroke.cascades)) {
+      combinations++;
+    }
     final turn = stroke.clockwise != null && stains.isNotEmpty
         ? BoardTurn(size, clockwise: stroke.clockwise!)
         : null;
@@ -2069,15 +2120,17 @@ class ElementDeal {
     final scoreless =
         partialBefore >= halfOpenScrolls.length + openShutters.length &&
         (counters == null
-            ? freePlay && _remainingGoals == before
+            ? adaptRefill && _remainingGoals == before
             : !counters.entries.any(
                 (e) => e.value > 0 && _owed(e.key) < e.value,
               ));
     _scorelessMoves = scoreless ? _scorelessMoves + 1 : 0;
     moves++;
     _zincDraws = 0;
-    final rescue = freePlay && _behindPace;
-    final challenge = freePlay && !rescue ? _activePace : RefillPace.standard;
+    final rescue = adaptRefill && _behindPace;
+    final challenge = adaptRefill && !rescue
+        ? _activePace
+        : RefillPace.standard;
     final skilled = challenge.index >= RefillPace.skilled.index;
     final blazing = challenge.usesBlazingRefills;
     final helpRefill =
@@ -2086,7 +2139,7 @@ class ElementDeal {
             trackRecovery &&
             _scorelessMoves == 1 &&
             moves % 3 == 2 &&
-            !level.diamondPractice &&
+            !_diamondPractice &&
             hasSuitGoals;
     if (!finished && !_guidedSupply) {
       if (stroke.kind != ElementMove.renew &&
@@ -2095,19 +2148,19 @@ class ElementDeal {
             moves - _lastRescue >= refillPace.cooldown &&
             rescueRefill(incoming, stroke)) {
           _lastRescue = moves;
-        } else if (level.diamondPractice || helpRefill) {
+        } else if (_diamondPractice || helpRefill) {
           guideRefill(
             incoming,
             stroke,
             helpRefill: helpRefill,
-            practiceDiamonds: level.diamondPractice,
+            practiceDiamonds: _diamondPractice,
           );
         }
         if (scarceSuits.isNotEmpty) {
           _restoreScarceSuits(incoming, scarceSuits);
         }
       }
-      if (freePlay &&
+      if (adaptRefill &&
           !legacyObstacleHits &&
           counters != null &&
           stroke.kind != ElementMove.renew &&
@@ -2131,7 +2184,7 @@ class ElementDeal {
       _lastCorners = stroke.kind == ElementMove.rectangle
           ? size.rectangleCorners(stroke.path)!.toSet()
           : const {};
-      if (freePlay && stroke.kind != ElementMove.renew) {
+      if (adaptRefill && stroke.kind != ElementMove.renew) {
         final ahead = _easeOffRefillHelp;
         final reduce =
             challenge != RefillPace.standard &&
@@ -2144,10 +2197,10 @@ class ElementDeal {
         }
       }
     }
-    if (freePlay) {
+    if (adaptRefill) {
       if (!finished &&
           !helpRefill &&
-          !level.diamondPractice &&
+          !_diamondPractice &&
           stroke.kind != ElementMove.renew &&
           stroke.kind != ElementMove.transmute) {
         _reduceReadyShapes(
@@ -2158,13 +2211,15 @@ class ElementDeal {
         _supportShortTraces(incoming);
       }
       if (!legacyGoalSupply &&
-          !puzzle.tutorial &&
+          (!puzzle.tutorial ||
+              _randomSupply && moves >= puzzle.compulsoryMoves) &&
           !level.stagedRefills &&
           !finished &&
           stroke.kind != ElementMove.renew &&
           stroke.kind != ElementMove.transmute) {
         _balanceGoalStock(incoming);
       }
+
       if (stroke.kind != ElementMove.renew) _limitRefills(incoming);
       if (!finished && beforeSquare != null) {
         _reduceFollowUpSquares(beforeSquare);
@@ -2207,11 +2262,14 @@ class ElementDeal {
         formedAt != null) {
       _followCard(formedAt!);
     }
-    if (freePlay &&
+    if (adaptRefill &&
         !finished &&
         halfOpenScrolls.isNotEmpty &&
         incoming.isNotEmpty) {
       _supportHalfOpenScroll(incoming);
+    }
+    if (_randomSupply && moves < puzzle.compulsoryMoves) {
+      _prepareLesson(incoming);
     }
     if (!finished && !_guidedSupply && options(traceDepth: 2).isEmpty) {
       if (stroke.kind == ElementMove.renew) {
@@ -2234,7 +2292,7 @@ class ElementDeal {
         level.practiceFool &&
         arrivalsBefore < level.foolArrival &&
         arrivals >= level.foolArrival;
-    if (!freePlay && !_guidedSupply && refillSeed != null) {
+    if (!adaptRefill && !_guidedSupply && refillSeed != null) {
       _seed = refillSeed!;
     }
     return true;
@@ -2501,7 +2559,8 @@ class ElementDeal {
   }
 
   int gains(ElementStroke action, {bool includeLeadTravel = false}) {
-    if (level.hasObstacleCounter ||
+    if (action.kind == ElementMove.elastic ||
+        level.hasObstacleCounter ||
         level.hasMarks ||
         level.hasZinc ||
         animal == Companion.lion ||

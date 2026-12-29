@@ -1,31 +1,31 @@
 # V · The Pope · 121–140
 
-## Playable deals · version 94
+## Playable deals · version 95
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-| Deal | Tier | Moves | Objectives | Reference opening |
-|---|---|---:|---|---|
-| 121 | Hard | 19 | elephant, 1 shutter, 23 coin, 20 cup | `C5 D5 D6;D6 C6` |
-| 122 | Normal | 34 | 7 salt, 7 sulfur, 6 tin, 1 shutter, 10 cup | `C3;F6 F5 G5` |
-| 123 | Normal | 28 | 9 sulfur, 32 wand, 2 iron, 18 cup | `C3 D3 D2;E5 E6 F6` |
-| 124 | Normal | 34 | 5 salt, 13 wand, 1 mercury, 1 scroll, 13 cup | `B1;A5 D5 D8 A8 A5` |
-| 125 | Normal | 31 | 4 vine, 5 salt, 13 sword, 13 cup | `B2 G2 G7 B7 B2;B3 A3 A4 A5 B5` |
-| 126 | Hard | 16 | 10 salt, 10 tin, 10 copperOre, 45 gilding, 10 cup | `B1 E1 E3 B3 B1;C1 B1` |
-| 127 | Normal | 24 | 50 wand, 1 vine | `C1 D2 C3 B2 C1;D6` |
-| 128 | Normal | 24 | elephant, 17 sulfur, 15 tin, 1 shutter, 55 sword | `A6 B6 B7 A7 A6;B7` |
-| 129 | Normal | 24 | 11 copperOre, 10 sulfur, 18 coin, 3 bell, 1 mercury | `D7 D6 E6 E5 E4;H2 H1 G1` |
-| 130 | Normal | 26 | 9 sulfur, 31 sword, 2 vine, 26 cup, 3 bell | `A3 E3 E5 A5 A3;E5 E4 D4` |
-| 131 | Normal | 24 | 7 copperOre, 11 sulfur, 1 mercury, 21 sword, 7 canal squares | `E5 F5 F6 E6 E5;D6 D5 C5` |
-| 132 | Extra Hard | 15 | 3 salt, 14 wand, 2 iron, 1 mercury | `A7 A6 B6;C7 B7 B6` |
-| 133 | Normal | 25 | 8 copperOre, 43 coin, 1 stone | `E6 F7 E8 D7 E6;F3` |
-| 134 | Normal | 36 | elephant, 5 salt, 15 wand, 2 vine | `E6;C5` |
-| 135 | Normal | 24 | 18 sulfur, 10 tin, 3 scrolls, 26 cup | `E4;C5 C6 B6` |
-| 136 | Normal | 29 | 7 copperOre, 27 cup, 1 stone, 1 vine, 21 sword | `D1 E2 D3 C2 D1;D5 E6 D7 C6 D5` |
-| 137 | Normal | 24 | 95 wand, 3 bell | `C7 B7 B6 C6;E6 D6` |
-| 138 | Normal | 24 | 38 wand, 3 bell, 2 vine | `H8 G8 G7 F7;G3 H4 G5 F4 G3` |
-| 139 | Normal | 28 | elephant, 6 copperOre, 3 bell, 22 wand, 20 coin | `D3 C3;C4 D5 C6 B5 C4` |
-| 140 | Normal | 24 | 7 sulfur, 14 sword, 3 bell, 2 iron, 18 coin | `D2 E2 F2 F3 F4;C7` |
+| Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
+|---|---|---|---:|---|---:|
+| 121 | Hard | 6 × 7 | 21 | elephant, 3 shutter, 23 coin, 20 cup | 0 |
+| 122 | Normal | 7 × 6 | 24 | 10 salt, 10 sulfur, 10 tin, 3 shutter, 10 cup | 1 |
+| 123 | Normal | 7 × 7 | 26 | 9 sulfur, 30 wand, 3 iron, 18 cup | 0 |
+| 124 | Normal | 8 × 8 | 36 | 4 salt, 9 wand, 3 mercury, 3 scroll, 10 cup | 0 |
+| 125 | Normal | 8 × 8 | 33 | 4 vine, 6 salt, 13 sword, 13 cup | 0 |
+| 126 | Hard | 7 × 7 | 16 | 10 salt, 10 tin, 10 copper ore, 45 gilding, 10 cup | 0 |
+| 127 | Normal | 8 × 8 | 28 | 52 wand, 3 vine | 0 |
+| 128 | Normal | 8 × 7 | 25 | elephant, 17 sulfur, 15 tin, 3 shutter, 55 sword | 0 |
+| 129 | Normal | 8 × 8 | 24 | 11 copper ore, 9 sulfur, 18 coin, 3 bell, 3 mercury | 0 |
+| 130 | Normal | 8 × 8 | 26 | 9 sulfur, 31 sword, 3 vine, 26 cup, 3 bell | 0 |
+| 131 | Normal | 8 × 8 | 24 | 7 copper ore, 11 sulfur, 3 mercury, 21 sword, 7 canal | 0 |
+| 132 | Extra Hard | 8 × 8 | 15 | 3 salt, 22 wand, 3 iron, 3 mercury | 0 |
+| 133 | Normal | 7 × 8 | 26 | 8 copper ore, 43 coin, 3 stone | 0 |
+| 134 | Normal | 8 × 8 | 36 | elephant, 5 salt, 15 wand, 3 vine | 0 |
+| 135 | Normal | 7 × 7 | 24 | 18 sulfur, 10 tin, 3 scroll, 26 cup | 0 |
+| 136 | Normal | 8 × 8 | 32 | 7 copper ore, 27 cup, 3 stone, 3 vine, 21 sword | 0 |
+| 137 | Normal | 7 × 7 | 26 | 95 wand, 3 bell | 0 |
+| 138 | Normal | 8 × 8 | 26 | 38 wand, 3 bell, 3 vine | 0 |
+| 139 | Normal | 7 × 8 | 28 | elephant, 6 copper ore, 3 bell, 22 wand, 20 coin | 0 |
+| 140 | Normal | 8 × 8 | 24 | 7 sulfur, 14 sword, 3 bell, 3 iron, 18 coin | 0 |
 
 ## Earlier design and playtests
 

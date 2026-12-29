@@ -452,7 +452,9 @@ extension _ElementRecovery on ElementDeal {
         moves >= _refillBudget - 2) {
       return RefillPace.standard;
     }
-    final challenge = puzzle.compulsoryMoves > 0
+    final challenge =
+        puzzle.compulsoryMoves > 0 &&
+            (!_randomSupply || moves > puzzle.compulsoryMoves)
         ? RefillPace.confident
         : pace.refillPressure(freeMoves, puzzle.difficulty);
     if (challenge.usesBlazingRefills) return challenge;
@@ -468,7 +470,7 @@ extension _ElementRecovery on ElementDeal {
 
   bool get _easeOffRefillHelp =>
       !legacyRefills &&
-      !level.diamondPractice &&
+      !_diamondPractice &&
       !level.stagedRefills &&
       freeMoves >= 4 &&
       (level.reduceSetup || freeMoves % 4 == 0) &&
@@ -521,7 +523,7 @@ extension _ElementRecovery on ElementDeal {
       !size.neighbours(i).any((j) => board[j].grain);
 
   bool _canDealDiamond(ElementStroke previous) =>
-      level.diamondPractice ||
+      _diamondPractice ||
       !previous.isShape &&
           (moves <= legacyDiamondMoves
               ? moves % 3 == 0

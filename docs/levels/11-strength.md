@@ -1,31 +1,31 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 94
+## Playable deals · version 95
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-| Deal | Tier | Moves | Objectives | Reference opening |
-|---|---|---:|---|---|
-| 241 | Normal | 33 | lion, 37 wand, 1 shield, 1 mercury, 6 sulfur, 14 sword | `B4 C4 D4 E4 F4;C4 D4 D8 C8 C4` |
-| 242 | Normal | 26 | 10 zinc, 10 coin, 1 shutter, 3 nugget, 1 mercury, 10 sword | `B4 C4;D5` |
-| 243 | Hard | 24 | 5 copperOre, 9 zinc, 10 wand, 1 vine, 5 salt, 1 stone | `H4 G4 F4;D5` |
-| 244 | Normal | 36 | 11 sulfur, 8 canal squares, 1 scroll, 4 salt, 1 vine | `D1 C1 C2 C3 B3;C6` |
-| 245 | Normal | 31 | 4 phosphorus, 44 cup, 1 mirror, 1 mercury, 1 cogwheel, 1 shield | `G2 H2 H5 G5 G2;F1 E1 D1 D2 D3` |
-| 246 | Normal | 24 | 10 tin, 10 silver, 3 nugget, 10 coin, 3 iron, 44 gilding | `C4;F2` |
-| 247 | Normal | 30 | 3 lead, 3 bell, 42 cup, 1 ink | `C5 D5 D4;D6 D5 D4` |
-| 248 | Hard | 21 | lion, 7 zinc, 1 shutter, 3 nugget, 23 wand, 1 mercury | `C5 D5 D6 D7;B2 B3 B4 B5` |
-| 249 | Normal | 25 | 9 salt, 10 sulfur, 10 antimony, 2 elastic, 10 coin | `C6 C5 D5;E7 E6 E5 E4 E3` |
-| 250 | Normal | 36 | 3 lead, 2 flower, 10 cup, 2 elastic, 3 salt, 4 sulfur | `D7 F7 F8 D8 D7;C4 C3 D3 D4` |
-| 251 | Normal | 28 | 4 salt, 4 sulfur, 1 vine, 13 sword, 8 canal squares, 1 shield | `E4;A4 B4 B5 A5 A4` |
-| 252 | Normal | 30 | 11 zinc, 50 coin, 1 cogwheel, 2 ink, 1 shield, 1 stone | `F5;C5 F5 F6 C6 C5` |
-| 253 | Normal | 36 | 29 wand, 32 coin, 1 iron, 1 mirror, 1 vine, 12 canal squares | `E5;G5` |
-| 254 | Hard | 24 | lion, 3 phosphorus, 1 shutter, 18 sword | `F3 H3 H4 F4 F3;B4` |
-| 255 | Normal | 25 | 11 salt, 6 sulfur, 1 iron, 13 cup | `D4;A5 A4 B4 B5` |
-| 256 | Normal | 24 | 7 zinc, 4 antimony, 29 cup, 1 stone, 1 iron, 2 ink | `C4;C4 F4 F7 C7 C4` |
-| 257 | Normal | 30 | 4 copperOre, 8 sulfur, 2 elastic, 1 mercury, 40 coin | `D4 E4 E3 D3 C3 C4;C1 C2 D2` |
-| 258 | Normal | 29 | lion, 6 antimony, 9 zinc, 3 phosphorus, 1 cogwheel, 10 cup | `G2 H3 G4 F3 G2;G4` |
-| 259 | Normal | 28 | 3 lead, 19 wand, 1 stone, 2 ink, 18 cup | `F4;C4` |
-| 260 | Normal | 29 | 9 sulfur, 7 salt, 8 zinc, 2 elastic, 1 mercury, 1 scroll | `D4 F6 D8 B6 D4;D5 E6 D7 C6 D5` |
+| Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
+|---|---|---|---:|---|---:|
+| 241 | Normal | 8 × 8 | 35 | lion, 36 wand, 3 shield, 3 mercury, 6 sulfur, 14 sword | 0 |
+| 242 | Normal | 8 × 8 | 28 | 10 zinc, 10 coin, 3 shutter, 3 nugget, 3 mercury, 10 sword | 0 |
+| 243 | Hard | 8 × 8 | 24 | 6 copper ore, 9 zinc, 10 wand, 3 vine, 5 salt, 3 stone | 0 |
+| 244 | Normal | 8 × 8 | 36 | 7 sulfur, 8 canal, 3 scroll, 4 salt, 3 vine | 0 |
+| 245 | Normal | 8 × 8 | 36 | 4 phosphorus, 35 cup, 3 mirror, 3 mercury, 3 cogwheel, 3 shield | 0 |
+| 246 | Normal | 8 × 7 | 24 | 10 tin, 10 silver, 3 nugget, 10 coin, 3 iron, 44 gilding | 0 |
+| 247 | Normal | 8 × 8 | 32 | 3 lead, 3 bell, 35 cup, 3 ink | 0 |
+| 248 | Normal | 8 × 8 | 28 | lion, 5 zinc, 3 shutter, 3 nugget, 23 wand, 3 mercury | 0 |
+| 249 | Normal | 8 × 7 | 25 | 10 salt, 10 sulfur, 10 antimony, 3 elastic, 10 coin | 0 |
+| 250 | Normal | 8 × 8 | 36 | 3 lead, 3 flower, 10 cup, 3 elastic, 5 salt, 6 sulfur | 0 |
+| 251 | Hard | 8 × 8 | 24 | 6 salt, 7 sulfur, 3 vine, 12 sword, 8 canal, 3 shield | 0 |
+| 252 | Normal | 8 × 8 | 29 | 4 zinc, 15 coin, 3 cogwheel, 3 ink, 3 shield, 3 stone | 0 |
+| 253 | Normal | 8 × 8 | 29 | 25 wand, 28 coin, 3 iron, 3 mirror, 3 vine, 12 canal | 0 |
+| 254 | Normal | 8 × 7 | 30 | lion, 3 phosphorus, 3 shutter, 16 sword | 0 |
+| 255 | Normal | 7 × 7 | 26 | 10 salt, 12 sulfur, 3 iron, 13 cup | 0 |
+| 256 | Normal | 8 × 8 | 35 | 7 zinc, 11 antimony, 23 cup, 3 stone, 3 iron, 3 ink | 0 |
+| 257 | Normal | 8 × 8 | 28 | 7 copper ore, 8 sulfur, 3 elastic, 3 mercury, 40 coin | 0 |
+| 258 | Normal | 8 × 7 | 35 | lion, 6 antimony, 9 zinc, 3 phosphorus, 3 cogwheel, 10 cup | 0 |
+| 259 | Normal | 8 × 8 | 28 | 3 lead, 19 wand, 3 stone, 3 ink, 18 cup | 0 |
+| 260 | Normal | 8 × 8 | 36 | 7 sulfur, 7 salt, 8 zinc, 3 elastic, 3 mercury, 3 scroll | 0 |
 
 ## Elastic practice
 

@@ -34,9 +34,9 @@ ElementDeal _deal(
     'openingValues': cards,
     'foolArrival': 0,
   });
-  catalog['puzzles'] = [level];
-  catalog['diamondFrom'] = level['id'];
-  return ElementDeal(PuzzleCatalog.parse(jsonEncode(catalog)).puzzles.single);
+  return ElementDeal(
+    PuzzleDefinition.fromSavedBoard(level, allowsDiamonds: true),
+  );
 }
 
 void main() {

@@ -23,9 +23,10 @@ Counts sample(int start, int end, int attempts, List<Persona> players) {
       final player = BlindPlayer(persona, seed);
       for (final (i, puzzle) in puzzles.indexed) {
         if (!persona.appliesTo(puzzle.id)) break;
+        Iterable<Tile> unfinished = const [];
         for (var retry = 0; retry < attempts; retry++) {
           final decision = seed + retry * 1000000;
-          player.beginDeal(decision, retry: retry > 0);
+          player.beginDeal(decision, retry: retry > 0, unfinished: unfinished);
           final key = (persona, CampaignTarget.forPuzzle(puzzle), retry + 1);
           final totals = counts.putIfAbsent(key, () => List.filled(4, 0));
           final result = playBlind(
@@ -39,6 +40,7 @@ Counts sample(int start, int end, int attempts, List<Persona> players) {
           );
           totals[result.stars]++;
           if (result.stars > 0) break;
+          unfinished = result.left.keys;
         }
       }
     }

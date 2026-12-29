@@ -139,9 +139,12 @@ void main() {
       var completed = 0;
       for (var bucket = 0; bucket < 20; bucket++) {
         final deal = ElementDeal(puzzle, refillSeed: bucket << 8)..moves = turn;
-        final trace = deal.inspect(
-          'C5 C6 C7'.split(' ').map(puzzle.size.parseCell).toList(),
-        )!;
+        deal.scrolls.clear();
+        final path = 'C5 C6 C7'.split(' ').map(puzzle.size.parseCell).toList();
+        for (final i in path) {
+          deal.board[i] = ElementTile.cup;
+        }
+        final trace = deal.inspect(path)!;
         deal.board.fillRange(0, deal.board.length, ElementTile.water);
         for (final tip in tips) {
           deal.board[tip] = ElementTile.sword;
@@ -172,22 +175,43 @@ void main() {
         for (var offset = 0; offset < 4; offset++) base + offset,
     ]) {
       final player = BlindPlayer(Persona.experienced, seed);
-      for (final puzzle in catalog.puzzles) {
+      final history = CampaignPace();
+      for (final (i, puzzle) in catalog.puzzles.indexed) {
         player.beginDeal(seed);
-        if (puzzle.id.compareTo('010') <= 0 ||
-            CampaignTarget.forPuzzle(puzzle) != CampaignTarget.normal) {
-          playBlind(puzzle, player, recordChoices: false);
+        final refill = puzzle.elements.chooseRefillSeed(
+          Random(seed ^ (i * 0x9e3779b9)),
+        );
+        if (CampaignTarget.forPuzzle(puzzle) != CampaignTarget.normal) {
+          playBlind(
+            puzzle,
+            player,
+            history: history,
+            refillSeed: refill,
+            recordChoices: false,
+          );
           continue;
         }
-        final deal = ElementDeal(puzzle);
+        final pace = history.paceFor(puzzle);
+        final deal = ElementDeal(
+          pace.targets(puzzle),
+          refillSeed: refill,
+          pace: pace,
+          practicedShapes: history.practicedShapes,
+        );
         var previousShape = false;
         var previousSquare = false;
         var before = List.of(deal.board);
         playBlind(
           puzzle,
           player,
+          history: history,
+          refillSeed: refill,
           recordChoices: false,
           onTurn: (view, stroke, remaining, considered) {
+            if (deal.lesson != null) {
+              expect(deal.play(stroke.path), isTrue, reason: puzzle.id);
+              return;
+            }
             final options = deal
                 .options(followOptionalGuide: false)
                 .takeWhile((move) => move.isShape)

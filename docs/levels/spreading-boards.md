@@ -1,5 +1,138 @@
 # Spreading boards and direct hits
 
+## Stochastic campaign · version 95
+
+On December 28, 2026 the owner requested stochastic validation, an average-player onboarding check through 010 and a minimum grid of 5 × 5. The [protocol](../product-requirements.md#level-validation) applies each board’s authored difficulty from 011, including compulsory lessons. Earlier versions below used a separate tutorial band.
+
+Every board retains its version 94 dimensions. The [catalog changes](refills-95-changes.csv) cover 182 move limits, 224 sets of objectives and 202 openings with changed board rows. The live catalog removes 226 refill lists. Fresh attempts draw from the full seed range. Required teaching arrivals, scheduled pieces and ordinary adaptive rules still apply. The trial with an 8 × 4 grid at 019 was discarded. The current 8 × 6 layout keeps the first Fool compulsory and lets the player choose the next action. The Scrolls remain on 034. The run adds no new Scroll assistance.
+
+Catalog SHA-256 `1479e10346c8c8fbfc9a11d2d8208553fa733c079fe6f89d57378a1a629b8086`. Run `bin/test test/element_play_calibration_test.dart` for [the reference groups](refills-95.csv) and `dart test/blind_difficulty.dart --check --offset=200000` for [fresh groups](refills-95-holdout.csv). Both runs use two groups of 256 simulated average players. Each conditional retry starts with the player's experience and adaptive state after a loss. The paired control receives the same fresh draw and ordinary attention. The outcomes estimate performance for this model. They do not establish human success rates or guarantee a solution for every sequence of moves.
+
+The reference groups cleared 101,268 of 133,120 first attempts, with 239 boards inside their bands. The fresh groups cleared 101,148 of 133,120, with 225 inside. Neither run had a miss confirmed by both groups under the Wilson interval rule.
+
+In both runs, first clears were above the band on 115, 156 and 225 and below the band on 170, 211, 220, 224 and 236. The pooled 95% interval for the fresh sample fell outside the target band on 103, 146 and 211. Review these cases even where the two groups do not independently confirm a miss.
+
+| Fresh groups | Deals | First clears | First clear rate | Cleared by attempt two | Control by attempt two |
+|---|---:|---:|---:|---:|---:|
+| 001–010 | 10 | 4,982/5,120 | 97.30% | 99.90% | 99.82% |
+| Normal from 011 | 215 | 88,356/110,080 | 80.27% | 96.82% | 96.04% |
+| Hard | 28 | 6,901/14,336 | 48.14% | 75.02% | 72.81% |
+| Extra Hard | 7 | 909/3,584 | 25.36% | 44.36% | 43.78% |
+| Campaign | 260 | 101,148/133,120 | 75.98% | 93.18% | 92.28% |
+
+Among 31,972 first losses the retry focusing on unfinished counters won 22,887 times and the control won 21,692. Both samples keep the game's existing adaptive pace. A remaining Scroll can indicate that no follow-up appeared or that a player missed one. The counter cannot distinguish the two.
+
+### Retagging after the playtest
+
+On December 28 the owner requested harder tags for difficult levels. We investigated the largest repeated shortfall on each tier. On Normal, 251 fell below the 75% floor in both runs (71.29% and 69.34%). The only Hard level below 45% in both runs was 237 (44.34% and 43.16%). The table compares the same reference seeds before and after the changes. The fresh run starts at offset 200000. The new arrangement keeps at least four Normal levels between harder ones. The 251 reference result remains below its band. Its fresh result is just above the 45% floor. No change to player assistance or scoring was required.
+
+| Level | Before | First clears | After | First clears | Fresh first clears | Fresh by attempt two |
+|---|---|---:|---|---:|---:|---:|
+| 237 | Hard · 19 moves | 44.34% | Extra Hard · 15 moves | 27.93% | 29.49% | 48.83% |
+| 248 | Hard · 24 moves | 47.46% | Normal · 28 moves | 78.71% | 81.25% | 97.66% |
+| 251 | Normal · 36 moves | 71.29% | Hard · 24 moves | 42.58% | 45.12% | 69.92% |
+| 254 | Hard · 24 moves | 54.88% | Normal · 30 moves | 77.34% | 78.52% | 96.88% |
+
+At 237 the Wheel changes the direction of Antimony while surviving Cogwheels rotate after each move. Early trials at 15 moves left too little time for the original Antimony supply. Reducing its random interval from 21 to 16 retained the quota of eleven. At 251 players have to reach the backs of Shields as Vines grow and the Canal shifts pieces. In the earlier sample, Shields remained in 143 of 157 losses. Turning the Shield at F6 one quarter turn kept the full board and all six quotas. At 248 and 254, longer budgets give players room to finish the lion escort.
+
+In a 160-player comparison using seeds 180000–180079 and 190000–190079 with the prior campaign history, moving 211 and 220 to the 24-move Hard ceiling left 26.88% and 19.38% first clears respectively. Keep their current tags and 36 moves for now. Review whether the objectives and pacing justify a redesign before shortening them.
+
+### After guidance
+
+The table uses fresh groups. Free moves begin after compulsory teaching. Independent moves also exclude gestures matching optional hints. Move statistics include wins only. The minimum is the fastest observed win. P05 is the fifth percentile. The last column counts wins in at most four independent moves.
+
+| Deal | First clears | By second attempt | Required | Median free | Independent minimum | P05 | Median | ≤4 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 001 | 508/512 | 512 | 3 | 15.0 | 6 | 9 | 15.0 | 0 |
+| 002 | 507/512 | 512 | 1 | 18.0 | 8 | 11 | 18.0 | 0 |
+| 005 | 442/512 | 509 | 8 | 22.0 | 6 | 14 | 22.0 | 0 |
+| 011 | 427/512 | 503 | 7 | 15.0 | 3 | 7 | 14.0 | 4 |
+| 013 | 409/512 | 501 | 0 | 24.0 | 13 | 17 | 23.0 | 0 |
+| 016 | 412/512 | 507 | 1 | 18.0 | 9 | 14 | 18.0 | 0 |
+| 019 | 382/512 | 500 | 1 | 21.0 | 6 | 10 | 21.0 | 0 |
+| 020 | 385/512 | 491 | 0 | 22.0 | 10 | 14 | 22.0 | 0 |
+| 026 | 406/512 | 484 | 4 | 16.0 | 7 | 11 | 16.0 | 0 |
+| 034 | 388/512 | 495 | 2 | 10.0 | 5 | 7 | 10.0 | 0 |
+| 036 | 388/512 | 482 | 1 | 21.0 | 13 | 17 | 21.0 | 0 |
+| 043 | 397/512 | 485 | 2 | 18.0 | 12 | 14 | 18.0 | 0 |
+| 045 | 382/512 | 491 | 1 | 16.0 | 6 | 10 | 16.0 | 0 |
+| 052 | 408/512 | 503 | 2 | 19.0 | 10 | 13 | 19.0 | 0 |
+| 056 | 407/512 | 492 | 0 | 15.0 | 6 | 9 | 15.0 | 0 |
+| 067 | 408/512 | 507 | 2 | 20.0 | 10 | 15 | 20.0 | 0 |
+| 092 | 397/512 | 493 | 2 | 18.0 | 4 | 10 | 18.0 | 1 |
+| 102 | 434/512 | 503 | 2 | 18.0 | 11 | 14 | 18.0 | 0 |
+| 122 | 395/512 | 492 | 1 | 21.0 | 12 | 17 | 21.0 | 0 |
+| 142 | 429/512 | 497 | 1 | 18.0 | 10 | 14 | 18.0 | 0 |
+| 162 | 405/512 | 500 | 1 | 20.0 | 10 | 14 | 20.0 | 0 |
+| 182 | 408/512 | 497 | 1 | 20.0 | 13 | 16 | 20.0 | 0 |
+| 234 | 440/512 | 506 | 0 | 25.0 | 15 | 17 | 25.0 | 0 |
+
+Of 101,148 wins, 5 took at most four moves in total, 7 took at most four after compulsory teaching and 13 took at most four independent moves. There were 28,247 three-star, 24,537 two-star and 48,364 one-star wins.
+
+After passing up a noticed scoring opportunity, players resumed progress on 108,326 of 108,716 attempts and won 80,412. A setup can be deliberate. These counts describe what happened after the choice.
+
+On 019, 122 first losses left Scrolls and 9 of those losses also left a Scroll after the focused retry. In neither run did 016, 019 or 034 clear within four independent moves. A separate diagnostic on the restored board before the final budget changes checked the 256 seeds from 0 through 255. On 740 turns a legal stroke of trace depth up to three ended on a half-open Scroll. Players completed a Scroll on 591 of those turns. Of 46 players who lost with a Scroll remaining, 17 had missed no such opportunity. This limited check cannot identify intent or rule out longer paths and indirect hits.
+
+Across the fresh sample, the smallest number of winning first gestures was 9. Wins in at most four independent moves occurred on 011 (4), 074 (1), 092 (1), 109 (3), 124 (1), 137 (1), 152 (2).
+
+In the pre-retagging fresh sample, neither 030 nor 225 awarded three stars to average players. Both occur before the first revised tag. On Standard with fresh standalone players at seeds 160000–160511, experts earned three stars on 33 of 512 attempts on 225 and none on 030. Another 4,096 expert attempts on 030 at seeds 170000–174095 earned three stars 24 times. The fastest took 19 moves against a three-star limit of 20. This establishes that these stars are attainable while leaving their rarity for human review.
+
+In the fresh run, focusing on unfinished counters helped on 019 (118 retry wins against 104 in the control). It produced fewer wins than the control on 237 (99 against 110) and 251 (127 against 136). Prioritising one visible counter can cost progress elsewhere. Record both results without assuming every returning player will make the same adjustment.
+
+The [skill comparison](refills-95-profiles.csv) uses 32 additional players per profile from seed 150000, with up to two attempts each. Run `dart test/pace_targets.dart 32 150000 2 beginner casual average experienced expert`. It carries actual retries into the next level and ends the beginner series at 030. Only the average first-attempt cohorts above determine per-level acceptance.
+
+## Combined goals and refills · version 92
+
+The December 28 integration combines the minimum of three with the first-refill correction. It keeps the authored goals and standard move limits from the minimum-goal catalog on all 260 levels. On 020 the wrapped Salt moved one cell to preserve the gauge example. See the [combined checks](campaign-checklist.md#combined-goals-and-refills--version-92) for differences between the branches.
+
+The [campaign protocol](../product-requirements.md#level-validation) carries practice and pace across deals. The first 256 blind players compared regular intervals for elements already in each supply. We changed one interval on each of 108 boards. A second group of 256 players checked the selected settings. We reran both groups from 001 after adjusting the individual Master limit on 088 and removing the 019 diamond prompt. Neither group had access to the stored clears. These results measure simulated first attempts with an empty reserve. They do not estimate how often a returning human player will recognise an opening.
+
+Of 133,120 attempts, 101,257 won, 30,059 earned three stars and 5 won in at most four moves. The combined rates were in range on 154 deals, high on 53 and low on 53. Both groups’ 95% Wilson intervals fell below the band on 26 deals and above it on 16. The [full report](refills-92.csv) includes each group, the outstanding goals on losses and the 64 other misses.
+
+| Deal | Target | First group | Second group | Combined | Median moves in wins | Wins in at most four moves |
+|---|---|---:|---:|---:|---:|---:|
+| 011 | 99–100% | 254/256 | 255/256 | 99.41% | 24 | 0 |
+| 016 | 99–100% | 244/256 | 236/256 | 93.75% | 20 | 0 |
+| 019 | 99–100% | 250/256 | 251/256 | 97.85% | 21 | 0 |
+| 020 | 75–85% | 81/256 | 75/256 | 30.47% | 31 | 0 |
+
+Removing the 019 diamond prompt changed how often players practised that move. With the prompt, all 512 players cleared 019 in a median of 14 moves and 240 cleared 020. Without it, 501 cleared 019 in a median of 21 moves and 156 cleared 020. The same players carried their experience forward. The comparison measures the effect of the prompt on the simulation, including any changes in later pace.
+
+Confirmed low on 016, 017, 020, 024, 034, 077, 088, 108, 132, 142, 152, 155, 175, 181, 182, 188, 193, 200, 209, 214, 220, 223, 234, 235, 236, 252.
+
+Confirmed high on 042, 049, 063, 076, 119, 123, 153, 166, 171, 173, 180, 187, 194, 201, 226, 237.
+
+Wins within four moves occurred on 074 (2), 137 (1), 156 (1), 212 (1). Through 030 the clear rate dropped by more than 25 percentage points on 017, 020, 024, 027. Salt remained unfinished in 389 of 423 losses on 017. On 020, 256 losses left Salt and 245 left Knots. A loss can leave both counters unfinished. The blind player did not spend the reserve on 020.
+
+On 234, all 462 losses left Lead. On 252, 370 of 377 losses left Shields. On 193 and 223, both Vines and Salt remained frequent obstacles. Review the companion and obstacle results alongside the refill settings.
+
+## Random adaptive refills · version 91
+
+The December 28 playtest reports on 016 and 019 prompted a campaign-wide check. We removed 227 restricted seed lists and compared regular element intervals with 256 simulated players carrying practice and pace through all 260 levels. We changed intervals on 63 levels. Every opening, goal, move limit, stock limit and difficulty tier stays as in version 90. The second group of 256 players checked the selected settings. Each group uses the [ordinary campaign protocol](../product-requirements.md#level-validation).
+
+Across 133,120 simulated first attempts, 103,392 won. Among those wins, 47,748 earned one star, 24,676 earned two and 30,968 earned three. Seventeen wins took four moves or fewer, spread across 043, 049, 074, 117, 122, 137, 156 and 226.
+
+Combined clear rates were in range on 212 levels, high on 29 and low on 19. Both groups’ 95% Wilson intervals confirmed five misses. The strict check therefore fails. The [per-level report](refills-91.csv) lists every miss and the unfinished goals. These are estimates for the blind player. See the [open integration checks](campaign-checklist.md#integration-checks) before comparing them with playtests on later boards.
+
+| Deal | Target band | First group | Second group | Combined | Median moves in wins | Wins in at most four moves |
+|---|---|---:|---:|---:|---:|---:|
+| 011 | 99–100% | 254/256 | 255/256 | 99.41% | 24 | 0 |
+| 013 | 75–85% | 236/256 | 240/256 | 92.97% | 28 | 0 |
+| 016 | 99–100% | 254/256 | 255/256 | 99.41% | 11 | 0 |
+| 019 | 99–100% | 256/256 | 256/256 | 100.00% | 7 | 0 |
+| 020 | 75–85% | 220/256 | 229/256 | 87.70% | 26 | 0 |
+| 088 | 20–30% | 17/256 | 15/256 | 6.25% | 14 | 0 |
+| 132 | 20–30% | 31/256 | 30/256 | 11.91% | 14 | 0 |
+| 235 | 75–85% | 170/256 | 165/256 | 65.43% | 23 | 0 |
+| 255 | 75–85% | 234/256 | 241/256 | 92.77% | 15 | 0 |
+
+The first group reproduced the selected interval results on all 260 levels. In the second group 016 and 019 still had high clear rates, as required for lessons. The seven-move median for 019 leaves little independent play. Following the suggested diamond left two Salt and one Knot in every sampled Standard attempt. The [route checks](campaign-checklist.md#random-refills--december-28) measure whether a player could repeat a known clear across draws.
+
+The largest shortfalls were on 088 and 132. Swords remained unfinished on 449 of 480 losses on 088, with only one three-star win. Wands remained on 400 of 451 losses on 132. On 235 the most frequent unfinished goals were Ink (166) and Salt (129). On the high side, 013 and 255 both exceeded 92%. The interval comparisons did not resolve these five. All five have conflicting layouts and goals in the separate minimum-goal work. Check the quotas and limits on those combined boards before drawing conclusions about further supply changes.
+
+The [supply audit](README.md#refill-timing) tracked 7,308 refillable goals across four draws at three paces. All required arrivals beyond the opening. Sufficient stock first appeared before the third substantial refill in 1,381 observations and at or after it in 5,887. In 40 cases the audit did not observe enough stock before the loss. Salt was available early in 9 of 12 runs on 019 and 2 of 12 on 016. Availability includes pieces already collected.
+
+## Earlier boards · version 90
 The [version 93 Gilding review](campaign-checklist.md#gilding-review--version-93) covers 14 deals. The evidence below belongs to the earlier catalog.
 These results predate [falling Scrolls](campaign-checklist.md#scrolls--version-94).
 

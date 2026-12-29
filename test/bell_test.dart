@@ -244,7 +244,7 @@ void main() {
   );
 
   test('random fallback, progress and supply replay on resume', () async {
-    final p = catalog.puzzles[148];
+    final p = catalog.puzzles[150];
     String? saved;
     final active = ActiveDeal(p, (s) async {
       saved = s;
@@ -259,7 +259,7 @@ void main() {
     expect(d.play(move.path), isTrue);
     active.move(move.path);
     await active.pending;
-    final restored = ActiveDeal.restore(saved!, catalog, 148, null)!.elements;
+    final restored = ActiveDeal.restore(saved!, catalog, 150, null)!.elements;
     expect(restored.board, d.board);
     expect(restored.progress, d.progress);
     final next = d.options().first;
@@ -271,21 +271,21 @@ void main() {
 
   test('Bell practice follows the opening, refill and companion plan', () {
     final ids = catalog.puzzles.where((p) => p.elements.bellCell >= 0);
-    expect(ids.first.id, '136');
+    expect(ids.first.id, '129');
     expect(ids.first.elements.guide.single.map(ids.first.size.cellLabel), [
       'D6',
       'E6',
       'E5',
       'E4',
     ]);
-    expect(ids.elementAt(1).id, '137');
+    expect(ids.elementAt(1).id, '130');
     expect(ids.elementAt(1).elements.guide, isEmpty);
     expect(ids.elementAt(1).elements.suggestions, isEmpty);
     expect(
       ids.where((p) => int.parse(p.id) <= 160).length,
       inInclusiveRange(6, 8),
     );
-    var trumpet = false, rite = false;
+    var rite = false;
     for (final p in ids) {
       final runs = [
         ...?companionReplays[p.id],
@@ -304,7 +304,6 @@ void main() {
             expect(tiles.indexOf(bell), d.level.bellCell);
             expect(tiles.where((t) => t == bell), hasLength(1));
             if (wave.targets.contains(d.level.bellCell)) {
-              trumpet |= d.leadsCompanion(m);
               rite |=
                   p.id == '138' &&
                   m.resolutions.any((r) => r.echoOrigin != null);
@@ -317,7 +316,21 @@ void main() {
         expect(d.won, isTrue);
       }
     }
-    expect(trumpet, isTrue);
+    final elephant = ElementDeal(catalog.puzzles[138]);
+    for (final move in ['D3 C3', 'C4 D5 C6 B5 C4']) {
+      expect(elephant.play(path(elephant, move)), isTrue);
+    }
+    final trumpet = elephant.inspect(path(elephant, 'C3 C2 D2'))!;
+    expect(elephant.leadsCompanion(trumpet), isTrue);
+    expect(
+      trumpet.resolutions.any(
+        (wave) => wave.targets.contains(elephant.level.bellCell),
+      ),
+      isTrue,
+    );
+    final hits = elephant.progress[bell] ?? 0;
+    expect(elephant.play(trumpet.path), isTrue);
+    expect(elephant.progress[bell], greaterThan(hits));
     expect(rite, isTrue);
   });
 }

@@ -1,8 +1,9 @@
 part of 'element_deal.dart';
 
 extension StrengthMoves on ElementDeal {
-  bool get hasElastic =>
-      level.hasElastic && board[level.elasticEnds.first] == ElementTile.elastic;
+  bool _anchoredEnd(int cell) =>
+      level.elasticEnds.contains(cell) && board[cell] == ElementTile.elastic;
+  bool get hasElastic => level.elasticEnds.any(_anchoredEnd);
 
   bool _bandStep(int from, int cell) =>
       size.neighbours(from).contains(cell) &&
@@ -11,9 +12,7 @@ extension StrengthMoves on ElementDeal {
       !fenced(from, cell);
 
   bool canExtendElastic(List<int> path) {
-    if (!hasElastic ||
-        path.isEmpty ||
-        !level.elasticEnds.contains(path.first)) {
+    if (path.isEmpty || !_anchoredEnd(path.first)) {
       return false;
     }
     final seen = {path.first};
@@ -21,7 +20,7 @@ extension StrengthMoves on ElementDeal {
       final cell = path[i];
       if (!seen.add(cell) ||
           !_bandStep(path[i - 1], cell) ||
-          i < path.length - 1 && level.elasticEnds.contains(cell)) {
+          i < path.length - 1 && _anchoredEnd(cell)) {
         return false;
       }
     }
@@ -30,9 +29,9 @@ extension StrengthMoves on ElementDeal {
 
   Iterable<List<int>> get elasticPaths sync* {
     if (!hasElastic) return;
-    final routes = <String>{};
     for (final start in level.elasticEnds) {
-      final end = level.elasticEnds.firstWhere((i) => i != start);
+      if (!_anchoredEnd(start)) continue;
+      final routes = <String>{};
       for (final first in size.neighbours(start)) {
         if (!_bandStep(start, first)) continue;
         final queue = [
@@ -41,10 +40,10 @@ extension StrengthMoves on ElementDeal {
         final seen = {start, first};
         for (var i = 0; i < queue.length; i++) {
           final path = queue[i];
-          if (path.last == end) {
+          if (_anchoredEnd(path.last)) {
             final route = path.toList()..sort();
             if (routes.add(route.join(','))) yield path;
-            break;
+            continue;
           }
           for (final next in size.neighbours(path.last)) {
             if (_bandStep(path.last, next) && seen.add(next)) {
@@ -58,13 +57,13 @@ extension StrengthMoves on ElementDeal {
 
   ElementStroke? _contract(List<int> path) {
     if (path.length < 2 ||
-        !level.elasticEnds.contains(path.last) ||
+        !_anchoredEnd(path.last) ||
         !canExtendElastic(path)) {
       return null;
     }
     return _resolve(ElementMove.elastic, path, {
       for (final cell in path)
-        if (level.elasticEnds.contains(cell) || _canHit(board[cell])) cell,
+        if (_anchoredEnd(cell) || _canHit(board[cell])) cell,
     }, {});
   }
 

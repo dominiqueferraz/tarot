@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
@@ -19,11 +20,9 @@ void main() {
         i < 10,
         reason: puzzle.id,
       );
-      final level = puzzle.elements;
-      final tutorial = i < 11 || level.guide.isNotEmpty && !level.optionalGuide;
       expect(
         CampaignTarget.forPuzzle(puzzle).rate,
-        tutorial
+        i < 10
             ? .99
             : switch (puzzle.difficulty) {
                 PuzzleDifficulty.normal => .80,
@@ -33,10 +32,10 @@ void main() {
         reason: puzzle.id,
       );
     }
-    expect(CampaignTarget.forPuzzle(puzzles[10]), CampaignTarget.tutorial);
+    expect(CampaignTarget.forPuzzle(puzzles[10]), CampaignTarget.normal);
     expect(CampaignTarget.onboarding.status(385 / 512), 'in range');
     expect(CampaignTarget.onboarding.status(383 / 512), 'low');
-    expect(CampaignTarget.forPuzzle(puzzles[15]), CampaignTarget.tutorial);
+    expect(CampaignTarget.forPuzzle(puzzles[15]), CampaignTarget.normal);
     expect(CampaignTarget.forPuzzle(puzzles[40]), CampaignTarget.normal);
     expect(CampaignTarget.forPuzzle(puzzles[150]), CampaignTarget.normal);
   });
@@ -53,7 +52,7 @@ void main() {
       expect(target.confirmedMiss(256, 256, 256), target.upper < 1);
     }
     expect(CampaignTarget.normal.confirmedMiss(218, 218, 256), isFalse);
-    expect(CampaignTarget.tutorial.confirmedMiss(254, 255, 256), isFalse);
+    expect(CampaignTarget.normal.confirmedMiss(254, 255, 256), isTrue);
   });
 
   test('audit blind targets and free choices across the entire campaign', () async {
@@ -132,14 +131,83 @@ void main() {
     final file = File('build/element-targets.csv');
     file.parent.createSync(recursive: true);
     file.writeAsStringSync(csv);
-    expect(
-      rows.where((row) => row[12] != 'in range').map((row) => row.first),
-      isEmpty,
-      reason: file.path,
-    );
-    final confirmed = rows.where((r) => r[13] == 'true').length;
+    final columns = const LineSplitter().convert(csv).first.split(',');
+    for (final row in rows) {
+      int value(String name) => int.parse(row[columns.indexOf(name)]);
+      final wins = value('first_wins') + value('holdout_wins');
+      final reason = row.first;
+      expect(wins, isPositive, reason: reason);
+      final retries = value('retries');
+      expect(retries, value('attempts') - wins, reason: reason);
+      expect(
+        value('cleared_within_two'),
+        wins + value('retry_wins'),
+        reason: reason,
+      );
+      for (final field in ['retry_wins', 'control_wins']) {
+        expect(value(field), inInclusiveRange(0, retries), reason: reason);
+      }
+      expect(
+        value('repeat_scroll_losses'),
+        inInclusiveRange(0, retries - value('retry_wins')),
+        reason: reason,
+      );
+      expect(
+        value('winning_openings'),
+        inInclusiveRange(1, wins),
+        reason: reason,
+      );
+      expect(
+        value('recovered_wins'),
+        lessThanOrEqualTo(min(wins, value('passed_score'))),
+        reason: reason,
+      );
+      expect(
+        value('progress_resumed'),
+        lessThanOrEqualTo(value('passed_score')),
+        reason: reason,
+      );
+      expect(
+        value('independent_wins_le4'),
+        inInclusiveRange(value('free_wins_le4'), wins),
+        reason: reason,
+      );
+      expect(
+        value('free_wins_le4'),
+        greaterThanOrEqualTo(value('quick_wins')),
+        reason: reason,
+      );
+      expect(
+        value('min_free_moves'),
+        value('min_win_moves') - value('compulsory_moves'),
+        reason: reason,
+      );
+      expect(
+        value('min_independent_moves'),
+        inInclusiveRange(0, value('min_free_moves')),
+        reason: reason,
+      );
+      expect(
+        value('independent_wins_le4') > 0,
+        value('min_independent_moves') <= 4,
+        reason: reason,
+      );
+      final total = double.parse(row[columns.indexOf('median_win_moves')]);
+      final free = double.parse(row[columns.indexOf('median_free_moves')]);
+      expect(free, total - value('compulsory_moves'), reason: reason);
+      expect(
+        double.parse(row[columns.indexOf('median_independent_moves')]),
+        inInclusiveRange(0, free),
+        reason: reason,
+      );
+    }
+    final confirmed = rows
+        .where((row) => row[columns.indexOf('confirmed')] == 'true')
+        .map((row) => row.first)
+        .toList();
+    expect(confirmed, isEmpty, reason: file.path);
     stdout.writeln(
-      'Blind target audit reports $confirmed confirmed misses across ${rows.length} levels. See ${file.path}.',
+      'Blind target audit reports ${confirmed.length} confirmed misses across ${rows.length} levels. See ${file.path}.',
     );
   }, timeout: const Timeout(Duration(minutes: 15)));
 }

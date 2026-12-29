@@ -405,9 +405,11 @@ class ElementLevel {
        empressArrival = data['empressArrival'] as int? ?? 0,
        popessArrival = data['popessArrival'] as int? ?? 0,
        seed = data['seed'] as int,
-       refillSeeds = List.unmodifiable(
-         (data['refillSeeds'] as List? ?? const []).cast<int>(),
-       ),
+       randomIntervals = Map.unmodifiable({
+         for (final entry
+             in (data['randomIntervals'] as Map? ?? const {}).entries)
+           ElementTile.values.byName(entry.key as String): entry.value as int,
+       }),
        maxRank = data['maxRank'] as int,
        saltEvery = data['saltEvery'] as int,
        saltStock = data['saltStock'] as int?,
@@ -424,8 +426,10 @@ class ElementLevel {
              : data['suggestions'] as List? ?? const [],
          size,
        ) {
-    if (elasticEnds.isNotEmpty && elasticEnds.length != 2) {
-      throw const FormatException('An elastic band needs exactly two ends.');
+    final bands = goals[ElementTile.elastic];
+    if (elasticEnds.length.isOdd ||
+        bands != null && !legacyElastic && bands * 2 != elasticEnds.length) {
+      throw const FormatException('Each elastic band needs two ends.');
     }
     final bells = tiles.where((t) => t == ElementTile.bell).length;
     if (bells > 1 || (goals[ElementTile.bell] ?? 0) != 3 * bells) {
@@ -571,10 +575,14 @@ class ElementLevel {
         'Companions need two distinct free suit cells.',
       );
     }
-    if (refillSeeds.any((seed) => seed < 0 || seed >= 0x100000000) ||
-        refillSeeds.toSet().length != refillSeeds.length ||
-        refillSeeds.length == 1 ||
-        goals.isEmpty ||
+    if (randomIntervals.entries.any(
+      (e) => e.key.pip || !refills(e.key) || e.value <= 0,
+    )) {
+      throw const FormatException(
+        'Only supplied elements can change interval.',
+      );
+    }
+    if (goals.isEmpty ||
         goals.values.any((n) => n <= 0) ||
         goals.keys.any(
           (tile) =>
@@ -705,7 +713,6 @@ class ElementLevel {
       start = turn?.position(source.start) ?? source.start,
       homeCell = turn?.position(source.homeCell) ?? source.homeCell,
       secondStart = turn?.position(source.secondStart) ?? source.secondStart,
-      refillSeeds = source.refillSeeds,
       stones = turn?.positions(source.stones) ?? source.stones,
       triangles = turn == null
           ? source.triangles
@@ -716,6 +723,7 @@ class ElementLevel {
               ),
             ),
       seed = source.seed,
+      randomIntervals = source.randomIntervals,
       maxRank = source.maxRank,
       saltEvery = source.saltEvery,
       practiceFool = source.practiceFool,
@@ -832,7 +840,6 @@ class ElementLevel {
 
   final Map<ElementTile, int> goals;
   late final hasObstacleCounter = goals.keys.any((t) => t.growingObstacle);
-  final List<int> refillSeeds;
   late final int bellCell = opening.indexOf(ElementTile.bell);
   final Map<int, int> stones;
   final Map<int, int> triangles;
@@ -875,6 +882,7 @@ class ElementLevel {
     for (final (cell, tile) in opening.indexed)
       if (tile.isIron) cell,
   });
+  final Map<ElementTile, int> randomIntervals;
   final int seed, maxRank, saltEvery, foolArrival, sulfurEvery, magicianArrival;
   final bool practiceFool;
   final int? saltStock, sulfurStock;
@@ -892,6 +900,8 @@ class ElementLevel {
     for (final (i, tile) in opening.indexed)
       if (tile == ElementTile.elastic) i,
   };
+  bool get legacyElastic =>
+      elasticEnds.length == 2 && goals[ElementTile.elastic] == 2;
   bool get hasElastic => elasticEnds.isNotEmpty;
   late final bool hasAntimony =
       antimonyEvery > 0 || opening.contains(ElementTile.antimony);
@@ -911,9 +921,7 @@ class ElementLevel {
   late final bool openingHasSulfur = opening.any((tile) => tile.isSulfur);
   final List<List<int>> guide, suggestions;
 
-  int chooseRefillSeed(Random random) => refillSeeds.isEmpty
-      ? random.nextInt(0x100000000)
-      : refillSeeds[random.nextInt(refillSeeds.length)];
+  int chooseRefillSeed(Random random) => random.nextInt(0x100000000);
 
   static Map<int, int> _directions(Object? value, BoardSize size) {
     if (value == null) return const {};

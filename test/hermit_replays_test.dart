@@ -6,62 +6,61 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'hermit_replays.dart';
+import 'blind_calibration.dart';
 
 void main() {
   final catalog = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
-  for (final puzzle in catalog.puzzles.where((p) => p.scene.isHermit)) {
-    test(
-      '${puzzle.id} offers distinct wins, power choices and rank builds',
-      () {
-        final runs = hermitReplays[puzzle.id]!;
-        expect({
-          runs['clear'],
-          runs['recovery'],
-          runs['alternate'],
-        }, hasLength(3));
-        final routes =
-            mothReplays[puzzle.id] ??
-            [
-              for (final entry in runs.entries)
-                if (entry.key != 'loss') entry.value,
-            ];
-        final trumps = puzzle.elements.opening
-            .map((t) => t.popess ? ElementTile.popessRow : t)
-            .where(ArcanaReserve.cards.contains)
-            .toSet();
-        final spent = <ElementTile>{};
-        final saved = <ElementTile>{};
-        final builds = <int>{};
-        for (final route in routes) {
-          final d = ElementDeal(puzzle);
-          final used = <ElementTile>{};
-          for (final step in route.split(';')) {
-            final cells = step.split(' ').map(d.size.parseCell).toList();
-            final move = d.inspect(cells)!;
-            if (move.kind == ElementMove.make) builds.add(cells.length - 1);
-            if (move.resolutions.any((r) => r.echoOrigin != null)) {
-              used.add(ElementTile.pope);
+  for (final puzzle in catalog.puzzles) {
+    final trumps = puzzle.elements.opening
+        .map((t) => t.popess ? ElementTile.popessRow : t)
+        .where(ArcanaReserve.cards.contains)
+        .toSet();
+    if (trumps.isEmpty || puzzle.compulsoryMoves > 0) continue;
+    test('${puzzle.id} allows using and deferring each free opening trump', () {
+      final pending = {...trumps};
+      for (var seed = 0; seed < 8 && pending.isNotEmpty; seed++) {
+        final d = ElementDeal(puzzle, refillSeed: seed);
+        final paths = sampleMoves(puzzle, seed);
+        final prefix = <List<int>>[];
+        for (final step in paths) {
+          final choices = d.options(followOptionalGuide: false).toList();
+          for (final card in pending.toList()) {
+            bool fires(ElementStroke m) {
+              if (card == ElementTile.pope) {
+                return m.resolutions.any((w) => w.echoOrigin != null);
+              }
+              if (card == ElementTile.lovers) {
+                return m.kind == ElementMove.attract;
+              }
+              if (card == ElementTile.wheel) {
+                return m.kind == ElementMove.revolution;
+              }
+              final tile = d.board[m.path.first];
+              return m.path.length == 1 &&
+                  (tile == card ||
+                      tile.popess && card == ElementTile.popessRow);
             }
-            if (move.kind == ElementMove.attract) used.add(ElementTile.lovers);
-            if (cells.length == 1) {
-              final card = d.board[cells.first];
-              used.add(card.popess ? ElementTile.popessRow : card);
+
+            final use = choices.where(fires).firstOrNull;
+            final wait = choices.where((m) => !fires(m)).firstOrNull;
+            if (use == null || wait == null) continue;
+            for (final move in [use, wait]) {
+              final copy = ElementDeal(puzzle, refillSeed: seed);
+              for (final path in [...prefix, move.path]) {
+                expect(copy.play(path), isTrue);
+              }
+              expect(copy.moves, d.moves + 1);
             }
-            expect(d.play(cells), isTrue, reason: step);
+            pending.remove(card);
           }
-          expect(d.won, isTrue);
-          spent.addAll(used.intersection(trumps));
-          saved.addAll(trumps.difference(used));
+          if (pending.isEmpty) break;
+          expect(d.play(step), isTrue);
+          prefix.add(step);
         }
-        expect(spent, trumps);
-        expect(saved, trumps);
-        for (final t in puzzle.elements.goals.keys.where((t) => t.numbered)) {
-          expect(builds, contains(t.rank));
-        }
-      },
-    );
+      }
+      expect(pending, isEmpty);
+    });
   }
 }

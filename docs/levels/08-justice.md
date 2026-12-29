@@ -1,31 +1,31 @@
 # VIII · Justice · 181–200
 
-## Playable deals · version 88
+## Playable deals · version 95
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-| Deal | Tier | Moves | Objectives | Reference opening |
-|---|---|---:|---|---|
-| 181 | Hard | 23 | magpie, 5 salt, 28 coin, 1 ink | `B3 C3 C2 D3 E4;F4` |
-| 182 | Normal | 28 | 3 nugget, 6 sulfur, 13 cup, 1 shield, 1 shutter | `D4;G4` |
-| 183 | Normal | 25 | 7 silver, 27 coin, 3 nugget, 1 shield | `G2 H2 H5 G5 G2;E2` |
-| 184 | Normal | 30 | 7 sulfur, 28 coin, 2 iron, 1 mercury, 17 cup | `D4 G4 G6 D6 D4;E3 E4 D4 D3` |
-| 185 | Normal | 36 | 5 salt, 13 coin, 1 stone, 2 iron, 2 vine, 12 cup | `F5 E5 E4 F4 F3 G3 G2;B1 B2 C2` |
-| 186 | Normal | 32 | 1 stone, 1 mercury, 42 coin | `A2 B2 B1;G3 H3 H6 G6 G3` |
-| 187 | Normal | 26 | 31 coin, 1 iron, 1 ink, 28 wand, 8 canal squares | `C2 E2 E4 C4 C2;F6` |
-| 188 | Hard | 17 | magpie, 4 cup, 1 shield, 1 ink, 26 coin | `G3 G4 F3 F4 E3;D5 E5 E6` |
-| 189 | Normal | 25 | 4 sulfur, 20 sword, 1 stone, 2 vine, 24 cup | `G6 G7 F7;D2 E2 F2 G2` |
-| 190 | Normal | 26 | 45 sword, 1 shutter, 2 vine, 17 wand, 7 canal squares | `C4;G7 H7 H8 G8 G7` |
-| 191 | Normal | 29 | 7 copperOre, 38 cup, 2 iron, 18 wand | `E2 F2 F4 E4 E2;F5 G5 G4` |
-| 192 | Normal | 29 | 5 copperOre, 15 cup, 3 bell, 2 iron, 1 mirror, 17 sword | `F3 E3 D3;D7 D6 D5` |
-| 193 | Normal | 31 | 5 salt, 13 coin, 2 iron, 2 vine, 1 mirror, 13 sword | `B4;B5 B4 C4 D4` |
-| 194 | Hard | 18 | magpie, 3 lead, 4 copperOre, 1 shutter, 15 coin | `B3 C4 D5 C5 D4 E5 F4 E4;H3` |
-| 195 | Normal | 27 | 9 salt, 9 sulfur, 1 ink, 10 wand, 10 coin | `C4;F2 H4 F6 D4 F2` |
-| 196 | Normal | 24 | 7 sulfur, 4 nugget, 2 vine, 31 wand | `D7 E7 E8 D8 D7;G6 G7 G8` |
-| 197 | Normal | 28 | 10 sulfur, 4 nugget, 1 mirror, 33 wand | `F4 G4 G3;F2 H4 F6 D4 F2` |
-| 198 | Normal | 36 | magpie, 6 cup, 1 vine, 9 coin | `F3 G3 F4 E4 E5 D5;E1 G3 E5 C3 E1` |
-| 199 | Normal | 29 | 38 cup, 1 mirror | `C4 E4 E6 C6 C4;C2 B2 A2` |
-| 200 | Normal | 31 | 4 copperOre, 5 salt, 3 bell, 1 stone, 1 vine, 13 wand | `F3 F2 E2 D2;G8 F8 E8` |
+| Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
+|---|---|---|---:|---|---:|
+| 181 | Hard | 8 × 8 | 24 | magpie, 5 salt, 16 coin, 3 ink | 0 |
+| 182 | Normal | 8 × 7 | 24 | 3 nugget, 13 sulfur, 13 cup, 3 shield, 3 shutter | 1 |
+| 183 | Normal | 8 × 7 | 28 | 7 silver, 27 coin, 3 nugget, 3 shield | 0 |
+| 184 | Normal | 8 × 8 | 33 | 7 sulfur, 28 coin, 3 iron, 3 mercury, 17 cup | 0 |
+| 185 | Normal | 8 × 8 | 36 | 5 salt, 13 coin, 3 stone, 3 iron, 3 vine, 12 cup | 0 |
+| 186 | Normal | 8 × 8 | 32 | 3 stone, 3 mercury, 42 coin | 0 |
+| 187 | Normal | 8 × 8 | 24 | 33 coin, 3 iron, 3 ink, 28 wand, 8 canal | 0 |
+| 188 | Hard | 8 × 8 | 21 | magpie, 7 cup, 3 shield, 3 ink, 22 coin | 0 |
+| 189 | Normal | 8 × 8 | 27 | 4 sulfur, 20 sword, 3 stone, 3 vine, 24 cup | 0 |
+| 190 | Normal | 8 × 8 | 30 | 45 sword, 3 shutter, 3 vine, 17 wand, 7 canal | 0 |
+| 191 | Normal | 8 × 7 | 28 | 7 copper ore, 38 cup, 3 iron, 18 wand | 0 |
+| 192 | Normal | 8 × 7 | 31 | 7 copper ore, 10 cup, 3 bell, 3 iron, 3 mirror, 11 sword | 0 |
+| 193 | Normal | 8 × 8 | 36 | 4 salt, 6 coin, 3 iron, 3 vine, 3 mirror, 5 sword | 0 |
+| 194 | Hard | 8 × 7 | 18 | magpie, 3 lead, 4 copper ore, 3 shutter, 16 coin | 0 |
+| 195 | Normal | 8 × 8 | 29 | 9 salt, 9 sulfur, 3 ink, 10 wand, 10 coin | 0 |
+| 196 | Normal | 8 × 8 | 25 | 7 sulfur, 4 nugget, 3 vine, 31 wand | 0 |
+| 197 | Normal | 8 × 7 | 29 | 10 sulfur, 4 nugget, 3 mirror, 33 wand | 0 |
+| 198 | Normal | 8 × 8 | 34 | magpie, 22 cup, 17 coin, 3 vine | 0 |
+| 199 | Normal | 8 × 7 | 30 | 38 cup, 3 mirror | 0 |
+| 200 | Normal | 8 × 8 | 36 | 4 copper ore, 3 salt, 3 bell, 3 stone, 3 vine, 13 wand | 0 |
 
 ## Earlier design and playtests
 

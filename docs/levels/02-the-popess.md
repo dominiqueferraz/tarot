@@ -1,36 +1,36 @@
 # II · The Popess · 051–075
 
-## Playable deals · version 94
+## Playable deals · version 95
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-| Deal | Tier | Moves | Objectives | Reference opening |
-|---|---|---:|---|---|
-| 051 | Normal | 24 | owlet, 6 sulfur, 1 scroll, 20 sword | `F2;F6 E6 E5 E4 D4` |
-| 052 | Normal | 36 | 5 salt, 6 sulfur, 3 mercury, 1 scroll | `A1 A2;B6 C6 D6 E6` |
-| 053 | Normal | 25 | 29 coin, 2 scrolls, 1 mercury | `B6 G6 G8 B8 B6;A2` |
-| 054 | Hard | 17 | 15 sulfur, 15 cup, 1 mercury, 1 scroll | `A7 B7 C7 C6 C5 B5;A5 A6 B6` |
-| 055 | Normal | 31 | 5 salt, 13 coin, 1 scroll, 1 mercury | `F3 E3 D3 C3;C7 B7 B8 A8` |
-| 056 | Normal | 36 | 7 salt, 9 sulfur, 3 scrolls, 34 gilding | `A1 B1 B2 A2 A1;D5 C5 B5` |
-| 057 | Normal | 25 | 30 coin, 1 mercury, 1 shutter | `D6 C6 C7;C3 C2 D2 D1` |
-| 058 | Normal | 28 | owlet, 5 salt, 6 sulfur, 1 shutter | `G1 F1 F2;G3 G2 F2` |
-| 059 | Normal | 24 | 32 cup, 1 stone, 1 mercury | `A6;G4 H4 H5 G5 G4` |
-| 060 | Normal | 31 | 5 salt, 18 cup, 1 mercury, 1 scroll | `E2;D2 D1 C1` |
-| 061 | Hard | 24 | 22 coin, 29 cup, 1 stone, 4 sulfur | `D2 H2 H3 D3 D2;A4` |
-| 062 | Normal | 25 | 3 salt, 10 sulfur, 1 scroll, 13 wand | `E1 D1 D2 D3 D4;F2 G3 F4 E3 F2` |
-| 063 | Normal | 35 | 6 salt, 1 stone, 12 sword, 1 scroll | `E5;E7` |
-| 064 | Normal | 25 | owlet, 23 coin, 1 shutter, 1 mercury | `A8 B8 B7;B7 B6` |
-| 065 | Normal | 35 | 15 sulfur, 1 stone, 37 cup | `B7 B6;C3 D3 E3` |
-| 066 | Extra Hard | 11 | 5 sulfur, 25 coin, 1 mercury, 1 shutter | `A7 G7 G8 A8 A7;C3 B3 B4 B5` |
-| 067 | Normal | 36 | 8 salt, 8 sulfur, 1 shutter, 13 wand | `A4 A3 B3 C3 C4 B4 B5;B5` |
-| 068 | Normal | 26 | 4 salt, 7 sword, 2 scrolls | `C4;F2` |
-| 069 | Normal | 25 | owlet, 6 sulfur, 24 wand, 1 shutter | `F3 G4 F5 E4 F3;B3 A3 A2` |
-| 070 | Normal | 34 | 7 salt, 11 sulfur, 1 shutter, 1 mercury | `D1 C1 C2;C4` |
-| 071 | Normal | 29 | 46 sword, 1 scroll, 1 mercury | `A5 B5 B8 A8 A5;E3` |
-| 072 | Normal | 30 | 10 sulfur, 42 cup, 1 mercury, 5 canal squares | `A6 C6 C7 A7 A6;B3 C3 C2 D2` |
-| 073 | Normal | 28 | 1 mercury, 52 cup, 6 canal squares | `B4 D4 D6 B6 B4;D3 D2 D1` |
-| 074 | Normal | 28 | 5 salt, 12 sword, 1 stone | `H3 G3 F3 F2 G2;G4` |
-| 075 | Hard | 20 | 32 cup, 1 stone, 1 mercury, 1 scroll | `A2 B2 B4 A4 A2;D4 D5 E5 E6 E7` |
+| Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
+|---|---|---|---:|---|---:|
+| 051 | Normal | 7 × 6 | 34 | owlet, 6 sulfur, 3 scroll, 20 sword | 0 |
+| 052 | Normal | 8 × 8 | 31 | 8 salt, 8 sulfur, 3 mercury, 3 scroll | 2 |
+| 053 | Normal | 8 × 8 | 30 | 29 coin, 3 scroll, 3 mercury | 0 |
+| 054 | Hard | 8 × 8 | 24 | 15 sulfur, 13 cup, 3 mercury, 3 scroll | 0 |
+| 055 | Normal | 8 × 8 | 36 | 3 salt, 18 coin, 3 scroll, 3 mercury | 0 |
+| 056 | Normal | 6 × 6 | 36 | 3 salt, 4 sulfur, 3 scroll, 34 gilding | 0 |
+| 057 | Normal | 8 × 8 | 25 | 26 coin, 3 mercury, 3 shutter | 0 |
+| 058 | Normal | 7 × 8 | 32 | owlet, 5 salt, 6 sulfur, 3 shutter | 0 |
+| 059 | Normal | 8 × 8 | 28 | 32 cup, 3 stone, 3 mercury | 0 |
+| 060 | Normal | 8 × 8 | 36 | 3 salt, 18 cup, 3 mercury, 3 scroll | 0 |
+| 061 | Hard | 8 × 8 | 24 | 18 coin, 29 cup, 3 stone, 4 sulfur | 0 |
+| 062 | Normal | 7 × 7 | 36 | 3 salt, 5 sulfur, 3 scroll, 12 wand | 0 |
+| 063 | Normal | 6 × 7 | 33 | 6 salt, 3 stone, 12 sword, 3 scroll | 0 |
+| 064 | Normal | 8 × 8 | 29 | owlet, 23 coin, 3 shutter, 3 mercury | 0 |
+| 065 | Normal | 6 × 7 | 34 | 15 sulfur, 3 stone, 37 cup | 0 |
+| 066 | Extra Hard | 8 × 8 | 15 | 5 sulfur, 22 coin, 3 mercury, 3 shutter | 0 |
+| 067 | Normal | 7 × 7 | 26 | 6 salt, 8 sulfur, 3 shutter, 13 wand | 2 |
+| 068 | Normal | 8 × 8 | 36 | 4 salt, 7 sword, 3 scroll | 0 |
+| 069 | Normal | 7 × 6 | 28 | owlet, 6 sulfur, 24 wand, 3 shutter | 0 |
+| 070 | Normal | 8 × 8 | 35 | 4 salt, 8 sulfur, 3 shutter, 3 mercury | 0 |
+| 071 | Normal | 8 × 8 | 31 | 40 sword, 3 scroll, 3 mercury | 0 |
+| 072 | Normal | 8 × 8 | 30 | 10 sulfur, 42 cup, 3 mercury, 5 canal | 0 |
+| 073 | Normal | 8 × 8 | 31 | 3 mercury, 54 cup, 6 canal | 0 |
+| 074 | Normal | 8 × 8 | 29 | 5 salt, 12 sword, 3 stone | 0 |
+| 075 | Hard | 8 × 8 | 22 | 23 cup, 3 stone, 3 mercury, 3 scroll | 0 |
 
 ## Earlier design and playtests
 

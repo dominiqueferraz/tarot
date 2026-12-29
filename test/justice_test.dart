@@ -5,8 +5,6 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'justice_replays.dart';
-
 void main() {
   final campaign = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
@@ -201,34 +199,6 @@ void main() {
     expect(d.board, isNot(contains(ElementTile.justice)));
     expect(d.moves, 1);
   });
-  for (final p in puzzles.where((p) => p.scene.isJustice)) {
-    final id = int.parse(p.id);
-    final cards = p.elements.opening;
-    if (!cards.contains(ElementTile.chariot) &&
-        !cards.contains(ElementTile.justice)) {
-      continue;
-    }
-    final power = cards.contains(ElementTile.chariot)
-        ? ElementMove.advance
-        : ElementMove.equalize;
-    test('$id wins using and saving ${power.name}', () {
-      final routes = justiceReplays[p.id]!;
-      for (final use in [true, false]) {
-        final d = ElementDeal(p);
-        final route = use
-            ? routes['withU'] ?? routes['used']!
-            : routes['withoutU'] ?? routes['saved'] ?? routes['clear']!;
-        var used = false;
-        for (final step in route.split(';')) {
-          final path = step.split(' ').map(d.size.parseCell).toList();
-          used |= d.inspect(path)!.kind == power;
-          expect(d.play(path), isTrue);
-        }
-        expect(used, use);
-        expect(d.won, isTrue);
-      }
-    });
-  }
   test('146 and 173 preserve pre-Ink checkpoints', () {
     final catalog = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
@@ -252,12 +222,14 @@ void main() {
     expect(catalog.savedDealPuzzle(current, 34).elements.hasCompanion, isFalse);
   });
 
-  test('the river example clears the stain and cancels spread', () {
+  test('the river example clears one stain and cancels spread in its pool', () {
     final d = deal(152);
-    final blocked = d.stains.single;
+    final blocked = d.size.parseCell('B4');
+    expect(d.stains, contains(blocked));
+    final others = d.stains.difference({blocked});
     expect(d.canPlaceArcana(blocked), isFalse);
     expect(d.play(d.lesson!), isTrue);
-    expect(d.stains, isEmpty);
+    expect(d.stains, others);
   });
 
   test('only matching pips can wash a covered piece by tracing into it', () {

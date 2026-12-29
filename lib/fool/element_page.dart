@@ -365,8 +365,7 @@ class _ElementPageState extends State<ElementPage>
     if (!_showSuggestions || deal.moves >= deal.level.suggestions.length) {
       return null;
     }
-    if (deal.teachesScroll && deal.moves == 1) return deal.scrollReleaseHint;
-    final stroke = deal.inspect(deal.level.suggestions[deal.moves]);
+    final stroke = deal.suggestedStroke;
     if (deal.puzzle.id == '229' &&
         deal.moves == 1 &&
         (stroke == null ||
@@ -886,7 +885,7 @@ class _ElementPageState extends State<ElementPage>
           (deal.moves + 1 >= deal.level.suggestions.length ||
               !guided &&
                   !deal.teachesScroll &&
-                  !listEquals(route, deal.level.suggestions[deal.moves]))) {
+                  !listEquals(route, deal.suggestedStroke?.path))) {
         _showSuggestions = false;
       }
       sounds = _cascadeSounds.stroke(

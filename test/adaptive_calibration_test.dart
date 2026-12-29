@@ -22,17 +22,20 @@ void main() {
     final current = ElementDeal(
       puzzle,
       legacyObstacleHits: true,
+      legacySupply: true,
       refillSeed: 5015,
     );
     final assisted = ElementDeal(
       puzzle,
       legacyObstacleHits: true,
+      legacySupply: true,
       refillSeed: 5015,
       legacyRefills: true,
     );
     final onPace = ElementDeal(
       puzzle,
       legacyObstacleHits: true,
+      legacySupply: true,
       refillSeed: 5015,
       refillBudget: 16,
     );
@@ -55,6 +58,7 @@ void main() {
     final deal = ElementDeal(
       catalog.savedDealPuzzle(puzzles[14], 81),
       legacyObstacleHits: true,
+      legacySupply: true,
       refillSeed: 3072637405,
     );
     for (final stroke in [
@@ -79,11 +83,13 @@ void main() {
     final previous = ElementDeal(
       catalog.savedDealPuzzle(puzzle, 9),
       legacyObstacleHits: true,
+      legacySupply: true,
       refillSeed: 3174456136,
     );
     final current = ElementDeal(
       puzzle,
       legacyObstacleHits: true,
+      legacySupply: true,
       refillSeed: 3174456136,
     );
     for (final stroke in [

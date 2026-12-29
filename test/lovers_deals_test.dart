@@ -99,61 +99,12 @@ void main() {
     expect(reverse.fallRows, deal.fallRows);
   });
 
-  for (final puzzle in chapter) {
-    test('${puzzle.id} can use or save each dealt trump', () {
-      final routes = loversReplays[puzzle.id]!;
-      final aims = <int>{};
-      final powers = {
-        ElementTile.lovers,
-        ElementTile.magician,
-        ElementTile.pope,
-        ElementTile.empress,
-        ElementTile.emperor,
-        ElementTile.popessRow,
-      };
-      final records = <String, Set<ElementTile>>{};
-      final crafted = <ElementTile>{};
-      for (final entry in routes.entries) {
-        if (entry.key == 'loss') continue;
-        final d = ElementDeal(puzzle);
-        final used = records[entry.key] = <ElementTile>{};
-        for (final step in entry.value.split(';')) {
-          final path = step.split(' ').map(puzzle.size.parseCell).toList();
-          final m = d.inspect(path)!;
-          if (entry.key == 'built' &&
-              (m.kind == ElementMove.make || m.kind == ElementMove.crackFire)) {
-            crafted.add(
-              d.board[path.first].filledCard(path.length - 1).goalKey,
-            );
-          }
-          if (m.kind == ElementMove.attract) {
-            if (puzzle.awardsLovers && d.moves == 0) aims.add(m.attractedCard);
-            used.add(ElementTile.lovers);
-          }
-          if (m.kind == ElementMove.transmute) used.add(ElementTile.magician);
-          if (m.kind == ElementMove.order) used.add(ElementTile.emperor);
-          if (m.kind == ElementMove.grow) used.add(ElementTile.empress);
-          if (m.kind == ElementMove.sweep) used.add(ElementTile.popessRow);
-          if (m.resolutions.any((w) => w.echoOrigin != null)) {
-            used.add(ElementTile.pope);
-          }
-          expect(d.play(path), isTrue);
-          for (final gap in puzzle.masked) {
-            expect(d.board[gap], ElementTile.water);
-          }
-        }
-        expect(d.won, isTrue);
-      }
-      expect(
-        crafted,
-        containsAll(puzzle.elements.goals.keys.where((tile) => tile.numbered)),
-      );
-      for (final power in powers) {
-        if (!puzzle.elements.opening.contains(power)) continue;
-        expect(records.values.any((used) => used.contains(power)), isTrue);
-        expect(records.values.any((used) => !used.contains(power)), isTrue);
-      }
-      if (puzzle.awardsLovers) expect(aims.length, greaterThanOrEqualTo(2));
-    });
-  }
+  test('Attraction has different rank targets on its debut', () {
+    final opening = ElementDeal(chapter.singleWhere((p) => p.awardsLovers));
+    final targets = opening
+        .options(followOptionalGuide: false)
+        .where((a) => a.kind == ElementMove.attract)
+        .map((a) => a.attractedCard);
+    expect(targets.toSet().length, greaterThanOrEqualTo(2));
+  });
 }

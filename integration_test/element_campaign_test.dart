@@ -362,7 +362,7 @@ void main() {
       if (puzzle.awardsFool) {
         expect(deal.level.suggestions, deal.level.guide);
         expect(find.text(strings.practiceFoolHint), findsNothing);
-        await trace('D1 E2 D3 C2 D1'.split(' ').map(deal.size.parseCell).toList());
+        await trace(deal.practiceDiamond!.path);
         expect(find.text(strings.practiceFoolHint), findsOneWidget);
       }
       if (id == '026') BoardUiHarness.verifySulfurGuide(tester, deal);

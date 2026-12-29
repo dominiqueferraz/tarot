@@ -234,7 +234,7 @@ void main() {
       final waves = CascadeSounds(phase).stroke(deal, move, Duration.zero);
       expect(
         waves.first.lead.sound,
-        phase == 142 ? BoardSound.card : BoardSound.attraction,
+        phase == 142 ? BoardSound.ceramic : BoardSound.attraction,
       );
       expect(waves.first.detail?.sound, BoardSound.silver);
       if (phase == 155) {

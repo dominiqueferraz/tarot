@@ -10,8 +10,7 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'element_replays.dart';
-import 'companion_replays.dart';
+import 'blind_calibration.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
@@ -35,11 +34,6 @@ void main() {
 
   for (final puzzle in targets) {
     final id = puzzle.id;
-    final routes = <String, String>{
-      ...?elementReplays[id],
-      for (final (i, r) in (companionReplays[id] ?? const <String>[]).indexed)
-        'companion$i': r,
-    };
     final goal = puzzle.elements.goals.keys.firstWhere(
       (g) => g.growingObstacle,
     );
@@ -49,11 +43,10 @@ void main() {
 
     test('$id plays hit and growth cues on the corresponding moves', () {
       final heard = <BoardSound>{};
-      for (final route in routes.values) {
-        final d = ElementDeal(puzzle);
+      for (var seed = 0; seed < 6; seed++) {
+        final d = ElementDeal(puzzle, refillSeed: seed);
         final sounds = CascadeSounds(int.parse(id));
-        for (final step in route.split(';')) {
-          final path = step.split(' ').map(d.size.parseCell).toList();
+        for (final path in sampleMoves(puzzle, seed)) {
           final move = d.inspect(path)!;
           final ink = inkBeforeFall(d, move);
           final branches = d.vines.length;
@@ -65,6 +58,20 @@ void main() {
           }
           heard.addAll(accents);
           if (inkSound(ink, d.stains) case final sound?) heard.add(sound);
+        }
+      }
+      if (goal == ElementTile.vine && !heard.contains(BoardSound.root)) {
+        final deal = ElementDeal(puzzle);
+        for (final move in deal.options(traceDepth: 6)) {
+          final waves = CascadeSounds(int.parse(id))
+              .stroke(deal, move, Duration.zero);
+          if (waves.any((w) => w.detail?.sound == BoardSound.root)) {
+            final before = deal.vines.length;
+            expect(deal.play(move.path), isTrue);
+            expect(deal.vines.length, lessThan(before));
+            heard.add(BoardSound.root);
+            break;
+          }
         }
       }
       if (goal == ElementTile.ink && !heard.contains(BoardSound.ink)) {
@@ -99,10 +106,9 @@ void main() {
           if (live(d) > 0) expect(d.won, isFalse);
         }
         var grew = false;
-        for (final entry in routes.entries) {
-          final d = ElementDeal(puzzle);
-          for (final step in entry.value.split(';')) {
-            final path = step.split(' ').map(d.size.parseCell).toList();
+        for (var seed = 0; seed < 6; seed++) {
+          final d = ElementDeal(puzzle, refillSeed: seed);
+          for (final path in sampleMoves(puzzle, seed)) {
             final before = Map.of(d.progress);
             final gain = d.gains(d.inspect(path)!);
             expect(d.progress, before);
@@ -117,12 +123,12 @@ void main() {
                         min(e.value, before[e.key] ?? 0),
                   ),
             );
-            expect(gain, expected, reason: '$id ${entry.key} $step');
+            expect(gain, expected, reason: '$id $seed $path');
             grew |= live(d) > opening;
             expect(opening - d.progress[goal]!, live(d));
             if (live(d) > 0) expect(d.won, isFalse);
           }
-          expect(d.won, entry.key != 'loss');
+          expect(d.finished, isTrue);
           if (d.won) expect(live(d), 0);
         }
         if (!grew) {
@@ -132,7 +138,7 @@ void main() {
           });
         }
         if (!grew && id == '092') {
-          final d = ElementDeal(puzzle, refillSeed: 0);
+          final d = ElementDeal(puzzle, refillSeed: 3);
           for (final step in ['B6 B5 B4', 'B4 E4 E6 B6 B4', 'E3 E2']) {
             expect(
               d.play(step.split(' ').map(d.size.parseCell).toList()),

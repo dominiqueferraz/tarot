@@ -6,8 +6,7 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'companion_replays.dart';
-import 'element_replays.dart';
+import 'blind_calibration.dart';
 import 'mechanic_usage.dart';
 
 void main() {
@@ -54,45 +53,47 @@ void main() {
   });
 
   for (final p in deals) {
-    test('${p.id} cuts vines on the winning route and can keep playing', () {
-      final d = ElementDeal(p);
+    test('${p.id} tracks cuts and growth through sampled play', () {
       final usage = MechanicUsage();
-      final route =
-          companionReplays[p.id]?.first ?? elementReplays[p.id]!['clear']!;
-      for (final move in route.split(';')) {
-        final path = move.split(' ').map(p.size.parseCell).toList();
-        final before = Set.of(d.vines);
-        final action = d.inspect(path)!;
-        usage.before(d, action);
-        final ink = Set.of(d.stains);
-        final lead = d.progress[ElementTile.lead] ?? 0;
-        expect(d.play(path), isTrue, reason: move);
-        usage.after(d, ink, lead);
-        final growth = d.vines.difference(before);
-        if (before.difference(d.vines).isNotEmpty) {
-          expect(growth, isEmpty);
-        } else if (growth.isNotEmpty) {
-          expect(d.size.neighbours(growth.single).any(before.contains), isTrue);
+      for (var seed = 0; seed < 12 && !usage.used.contains('vine'); seed++) {
+        final d = ElementDeal(p, refillSeed: seed);
+        for (final path in sampleMoves(p, seed)) {
+          final before = Set.of(d.vines);
+          final action = d.inspect(path)!;
+          usage.before(d, action);
+          final ink = Set.of(d.stains);
+          final lead = d.progress[ElementTile.lead] ?? 0;
+          expect(d.play(path), isTrue, reason: path.toString());
+          usage.after(d, ink, lead);
+          final growth = d.vines.difference(before);
+          if (before.difference(d.vines).isNotEmpty) {
+            expect(growth, isEmpty);
+          } else if (growth.isNotEmpty) {
+            expect(
+              d.size.neighbours(growth.single).any(before.contains),
+              isTrue,
+            );
+          }
+          for (final cell in d.vines.intersection(d.stains)) {
+            expect(d.inspect([cell]), isNull);
+          }
+          if (!d.finished) {
+            final options = d.options(traceDepth: 2);
+            expect(options, isNotEmpty);
+            expect(
+              options.every(
+                (option) =>
+                    !option.path.any(d.vines.contains) ||
+                    d.endsOnElement(option.path) &&
+                        d.inspect(option.path) != null,
+              ),
+              isTrue,
+            );
+          }
         }
-        for (final cell in d.vines.intersection(d.stains)) {
-          expect(d.inspect([cell]), isNull);
-        }
-        if (!d.finished) {
-          final options = d.options(traceDepth: 2);
-          expect(options, isNotEmpty);
-          expect(
-            options.every(
-              (option) =>
-                  !option.path.any(d.vines.contains) ||
-                  d.endsOnElement(option.path) &&
-                      d.inspect(option.path) != null,
-            ),
-            isTrue,
-          );
-        }
+        expect(d.finished, isTrue);
       }
       expect(usage.used, contains('vine'));
-      expect(d.stars, 3);
     });
   }
 }

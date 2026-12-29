@@ -24,6 +24,10 @@ typedef Result = ({
   int stars,
   int moves,
   int rejected,
+  int freeMoves,
+  int independentMoves,
+  bool passedScore,
+  int? turnsToProgress,
   Map<Tile, int> left,
 });
 typedef TurnObserver = void Function(
@@ -40,6 +44,7 @@ Result playBlind(
   MechanicUsage? usage,
   bool countSuggestedMoves = true,
   bool recordChoices = true,
+  bool measureRecovery = false,
   int? refillSeed,
   ElementDeal? startingDeal,
 }) {
@@ -54,6 +59,13 @@ Result playBlind(
   final choices = Choices();
   var left = remaining(d);
   var misses = 0;
+  var independentMoves = 0;
+  int? passedAt, turnsToProgress;
+  bool scores(List<int> path) {
+    final stroke = d.inspect(path);
+    return stroke != null && d.followsLesson(stroke) && d.gains(stroke) > 0;
+  }
+
   var showSuggestions =
       (d.facing.isNotEmpty ||
           d.puzzle.id == '011' ||
@@ -64,7 +76,9 @@ Result playBlind(
     final view = visible(d, left, const {}, showSuggestions);
     final rejected = <List<int>>[];
     while (true) {
-      final paths = onTurn == null ? null : <List<int>>[];
+      final free = view.hint == null || view.optional;
+      final watch = measureRecovery && free && passedAt == null;
+      final paths = onTurn != null || watch ? <List<int>>[] : null;
       final path = player.choose(
         view,
         escort: visibleEscort(d),
@@ -89,17 +103,27 @@ Result playBlind(
       if (track && stroke != null && d.followsLesson(stroke)) {
         usage.before(d, stroke);
       }
+      final passed =
+          watch && paths!.length > 1 && !scores(path) && paths.any(scores);
       if (d.play(path)) {
+        final followed =
+            view.hint != null &&
+            view.hint!.length == path.length &&
+            path.indexed.every((e) => view.hint![e.$1] == e.$2);
+        if (!followed) independentMoves++;
         if (showSuggestions) {
-          final hint = view.hint;
           showSuggestions =
               d.teachesScroll && d.moves == 1 && d.halfOpenScrolls.isNotEmpty ||
-              hint != null &&
-                  hint.length == path.length &&
-                  path.indexed.every((e) => hint[e.$1] == e.$2);
+              followed;
         }
         if (track) usage.after(d, ink, delivered);
         left = remaining(d);
+        if (passedAt != null &&
+            turnsToProgress == null &&
+            view.goals.entries.any((g) => (left[g.key] ?? 0) < g.value)) {
+          turnsToProgress = d.moves - passedAt;
+        }
+        if (passed) passedAt = d.moves;
         if (onTurn != null) {
           onTurn(view, stroke!, left, {
             for (final p in paths!) gesture(view, p),
@@ -127,8 +151,24 @@ Result playBlind(
     stars: d.stars,
     moves: d.moves,
     rejected: misses,
+    freeMoves: d.freeMoves,
+    independentMoves: independentMoves,
+    passedScore: passedAt != null,
+    turnsToProgress: turnsToProgress,
     left: left,
   );
+}
+
+List<List<int>> sampleMoves(PuzzleDefinition puzzle, int seed) {
+  final moves = <List<int>>[];
+  playBlind(
+    puzzle,
+    BlindPlayer(Persona.average, seed),
+    refillSeed: seed,
+    recordChoices: false,
+    onTurn: (_, stroke, _, _) => moves.add(stroke.path),
+  );
+  return moves;
 }
 
 class ProfileStats {
@@ -186,6 +226,46 @@ List<PuzzleDefinition> blindDeals(String source, int? dealSeed) {
 
 class DifficultySample {
   final turns = <int>[];
+  final freeTurns = <int>[];
+  final independentTurns = <int>[];
+  final progressDelays = <int>[];
+  final openings = <String, int>{};
+  int passed = 0, recovered = 0;
+  int retries = 0, retryWins = 0, controlWins = 0, repeatScrollLosses = 0;
+  void retry(
+    PuzzleDefinition puzzle,
+    BlindPlayer player,
+    CampaignPace history,
+    Result loss,
+    int seed,
+  ) {
+    final random = Random(seed);
+    final decision = random.nextInt(1 << 31);
+    final supply = puzzle.elements.chooseRefillSeed(random);
+    final pace = history.paceFor(puzzle);
+    Result attempt(Iterable<Tile> priorities) => playBlind(
+      puzzle,
+      player.fork()..beginDeal(decision, retry: true, unfinished: priorities),
+      startingDeal: ElementDeal(
+        pace.targets(puzzle),
+        pace: pace,
+        practicedShapes: history.practicedShapes,
+        refillSeed: supply,
+      ),
+      recordChoices: false,
+    );
+    final retry = attempt(loss.left.keys);
+    retries++;
+    if (retry.stars > 0) retryWins++;
+    if (loss.left.containsKey(Tile.scroll) &&
+        retry.left.containsKey(Tile.scroll)) {
+      repeatScrollLosses++;
+    }
+    if ((loss.left.isEmpty ? retry : attempt(const [])).stars > 0) {
+      controlWins++;
+    }
+  }
+
   final unfinished = <Tile, int>{};
   int away = 0;
   int threeStars = 0;
@@ -193,7 +273,17 @@ class DifficultySample {
 
   void add(Result result) {
     if (result.away) away++;
-    if (result.stars > 0) turns.add(result.moves);
+    if (result.passedScore) passed++;
+    if (result.turnsToProgress case final delay?) progressDelays.add(delay);
+    if (result.stars > 0) {
+      turns.add(result.moves);
+      freeTurns.add(result.freeMoves);
+      independentTurns.add(result.independentMoves);
+      if (result.passedScore) recovered++;
+      if (result.choices.opening case final opening?) {
+        openings[opening] = (openings[opening] ?? 0) + 1;
+      }
+    }
     if (result.stars == 3) threeStars++;
     if (result.stars == 2) twoStars++;
     for (final goal in result.left.keys) {
@@ -204,6 +294,18 @@ class DifficultySample {
   void merge(DifficultySample other) {
     away += other.away;
     turns.addAll(other.turns);
+    freeTurns.addAll(other.freeTurns);
+    independentTurns.addAll(other.independentTurns);
+    progressDelays.addAll(other.progressDelays);
+    retries += other.retries;
+    retryWins += other.retryWins;
+    controlWins += other.controlWins;
+    repeatScrollLosses += other.repeatScrollLosses;
+    passed += other.passed;
+    recovered += other.recovered;
+    other.openings.forEach(
+      (key, n) => openings[key] = (openings[key] ?? 0) + n,
+    );
     threeStars += other.threeStars;
     twoStars += other.twoStars;
     for (final e in other.unfinished.entries) {
@@ -250,6 +352,7 @@ Reports _batch(
   bool campaign,
   int interest,
   int? dealSeed,
+  int offsetSeed,
 ) {
   final puzzles = blindDeals(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
@@ -260,7 +363,8 @@ Reports _batch(
     final end = offset + (worker + 1) * length ~/ workers;
     for (var n = offset + worker * length ~/ workers; n < end; n++) {
       final group = n % calibrationSeeds.length;
-      final seed = calibrationSeeds[group] + n ~/ calibrationSeeds.length;
+      final seed =
+          offsetSeed + calibrationSeeds[group] + n ~/ calibrationSeeds.length;
       for (final p in profiles ? Persona.values : const [Persona.average]) {
         final history = campaign ? CampaignPace() : null;
         final persistent = campaign
@@ -276,7 +380,8 @@ Reports _batch(
             puzzle,
             persistent ?? BlindPlayer(p, seed, interest: interest),
             history: history,
-            recordChoices: profiles,
+            measureRecovery: audit && p == Persona.average,
+            recordChoices: profiles || audit,
             usage: usage,
             refillSeed: audit
                 ? puzzle.elements.chooseRefillSeed(
@@ -290,7 +395,16 @@ Reports _batch(
             if (usage != null) stats.recordUsage(usage.used, result.stars > 0);
           }
           if (audit && p == Persona.average) {
-            reports.cohorts[group][i].add(result);
+            final sample = reports.cohorts[group][i]..add(result);
+            if (result.stars == 0) {
+              sample.retry(
+                puzzle,
+                persistent!,
+                history!,
+                result,
+                (seed + 1000000) ^ (i * 0x9e3779b9),
+              );
+            }
           }
         }
       }
@@ -305,6 +419,7 @@ Reports _batch(
 Future<Reports> runReports(
   int count, {
   bool audit = false,
+  int offsetSeed = 0,
   bool campaign = true,
   int interest = 0,
   int? dealSeed,
@@ -324,7 +439,16 @@ Future<Reports> runReports(
   final batches = await Future.wait([
     for (var i = 0; i < workers; i++)
       Isolate.run(
-        () => _batch(i, workers, count, audit, campaign, interest, dealSeed),
+        () => _batch(
+          i,
+          workers,
+          count,
+          audit,
+          campaign,
+          interest,
+          dealSeed,
+          offsetSeed,
+        ),
       ),
   ]);
   final reports = batches.first;

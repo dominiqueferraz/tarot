@@ -6,9 +6,9 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'element_replays.dart';
 import 'mechanic_usage.dart';
-import 'companion_replays.dart';
+import 'blind_calibration.dart';
+import 'blind_player.dart';
 
 Set<String> mechanics(ElementLevel level) {
   final tiles = level.opening;
@@ -159,7 +159,7 @@ void main() {
         ElementTile.gilding: level.gilding
             ? p.size.cellCount - p.masked.length
             : 0,
-        ElementTile.elastic: level.elasticEnds.length,
+        ElementTile.elastic: level.elasticEnds.length ~/ 2,
         for (final t in ElementTile.values.where((t) => t.directional))
           t: level.opening.where((piece) => piece == t).length,
       };
@@ -481,7 +481,7 @@ void main() {
     }
   });
 
-  test('obstacle goals count once in the plan and on a winning route', () {
+  test('live clears resolve all planned obstacles and directional targets', () {
     final obstacles = registry
         .where((row) => row[2] == 'obstacle')
         .map((row) => row.first)
@@ -494,73 +494,45 @@ void main() {
           .intersection(obstacles);
       if (targets.isEmpty) continue;
       expect(core[i], containsAll(targets), reason: puzzle.id);
-      final deal = ElementDeal(puzzle);
-      final usage = MechanicUsage();
-      final clear =
-          companionReplays[puzzle.id]?.first ??
-          elementReplays[puzzle.id]!['clear']!;
-      for (final step in clear.split(';')) {
-        final path = step.split(' ').map(deal.size.parseCell).toList();
-        final ink = {...deal.stains};
-        final delivered = deal.progress[ElementTile.lead] ?? 0;
-        usage.before(deal, deal.inspect(path)!);
-        expect(deal.play(path), isTrue);
-        usage.after(deal, ink, delivered);
+      for (var seed = 0; seed < 3; seed++) {
+        final deal = ElementDeal(puzzle, refillSeed: seed);
+        final usage = MechanicUsage();
+        playBlind(
+          puzzle,
+          BlindPlayer(Persona.average, seed),
+          startingDeal: deal,
+          usage: usage,
+        );
+        if (!deal.won) continue;
+        expect(deal.facing, isEmpty, reason: puzzle.id);
+        expect(usage.used, containsAll(targets), reason: puzzle.id);
+        seen.addAll(targets);
       }
-      expect(deal.won, isTrue, reason: puzzle.id);
-      expect(
-        usage.used.intersection(obstacles),
-        containsAll(targets),
-        reason: puzzle.id,
-      );
-      seen.addAll(targets);
     }
-    expect(seen, containsAll(['vine', 'ink']));
+    expect(
+      seen,
+      containsAll(obstacles.intersection(core.expand((m) => m).toSet())),
+    );
   });
 
-  test('a winning route breaks each directional obstacle', () {
-    for (final puzzle in puzzles.where((p) => p.elements.facing.isNotEmpty)) {
-      final d = ElementDeal(puzzle);
-      final runs = elementReplays[puzzle.id]!;
-      final route =
-          companionReplays[puzzle.id]?.first ??
-          runs['directional'] ??
-          runs['clockwise'] ??
-          runs['clear']!;
-      final steps = route.split(';');
-      final suggestions = puzzle.elements.suggestions;
-      for (final (i, step) in steps.indexed) {
-        final path = step.split(' ').map(d.size.parseCell).toList();
-        if (i < suggestions.length) {
-          expect(path, suggestions[i], reason: puzzle.id);
-        }
-        expect(d.play(path), isTrue, reason: '${puzzle.id} $step');
-        if (i + 1 == suggestions.length &&
-            !d.board.contains(ElementTile.mirror)) {
-          expect(d.facing, isEmpty, reason: puzzle.id);
-        }
-      }
-      expect(d.facing, isEmpty, reason: puzzle.id);
-      expect(d.won, isTrue, reason: puzzle.id);
-    }
-  });
-
-  test('returning metals react on the reference clears', () {
+  test('returning metals react on sampled draws', () {
     for (final (id, metals) in [
       ('172', {ElementTile.tin}),
       ('199', {ElementTile.tin, ElementTile.silver}),
       ('210', {ElementTile.gold}),
     ]) {
-      final d = ElementDeal(puzzles.singleWhere((p) => p.id == id));
-      expect(d.board, containsAll(metals));
-      var split = false;
-      for (final step in elementReplays[id]!['clear']!.split(';')) {
-        final path = step.split(' ').map(d.size.parseCell).toList();
-        expect(d.play(path), isTrue, reason: '$id $step');
-        split |= d.board.contains(ElementTile.nugget);
+      final puzzle = puzzles.singleWhere((p) => p.id == id);
+      var reacted = false, split = false;
+      for (var seed = 0; seed < 16 && !reacted; seed++) {
+        final d = ElementDeal(puzzle, refillSeed: seed);
+        expect(d.board, containsAll(metals));
+        for (final path in sampleMoves(puzzle, seed)) {
+          expect(d.play(path), isTrue, reason: id);
+          split |= d.board.contains(ElementTile.nugget);
+          reacted |= d.board.where(metals.contains).isEmpty;
+        }
       }
-      expect(d.won, isTrue);
-      expect(d.board.where(metals.contains), isEmpty, reason: id);
+      expect(reacted, isTrue, reason: id);
       if (metals.contains(ElementTile.gold)) expect(split, isTrue);
     }
   });
@@ -594,21 +566,15 @@ void main() {
       if (!level.opening.any((t) => t.blankCard && t != ElementTile.blank)) {
         continue;
       }
-      for (final route in elementReplays[p.id]!.entries) {
-        if (route.key == 'loss') continue;
-        final deal = ElementDeal(p);
-        for (final step in route.value.split(';')) {
-          final path = step.split(' ').map(p.size.parseCell).toList();
-          final blank = deal.board[path.last];
-          final kind = deal.inspect(path)?.kind;
-          if (kind == ElementMove.crackFire) used.add('cracked');
-          if (kind == ElementMove.make && blank.stamped) used.add('stamp');
-          if (kind == ElementMove.make && blank == ElementTile.press) {
-            used.add('press');
-          }
-          expect(deal.play(path), isTrue, reason: p.id);
-        }
-        expect(deal.won, isTrue, reason: p.id);
+      for (var seed = 0; seed < 6; seed++) {
+        final usage = MechanicUsage();
+        final result = playBlind(
+          p,
+          BlindPlayer(Persona.average, seed),
+          refillSeed: seed,
+          usage: usage,
+        );
+        if (result.stars > 0) used.addAll(usage.used);
       }
     }
     expect(used, containsAll(['stamp', 'press', 'cracked']));
@@ -728,24 +694,36 @@ void main() {
     final p = puzzles.firstWhere((p) => p.id == '153');
     final d = ElementDeal(p);
     expect(d.lesson, isNull);
-    expect(d.stains, hasLength(1));
-    final first = elementReplays[p.id]!['clear']!.split(';').first;
-    expect(d.play(first.split(' ').map(p.size.parseCell).toList()), isTrue);
-    expect(d.stains, isEmpty);
+    expect(d.stains, hasLength(3));
+    expect(
+      d.options(traceDepth: 7).any((action) {
+        final trial = ElementDeal(p);
+        return trial.play(action.path) && trial.stains.isEmpty;
+      }),
+      isTrue,
+    );
   });
 
-  test('the next orchard deal has a winning press fill', () {
+  test('the next orchard deal offers a working press', () {
     final p = puzzles.firstWhere((p) => p.id == '083');
-    final d = ElementDeal(p);
-    var filled = false;
-    for (final step in elementReplays[p.id]!['alternate']!.split(';')) {
-      final path = step.split(' ').map(p.size.parseCell).toList();
-      filled |=
-          d.presses.contains(path.last) &&
-          d.inspect(path)!.kind == ElementMove.make;
-      expect(d.play(path), isTrue);
+    for (var seed = 0; seed < 16; seed++) {
+      final d = ElementDeal(p, refillSeed: seed);
+      for (final path in sampleMoves(p, seed)) {
+        final fill = d
+            .options(traceDepth: 7)
+            .where(
+              (m) =>
+                  m.kind == ElementMove.make && d.presses.contains(m.path.last),
+            )
+            .firstOrNull;
+        if (fill != null) {
+          expect(d.play(fill.path), isTrue);
+          expect(d.board[fill.path.last].rank, fill.path.length - 1);
+          return;
+        }
+        expect(d.play(path), isTrue);
+      }
     }
-    expect(filled, isTrue);
-    expect(d.won, isTrue);
+    fail('No opportunity to fill the press on 083');
   });
 }

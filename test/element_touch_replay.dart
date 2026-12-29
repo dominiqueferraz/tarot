@@ -1050,11 +1050,20 @@ Future<void> checkFourRefill(
     return drag;
   }
 
-  for (final route in ['D3', 'F5 F6', 'C1 B1']) {
-    final path = cells(route);
-    await (await trace(path)).up();
-    expect(deal.play(path), isTrue, reason: route);
-    await tester.pumpAndSettle();
+  final tap = deal.lesson!;
+  await (await trace(tap)).up();
+  expect(deal.play(tap), isTrue);
+  await tester.pumpAndSettle();
+  final live = tester
+      .widget<ElementPage>(find.byType(ElementPage))
+      .active!
+      .elements;
+  for (final board in [deal, live]) {
+    for (final i in cells('D1 D2 D3 E3')) {
+      board.board[i] = ElementTile.cup;
+    }
+    board.board[size.parseCell('E2')] = ElementTile.blank;
+    board.board[size.parseCell('B4')] = ElementTile.burning;
   }
   expect(
     find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
@@ -1978,14 +1987,10 @@ Future<void> replayElementChapter(
                 .evaluate()
                 .map((element) => element.widget.key)
                 .toSet();
-            expect(
-              painted,
-              {
-                for (final i in deal.gilded)
-                  ValueKey('gilded-${deal.size.cellLabel(i)}'),
-              },
-              reason: 'Gilding after ${puzzle.id} $move',
-            );
+            expect(painted, {
+              for (final i in deal.gilded)
+                ValueKey('gilded-${deal.size.cellLabel(i)}'),
+            }, reason: 'Gilding after ${puzzle.id} $move');
           }
           if (deal.level.hasObstacleCounter && deal.moves == 1) {
             await captureOpening?.call('scenic-${puzzle.id}-first-move');

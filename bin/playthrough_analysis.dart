@@ -185,6 +185,8 @@ Json replay(Json attempt, PuzzleCatalog catalog, String hash) {
     practicedShapes: level['practicedShapes'] as bool? ?? false,
     adaptiveRecovery: level['boardVersion'] > 29,
     legacyRotation: level['boardVersion'] < 88,
+    legacyIntervals: level['boardVersion'] < 89,
+    legacySupply: level['boardVersion'] < 95,
     legacyGilding: level['boardVersion'] <= 90,
     fixedScrolls: level['boardVersion'] <= 93,
   );

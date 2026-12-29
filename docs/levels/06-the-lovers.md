@@ -1,31 +1,31 @@
 # VI · The Lovers · 141–160
 
-## Playable deals · version 88
+## Playable deals · version 95
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [stochastic calibration](spreading-boards.md#stochastic-campaign--version-95). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-| Deal | Tier | Moves | Objectives | Reference opening |
-|---|---|---:|---|---|
-| 141 | Hard | 22 | serpents, 6 salt, 6 sulfur, 1 scroll, 13 cup | `C5 C6 D6 E6 E7;B3 B2 A2 A1 B1` |
-| 142 | Normal | 36 | 6 salt, 5 sulfur, 5 silver, 1 shutter, 10 cup | `C3;E2` |
-| 143 | Normal | 32 | 6 sulfur, 27 wand, 2 vine, 22 cup | `C2 E2 E8 C8 C2;F6 E6 E5 D5` |
-| 144 | Normal | 35 | 4 salt, 22 sword, 1 mercury, 12 canal squares | `E4;F5 F6 E6 E7` |
-| 145 | Normal | 24 | 33 sword, 27 wand, 1 stone, 2 vine | `E6 E5 D5 D4 C4;A2` |
-| 146 | Normal | 24 | 1 mercury, 1 scroll, 30 wand | `B2 B1 A1;B2 B1 A1` |
-| 147 | Normal | 29 | 26 cup, 21 coin, 2 iron, 2 vine, 1 stone | `A4 B4 B3 C3;B4` |
-| 148 | Hard | 22 | serpents, 4 copperOre, 24 cup, 2 vine, 1 scroll | `F3 E3 D3 D4;D5` |
-| 149 | Normal | 26 | 11 sulfur, 38 sword, 2 iron, 1 stone | `C6 E6 E8 C8 C6;D3` |
-| 150 | Normal | 25 | 6 silver, 20 coin, 16 cup, 1 scroll | `E7;G5 G4 F4 F3` |
-| 151 | Normal | 24 | 3 copperOre, 24 wand, 3 bell, 1 stone, 16 coin | `C5 D6 C7 B6 C5;D2` |
-| 152 | Normal | 29 | 6 salt, 5 sulfur, 4 silver, 1 ink, 10 wand | `A3 B3 B4;E6 F7 E8 D7 E6` |
-| 153 | Normal | 24 | 39 cup, 17 wand, 1 stone, 1 ink | `A4 A3 B3;C5 C4 B4` |
-| 154 | Normal | 29 | serpents, 6 sulfur, 33 sword, 1 stone | `C5 D6 C7 B6 C5;G6 G7 F7` |
-| 155 | Normal | 24 | 6 salt, 5 sulfur, 3 silver, 1 scroll, 10 sword | `E4 B2;B7 B6 B5 C5` |
-| 156 | Normal | 24 | 280 cup, 1 stone, 10 tin | `G5 H6 G7 F6 G5;D2 D3 D4` |
-| 157 | Hard | 16 | 10 sulfur, 8 silver, 1 ink, 10 wand, 10 sword | `D1 E1 E7 D7 D1;D7 B8` |
-| 158 | Normal | 29 | serpents, 6 salt, 6 silver, 1 shutter, 13 wand | `B6 B5 C5 C6 C7 D7 D6;D6 D5` |
-| 159 | Normal | 27 | 9 sulfur, 25 wand, 3 bell, 1 stone, 2 iron, 1 ink | `A5 B5 C5 C6 B6;D2 F2 F5 D5 D2` |
-| 160 | Normal | 26 | 6 sulfur, 31 wand, 1 stone, 1 mercury, 7 canal squares | `B1 G1 G4 B4 B1;B2 G2 G6 B6 B2` |
+| Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
+|---|---|---|---:|---|---:|
+| 141 | Hard | 7 × 7 | 24 | serpents, 4 salt, 6 sulfur, 3 scroll, 10 cup | 0 |
+| 142 | Normal | 8 × 6 | 24 | 9 salt, 9 sulfur, 8 silver, 3 shutter, 8 cup | 1 |
+| 143 | Normal | 8 × 8 | 31 | 6 sulfur, 27 wand, 3 vine, 22 cup | 0 |
+| 144 | Normal | 8 × 8 | 32 | 4 salt, 22 sword, 3 mercury, 12 canal | 0 |
+| 145 | Normal | 8 × 8 | 24 | 33 sword, 27 wand, 3 stone, 3 vine | 0 |
+| 146 | Normal | 8 × 8 | 30 | 3 mercury, 3 scroll, 28 wand | 0 |
+| 147 | Normal | 8 × 8 | 33 | 26 cup, 21 coin, 3 iron, 3 vine, 3 stone | 0 |
+| 148 | Hard | 8 × 8 | 22 | serpents, 3 copper ore, 12 cup, 3 vine, 3 scroll | 0 |
+| 149 | Normal | 8 × 8 | 28 | 11 sulfur, 38 sword, 3 iron, 3 stone | 0 |
+| 150 | Normal | 7 × 7 | 28 | 6 silver, 20 coin, 16 cup, 3 scroll | 0 |
+| 151 | Normal | 7 × 7 | 24 | 3 copper ore, 24 wand, 3 bell, 3 stone, 16 coin | 0 |
+| 152 | Normal | 8 × 8 | 36 | 5 salt, 5 sulfur, 4 silver, 3 ink, 9 wand | 0 |
+| 153 | Normal | 8 × 8 | 24 | 38 cup, 10 wand, 3 stone, 3 ink | 0 |
+| 154 | Normal | 8 × 8 | 30 | serpents, 6 sulfur, 33 sword, 3 stone | 0 |
+| 155 | Normal | 8 × 7 | 36 | 5 salt, 5 sulfur, 4 silver, 3 scroll, 10 sword | 0 |
+| 156 | Normal | 8 × 8 | 24 | 280 cup, 3 stone, 11 tin | 0 |
+| 157 | Hard | 8 × 8 | 17 | 10 sulfur, 8 silver, 3 ink, 10 wand, 10 sword | 0 |
+| 158 | Normal | 7 × 7 | 32 | serpents, 5 salt, 6 silver, 3 shutter, 12 wand | 0 |
+| 159 | Normal | 8 × 8 | 32 | 9 sulfur, 16 wand, 3 bell, 3 stone, 3 iron, 3 ink | 0 |
+| 160 | Normal | 8 × 8 | 28 | 6 sulfur, 31 wand, 3 stone, 3 mercury, 7 canal | 0 |
 
 ## Earlier design and playtests
 

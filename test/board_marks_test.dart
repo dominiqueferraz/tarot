@@ -278,7 +278,19 @@ void main() {
       ).puzzles;
       for (final p in puzzles) {
         final d = ElementDeal(p);
-        final reserved = p.elements.guide.expand((path) => path).toSet();
+        final reserved = <int>{};
+        final turns = <BoardTurn>[];
+        var size = p.size;
+        for (final path in p.elements.guide) {
+          for (final cell in path) {
+            reserved.add(turns.reversed.fold(cell, (i, turn) => turn.cell(i)));
+          }
+          if (BoardTurn.isChoice(path)) {
+            final turn = BoardTurn(size, clockwise: path.length == 2);
+            turns.add(BoardTurn(turn.after, clockwise: !turn.clockwise));
+            size = turn.after;
+          }
+        }
         int priority(int i) {
           final t = d.board[i];
           if (!t.coverElement) return t.pip ? 2 : 3;
@@ -439,11 +451,12 @@ void main() {
     expect(d.progress[ElementTile.scroll], 1);
   });
 
-  test('049 tracks the same scroll across hits in separate waves', () {
-    final puzzle = PuzzleCatalog.parse(
+  test('historical 049 tracks the same scroll across hits in separate waves', () {
+    final catalog = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
-    ).puzzles[48];
-    final d = ElementDeal(puzzle);
+    );
+    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[48], 94);
+    final d = ElementDeal(puzzle, legacySupply: true);
     final cell = d.size.parseCell;
     List<int> path(String s) => s.split(' ').map(cell).toList();
     expect(d.play(path('A3 G3 G6 A6 A3')), isTrue);
@@ -465,11 +478,12 @@ void main() {
     expect(d.progress[ElementTile.scroll], 1);
   });
 
-  test('049 never redraws a released scroll in the next wave', () {
-    final puzzle = PuzzleCatalog.parse(
+  test('historical 049 never redraws a released scroll in the next wave', () {
+    final catalog = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
-    ).puzzles[48];
-    final d = ElementDeal(puzzle);
+    );
+    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[48], 94);
+    final d = ElementDeal(puzzle, legacySupply: true);
     final cell = d.size.parseCell;
     expect(d.play('A3 G3 G6 A6 A3'.split(' ').map(cell).toList()), isTrue);
     d.halfOpenScrolls.add(cell('C4'));

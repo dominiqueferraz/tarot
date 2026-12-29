@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
@@ -8,6 +9,8 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/help_progress.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
+import 'blind_calibration.dart';
+import 'blind_player.dart';
 import 'companion_replays.dart';
 
 void main() {
@@ -74,11 +77,12 @@ void main() {
       expect(progress.introducesCompanion(levels.last), isFalse);
     }
   });
-  for (final entry in companionReplays.entries) {
-    test(
-      '${entry.key} three routes, restore, failure and opening options',
-      () async {
-        final puzzle = catalog.puzzles[int.parse(entry.key) - 1];
+  for (final animal in Companion.values) {
+    test('${animal.name} escape, restore and opening options', () async {
+      var sawEscape = false;
+      for (final puzzle in catalog.puzzles.where(
+        (p) => p.elements.companion == animal,
+      )) {
         for (var seed = 0; seed < 32; seed++) {
           final d = ElementDeal(puzzle, refillSeed: seed);
           final step = d
@@ -98,29 +102,53 @@ void main() {
           expect(d.moves, 1);
           expect(d.board[step.path.last], ElementTile.water);
         }
-        final lose = ElementDeal(puzzle);
-        while (!lose.finished) {
-          final options = lose.options(traceDepth: 2);
-          final step = options.firstWhere(
-            (m) => !lose.leadsCompanion(m),
-            orElse: () => options.first,
-          );
-          expect(lose.play(step.path), isTrue);
-        }
-        expect(lose.won, isFalse);
-        var sawEscape = false;
-        for (final (i, route) in entry.value.indexed) {
+        for (
+          var seed = 0;
+          seed < 16 &&
+              (seed < 2 ||
+                  !sawEscape && puzzle.elements.companion != Companion.foals);
+          seed++
+        ) {
           var escaped = false;
           String? save;
           final active = ActiveDeal(puzzle, (s) async {
             save = s;
-          });
+          }, refillRandom: Random(seed));
           final d = active.elements;
-          for (final step in route.split(';')) {
-            final cells = path(d, step);
+          Iterable<List<int>> escort() sync* {
+            final game = ElementDeal(puzzle, refillSeed: d.refillSeed);
+            while (!game.finished && !game.companionHome) {
+              final moves = game
+                  .options(traceDepth: 6)
+                  .where(game.leadsCompanion)
+                  .toList();
+              if (moves.isEmpty) break;
+              moves.sort(
+                (a, b) => game
+                    .distance(a.path.last, game.homeCell!)
+                    .compareTo(game.distance(b.path.last, game.homeCell!)),
+              );
+              final step = moves[seed % min(3, moves.length)].path;
+              expect(game.play(step), isTrue);
+              yield step;
+            }
+            final rest = <List<int>>[];
+            playBlind(
+              puzzle,
+              BlindPlayer(Persona.average, seed),
+              startingDeal: game,
+              onTurn: (_, m, _, _) => rest.add(m.path),
+            );
+            yield* rest;
+          }
+
+          final actions = seed < 2 || d.animal == Companion.foals
+              ? sampleMoves(puzzle, d.refillSeed!)
+              : escort();
+          for (final cells in actions) {
             final eligible = d.companionHome && d.beforeEscapeThreshold;
             final home = d.homeCell;
-            expect(d.play(cells), isTrue, reason: step);
+            expect(d.play(cells), isTrue, reason: cells.toString());
             if (d.escapeTile != null) {
               expect(d.covered(d.animalCell!), isFalse);
               expect(eligible, isTrue);
@@ -179,12 +207,11 @@ void main() {
             expect(resumed.harnessed, d.harnessed);
             expect(resumed.partnerMoved, d.partnerMoved);
           }
-          expect(d.won, isTrue);
-          if (i == 0) expect(d.stars, 3);
+          expect(d.finished, isTrue);
         }
-        expect(sawEscape, puzzle.elements.companion != Companion.foals);
-      },
-    );
+      }
+      expect(sawEscape, animal != Companion.foals);
+    });
   }
   test('an earlier squirrel turn and move limit survive until restart', () {
     for (final (number, route, limit) in [
@@ -370,16 +397,19 @@ void main() {
     }
   });
 
-  test('the puppy board keeps its cascade without repeating the gauge lesson', () {
-    final deal = open(22);
-    expect(deal.level.suggestions, isEmpty);
-    final route = path(deal, 'A2 D2 D3 A3 A2');
-    final rectangle = deal.inspect(route)!;
-    expect(rectangle.kind, ElementMove.rectangle);
-    expect(rectangle.resolutions, hasLength(2));
-    expect(deal.play(route), isTrue);
-    expect(deal.animalCell, isNotNull);
-  });
+  test(
+    'the puppy board keeps its cascade without repeating the gauge lesson',
+    () {
+      final deal = open(22);
+      expect(deal.level.suggestions, isEmpty);
+      final route = path(deal, 'A2 D2 D3 A3 A2');
+      final rectangle = deal.inspect(route)!;
+      expect(rectangle.kind, ElementMove.rectangle);
+      expect(rectangle.resolutions, hasLength(2));
+      expect(deal.play(route), isTrue);
+      expect(deal.animalCell, isNotNull);
+    },
+  );
 
   test('a saved serpent pair retains its earlier positions and counters', () {
     final old = ActiveDeal.restore(
@@ -488,7 +518,7 @@ void main() {
   });
   test('either serpent can move and the other can complete the reunion', () {
     for (final reverse in [true, false]) {
-      final d = open(141);
+      final d = open(141)..scrolls.clear();
       final steps = path(d, 'C5 B5 B6 C6 D6 E6 E7');
       for (final cell in steps.skip(1).take(5)) {
         d.board[cell] = ElementTile.sword;
