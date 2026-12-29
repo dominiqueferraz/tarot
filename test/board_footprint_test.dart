@@ -34,7 +34,7 @@ void main() {
         final asset = chapter.asset(level);
         if (level == chapter.last || (level - chapter.first) % 5 == 0) {
           expect(assets.add(asset), isTrue, reason: puzzle.id);
-          final buffer = await ImmutableBuffer.fromAsset(asset);
+          final buffer = await ImmutableBuffer.fromFilePath(asset);
           final image = await ImageDescriptor.encoded(buffer);
           expect(image.width, 2732);
           expect(image.height, 1366);
@@ -97,10 +97,12 @@ void main() {
           256,
           260,
         ]) ...{
-          ChapterPainting.forLevel(level)!.asset(level): const Size(2732, 1366),
           for (final wide in [false, true])
-            ChapterPanorama.forLevel(level).assetFor(wide):
-                expectedPanoramaSize(ChapterPanorama.forLevel(level), wide),
+            ChapterPanorama.forLevel(level)
+                .assetFor(wide): expectedPanoramaSize(
+              ChapterPanorama.forLevel(level),
+              wide,
+            ),
         },
       };
       for (final entry in assets.entries) {

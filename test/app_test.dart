@@ -477,7 +477,7 @@ void main() {
   }
 
   test(
-    'bundles the chapter characters and an individual painting for every level',
+    'bundles the chapter characters and both panoramas for every level',
     () async {
       final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
       expect(
@@ -498,11 +498,12 @@ void main() {
         hasLength(catalog.puzzles.length),
       );
       expect(catalog.puzzles.length, 260);
+      final assets = manifest.listAssets().toSet();
       for (final puzzle in catalog.puzzles) {
-        final level = int.parse(puzzle.id);
+        final scene = ChapterPanorama.forLevel(int.parse(puzzle.id));
         expect(
-          manifest.listAssets(),
-          contains(ChapterPainting.forLevel(level)!.asset(level)),
+          assets,
+          containsAll([scene.assetFor(false), scene.assetFor(true)]),
         );
       }
       expect(catalog.unlockedIndex('cleared:024'), 24);
@@ -551,12 +552,10 @@ void main() {
         'assets/art/${landscape.asset}.webp',
       for (final chapter in ChapterPainting.values) chapter.pathAsset,
       for (final scene in ChapterPanorama.values) ...[
-        scene.chapter.asset(scene.start),
         scene.assetFor(false),
         scene.assetFor(true),
       ],
       'assets/art/home-title.svg',
-      'assets/art/board-tray.webp',
       'assets/art/board-readout-ink.webp',
       'assets/art/bridge-crossing.webp',
       'assets/art/foundry-bells.webp',
@@ -567,7 +566,6 @@ void main() {
       'assets/art/trail-seal-current.webp',
       'assets/art/trail-seal-locked.webp',
       'assets/art/trail-seal-open.webp',
-      'assets/art/trail-star.webp',
     };
     final paths = manifest.listAssets().where(
       (p) => p.startsWith('assets/art/'),

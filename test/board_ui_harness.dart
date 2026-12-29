@@ -248,7 +248,7 @@ final class BoardUiHarness {
     final group = tester.getRect(goals);
     final columns =
         opening.level.goals.length + (opening.level.hasCompanion ? 1 : 0);
-    expect(group.left, closeTo(objectiveBounds.left, .01), reason: label);
+    expect(group.center.dx, closeTo(artBounds.center.dx, .01), reason: label);
     expect(
       group.width,
       closeTo((77.0 * columns - 1).clamp(0.0, objectiveBounds.width), .01),

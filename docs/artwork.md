@@ -70,7 +70,7 @@ Write down the character’s established gender, pronouns, presentation, age, bu
 
 ### Export and frame
 
-The [launch widget](../lib/fool/painted_puzzle_scene.dart) takes a 2:1 crop from the **near panorama**. Replacing the standalone painting alone will leave the launch and board views unchanged. Use the three-digit setting number for all three WebPs.
+The [launch widget](../lib/fool/painted_puzzle_scene.dart) takes a 2:1 crop from the **near panorama**. Keep the standalone paintings in `assets/art/chapters/` as source references for review and tests. Bundle only the two gameplay panoramas for each setting. Keep retired graphics in `assets/art/archive/` outside the Flutter asset list. Use the three-digit setting number for all three WebPs.
 
 | Output | Size in pixels | Example |
 |---|---|---|

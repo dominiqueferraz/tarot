@@ -39,7 +39,6 @@ flutter:
     - assets/audio/
     - assets/puzzles/elements.json
     - assets/art/
-    - assets/art/chapters/
     - assets/art/panoramas/
     - assets/art/path/
 

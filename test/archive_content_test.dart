@@ -44,14 +44,15 @@ void main() {
     );
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
     final assets = manifest.listAssets().toSet();
+    expect(
+      assets.where((path) => path.startsWith('assets/art/chapters/')),
+      isEmpty,
+    );
     for (final puzzle in catalog.puzzles) {
       final level = int.parse(puzzle.id);
       final scene = ChapterPanorama.forLevel(level);
-      for (final path in [
-        scene.chapter.asset(level),
-        scene.assetFor(false),
-        scene.assetFor(true),
-      ]) {
+      expect(File(scene.chapter.asset(level)).existsSync(), isTrue);
+      for (final path in [scene.assetFor(false), scene.assetFor(true)]) {
         expect(assets.contains(path), isTrue, reason: path);
       }
     }

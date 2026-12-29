@@ -426,22 +426,15 @@ enum ChapterPanorama {
 
   Rect previewCrop({required bool hasStars}) {
     const ratio = ChapterPainting.aspectRatio;
-    final height = math.max(near.width / (ratio * .92), near.height / .78);
-    final center =
-        (chapter == ChapterPainting.justice ||
-                chapter == ChapterPainting.hermit ||
-                chapter == ChapterPainting.wheel ||
-                chapter == ChapterPainting.strength) &&
-            !hasStars
-        ? .5
-        : .46;
-    final top = (near.center.dy - height * center).clamp(
-      0.0,
-      sheet.height - height,
-    );
+    final target = math.max(near.width / (ratio * .92), near.height / .78);
+    final center = near.center;
+    final height = hasStars
+        ? target
+        : math.min(target, 2.0 * math.min(center.dy, sheet.height - center.dy));
+    final top = center.dy - height * (hasStars ? .46 : .5);
     return Rect.fromLTWH(
-      near.center.dx - height * ratio / 2,
-      top,
+      center.dx - height * ratio / 2,
+      top.clamp(0.0, sheet.height - height),
       height * ratio,
       height,
     );

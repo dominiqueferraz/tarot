@@ -108,8 +108,7 @@ class PhasePreview extends StatelessWidget {
               ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Align(
-                  alignment: Alignment.centerLeft,
+                child: Center(
                   child: ElementGoals(puzzle, artwork, preview: true),
                 ),
               ),

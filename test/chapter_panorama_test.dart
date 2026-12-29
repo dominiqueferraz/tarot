@@ -107,13 +107,21 @@ void main() {
   test('launch crops fill the frame and keep figures above replay stars', () {
     for (final scene in ChapterPanorama.values) {
       final crop = scene.previewCrop(hasStars: true);
-      if (scene.chapter == ChapterPainting.justice) {
-        final first = scene.previewCrop(hasStars: false);
-        expect((first.center - scene.near.center).distance, lessThan(.001));
-        expect(first.width, closeTo(crop.width, .001));
-        expect(first.height, closeTo(crop.height, .001));
-        expect(first.center.dx, closeTo(crop.center.dx, .001));
-      }
+      final first = scene.previewCrop(hasStars: false);
+      expect(
+        (first.center - scene.near.center).distance,
+        lessThan(.001),
+        reason: scene.name,
+      );
+      expect(
+        first.size.aspectRatio,
+        closeTo(ChapterPainting.aspectRatio, .001),
+      );
+      expect(
+        (Offset.zero & ChapterPanorama.sheet).inflate(.001).intersect(first),
+        first,
+      );
+      expect(first.intersect(scene.near), scene.near, reason: scene.name);
       final focus = scene.near;
       expect(crop.size.aspectRatio, closeTo(ChapterPainting.aspectRatio, .001));
       expect((Offset.zero & ChapterPanorama.sheet).intersect(crop), crop);

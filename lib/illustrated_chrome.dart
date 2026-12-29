@@ -691,26 +691,6 @@ class _PlaquePainter extends CustomPainter {
   bool shouldRepaint(_PlaquePainter oldDelegate) => false;
 }
 
-class StoryPaper extends StatelessWidget {
-  const StoryPaper({required this.child, this.padding, super.key});
-
-  final Widget child;
-  final EdgeInsetsGeometry? padding;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      image: DecorationImage(
-        image: AssetImage('assets/art/board-tray.webp'),
-        scale: 2,
-        fit: BoxFit.fill,
-        centerSlice: Rect.fromLTRB(16, 16, 356, 474),
-      ),
-    ),
-    child: Padding(padding: padding ?? EdgeInsets.zero, child: child),
-  );
-}
-
 class StoryReadout extends StatelessWidget {
   const StoryReadout({
     required this.child,
