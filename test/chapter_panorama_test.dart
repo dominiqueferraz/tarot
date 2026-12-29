@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/chapter_painting.dart';
 import 'package:tarot_squared/fool/chapter_panorama.dart';
 
+import 'panorama_sizes.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -76,6 +78,29 @@ void main() {
             (foreground.computeLuminance() + .05);
         expect(contrast, greaterThanOrEqualTo(4.5));
       }
+    }
+  });
+
+  test('launch and gameplay use the same centred crop at native density', () {
+    const sheet = ChapterPanorama.sheet;
+    const texture = Size(4502, 975);
+    final scale = texture.width / sheet.width;
+    final full = ChapterPanorama.textureSource(Offset.zero & sheet, texture);
+    expect(full.center, texture.center(Offset.zero));
+    expect(full.width, texture.width);
+    expect(full.height, closeTo(sheet.height * scale, .0001));
+    final scene = ChapterPanorama.lamplight;
+    for (final crop in [
+      scene.previewCrop(hasStars: true),
+      scene.previewCrop(hasStars: false),
+      scene.near,
+      scene.wide,
+    ]) {
+      expect(ChapterPanorama.textureSource(crop, sheet), crop);
+      final source = ChapterPanorama.textureSource(crop, texture);
+      expect(source.left, closeTo(crop.left * scale, .0001));
+      expect(source.top, closeTo(full.top + crop.top * scale, .0001));
+      expect(source.size.aspectRatio, closeTo(crop.size.aspectRatio, .0001));
     }
   });
 
@@ -235,16 +260,20 @@ void main() {
           );
           final image = (await codec.getNextFrame()).image;
           codec.dispose();
-          await _checkPaper(image, scene.paperColor, path);
+          await _checkPaper(image, scene.paperColor, path, checkScenery: true);
           if (scene.chapter == ChapterPainting.justice) {
-            final focus = landscape ? scene.wide : scene.near;
+            final focus = ChapterPanorama.textureSource(
+              landscape ? scene.wide : scene.near,
+              Size(image.width.toDouble(), image.height.toDouble()),
+            );
             final figure = await _justiceBounds(image, focus: focus);
             expect(focus.inflate(2).intersect(figure), figure, reason: path);
             expect(figure.center.dy, closeTo(focus.center.dy, 8), reason: path);
           }
           expect(
             Size(image.width.toDouble(), image.height.toDouble()),
-            ChapterPanorama.sheet,
+            expectedPanoramaSize(scene, landscape),
+            reason: path,
           );
           final frame = landscape
               ? const Rect.fromLTWH(-240, 5, 1200, 210)
@@ -384,7 +413,12 @@ void main() {
   });
 }
 
-Future<void> _checkPaper(Image image, Color paper, String path) async {
+Future<void> _checkPaper(
+  Image image,
+  Color paper,
+  String path, {
+  bool checkScenery = false,
+}) async {
   final pixels = (await image.toByteData(format: ImageByteFormat.rawRgba))!;
   final channels = [paper.r, paper.g, paper.b];
   for (final y in [0, image.height - 1]) {
@@ -396,6 +430,21 @@ Future<void> _checkPaper(Image image, Color paper, String path) async {
         reason: '$path at row $y',
       );
     }
+  }
+  if (!checkScenery) return;
+  for (var i = 0; i <= 64; i++) {
+    final x = (image.width - 1) * i ~/ 64;
+    var range = 0;
+    for (var c = 0; c < 3; c++) {
+      var low = 255, high = 0;
+      for (var y = 0; y < image.height; y += 6) {
+        final value = pixels.getUint8((y * image.width + x) * 4 + c);
+        if (value < low) low = value;
+        if (value > high) high = value;
+      }
+      if (high - low > range) range = high - low;
+    }
+    expect(range, greaterThan(6), reason: '$path has flat paper at column $x');
   }
 }
 

@@ -40,7 +40,8 @@ class PaintedPuzzleScene extends StatelessWidget {
                   ),
                   child: Image.asset(
                     panorama.assetFor(false),
-                    filterQuality: FilterQuality.medium,
+                    fit: BoxFit.cover,
+                    filterQuality: ChapterPanorama.sampling,
                     excludeFromSemantics: true,
                   ),
                 ),

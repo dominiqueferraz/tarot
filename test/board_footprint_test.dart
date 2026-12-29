@@ -10,6 +10,8 @@ import 'package:tarot_squared/fool/board_footprint.dart';
 import 'package:tarot_squared/fool/chapter_painting.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
+import 'panorama_sizes.dart';
+
 late Artwork artwork;
 
 void main() {
@@ -98,7 +100,7 @@ void main() {
           ChapterPainting.forLevel(level)!.asset(level): const Size(2732, 1366),
           for (final wide in [false, true])
             ChapterPanorama.forLevel(level).assetFor(wide):
-                ChapterPanorama.sheet,
+                expectedPanoramaSize(ChapterPanorama.forLevel(level), wide),
         },
       };
       for (final entry in assets.entries) {
