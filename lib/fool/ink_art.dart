@@ -103,7 +103,7 @@ class _FlowingInkState extends State<FlowingInk>
     } else {
       motion.duration = GameMotion.durationOf(
         context,
-        const Duration(milliseconds: 1280),
+        BoardMotion.coverDuration,
       );
       motion.forward(from: 0);
     }

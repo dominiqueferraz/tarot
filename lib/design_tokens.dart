@@ -111,6 +111,7 @@ class GameMotion extends InheritedWidget {
 }
 
 abstract final class BoardMotion {
+  static const coverDuration = Duration(milliseconds: 400);
   static double refillOffset(int rows, double progress) {
     if (rows == 0 || progress >= 1) return 0;
     const landing = .55;

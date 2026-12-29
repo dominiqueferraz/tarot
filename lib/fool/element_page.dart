@@ -303,7 +303,7 @@ Widget _turnBoard(
 }
 
 class _ElementPageState extends State<ElementPage>
-    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
+    with TickerProviderStateMixin, WidgetsBindingObserver {
   Offset? previousSample;
   final _touches = <int, TouchTrace>{};
   final _restingTouches = <int, Offset>{};
@@ -325,6 +325,15 @@ class _ElementPageState extends State<ElementPage>
   bool leaving = false, allowPop = false;
   final focus = FocusNode();
   ElementStroke? firing;
+  ElementStroke? _stillStroke;
+  Set<int> _changedCells = const {};
+  Set<int> _turned = const {};
+  Set<int> _opened = const {};
+  late final _cueClock = AnimationController(
+    vsync: this,
+    animationBehavior: AnimationBehavior.preserve,
+  );
+  ElementStroke? get _resolvingStroke => firing ?? _stillStroke;
   MercurySpread? spreading;
   bool settlingBeforeSpread = false;
   bool settling = false;
@@ -479,15 +488,19 @@ class _ElementPageState extends State<ElementPage>
       deal.escapeTile != null;
   bool get _leavingHome => _wanderPending && deal.escapeTile != null;
   List<int>? _arrived;
-  bool get resolving =>
-      _wanderPending ||
-      _running != null ||
-      firing != null ||
-      spreading != null ||
-      settling ||
-      _cascadeChoiceCell != null;
+  String? get _inputBlock {
+    if (_wanderPending || _running != null) return 'companion';
+    if (_resolvingStroke != null) return 'wave';
+    if (spreading != null) return 'spread';
+    if (settling || _changedCells.isNotEmpty) return 'refill';
+    if (_cascadeChoiceCell != null) return 'prompt';
+    return null;
+  }
+
+  bool get resolving => _inputBlock != null;
   int get _phaseNumber => widget.catalog.puzzles.indexOf(widget.puzzle) + 1;
-  ElementRefill? get currentRefill => firing?.resolutions[_wave].refillBefore;
+  ElementRefill? get currentRefill =>
+      _resolvingStroke?.resolutions[_wave].refillBefore;
   bool get _ringing {
     final cell = deal.level.bellCell;
     return cell >= 0 &&
@@ -498,7 +511,7 @@ class _ElementPageState extends State<ElementPage>
 
   Map<ElementTile, int> get _displayProgress {
     final earned = currentRefill?.progress ?? deal.progress;
-    final action = firing;
+    final action = _resolvingStroke;
     if (action != null &&
         deal.level.gilding &&
         deal.connectedGilding &&
@@ -634,6 +647,7 @@ class _ElementPageState extends State<ElementPage>
         _feedback.reducedMotionCascade(
           sounds.skip(1).map((wave) => wave.detail?.sound),
         );
+        await _showStillWaves(opening);
       }
     });
   }
@@ -662,6 +676,7 @@ class _ElementPageState extends State<ElementPage>
     _gaugeTimer?.cancel();
     _awardTimer?.cancel();
     _feedback.dispose();
+    _cueClock.dispose();
     evaporation.dispose();
     focus.dispose();
     super.dispose();
@@ -936,8 +951,16 @@ class _ElementPageState extends State<ElementPage>
       _arrived = travel;
       _running = null;
     }
-    if (animate && accepted && action.resolutions.isNotEmpty) {
-      if (!await _animateResolutions(action.effect, sounds) || !mounted) return;
+    if (accepted && action.resolutions.isNotEmpty) {
+      if (!animate) {
+        _feedback.reducedMotionCascade(
+          sounds.skip(1).map((wave) => wave.detail?.sound),
+        );
+      }
+      final completed = animate
+          ? await _animateResolutions(action.effect, sounds)
+          : await _showStillWaves(action.effect);
+      if (!completed || !mounted) return;
     }
     final learned = HelpMechanic.elementLesson(deal, action);
     final askAboutSpeed =
@@ -951,12 +974,21 @@ class _ElementPageState extends State<ElementPage>
     final ink = accepted ? inkBeforeFall(deal, action) : const <int>{};
     final turn = action?.clockwise == null
         ? null
-        : BoardTurn(deal.size, clockwise: action!.clockwise!);
-    Set<int> before(Set<int> cells) => !animate || cells.isEmpty
+        : BoardTurn(
+            deal.size,
+            clockwise: action!.clockwise!,
+            legacyRotation: deal.legacyRotation,
+          );
+    Set<int> before(Set<int> cells) => cells.isEmpty
         ? const {}
         : turn == null
         ? {...cells}
         : cells.map(turn.cell).toSet();
+    final previousInk = before(deal.stains);
+    final panels = before(deal.openShutters);
+    final scrolls = before(deal.halfOpenScrolls);
+    final facing =
+        turn?.directions(deal.facing, deal.board) ?? {...deal.facing};
     final blooms = before(deal.flowers);
     final branches = before(deal.vines);
     final canals = before(deal.filledCanalCells);
@@ -964,8 +996,34 @@ class _ElementPageState extends State<ElementPage>
     final marks = deal.level.hasMarks ? MarkSounds(deal) : null;
     final leadRows = remainingLeadRows(deal);
     final played =
-        prepared != null && deal.playPrepared(prepared, showSpread: animate);
+        prepared != null && deal.playPrepared(prepared, showSpread: true);
     if (played) {
+      _opened = deal.openShutters.difference(panels);
+      _turned = {
+        for (final entry in deal.facing.entries)
+          if (facing[entry.key] != entry.value) entry.key,
+      };
+      _changedCells = {
+        ...deal.flowers.difference(blooms),
+        ...deal.vines.difference(branches),
+        ...branches.difference(deal.vines),
+        ...deal.filledCanalCells.difference(canals),
+        ...deal.stains.difference(previousInk),
+        ...previousInk.difference(deal.stains),
+        ...deal.halfOpenScrolls.difference(scrolls),
+        ...scrolls.difference(deal.halfOpenScrolls),
+        ..._opened,
+        ...panels.difference(deal.openShutters),
+        ..._turned,
+        if (!animate || action!.resolutions.isEmpty || deal.legacyGilding)
+          ...deal.gilded.difference(gold),
+        if (!animate)
+          if (deal.lastSpread case final spread?) ...{
+            ...spread.converted,
+            ...spread.flames,
+            ...spread.ironHits,
+          },
+      };
       _pollinators = animate && deal.flowers.length > blooms.length
           ? blooms
           : const {};
@@ -1048,13 +1106,20 @@ class _ElementPageState extends State<ElementPage>
     }
     setState(() {
       firing = null;
-      spreading = played ? deal.lastSpread : null;
+      spreading = played && animate ? deal.lastSpread : null;
       settlingBeforeSpread = spreading != null;
       settling = spreading == null && played && animate;
       shuffled = action?.kind == ElementMove.renew;
       path = [];
       pointer = null;
     });
+    final coverCue = _changedCells.isEmpty
+        ? null
+        : _holdCue(
+            animate
+                ? GameMotion.durationOf(context, BoardMotion.coverDuration)
+                : _stillDuration,
+          );
     if (spreading != null) {
       evaporation.duration = GameMotion.durationOf(
         context,
@@ -1111,6 +1176,14 @@ class _ElementPageState extends State<ElementPage>
       if (!mounted) return;
       setState(() => settling = false);
     }
+    if (coverCue != null) {
+      if (!await coverCue || !mounted) return;
+      setState(() {
+        _changedCells = _opened = _turned = const {};
+        _pollinators = _newVines = _newWater = const {};
+        _newGold = const [];
+      });
+    }
     if (stain != null) _playSound(stain);
     if (landing != null) _playSound(landing, layer: SoundLayer.landing);
     final impact =
@@ -1138,7 +1211,6 @@ class _ElementPageState extends State<ElementPage>
     final extraWaves = <BoardSound?>[
       if (!animate) ...[
         if (arriving) CompanionSounds.arrival(deal.animal!).sound,
-        for (final wave in sounds.skip(1)) wave.detail?.sound,
         ?reward,
         ?impact,
       ],
@@ -1153,7 +1225,11 @@ class _ElementPageState extends State<ElementPage>
       if (animate) {
         _feedback.pulse(sounds.first.detail?.sound);
       } else {
-        extraWaves.addAll(sounds.map((wave) => wave.detail?.sound));
+        _feedback.reducedMotionCascade([
+          ...extraWaves,
+          ...sounds.map((wave) => wave.detail?.sound),
+        ]);
+        extraWaves.clear();
       }
       _playWave(animate ? sounds.first : reducedWave(sounds));
       if (animate) {
@@ -1172,6 +1248,8 @@ class _ElementPageState extends State<ElementPage>
           return;
         }
         if (!mounted) return;
+      } else if (!await _showStillWaves(finale) || !mounted) {
+        return;
       }
       setState(() {
         settling = false;
@@ -1187,6 +1265,32 @@ class _ElementPageState extends State<ElementPage>
     } else {
       _finishDeal();
     }
+  }
+
+  static const _stillDuration = Duration(milliseconds: 160);
+
+  Future<bool> _holdCue(Duration duration) async {
+    _cueClock.duration = duration;
+    try {
+      await _cueClock.forward(from: 0).orCancel;
+      return mounted;
+    } on TickerCanceled {
+      return false;
+    }
+  }
+
+  Future<bool> _showStillWaves(ElementStroke action) async {
+    for (var index = 0; index < action.resolutions.length; index++) {
+      setState(() {
+        path = [];
+        pointer = null;
+        _stillStroke = action;
+        _wave = index;
+      });
+      if (!await _holdCue(_stillDuration) || !mounted) return false;
+    }
+    setState(() => _stillStroke = null);
+    return true;
   }
 
   Future<bool> _animateResolutions(
@@ -1906,7 +2010,8 @@ class _ElementPageState extends State<ElementPage>
                   deal.legacySquirrel,
                 ),
                 remaining:
-                    deal.remaining - (firing != null && !deal.finished ? 1 : 0),
+                    deal.remaining -
+                    (_resolvingStroke != null && !deal.finished ? 1 : 0),
                 goals: ElementGoals(
                   puzzle,
                   widget.artwork,
@@ -1928,7 +2033,7 @@ class _ElementPageState extends State<ElementPage>
                         award: _notice,
                         card: _awards.lastOrNull,
                         onOpen: (anchor) {
-                          if (pointer == null && path.isEmpty) {
+                          if (!resolving && pointer == null && path.isEmpty) {
                             _openWheel(anchor);
                           }
                         },
@@ -2288,6 +2393,17 @@ class _ElementPageState extends State<ElementPage>
       widget.artwork,
       facing: deal.facing[cell] ?? 0,
     );
+    if (_turned.contains(cell) && !MediaQuery.disableAnimationsOf(context)) {
+      return TweenAnimationBuilder<double>(
+        key: ValueKey(('quarter-turn', deal.moves, cell)),
+        duration: GameMotion.durationOf(context, BoardMotion.coverDuration),
+        tween: Tween(begin: -math.pi / 2, end: 0),
+        curve: Curves.easeOutCubic,
+        child: glyph,
+        builder: (_, angle, child) =>
+            Transform.rotate(angle: angle, child: child),
+      );
+    }
     if (settlingBeforeSpread) {
       final rows = spreading!.falls[cell] ?? 0;
       return AnimatedBuilder(
@@ -2508,6 +2624,7 @@ class _ElementPageState extends State<ElementPage>
         ? landings.contains(home)
         : deal.canEnterHome(path);
     bool canVisit(int cell) {
+      if (resolving || deal.finished) return false;
       if (jumping) return cell == path.first || landings.contains(cell);
       if (tracingBand) {
         return cell == path.last ||
@@ -2587,6 +2704,25 @@ class _ElementPageState extends State<ElementPage>
         : const Color(0x86E8B040);
     final lift =
         held?.hasAreaEffect == true && !MediaQuery.disableAnimationsOf(context);
+    final still = _stillStroke;
+    final wave = still?.resolutions[_wave];
+    final sources = <int>{
+      ?wave?.origin,
+      ?wave?.echoOrigin,
+      if (wave != null)
+        for (final arc in wave.zincArcs) arc.first,
+      if (still != null && _wave == 0 && wave?.origin == null) still.path.first,
+    };
+    final highlights = still != null
+        ? {
+            ...sources,
+            ...still.waveImpact(_wave),
+            ...wave!.pulse,
+            if (_wave == still.resolutions.length - 1) ...still.burnouts,
+          }
+        : MediaQuery.disableAnimationsOf(context)
+        ? _changedCells
+        : const <int>{};
     final shot = firing?.resolutions[_wave];
     final origin = shot?.origin;
     final nextRefill = firing != null && _wave + 1 < firing!.resolutions.length
@@ -2734,35 +2870,14 @@ class _ElementPageState extends State<ElementPage>
         spreading?.halfOpenScrolls ??
         currentRefill?.halfOpenScrolls ??
         deal.halfOpenScrolls;
-    final flowers = firing != null && _wave > 0 && deal.flowers.isNotEmpty
+    final flowers =
+        _resolvingStroke != null && _wave > 0 && deal.flowers.isNotEmpty
         ? deal.flowers.difference({
-            for (final wave in firing!.resolutions.take(_wave))
+            for (final wave in _resolvingStroke!.resolutions.take(_wave))
               ...wave.vineHits,
           })
         : deal.flowers;
     Widget behindCover(int i, Widget card) {
-      final bloom =
-          _pollinators.isNotEmpty &&
-          flowers.contains(i) &&
-          !_pollinators.contains(i);
-      if ((bloom || _newVines.contains(i)) &&
-          !MediaQuery.disableAnimationsOf(context)) {
-        return TweenAnimationBuilder<double>(
-          key: ValueKey(('cover', deal.moves, i)),
-          tween: Tween(begin: 0, end: 1),
-          duration: GameMotion.durationOf(
-            context,
-            bloom ? _flowerGrowth : vineGrowth,
-          ),
-          child: card,
-          builder: (_, t, child) => Opacity(
-            opacity: bloom
-                ? ((.8 - t) / .2).clamp(0.0, 1.0)
-                : 1 - (1 - _coveredOpacity) * t,
-            child: child,
-          ),
-        );
-      }
       return (flowers.contains(i) ||
               scrolls.contains(i) && !halfOpenScrolls.contains(i) ||
               (deal.shutters.contains(i) && !deal.openShutters.contains(i)))
@@ -3068,10 +3183,7 @@ class _ElementPageState extends State<ElementPage>
           return;
         }
         if (_wheelAnchor != null) return ignored('wheel');
-        if (_running != null || _wanderPending) return ignored('companion');
-        if (firing != null) return ignored('wave');
-        if (spreading != null) return ignored('spread');
-        if (_cascadeChoiceCell != null) return ignored('prompt');
+        if (_inputBlock case final reason?) return ignored(reason);
         final at = e.localPosition;
         final cell = size.cellAt(
           (at.dx / pitch).floor(),
@@ -3099,14 +3211,6 @@ class _ElementPageState extends State<ElementPage>
             ignored('otherFinger');
           }
           return;
-        }
-        if (settling) {
-          final falling =
-              (deal.fallRows[cell] ?? 0) != 0 &&
-              evaporation.value < _normalFallEnd;
-          if (deal.formedAt == cell || falling) return ignored('refill');
-          evaporation.stop();
-          settling = false;
         }
         focus.requestFocus();
         recordDown(e);
@@ -3208,7 +3312,7 @@ class _ElementPageState extends State<ElementPage>
                       newGold: _newGold,
                       firing: deal.finished || deal.legacyGilding
                           ? null
-                          : firing,
+                          : _resolvingStroke,
                       wave: _wave,
                       falling: _falling,
                       motion: evaporation,
@@ -3225,7 +3329,7 @@ class _ElementPageState extends State<ElementPage>
                             tween: Tween(begin: 0, end: 1),
                             duration: GameMotion.durationOf(
                               context,
-                              const Duration(milliseconds: 820),
+                              BoardMotion.coverDuration,
                             ),
                             builder: (_, t, _) => CustomPaint(
                               painter: _CanalBed(deal, pitch, _newWater, t),
@@ -3625,6 +3729,7 @@ class _ElementPageState extends State<ElementPage>
                       pitch,
                       _pollinators,
                       flowers,
+                      opened: _opened,
                       scrolls: scrolls,
                       halfOpenScrolls: halfOpenScrolls,
                       release: _falling ? null : evaporation,
@@ -3833,12 +3938,40 @@ class _ElementPageState extends State<ElementPage>
                       child: AnimatedOpacity(
                         key: Key(key),
                         opacity: refillCrosses(cell) ? 1 : 0,
-                        duration: Duration(milliseconds: resolving ? 60 : 380),
+                        duration: MediaQuery.disableAnimationsOf(context)
+                            ? Duration.zero
+                            : Duration(milliseconds: resolving ? 60 : 380),
                         curve: Curves.easeOut,
                         child: const CustomPaint(painter: _ProtectionHalo()),
                       ),
                     ),
                   ),
+              if (still != null || highlights.isNotEmpty)
+                Positioned.fill(
+                  key: still == null
+                      ? const Key('still-changes')
+                      : ValueKey(('still-wave', _wave)),
+                  child: IgnorePointer(
+                    child: Stack(
+                      children: [
+                        for (final i in highlights)
+                          Positioned.fromRect(
+                            key: ValueKey('still-hit-${size.cellLabel(i)}'),
+                            rect: Rect.fromCenter(
+                              center: centerOf(i),
+                              width: pitch * .94,
+                              height: pitch * .94,
+                            ),
+                            child: _StillImpact(
+                              pitch,
+                              sources.contains(i),
+                              size.cellLabel(i),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
               if (openingHint != null)
                 Positioned.fill(
                   child: GuideHint(

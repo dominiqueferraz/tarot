@@ -1,5 +1,35 @@
 part of 'element_page.dart';
 
+class _StillImpact extends StatelessWidget {
+  const _StillImpact(this.pitch, this.source, this.label);
+
+  final double pitch;
+  final bool source;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    decoration: BoxDecoration(
+      shape: source ? BoxShape.circle : BoxShape.rectangle,
+      borderRadius: source ? null : BorderRadius.circular(pitch * .13),
+      border: Border.all(color: const Color(0xff285961), width: pitch * .047),
+      color: const Color(0x38f6cc61),
+    ),
+    child: source
+        ? DecoratedBox(
+            key: ValueKey('still-source-$label'),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: const Color(0xffffda76),
+                width: pitch * .055,
+              ),
+            ),
+          )
+        : null,
+  );
+}
+
 class _CascadeMark extends StatelessWidget {
   const _CascadeMark({
     required this.pitch,

@@ -2,6 +2,45 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Move resolution · version 106
+
+The December 29 owner correction requires [one move at a time](../mechanics.md#one-move-at-a-time). On `codex/animation-audit`, base `9a4034c`, remove the touch shortcut that stopped a refill on contact with a settled cell. Apply the same busy state to the reserve, keyboard and accessibility controls. Keep cover feedback concurrent with settlement. The [presentation requirements](../product-requirements.md#one-scene-one-puzzle-state) describe the timing and reduced-motion cues.
+
+- [x] Reconcile the concurrent card retirement and keep the version 106 catalog and writer. Retain the removed rank goal only in the historical audit below. The current 192 mirror setup uses A5–B5 so D1–D2 remains playable. Check the actual 241 and 255 openings as well as explicit numbered-card cases. Give the Lovers choice two eligible targets in its fixture.
+- [x] Flutter analysis passed after generating the updated localizations.
+- [x] **Device coverage.** All 30 [resolution cases](../../test/move_resolution_test.dart) passed as Flutter widgets, on the Tarot Arcana Review iOS simulator and on the Android API 37 phone emulator. Each ran 001, 005, 053, 057, 072, 092, 153, 192, 229 and 240 in Fast, Slow and reduced motion. The tests use recorded or prepared positions and real gestures. They check the trace and accessibility actions during settlement, hold a finger through the unlock and start a fresh legal gesture. On 005 they check waves before the speed choice. Reduced motion on 001 has no extra delay for an ordinary refill. Reviewed the iOS frames for reduced-motion targets, flowers, opening shutters and automatic rotation.
+- [x] **Results.** The old 022 fixture used retired tiles. With suited cards and a three-Wand stroke, all four win and loss cases passed across normal and reduced motion. The reduced-motion win showed a still closing wave before the result.
+- [x] **Combined checks.** On the combined app, 1,199 tests passed across 27 files, including the 001–260 Android-size replay and six layout sizes in English, Portuguese and Spanish. Only the two obsolete 022 cases failed. The focused rerun passed all 34 cases after the fixture update. All 30 resolution cases passed again with the held-finger assertions. Flutter analysis, formatting and whitespace checks passed.
+- [ ] Physical devices, device audio, tablet motion and exhaustive visual review of historical saved deals remain open.
+
+## Board animation audit before corrections · version 106
+
+On December 29 the owner requested a check of gameplay animations. The following observations describe revision `f39592e`, deals 001–260, before the motion fixes and card retirement. See the checks above for the current state.
+
+- [x] **Outcome comparison.** A temporary Flutter probe replayed all 1,792 recorded routes, including companion routes, with and without intermediate spread frames. Board tiles, progress maps and win state agreed after each of 45,501 paid moves. The sample included all 19 move kinds and 1,465 multi-wave moves on 191 deals, starting at 005. These counts describe recorded play, not every possible interaction.
+- [x] **Opening controls.** A second probe traced the first recorded clear gesture on each deal through ElementPage at 360 × 740 in both motion settings. All 520 gestures settled with one move spent. This checks input and settlement only.
+- [ ] **Reduced motion loses wave order.** On 005, play the recorded clear route through the fifth move (tap F4). Sampling the live widget every 20 ms from release, the second wave’s refill frame appeared at 240 ms on Fast and 480 ms on Slow. The board was idle by 840 ms and 1,660 ms respectively. With reduced motion it was idle on the first frame, with no intermediate wave. Both multi-wave openings in the separate opening check had spent the move by 80 ms in reduced motion and neither had in normal motion. In [ElementPage](../../lib/fool/element_page.dart), the opening, paid and final cascade paths skip the visual wave loop with reduced motion. Paid moves also skip intermediate spread frames. The held preview, final board and spaced haptics cannot show the individual impacts after release. Verify successive still highlights at the actual source and targets, including refills and the final cascade.
+- [x] **Growth after a later wave.** A widget probe prepared each position from the [recorded routes](../../test/element_replays.dart) and played the indicated gesture through the board in both settings. Mercury (053, `fillStamp` move 14), canals (072, `withoutDiamond` move 14), Vines (092, `longFill` move 18), Ink (153, `loss` move 14) and Flowers (240, `loss` move 17) matched the expected final tiles and coverage. Only normal motion showed an intermediate wave in the 40 ms samples.
+- [ ] **A flower blocks its cell before it arrives.** On 240, trace G1–G2–H2 at the step above. At 880 ms on Fast, the board accepted a new trace elsewhere and ignored G4. Its pollen was still about 66 logical pixels from the cell centre and the underlying piece remained visible. Check that newly blocked cells are identifiable as soon as input resumes, without revealing a spread before it resolves.
+- [ ] **Abrupt transitions.** [Shutters](../../lib/fool/element_mark_art.dart) paint closed or parted panels and disappear on removal. There is no panel movement. [Mirrors and cogwheels](../../lib/fool/element_wheel_art.dart) redraw at the next angle without turning through it. Recorded play included 804 shutter openings and 799 removals beginning at 057, and 1,750 moves changing facing beginning at 169. The timing of obstacle resolution is unchanged.
+- [x] **Continuous replay.** The Android-size Flutter widget replay completed 001–260 at 393 × 852. It uses reduced motion for most actions and switches to normal motion for selected frame checks.
+- [ ] **Regression failures.** Across 20 test files, 834 checks passed and 12 failed on the audited revision. Four concerned the 020 reserve award. All four passed separately with the corrected test from `b268759` against the audited code. The concurrent launch artwork changes in `26ea3b8` were outside the tested build.
+- [ ] **Eight unresolved checks.** The 080 orchard test expects a Four chaining a Two at E2, where the current opening has a Wand. The directional tests accept only one of two strokes in all three languages. On 241 the lion arrives without the expected Six in three languages, and the substituted Lovers test spends the move before the expected choice. Reconcile these fixtures with the current catalog before using them to judge the effects.
+
+### Rendering inventory at `f39592e`
+
+| Interaction | Evidence from the rendering code |
+|---|---|
+| Traces, shapes, blanks, numbered cards and slides | Trace halos, shared hit lights, formation, charged edges, rays, dissolution and falling pieces. Simple moves without a resolution go directly into settlement. Check the source of a build as well as the landing. |
+| Salt, Sulfur, Copper, Mercury and the Popess | Salt ripples and vapour, fire and Mercury reactions have effects. Ordinary ageing replaces the glyph, including Copper stages and the Popess axis. |
+| Ice, roots, presses, stamps, cracked cards and wilds | Static marks over the underlying piece, shared hit and refill effects, a drop for transmutation and a burst for cracked fire. Check whether each changed mark reads through the next drop. |
+| Stone, Iron, Bell, shield, mirror and cogwheel | Wall damage, bending and breaking links, ringing and echo, directional faces and reflected beams. A whole-board Revolution has its own rotation, separate from automatic turns. |
+| Tin, Silver, Lead, Gold, Phosphorus, Antimony, Zinc and Elastic | Shared impacts, reflection, gravity and transformation effects, upward trails, arcs and elastic paths. Check that a heavy landing, a split and a blocked hit are recognizable with audio off. |
+| Scrolls, shutters, gilding, canals, Vines, Ink and Flowers | Scroll release, wave-based gilding, flowing water, clipped growth, spreading pools and pollen flight. Check growth sources and later-wave timing before, during and after impact. Older fence art draws the remaining rails. |
+| Powers, companions and feedback | All twelve trumps use shared or dedicated effects. Companion travel uses species-specific poses. Reserve gauge, wheel, hints, help and result displays have separate motion handling. |
+
+- [ ] **Visual review.** Widget timing and engine equality do not establish legibility. Phone and tablet checks on iOS and Android remain open for fast, slow and reduced motion, including subsequent waves, results and historical replay art. No physical device or simulator was used.
+
 ## Board card retirement · version 106
 
 On December 29 the owner confirmed that the [retirement](../mechanics.md#campaign-goals) includes legacy implementation and tests. Reviewed on `codex/card-illustrations` at `b268759` with the card revisions.
@@ -10,7 +49,7 @@ On December 29 the owner confirmed that the [retirement](../mechanics.md#campaig
 - [x] Inspect the remaining faces together on Tarot Arcana Review. Verify all suited ranks, inset stamps and the edge-to-edge split. Check the goal tooltips in English, Portuguese and Spanish.
 - [x] Run Flutter analysis, the blind player and mechanic checks, the affected game and widget suites and the Python rotation tests. Check compatible replay and rejection of unsupported boards. Version 82 is the first archived set with all 260 boards readable.
 - [x] Check the promotion against local main at `b268759`. The separate animation audit remains outside this change. Its edits to `element_effects.dart` and `element_page.dart` merge cleanly in a preview. Its extra opening values belong to the retired rank-counter test in `magician_board_ui_test.dart`.
-- [ ] When integrating the animation audit, keep the retired test removed, retain both documentation entries in the checklist and mechanics reference, and rerun the affected checks together. Android gameplay and device audio checks remain outstanding on this revision.
+- [x] The [combined checks](#move-resolution--version-106) on the animation branch retain the retirement, both documentation entries and the updated suited cards. The Android emulator ran the resolution cases. Device audio remains open.
 
 ## Board card illustrations · version 100
 

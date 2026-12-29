@@ -616,24 +616,20 @@ void main() {
       },
     );
   }
-  testWidgets(
-    'a loss skips the closing cascade and its reserve roll',
-    (tester) => checkClosingCascade(
-      tester,
-      loadedArt: art,
-      loadedCatalogSource: catalogSource,
-    ),
-  );
-  testWidgets(
-    'a closing win still charges the gauge with reduced motion',
-    (tester) => checkClosingCascade(
-      tester,
-      win: true,
-      reducedMotion: true,
-      loadedArt: art,
-      loadedCatalogSource: catalogSource,
-    ),
-  );
+  for (final reduced in [false, true]) {
+    for (final win in [false, true]) {
+      testWidgets(
+        'only a win fires the closing cascade and charges the gauge win=$win reduced=$reduced',
+        (tester) => checkClosingCascade(
+          tester,
+          win: win,
+          reducedMotion: reduced,
+          loadedArt: art,
+          loadedCatalogSource: catalogSource,
+        ),
+      );
+    }
+  }
   for (final moves in [2, 3]) {
     testWidgets('loss on move $moves restores the opening reserve for retry', (
       tester,

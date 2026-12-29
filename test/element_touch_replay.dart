@@ -940,21 +940,21 @@ Future<void> checkClosingCascade(
   item
     ..remove('companion')
     ..remove('suggestions')
-    ..remove('openingValues')
     ..remove('saltStock')
     ..remove('scrolls')
     ..addAll({
       'moves': 1,
       'par': 1,
       'board': [
-        'WWCSOCW',
-        'CW3WO3S',
+        'WWWSOCW',
+        'CWCWOSS',
         'SOWCOOW',
-        'CS2WO2W',
+        'CSCWOOW',
         'WOCSCWS',
-        'W2WCCO2',
+        'WSWCCOC',
       ],
-      'goals': {'W': win ? 2 : 50},
+      'openingValues': {'C2': 3, 'F2': 3, 'C4': 2, 'F4': 2, 'B6': 2, 'G6': 2},
+      'goals': {'W': win ? 3 : 50},
       'saltEvery': 0,
       'foolArrival': 0,
     });
@@ -979,6 +979,7 @@ Future<void> checkClosingCascade(
     board.topLeft + Offset(.5, .5) * pitch,
   );
   await trace.moveTo(board.topLeft + Offset(1.5, .5) * pitch);
+  await trace.moveTo(board.topLeft + Offset(2.5, .5) * pitch);
   await trace.up();
   final burst = find.byKey(const Key('numbered-card-burst'));
   if (!win) {
@@ -997,6 +998,15 @@ Future<void> checkClosingCascade(
     expect(tester.widget<Text>(moves).data, '0');
     expect(find.byType(PaperDialog), findsNothing);
     await captureFrame?.call('closing-cascade-falling');
+  } else {
+    await _pumpToAnimationFrame(tester, () {
+      expect(burst, findsNothing);
+      return find
+          .byKey(const ValueKey(('still-wave', 0)))
+          .evaluate()
+          .isNotEmpty;
+    }, 'the still closing wave before the result');
+    expect(find.byType(PaperDialog), findsNothing);
   }
   await tester.pumpAndSettle();
   final s = lookupAppLocalizations(const Locale('en'));
@@ -1902,8 +1912,11 @@ Future<void> replayElementChapter(
         }
         expect(deal.play(cells), isTrue, reason: '${puzzle.id} $move');
         await tester.pump();
-        if (stroke.cascades) {
+        if (stroke.cascades ||
+            tester.platformDispatcher.accessibilityFeatures.disableAnimations) {
           await tester.pumpAndSettle();
+        }
+        if (stroke.cascades) {
           expect(
             find.text(s.slowModeQuestion),
             sawCascade ? findsNothing : findsOneWidget,

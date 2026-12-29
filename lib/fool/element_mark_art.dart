@@ -1,20 +1,19 @@
 part of 'element_page.dart';
 
-const _flowerGrowth = Duration(milliseconds: 1300);
-
 class _BoardMarks extends StatelessWidget {
   const _BoardMarks(
     this.deal,
     this.pitch,
     this.pollinators,
     this.flowers, {
+    this.opened = const {},
     required this.scrolls,
     required this.halfOpenScrolls,
     this.fall,
     this.release,
     this.hits = const {},
   });
-  final Set<int> pollinators, flowers, scrolls, halfOpenScrolls, hits;
+  final Set<int> opened, pollinators, flowers, scrolls, halfOpenScrolls, hits;
   final Animation<double>? release;
   final Widget Function(int, Widget)? fall;
   final ElementDeal deal;
@@ -46,9 +45,21 @@ class _BoardMarks extends StatelessWidget {
               width: pitch * .67,
               height: pitch * .67,
             ),
-            child: CustomPaint(
-              painter: _Shutter(deal.openShutters.contains(i)),
-            ),
+            child:
+                opened.contains(i) && !MediaQuery.disableAnimationsOf(context)
+                ? TweenAnimationBuilder<double>(
+                    key: ValueKey(('shutter', deal.moves, i)),
+                    tween: Tween(begin: 0, end: 1),
+                    curve: Curves.easeOutCubic,
+                    duration: GameMotion.durationOf(
+                      context,
+                      BoardMotion.coverDuration,
+                    ),
+                    builder: (_, t, _) => CustomPaint(painter: _Shutter(t)),
+                  )
+                : CustomPaint(
+                    painter: _Shutter(deal.openShutters.contains(i) ? 1 : 0),
+                  ),
           ),
         for (final i in flowers)
           Positioned.fromRect(
@@ -62,7 +73,10 @@ class _BoardMarks extends StatelessWidget {
                 ? _markGlyph(ElementTile.flower)
                 : TweenAnimationBuilder<double>(
                     key: ValueKey(('pollen', deal.moves, i)),
-                    duration: GameMotion.durationOf(context, _flowerGrowth),
+                    duration: GameMotion.durationOf(
+                      context,
+                      BoardMotion.coverDuration,
+                    ),
                     tween: Tween(begin: 0, end: 1),
                     builder: (_, value, _) {
                       if (pollinators.contains(i)) {
@@ -76,14 +90,27 @@ class _BoardMarks extends StatelessWidget {
                       final bloom = Curves.easeOutBack.transform(
                         ((value - .65) / .35).clamp(0.0, 1.0),
                       );
-                      return Transform.translate(
-                        offset:
-                            (at(origin) - at(i)) * (1 - flight) -
-                            Offset(0, pitch * .55 * math.sin(math.pi * flight)),
-                        child: Transform.scale(
-                          scale: .24 + .76 * bloom,
-                          child: flight < 1
-                              ? const DecoratedBox(
+                      return Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          Transform.scale(
+                            key: ValueKey(
+                              'flower-block-${deal.size.cellLabel(i)}',
+                            ),
+                            scale: .68 + .32 * bloom,
+                            child: _markGlyph(ElementTile.flower),
+                          ),
+                          if (flight < 1)
+                            Transform.translate(
+                              offset:
+                                  (at(origin) - at(i)) * (1 - flight) -
+                                  Offset(
+                                    0,
+                                    pitch * .55 * math.sin(math.pi * flight),
+                                  ),
+                              child: Transform.scale(
+                                scale: .25,
+                                child: const DecoratedBox(
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
                                     color: Color(0xffffb444),
@@ -94,9 +121,10 @@ class _BoardMarks extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                )
-                              : _markGlyph(ElementTile.flower),
-                        ),
+                                ),
+                              ),
+                            ),
+                        ],
                       );
                     },
                   ),
@@ -309,7 +337,7 @@ Widget _markGlyph(ElementTile tile) => switch (tile) {
     size: Size.infinite,
   ),
   ElementTile.shutter => const CustomPaint(
-    painter: _Shutter(false),
+    painter: _Shutter(0),
     size: Size.infinite,
   ),
   ElementTile.flower => const CustomPaint(
@@ -321,7 +349,7 @@ Widget _markGlyph(ElementTile tile) => switch (tile) {
 
 class _Shutter extends CustomPainter {
   const _Shutter(this.parted);
-  final bool parted;
+  final double parted;
 
   @override
   void paint(Canvas c, Size size) {
@@ -332,7 +360,7 @@ class _Shutter extends CustomPainter {
     const outline = Color(0xff85402b);
     const wood = Color(0xffd48752);
     const edge = Color(0xffffce89);
-    final inset = parted ? 17.0 : 0.0;
+    final inset = 17.0 * parted;
     final width = 41 - inset;
     for (final sign in [-1.0, 1.0]) {
       c.save();
@@ -372,7 +400,7 @@ class _Shutter extends CustomPainter {
         ..color = outline
         ..strokeWidth = 2;
       c.drawRect(paper, paint);
-      if (!parted) c.drawLine(paper.topCenter, paper.bottomCenter, paint);
+      if (parted == 0) c.drawLine(paper.topCenter, paper.bottomCenter, paint);
       for (int row = 1; row < 4; row++) {
         final y = paper.top + paper.height * row / 4;
         c.drawLine(Offset(paper.left, y), Offset(paper.right, y), paint);
@@ -808,10 +836,7 @@ class _Gilding extends StatelessWidget {
     return TweenAnimationBuilder<double>(
       key: ValueKey(('gilding', deal.moves)),
       tween: Tween(begin: 0, end: 1),
-      duration: GameMotion.durationOf(
-        context,
-        const Duration(milliseconds: 800),
-      ),
+      duration: GameMotion.durationOf(context, BoardMotion.coverDuration),
       builder: (_, t, _) => layer(t),
     );
   }

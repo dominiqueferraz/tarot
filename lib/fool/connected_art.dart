@@ -69,7 +69,7 @@ class ConnectedSprite extends CustomPainter {
       remaining != old.remaining;
 }
 
-const vineGrowth = Duration(milliseconds: 980);
+const vineGrowth = BoardMotion.coverDuration;
 
 class ConnectedLayer extends StatelessWidget {
   const ConnectedLayer(

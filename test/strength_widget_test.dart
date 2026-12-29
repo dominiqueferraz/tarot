@@ -44,7 +44,7 @@ void main() {
     addTearDown(lives.dispose);
     await tester.pumpWidget(
       MaterialApp(
-        key: ValueKey(level),
+        key: ObjectKey(active),
         localizationsDelegates: const [
           AppLocalizations.delegate,
           ...GlobalMaterialLocalizations.delegates,
@@ -84,11 +84,13 @@ void main() {
     final reduced = language == 'es';
     testWidgets('Strength gestures and feedback in $language', (tester) async {
       final s = lookupAppLocalizations(Locale(language));
-      for (final (level, hint, key, cue) in [
-        (241, s.lionHint, 'puppy-B4', BoardSound.lionRoar),
-        (242, s.zincHint, 'zinc-arcs', BoardSound.zincArc),
-        (249, s.elasticHint, 'elastic-route', BoardSound.elastic),
-        (255, s.whirlwindHint, 'whirlwind', BoardSound.whirlwind),
+      for (final (level, hint, key, cue, numbered) in [
+        (241, s.lionHint, 'puppy-B4', BoardSound.lionRoar, false),
+        (241, s.lionHint, 'puppy-B4', BoardSound.lionRoar, true),
+        (242, s.zincHint, 'zinc-arcs', BoardSound.zincArc, false),
+        (249, s.elasticHint, 'elastic-route', BoardSound.elastic, false),
+        (255, s.whirlwindHint, 'whirlwind', BoardSound.whirlwind, false),
+        (255, s.whirlwindHint, 'whirlwind', BoardSound.whirlwind, true),
       ]) {
         final game = await open(
           tester,
@@ -98,6 +100,11 @@ void main() {
         );
         final deal = game.active.elements;
         final cell = deal.size.parseCell;
+        if (numbered) {
+          deal.board[cell(level == 241 ? 'E4' : 'F3')] = ElementTile.coin6;
+          await tester.pump();
+        }
+        final landing = deal.board[cell('E4')];
         final route =
             deal.lesson ?? 'B4 C4 D4 E4 F4'.split(' ').map(cell).toList();
         expect(find.text(hint), findsOneWidget, reason: '$level');
@@ -130,7 +137,11 @@ void main() {
                       false),
             ),
           );
-          expect(firstHits, hasLength(21));
+          expect(firstHits, hasLength(numbered ? 21 : 20));
+          expect(
+            firstHits.any((hit) => hit.properties.label!.startsWith('F3')),
+            numbered,
+          );
           for (final corner in ['B2', 'B6', 'F2', 'F6']) {
             expect(
               firstHits.any((hit) => hit.properties.label!.startsWith(corner)),
@@ -163,7 +174,8 @@ void main() {
         );
         if (level == 241) {
           expect(deal.companionHome, isTrue);
-          expect(deal.board[cell('E4')].rank, 6);
+          expect(deal.board[cell('E4')], landing);
+          if (numbered) expect(deal.board[cell('E4')].rank, 6);
           expect(
             game.sounds.where((sound) => sound == BoardSound.heavyStep),
             hasLength(reduced ? 0 : 1),
@@ -240,6 +252,10 @@ void main() {
       final deal = game.active.elements;
       final cell = deal.size.parseCell;
       deal.board[cell('E4')] = card;
+      if (card == ElementTile.lovers) {
+        deal.board[cell('F5')] = ElementTile.cup9;
+        deal.board[cell('B3')] = ElementTile.wand7;
+      }
       final jump = await tester.startGesture(game.center(cell('B4')));
       await jump.moveTo(game.center(cell('E4')));
       await jump.up();
