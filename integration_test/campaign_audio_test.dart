@@ -15,7 +15,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/main.dart';
 
-import '../test/app_test.dart' show openPhase;
+import '../test/app_test.dart' show dragStroke, openPhase;
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -453,7 +453,11 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await until(() => !engine.isInitialized);
   });
-  Future<ElementDeal> openAudioDeal(WidgetTester tester, String id) async {
+  Future<ElementDeal> openAudioDeal(
+    WidgetTester tester,
+    String id, {
+    List<String> setup = const [],
+  }) async {
     final catalog = PuzzleCatalog.parse(
       await rootBundle.loadString(PuzzleCatalog.assetPath),
     );
@@ -472,7 +476,16 @@ void main() {
     await tester.pumpAndSettle();
     await openPhase(tester, id);
     await until(() => source(BoardSound.squirrelChirp.asset) != null);
-    return ElementDeal(puzzle);
+    final deal = ElementDeal(puzzle);
+    for (final route in setup) {
+      expect(
+        deal.play(route.split(' ').map(deal.size.parseCell).toList()),
+        isTrue,
+        reason: route,
+      );
+      await dragStroke(tester, route, size: deal.size);
+    }
+    return deal;
   }
 
   Future<void> fire(WidgetTester tester, ElementDeal deal, int cell) async {
@@ -529,8 +542,12 @@ void main() {
   testWidgets('the Rite takes priority over Tin during a cascade', (
     tester,
   ) async {
-    final deal = await openAudioDeal(tester, '135');
-    final path = [deal.size.parseCell('E4')];
+    final deal = await openAudioDeal(
+      tester,
+      '136',
+      setup: ['B3 C3', 'A2 A3 B3 C3 C4'],
+    );
+    final path = [deal.size.parseCell('C4')];
     final waves = deal.inspect(path)!.resolutions;
     expect(
       waves.first.targets.map((i) => deal.board[i]),
@@ -549,7 +566,7 @@ void main() {
       source(waves.length == 2 ? 'bubble-end' : 'bubble-pop')!.handles,
       hasLength(1),
     );
-    expect(source(campaignCue(135)!)!.handles, hasLength(1));
+    expect(source(campaignCue(136)!)!.handles, hasLength(1));
     await tester.pumpAndSettle();
     await tester.pumpWidget(const SizedBox.shrink());
     await until(() => !engine.isInitialized);
@@ -558,8 +575,12 @@ void main() {
   testWidgets(
     'a reflected Seven plays a single glass reply without breaking it',
     (tester) async {
-      final deal = await openAudioDeal(tester, '197');
-      final cell = deal.size.parseCell('G1');
+      final deal = await openAudioDeal(
+        tester,
+        '227',
+        setup: ['C1 B1 B2', 'B5 B6 C6 C5 C4 C3 C2 B2'],
+      );
+      final cell = deal.size.parseCell('B4');
       expect(deal.board[cell].rank, 7);
       expect(
         deal.inspect([cell])!.resolutions.first.reflectedPaths,
