@@ -198,10 +198,10 @@ void main() {
         final step = board.width / deal.size.columns;
         final cell =
             board.topLeft + Offset(2 * step, 2 * step) & Size.square(step);
-        expect(face, rectMoreOrLessEquals(cell.deflate(step * .05)));
+        expect(face, rectMoreOrLessEquals(cell.deflate(step * .08)));
         expect(
           face.left - tester.getRect(wall('B3')).right,
-          closeTo(step * .10, .001),
+          closeTo(step * .16, .001),
         );
         for (final (i, label) in ['A1', 'B1', 'C1', 'D1', 'E1', 'F1'].indexed) {
           final state = await marks(tester, label);

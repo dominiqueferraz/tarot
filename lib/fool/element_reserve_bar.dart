@@ -88,7 +88,10 @@ class _ReserveGaugeButton extends StatelessWidget {
           explanation: award!,
           leading: card == null
               ? null
-              : SizedBox.square(dimension: 32, child: ArcanaSymbol(card!)),
+              : SizedBox.square(
+                  dimension: BoardStyle.goalIconSize,
+                  child: ArcanaSymbol(card!),
+                ),
         );
       },
       child: gauge,

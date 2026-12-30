@@ -62,7 +62,7 @@ class _CompanionTrail extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final swapped = animal == Companion.serpents && reverse;
-    final houseScale = pitch * .008;
+    final houseScale = pitch * .008 * BoardStyle.iconScale;
     final inside = points.isEmpty;
     final leaving = !inside && points.first == home;
     final steps = inside ? 0 : points.length - 1;
@@ -199,14 +199,14 @@ class _CompanionTrail extends CustomPainter {
       canvas.drawOval(
         Rect.fromCenter(
           center: position.translate(0, pitch * .34),
-          width: pitch * (.51 - lift),
-          height: pitch * .07,
+          width: pitch * (.51 - lift) * BoardStyle.iconScale,
+          height: pitch * .07 * BoardStyle.iconScale,
         ),
         Paint()..color = chapter.ink.withValues(alpha: .16 - lift * .45),
       );
     }
     final tuck = Curves.easeIn.transform(leaving ? exit : enter);
-    final scale = pitch * .0085 * (1 - .72 * tuck);
+    final scale = pitch * .0085 * BoardStyle.iconScale * (1 - .72 * tuck);
     canvas.save();
     canvas.translate(
       position.dx - houseScale * 6 * tuck,
@@ -361,8 +361,8 @@ class _TeamPainter extends CustomPainter {
         Rect.fromLTWH(step ? side : 0, dark ? side : 0, side, side),
         Rect.fromCenter(
           center: at.translate(0, pitch * .025),
-          width: pitch,
-          height: pitch,
+          width: pitch * BoardStyle.iconScale,
+          height: pitch * BoardStyle.iconScale,
         ),
         brush,
       );

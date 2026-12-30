@@ -125,6 +125,62 @@ void main() {
     },
   );
 
+  testWidgets('a short errand shares the title row until text grows', (
+    tester,
+  ) async {
+    _prepareView(tester);
+    _resize(tester, _tablet);
+    tester.platformDispatcher.textScaleFactorTestValue = .85;
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: elements,
+        artwork: artwork,
+        initialCardEdition: CardEdition.engraved,
+        initialLanguage: 'en',
+        unlockedPuzzle: '006',
+      ),
+    );
+    await openPhase(tester, '006');
+    final strings = lookupAppLocalizations(const Locale('en'));
+    final title = find.text(strings.fairFareTitle);
+    final objective = find.text(strings.fairFareErrand);
+    final plaque = find.byKey(
+      tester
+          .widget<GameplayPainting>(find.byType(GameplayPainting))
+          .headerAnchor,
+    );
+    final caption = tester.widget<Text>(objective).style!;
+    expect(tester.widget<Text>(title).style!.fontSize, 22);
+    expect(tester.getSize(plaque).height, 64);
+    expect(
+      tester.getSize(find.byKey(const Key('puzzle-header-rail'))).height,
+      50,
+    );
+    final grid = find.byKey(const Key('element-board'));
+    final before = tester.getRect(grid);
+    expect(
+      tester.getCenter(title).dy,
+      closeTo(tester.getCenter(objective).dy, .01),
+    );
+    expect(
+      tester.getRect(title).right,
+      lessThan(tester.getRect(objective).left),
+    );
+    _resize(tester, _tablet);
+    await tester.pumpAndSettle();
+    expect(tester.getSize(plaque).height, 84);
+    expect(tester.widget<Text>(title).style!.fontSize, 24);
+    expect(tester.widget<Text>(objective).style, caption);
+    expect(tester.getRect(grid), before);
+    _resize(tester, _accessibility);
+    await tester.pumpAndSettle();
+    expect(tester.getSize(plaque).height, greaterThan(64));
+    expect(
+      tester.getRect(title).bottom,
+      lessThan(tester.getRect(objective).top),
+    );
+  });
+
   testWidgets('large boards keep the same deal across rotations and folding', (
     tester,
   ) async {
@@ -351,6 +407,18 @@ void main() {
         for (final viewport in [
           _phone,
           _compact,
+          for (final size in const [
+            Size(320, 568),
+            Size(360, 640),
+            Size(375, 667),
+          ])
+            for (final scale in [1.0, 2.0])
+              (
+                name: '$size at $scale',
+                size: size,
+                padding: const FakeViewPadding(top: 20),
+                textScale: scale,
+              ),
           _largeText,
           _accessibility,
           _tablet,

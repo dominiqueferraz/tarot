@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,7 +23,7 @@ void main() {
     );
   });
 
-  testWidgets('the blue edge of the oval mirror follows all four facings', (
+  testWidgets('the blue glass of the mirror follows all four facings', (
     tester,
   ) async {
     const directions = [
@@ -36,19 +37,81 @@ void main() {
         Center(
           child: SizedBox.square(
             dimension: 40,
-            child: ElementGlyph(ElementTile.mirror, art, facing: facing),
+            child: RepaintBoundary(
+              child: ElementGlyph(ElementTile.mirror, art, facing: facing),
+            ),
           ),
         ),
       );
-      final mirror = find.descendant(
-        of: find.byType(ElementGlyph),
-        matching: find.byType(CustomPaint),
+      final glyph = find.byType(ElementGlyph);
+      await tester.runAsync(
+        () => precacheImage(
+          AssetImage(AppAssets.board(ElementTile.mirror)),
+          tester.element(glyph),
+        ),
       );
-      final box = tester.renderObject<RenderBox>(mirror);
-      final glass = box.localToGlobal(box.size.topCenter(Offset.zero));
-      final back = box.localToGlobal(box.size.bottomCenter(Offset.zero));
+      await tester.pumpAndSettle();
+      final boundary = tester.renderObject<RenderRepaintBoundary>(
+        find.ancestor(of: glyph, matching: find.byType(RepaintBoundary)).first,
+      );
+      final (glass, back) = (await tester.runAsync(() async {
+        final image = await boundary.toImage();
+        final pixels = (await image.toByteData())!;
+        var blue = Offset.zero, brass = Offset.zero;
+        var blueCount = 0, brassCount = 0;
+        for (var y = 0; y < image.height; y++) {
+          for (var x = 0; x < image.width; x++) {
+            final i = 4 * (y * image.width + x);
+            final delta = pixels.getUint8(i + 2) - pixels.getUint8(i);
+            if (delta > 35) {
+              blue += Offset(x.toDouble(), y.toDouble());
+              blueCount++;
+            } else if (delta < -35) {
+              brass += Offset(x.toDouble(), y.toDouble());
+              brassCount++;
+            }
+          }
+        }
+        image.dispose();
+        expect(blueCount, greaterThan(40));
+        expect(brassCount, greaterThan(40));
+        return (blue / blueCount.toDouble(), brass / brassCount.toDouble());
+      }))!;
       expect((glass.dx - back.dx).sign, direction.dx);
       expect((glass.dy - back.dy).sign, direction.dy);
+    }
+  });
+
+  testWidgets('the missing tooth alone marks each cogwheel opening', (
+    tester,
+  ) async {
+    for (var facing = 0; facing < 4; facing++) {
+      await tester.pumpWidget(
+        Center(
+          child: SizedBox.square(
+            dimension: 32,
+            child: ElementGlyph(ElementTile.cogwheel, art, facing: facing),
+          ),
+        ),
+      );
+      final glyph = find.byType(ElementGlyph);
+      final cog = find.image(AssetImage(AppAssets.board(ElementTile.cogwheel)));
+      expect(
+        find.descendant(of: glyph, matching: find.byType(CustomPaint)),
+        findsNothing,
+      );
+      final box = tester.renderObject<RenderBox>(cog);
+      final opening = box.localToGlobal(box.size.topCenter(Offset.zero));
+      final rect = tester.getRect(glyph);
+      expect(
+        opening,
+        [
+          rect.topCenter,
+          rect.centerRight,
+          rect.bottomCenter,
+          rect.centerLeft,
+        ][facing],
+      );
     }
   });
 

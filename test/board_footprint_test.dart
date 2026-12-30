@@ -50,12 +50,38 @@ void main() {
     },
   );
 
+  test('companion poses and homes have separate transparent margins', () async {
+    for (final sprite in [Art.moth, Art.squirrel, Art.lion]) {
+      final sheet = artwork.image(sprite);
+      final data = (await sheet.toByteData())!;
+      final side = sheet.width ~/ 2;
+      final counts = List.filled(4, 0);
+      for (var y = 0; y < sheet.height; y++) {
+        for (var x = 0; x < sheet.width; x++) {
+          if (data.getUint8(4 * (y * sheet.width + x) + 3) == 0) continue;
+          final u = x % side, v = y % side;
+          if (u == 0 || v == 0 || u == side - 1 || v == side - 1) {
+            fail('${sprite.name} touches its frame at $x, $y');
+          }
+          counts[2 * (y ~/ side) + x ~/ side]++;
+        }
+      }
+      expect(
+        counts,
+        everyElement(greaterThan(side * side * .20)),
+        reason: sprite.name,
+      );
+    }
+  });
+
   test(
     'later chapters resolve full artwork at phone and tablet densities',
     () async {
       final assets = {
         Art.walkingHermit.path: Art.walkingHermit.rasterSize,
         Art.walkingStrength.path: Art.walkingStrength.rasterSize,
+        Art.squirrel.path: Art.squirrel.rasterSize,
+        Art.moth.path: Art.moth.rasterSize,
         Art.lion.path: Art.lion.rasterSize,
         ChapterPainting.strength.pathAsset: const Size(1024, 2048),
         Art.walkingWheel.path: Art.walkingWheel.rasterSize,

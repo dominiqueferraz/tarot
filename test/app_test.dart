@@ -539,13 +539,16 @@ void main() {
         ElementTile.phosphorusViolet,
         ElementTile.phosphorusBlack,
         ElementTile.wild,
-        ElementTile.iron,
-        ElementTile.warpedIron,
         ElementTile.shield,
         ElementTile.mirror,
         ElementTile.cogwheel,
         ElementTile.bell,
         ElementTile.gilding,
+        ElementTile.kindled,
+        ElementTile.flower,
+        ElementTile.scroll,
+        ElementTile.shutter,
+        ElementTile.canal,
         ElementTile.popessColumn,
       ])
         AppAssets.board(tile),
@@ -2196,11 +2199,9 @@ void main() {
     expect(backButton.left, closeTo(8, .01));
     expect(helpButton.right, closeTo(352, .01));
     final returnToPath = find.byTooltip(english.returnToPath);
-    expect(tester.getSize(returnToPath).width, greaterThanOrEqualTo(56));
-    expect(
-      tester.getSize(find.byTooltip(english.howToPlay)).width,
-      greaterThanOrEqualTo(56),
-    );
+    for (final control in [backButton, helpButton]) {
+      expect(control.size, const Size.square(48));
+    }
     expect(
       find.descendant(
         of: returnToPath,

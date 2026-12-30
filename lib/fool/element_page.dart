@@ -583,9 +583,11 @@ class _ElementPageState extends State<ElementPage>
     final hasSalt =
         level.saltEvery > 0 || level.opening.any((tile) => tile.grain);
     final stages = [
-      if (hasSalt) ...[ElementTile.semi, ElementTile.crystal],
-      if (hasSalt || level.sulfurEvery > 0 || level.openingHasSulfur)
+      if (hasSalt) ...[ElementTile.salt, ElementTile.semi, ElementTile.crystal],
+      if (level.sulfurEvery > 0 || level.openingHasSulfur) ...[
         ElementTile.sulfur,
+        ElementTile.kindled,
+      ],
       if (level.copperEvery > 0 ||
           level.opening.any((tile) => tile.isCopper)) ...[
         ElementTile.copperOre,

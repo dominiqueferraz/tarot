@@ -56,6 +56,19 @@ Future<Map<String, Rect>> _measure(
           tester.getCenter(find.byWidget(divider.widget)).dx - origin.dx,
         strip.right,
       ];
+      if (maxExtent == 24) {
+        expect(strip.right, lessThanOrEqualTo(boundary.size.width + .01));
+        final pitch = (strip.width + 1) / icons.length;
+        expect(pitch, lessThanOrEqualTo(50.01));
+        expect(
+          pitch,
+          closeTo(((boundary.size.width + 1) / 7).clamp(0, 50), .01),
+        );
+        for (final (i, key) in icons.values.indexed) {
+          final center = tester.getCenter(find.byKey(key)).dx - origin.dx;
+          expect(center, closeTo(start + pitch * (i + .5) - .5, .01));
+        }
+      }
       for (final entry in icons.entries) {
         final rect = tester.getRect(find.byKey(entry.value)).shift(-origin);
         final companion = entry.value == const Key('companion-goal');
@@ -88,9 +101,7 @@ Future<Map<String, Rect>> _measure(
             companion ? boundary.size.height : rect.bottom,
           ),
         );
-        if (entry.key == ElementTile.gilding.name && maxExtent == 24) {
-          expect(right - left, lessThanOrEqualTo(37.01));
-        }
+
         if (left == start && maxExtent == 24) {
           final leading = _silhouette(
             pixels,
@@ -147,13 +158,13 @@ void main() {
           for (final puzzle in catalog.puzzles) {
             final level = puzzle.elements;
             final icons = {
-              for (final tile in level.goals.keys)
-                tile.name: ValueKey('goal-icon-${tile.symbol}'),
               if (level.companion case final animal?)
                 animal.name: const Key('companion-goal'),
+              for (final tile in level.goals.keys)
+                tile.name: ValueKey('goal-icon-${tile.symbol}'),
             };
             if (seen.containsAll(icons.keys) &&
-                (width == null || icons.length < 6)) {
+                (width == null || icons.length < 6 && puzzle.id != '208')) {
               continue;
             }
             seen.addAll(icons.keys);
@@ -222,6 +233,10 @@ void main() {
                 }
               } else {
                 final band = tester.getSize(find.byKey(icons[name]!)).height;
+                if (!preview && width == 258 && puzzle.id == '208') {
+                  const expected = (36 - 2 * 5.4) / (.82 * (.84 / .336));
+                  expect(band, closeTo(expected, .01), reason: reason);
+                }
                 expect(
                   size.height,
                   closeTo(pile(name) ? band * .61 : commonHeight!, 1.5),

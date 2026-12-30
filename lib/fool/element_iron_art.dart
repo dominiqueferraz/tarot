@@ -17,7 +17,7 @@ Widget _ironSection(
   final phase = 16 * (3 * warp).round();
   final sign = _ElementSign.forTile(context, tile, frame: .8);
 
-  return CustomPaint(
+  final section = CustomPaint(
     key: key,
     painter: IronSprite(
       artwork.image(Art.connectedIron),
@@ -27,4 +27,5 @@ Widget _ironSection(
     ),
     foregroundPainter: sign,
   );
+  return mask == 0 ? BoardStyle.scaleIcon(section) : section;
 }

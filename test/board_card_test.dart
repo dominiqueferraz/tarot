@@ -5,10 +5,47 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart' show Suit;
 import 'package:tarot_squared/fool/suit_art.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('small pips scale the full original sprite inside the cell', () async {
+    final artwork = await Artwork.load();
+    for (final suit in Suit.values) {
+      final art = Art.values.byName(suit.name);
+      final sprite = artwork.image(art);
+      final source = Rect.fromLTWH(
+        0,
+        0,
+        sprite.width.toDouble(),
+        sprite.height.toDouble(),
+      );
+      for (final pitch in [28.0, 36.0, 42.0, 48.0, 60.0]) {
+        final canvas = TestRecordingCanvas();
+        final cell = Size.square(pitch);
+        SuitPainter(artwork, {suit}).paint(canvas, cell);
+        final draw = canvas.invocations.single.invocation;
+        expect(draw.memberName, #drawImageRect);
+        final args = draw.positionalArguments;
+        expect(args.first, same(sprite));
+        expect(args[1], source);
+        final bounds = args[2] as Rect;
+        expect(
+          (bounds.center - cell.center(Offset.zero)).distance,
+          lessThan(.001),
+        );
+        expect(bounds.size.aspectRatio, closeTo(source.size.aspectRatio, .001));
+        expect(bounds.longestSide, lessThanOrEqualTo(.881 * pitch));
+        final previous = art.rasterSize.longestSide * pitch / 60;
+        expect(
+          bounds.longestSide,
+          pitch < 48 ? greaterThan(previous) : closeTo(previous, .01),
+        );
+      }
+    }
+  });
 
   testWidgets('upright cards leave room around each suit at phone size', (
     tester,

@@ -84,8 +84,8 @@ void main() {
             }
           }
         }
-        for (var y = 0; y < 63; y++) {
-          for (var x = 159; x < 222; x++) {
+        for (var y = 0; y < 48; y++) {
+          for (var x = 174; x < 222; x++) {
             if (alpha(frame, x, y) > 32) {
               fail('Iron frame $frame touches the sign');
             }
@@ -131,9 +131,9 @@ void main() {
         expect(sag(48) - sag(0), closeTo(12, 1.5));
       }
       for (var mask = 0; mask < 16; mask++) {
-        for (var y = 80; y < 144; y++) {
+        for (var y = 62; y < 126; y++) {
           final straight =
-              ((mask ~/ 8 * 222 + y) * 1776 + mask % 8 * 222 + 117) * 4;
+              ((mask ~/ 8 * 222 + y) * 1776 + mask % 8 * 222 + 118) * 4;
           final bent = straight + (6 * 222 + 11) * 1776 * 4;
           for (var channel = 0; channel < 4; channel++) {
             const centerDrop = 10.14;

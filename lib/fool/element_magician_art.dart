@@ -2,8 +2,8 @@ part of 'element_page.dart';
 
 Widget _wallFace({Key? key, required _StoneWall painter}) =>
     FractionallySizedBox(
-      widthFactor: .9,
-      heightFactor: .9,
+      widthFactor: .84 * BoardStyle.iconScale,
+      heightFactor: .84 * BoardStyle.iconScale,
       child: CustomPaint(key: key, painter: painter),
     );
 
@@ -124,66 +124,21 @@ class _StoneWall extends CustomPainter {
     canvas.save();
     canvas.scale(size.width / 100, size.height / 100);
     canvas.clipRect(face, doAntiAlias: false);
-    final fill = Paint()..isAntiAlias = false;
-    canvas.drawRect(face, fill..color = const Color(0xFFB9AE98));
     canvas.save();
     if (mirror) {
       canvas.translate(100, 0);
       canvas.scale(-1, 1);
     }
-    canvas.drawRect(
-      const Rect.fromLTWH(0, 0, 35, 15),
-      fill..color = const Color(0xFFC7BCA9),
-    );
-    canvas.drawRect(
-      const Rect.fromLTWH(61, 85, 39, 15),
-      fill..color = const Color(0xFFC5B8A1),
-    );
-    canvas.drawPath(
-      Path()
-        ..moveTo(0, 16)
-        ..lineTo(39, 15)
-        ..lineTo(69, 17)
-        ..lineTo(100, 16)
-        ..lineTo(100, 83)
-        ..lineTo(64, 84)
-        ..lineTo(32, 82)
-        ..lineTo(0, 83)
-        ..close(),
-      Paint()..color = const Color(0xFFD2C7B4),
-    );
-    final mortar = Path()
-      ..moveTo(35, 0)
-      ..lineTo(33, 8)
-      ..lineTo(35, 15)
-      ..moveTo(0, 15)
-      ..lineTo(39, 14)
-      ..lineTo(69, 16)
-      ..lineTo(100, 15)
-      ..moveTo(0, 84)
-      ..lineTo(32, 83)
-      ..lineTo(64, 85)
-      ..lineTo(100, 84)
-      ..moveTo(61, 85)
-      ..lineTo(60, 92)
-      ..lineTo(62, 100);
-    final joint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.5;
-    canvas.drawPath(
-      mortar.shift(const Offset(0, 2)),
-      joint..color = const Color(0xFFE8DDC9),
-    );
-    canvas.drawPath(mortar, joint..color = const Color(0xFF9A8E7B));
-    final stone = artwork.image(Art.ruinedWall);
-    final w = stone.width.toDouble(), h = stone.height.toDouble();
+    final fill = Paint()..isAntiAlias = false;
+    canvas.drawRect(face, fill..color = const Color(0xffb58a5e));
+    final stone = artwork.image(Art.stone);
     canvas.drawImageRect(
       stone,
-      Rect.fromLTRB(.27 * w, .50 * h, .43 * w, .60 * h),
+      Rect.fromLTWH(0, 0, stone.width.toDouble(), stone.height.toDouble()),
       face,
       Paint()
         ..filterQuality = FilterQuality.medium
-        ..color = const Color(0x36FFFFFF),
+        ..color = const Color(0xdfffffff),
     );
     if (!joinsAbove) {
       canvas.drawRect(

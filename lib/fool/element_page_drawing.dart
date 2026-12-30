@@ -277,10 +277,12 @@ extension _BoardDrawing on _ElementPageState {
   }
 
   Widget _bellCell(int cell, int marks) {
-    final face = _BellFace(
-      marks,
-      active: !resolving,
-      strike: _rings.containsKey(cell) ? evaporation : null,
+    final face = BoardStyle.scaleIcon(
+      _BellFace(
+        marks,
+        active: !resolving,
+        strike: _rings.containsKey(cell) ? evaporation : null,
+      ),
     );
     if (!_rings.containsKey(cell) || marks != 1) return face;
     return FadeTransition(
@@ -1361,6 +1363,7 @@ extension _BoardDrawing on _ElementPageState {
                         },
                       ),
                       pitch,
+                      texture: widget.artwork.image(Art.ink),
                     ),
                   ),
                 ),
@@ -1416,8 +1419,8 @@ extension _BoardDrawing on _ElementPageState {
                 Positioned.fromRect(
                   rect: Rect.fromCenter(
                     center: centerOf(deal.homeCell!),
-                    width: pitch * .95,
-                    height: pitch * .95,
+                    width: pitch * .95 * BoardStyle.iconScale,
+                    height: pitch * .95 * BoardStyle.iconScale,
                   ),
                   child: IgnorePointer(
                     child: CustomPaint(
@@ -1452,11 +1455,15 @@ extension _BoardDrawing on _ElementPageState {
                       painter: _CompanionTrail(
                         widget.artwork.image(switch (deal.animal) {
                           Companion.lion => Art.lion,
+                          Companion.moth => Art.moth,
+                          Companion.squirrel => Art.squirrel,
                           Companion.magpie => Art.magpie,
                           _ => Art.companions,
                         }),
                         widget.artwork.image(switch (deal.animal) {
                           Companion.lion => Art.lion,
+                          Companion.moth => Art.moth,
+                          Companion.squirrel => Art.squirrel,
                           Companion.magpie => Art.magpie,
                           _ => Art.companionMotion,
                         }),

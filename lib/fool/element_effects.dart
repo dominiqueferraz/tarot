@@ -96,29 +96,24 @@ class ElementGlyph extends StatelessWidget {
   final Artwork artwork;
   @override
   Widget build(BuildContext context) {
-    final glyph = _face(context);
+    final face = _face(context);
+    final glyph = goalScale == null && (tile.pip || !tile.card && !tile.trump)
+        ? BoardStyle.scaleIcon(face)
+        : face;
     return tile.rotates ? glyph : _BoardRotation.upright(context, glyph);
   }
 
   Widget _face(BuildContext context) {
-    if (tile == ElementTile.scroll) {
-      return const CustomPaint(painter: _Parchment(0), size: Size.infinite);
+    if (tile.boardMark || tile == ElementTile.ink) {
+      return boardIcon(tile);
     }
-    if (tile.boardMark) return _markGlyph(tile);
     if (tile == ElementTile.bell) return const _BellFace(0);
     if (tile == ElementTile.fence) {
       return const CustomPaint(painter: _FenceGoal());
     }
-    if (tile == ElementTile.ink || tile == ElementTile.vine) {
-      return LayoutBuilder(
-        builder: (context, constraints) => CustomPaint(
-          painter: tile == ElementTile.vine
-              ? ConnectedSprite(artwork.image(Art.connectedVine), 0)
-              : InkPoolPainter(
-                  InkPool(const BoardSize(1, 1), {0}),
-                  constraints.biggest.shortestSide,
-                ),
-        ),
+    if (tile == ElementTile.vine) {
+      return CustomPaint(
+        painter: ConnectedSprite(artwork.image(Art.connectedVine), 0),
       );
     }
     if (tile == ElementTile.water) return const SizedBox.shrink();
@@ -147,10 +142,15 @@ class ElementGlyph extends StatelessWidget {
             ),
           )
         : null;
-    if (goalScale case final scale?) {
+    if (goalScale case final scale? when tile.material) {
       final bounds = _goalBounds(tile);
       final drawing = _fitGoal(bounds, scale, beam ?? _materialFace(tile));
-      final sign = _ElementSign.forTile(context, tile, frame: scale);
+      final sign = _ElementSign.forTile(
+        context,
+        tile,
+        frame: scale,
+        goal: true,
+      );
       if (sign == null) return drawing;
       return Stack(
         fit: StackFit.expand,
@@ -680,12 +680,13 @@ class _PieceInset extends InheritedWidget {
 }
 
 class _ElementSign extends CustomPainter {
-  const _ElementSign(this.tile, this.frame);
+  const _ElementSign(this.tile, this.frame, this.offset);
 
   static _ElementSign? forTile(
     BuildContext context,
     ElementTile tile, {
     double? frame,
+    bool goal = false,
   }) {
     if (!(SettingsScope.maybeOf(context)?.showElementSymbols ?? true)) {
       return null;
@@ -696,12 +697,13 @@ class _ElementSign extends CustomPainter {
     return _ElementSign(
       tile.isIron ? ElementTile.iron : tile.base,
       frame ?? (canal ? .8 / .73 : 1),
+      goal ? .4 : .49,
     );
   }
 
   final ElementTile tile;
 
-  final double frame;
+  final double frame, offset;
   static final _paths = <ElementTile, Path>{};
 
   static Path _path(ElementTile tile) {
@@ -836,7 +838,7 @@ class _ElementSign extends CustomPainter {
     if (side <= 0) return;
     final sign = _paths.putIfAbsent(tile, () => _path(tile));
     final scale = .208 * side;
-    final center = size.center(Offset.zero) + const Offset(.4, -.4) * side;
+    final center = size.center(Offset.zero) + Offset(offset, -offset) * side;
     canvas.save();
     canvas.translate(center.dx, center.dy);
     canvas.scale(scale);
@@ -854,7 +856,7 @@ class _ElementSign extends CustomPainter {
 
   @override
   bool shouldRepaint(_ElementSign old) =>
-      old.tile != tile || old.frame != frame;
+      old.tile != tile || old.frame != frame || old.offset != offset;
 }
 
 class _SaltGlyph extends StatelessWidget {
@@ -897,152 +899,10 @@ double _materialScale(ElementTile tile) {
   return span / _artBounds(tile).longestSide;
 }
 
-Offset _materialOffset(ElementTile tile) {
-  final inset = switch (tile) {
-    ElementTile.salt || ElementTile.semi || ElementTile.crystal => .05,
-    ElementTile.lead ||
-    ElementTile.copperIngot ||
-    ElementTile.gold ||
-    ElementTile.tin => .11,
-    ElementTile.iron ||
-    ElementTile.warpedIron ||
-    ElementTile.copperOre ||
-    ElementTile.silver => .08,
-    _ => .065,
-  };
-  return Offset(-inset, inset) +
-      (const Offset(.5, .5) - _artBounds(tile).center) * _materialScale(tile);
-}
+Offset _materialOffset(ElementTile tile) =>
+    (const Offset(.5, .5) - _artBounds(tile).center) * _materialScale(tile);
 
 Widget _materialFace(ElementTile tile) {
-  if (tile == ElementTile.salt) {
-    return ColorFiltered(
-      colorFilter: const ColorFilter.matrix([
-        0,
-        1.08,
-        0,
-        0,
-        70,
-        0,
-        1.23,
-        0,
-        0,
-        25,
-        0,
-        1.24,
-        0,
-        0,
-        6,
-        0,
-        0,
-        0,
-        1,
-        0,
-      ]),
-      child: boardIcon(ElementTile.sulfur),
-    );
-  }
-  if (tile.grain) {
-    return ColorFiltered(
-      colorFilter: const ColorFilter.matrix([
-        .73,
-        0,
-        0,
-        0,
-        68,
-        0,
-        .73,
-        0,
-        0,
-        63,
-        0,
-        0,
-        .73,
-        0,
-        57,
-        0,
-        0,
-        0,
-        1,
-        0,
-      ]),
-      child: Transform.scale(scaleX: 1.08, child: boardIcon(tile)),
-    );
-  }
-  if (tile.isSulfur) {
-    const golden = ColorFilter.matrix([
-      .95,
-      0,
-      0,
-      0,
-      0,
-      0,
-      .78,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-    ]);
-    const kindled = ColorFilter.matrix([
-      .95,
-      0,
-      0,
-      0,
-      0,
-      0,
-      .55,
-      0,
-      0,
-      -77,
-      0,
-      .22,
-      0,
-      0,
-      -24,
-      0,
-      0,
-      0,
-      1,
-      0,
-    ]);
-    return ColorFiltered(
-      colorFilter: tile == ElementTile.kindled ? kindled : golden,
-      child: ColorFiltered(
-        colorFilter: const ColorFilter.matrix([
-          2,
-          0,
-          0,
-          0,
-          -162,
-          0,
-          1.62,
-          0,
-          0,
-          -4,
-          0,
-          0,
-          .85,
-          0,
-          24,
-          0,
-          0,
-          0,
-          1,
-          0,
-        ]),
-        child: boardIcon(ElementTile.sulfur),
-      ),
-    );
-  }
   final icon = boardIcon(tile);
   return tile.isPhosphorus
       ? CustomPaint(foregroundPainter: _PhosphorusGlow(tile), child: icon)

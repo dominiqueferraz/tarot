@@ -42,18 +42,34 @@ final class BoardUiHarness {
     String label,
   ) {
     final widget = tester.widget<StoryPlaque>(plaque);
+    final caption = tester
+        .widget<Text>(
+          find.descendant(of: plaque, matching: find.text(widget.subtitle!)),
+        )
+        .style!;
+    expect(caption.fontSize, greaterThanOrEqualTo(16), reason: label);
+    expect(caption.fontWeight, FontWeight.w600, reason: label);
+    expect(caption.color, widget.titleColor, reason: label);
     for (final text in [widget.title, ?widget.subtitle]) {
       final line = find.descendant(of: plaque, matching: find.text(text));
       final paragraph = tester.renderObject<RenderParagraph>(line);
-      final wrapped = widget.wrapSubtitle && text == widget.subtitle;
+      final wrapped = widget.adaptiveHeading && text == widget.subtitle;
       expect(paragraph.maxLines, wrapped ? null : 1, reason: '$label $text');
       expect(paragraph.didExceedMaxLines, isFalse, reason: '$label $text');
       final bounds = tester.getRect(plaque);
       final actual = tester.getRect(line);
       expect(actual.top, greaterThanOrEqualTo(bounds.top), reason: label);
       expect(actual.bottom, lessThanOrEqualTo(bounds.bottom), reason: label);
-      expect(actual.left, greaterThanOrEqualTo(bounds.left), reason: label);
-      expect(actual.right, lessThanOrEqualTo(bounds.right), reason: label);
+      expect(
+        actual.left - bounds.left,
+        greaterThanOrEqualTo(16.99),
+        reason: label,
+      );
+      expect(
+        bounds.right - actual.right,
+        greaterThanOrEqualTo(16.99),
+        reason: label,
+      );
     }
   }
 
@@ -697,14 +713,9 @@ final class BoardUiHarness {
       reason: label,
     );
     final counters = tester.getRect(goals);
-    final columns = deal.level.goals.length + (deal.level.hasCompanion ? 1 : 0);
-    final groupWidth = (53.0 * columns - 1).clamp(0.0, readout.width);
     expect(
       counters,
-      rectMoreOrLessEquals(
-        Rect.fromLTWH(readout.left, readout.top, groupWidth, readout.height),
-        epsilon: .01,
-      ),
+      rectMoreOrLessEquals(readout, epsilon: .01),
       reason: label,
     );
     expect(counters.right, lessThan(moves.left), reason: label);

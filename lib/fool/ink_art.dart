@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart' show setEquals;
-import 'package:flutter/widgets.dart' hide Gradient;
+import 'package:flutter/widgets.dart' hide Gradient, Image;
 
 import '../design_tokens.dart';
 import 'element_level.dart';
@@ -31,7 +31,8 @@ class InkPool {
 }
 
 class FlowingInk extends StatefulWidget {
-  const FlowingInk(this.pool, this.pitch, {super.key});
+  const FlowingInk(this.pool, this.pitch, {this.texture, super.key});
+  final Image? texture;
   final InkPool pool;
   final double pitch;
 
@@ -71,6 +72,7 @@ class _FlowingInkState extends State<FlowingInk>
     painter: InkPoolPainter(
       widget.pool,
       widget.pitch,
+      texture: widget.texture,
       previous: previous,
       motion: motion,
     ),
@@ -81,10 +83,12 @@ class InkPoolPainter extends CustomPainter {
   InkPoolPainter(
     this.pool,
     this.pitch, {
+    this.texture,
     this.origin = Offset.zero,
     this.previous,
     this.motion = const AlwaysStoppedAnimation(1.0),
   }) : super(repaint: motion);
+  final Image? texture;
   final InkPool pool;
   final double pitch;
   final Offset origin;
@@ -93,6 +97,7 @@ class InkPoolPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(InkPoolPainter old) =>
+      old.texture != texture ||
       old.pitch != pitch ||
       old.origin != origin ||
       !pool.matches(old.pool) ||
@@ -193,6 +198,23 @@ class InkPoolPainter extends CustomPainter {
         ),
     );
     canvas.clipPath(path);
+    if (texture case final image?) {
+      final paint = Paint()..filterQuality = FilterQuality.medium;
+      for (final cell in pool.stains) {
+        final dst = Rect.fromLTWH(
+          grid.columnOf(cell) * 64.0,
+          grid.rowOf(cell) * 64.0,
+          64,
+          64,
+        );
+        canvas.drawImageRect(
+          image,
+          Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+          dst,
+          paint,
+        );
+      }
+    }
     for (final point in pigment) {
       final radius = 87 + 24 * math.sin(point.dx * .19);
       final color = math.sin(point.dy * .12 + point.dx) > .15

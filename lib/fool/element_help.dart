@@ -621,12 +621,14 @@ class _ElementDemo extends StatelessWidget {
                                       ? 1 - phase
                                       : 1,
                                   child: board[i] == ElementTile.bell
-                                      ? _BellFace(
-                                          (landed
-                                                  ? move.bellMarks[i]
-                                                  : (refill?.bellMarks ??
-                                                        move.beforeBells)[i]) ??
-                                              0,
+                                      ? BoardStyle.scaleIcon(
+                                          _BellFace(
+                                            (landed
+                                                    ? move.bellMarks[i]
+                                                    : (refill?.bellMarks ??
+                                                          move.beforeBells)[i]) ??
+                                                0,
+                                          ),
                                         )
                                       : board[i] == ElementTile.stone
                                       ? _wallFace(
@@ -713,6 +715,7 @@ class _ElementDemo extends StatelessWidget {
                           painter: InkPoolPainter(
                             landed ? move.afterInk : move.ink,
                             pitch,
+                            texture: artwork.image(Art.ink),
                             previous: landed ? move.ink : null,
                             motion: AlwaysStoppedAnimation(landed ? settle : 1),
                             origin: Offset(

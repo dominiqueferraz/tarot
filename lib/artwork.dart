@@ -62,6 +62,10 @@ enum Art {
   foalTeam('foal-team', Size(1024, 512)),
   foals('foals', Size.square(1024)),
   magpie('magpie', Size(1536, 1024)),
+  moth('moth', Size.square(1024)),
+  squirrel('squirrel', Size.square(1024)),
+  stone('board-stone', Size.square(224)),
+  ink('board-ink', Size.square(224)),
   lion('lion', Size.square(1024)),
   walkingStrength(
     'strength-walking',

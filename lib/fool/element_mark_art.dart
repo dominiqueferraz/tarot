@@ -51,7 +51,8 @@ class _BoardMarks extends StatelessWidget {
       spell: half ? inscriptions[i] : null,
       release: phase,
     );
-    return fall?.call(i, cover) ?? cover;
+    final face = BoardStyle.scaleIcon(cover);
+    return fall?.call(i, face) ?? face;
   }
 
   @override
@@ -64,8 +65,8 @@ class _BoardMarks extends StatelessWidget {
           Positioned.fromRect(
             rect: Rect.fromCenter(
               center: at(i),
-              width: pitch * .67,
-              height: pitch * .67,
+              width: pitch * .67 * BoardStyle.iconScale,
+              height: pitch * .67 * BoardStyle.iconScale,
             ),
             child:
                 opened.contains(i) && !MediaQuery.disableAnimationsOf(context)
@@ -77,26 +78,26 @@ class _BoardMarks extends StatelessWidget {
                       context,
                       BoardMotion.coverDuration,
                     ),
-                    builder: (_, t, _) => CustomPaint(painter: _Shutter(t)),
+                    builder: (_, t, _) => _shutter(t),
                   )
-                : CustomPaint(
-                    painter: _Shutter(deal.openShutters.contains(i) ? 1 : 0),
-                  ),
+                : _shutter(deal.openShutters.contains(i) ? 1 : 0),
           ),
         for (final i in flowers)
           Positioned.fromRect(
             rect: Rect.fromCenter(
               center: at(i),
-              width: pitch * .62,
-              height: pitch * .62,
+              width: pitch * .62 * BoardStyle.iconScale,
+              height: pitch * .62 * BoardStyle.iconScale,
             ),
             child: flights.containsKey(i) && release != null
                 ? AnimatedBuilder(
                     animation: release!,
-                    builder: (_, _) =>
-                        CustomPaint(painter: _Flower(release!.value)),
+                    builder: (_, _) => Transform.scale(
+                      scale: 1 + .13 * math.sin(math.pi * release!.value),
+                      child: boardIcon(ElementTile.flower),
+                    ),
                   )
-                : _markGlyph(ElementTile.flower),
+                : boardIcon(ElementTile.flower),
           ),
         if (flights.isNotEmpty && release != null)
           Positioned.fill(
@@ -173,7 +174,9 @@ class _ScrollCover extends StatelessWidget {
           : GameMotion.durationOf(context, const Duration(milliseconds: 280)),
       curve: Curves.easeInOut,
       tween: Tween(end: half ? .5 : 0),
-      builder: (_, value, _) => CustomPaint(painter: _Parchment(value, spell)),
+      builder: (_, value, _) => value == 0
+          ? boardIcon(ElementTile.scroll)
+          : CustomPaint(painter: _Parchment(value, spell)),
     );
   }
 }
@@ -373,115 +376,28 @@ class _Parchment extends CustomPainter {
       old.openness != openness || old.spell != spell;
 }
 
-Widget _markGlyph(ElementTile tile) => switch (tile) {
-  ElementTile.canal => const CustomPaint(
-    painter: _CanalIcon(),
-    size: Size.infinite,
-  ),
-  ElementTile.shutter => const CustomPaint(
-    painter: _Shutter(0),
-    size: Size.infinite,
-  ),
-  ElementTile.flower => const CustomPaint(
-    painter: _Flower(),
-    size: Size.infinite,
-  ),
-  _ => boardIcon(tile),
-};
-
-class _Shutter extends CustomPainter {
-  const _Shutter(this.parted);
-  final double parted;
-
-  @override
-  void paint(Canvas c, Size size) {
-    c.save();
-    c.translate(size.width / 2, size.height / 2);
-    c.scale(size.shortestSide / 100);
-    final paint = Paint();
-    const outline = Color(0xff85402b);
-    const wood = Color(0xffd48752);
-    const edge = Color(0xffffce89);
-    final inset = 17.0 * parted;
-    final width = 41 - inset;
-    for (final sign in [-1.0, 1.0]) {
-      c.save();
-      c.scale(sign, 1);
-      c.translate(inset, 0);
-      final frame = RRect.fromRectAndRadius(
-        Rect.fromLTRB(0, -42, width, 42),
-        const Radius.circular(2),
-      );
-      c.drawRRect(frame, paint..color = wood);
-      c.drawRRect(
-        frame,
-        paint
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.8
-          ..color = outline,
-      );
-      c.drawLine(
-        const Offset(2, -39),
-        Offset(width - 2, -39),
-        paint
-          ..color = edge
-          ..strokeWidth = 2,
-      );
-      final paper = Rect.fromLTRB(6, -34, width - 6, 31);
-      paint
-        ..style = PaintingStyle.fill
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xfffff6d7), Color(0xffffe5b8), Color(0xffe4c498)],
-        ).createShader(paper);
-      c.drawRect(paper, paint);
-      paint
-        ..shader = null
-        ..style = PaintingStyle.stroke
-        ..color = outline
-        ..strokeWidth = 2;
-      c.drawRect(paper, paint);
-      if (parted == 0) c.drawLine(paper.topCenter, paper.bottomCenter, paint);
-      for (int row = 1; row < 4; row++) {
-        final y = paper.top + paper.height * row / 4;
-        c.drawLine(Offset(paper.left, y), Offset(paper.right, y), paint);
-        c.drawLine(
-          Offset(paper.left + 1, y - 1.9),
-          Offset(paper.right - 1, y - 1.9),
-          paint
-            ..color = wood
-            ..strokeWidth = 1.6,
-        );
-        paint
-          ..color = outline
-          ..strokeWidth = 2;
-      }
-      final pull = RRect.fromRectAndRadius(
-        const Rect.fromLTWH(.7, -7, 7, 15),
-        const Radius.circular(3),
-      );
-      c.drawRRect(
-        pull,
-        paint
-          ..style = PaintingStyle.fill
-          ..color = outline,
-      );
-      c.drawRRect(pull.deflate(2), paint..color = const Color(0xffffc360));
-      c.drawLine(
-        Offset(3, 35),
-        Offset(width - 3, 35),
-        paint
-          ..color = edge
-          ..strokeWidth = 2,
-      );
-      c.restore();
-    }
-    c.restore();
-  }
-
-  @override
-  bool shouldRepaint(_Shutter old) => old.parted != parted;
+Widget _shutter(double parted) {
+  final panels = boardIcon(ElementTile.shutter);
+  if (parted == 0) return panels;
+  return Row(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final side in [-1.0, 1.0])
+        Expanded(
+          child: Transform.scale(
+            alignment: Alignment(side * .7, 0),
+            scaleX: 1 - .40 * parted,
+            child: ClipRect(
+              child: FractionallySizedBox(
+                alignment: Alignment(side, 0),
+                widthFactor: 2,
+                child: panels,
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
 }
 
 class _SeedFlights extends CustomPainter {
@@ -556,142 +472,6 @@ class _SeedFlights extends CustomPainter {
   @override
   bool shouldRepaint(_SeedFlights old) =>
       routes != old.routes || pitch != old.pitch || phase != old.phase;
-}
-
-class _Flower extends CustomPainter {
-  const _Flower([this.phase = 0]);
-  final double phase;
-  @override
-  void paint(Canvas c, Size size) {
-    c.save();
-    c.translate(size.width / 2, size.height / 2);
-    c.scale(size.shortestSide / 100);
-    final pen = Paint()
-      ..strokeJoin = StrokeJoin.round
-      ..strokeCap = StrokeCap.round;
-    void shape(Path p, Color color, double weight) {
-      final rect = p.getBounds();
-      pen.shader = LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          Color.lerp(color, const Color(0xfffff4cc), .58)!,
-          color,
-          Color.lerp(color, const Color(0xffb34b32), .30)!,
-        ],
-        stops: const [0, .55, 1],
-      ).createShader(rect);
-      c.drawPath(p, pen..style = PaintingStyle.fill);
-      pen.shader = null;
-      c.drawPath(
-        p,
-        pen
-          ..style = PaintingStyle.stroke
-          ..color = const Color(0xff93432d)
-          ..strokeWidth = weight,
-      );
-    }
-
-    final openness = math.sin(math.pi * phase);
-    c.translate(0, 4);
-    for (final side in [-1, 1]) {
-      c.save();
-      c.scale(side.toDouble(), 1);
-      shape(
-        Path()
-          ..moveTo(-2, 28)
-          ..cubicTo(15, 8, 26, 24, 46, 14)
-          ..cubicTo(39, 37, 18, 47, -2, 28)
-          ..close(),
-        const Color(0xff77aa96),
-        3,
-      );
-      c.drawLine(
-        const Offset(6, 26),
-        const Offset(33, 26),
-        pen..strokeWidth = 2,
-      );
-      c.restore();
-    }
-    shape(
-      Path()
-        ..moveTo(0, 20)
-        ..cubicTo(-34, -1, -17, -41, 0, -50)
-        ..cubicTo(18, -42, 34, -2, 0, 20)
-        ..close(),
-      const Color(0xffdf624c),
-      3,
-    );
-    for (final side in [-1, 1]) {
-      c.save();
-      c.scale(side.toDouble(), 1);
-      c.rotate(openness * .56);
-      shape(
-        Path()
-          ..moveTo(0, 21)
-          ..cubicTo(-3, -23, 19, -27, 35, -37)
-          ..cubicTo(46, -14, 31, 12, 0, 21)
-          ..close(),
-        const Color(0xffff9678),
-        3,
-      );
-      c.restore();
-    }
-    for (int i = -1; i <= 1; i++) {
-      final tip = Offset(
-        i * (10 + 6 * openness),
-        -28 - 13 * openness + i.abs() * 5,
-      );
-      c.drawLine(
-        Offset.zero,
-        tip,
-        pen
-          ..color = const Color(0xff81452a)
-          ..strokeWidth = 2.4,
-      );
-      shape(
-        Path()..addOval(Rect.fromCircle(center: tip, radius: 4.5)),
-        const Color(0xffffcf58),
-        2,
-      );
-    }
-    for (final side in [-1, 1]) {
-      c.save();
-      c.scale(side.toDouble(), 1);
-      c.rotate(openness * .42);
-      shape(
-        Path()
-          ..moveTo(-7, 21)
-          ..cubicTo(8, -10, 20, -6, 45, -15)
-          ..cubicTo(44, 7, 30, 32, -7, 21)
-          ..close(),
-        const Color(0xfff5705e),
-        3,
-      );
-      c.drawPath(
-        Path()
-          ..moveTo(16, 15)
-          ..quadraticBezierTo(31, 9, 38, -6),
-        pen
-          ..strokeWidth = 3
-          ..color = const Color(0xffffbc92),
-      );
-      c.restore();
-    }
-    shape(
-      Path()
-        ..moveTo(0, 25)
-        ..cubicTo(-17, 18, -16, -2, 0, -12)
-        ..cubicTo(16, -2, 17, 18, 0, 25)
-        ..close(),
-      const Color(0xffffb47b),
-      3,
-    );
-    c.restore();
-  }
-
-  @override
-  bool shouldRepaint(_Flower old) => phase != old.phase;
 }
 
 class _CanalBed extends CustomPainter {
@@ -789,55 +569,6 @@ class _CanalBed extends CustomPainter {
 
   @override
   bool shouldRepaint(_CanalBed oldDelegate) => true;
-}
-
-class _CanalIcon extends CustomPainter {
-  const _CanalIcon();
-  @override
-  void paint(Canvas c, Size size) {
-    c.save();
-    c.scale(size.width / 100, size.height / 100);
-    final brush = Paint()
-      ..strokeCap = StrokeCap.round
-      ..style = PaintingStyle.stroke;
-    for (final (width, color) in [
-      (19.0, 0xff55351c),
-      (12.0, 0xffce853d),
-      (4.0, 0xffffd993),
-    ]) {
-      for (final x in [19.0, 81.0]) {
-        c.drawLine(
-          Offset(x, 19),
-          Offset(x, 77),
-          brush
-            ..color = Color(color)
-            ..strokeWidth = width,
-        );
-      }
-      c.drawLine(const Offset(13, 25), const Offset(87, 25), brush);
-    }
-    for (final y in [49.0, 76.0]) {
-      final wave = Path()
-        ..moveTo(12, y)
-        ..cubicTo(38, y - 22, 62, y + 22, 88, y);
-      for (final (width, color) in [
-        (23.0, 0xff15475f),
-        (16.0, 0xff45b5ce),
-        (5.0, 0xffcafbf1),
-      ]) {
-        c.drawPath(
-          wave,
-          brush
-            ..color = Color(color)
-            ..strokeWidth = width,
-        );
-      }
-    }
-    c.restore();
-  }
-
-  @override
-  bool shouldRepaint(_CanalIcon oldDelegate) => false;
 }
 
 class _Gilding extends StatelessWidget {

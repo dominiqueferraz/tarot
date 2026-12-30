@@ -232,24 +232,29 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
   double get _medallion => _inlineNumber ? 42 : (_compact ? 46 : 50);
   double get _numberOverhang => _compact ? 37 : 45;
   double get _numberOffset => _inlineNumber ? 0 : _numberOverhang;
-  double get _headingHeight => _numberOffset + (_compact ? 76 : 94);
+  double get _headingHeight {
+    final extra = (MediaQuery.textScalerOf(context).scale(14) - 14).clamp(
+      0.0,
+      7.0,
+    );
+    return _numberOffset + (_compact ? 76 : 94) + 4 * extra;
+  }
 
   Widget _chapterHeader(AppLocalizations strings, ChapterPainting chapter) {
     final large = _large;
     final compact = _compact;
     final inline = _inlineNumber;
-    const settingsSize = 48.0;
+    const controlSize = BoardStyle.controlSize;
     const iconGap = 14.0;
     const gearWidth = 29.0;
     const cardsWidth = 25.0;
-    final controlSize = inline ? settingsSize : BoardStyle.controlSize;
     final multiDigit = widget.phase >= 10;
     final numberWidth = _medallion * CampaignStyle.medallionAspectRatio;
     const inlineOverlap = 15.0;
     final railBorder = Border.all(color: chapter.accent);
     final numberLeft = railBorder.left.width + controlSize;
     final titleRight =
-        railBorder.right.width + controlSize + (inline ? settingsSize : 0);
+        railBorder.right.width + controlSize + (inline ? controlSize : 0);
     final titleLeft = inline
         ? numberLeft + numberWidth - inlineOverlap
         : titleRight;
@@ -316,10 +321,10 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
         child: IconButton(
           onPressed: () => SettingsScope.show(context),
           style: IconButton.styleFrom(
-            fixedSize: const Size.square(settingsSize),
+            fixedSize: const Size.square(controlSize),
             padding: inline
                 ? const EdgeInsets.only(
-                    left: 2 * iconGap + gearWidth - settingsSize,
+                    left: 2 * iconGap + gearWidth - controlSize,
                   )
                 : EdgeInsets.only(top: compact ? 6 : 0),
           ),
@@ -329,15 +334,18 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     );
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: BoardStyle.headerWidth),
-      child: SizedBox(
-        key: const Key('puzzle-header'),
+      child: Container(
+        alignment: Alignment.topCenter,
         width: double.infinity,
         height: _headingHeight,
+        padding: EdgeInsets.only(bottom: large && !compact ? 10 : 0),
         child: Stack(
+          key: const Key('puzzle-header'),
           alignment: Alignment.topCenter,
           children: [
             Positioned.fill(
-              top: _numberOffset,
+              top: _numberOffset + 7,
+              bottom: 7,
               child: Center(
                 child: Container(
                   key: const Key('puzzle-header-rail'),
@@ -365,7 +373,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                             padding: inline
                                 ? const EdgeInsets.only(
                                     right:
-                                        2 * iconGap + cardsWidth - settingsSize,
+                                        2 * iconGap + cardsWidth - controlSize,
                                   )
                                 : EdgeInsets.zero,
                           ),
@@ -376,27 +384,31 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                 ),
               ),
             ),
-            Positioned(
-              top: _numberOffset,
-              bottom: 0,
-              left: titleLeft,
-              right: titleRight,
+            Container(
+              margin: EdgeInsets.fromLTRB(
+                titleLeft,
+                _numberOffset,
+                titleRight,
+                0,
+              ),
+              constraints: const BoxConstraints(minHeight: 64),
               child: StoryPlaque(
                 key: _headerAnchor,
                 title: widget.title,
                 subtitle: widget.objective,
                 singleLine: true,
-                wrapSubtitle: compact,
-                titleSize: large ? (compact ? 23 : 29) : (compact ? 20 : 24),
+                adaptiveHeading: true,
+                titleSize: large ? 22 : (compact ? 17 : 19),
                 titleColor: chapter.ink,
                 borderColor: chapter.accent,
-                horizontalPadding: inline ? 16 : 6,
+                horizontalPadding: inline ? 16 : 12,
                 topPadding: inline ? 5 : 18,
+                titleLift: inline ? 0 : 4,
                 bottomPadding: inline ? 5 : 4,
                 subtitleStyle: labelType.copyWith(
-                  color: chapter.ink.withValues(alpha: .92),
-                  fontSize: inline ? 12 : (large ? 17 : 14),
-                  height: compact ? 1.1 : null,
+                  color: chapter.ink,
+                  fontSize: large ? 17 : 16,
+                  height: 1.1,
                   letterSpacing: .05,
                 ),
               ),

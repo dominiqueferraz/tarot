@@ -84,6 +84,7 @@ class IronSprite extends ConnectedSprite {
     final triangles = <int>[];
     const rows = [1.0, 42.0, 60.0, 149.0, 180.0, 223.0];
     const weights = [0.0, 0.0, 1.0, 1.0, .28, 0.0];
+    const centering = [0.0, .68, 1.0, 1.0, 1.0, 0.0];
     const slopeWeights = [0.0, 0.0, 1.0, 1.0, .60, 0.0];
     for (var col = 0; col <= 37; col++) {
       final x = 1.0 + 6 * col;
@@ -94,10 +95,12 @@ class IronSprite extends ConnectedSprite {
           ((x - 1) / 44).clamp(0.0, 1.0);
       final lift = 12 * ((x - 24) / 22).clamp(0.0, 1.0) * (1 - t);
       final drop = phase * (36 * math.pow(math.sin(math.pi * t), 1.45) - lift);
+      final centerWeight = math.min(x - 1, 223 - x).clamp(0.0, 44.0) / 44;
       for (final (row, y) in rows.indexed) {
         final i = points.length;
         points.add(
-          Offset(x, y + slope * slopeWeights[row] + drop * weights[row]),
+          Offset(x, y + slope * slopeWeights[row] + drop * weights[row]) +
+              const Offset(1, -18) * (centering[row] * centerWeight),
         );
         texture.add(origin + Offset(x, y));
         if (row > 0 && col > 0) {
@@ -185,11 +188,12 @@ class ConnectedLayer extends StatelessWidget {
   Widget _sprite(BuildContext context, int i, ui.Image sheet) {
     final variant = (grid.columnOf(i) + grid.rowOf(i)).isOdd;
     final frame = connectionMask(grid, i, cells.contains) + (variant ? 16 : 0);
-    final sprite = CustomPaint(
+    final drawing = CustomPaint(
       key: ValueKey(frame),
       size: Size.infinite,
       painter: ConnectedSprite(sheet, frame),
     );
+    final sprite = frame % 16 == 0 ? BoardStyle.scaleIcon(drawing) : drawing;
     if (MediaQuery.disableAnimationsOf(context)) {
       return sprite;
     }

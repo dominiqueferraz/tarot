@@ -507,13 +507,17 @@ class StoryPlaque extends StatelessWidget {
     this.titleColor,
     this.borderColor,
     this.singleLine = false,
-    this.wrapSubtitle = false,
+    this.adaptiveHeading = false,
     this.horizontalPadding = 15,
     this.topPadding = 13,
+    this.titleLift = 0,
     this.bottomPadding = 10,
     this.animateTitle = false,
     super.key,
-  });
+  }) : assert(
+         !adaptiveHeading ||
+             (subtitle != null && subtitleStyle != null && titleColor != null),
+       );
 
   final String title;
   final String? subtitle;
@@ -522,26 +526,119 @@ class StoryPlaque extends StatelessWidget {
   final double titleSize;
   final Color? titleColor, borderColor;
   final bool singleLine;
-  final bool wrapSubtitle;
+  final bool adaptiveHeading;
   final double horizontalPadding;
   final double topPadding;
+  final double titleLift;
   final double bottomPadding;
   final bool animateTitle;
 
-  @override
-  Widget build(BuildContext context) {
-    Widget line(String text, TextStyle style, {bool wrap = false}) {
-      if (wrap) {
-        return LayoutBuilder(
-          builder: (context, box) => FittedBox(
-            fit: BoxFit.scaleDown,
-            child: SizedBox(
-              width: box.maxWidth,
-              child: Text(text, textAlign: TextAlign.center, style: style),
+  Widget _gameHeading() => LayoutBuilder(
+    builder: (context, box) {
+      final objective = subtitle!;
+      final caption = subtitleStyle!;
+      var heading = headingType(
+        titleSize,
+        color: titleColor!,
+      ).copyWith(height: 1.05);
+      final scaler = MediaQuery.textScalerOf(context);
+      TextPainter measure(String text, TextStyle style) => TextPainter(
+        text: TextSpan(
+          text: text,
+          style: DefaultTextStyle.of(context).style.merge(style),
+        ),
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+        locale: Localizations.maybeLocaleOf(context),
+      )..layout();
+
+      var titleMetrics = measure(title, heading);
+      final objectiveMetrics = measure(objective, caption);
+      var spacing = 3.0;
+      const inset = 8.0;
+      final together =
+          titleMetrics.width.ceil() +
+              2 * inset +
+              1 +
+              objectiveMetrics.width.ceil() <=
+          box.maxWidth;
+      var layoutWidth = box.maxWidth;
+      if (!together) {
+        final larger = headingType(
+          titleSize + 2,
+          color: titleColor!,
+        ).copyWith(height: 1.05);
+        final metrics = measure(title, larger);
+        final extra = metrics.height - titleMetrics.height;
+        objectiveMetrics.layout(maxWidth: layoutWidth);
+        if (metrics.width <= layoutWidth &&
+            (extra <= titleLift ||
+                metrics.height + spacing + objectiveMetrics.height <=
+                    box.maxHeight)) {
+          heading = larger;
+          titleMetrics.dispose();
+          titleMetrics = metrics;
+          spacing += math.max(0.0, titleLift - extra);
+        } else {
+          metrics.dispose();
+        }
+        for (var step = 0; step < 10; step++) {
+          objectiveMetrics.layout(maxWidth: layoutWidth);
+          final titleHeight =
+              titleMetrics.height *
+              math.min(1.0, layoutWidth / titleMetrics.width);
+          final height = titleHeight + spacing + objectiveMetrics.height;
+          if (height * box.maxWidth <= box.maxHeight * layoutWidth) break;
+          layoutWidth *= 1.08;
+        }
+      }
+      titleMetrics.dispose();
+      objectiveMetrics.dispose();
+      final name = Semantics(
+        header: true,
+        child: Text(title, style: heading, maxLines: 1, softWrap: false),
+      );
+      final errand = Text(
+        objective,
+        style: caption,
+        textAlign: TextAlign.center,
+      );
+      if (together) {
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            name,
+            Container(
+              width: 1,
+              height: caption.fontSize,
+              margin: const EdgeInsets.symmetric(horizontal: inset),
+              color: borderColor,
             ),
-          ),
+            errand,
+          ],
         );
       }
+      return Center(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: SizedBox(
+            width: layoutWidth,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: spacing,
+              children: [
+                FittedBox(fit: BoxFit.scaleDown, child: name),
+                errand,
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+
+  Widget _standardHeading() {
+    Widget line(String text, TextStyle style) {
       final label = Text(
         text,
         textAlign: singleLine ? TextAlign.start : TextAlign.center,
@@ -565,7 +662,7 @@ class StoryPlaque extends StatelessWidget {
         ? Flexible(flex: flex, child: child)
         : child;
 
-    final content = Column(
+    return Column(
       key: animateTitle ? ValueKey(title) : null,
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -584,7 +681,7 @@ class StoryPlaque extends StatelessWidget {
                     ],
                   ),
           ),
-          wrapSubtitle ? 2 : 3,
+          3,
         ),
         if (subtitle case final text?) ...[
           const SizedBox(height: 5),
@@ -596,13 +693,17 @@ class StoryPlaque extends StatelessWidget {
                     color: const Color(0xFF6A4930),
                     letterSpacing: .1,
                   ),
-              wrap: wrapSubtitle,
             ),
-            wrapSubtitle ? 3 : 2,
+            2,
           ),
         ],
       ],
     );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final content = adaptiveHeading ? _gameHeading() : _standardHeading();
     if (borderColor case final color?) {
       return Container(
         decoration: BoxDecoration(
@@ -619,7 +720,7 @@ class StoryPlaque extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.fromLTRB(
               horizontalPadding,
-              topPadding,
+              topPadding - titleLift,
               horizontalPadding,
               bottomPadding,
             ),

@@ -18,6 +18,8 @@ class SuitPainter extends CustomPainter {
     final columns = suits.length == 1 ? 1 : 2;
     final rows = (suits.length + columns - 1) ~/ columns;
     final pitch = size.shortestSide / columns;
+    final boost = ((48 - pitch) / 12).clamp(0.0, 1.0);
+    final scale = pitch / 60 * (1 + .1 * boost);
     final center = size.center(Offset.zero);
     for (final (index, suit) in suits.indexed) {
       final row = index ~/ columns;
@@ -31,7 +33,7 @@ class SuitPainter extends CustomPainter {
               (index % columns + .5 - inRow / 2) * pitch,
               (row + .5 - rows / 2) * pitch,
             ),
-        scale: pitch / 60,
+        scale: scale,
       );
     }
   }

@@ -17,7 +17,10 @@ class SaltStages extends StatelessWidget {
           Expanded(
             child: Column(
               children: [
-                SizedBox.square(dimension: 36, child: _SaltGlyph(tile.hits)),
+                SizedBox.square(
+                  dimension: 36,
+                  child: BoardStyle.scaleIcon(_SaltGlyph(tile.hits)),
+                ),
                 Text(
                   elementName(s, tile, DeckTradition.of(context)),
                   textAlign: TextAlign.center,
@@ -43,7 +46,10 @@ class SulfurStages extends StatelessWidget {
         for (final (name, icon) in [
           (s.elementSulfurFresh, ElementGlyph(ElementTile.sulfur, artwork)),
           (s.elementSulfurKindled, ElementGlyph(ElementTile.kindled, artwork)),
-          (s.elementSulfurFlame, const CustomPaint(painter: _SulfurFlame(.5))),
+          (
+            s.elementSulfurFlame,
+            BoardStyle.scaleIcon(const CustomPaint(painter: _SulfurFlame(.5))),
+          ),
         ])
           Expanded(
             child: Column(
@@ -115,7 +121,7 @@ Rect _artBounds(Enum piece) => switch (piece) {
   ElementTile.sulfur ||
   ElementTile.kindled => const Rect.fromLTWH(.05, .21, .90, .57),
   ElementTile.iron ||
-  ElementTile.warpedIron => const Rect.fromLTWH(.205, .30, .58, .56),
+  ElementTile.warpedIron => const Rect.fromLTWH(.21, .22, .58, .56),
   Companion.puppy => const Rect.fromLTWH(.02, .00, .95, 1.00),
   ElementTile.scroll => const Rect.fromLTWH(.072, .332, .84, .336),
   ElementTile.gilding => const Rect.fromLTWH(.12, .10, .75, .79),
@@ -129,7 +135,7 @@ Rect _artBounds(Enum piece) => switch (piece) {
   ElementTile.vine => const Rect.fromLTWH(.01, .03, .98, .93),
   Companion.ram => const Rect.fromLTWH(.02, .00, .97, 1.00),
   Companion.elephant => const Rect.fromLTWH(.00, .01, 1.00, .97),
-  ElementTile.bell => const Rect.fromLTWH(.14, .08, .75, .82),
+  ElementTile.bell => const Rect.fromLTWH(.175, .122, .675, .74),
   Companion.serpents => const Rect.fromLTWH(.00, .03, 1.00, .95),
   ElementTile.silver => const Rect.fromLTWH(.09, .13, .80, .76),
   ElementTile.ink => const Rect.fromLTWH(.01, .03, .98, .98),
@@ -138,16 +144,25 @@ Rect _artBounds(Enum piece) => switch (piece) {
   ElementTile.shield => const Rect.fromLTWH(.04, .02, .89, .95),
   Companion.magpie => const Rect.fromLTWH(.00, .12, .99, .75),
   ElementTile.mirror => const Rect.fromLTWH(.07, .07, .87, .87),
-  Companion.moth => const Rect.fromLTWH(.00, .14, 1.00, .82),
+  Companion.moth => const Rect.fromLTWH(.014, .072, .972, .856),
   ElementTile.flower => const Rect.fromLTWH(.02, .03, .95, .91),
-  Companion.squirrel => const Rect.fromLTWH(.03, .06, .95, .86),
+  Companion.squirrel => const Rect.fromLTWH(.071, .014, .858, .972),
   ElementTile.cogwheel => const Rect.fromLTWH(.08, .02, .85, .90),
-  Companion.lion => const Rect.fromLTWH(.05, .22, .90, .66),
+  Companion.lion => const Rect.fromLTWH(.014, .084, .972, .832),
   ElementTile.elastic => const Rect.fromLTWH(.06, .00, .88, .99),
   ElementTile.cup ||
   ElementTile.sword ||
   ElementTile.wand ||
   ElementTile.coin => const Rect.fromLTWH(.10, .10, .80, .80),
+  ElementTile.semi ||
+  ElementTile.crystal => const Rect.fromLTWH(.022, .058, .956, .884),
+  ElementTile.moltenCopper => const Rect.fromLTWH(.022, .054, .956, .889),
+  ElementTile tile when tile.isPhosphorus => const Rect.fromLTWH(
+    .05,
+    .022,
+    .90,
+    .956,
+  ),
   ElementTile tile when tile.material => const Rect.fromLTWH(
     .02,
     .02,
@@ -191,10 +206,13 @@ class ElementGoals extends BoardGoals {
   final Map<ElementTile, int>? progress;
 
   static const _scale = .82;
-  double get _groupWidth {
+  static const _dividerThickness = .75;
+  static const _slots = 7;
+
+  double get _previewWidth {
     final level = puzzle.elements;
     final count = level.goals.length + (level.hasCompanion ? 1 : 0);
-    return count * (preview ? 76.0 : 52.0) + count - 1;
+    return count * 77.0 - 1;
   }
 
   double get _countHeight =>
@@ -203,10 +221,10 @@ class ElementGoals extends BoardGoals {
   double _span(ElementTile tile, bool signs) {
     final face = tile.isPhosphorus ? ElementTile.phosphorusBlack : tile;
     return _goalBounds(face).size.aspectRatio +
-        (signs && tile.material ? .66 : 0);
+        (signs && tile.material ? .56 : 0);
   }
 
-  ({double size, double portrait, double portraitScale}) _layout(
+  ({double size, double portrait, double portraitScale, double column}) _layout(
     BuildContext context,
     double width,
   ) {
@@ -216,28 +234,33 @@ class ElementGoals extends BoardGoals {
     final portraitScale = animal == null
         ? 1.0
         : math.min(1.0, 1 / _goalBounds(animal).size.aspectRatio);
+    final count = goals.length + (animal == null ? 0 : 1);
+    final slots = preview ? count : math.max(_slots, count);
+    final available = math.max(0.0, width - (slots - 1));
+    final column = math.min(preview ? 76.0 : 49.0, available / slots);
+    final gutter = math.min(6.0, column * .15);
+    final usable = column - 2 * gutter;
+    final portrait = animal == null
+        ? 0.0
+        : math.min((preview ? 46.0 : 36.0) / portraitScale, usable);
     final widest = goals.keys
         .map((tile) => _span(tile, signs))
         .reduce(math.max);
-    final count = goals.length + (animal == null ? 0 : 1);
-    final available = math.max(0.0, width - (count - 1));
-    final column = available / count;
-    final inset = math.min(6.0, column * .15);
-    final usable = column - 2 * inset;
-
     final size = math.min(
       _iconSize,
       math.min(column, usable / (_scale * widest)),
     );
-    final portrait = animal == null
-        ? 0.0
-        : math.min((preview ? 46.0 : 36.0) / portraitScale, usable);
-    return (size: size, portrait: portrait, portraitScale: portraitScale);
+    return (
+      size: size,
+      portrait: portrait,
+      portraitScale: portraitScale,
+      column: column,
+    );
   }
 
   @override
   double contentHeight(BuildContext context, double width) {
-    final layout = _layout(context, math.min(width, _groupWidth));
+    final layout = _layout(context, width);
     return math.max(
       layout.size + _countHeight,
       layout.portrait * layout.portraitScale,
@@ -278,24 +301,14 @@ class ElementGoals extends BoardGoals {
     final goals = puzzle.elements.goals;
     final animal = puzzle.elements.companion;
     return SizedBox(
-      width: _groupWidth,
+      width: preview ? _previewWidth : double.infinity,
       height: preview ? 60 : BoardStyle.readoutHeight,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final (:size, :portrait, :portraitScale) = _layout(
+          final (:size, :portrait, :portraitScale, :column) = _layout(
             context,
             constraints.maxWidth,
           );
-          final count = goals.length + (animal == null ? 0 : 1);
-          final column = (constraints.maxWidth - count + 1) / count;
-          final signs =
-              SettingsScope.maybeOf(context)?.showElementSymbols ?? true;
-          double goalWidth(ElementTile tile) {
-            if (preview || goals[tile]! >= 100) return column;
-            final span = size * _scale * _span(tile, signs);
-            return math.min(column, math.max(36.0, span + 12));
-          }
-
           final row = Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -326,7 +339,7 @@ class ElementGoals extends BoardGoals {
                 if (index > 0 || animal != null)
                   VerticalDivider(
                     width: 1,
-                    thickness: .75,
+                    thickness: _dividerThickness,
                     indent: preview ? 5 : 10,
                     endIndent: preview ? 5 : 10,
                     color: chapter.accent.withValues(
@@ -334,27 +347,22 @@ class ElementGoals extends BoardGoals {
                     ),
                   ),
                 SizedBox(
-                  width: goalWidth(goal.key),
+                  width: column,
                   child: _goal(s, chapter, goal.key, goal.value, size, _scale),
                 ),
               ],
             ],
           );
           if (preview) return row;
-          final firstWidth = animal == null
-              ? goalWidth(goals.keys.first)
-              : column;
           final leading = _leadingWidth(
             context,
             size,
             portrait * portraitScale,
           );
+          final offset = math.min(0.0, (leading - column) / 2);
           return Align(
             alignment: Alignment.centerLeft,
-            child: Transform.translate(
-              offset: Offset(math.min(0.0, (leading - firstWidth) / 2), 0),
-              child: row,
-            ),
+            child: Transform.translate(offset: Offset(offset, 0), child: row),
           );
         },
       ),
@@ -390,6 +398,8 @@ class ElementGoals extends BoardGoals {
           sprite,
           artwork.image(switch (sprite) {
             _CompanionSprite.lion => Art.lion,
+            _CompanionSprite.moth => Art.moth,
+            _CompanionSprite.squirrel => Art.squirrel,
             _CompanionSprite.magpieNestFull => Art.magpie,
             _ => Art.companions,
           }),
@@ -431,7 +441,7 @@ class ElementGoals extends BoardGoals {
           )
         : tile == ElementTile.shield
         ? boardIcon(tile)
-        : ElementGlyph(face, artwork);
+        : ElementGlyph(face, artwork, goalScale: scale);
     return _fitGoal(_goalBounds(face), scale, glyph);
   }
 

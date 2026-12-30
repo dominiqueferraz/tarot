@@ -76,7 +76,7 @@ class GuideHint extends StatelessWidget {
         ? text
         : Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: 10,
+            spacing: 3,
             children: [
               leading!,
               Flexible(child: text),

@@ -31,6 +31,24 @@ abstract final class GameViewport {
 }
 
 abstract final class BoardStyle {
+  static const _iconPercent = int.fromEnvironment(
+    'TAROT_ICON_PERCENT',
+    defaultValue: 100,
+  );
+  static const iconScale = _iconPercent == 90
+      ? .9
+      : _iconPercent == 60
+      ? .6
+      : 1.0;
+
+  static Widget scaleIcon(Widget child) => iconScale == 1
+      ? child
+      : Transform.scale(
+          scale: iconScale,
+          transformHitTests: false,
+          child: child,
+        );
+
   static const lightCell = Color(0xFFF9F6EC);
   static const shadedCell = Color(0xFFF5F2E9);
   static const targetCell = Color(0xFFEFE4CB);
@@ -54,7 +72,7 @@ abstract final class BoardStyle {
       readoutHeight + 2 * trayInset - statusHeight - 2 * railGap;
   static const goalIconSize = 24.0;
 
-  static const controlSize = 56.0;
+  static const controlSize = 48.0;
   static const tileUnits = 100.0;
   static const fixtureInset = .08;
   static const pieceScale = 1.42;

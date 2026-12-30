@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart'
     show IconButton, SwitchListTile, Theme, Tooltip;
 import 'package:tarot_squared/artwork.dart';
+import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart' show SettingsScope;
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/connected_art.dart';
@@ -24,6 +25,61 @@ import 'hint_checks.dart';
 
 void main() {
   setUpElementBoard();
+  testWidgets('icon presets keep cells and touches fixed', (tester) async {
+    const percent = int.fromEnvironment(
+      'TAROT_ICON_PERCENT',
+      defaultValue: 100,
+    );
+    final scale = switch (percent) {
+      90 => .90,
+      60 => .60,
+      _ => 1.0,
+    };
+    expect(BoardStyle.iconScale, scale);
+    for (final tile in [
+      ElementTile.cup,
+      ElementTile.salt,
+      ElementTile.phosphorusBlack,
+      ElementTile.cogwheel,
+      ElementTile.cup7,
+      ElementTile.blank,
+    ]) {
+      var taps = 0;
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: SizedBox.square(
+              dimension: 36,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => taps++,
+                child: ElementGlyph(tile, art),
+              ),
+            ),
+          ),
+        ),
+      );
+      final glyph = find.byType(ElementGlyph);
+      final cell = tester.getRect(glyph);
+      expect(cell.size, const Size.square(36));
+      final scaled = find.descendant(
+        of: glyph,
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is Transform &&
+              !widget.transformHitTests &&
+              widget.transform.entry(0, 0) == scale,
+        ),
+      );
+      final shrink = scale < 1 && !tile.numbered && !tile.blankCard;
+      expect(scaled, shrink ? findsOneWidget : findsNothing, reason: tile.name);
+      if (shrink) expect(tester.getCenter(scaled), cell.center);
+      await tester.tapAt(cell.topLeft + const Offset(1, 1));
+      await tester.pump();
+      expect(taps, 1);
+    }
+  });
   for (final cardFirst in [true, false]) {
     testWidgets(
       'Attraction can be cancelled or aimed again with cardFirst=$cardFirst',
@@ -166,7 +222,7 @@ void main() {
     tester,
   ) async {
     final frames = <ElementTile, Rect>{};
-    var glow = 0;
+    var glow = (light: 0, area: 0);
     for (final visible in [true, false]) {
       for (final tile in ElementTile.values.where((tile) => tile.material)) {
         await tester.pumpWidget(
@@ -191,23 +247,19 @@ void main() {
         final face = switch (tile) {
           ElementTile.settling || ElementTile.legacyFresh => ElementTile.salt,
           ElementTile.forming || ElementTile.legacySemi => ElementTile.semi,
-          ElementTile.kindling ||
-          ElementTile.kindled ||
-          ElementTile.burning => ElementTile.sulfur,
+          ElementTile.kindling => ElementTile.sulfur,
+          ElementTile.burning => ElementTile.kindled,
           _ => tile,
         };
-        final asset = face == ElementTile.salt ? ElementTile.sulfur : face;
-        if (asset == ElementTile.sulfur) {
-          if (tile.isSulfur) {
-            expect(find.byType(ColorFiltered), findsNWidgets(2));
-          }
+        if (face == ElementTile.salt || face.isSulfur) {
+          expect(find.byType(ColorFiltered), findsNothing);
           if (!visible) {
             final boundary = tester.renderObject<RenderRepaintBoundary>(
               find.byKey(const Key("material")),
             );
             await tester.runAsync(
               () => precacheImage(
-                AssetImage(AppAssets.board(ElementTile.sulfur)),
+                AssetImage(AppAssets.board(face)),
                 tester.element(glyph),
               ),
             );
@@ -220,7 +272,7 @@ void main() {
             ? find.byWidgetPredicate(
                 (w) => w is CustomPaint && w.painter is IronSprite,
               )
-            : find.image(AssetImage(AppAssets.board(asset)));
+            : find.image(AssetImage(AppAssets.board(face)));
         expect(drawing, findsOneWidget, reason: tile.name);
         final beam = iron
             ? tester.widget<CustomPaint>(drawing).painter as IronSprite
@@ -234,7 +286,7 @@ void main() {
           visible ? isNotNull : isNull,
           reason: tile.name,
         );
-        if (tile.grain) expect(find.byType(ColorFiltered), findsOneWidget);
+        if (tile.grain) expect(find.byType(ColorFiltered), findsNothing);
         final bounds = tester.getRect(drawing).shift(-tester.getTopLeft(glyph));
         if (visible) {
           frames[tile] = bounds;
@@ -247,11 +299,12 @@ void main() {
                   ),
                 )
                 .firstWhere((w) => w.foregroundPainter != null && w != paint);
-            final light = await tester.runAsync(
-              () => _glowLight(overlay.foregroundPainter!),
-            );
-            expect(light, greaterThan(glow), reason: tile.name);
-            glow = light!;
+            final next = (await tester.runAsync(
+              () => _measureGlow(overlay.foregroundPainter!),
+            ))!;
+            expect(next.light, greaterThan(glow.light), reason: tile.name);
+            expect(next.area, greaterThan(glow.area * 1.5), reason: tile.name);
+            glow = next;
           }
           await tester.runAsync(
             () => _checkSign(face, bounds, paint.foregroundPainter!, beam),
@@ -479,15 +532,13 @@ Future<void> _checkSign(
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder)
     ..scale(2)
-    ..translate(4, 4);
+    ..translate(8, 8);
   painter.paint(canvas, const Size.square(48));
-  canvas.translate(56 + face.left, face.top);
+  canvas.translate(64 + face.left, face.top);
   if (beam != null) {
     beam.paint(canvas, face.size);
   } else {
-    final asset = await rootBundle.load(
-      AppAssets.board(tile == ElementTile.salt ? ElementTile.sulfur : tile),
-    );
+    final asset = await rootBundle.load(AppAssets.board(tile));
     final codec = await ui.instantiateImageCodec(Uint8List.sublistView(asset));
     final image = (await codec.getNextFrame()).image;
     canvas.drawImageRect(
@@ -500,15 +551,15 @@ Future<void> _checkSign(
     codec.dispose();
   }
   final picture = recorder.endRecording();
-  final raster = await picture.toImage(224, 112);
+  final raster = await picture.toImage(256, 128);
   final data = (await raster.toByteData())!;
   raster.dispose();
   picture.dispose();
-  int alpha(int x, int y) => data.getUint8((224 * y + x) * 4 + 3);
+  int alpha(int x, int y) => data.getUint8((256 * y + x) * 4 + 3);
   Rect? silhouette;
-  for (var y = 0; y < 112; y++) {
-    for (var x = 0; x < 112; x++) {
-      if (alpha(112 + x, y) < 16) continue;
+  for (var y = 0; y < 128; y++) {
+    for (var x = 0; x < 128; x++) {
+      if (alpha(128 + x, y) < 16) continue;
       final pixel = Rect.fromLTWH(x.toDouble(), y.toDouble(), 1, 1);
       silhouette = silhouette?.expandToInclude(pixel) ?? pixel;
     }
@@ -537,22 +588,24 @@ Future<void> _checkSign(
     if (tile == ElementTile.semi || tile == ElementTile.crystal) {
       expect(silhouette.width, closeTo(58.06, 1.5), reason: tile.name);
     }
-    expect(silhouette.center.dy, closeTo(60.8, 1), reason: tile.name);
-    expect(silhouette.left, greaterThanOrEqualTo(8), reason: tile.name);
-    expect(silhouette.right, lessThanOrEqualTo(104), reason: tile.name);
+
+    expect(silhouette.left, greaterThanOrEqualTo(16), reason: tile.name);
+    expect(silhouette.right, lessThanOrEqualTo(112), reason: tile.name);
   }
+  expect(silhouette.center.dx, closeTo(64, 1), reason: tile.name);
+  expect(silhouette.center.dy, closeTo(64, 1), reason: tile.name);
   Rect? ink;
-  for (var y = 0; y < 112; y++) {
-    for (var x = 0; x < 112; x++) {
+  for (var y = 0; y < 128; y++) {
+    for (var x = 0; x < 128; x++) {
       if (alpha(x, y) < 16) continue;
       final pixel = Rect.fromLTWH(x.toDouble(), y.toDouble(), 1, 1);
       ink = ink?.expandToInclude(pixel) ?? pixel;
       for (var dy = -4; dy <= 4; dy++) {
         for (var dx = -4; dx <= 4; dx++) {
-          if (x + dx < 0 || x + dx >= 112 || y + dy < 0 || y + dy >= 112) {
+          if (x + dx < 0 || x + dx >= 128 || y + dy < 0 || y + dy >= 128) {
             continue;
           }
-          if (alpha(112 + x + dx, y + dy) >= 16) {
+          if (alpha(128 + x + dx, y + dy) >= 16) {
             fail('${tile.name} touches its sign');
           }
         }
@@ -560,13 +613,13 @@ Future<void> _checkSign(
     }
   }
   expect(ink, isNotNull, reason: tile.name);
-  expect(ink!.center.dx, closeTo(94.4, 1), reason: tile.name);
-  expect(ink.center.dy, closeTo(17.6, 1), reason: tile.name);
+  expect(ink!.center.dx, closeTo(111.04, 1), reason: tile.name);
+  expect(ink.center.dy, closeTo(16.96, 1), reason: tile.name);
   expect(ink.width, closeTo(23, 1.5), reason: tile.name);
   expect(ink.height, closeTo(23, 1.5), reason: tile.name);
 }
 
-Future<int> _glowLight(CustomPainter painter) async {
+Future<({int light, int area})> _measureGlow(CustomPainter painter) async {
   final recorder = ui.PictureRecorder();
   painter.paint(Canvas(recorder), const Size.square(48));
   final picture = recorder.endRecording();
@@ -575,10 +628,16 @@ Future<int> _glowLight(CustomPainter painter) async {
   image.dispose();
   picture.dispose();
   var light = 0;
+  var area = 0;
+  var peakAlpha = 0;
   for (var i = 0; i < data.lengthInBytes; i += 4) {
     light += data.getUint8(i) + data.getUint8(i + 1) + data.getUint8(i + 2);
+    final alpha = data.getUint8(i + 3);
+    if (alpha >= 16) area++;
+    if (alpha > peakAlpha) peakAlpha = alpha;
   }
-  return light;
+  expect(peakAlpha, lessThan(255 * .75));
+  return (light: light, area: area);
 }
 
 Future<void> _checkPowder(
