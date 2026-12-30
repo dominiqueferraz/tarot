@@ -95,11 +95,21 @@ void main() {
         }
         final miss = deal
             .options(includeShapes: false, followOptionalGuide: false)
-            .firstWhere(
-              (m) =>
-                  m.path.length == 2 &&
-                  m.resolutions.every((wave) => wave.seedFlights.isEmpty),
-            );
+            .firstWhere((m) {
+              if (m.path.length != 2 ||
+                  m.resolutions.any((wave) => wave.seedFlights.isNotEmpty)) {
+                return false;
+              }
+              final trial = ActiveDeal(
+                p,
+                null,
+                refillRandom: Random(index),
+              ).elements;
+              return trial.play(m.path) &&
+                  trial
+                      .options(followOptionalGuide: false)
+                      .any((next) => trial.flowers.contains(next.path.last));
+            });
         expect(deal.play(miss.path), isTrue);
         expect(deal.flowers, p.elements.flowers, reason: p.id);
         active.move(miss.path);

@@ -63,6 +63,11 @@ void main() {
   test('a refill cannot leave the Hermit as the only move', () {
     final data = jsonDecode(source);
     final row = data['puzzles'].singleWhere((r) => r['id'] == '230');
+    for (var v = PuzzleCatalog.boardVersion - 1; v >= 112; v--) {
+      if (savedDealOverrides['$v']?['230'] case final Map patch) {
+        row.addAll(patch);
+      }
+    }
     row['board'] = [
       '..WSW..',
       '.IIWIO.',
@@ -112,7 +117,7 @@ void main() {
   });
 
   test('recovery with plain Scrolls must not rely on a Pope repeat', () {
-    final puzzle = catalog.puzzles[134];
+    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[134], 112);
     for (final (seed, route) in [
       (
         4247712293,
@@ -530,7 +535,7 @@ void main() {
           isEmpty,
         );
       } else {
-        expect(d.remaining, 0);
+        expect(d.remaining, 0, reason: p.id);
         expect(stars, 0);
         final settled = List.of(d.board);
         expect(d.finishCascade(), isNull);
@@ -1206,6 +1211,7 @@ void main() {
         deal.scrolls.clear();
         deal.flowers.clear();
         deal.shutters.clear();
+        deal.bellMarks.clear();
         for (var i = 0; i < deal.board.length; i++) {
           if (!deal.masked.contains(i) &&
               !deal.occupied(i) &&
@@ -1252,6 +1258,7 @@ void main() {
             deal.board[cell] = ElementTile.cup;
           }
           deal.board[source] = ElementTile.cup2;
+          expect(deal.inspect(outline.path), isNotNull, reason: puzzle.id);
           final shape = deal.inspect(outline.path)!;
           expect(shape.resolutions.first.origin, isNull);
           final shot = shape.resolutions[1];
@@ -1820,6 +1827,7 @@ void main() {
         expect(d.play(d.lesson!), isTrue);
       }
       d.progress.clear();
+      d.bellMarks.clear();
       d.stains.clear();
       d.vines.clear();
       d.scrolls.clear();
@@ -1866,7 +1874,7 @@ void main() {
       expect(d.gains(d.inspect(path)!), greaterThanOrEqualTo(credit));
       expect(d.play(path.reversed.toList()), isTrue);
       expect(d.progress[ElementTile.salt] ?? 0, credit);
-      expect(d.board[path[1]], ElementTile.salt);
+      expect(d.board[path[1]], ElementTile.salt, reason: puzzle.id);
       expect(d.board[path[2]], ElementTile.semi, reason: puzzle.id);
     }
   });

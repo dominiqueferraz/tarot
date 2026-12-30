@@ -102,27 +102,27 @@ void main() {
     expect(six.firstImpact, isNot(contains(at('F4'))));
     expect(six.resolutions.map((wave) => wave.origin), contains(at('G2')));
   });
-  test('097 offers an immediate nursery cut or a different opening', () {
-    final opening = deal(97);
-    final vine = opening.size.parseCell('D2');
+  test('099 offers an immediate nursery cut or a different opening', () {
+    final opening = deal(99);
+    final vine = opening.size.parseCell('D7');
     expect(opening.vines, contains(vine));
     final cuts = <bool>{};
     for (final move in opening.options(traceDepth: 6)) {
-      final run = deal(97);
+      final run = deal(99);
       expect(run.play(move.path), isTrue);
       cuts.add(!run.vines.contains(vine));
     }
     expect(cuts, {true, false});
   });
 
-  test('100 lets the player open a scroll or lead the eaglet first', () {
-    final opening = deal(100);
+  test('089 lets the player open a scroll or lead the eaglet first', () {
+    final opening = deal(89);
     expect(opening.vines, isEmpty);
     final moves = opening.options(traceDepth: 6);
     expect(moves.any(opening.leadsCompanion), isTrue);
     expect(
       moves.any((move) {
-        final run = deal(100);
+        final run = deal(89);
         return run.play(move.path) && run.halfOpenScrolls.isNotEmpty;
       }),
       isTrue,

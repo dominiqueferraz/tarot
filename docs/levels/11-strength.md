@@ -1,35 +1,33 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 112
-
-On 250 check that [Flower seeds](../mechanics.md#flowers) leave the anchored bands in place.
-
-On 244 the Scroll at F3 sits on the upper Canal beside G3. On 252, the Bell at E4 takes three hits. Zinc starts at B6 and E5 in separate rows and columns, leaving the first discharge for play.
+## Playable deals · version 114
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
+On 254 the Lion shares the board with Zinc, Copper, Phosphorus, Shields and Shutters. Check the jump from each reachable position after any subset of removable obstacles has cleared.
+
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 241 | Normal | 8 × 8 | 36 | lion, 26 wand, 3 shield, 3 mercury, 4 sulfur, 11 sword | 0 |
-| 242 | Normal | 8 × 8 | 31 | 3 zinc, 9 coin, 4 shutter, 3 nugget, 3 mercury, 8 sword | 0 |
-| 243 | Hard | 8 × 8 | 20 | 3 copper ore, 9 zinc, 3 salt, 4 stone, 3 ink, 5 sword | 0 |
-| 244 | Normal | 8 × 8 | 36 | 3 sulfur, 8 canal, 4 scroll, 3 salt, 3 vine | 0 |
-| 245 | Normal | 8 × 8 | 36 | 3 phosphorus, 23 cup, 3 mirror, 3 cogwheel, 3 shield, 17 wand | 0 |
-| 246 | Normal | 8 × 7 | 29 | 3 tin, 3 silver, 10 coin, 3 iron, 44 gilding, 3 stone | 0 |
-| 247 | Normal | 8 × 8 | 36 | 6 bell, 23 cup, 3 ink, 3 silver | 0 |
-| 248 | Normal | 8 × 8 | 35 | lion, 3 zinc, 3 shutter, 3 nugget, 14 wand, 3 mercury | 0 |
-| 249 | Normal | 8 × 7 | 32 | 8 salt, 8 sulfur, 8 antimony, 3 elastic, 10 coin | 0 |
-| 250 | Normal | 8 × 8 | 29 | 3 lead, 3 flower, 10 cup, 5 elastic, 8 salt, 10 copper ore | 0 |
-| 251 | Hard | 8 × 8 | 24 | 3 salt, 3 sulfur, 8 canal, 3 shield, 3 coin, 3 cup | 0 |
-| 252 | Normal | 8 × 8 | 36 | 3 zinc, 14 coin, 3 cogwheel, 3 bell, 3 shield, 3 stone | 0 |
-| 253 | Normal | 8 × 8 | 36 | 9 wand, 9 coin, 3 iron, 3 mirror, 3 vine, 11 canal | 0 |
-| 254 | Normal | 8 × 7 | 36 | lion, 3 phosphorus, 3 shutter, 9 sword | 0 |
-| 255 | Normal | 7 × 7 | 35 | 9 salt, 11 sulfur, 3 iron, 12 cup | 0 |
-| 256 | Normal | 8 × 8 | 36 | 7 zinc, 11 antimony, 32 cup, 5 stone, 3 iron, 3 mercury | 0 |
-| 257 | Normal | 8 × 8 | 32 | 8 sulfur, 4 elastic, 32 coin, 3 vine, 14 wand | 0 |
-| 258 | Normal | 8 × 7 | 35 | lion, 4 antimony, 3 phosphorus, 3 cogwheel, 9 cup, 8 wand | 0 |
-| 259 | Normal | 8 × 8 | 36 | 3 lead, 19 wand, 3 stone, 3 ink, 12 cup | 0 |
-| 260 | Normal | 8 × 8 | 36 | 7 sulfur, 5 salt, 8 zinc, 3 elastic, 4 scroll, 10 wand | 0 |
+| 241 | Normal | 8 × 8 | 29 | lion, 3 flower, 7 antimony | 0 |
+| 242 | Normal | 8 × 8 | 31 | 3 zinc, 4 shutter, 3 nugget | 0 |
+| 243 | Hard | 8 × 8 | 24 | 3 copper ore, 4 zinc, 3 salt, 3 stone, 3 ink, 3 shutter | 0 |
+| 244 | Normal | 8 × 8 | 36 | 3 sulfur, 8 canal, 3 scroll, 3 salt, 3 vine, 3 silver, 3 zinc | 0 |
+| 245 | Normal | 8 × 8 | 36 | 3 phosphorus, 3 shield, 3 flower, 52 gilding, 3 tin | 0 |
+| 246 | Normal | 8 × 7 | 29 | 3 silver, 3 iron, 44 gilding, 3 copper ore, 3 mirror, 3 phosphorus, 3 zinc | 0 |
+| 247 | Normal | 8 × 8 | 32 | 6 bell, 3 ink, 8 silver, 4 phosphorus | 0 |
+| 248 | Normal | 8 × 8 | 36 | lion, 3 shutter, 3 nugget, 3 mercury, 3 scroll, 3 copper ore, 3 zinc | 0 |
+| 249 | Normal | 8 × 7 | 24 | 8 salt, 8 antimony, 3 elastic | 0 |
+| 250 | Normal | 8 × 8 | 29 | 3 lead, 3 flower, 5 elastic, 3 mirror, 3 vine, 3 silver | 0 |
+| 251 | Hard | 8 × 8 | 24 | 8 canal, 3 shield, 3 nugget, 3 iron, 51 gilding, 3 tin | 0 |
+| 252 | Normal | 8 × 8 | 25 | 4 zinc, 4 cogwheel, 3 bell, 4 antimony, 7 tin, 3 vine | 0 |
+| 253 | Normal | 8 × 8 | 30 | 3 mirror, 11 canal, 3 mercury, 3 scroll, 8 tin, 4 phosphorus | 0 |
+| 254 | Normal | 8 × 7 | 36 | lion, 3 phosphorus, 3 shutter, 3 shield, 3 zinc, 3 copper ore | 0 |
+| 255 | Normal | 7 × 7 | 35 | 9 salt, 11 sulfur, 3 iron | 0 |
+| 256 | Normal | 8 × 8 | 26 | 9 zinc, 11 antimony, 5 stone, 3 iron, 3 mercury | 0 |
+| 257 | Normal | 8 × 8 | 36 | 5 sulfur, 4 elastic, 3 bell, 3 cogwheel, 3 nugget, 3 ink, 3 zinc | 0 |
+| 258 | Normal | 8 × 7 | 36 | lion, 3 phosphorus, 3 cogwheel, 3 copper ore, 3 tin, 3 scroll | 0 |
+| 259 | Normal | 8 × 8 | 27 | 3 lead, 4 ink, 6 bell, 4 flower, 3 mirror, 3 silver | 0 |
+| 260 | Normal | 8 × 8 | 36 | 7 sulfur, 5 salt, 8 zinc, 3 elastic, 4 scroll | 0 |
 
 ## Lion routes
 
@@ -42,6 +40,13 @@ On 241, B4–F4 reaches the den directly. B4–E4 lands short. The Shield at B6 
 **249 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** The optional B2–B3–B4–B5–A5 band shows how to turn across different suits without firing D4. Two more pairs and all ten Coins remain.
 
 ## Earlier design and playtests
+
+### Opening notes before version 113
+
+On 250 check that [Flower seeds](../mechanics.md#flowers) leave the anchored bands in place.
+
+On 244 the Scroll at F3 sits on the upper Canal beside G3. On 252, the Bell at E4 takes three hits. Zinc starts at B6 and E5 in separate rows and columns, leaving the first discharge for play.
+
 
 The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 

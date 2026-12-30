@@ -2,6 +2,38 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Campaign goal counts · December 30 · version 114
+
+The owner requested local promotion of the goal changes on December 30 and deferred rebalancing until the other gameplay changes land. Keep the outstanding difficulty, usage and shape checks open with their existing thresholds. This revision advances main from catalog 112 to 114 through the goal review’s intermediate 113. The separate Elastic and compact-header catalogs must reconcile their save versions against this history when integrated.
+
+- [x] Applied the owner’s [introduction and ordinary deal mix](../product-requirements.md#practice-and-rotation) across all 260 deals. Compared each deal to version 113 and changed 132 goal maps. Kept 001–024 unchanged. The [per-deal audit](goal-review-114.csv) records counts, families, phase and a winning stroke. All 250 deals from 011 have a verified stroke advancing at least two counters. On 173, C5–C6–B6 on turn five of `outlet1` advances all seven over four waves.
+- [x] Checked all 54 introductions from 025, 182 ordinary deals, 48 companion boards and every obstacle practice window. Eight ordinary deals through 037 need one suit after reserving other boards’ practice. None later needs one. The planner tests redraw every existing count and simulate 100 future ordinary deals across new chapters, a new element and a new rank.
+- [x] Rechecked opening supply, target minimums, first-refill variation and guidance after restoring Sulfur on 092. Restored a Salt-free deal in the Magician and reduced Shutter returns to stay below the initial practice rate. Replayed the winning and losing paths through the live engine. Reran the blind-player prerequisites.
+- [x] Exercised preview and play in English, Portuguese and Spanish at 320 × 568 and 360 × 640 in Flutter. Checked seven numeric goals with two double-digit counters and six numeric goals plus a companion. Verified counter alignment, icon hit tests, edge tooltips and the reserve control. No tray layout change was needed.
+- [x] Flutter analysis passed. The campaign, tray, live teaching, motion, sound, route, save and player suites passed 994 tests. Verified the new combined strokes through the engine and route test. Both Python discovery patterns passed 67 tests combined.
+- [x] Ran `test/blind_difficulty.dart --choices` directly after the Flutter wrapper timed out at 15 minutes. The unchanged simulator completed 133,120 first attempts with 87,230 wins. The [audit](goal-review-114.csv) includes both cohorts and the independent move median where wins exist. Relative to 113, move limits rose from 9 to 15 on 097, 26 to 36 on 111 and 29 to 36 on 227 to support winning routes.
+- [ ] Difficulty remains outside the target bands on 161 confirmed deals, 101 low and 60 high. Prioritize 111. Neither 256-player group won on the first attempt, though two retries succeeded. Vines remained on 491 losses, Scrolls on 484 and Stone on 418. The previous five-goal board had 323 first-attempt wins. The seven-goal revision adds Scrolls and Stone. On 088 and 097 only six of 512 first attempts cleared each board. Check independent work again after rebalancing.
+- [ ] The simulated usage audit flagged taps at 103, rectangles at 122 and numbered cards at 213. Keep the use thresholds in place.
+- [ ] Normal refills produced new rectangles on 9.40% of eligible draws after a square, exceeding the 8% ceiling. The previous 113 result was 8.60%. No changes to the threshold, seed lists or refill rules.
+- [ ] Repeat the device checks after integration. The separate `codex/compact-game-header` worktree changes the catalog, planner, artwork and tray and also uses 114 for a different catalog. Reconcile the boards, history and version before promoting those changes. The `codex/preview-18` changes also overlap the puzzle definition and checklist. Neither worktree is part of this run.
+
+## Goal combinations · December 30 · version 113
+
+- [x] Compared all 260 deals against version 112 on `160dfaa`. Preserved onboarding, scheduled debuts and the companion track. Changed 227 goal maps. The [per-deal review](goal-review-113.csv) records the pool, pip fallback and a scored example for each level. The [goal rule](../mechanics.md#campaign-goals) and [compatibility rule](../mechanics.md#companion-goals) reflect the owner’s December 30 corrections.
+- [x] Checked all three contaminants with Gilding and Flowers alongside Vines and Gilding. Verified live openings, refill supply, guide paths, minimum targets, replay outcomes, Bell and Lion interactions, takeover in both motion modes, save compatibility and localized teaching and goal tooltips. The blind player now prefers another endpoint after a rejected gesture. This changes calibration decisions only.
+- [x] Tested 48 average-player histories using seeds 920000–920023 and 930000–930023, with practice and pace carried forward. Every deal had a win. This sample does not establish the difficulty bands.
+- [x] Ran the default difficulty audit across all 260 deals. Every deal had wins. The full run completed after the blind player change and stopped at the availability assertion. Both cohorts confirmed 82 deals below their bands and 49 above. The [per-deal results](goal-review-113.csv) include attempts, target bands and median independent work. A separate check of the sampled usage against the same bounds also flags taps at 106 and rectangles at 141.
+- [x] Verified a multi-counter stroke on 248 of the 250 deals after onboarding. On 119 and 174 the winning examples advance Mercury and Iron separately. On 251 the tap at E4 on turn 11 advances all six counters over two waves. On 252 D1–E1–F1 on turn five advances five counters across seven waves.
+- [x] Reviewed each side of each flagged rotation limit against the previous boards with both sets of rules. See [candidate changes](README.md#mechanic-rotation). No new boundary has been applied.
+- [x] The December 30 owner decision retired the historical bounds in favour of goal variety. Keep the [30 differences](rotation-review-113.csv) as historical evidence. No gameplay or catalog change accompanies this correction.
+- [ ] The Normal shape check measured 8.60% new rectangles after a square on draws without a shape roll, above the 8% ceiling.
+- [ ] Rebalance the confirmed misses and recheck independent work, recovery and use rates. Check named route characteristics separately from wins and losses. Repeat device checks for controls, optional actions, motion, feedback, haptics and layout. Reconcile concurrent work on the header and preview before any promotion.
+
+## Goal combinations · December 30 · version 112
+
+- [x] [Review all 260 goal sets](goal-review-112.md) on `160dfaa`. Compare live and experimental openings, check trial quotas and guide paths, and isolate the Silver placement on 247. No playable changes.
+- [ ] Before adopting revisions, validate full routes, later waves, adaptive supply, independent work, calibration, localized objectives, controls, feedback and saves on the combined catalog.
+
 ## Square element illustrations · December 30 · version 112
 
 - [x] Reconciled the artwork with `774d48a`, retaining Scroll bounds, Flower behavior and board version 112. Regenerated localizations. Analysis passed and 101 tests passed across 12 suites, including goal sizing and English, Portuguese and Spanish tooltips.

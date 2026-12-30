@@ -2,7 +2,9 @@ import argparse
 import csv
 import json
 import re
+from collections import Counter
 from functools import lru_cache
+from itertools import combinations
 import random
 from pathlib import Path
 
@@ -25,16 +27,93 @@ def registry():
     return rules
 
 
-AUTOMATIC_SPREADERS = {"ink", "vine"}
-PLAYER_DRIVEN_SPREADERS = {"gilding"}
-SPREADERS = AUTOMATIC_SPREADERS | PLAYER_DRIVEN_SPREADERS
-CONTAMINATORS = {"mercury", "flower"}
-GROWTH = AUTOMATIC_SPREADERS | CONTAMINATORS
+CONTAMINANTS = {"ink", "vine", "mercury"}
+SPREADERS = {"gilding"}
+COMPANION_EXCLUSIONS = {"ink", "vine", "gilding"}
+FULL_SIZE = CONTAMINANTS | {"flower"}
 VARIANTS = {"fixed_variant", "card_variant"}
 
 
+def goal_mix(row, rules):
+    return frozenset(name for name in row if rules[name]["kind"] in {"element", "obstacle"})
+
+
+GOAL_WEIGHTS = {4: 4, 5: 7, 6: 6, 7: 3}
+
+
+def goal_count(row, rules):
+    return len(goal_mix(row, rules)) + int("companion" in row)
+
+
+def chapter_opener(level):
+    return level in (25, 51, 76) or level >= 101 and level % 20 == 1
+
+
+def introduction(level, rules, ranks):
+    return (chapter_opener(level) or level in ranks.values()
+            or any(int(rule["debut"]) == level for rule in rules.values()))
+
+
+def next_goal_count(rows, level, rules, ranks):
+    if introduction(level, rules, ranks):
+        return 3
+    counts = Counter(max(4, goal_count(row, rules)) for i, row in rows.items()
+                     if 25 <= i < level and not introduction(i, rules, ranks))
+    total = sum(counts.values()) + 1
+    return max(GOAL_WEIGHTS, key=lambda n: total * GOAL_WEIGHTS[n] - 20 * counts[n])
+
+
+def candidates(history, level, row, size, rules, required=(), excluded=(), slots=None):
+    families = {name for name, rule in rules.items()
+                if rule["kind"] in {"element", "obstacle"}}
+    fixed = set(row) - families
+    if slots is None:
+        slots = len(set(row) & families)
+    unavailable = set(excluded)
+    if size != (8, 8):
+        unavailable.update(FULL_SIZE & rules.keys())
+    must, unlocked, banned = availability(
+        history, level, fixed.union(required), unavailable, rules)
+    forced = must & families
+    if any(rules[name]["requires"] and rules[name]["requires"] not in fixed
+           for name in forced):
+        return
+    if len(forced) > slots:
+        return
+    pool = sorted(name for name in families & unlocked - banned - forced
+                  if not rules[name]["requires"] or rules[name]["requires"] in fixed)
+    for extra in combinations(pool, slots - len(forced)):
+        group = forced.union(extra)
+        kinds = {rules[name]["kind"] for name in group}
+        if level >= 11 and "element" not in kinds:
+            continue
+        if level >= 13 and "obstacle" not in kinds:
+            continue
+        if not conflicts(group):
+            yield frozenset(group)
+
+
+def reserved_practice(rows, level, rules):
+    reserved = set()
+    for name, rule in rules.items():
+        start = int(rule["debut"])
+        if rule["kind"] == "obstacle" and start <= level < start + 25:
+            other = sum(name in rows.get(i, ()) for i in range(start, start + 25) if i != level)
+            if other >= practice_limit(name, rules):
+                reserved.add(name)
+    return reserved
+
+
+def pip_fallback(rows, level, rules):
+    row = rows[level]
+    history = {i: v for i, v in rows.items() if i < level}
+    groups = candidates(history, level, row, board_sizes()[level], rules,
+                        excluded=reserved_practice(rows, level, rules), slots=len(goal_mix(row, rules)) + 1)
+    return not any(groups)
+
+
 def conflicts(selected):
-    return len(GROWTH & selected) > 1 or len(SPREADERS & selected) > 1
+    return any(len(group & selected) > 1 for group in (CONTAMINANTS, SPREADERS))
 
 
 def validate_rates(rules):
@@ -108,7 +187,7 @@ def feasible_mix(options, slots, need_element, need_obstacle):
         name, kind, rate, fixed, prerequisite = options[index]
         without, a = (0, (0,) * (len(options) - index - 1)) if fixed else totals(
             index + 1, left, element, obstacle, growth, numbered)
-        combined = growth | {name} if name in GROWTH or name in SPREADERS else growth
+        combined = growth | {name} if name in CONTAMINANTS or name in SPREADERS else growth
         if conflicts(combined) or prerequisite and not numbered:
             return without, (0, *a)
         with_it, b = totals(index + 1, left - 1, element and kind != "element",
@@ -131,7 +210,7 @@ def campaign_shares(rows, level, rules, sizes, ranks, factors=None):
     fixed = {rules[n]["requires"] for n in row if n in rules and rules[n].get("requires")}
     if any(level - debut in (0, 1) for debut in ranks.values()):
         fixed.add("numbered")
-    excluded = GROWTH & rules.keys() if level in sizes and sizes[level] != (8, 8) else set()
+    excluded = FULL_SIZE & rules.keys() if level in sizes and sizes[level] != (8, 8) else set()
     required, unlocked, unavailable = availability(rows, level, fixed, excluded, rules)
     available = unlocked - unavailable
     options = tuple((n, core[n]["kind"], rate_at(core[n], level), n in required, core[n]["requires"])
@@ -175,7 +254,7 @@ def distribution(rows, rules, sizes, ranks, window=None):
                 included.update(practice[name])
     factors = {i: {} for i in included}
     pools = {i: campaign_shares(rows, i, rules, sizes, ranks) for i in included}
-    for _ in range(40):
+    for _ in range(160):
         changed = False
         for name, levels in practice.items():
             if not levels:
@@ -210,7 +289,7 @@ def priority(rows, name, level, rule):
         debt = max(0, debt + rate_at(rule, i) - int(name in rows.get(i, ())))
     limit = min(1, float(rule["boards20"]) * 0.75)
     due = debt + rate
-    lead = max((len(pool) - 1 for pool in (GROWTH, SPREADERS) if name in pool), default=1)
+    lead = len(CONTAMINANTS) - 1 if name in CONTAMINANTS else 1
     if due + lead * rate > min(2, rate * 15) + 1e-8:
         return 10 + due / min(2, rate * 15)
     return min(1.5, due) / limit
@@ -237,6 +316,7 @@ def paced_draw(rows, level, rules, required, eligible, variants, slots, rng, mix
             elif all(m not in row for _, row, _ in history[-4:]):
                 score += 0.25
         scores[m] = score + rng.random() * 0.1
+    recent_sets = [goal_mix(row, rules) for _, row, _ in history] if mix else []
     options = []
     for numbered in (False, True):
         if "numbered" in required and not numbered:
@@ -244,6 +324,7 @@ def paced_draw(rows, level, rules, required, eligible, variants, slots, rng, mix
         if numbered and "numbered" not in required and "numbered" not in eligible:
             continue
         selected = ["numbered"] if numbered and "numbered" not in required else []
+        target = slots + int(mix and level >= 25 and bool(selected))
         pool = [m for m in eligible if m != "numbered" and
                 (not rules[m]["requires"] or rules[m]["requires"] in required.union(selected))]
         pool.sort(key=scores.get, reverse=True)
@@ -259,14 +340,32 @@ def paced_draw(rows, level, rules, required, eligible, variants, slots, rng, mix
                        for k in ("element", "obstacle")):
                 continue
         for m in pool:
-            if len(selected) >= slots:
+            if len(selected) >= target:
                 break
             if m in selected or conflicts(required.union(selected, {m})):
                 continue
             selected.append(m)
-        if len(selected) != slots or conflicts(required.union(selected)):
+        if len(selected) != target or conflicts(required.union(selected)):
             continue
         core = required.union(selected)
+        if recent_sets and goal_mix(core, rules) in recent_sets:
+            alternatives = []
+            for old in selected:
+                if old == "numbered" or scores[old] >= 10:
+                    continue
+                for new in pool:
+                    if new in core:
+                        continue
+                    trial = (core - {old}) | {new}
+                    kinds = {rules[m]["kind"] for m in trial}
+                    if conflicts(trial) or not {"element", "obstacle"} <= kinds:
+                        continue
+                    if goal_mix(trial, rules) not in recent_sets:
+                        alternatives.append((scores[new] - scores[old], old, new))
+            if alternatives:
+                _, old, new = max(alternatives)
+                selected[selected.index(old)] = new
+                core = required.union(selected)
         extras = [m for m in sorted(variants) if scores[m] >= 0.5 and
                   (not rules[m]["requires"] or rules[m]["requires"] in core)]
         if extras:
@@ -282,9 +381,31 @@ def rotation(rows, level, size, fixed, unavailable, rng, rules=None):
     mix = rules is None and level >= 13
     if rules is None:
         rules = registry()
-        if any(level - debut in (0, 1) for debut in rank_schedule().values()):
+        ranks = rank_schedule()
+        if chapter_opener(level) or "companion" in rows.get(level, ()):
+            fixed = [*fixed, "companion"]
+        if any(level - debut in (0, 1) for debut in ranks.values()):
             fixed = [*fixed, "numbered"]
     required, unlocked, unavailable = availability(rows, level, fixed, unavailable, rules)
+    if mix and level >= 25:
+        if level in rows:
+            unavailable = unavailable | reserved_practice(rows, level, rules)
+        debut = introduction(level, rules, ranks)
+        planned = goal_count(rows[level], rules) if level in rows else None
+        if size is None:
+            if debut or planned is None:
+                size = next_goal_count(rows, level, rules, ranks)
+            else:
+                size = max(4, planned)
+        if debut:
+            if size != 3:
+                raise ValueError("An introduction needs three goals")
+        elif size not in GOAL_WEIGHTS:
+            raise ValueError("An ordinary deal needs four to seven goals")
+        elif planned is not None and planned < 4 and size == 4:
+            if not pip_fallback(rows, level, rules):
+                raise ValueError("Unused family combination before a suit goal")
+            size = planned
     return draw_available(rows, level, size, required, unlocked, unavailable, rng, rules, mix)
 
 
@@ -325,7 +446,7 @@ def availability(rows, level, fixed, unavailable, rules):
         rules[m]["requires"] for m in required if m in rules and rules[m]["requires"]
     })
     if "companion" in required:
-        unavailable = unavailable | (SPREADERS & rules.keys())
+        unavailable = unavailable | (COMPANION_EXCLUSIONS & rules.keys())
     invalid = (required - unlocked) | (required & unavailable) | (unavailable - debuts.keys())
     if invalid:
         raise ValueError(f"Unavailable required mechanics: {sorted(invalid)}")
@@ -334,13 +455,16 @@ def availability(rows, level, fixed, unavailable, rules):
 
 def draw_available(rows, level, size, required, unlocked, unavailable, rng, rules, mix):
     variants = {m for m in unlocked if rules[m]["kind"] in VARIANTS}
-    core_required = required - variants
+    outside = variants | {m for m in unlocked if rules[m]["kind"] == "arcana"}
+    if mix and level >= 25:
+        outside.add("numbered")
+    core_required = required - outside
     eligible = sorted(
         m for m in unlocked - required - unavailable - variants
         if rules[m]["requires"] not in unavailable
     )
     if size is None:
-        target = len(set(rows[level]) - variants) if level in rows else 5
+        target = len(set(rows[level]) - outside) if level in rows else 5
         size = min(len(eligible) + len(core_required), max(len(core_required), target))
     if not 0 <= size - len(core_required) <= len(eligible):
         raise ValueError("Slot count conflicts with required or available mechanics")
@@ -351,9 +475,9 @@ def draw_available(rows, level, size, required, unlocked, unavailable, rng, rule
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Draw a fixed campaign board's open slots.")
+    parser = argparse.ArgumentParser(description="Plan a campaign deal with the scheduled goal count.")
     parser.add_argument("level", type=int)
-    parser.add_argument("--count", type=int)
+    parser.add_argument("--count", type=int, help="Goal count including any companion from 025")
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--fixed", nargs="*", default=[])
     parser.add_argument("--exclude", nargs="*", default=[])
@@ -367,6 +491,12 @@ def main():
     except ValueError as error:
         parser.error(str(error))
     rules = registry()
+    if args.level >= 25:
+        count = goal_count(required + chosen, rules)
+        fallback = 0 if introduction(args.level, rules, rank_schedule()) else max(0, 4 - count)
+        print("Goals", count + fallback)
+        if fallback:
+            print("Suit goals", fallback)
     for label, names in (("Required", required), ("Drawn", chosen)):
         print(label, *(m for m in names if rules[m]["kind"] not in VARIANTS))
         print(label, "variants", *(m for m in names if rules[m]["kind"] in VARIANTS))

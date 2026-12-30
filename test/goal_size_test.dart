@@ -153,7 +153,7 @@ void main() {
                 animal.name: const Key('companion-goal'),
             };
             if (seen.containsAll(icons.keys) &&
-                (width == null || icons.length != 6)) {
+                (width == null || icons.length < 6)) {
               continue;
             }
             seen.addAll(icons.keys);

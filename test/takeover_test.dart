@@ -34,15 +34,15 @@ void main() {
   for (final (level, seed, remaining, route) in [
     (
       200,
-      4,
-      5,
-      'A5 A4 B4;E2 E3 D3;H4 H3;B5 C5 C6;E7 E6;C6;F5 F6;F7 E7;B6;D1 D2;D3 C3;E8 E7 D7;C4 C3 B3;C5 C4;B4 C4;E7 E6;B5 C5;F8 F7;D7 E7 F7;B3 A3;A4 B4;B5;B5 A5',
+      0,
+      11,
+      'B5 A5;C4 C5 C6;D1 D2;D2 D1;D2 D1;C2 C1;C8 C7;C2 C3;D2 D1;C8;C6 C7 C8;E6 D6;D6 E6;E7 E6;C1 C2;C7;A4 B4;D7 D6;E7 D7 C7;A3 B3;C7;D8;D8 D7;D7 C7;C7 D7',
     ),
     (
       112,
       0,
-      9,
-      'F4 G4;E5 E4;D6 D7;F4 G4;H1 G1;G7 H7 H6;G7 H7 H8;E5 D5;C1 C2;H8;C8 D8;H7 H8;H2 H1;H5;H4 H5;H2 H1;H1 H2 G2;G1 G2;G1 H1;H1 G1;H1 G1;H1 G1;G1 H1;H2 H1;H1 H2;H1 H2;H2 H1',
+      3,
+      'F4 F3;G1 H1;D7 D8;D4 D5;H3 H2;D2 D1;C2 D2;D5 E5;D5 C5;H2 H1;G1 H1;C7 D7;B8 A8;C2 B2;C8 B8 A8;B3 C3;C1 D1;C4 C3;D2 D1;D8 C8 B8;B8;B4 A4 A3;A4;B4 C4;A4 A3;A4 A3;A3 A4;B3 A3 A4;D7;D6 D7;B4 B3;A3 A4;A3 A4',
     ),
   ]) {
     test('growth takes over $level on the last playable action', () {

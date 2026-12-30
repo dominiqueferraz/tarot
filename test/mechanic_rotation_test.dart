@@ -83,7 +83,9 @@ void main() {
       if (r[2] == 'arcana') r.first,
   };
   final rotation = [for (final mix in mixes) mix.difference(arcana)];
-  final core = [for (final mix in mixes) mix.difference(variants)];
+  final core = [
+    for (final mix in rotation) mix.difference({...variants, 'numbered'}),
+  ];
   test('chapter tables describe every playable deal in order', () {
     final chapters =
         Directory('docs/levels')
@@ -142,37 +144,50 @@ void main() {
     }
   });
 
-  test('a second spreader is rejected before play', () {
+  test('a second contaminant is rejected before play', () {
     final catalog = jsonDecode(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     final board = (catalog['puzzles'] as List).firstWhere(
       (row) => row['ink'] != null,
     );
-    board['gilding'] = true;
+    final rows = board['board'] as List;
+    final i = rows.indexWhere((row) => row.contains(RegExp('[CWOS]')));
+    rows[i] = rows[i].replaceFirst(RegExp('[CWOS]'), 'm');
     expect(
       () => PuzzleCatalog.parse(jsonEncode(catalog)),
       throwsA(
         isA<FormatException>().having(
           (error) => error.message,
           'message',
-          contains('Only one spreader'),
+          contains('Only one contaminant'),
         ),
       ),
     );
   });
 
-  test('every board offers at most one spreader', () {
+  test(
+    'Gilding pairs with every contaminant and Flowers remain independent',
+    () {
+      final pairs = mixes.where((mix) => mix.contains('gilding'));
+      for (final contaminant in ['ink', 'vine', 'mercury']) {
+        expect(pairs.any((mix) => mix.contains(contaminant)), isTrue);
+      }
+      expect(pairs.any((mix) => mix.containsAll({'flower', 'vine'})), isTrue);
+    },
+  );
+
+  test('every board offers at most one contaminant', () {
     for (final (i, puzzle) in puzzles.indexed) {
       expect(
-        mixes[i].intersection({'vine', 'ink', 'gilding'}).length,
+        mixes[i].intersection({'vine', 'ink', 'mercury'}).length,
         lessThanOrEqualTo(1),
         reason: puzzle.id,
       );
     }
   });
 
-  test('companion boards exclude automatic and player-driven spreaders', () {
+  test('companion boards exclude Ink, Vines and Gilding', () {
     for (final (i, puzzle) in puzzles.indexed) {
       if (puzzle.elements.hasCompanion) {
         expect(
@@ -184,34 +199,30 @@ void main() {
     }
   });
 
-  test(
-    'automatic spreaders and contaminators share one full-size growth slot',
-    () {
-      for (final (i, puzzle) in puzzles.indexed) {
-        final spread = mixes[i].intersection({
-          'vine',
-          'ink',
-          'mercury',
-          'flower',
-        });
-        if (spread.isEmpty) continue;
-        expect(spread, hasLength(1), reason: puzzle.id);
-        expect(
-          (puzzle.size.columns, puzzle.size.rows),
-          (8, 8),
-          reason: puzzle.id,
-        );
-      }
-    },
-  );
+  test('contaminants and Flowers need full-sized boards', () {
+    for (final (i, puzzle) in puzzles.indexed) {
+      final spread = mixes[i].intersection({
+        'vine',
+        'ink',
+        'mercury',
+        'flower',
+      });
+      if (spread.isEmpty) continue;
+      expect(
+        (puzzle.size.columns, puzzle.size.rows),
+        (8, 8),
+        reason: puzzle.id,
+      );
+    }
+  });
 
-  test('the tray varies its objective count and never exceeds six', () {
+  test('the tray varies its objective count and never exceeds seven', () {
     final counts = {
       for (final p in puzzles)
         p.elements.goals.length + (p.elements.hasCompanion ? 1 : 0),
     };
-    expect(counts, containsAll([4, 5, 6]));
-    expect(counts.every((count) => count <= 6), isTrue);
+    expect(counts, containsAll([4, 5, 6, 7]));
+    expect(counts.every((count) => count <= 7), isTrue);
   });
 
   test('every obstacle has varied authored goals across its levels', () {
@@ -229,7 +240,11 @@ void main() {
         .toSet();
     for (final (i, p) in puzzles.indexed) {
       if (i >= 10) {
-        expect(core[i].length, inInclusiveRange(2, 6), reason: p.id);
+        expect(
+          core[i].length,
+          inInclusiveRange(i < 12 ? 1 : 2, 7),
+          reason: p.id,
+        );
       }
       final level = p.elements;
       expect(
@@ -469,29 +484,30 @@ void main() {
   });
 
   test(
-    'campaign distribution is measured independently for boards and goals',
+    'introductions have three goals and ordinary deals vary from four to seven',
     () {
-      void distribution(Iterable<int> counts) {
-        final n = counts.length;
-        for (final (i, fraction) in [.05, .10, .25, .40, .20].indexed) {
-          final actual = counts.where((value) => value == i + 2).length;
-          expect(
-            actual,
-            closeTo(n * fraction, 1),
-            reason: '${i + 2} on $n deals',
-          );
+      final introductions = {
+        for (final row in [...registry, ...ranks]) int.parse(row[1]),
+        for (final entry in chapters.values) entry.first + 1,
+      };
+      final ordinary = <int>[];
+      for (final (i, puzzle) in puzzles.indexed.skip(24)) {
+        final level = puzzle.elements;
+        final count = level.goals.length + (level.hasCompanion ? 1 : 0);
+        if (introductions.contains(i + 1)) {
+          expect(count, 3, reason: puzzle.id);
+        } else {
+          expect(count, inInclusiveRange(4, 7), reason: puzzle.id);
+          ordinary.add(count);
         }
       }
-
-      distribution(core.skip(37).map((m) => m.length));
-      distribution(
-        puzzles
-            .skip(75)
-            .map(
-              (p) =>
-                  p.elements.goals.length + (p.elements.hasCompanion ? 1 : 0),
-            ),
-      );
+      for (final (i, fraction) in [.20, .35, .30, .15].indexed) {
+        expect(
+          ordinary.where((value) => value == i + 4).length,
+          closeTo(ordinary.length * fraction, 1),
+          reason: '${i + 4} on ${ordinary.length} deals',
+        );
+      }
     },
   );
 
@@ -593,7 +609,7 @@ void main() {
     expect(puzzles.indexWhere((p) => p.allowsDiamonds) + 1, 16);
     for (int start = 101; start <= 241; start += 20) {
       expect(core[start - 1], contains('companion'));
-      expect(core[start + 13].intersection(arcana), isNotEmpty);
+      expect(mixes[start + 13].intersection(arcana), isNotEmpty);
     }
   });
 
@@ -797,7 +813,7 @@ void main() {
     }
     File('build/mechanic-rotation.csv').writeAsStringSync('$report\n');
     final mature = core.skip(30);
-    final typical = mature.where((m) => m.length >= 4 && m.length <= 6);
+    final typical = mature.where((m) => m.length >= 4 && m.length <= 7);
     expect(typical.length / mature.length, greaterThanOrEqualTo(.75));
     final varied = [
       for (var i = 31; i < mixes.length; i++)

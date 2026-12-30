@@ -1,39 +1,44 @@
 # VI · The Lovers · 141–160
 
-## Playable deals · version 112
-
-On 144, trace the exposed Mercury at C5–D5–E5. On 155, draw the Five at B2 to the heart at E4. The Silver at D3 is exposed for the reflection.
+## Playable deals · version 114
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-On 154, keep the beads at C4, C5 and D5 exposed while the serpents move. B3 and C6 begin over Sulfur.
+On 157 Silver and Tin share the board with Bell, Iron, Gilding and Vines. The Lovers remain optional.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 141 | Hard | 7 × 7 | 24 | serpents, 3 salt, 3 sulfur, 3 scroll, 3 cup | 0 |
-| 142 | Normal | 8 × 6 | 36 | 6 salt, 6 sulfur, 6 silver, 3 shutter, 7 cup | 1 |
-| 143 | Normal | 8 × 8 | 36 | 3 sulfur, 13 wand, 4 vine, 16 cup | 0 |
-| 144 | Normal | 8 × 8 | 32 | 3 salt, 21 sword, 3 mercury, 12 canal | 0 |
-| 145 | Normal | 8 × 8 | 24 | 28 sword, 28 wand, 56 gilding, 3 mercury | 0 |
-| 146 | Normal | 8 × 8 | 36 | 4 scroll, 25 wand, 6 salt | 0 |
-| 147 | Normal | 8 × 8 | 36 | 26 cup, 21 coin, 3 iron, 5 stone, 3 vine | 0 |
-| 148 | Hard | 8 × 8 | 24 | serpents, 3 copper ore, 11 cup, 18 wand, 3 shutter | 0 |
-| 149 | Normal | 8 × 8 | 30 | 10 sulfur, 31 sword, 3 iron, 3 stone | 0 |
-| 150 | Normal | 7 × 7 | 36 | 3 coin, 3 scroll, 3 salt, 7 sword | 0 |
-| 151 | Normal | 7 × 7 | 26 | 3 copper ore, 26 wand, 6 bell, 16 coin, 5 canal | 0 |
-| 152 | Normal | 8 × 8 | 36 | 4 salt, 5 sulfur, 4 silver, 3 ink, 4 wand | 0 |
-| 153 | Normal | 8 × 8 | 34 | 27 cup, 14 wand, 3 ink, 3 tin | 0 |
-| 154 | Normal | 8 × 8 | 36 | serpents, 3 sulfur, 3 mercury, 3 scroll | 0 |
-| 155 | Normal | 8 × 7 | 36 | 3 salt, 3 sulfur, 4 silver, 3 scroll, 3 sword | 0 |
-| 156 | Normal | 8 × 8 | 33 | 35 cup, 5 stone, 3 mercury | 0 |
-| 157 | Hard | 8 × 8 | 16 | 6 silver, 49 wand, 5 tin, 59 gilding | 0 |
-| 158 | Normal | 7 × 7 | 35 | serpents, 4 salt, 3 shutter, 11 wand, 5 copper ore | 0 |
-| 159 | Normal | 8 × 8 | 36 | 3 sulfur, 15 wand, 3 bell, 3 stone, 3 iron, 3 vine | 0 |
-| 160 | Normal | 8 × 8 | 30 | 31 wand, 4 stone, 3 mercury, 7 canal, 3 iron, 15 sword | 0 |
+| 141 | Hard | 7 × 7 | 24 | serpents, 3 sulfur, 3 scroll | 0 |
+| 142 | Normal | 8 × 6 | 36 | 6 sulfur, 6 silver, 3 shutter | 1 |
+| 143 | Normal | 8 × 8 | 36 | 4 vine, 3 silver, 3 sulfur, 3 tin | 0 |
+| 144 | Normal | 8 × 8 | 36 | 3 mercury, 12 canal, 3 copper ore, 3 silver, 3 scroll, 3 sulfur | 0 |
+| 145 | Normal | 8 × 8 | 24 | 56 gilding, 3 salt, 3 silver, 4 vine, 3 tin, 3 scroll | 0 |
+| 146 | Normal | 8 × 8 | 36 | 3 scroll, 4 salt, 3 silver, 3 vine | 0 |
+| 147 | Normal | 8 × 8 | 36 | 3 iron, 5 stone, 3 vine, 55 gilding, 3 copper ore, 4 scroll, 4 shutter | 0 |
+| 148 | Hard | 8 × 8 | 17 | serpents, 3 copper ore, 3 shutter, 3 mercury, 3 silver | 0 |
+| 149 | Normal | 8 × 8 | 24 | 10 sulfur, 3 iron, 3 stone | 0 |
+| 150 | Normal | 7 × 7 | 33 | 3 silver, 3 tin, 43 gilding, 4 shutter, 3 scroll | 0 |
+| 151 | Normal | 7 × 7 | 36 | 3 copper ore, 5 canal, 3 stone, 44 gilding, 3 bell | 0 |
+| 152 | Normal | 8 × 8 | 29 | 4 salt, 4 silver, 3 ink | 0 |
+| 153 | Normal | 8 × 8 | 34 | 3 ink, 3 tin, 3 copper ore, 3 silver, 3 sulfur | 0 |
+| 154 | Normal | 8 × 8 | 36 | serpents, 3 mercury, 3 tin, 3 shutter, 3 canal, 3 copper ore | 0 |
+| 155 | Normal | 8 × 7 | 36 | 3 salt, 4 silver, 3 scroll | 0 |
+| 156 | Normal | 8 × 8 | 36 | 3 stone, 3 mercury, 3 iron, 3 shutter, 3 silver, 3 salt, 3 sulfur | 0 |
+| 157 | Hard | 8 × 8 | 16 | 6 silver, 5 tin, 59 gilding, 6 bell, 3 iron, 3 vine | 0 |
+| 158 | Normal | 7 × 7 | 36 | serpents, 4 salt, 3 shutter, 4 copper ore, 3 tin | 0 |
+| 159 | Normal | 8 × 8 | 36 | 3 sulfur, 3 stone, 3 iron, 3 vine, 3 tin | 0 |
+| 160 | Normal | 8 × 8 | 26 | 4 stone, 3 mercury, 7 canal, 3 iron | 0 |
 
 **142 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** Tap the Two at C3. Silver at B3 reflects the hit onto Sulfur at G3. D3 is a plain Cup, so the lesson ends after that reflection. Seven Silver remain.
 
 ## Earlier design and playtests
+
+### Opening notes before version 113
+
+On 144, trace the exposed Mercury at C5–D5–E5. On 155, draw the Five at B2 to the heart at E4. The Silver at D3 is exposed for the reflection.
+
+On 154, keep the beads at C4, C5 and D5 exposed while the serpents move. B3 and C6 begin over Sulfur.
+
 
 The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 

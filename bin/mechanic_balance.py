@@ -3,7 +3,7 @@ import csv
 from collections import deque
 from pathlib import Path
 
-from bin.mechanic_rotation import board_sizes, distribution, rank_schedule
+from bin.mechanic_rotation import board_sizes, distribution, goal_mix, rank_schedule
 from bin.mechanic_rotation import directory, load_plan, rate_at, registry, slot_shares
 
 
@@ -94,17 +94,19 @@ def review(board_gap, use_gap, rule):
     return "minimum met"
 
 
-def rotation_baseline():
-    with (directory / "rotation-baseline.csv").open() as source:
-        rows = list(csv.DictReader(source))
-    bounds = {row["mechanic"]: (float(row["minimum"]), float(row["maximum"])) for row in rows}
-    expected = {name for name, rule in registry().items() if rule["kind"] != "arcana"}
-    if len(rows) != len(bounds) or bounds.keys() != expected:
-        raise ValueError("Review both rolling extremes for every rotating mechanic")
-    return bounds
+def variety_issues(plan, rules):
+    mixes = [goal_mix(plan[i], rules) for i in range(1, len(plan) + 1)]
+    changes = sum(a != b for a, b in zip(mixes, mixes[1:]))
+    windows = [len(set(mixes[end - 20:end])) for end in range(20, len(mixes) + 1)]
+    issues = []
+    if changes * 10 < 9 * (len(mixes) - 1):
+        issues.append(f"Goal mix changes on only {changes} of {len(mixes) - 1} transitions")
+    if sum(windows) * 241 < 4115 * len(windows):
+        issues.append(f"Only {sum(windows) / len(windows):.2f} distinct goal sets per 20 deals")
+    return issues
 
 
-def audit(plan, observations, rules, report, *, baseline=None):
+def audit(plan, observations, rules, report):
     failures = {}
     writer = None
     if "companion" in rules and "numbered" in rules:
@@ -124,14 +126,6 @@ def audit(plan, observations, rules, report, *, baseline=None):
             elif row["review"] != "minimum met":
                 failures.setdefault(name, f"{name} at {row['level']}: {row['review']}")
             delta = round(row["offer_delta"], 5)
-            if baseline is not None and rule["kind"] not in {"action", "shared_action"}:
-                low, high = baseline[name]
-                if not low <= delta <= high:
-                    issue = "excess" if delta > high else "shortfall"
-                    span = f"{row['window_start']:03}–{row['level']:03}"
-                    failures.setdefault((name, issue), f"{name} on {span}: {issue} ({delta:+g})")
-                    if row["review"] == "minimum met":
-                        row["review"] = issue
             row["distribution"] = ("above pool" if delta > 0 else "below pool" if delta < 0
                                    else "at pool")
             if rule["kind"] == "shared_action":
@@ -153,9 +147,10 @@ def main():
     plan = load_plan()
     build = Path("build")
     build.mkdir(exist_ok=True)
-    baseline = rotation_baseline()
+    rules = registry()
     with (build / "mechanic-offers.csv").open("w", newline="") as output:
-        issues = audit(plan, None, registry(), output, baseline=baseline)
+        issues = audit(plan, None, rules, output)
+    issues.extend(variety_issues(plan, rules))
     if issues:
         raise SystemExit("Mechanic availability failed: " + ", ".join(issues))
     if args.plan:
@@ -163,7 +158,7 @@ def main():
     rules = targets()
     observations = samples(build / "element-use.csv", plan, rules)
     with (build / "mechanic-balance.csv").open("w", newline="") as output:
-        failures = audit(plan, observations, rules, output, baseline=baseline)
+        failures = audit(plan, observations, rules, output)
     if failures:
         raise SystemExit("Simulated usage failed: " + ", ".join(failures))
 

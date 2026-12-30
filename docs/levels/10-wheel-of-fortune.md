@@ -1,6 +1,39 @@
 # X · Wheel of Fortune · 221–240
 
-## Playable deals · version 112
+## Playable deals · version 114
+
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
+
+On 240 Flowers can help clear the Vines while the player delivers Lead, uses Silver, breaks Stone and spreads Gilding.
+
+| Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
+|---|---|---|---:|---|---:|
+| 221 | Hard | 8 × 8 | 16 | squirrel, 3 nugget, 3 flower | 0 |
+| 222 | Normal | 7 × 7 | 25 | 10 antimony, 3 shield, 10 silver | 0 |
+| 223 | Normal | 8 × 8 | 36 | 3 salt, 3 sulfur, 3 antimony, 3 stone, 3 vine, 3 shield | 0 |
+| 224 | Normal | 8 × 8 | 36 | 3 lead, 3 copper ore, 3 salt, 3 ink, 3 antimony, 3 canal | 0 |
+| 225 | Normal | 8 × 8 | 26 | 10 sulfur, 3 flower, 5 antimony, 48 gilding, 3 shutter, 4 mercury, 3 tin | 0 |
+| 226 | Hard | 8 × 8 | 24 | 4 antimony, 3 silver, 3 iron, 53 gilding, 3 phosphorus | 0 |
+| 227 | Normal | 8 × 8 | 36 | 3 mirror, 3 ink, 3 antimony, 3 silver, 3 copper ore, 3 phosphorus, 3 tin | 0 |
+| 228 | Normal | 8 × 8 | 36 | squirrel, 3 mercury, 3 antimony, 3 nugget, 3 scroll | 0 |
+| 229 | Normal | 8 × 7 | 36 | 3 lead, 3 cogwheel, 4 shutter | 0 |
+| 230 | Normal | 7 × 7 | 29 | 8 tin, 3 cogwheel, 3 bell, 3 mirror, 3 antimony | 0 |
+| 231 | Normal | 8 × 7 | 36 | 3 bell, 3 iron, 3 nugget, 47 gilding, 3 cogwheel | 0 |
+| 232 | Normal | 8 × 8 | 25 | 3 lead, 3 flower, 3 cogwheel, 3 phosphorus, 3 tin, 3 vine | 0 |
+| 233 | Normal | 8 × 8 | 32 | 3 sulfur, 3 salt, 3 shield, 5 canal, 3 vine | 0 |
+| 234 | Normal | 8 × 8 | 36 | squirrel, 3 lead, 4 copper ore, 3 scroll, 3 mercury, 3 shield | 0 |
+| 235 | Normal | 8 × 8 | 36 | 3 antimony, 3 mirror, 3 ink | 0 |
+| 236 | Normal | 8 × 8 | 36 | 3 sulfur, 3 stone, 3 nugget, 3 iron, 3 mercury, 3 shutter | 0 |
+| 237 | Extra Hard | 8 × 8 | 15 | 4 antimony, 3 bell, 3 cogwheel, 3 mercury, 3 scroll | 0 |
+| 238 | Normal | 8 × 8 | 36 | squirrel, 3 copper ore, 3 cogwheel, 3 silver, 3 tin, 3 canal | 0 |
+| 239 | Normal | 8 × 8 | 36 | 3 phosphorus, 3 sulfur, 3 bell, 3 iron, 3 mirror, 3 ink | 0 |
+| 240 | Normal | 8 × 8 | 24 | 3 lead, 3 flower, 12 silver, 4 stone, 63 gilding, 3 vine | 0 |
+
+**229 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** The optional B2–C2 trace turns all three upward gaps to the right. Tapping E4 then breaks D4 alone. The remaining two Cogwheels turn again, so the player must time the next strike.
+
+## Earlier design and playtests
+
+### Opening notes before version 113
 
 Check [Flower](../mechanics.md#flowers) targets against Shield openings on 225, exposed elements on 226 and both stages of Iron on 232 and 240. On 240 trace A2–B2–C2 to blossom below the Lead.
 
@@ -8,36 +41,8 @@ On 224, check the Ink over the three Lead entrances. The Eight at F1 can fire im
 
 On 223, trace D2–D3 into the Bell at E3. Its pulse can reach the exposed Antimony at E6.
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
-
 On 234 spread the Scrolls across B2, D2 and F2 over Copper. Keep the three Mercury beads on the left and all three Lead ingots free to descend.
 
-| Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
-|---|---|---|---:|---|---:|
-| 221 | Hard | 8 × 8 | 24 | squirrel, 5 coin, 3 shutter, 3 nugget, 3 mercury, 3 wand | 0 |
-| 222 | Normal | 7 × 7 | 25 | 10 antimony, 10 cup, 3 shield, 10 silver, 10 tin | 0 |
-| 223 | Normal | 8 × 8 | 36 | 3 salt, 3 sulfur, 3 antimony, 3 stone, 3 bell, 3 vine | 0 |
-| 224 | Normal | 8 × 8 | 31 | 3 lead, 4 iron, 3 copper ore, 3 salt, 3 cup, 4 ink | 0 |
-| 225 | Normal | 8 × 8 | 30 | 10 tin, 10 sulfur, 4 shield, 3 flower, 3 nugget, 10 sword | 0 |
-| 226 | Hard | 8 × 8 | 16 | 9 salt, 8 antimony, 3 sword, 4 flower, 5 silver | 0 |
-| 227 | Normal | 8 × 8 | 29 | 3 mirror, 3 stone, 3 ink | 0 |
-| 228 | Normal | 8 × 8 | 33 | squirrel, 4 sulfur, 22 cup, 3 mercury, 3 shutter | 0 |
-| 229 | Normal | 8 × 7 | 36 | 3 lead, 14 coin, 3 stone, 3 cogwheel, 4 shutter, 7 sword | 0 |
-| 230 | Normal | 7 × 7 | 32 | 8 tin, 54 wand, 3 iron, 3 cogwheel, 4 shield | 0 |
-| 231 | Normal | 8 × 7 | 27 | 9 wand, 3 bell, 3 iron, 3 nugget, 47 gilding, 11 cup | 0 |
-| 232 | Normal | 8 × 8 | 28 | 3 lead, 3 sulfur, 3 sword, 3 flower, 3 iron, 3 salt | 0 |
-| 233 | Normal | 8 × 8 | 36 | 3 sulfur, 3 salt, 11 coin, 3 shield, 5 canal, 3 vine | 0 |
-| 234 | Normal | 8 × 8 | 36 | squirrel, 3 lead, 4 copper ore, 8 sword, 3 scroll, 3 mercury | 0 |
-| 235 | Normal | 8 × 8 | 36 | 3 salt, 3 antimony, 3 mirror, 3 ink, 13 cup | 0 |
-| 236 | Normal | 8 × 8 | 36 | 3 sulfur, 7 coin, 3 stone, 3 nugget, 7 cup, 3 vine | 0 |
-| 237 | Extra Hard | 8 × 8 | 15 | 4 antimony, 15 coin, 3 bell, 5 cogwheel, 15 sword | 0 |
-| 238 | Normal | 8 × 8 | 36 | squirrel, 3 copper ore, 3 cup, 3 salt, 3 scroll | 0 |
-| 239 | Normal | 8 × 8 | 35 | 3 phosphorus, 4 cogwheel, 4 sulfur, 9 wand, 8 coin | 0 |
-| 240 | Normal | 8 × 8 | 24 | 3 lead, 13 coin, 3 flower, 3 iron, 12 silver | 0 |
-
-**229 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** The optional B2–C2 trace turns all three upward gaps to the right. Tapping E4 then breaks D4 alone. The remaining two Cogwheels turn again, so the player must time the next strike.
-
-## Earlier design and playtests
 
 The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 

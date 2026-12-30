@@ -117,10 +117,10 @@ void main() {
 
   test('every trump and orientation is rejected at Vine and Scroll setup', () {
     final data = jsonDecode(source);
-    final board = data['puzzles'][91];
+    final board = data['puzzles'][92];
     for (final key in ['vines', 'scrolls']) {
-      final cell = catalog.puzzles[91].size.parseCell(board[key].first);
-      final grid = catalog.puzzles[91].size;
+      final cell = catalog.puzzles[92].size.parseCell(board[key].first);
+      final grid = catalog.puzzles[92].size;
       final y = grid.rowOf(cell), x = grid.columnOf(cell);
       final String row = board['board'][y];
       for (final tile in ElementTile.values.where((t) => t.trump)) {

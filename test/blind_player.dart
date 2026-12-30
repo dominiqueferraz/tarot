@@ -1204,6 +1204,14 @@ final class BlindPlayer {
       samples.last = urgent!;
     }
     considered?.addAll(samples.map((sample) => sample.path));
+    if (rejected.isNotEmpty) {
+      final tried = {for (final path in rejected) path.last};
+      if (samples.any((sample) => !tried.contains(sample.path.last))) {
+        samples.removeWhere((sample) => tried.contains(sample.path.last));
+        choice = null;
+        best = double.negativeInfinity;
+      }
+    }
     for (final sample in samples) {
       if (sample.score > best) {
         best = sample.score;

@@ -1,44 +1,49 @@
 # III · The Empress · 076–100
 
-## Playable deals · version 112
+## Playable deals · version 114
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
+
+On 089 the eaglet and a Scroll each offer an opening action. On 099 the player can cut the Vine at D7 immediately or leave it to grow while working on Gilding and Salt.
+
+| Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
+|---|---|---|---:|---|---:|
+| 076 | Normal | 7 × 6 | 36 | eaglet, 3 sulfur, 3 scroll | 0 |
+| 077 | Normal | 6 × 6 | 36 | 3 sulfur, 3 copper ore, 3 scroll | 0 |
+| 078 | Normal | 6 × 7 | 36 | 3 copper ore, 6 canal, 34 gilding, 3 salt, 3 sulfur | 0 |
+| 079 | Normal | 8 × 7 | 36 | 3 stone, 3 salt, 3 copper ore, 42 gilding, 4 scroll | 0 |
+| 080 | Normal | 8 × 8 | 24 | 5 stone, 3 mercury, 8 copper ore, 5 salt, 3 sulfur | 0 |
+| 081 | Normal | 8 × 8 | 24 | 55 gilding, 6 copper ore, 3 mercury, 3 scroll | 0 |
+| 082 | Normal | 7 × 7 | 24 | 6 salt, 3 stone, 3 copper ore | 0 |
+| 083 | Extra Hard | 8 × 8 | 15 | 3 sulfur, 4 canal, 3 copper ore, 3 mercury, 3 scroll, 3 shutter | 0 |
+| 084 | Normal | 8 × 8 | 28 | eaglet, 3 shutter, 3 copper ore, 3 mercury, 3 stone | 0 |
+| 085 | Normal | 8 × 8 | 36 | 3 salt, 9 canal, 3 copper ore, 55 gilding, 3 shutter, 4 mercury, 4 stone | 0 |
+| 086 | Normal | 8 × 8 | 36 | 3 shutter, 3 copper ore, 3 mercury | 0 |
+| 087 | Normal | 8 × 8 | 36 | 3 sulfur, 3 scroll, 3 mercury, 3 copper ore, 3 shutter, 61 gilding | 0 |
+| 088 | Extra Hard | 7 × 7 | 15 | 3 copper ore, 34 gilding, 3 sulfur, 3 scroll | 0 |
+| 089 | Normal | 8 × 8 | 36 | eaglet, 3 mercury, 3 stone, 3 scroll, 3 shutter, 3 salt | 0 |
+| 090 | Normal | 8 × 8 | 36 | 3 salt, 8 canal, 3 mercury, 3 scroll, 3 shutter, 3 copper ore, 3 stone | 0 |
+| 091 | Normal | 6 × 6 | 36 | 3 sulfur, 3 copper ore, 4 stone, 32 gilding, 3 shutter | 0 |
+| 092 | Normal | 8 × 8 | 36 | 3 salt, 3 sulfur, 3 vine | 2 |
+| 093 | Normal | 8 × 8 | 36 | 3 salt, 3 vine, 3 sulfur, 3 scroll, 3 copper ore, 4 shutter | 0 |
+| 094 | Normal | 7 × 7 | 36 | 3 salt, 3 stone, 37 gilding, 3 sulfur, 3 scroll | 0 |
+| 095 | Normal | 7 × 7 | 27 | 7 sulfur, 3 stone, 5 copper ore | 0 |
+| 096 | Normal | 8 × 8 | 36 | 3 sulfur, 3 shutter, 3 mercury, 3 scroll, 3 salt, 55 gilding | 0 |
+| 097 | Extra Hard | 8 × 8 | 15 | 3 mercury, 3 shutter, 3 salt, 3 scroll | 0 |
+| 098 | Normal | 8 × 8 | 25 | 10 copper ore, 53 gilding, 3 mercury, 3 sulfur | 0 |
+| 099 | Normal | 8 × 8 | 24 | 54 gilding, 3 salt, 4 vine, 3 sulfur, 3 scroll | 0 |
+| 100 | Normal | 8 × 8 | 24 | eaglet, 4 salt, 5 sulfur, 4 mercury, 3 stone | 0 |
+
+On 092, trace B6–B5–B4 to uncover the Cup, then close B4–E4–E6–B6–B4. The other two Vines start at F5 and G5 beside the teaching rectangle, within reach of the same working area. The three Scrolls stay clear of both gestures.
+
+## Earlier design and playtests
+
+### Opening notes before version 113
 
 On 077 the Scrolls at E2 and E5 start on Sulfur and reveal nearby matches on the first hit. Leave B3 blocking the Coin rectangle until the ingot falls. On 082 the four Wands still lead to either E3 or the press at D4. The remaining stones are at E2, C5 and F4.
 
 On 087 keep the Mercury group exposed at E2, E3 and F3. The Scroll on F2 is within a column of the spill.
 
-| Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
-|---|---|---|---:|---|---:|
-| 076 | Normal | 7 × 6 | 36 | eaglet, 3 sulfur, 3 shutter, 17 cup | 0 |
-| 077 | Normal | 6 × 6 | 36 | 3 salt, 3 sulfur, 3 copper ore, 3 scroll, 3 cup | 0 |
-| 078 | Normal | 6 × 7 | 28 | 4 copper ore, 10 sword, 6 canal, 6 coin | 0 |
-| 079 | Normal | 8 × 7 | 34 | 3 stone, 26 sword, 4 salt | 0 |
-| 080 | Normal | 8 × 8 | 26 | 18 sword, 23 wand, 5 stone, 3 mercury | 0 |
-| 081 | Normal | 8 × 8 | 24 | 12 sulfur, 28 wand, 27 sword, 55 gilding | 0 |
-| 082 | Normal | 7 × 7 | 24 | 6 salt, 3 sulfur, 3 stone, 41 gilding, 3 copper ore, 3 cup | 0 |
-| 083 | Extra Hard | 8 × 8 | 15 | 3 sulfur, 12 coin, 4 canal | 0 |
-| 084 | Normal | 8 × 8 | 32 | eaglet, 9 sulfur, 3 shutter, 20 wand | 0 |
-| 085 | Normal | 8 × 8 | 36 | 10 salt, 9 canal | 0 |
-| 086 | Normal | 8 × 8 | 36 | 19 wand, 5 shutter, 17 sword, 4 copper ore | 0 |
-| 087 | Normal | 8 × 8 | 33 | 9 sulfur, 4 scroll, 18 wand, 3 mercury, 16 sword | 0 |
-| 088 | Extra Hard | 7 × 7 | 13 | 3 salt, 3 coin, 3 wand, 3 scroll | 0 |
-| 089 | Normal | 8 × 8 | 35 | eaglet, 16 wand, 3 mercury, 21 sword, 3 stone | 0 |
-| 090 | Normal | 8 × 8 | 31 | 6 salt, 20 wand, 8 canal | 0 |
-| 091 | Normal | 6 × 6 | 29 | 8 sulfur, 6 copper ore, 10 cup, 4 stone, 8 sword | 0 |
-| 092 | Normal | 8 × 8 | 36 | 3 salt, 3 sulfur, 3 scroll, 3 vine, 3 copper ore, 3 sword | 2 |
-| 093 | Normal | 8 × 8 | 35 | 5 salt, 13 cup, 12 coin, 3 vine | 0 |
-| 094 | Normal | 7 × 7 | 25 | 8 salt, 4 stone, 37 gilding | 0 |
-| 095 | Normal | 7 × 7 | 27 | 9 salt, 7 sulfur, 3 stone, 5 copper ore, 10 sword | 0 |
-| 096 | Normal | 8 × 8 | 36 | 5 sulfur, 21 cup, 19 coin, 5 shutter, 3 mercury | 0 |
-| 097 | Extra Hard | 8 × 8 | 15 | 3 copper ore, 4 vine, 20 coin, 8 sword | 0 |
-| 098 | Normal | 8 × 8 | 30 | 5 copper ore, 18 cup, 3 vine, 17 wand | 0 |
-| 099 | Normal | 8 × 8 | 24 | 26 cup, 3 mercury, 24 wand, 54 gilding | 0 |
-| 100 | Normal | 8 × 8 | 36 | eaglet, 3 salt, 4 coin, 3 scroll, 3 sulfur | 0 |
-
-On 092, trace B6–B5–B4 to uncover the Cup, then close B4–E4–E6–B6–B4. The other two Vines start at F5 and G5 beside the teaching rectangle, within reach of the same working area. The three Scrolls stay clear of both gestures.
-
-## Earlier design and playtests
 
 The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 

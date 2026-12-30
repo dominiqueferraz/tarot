@@ -231,7 +231,7 @@ void main() {
         '077': (ElementTile.copperOre, s.orchardCopper),
         '093': (ElementTile.salt, s.elementSalt),
         '122': (ElementTile.tin, s.foundryTin),
-        '123': (ElementTile.sulfur, s.elementSulfur),
+        '123': (ElementTile.tin, s.foundryTin),
         '129': (ElementTile.bell, s.foundryBell),
         '187': (ElementTile.ink, s.justiceInk),
       };

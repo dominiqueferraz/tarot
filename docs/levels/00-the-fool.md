@@ -1,10 +1,10 @@
 # The Fool · 001–024
 
-## Playable deals · version 112
+## Playable deals · version 114
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-On 017, C4 carries Water and F3 and F5 cover the two opening Salt grains. The puppy can move while the sheets fall. Keep a matching pair available for the second hit.
+Only Salt is available on 011 and 012. Scrolls join on 013. The last suit quota is on 020, just before Gilding unlocks.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -20,7 +20,7 @@ On 017, C4 carries Water and F3 and F5 cover the two opening Salt grains. The pu
 | 010 | Normal | 8 × 8 | 24 | 18 wand, 9 sword, 16 coin | 0 |
 | 011 | Normal | 8 × 6 | 32 | 16 salt, 18 wand | 3 |
 | 012 | Normal | 6 × 5 | 36 | 10 salt, 18 cup | 0 |
-| 013 | Normal | 6 × 6 | 36 | 5 salt, 12 wand, 3 scroll | 0 |
+| 013 | Normal | 6 × 6 | 36 | 5 salt, 3 scroll | 0 |
 | 014 | Normal | 6 × 5 | 36 | 5 salt, 4 scroll | 0 |
 | 015 | Normal | 7 × 5 | 36 | 5 salt, 3 coin, 3 scroll | 0 |
 | 016 | Normal | 7 × 7 | 33 | 12 salt, 3 scroll | 1 |
@@ -80,6 +80,11 @@ With the final opening, the two average-player cohorts cleared 196 and 203 of 25
 | 022 · Slack Water | Check the puppy’s return and escape with Scrolls. Gilding practice resumes on 023. Keep the old gauge prompt off this board. |
 
 ## Earlier design and playtests
+
+### Opening notes before version 113
+
+On 017, C4 carries Water and F3 and F5 cover the two opening Salt grains. The puppy can move while the sheets fall. Keep a matching pair available for the second hit.
+
 
 The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 

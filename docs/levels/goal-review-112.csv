@@ -1,0 +1,261 @@
+level,companion,current_counters,trial_counters,unscored_elements_on_live_board,review,live_joint_draws,trial_joint_draws,trial_seed_1_stroke,trial_seed_1_waves,trial_seed_1_advances
+001,,cups,cups,,Suit lessons,0,0,A4-B4,0,
+002,,swords,swords,,Suit lessons,0,0,B2-D2-D4-B4-B2,1,
+003,puppy,cups,cups,,Suit lessons,0,0,C2-F2-F4-C4-C2,1,
+004,,wands swords,wands swords,,Suit lessons,0,0,D4-E4-E5-D5-D4,1,
+005,,cups,cups,,Suit lessons,0,0,A4-B4-B3,0,
+006,,wands cups,wands cups,,Suit lessons,0,0,E1-H1-H4-E4-E1,1,
+007,,swords,swords,,Suit lessons,0,0,E2-G2-G6-E6-E2,1,
+008,,coins cups,coins cups,,Suit lessons,0,0,B2-D2-D3-B3-B2,1,
+009,puppy,coins,coins,,Suit lessons,0,0,D1-H1-H2-D2-D1,1,
+010,,wands swords coins,wands swords coins,,Suit lessons,0,0,B2-C2-C4-B4-B2,1,
+011,,salt wands,salt wands,,Keep current mix,0,0,C1-C2,1,salt
+012,,salt cups,salt cups,,Keep current mix,0,0,B1-C1-D1-E1,1,salt
+013,,salt wands scroll,salt wands scroll,,Keep current mix,0,0,D6-D5-E5,1,salt
+014,,salt scroll,salt scroll,,Keep current mix,0,0,F1-F2-E2,1,
+015,,salt coins scroll,salt coins scroll,,Keep current mix,0,0,C1-D1-E1-F1-G1,1,salt
+016,,salt scroll,salt scroll,,Keep current mix,0,0,C1-D2-C3-B2-C1,1,salt
+017,puppy,salt scroll,salt scroll,,Keep current mix,0,0,A1-C1-C2-A2-A1,1,
+018,,salt coins scroll,salt coins scroll,,Keep current mix,0,0,D2-E2-E6-D6-D2,1,
+019,,salt scroll,salt scroll,,Keep current mix,0,0,A2,1,
+020,,salt scroll wands,salt scroll wands,,Keep current mix,0,0,F4,2,salt
+021,,salt gilding,salt gilding,,Keep current mix,2,2,C6-C5-C4,1,salt gilding
+022,puppy,salt scroll,salt scroll,,Keep current mix,0,0,C2-G2-G4-C4-C2,1,salt
+023,,salt gilding,salt gilding,,Keep current mix,3,3,D1-G4-D7-A4-D1,1,salt gilding
+024,,salt scroll,salt scroll,,Keep current mix,0,0,G6-G7-H7,1,salt
+025,kitten,salt cups scroll,salt cups scroll,,Keep current mix,0,0,C2-D3-C4-B3-C2,1,
+026,,salt sulfur gilding,salt sulfur gilding,,Keep current mix,0,0,A2-B2,1,sulfur
+027,,salt sulfur scroll,salt sulfur scroll,,Keep current mix,0,0,A3-B3-B5-A5-A3,1,
+028,,salt sulfur gilding,salt sulfur gilding,,Keep current mix,3,3,D1-G4-D7-A4-D1,1,salt sulfur gilding
+029,,salt sulfur swords stone,salt sulfur stone,,Focus on existing counters,3,3,D4-D5,1,salt sulfur
+030,,salt sulfur stone,salt sulfur stone,,Keep current mix,0,0,E2-E3,1,sulfur
+031,,salt sulfur gilding,salt sulfur gilding,,Keep current mix,1,1,A2-G2-G7-A7-A2,1,gilding
+032,,salt sulfur scroll,salt sulfur scroll,,Keep current mix,0,0,C2-D3-C4-B3-C2,1,
+033,kitten,salt sulfur stone,salt sulfur stone,,Keep current mix,0,0,C1-D1-E1,1,stone
+034,,salt sulfur cups scroll,salt sulfur scroll,,Focus on existing counters,0,0,A5-B5-C5-D5-E5,0,
+035,,wands sulfur gilding,wands sulfur gilding,,Keep current mix,3,3,E2-G4-E6-C4-E2,1,sulfur gilding
+036,,salt sulfur stone,salt sulfur stone,,Keep current mix,3,3,E3,1,sulfur stone
+037,,salt sulfur swords gilding,salt sulfur gilding,,Focus on existing counters,3,3,D4-E5-D6-C5-D4,1,salt sulfur gilding
+038,,salt cups scroll,salt cups scroll,,Keep current mix,0,0,E1-F1-F4-E4-E1,1,
+039,,salt sulfur scroll wands,salt sulfur scroll,,Focus on existing counters,0,0,A2-A3-B3-B4,1,sulfur
+040,kitten,swords sulfur scroll,swords sulfur scroll,,Keep current mix,0,0,B4-C4-C6-B6-B4,1,
+041,,salt stone,salt stone,,Keep current mix,3,3,E1,1,salt stone
+042,,sulfur coins gilding,sulfur coins gilding,,Keep current mix,1,1,D1-E1-E6-D6-D1,1,gilding
+043,,salt sulfur scroll,salt sulfur scroll,,Keep current mix,0,0,A4-B4-B3-C3-D3-D4,0,
+044,,sulfur stone,sulfur stone,,Keep current mix,0,0,B1-B2-B3,1,sulfur
+045,,salt sulfur cups scroll,salt sulfur scroll,,Focus on existing counters,0,0,D3,1,
+046,,wands sulfur scroll,wands sulfur scroll,,Keep current mix,0,0,E1-F1-F2,1,
+047,kitten,sulfur coins stone,sulfur coins stone,,Keep current mix,0,0,D2-F4-D6-B4-D2,1,sulfur
+048,,salt scroll wands coins,salt scroll wands coins,,Keep current mix,0,0,A1-B1-B2-C2-C3,1,salt
+049,,salt cups gilding,salt cups gilding,,Keep current mix,1,1,F2-G3-F4-E3-F2,1,salt gilding
+050,,sulfur cups scroll,sulfur cups scroll,,Keep current mix,0,0,C2-F2-F5-C5-C2,1,
+051,owlet,sulfur scroll swords,sulfur scroll swords,,Keep current mix,0,0,B4-C5-B6-A5-B4,1,
+052,,salt sulfur mercury scroll,salt sulfur mercury scroll,,Keep current mix,0,0,A1-A2,0,
+053,,coins mercury gilding,coins mercury gilding,,Keep current mix,2,2,C2-G2-G7-C7-C2,1,gilding
+054,,sulfur cups stone salt,sulfur stone salt,,Focus on existing counters,3,3,F1-G2-F3-E2-F1,1,sulfur salt
+055,,salt coins scroll mercury,salt scroll mercury,,Focus on existing counters,0,0,A4-A5-B5-C5-D5,1,mercury
+056,,sulfur gilding wands cups,sulfur gilding wands cups,,Keep current mix,1,1,C2-C3-B3,1,sulfur
+057,,coins mercury shutter,coins mercury shutter,,Keep current mix,0,0,C2-D2-D1,1,
+058,owlet,salt sulfur shutter,salt sulfur shutter,,Keep current mix,0,0,G1-F1-F2,1,salt
+059,,cups stone salt,cups stone salt,,Keep current mix,0,0,C1-C2,1,salt
+060,,cups scroll swords sulfur,scroll swords sulfur,,Keep one suit,0,0,A7-B7-B8-A8-A7,1,
+061,,coins cups stone sulfur,cups stone sulfur,,Keep one suit,0,0,D1-D2-E2,1,stone
+062,,salt sulfur scroll wands,salt sulfur scroll,,Focus on existing counters,0,0,A1-B1-B4-A4-A1,1,
+063,,salt stone swords,salt stone swords,,Keep current mix,0,0,B1-B2-C2,1,stone
+064,owlet,coins stone salt,coins stone salt,,Keep current mix,0,0,G1-G2-H2,1,stone
+065,,sulfur cups gilding,sulfur cups gilding,,Keep current mix,1,1,B1-D1-D5-B5-B1,1,gilding
+066,,coins mercury swords stone,coins mercury swords stone,,Keep current mix,0,0,E1-D1-D2,1,mercury
+067,,salt sulfur shutter wands,salt sulfur shutter,,Focus on existing counters,0,0,A4-A3-B3-C3-C4-B4-B5,0,
+068,,salt swords scroll,salt swords scroll,,Keep current mix,0,0,D1-E1-E2-D2-D1,1,
+069,owlet,wands shutter salt,wands shutter salt,,Keep current mix,0,0,F3-G4-F5-E4-F3,1,
+070,,salt sulfur shutter mercury,salt sulfur shutter mercury,,Keep current mix,3,3,D2-D3-E3,1,salt sulfur mercury
+071,,swords sulfur stone,swords sulfur stone,,Keep current mix,0,0,C1-D1-D2-E2,1,sulfur
+072,,sulfur cups canal scroll,sulfur canal scroll,,Focus on existing counters,0,0,B2-D2-D3-B3-B2,1,canal
+073,,cups canal salt,cups canal salt,,Keep current mix,3,3,D4-C4-B4-B3,1,canal salt
+074,,salt swords stone,salt swords stone,,Keep current mix,0,0,C1-C2-C3,1,stone
+075,,cups mercury swords stone,cups mercury stone,,Keep one suit,0,0,D1-E1-E2,1,mercury
+076,eaglet,sulfur shutter cups,sulfur shutter cups,,Keep current mix,0,0,A4-B4-B5-A5-A4,1,
+077,,salt sulfur copper scroll cups,salt sulfur copper scroll,,Focus on existing counters,0,0,C3-C4-C5,1,copperOre
+078,,copper swords canal coins,copper swords canal coins,,Keep current mix,3,3,C3-C4-B4-B3,1,copperOre canal
+079,,stone swords salt,stone swords salt,,Keep current mix,0,0,C1-D1-D2,1,stone
+080,,swords wands stone mercury,wands stone mercury,,Keep one suit,0,0,H2-G2-F2,1,stone
+081,,sulfur wands swords gilding,sulfur wands gilding,,Keep one suit,2,2,E4-E5-D5,1,sulfur gilding
+082,,salt sulfur stone gilding copper cups,salt sulfur stone gilding copper,,Focus on existing counters,3,3,B4-C4-C5,1,stone gilding
+083,,sulfur coins canal,sulfur coins canal,,Keep current mix,3,3,F2-F3-E3,1,sulfur canal
+084,eaglet,sulfur shutter wands,sulfur shutter wands,,Keep current mix,0,0,B1-C1-C2,1,
+085,,salt canal,salt canal,,Keep current mix,3,3,F3-G4-F5-E4-F3,1,salt canal
+086,,wands shutter swords copper,wands shutter copper,,Keep one suit,0,0,B1-C2-B3-A2-B1,1,
+087,,sulfur scroll wands mercury swords,sulfur scroll mercury,,Focus on existing counters,0,0,D2,1,mercury
+088,,salt coins wands scroll,salt coins scroll,,Keep one suit,0,0,C5-F5-F6-C6-C5,1,
+089,eaglet,wands mercury swords stone,mercury swords stone,,Keep one suit,0,0,B2-C2-D2,1,mercury
+090,,salt wands canal,salt wands canal,,Keep current mix,3,3,A6-B6-C6-D6-D5,1,salt canal
+091,,sulfur copper cups stone swords,sulfur copper stone,,Focus on existing counters,3,3,C4-D4-E4,1,sulfur copperOre
+092,,salt sulfur scroll vine copper swords,salt sulfur scroll vine copper,,Focus on existing counters,0,0,B6-B5-B4,1,vine
+093,,salt cups coins vine,salt cups vine,,Keep one suit,0,0,E1-F1-F2-E2-E1,1,vine
+094,,salt stone gilding,salt stone gilding,,Keep current mix,3,3,D3-F5-D7-B5-D3,1,salt gilding
+095,,salt sulfur stone copper swords,salt sulfur stone copper,,Focus on existing counters,0,0,B2-B3,1,salt
+096,,sulfur cups coins shutter mercury,sulfur shutter mercury,,Focus on existing counters,0,0,E4-F5-E6-D5-E4,1,
+097,,copper vine coins swords,copper vine coins,,Keep one suit,0,0,G5-H5-H7-G7-G5,1,vine
+098,,copper cups vine wands,copper cups vine,,Keep one suit,0,0,G1-H2-G3-F2-G1,1,
+099,,cups mercury wands gilding,cups mercury gilding,,Keep one suit,3,3,F1-H3-F5-D3-F1,1,mercury gilding
+100,eaglet,salt coins scroll sulfur,salt scroll sulfur,,Focus on existing counters,0,0,D1-E1-E2-D2-D1,1,
+101,ram,mercury cups stone,mercury cups stone,,Keep current mix,0,0,B1-C2-B3-A2-B1,1,mercury
+102,,salt sulfur iron wands,salt sulfur iron,,Focus on existing counters,0,0,C4,1,sulfur
+103,,iron copper,iron copper,,Keep current mix,0,0,E6-F7-E8-D7-E6,1,copperOre
+104,,canal salt,canal salt,,Keep current mix,0,0,A2-B2-B4-A4-A2,1,canal
+105,,copper coins wands vine,copper coins wands vine,,Keep current mix,0,0,B2-G2-G7-B7-B2,1,
+106,,iron salt,iron salt,,Keep current mix,0,0,B2-B3-C3-C2,1,salt
+107,,cups swords iron sulfur,cups iron sulfur,,Keep one suit,0,0,E1-F1-F2,1,sulfur
+108,ram,sulfur wands mercury shutter,sulfur mercury shutter,,Focus on existing counters,0,0,F5-G6-F7-E6-F5,1,mercury
+109,,salt wands stone,salt wands stone,,Keep current mix,0,0,F3-H3-H7-F7-F3,2,stone
+110,,cups wands mercury canal,cups mercury canal,,Keep one suit,3,3,F4-F5-E5,1,mercury canal
+111,,salt sulfur shutter coins,salt sulfur shutter,,Focus on existing counters,0,0,A1-B1-B2-A2-A1,1,
+112,,cups stone vine swords scroll,cups stone vine scroll,copper,Keep one suit,0,0,F3-G3-G2,1,stone
+113,ram,salt sulfur iron cups,salt sulfur iron,,Focus on existing counters,3,3,C1-D2-C3-B2-C1,1,salt sulfur
+114,,coins vine,coins vine,copper,Keep current mix,0,0,C1-D2-C3-B2-C1,1,vine
+115,,salt sulfur iron gilding wands,salt sulfur iron gilding,,Focus on existing counters,0,0,E2-F2-F4-E4-E2,1,gilding
+116,,sulfur coins wands stone,sulfur coins stone,,Keep one suit,0,0,A1-B1-B2-C2,1,stone
+117,,salt iron wands cups,salt iron wands cups,,Keep current mix,0,0,F1-G2-F3-E2-F1,1,salt
+118,ram,copper coins shutter swords,copper shutter swords,,Keep one suit,0,0,H1-G1-G2,1,
+119,,gilding wands,gilding wands,mercury,Keep current mix,0,0,A5-C5-C6-A6-A5,1,gilding
+120,,salt swords stone vine canal coins,salt stone vine canal,,Focus on existing counters,0,0,A1-B1-C1-C2,1,stone
+121,elephant,shutter coins cups,shutter coins,copper,Keep one suit,0,0,A1-A2-B2,1,
+122,,salt sulfur tin shutter cups,salt sulfur tin shutter,,Focus on tin,3,3,C3,1,salt sulfur tin
+123,,sulfur wands iron cups,sulfur wands iron,tin,Keep one suit / check reactive stock,0,0,G5-G6,1,sulfur
+124,,salt wands mercury scroll cups,salt mercury scroll,,Focus on existing counters,0,0,A4-A5-A6-A7-A8,1,mercury
+125,,vine salt swords cups,vine salt swords,,Keep one suit,0,0,C4-E4-E5-C5-C4,1,vine
+126,,copper gilding stone wands swords,copper gilding stone,,Focus on existing counters,3,3,F5-F6-F7,1,copperOre gilding
+127,,wands iron,wands iron,tin,Keep current mix / check reactive stock,0,0,B1-D1-D5-B5-B1,1,
+128,elephant,sulfur tin shutter swords,sulfur tin shutter,,Focus on tin,0,0,E2-E1-F1,1,tin
+129,,copper sulfur coins bell mercury,copper sulfur coins bell mercury,,Keep current mix,3,3,D2-D3,1,copperOre sulfur mercury
+130,,sulfur swords vine cups bell,sulfur vine bell,,Focus on bell,0,0,C1-E1-E3-C3-C1,1,vine
+131,,sulfur mercury canal salt cups,sulfur mercury canal salt,,Focus on existing counters,3,3,C2-D2-D3,1,sulfur mercury
+132,,salt wands iron stone,salt iron stone,,Focus on existing counters,0,0,F4-G5-F6-E5-F4,1,salt
+133,,copper stone gilding,copper stone gilding,,Keep current mix,2,2,D3-F5-D7-B5-D3,1,copperOre gilding
+134,elephant,salt wands shutter,salt wands shutter,,Keep current mix,0,0,A2-B2-B3-A3-A2,1,
+135,,sulfur tin scroll cups,sulfur tin scroll,,Focus on tin,3,3,C5-B5-B6,1,sulfur tin
+136,,copper cups stone swords mercury,copper stone mercury,,Focus on existing counters,3,3,G4-G5,1,copperOre mercury
+137,,bell iron wands,bell iron tin,tin,Test tin from supply,3,3,C6-B6-B5,3,bell iron tin
+138,,bell vine salt,bell vine salt,,Keep current mix,0,0,D7-C7-B7,1,
+139,elephant,copper bell wands coins,copper bell coins,,Keep one suit,0,0,B2-F2-F5-B5-B2,1,bell
+140,,sulfur swords bell iron coins,sulfur bell iron,,Focus on bell,0,0,F1-F2-F3-G3,1,bell
+141,serpents,salt sulfur scroll cups,salt sulfur scroll,,Focus on existing counters,0,0,A1-B1-B2-A2-A1,1,
+142,,salt sulfur silver shutter cups,salt sulfur silver shutter,,Focus on silver,3,3,C3,1,sulfur silver
+143,,sulfur wands vine cups,sulfur vine cups,silver,Keep one suit / check reactive stock,0,0,C1-D1,0,
+144,,salt swords mercury canal,salt mercury canal,,Focus on existing counters,3,3,C5-D5,0,mercury canal
+145,,swords wands gilding mercury,swords gilding mercury,tin,Keep one suit / check reactive stock,3,3,D5-E6-D7-C6-D5,1,gilding mercury
+146,,scroll wands salt,scroll wands salt,,Keep current mix,0,0,B3-F3-F4-B4-B3,1,
+147,,cups coins iron stone vine,coins iron stone vine,copper,Keep one suit,0,0,C1-D1-D2-E2,1,stone
+148,serpents,copper cups wands shutter,copper wands shutter,,Keep one suit,0,0,C2-D2-D7-C7-C2,1,
+149,,sulfur swords iron stone,sulfur iron stone,,Focus on existing counters,0,0,A1-A2-B2,1,stone
+150,,coins scroll salt swords,coins scroll salt swords,,Keep current mix,0,0,C1-D2-C3-B2-C1,1,
+151,,copper wands bell coins canal,copper bell coins canal,,Keep one suit,3,3,C5-D6-C7-B6-C5,1,copperOre bell
+152,,salt sulfur silver ink wands,salt sulfur silver ink,,Focus on silver,3,3,F3-G3-G4-F4,1,silver ink
+153,,cups wands ink tin,ink tin,copper,Focus on tin,0,0,D3-D4-C4-B4,1,ink
+154,serpents,sulfur mercury scroll,sulfur mercury scroll,,Keep current mix,0,0,G6-H7-G8-F7-G6,1,mercury
+155,,salt sulfur silver scroll swords,salt sulfur silver scroll,,Focus on silver,0,0,C1-E3-C5-A3-C1,1,silver
+156,,cups stone mercury,cups stone mercury,,Keep current mix,0,0,D1-E1-F1-G1,1,stone
+157,,silver wands tin gilding,silver tin gilding,,Focus on silver and tin,3,3,B6-C7-B8-A7-B6,1,silver tin gilding
+158,serpents,salt shutter wands copper,salt shutter copper,,Focus on existing counters,3,3,A6-A7,1,salt copperOre
+159,,sulfur wands bell stone iron vine,sulfur bell stone iron vine,,Focus on bell,0,0,A1-B1-B5-A5-A1,1,vine
+160,,wands stone mercury canal iron swords,stone mercury canal iron,,Focus on existing counters,0,0,F1-F2-F3,1,stone
+161,foals,sulfur swords shutter wands,sulfur swords shutter,,Keep one suit,0,0,B3-C3-C6-B6-B3,1,
+162,,lead salt sulfur cups ink,lead salt sulfur ink,,Focus on existing counters,0,0,D4,1,salt
+163,,copper salt lead vine cups,copper salt lead vine,,Focus on existing counters,0,0,C1-D2-C3-B2-C1,1,salt
+164,,ink sulfur iron,ink sulfur iron,,Keep current mix,0,0,B5-C5-C7-B7-B5,1,ink
+165,,salt ink,salt ink,silver tin,Keep current mix / check reactive stock,0,0,E4-E5-D5,1,ink
+166,,copper salt swords shutter stone,copper salt shutter stone,,Focus on existing counters,0,0,H1-H2-G2,1,stone
+167,,swords canal silver,canal silver,,Focus on silver,0,0,C1-F1-F6-C6-C1,1,canal
+168,foals,wands mercury swords scroll,mercury swords scroll,,Keep one suit,0,0,E5-F6-E7-D6-E5,1,mercury
+169,,sulfur wands iron shield cups,sulfur wands iron shield,,Keep one suit,0,0,E1-F1-F2,1,shield
+170,,sulfur wands shield gilding,sulfur wands shield gilding,,Keep current mix,3,3,D5-E6-D7-C6-D5,1,sulfur gilding
+171,,bell salt vine,bell salt vine,,Keep current mix,0,0,G2-H2-H3-G3-G2,1,vine
+172,,copper coins iron,copper coins iron,tin,Keep current mix / check reactive stock,0,0,D1-E2-D3-C2-D1,1,copperOre
+173,,lead ink canal tin wands,lead ink canal tin,,Focus on tin,3,3,E2-G4-E6-C4-E2,1,lead ink tin
+174,foals,sulfur cups stone swords mercury,sulfur stone mercury,,Focus on existing counters,0,0,D1-E1-F1,1,stone
+175,,lead salt sulfur scroll coins,lead salt sulfur scroll,,Focus on existing counters,3,3,D4,1,salt sulfur
+176,,lead silver shutter coins wands,lead silver shutter,,Focus on silver,0,0,C4,1,silver
+177,,shield copper salt swords,shield copper salt,,Focus on existing counters,3,3,D3,1,copperOre salt
+178,foals,lead sulfur cups shutter,lead sulfur shutter,,Focus on existing counters,0,0,A6-B6-B5,1,sulfur
+179,,bell salt stone wands,bell salt stone tin,tin,Test tin from supply,3,3,G7-H7-H6,4,bell salt stone tin
+180,,copper iron coins vine swords,copper iron coins vine,,Keep one suit,0,0,C1-E1-E2-C2-C1,1,vine
+181,magpie,salt mercury scroll,salt mercury scroll,,Keep current mix,0,0,F5-G5-G6-G7,1,mercury
+182,,gold sulfur cups shield shutter,gold sulfur shield shutter,,Focus on existing counters,0,0,D4,1,
+183,,silver coins gold shield,silver gold shield,,Focus on silver,0,0,B2-C2-D2-D3,1,silver
+184,,sulfur coins iron copper ink,sulfur coins iron copper ink,,Keep current mix,0,0,C3-C4-B4,1,ink
+185,,salt coins stone iron vine cups,salt stone iron vine,,Focus on existing counters,0,0,F1-F2-F3,1,stone
+186,,stone gilding salt,stone gilding salt,mercury,Keep current mix,3,3,C1-E3-C5-A3-C1,1,gilding salt
+187,,coins ink wands canal lead,ink canal lead,tin,Focus on tin / check reactive stock,3,3,C3-D4-C5-B4-C3,1,ink canal lead
+188,magpie,cups shield coins mercury,shield coins mercury,silver,Keep one suit / check reactive stock,0,0,D1-C1-C2,1,mercury
+189,,sulfur swords stone vine cups,sulfur stone vine,,Focus on existing counters,3,3,F5,1,stone vine
+190,,swords wands canal mercury scroll,canal mercury scroll,copper,Focus on existing counters,0,0,G1-G2-F2-F3,1,mercury
+191,,cups iron wands sulfur,cups iron wands sulfur,,Keep current mix,0,0,B2-C2,1,sulfur
+192,,cups bell mirror swords salt shutter,bell mirror salt shutter,,Focus on bell,0,0,E3-E4-D4-D5,1,bell
+193,,salt coins iron vine mirror swords,salt iron vine mirror,,Focus on existing counters,0,0,F1-F2-F3-F4,0,mirror
+194,magpie,lead copper coins scroll,lead copper coins scroll,,Keep current mix,0,0,C5-F5-F7-C7-C5,1,
+195,,salt sulfur ink wands coins,salt sulfur ink,,Focus on existing counters,3,3,C4,1,salt ink
+196,,sulfur gold iron mercury coins,sulfur gold iron mercury,,Focus on existing counters,3,3,D1-E2-D3-C2-D1,1,sulfur mercury
+197,,sulfur gold mirror shield coins,sulfur gold mirror shield coins,,Keep current mix,0,0,B1-C1-D1,1,sulfur
+198,magpie,cups salt shutter,cups salt shutter,,Keep current mix,0,0,C2-E2-E3-C3-C2,1,
+199,,cups gilding,cups gilding,silver tin,Keep current mix / check reactive stock,0,0,B1-E1-E2-B2-B1,1,gilding
+200,,copper bell stone ink cups,copper bell stone ink,,Focus on bell,0,0,D1-E1-F1-F2-F3,1,ink
+201,moth,lead wands stone mercury,lead stone mercury,,Focus on existing counters,0,0,F1-F2-F3,1,stone
+202,,phosphorus sulfur cups stone shield,phosphorus sulfur stone shield,,Focus on existing counters,3,3,C5-D6-C7-B6-C5,1,phosphorus sulfur
+203,,sulfur swords iron shield wands gilding,sulfur iron shield wands gilding,phosphorus,Keep one suit,3,3,B3-C4-B5-A4-B3,1,sulfur gilding
+204,,phosphorus tin salt scroll coins,phosphorus tin salt scroll,,Focus on tin,0,0,B2-B3-B4,1,phosphorus
+205,,canal salt wands vine,canal salt vine,,Focus on existing counters,0,0,C4-C3-C2,1,
+206,,silver iron ink wands,silver iron ink,gold,Focus on silver,0,0,D1-E1-E2,1,ink
+207,,mirror sulfur wands,mirror sulfur phosphorus,copper phosphorus,Test phosphorus from supply,0,0,B2-C3-B4-A3-B2,1,sulfur
+208,moth,phosphorus coins shield cups mercury,phosphorus shield mercury,,Focus on existing counters,0,0,H2-G2-F2,1,shield
+209,,salt stone vine shutter cups,salt stone vine shutter,,Focus on existing counters,0,0,D1-E1-F1,1,stone
+210,,mirror gold lead canal swords,mirror gold lead canal tin,tin,Test tin from supply,3,3,A2-A3-B3,1,lead canal tin
+211,,phosphorus sulfur bell wands coins iron,phosphorus sulfur bell iron,,Focus on bell,0,0,D1-E1-F1-F2-F3,1,sulfur
+212,,salt flower wands,salt flower tin,copper silver tin,Test tin from supply,3,3,B5-C5-C6,1,salt flower tin
+213,,sulfur salt flower,sulfur salt flower,,Keep current mix,3,3,F3-F4-E4-E5,1,sulfur salt flower
+214,moth,copper cups stone swords mercury,copper stone mercury,,Focus on existing counters,0,0,B1-B2-C2,1,mercury
+215,,phosphorus sulfur shield mercury cups,phosphorus sulfur shield mercury,,Focus on existing counters,0,0,B5-B6-C6-C7,1,sulfur
+216,,lead swords mirror salt gilding,lead swords mirror salt gilding,,Keep current mix,3,3,E1-F2-E3-D2-E1,1,salt gilding
+217,,lead sulfur flower scroll,lead sulfur flower scroll,,Keep current mix,0,0,C1-C2-B2,1,flower
+218,moth,cups swords scroll,swords scroll,silver,Keep one suit / check reactive stock,0,0,D1-F1-F2-D2-D1,1,
+219,,swords iron wands canal ink,iron wands canal ink,copper,Keep one suit,3,3,B1-C1-C4-B4-B1,1,canal ink
+220,,salt phosphorus bell coins vine,salt phosphorus bell vine,,Focus on bell,0,0,C1-D1,1,
+221,squirrel,coins shutter gold mercury wands,shutter gold mercury,,Focus on existing counters,0,0,F2-F3-F4-E4-E5,1,nugget
+222,,antimony cups shield silver tin,antimony shield silver tin,,Focus on antimony and silver and tin,3,3,C1-C2-D2,1,antimony silver tin
+223,,salt sulfur antimony stone bell vine,salt sulfur antimony stone bell vine,,Keep current mix,3,3,E1-E2-E3,2,antimony bell vine
+224,,lead iron copper salt cups ink,lead iron copper salt ink,,Focus on existing counters,0,0,F1,1,ink
+225,,tin sulfur shield flower gold swords,tin sulfur shield flower gold,,Focus on tin,3,3,E1-F1-F2,1,tin sulfur shield flower
+226,,salt antimony swords flower silver,salt antimony flower silver phosphorus,phosphorus,Test phosphorus from supply,3,3,D1-E2-D3-C2-D1,1,salt antimony flower silver
+227,,mirror stone ink,mirror stone ink,copper,Keep current mix,0,0,C3-D3-E3-E4-E5,1,stone
+228,squirrel,sulfur cups mercury shutter,sulfur mercury shutter,,Focus on existing counters,0,0,D2-E3-D4-C3-D2,1,mercury
+229,,lead coins stone cogwheel shutter swords,lead stone cogwheel shutter,,Focus on existing counters,0,0,B2-C2-C3-D3,1,stone
+230,,tin wands iron cogwheel shield,tin iron cogwheel shield,,Focus on tin,3,3,E3-F3-F4,1,tin cogwheel
+231,,wands bell iron gold gilding cups,bell iron gold gilding,,Focus on bell,2,2,E5-D5-D4,1,bell gilding
+232,,lead sulfur swords flower iron salt,lead sulfur swords flower iron salt,,Keep current mix,3,3,D3-E4-D5-C4-D3,1,lead sulfur salt
+233,,sulfur salt coins shield canal vine,sulfur salt shield canal vine,,Focus on existing counters,0,0,F7-E7-E6,1,shield
+234,squirrel,lead copper swords scroll mercury,lead copper scroll mercury,,Focus on existing counters,0,0,A2-A3-A4,1,mercury
+235,,salt antimony mirror ink cups,salt antimony mirror ink phosphorus,phosphorus,Test phosphorus from supply,0,0,C2-D3-C4-B3-C2,1,antimony
+236,,sulfur coins stone gold cups vine,sulfur stone gold vine,,Focus on existing counters,0,0,E1-D1-D2,1,stone
+237,,antimony coins bell cogwheel swords,antimony bell cogwheel,,Focus on antimony and bell,3,3,E2-E3-E4,4,antimony bell cogwheel
+238,squirrel,copper cups salt scroll,copper salt scroll tin,tin,Test tin from supply,0,0,D2-E3-D4-C3-D2,1,
+239,,phosphorus cogwheel sulfur wands coins,phosphorus cogwheel sulfur wands,,Keep one suit,0,0,F5-G6-F7-E6-F5,1,sulfur
+240,,lead coins flower iron silver,lead flower iron silver,,Focus on silver,3,3,D6-E7-D8-C7-D6,1,flower silver
+241,lion,wands shield mercury sulfur swords,shield mercury sulfur antimony,antimony,Test antimony from supply,3,3,D6-E6,1,mercury sulfur
+242,,zinc coins shutter gold mercury swords,zinc shutter gold mercury,,Focus on zinc,0,0,A3-B3,2,zinc
+243,,copper zinc salt stone ink swords,copper zinc salt stone ink,,Focus on zinc,3,3,B3-A3-A4-B4-B5,2,zinc salt ink
+244,,sulfur canal scroll salt vine,sulfur canal scroll salt vine,,Keep current mix,3,3,C1-E1-E5-C5-C1,1,canal vine
+245,,phosphorus cups mirror cogwheel shield wands,phosphorus cups mirror cogwheel shield,,Keep one suit,0,0,D1-D2-D3-D4,1,mirror
+246,,tin silver coins iron gilding stone,tin silver iron gilding stone,,Focus on silver and tin,3,3,D5-E5-E6-F6,1,tin silver stone
+247,,bell cups ink silver,bell ink silver phosphorus,phosphorus,Prefer exposed Silver trial in review,0,0,C3-C4-D4,1,bell
+248,lion,zinc shutter gold wands mercury,zinc shutter gold mercury,,Focus on zinc,0,0,G3-G4-G5,1,zinc
+249,,salt sulfur antimony elastic coins,salt sulfur antimony elastic,,Focus on antimony,3,3,A5-B5-C5-D5-E5-F5-F6,1,salt sulfur antimony elastic
+250,,lead flower cups elastic salt copper,lead flower elastic salt copper,,Focus on existing counters,3,3,C4-B4-B5-C5-D5-E5-F5-G5-H5,1,elastic salt copperOre
+251,,salt sulfur canal shield coins cups,salt sulfur canal shield,,Focus on existing counters,3,3,D1-G4-D7-A4-D1,1,sulfur canal
+252,,zinc coins cogwheel bell shield stone,zinc cogwheel bell shield stone,,Focus on bell and zinc,0,0,D3-E3-E4,1,bell
+253,,wands coins iron mirror vine canal,coins iron mirror vine canal,tin,Keep one suit / check reactive stock,0,0,E6-D6-C6-C7-C8,1,canal
+254,lion,phosphorus shutter swords,phosphorus shutter silver,copper silver,Test silver from supply,0,0,B3-C4-B5-A4-B3,1,silver
+255,,salt sulfur iron cups,salt sulfur iron,,Focus on existing counters,3,3,B4-C4,1,salt sulfur
+256,,zinc antimony cups stone iron mercury,zinc antimony stone iron mercury,,Focus on antimony and zinc,3,3,C4,1,zinc stone iron mercury
+257,,sulfur elastic coins vine wands,sulfur elastic vine,,Focus on existing counters,3,3,E1-D1-D2-E2-F2-F3-F4-F5-F6-E6-D6-C6-C7,1,sulfur elastic
+258,lion,antimony phosphorus cogwheel cups wands,antimony phosphorus cogwheel,,Focus on antimony,0,0,G2-G3-F3,1,cogwheel
+259,,lead wands stone ink cups,lead wands stone ink,,Keep one suit,0,0,E1-F1-F2-E2,1,stone
+260,,sulfur salt zinc elastic scroll wands,sulfur salt zinc elastic scroll,,Focus on zinc,3,3,F3-G3-G4-F4-F5-F6-F7-F8-G8,2,salt zinc elastic

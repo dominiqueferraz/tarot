@@ -31,13 +31,13 @@ void checkMoveResolution({
   for (final (id, route, number) in [
     ('001', 'clear', 1),
     ('005', 'clear', 5),
-    ('057', 'clear', 2),
+    ('057', 'alternate', 3),
     ('192', 'turn', 1),
     ('229', 'turn', 1),
-    ('053', 'fillStamp', 4),
-    ('072', 'withoutDiamond', 13),
-    ('092', 'vine', 7),
-    ('153', 'longFill', 9),
+    ('053', 'mercury', 6),
+    ('072', 'mercury', 9),
+    ('092', 'vine', 13),
+    ('153', 'longFill', 21),
     ('240', 'flower', 1),
   ]) {
     for (final (fast, reduced) in [
@@ -53,17 +53,44 @@ void checkMoveResolution({
           final active = ActiveDeal(puzzle, null);
           final deal = active.elements;
           final steps = switch (id) {
+            '053' => [
+              'E1 F1 F2 E2 E1',
+              'C8 B8 B7',
+              'G5 G6',
+              'F1 G1',
+              'C8 C7 C6',
+              'A2 G2 G6 A6 A2',
+              'A1 B1 B2 A2 A1',
+            ],
+            '072' => [
+              'D2 D3 D4',
+              'A6 A7',
+              'F6 F5 E5 D5',
+              'B3 B2 A2',
+              'B6 B7 B8',
+              'G5 F5',
+              'B8 C8',
+              'D4 E4 E3',
+              'F6 G6 G8 F8 F6',
+              'A2 B2 B4 A4 A2',
+            ],
             '092' => [
               'B6 B5 B4',
               'B4 E4 E6 B6 B4',
-              'F6 E6 E5 D5 C5',
-              'E7 G7 G8 E8 E7',
-              'D4 D5 D6 C6',
-              'G2 F2 F3',
-              'A2 B2 B4 A4 A2',
-              'B1 C1',
+              'A6 E6 E8 A8 A6',
+              'A7 B7 B8 C8',
+              'D5 D6 C6',
+              'A7 A6',
+              'F3 E3',
+              'E2 D2 D1',
+              'B2 B1',
+              'F2 G2 G3',
+              'A6 B6',
+              'C8',
+              'D1',
+              'B1 E1 E3 B3 B1',
             ],
-            '192' => ['A5 B5', 'D1 D2 D3'],
+            '192' => ['E7 D7', 'D1'],
             '240' => ['A2 B2 C2', 'G1 H1'],
             '229' => ['B2 C2', 'E4'],
             _ => elementReplays[id]![route]!.split(';'),
@@ -231,7 +258,7 @@ void checkMoveResolution({
           final next = cells(steps[number]);
           if (turn || panel) {
             final label = panel
-                ? 'D1'
+                ? 'F2'
                 : id == '192'
                 ? 'D3'
                 : 'D4';
@@ -251,7 +278,7 @@ void checkMoveResolution({
             }
           }
           if (id == '092') {
-            expect(deal.vines, contains(deal.size.parseCell('G6')));
+            expect(deal.vines, contains(deal.size.parseCell('E4')));
           }
           if (id == '240') {
             expect(deal.flowers, isNot(contains(deal.size.parseCell('C2'))));

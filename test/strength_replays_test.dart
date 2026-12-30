@@ -95,8 +95,14 @@ void main() {
   }
   test('other moves reopen blocked Lion jumps on 254 and 258', () {
     for (final (level, seed, count, cell, moves) in [
-      (254, 17, 13, 'C3', 'A4 B4 C4;D5 D4 C4;D4 C4 B4;F6 F7;F7 F6;D4 C4 B4'),
-      (258, 16, 31, 'F6', 'F2 F3;F4'),
+      (254, 1, 6, 'B2', 'A4 B4 B5;G2 F2 E2'),
+      (
+        258,
+        4,
+        17,
+        'E2',
+        'C2 B2 B3;E4 E3;C3 C4 B4;F6 G6;E1 D1;B4;C4 C5;D5 C5 C4;C6 C5;C6 C5;D4 D3',
+      ),
     ]) {
       final puzzle = puzzles[level - 1];
       final deal = ElementDeal(puzzle, refillSeed: seed);

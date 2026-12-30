@@ -1,0 +1,261 @@
+level,families,candidate_sets,unused_sets,repeat,pip_goals,goals_changed,numbered,authored_trumps,replay_key,turn,stroke,waves,advanced,first_wins,holdout_wins,attempts,clear_pct,lower_pct,upper_pct,confirmed,median_independent_moves
+001,,1,1,False,C,False,False,,clear,2,A2 C2 C4 A4 A2,1,cup,256,255,512,99.80,75,100,false,15.0
+002,,1,0,True,S,False,False,,clear,1,B2 D2 D4 B4 B2,1,sword,251,252,512,98.24,75,100,false,17.0
+003,,1,0,True,C,False,False,,clear,13,C2 E2 E3 C3 C2,1,cup,253,254,512,99.02,75,100,false,21.0
+004,,1,0,True,S W,False,False,,clear,2,C3 F3 F4 C4 C3,1,wand,256,253,512,99.41,75,100,false,20.0
+005,,1,0,True,C,False,True,,lastMove,26,D7,5,cup,231,212,512,86.52,75,100,false,23.0
+006,,1,0,True,C W,False,True,,alternate,10,E1 F1 F4 E4 E1,2,wand cup,252,251,512,98.24,75,100,false,24.0
+007,,1,0,True,S,False,True,,recovery,9,D1 E1 E5 D5 D1,2,sword,251,254,512,98.63,75,100,false,26.0
+008,,1,0,True,C O,False,True,,lastMove,11,D5,3,coin cup,252,250,512,98.05,75,100,false,17.0
+009,,1,0,True,O,False,True,,clear,27,C6,3,coin,256,255,512,99.80,75,100,false,23.0
+010,,1,0,True,O S W,False,True,,clear,5,F6,1,sword coin,225,218,512,86.52,75,100,false,20.0
+011,salt,1,1,False,W,False,True,,clear,8,E3 E2 E1,1,salt wand,201,202,512,78.71,75,85,false,23.0
+012,salt,1,0,True,C,False,True,,alternate,8,C3,2,salt cup,205,181,512,75.39,75,85,false,27.0
+013,salt scroll,1,1,False,,True,True,,clear,6,B6 C6 C5 C4,1,salt scroll,204,200,512,78.91,75,85,false,14.0
+014,salt scroll,1,0,True,,False,True,,chain,11,A4 A3 A2 B2 B3,1,salt scroll,176,183,512,70.12,75,85,false,19.0
+015,salt scroll,1,0,True,O,False,True,,withoutDiamond,5,C3 D3 D4 D5,1,salt coin scroll,209,201,512,80.08,75,85,false,17.0
+016,salt scroll,1,0,True,,False,True,,chain,8,F3 F4 F5,1,salt scroll,224,219,512,86.52,75,85,false,18.0
+017,salt scroll,1,0,True,,False,True,,chain,18,G5 G6 F6,1,salt scroll,113,145,512,50.39,45,55,false,19.0
+018,salt scroll,1,0,True,O,False,False,,slide0,2,E4 E5 D5 C5,1,coin scroll,197,193,512,76.17,75,85,false,24.0
+019,salt scroll,1,0,True,,False,True,fool,lastMove,6,C2 C3 D3,1,salt scroll,210,221,512,84.18,75,85,false,20.0
+020,salt scroll,1,0,True,W,False,True,,alternate,1,F4,2,salt wand,192,197,512,75.98,75,85,false,18.0
+021,gilding salt,1,1,False,,False,True,,longFill,12,E3 G5 E7 C5 E3,3,salt gilding,214,215,512,83.79,75,85,false,15.0
+022,salt scroll,1,0,True,,False,True,,chain,10,D1 E1 E2 F2,1,salt scroll,186,194,512,74.22,75,85,false,28.0
+023,gilding salt,1,0,True,,False,True,,chain,4,A2 B2 B1 C1,1,salt gilding,224,218,512,86.33,75,85,false,17.0
+024,salt scroll,2,0,True,,False,True,,clear,9,B4 B5 A5 A6 B6,1,salt scroll,110,120,512,44.92,45,55,false,19.0
+025,salt scroll,1,0,True,,True,True,,alternate,6,E1 E2 D2,1,salt scroll,203,209,512,80.47,75,85,false,22.0
+026,gilding salt sulfur,3,3,False,,False,True,,lastMove,7,B2 B3 B4,1,salt sulfur gilding,218,220,512,85.55,75,85,false,14.0
+027,salt scroll sulfur,3,2,False,,False,True,,reprise,4,E2 D2 D3,1,sulfur scroll,219,207,512,83.20,75,85,false,12.0
+028,gilding salt sulfur,4,2,True,,False,True,,reprise,5,E3 F4 E5 D4 E3,2,salt sulfur gilding,222,209,512,84.18,75,85,false,17.0
+029,salt stone sulfur,5,5,False,,True,True,,clear,1,B6 C6 C5 D5 D4 E4,1,salt sulfur,230,226,512,89.06,75,85,false,19.0
+030,salt stone sulfur,5,4,True,,False,True,,clear,9,B2 C2 C1,1,salt sulfur,212,218,512,83.98,75,85,false,30.0
+031,gilding salt sulfur,9,6,True,,False,True,fool,recovery,6,E2 G4 E6 C4 E2,4,salt sulfur gilding,214,212,512,83.20,75,85,false,17.0
+032,salt scroll sulfur,9,6,True,,False,True,,clear,10,C7 D7 E7 F7,1,salt sulfur scroll,196,193,512,75.98,75,85,false,16.0
+033,salt stone sulfur,4,2,True,,False,True,,clear,11,D2 E2 E1,1,salt sulfur,188,188,512,73.44,75,85,false,24.0
+034,salt scroll sulfur,9,6,True,,True,True,,clear,4,H6 H5 G5,2,sulfur scroll,192,199,512,76.37,75,85,false,14.0
+035,gilding sulfur,4,3,False,,True,True,fool,clear,3,E1 G3 E5 C3 E1,2,sulfur gilding,157,135,512,57.03,45,55,false,12.0
+036,salt stone sulfur,4,2,True,,False,True,,clear,1,E3,1,sulfur stone,197,191,512,75.78,75,85,false,20.0
+037,gilding salt sulfur,4,2,True,,True,True,,clear,1,E5 F6 E7 D6 E5,1,salt sulfur gilding,233,228,512,90.04,75,85,false,17.0
+038,salt scroll,6,3,True,,True,False,fool,chain,2,C8 D8 D7 D6 C6,1,salt scroll,165,170,512,65.43,75,85,true,17.0
+039,salt scroll sulfur,9,6,True,,True,True,,fillStamp,5,G3 G4 F4,2,salt sulfur scroll,204,201,512,79.10,75,85,false,17.0
+040,salt scroll sulfur,4,2,True,,True,True,,clear,9,C2 C1,1,sulfur salt,83,90,512,33.79,75,85,true,27.0
+041,salt scroll,6,3,True,,True,True,,withoutDiamond,12,E3 E4 E5 E6 D6,2,salt scroll,197,199,512,77.34,75,85,false,12.0
+042,gilding salt scroll stone sulfur,1,1,False,,True,True,fool,alternate,3,E3 D3 D4 C4 C5 C6,2,gilding salt stone scroll,53,59,512,21.88,45,55,true,19.0
+043,salt scroll sulfur,4,2,True,,False,True,,clear,3,F4 F5 E5,1,salt sulfur scroll,218,216,512,84.77,75,85,false,9.0
+044,scroll sulfur,4,3,False,,True,True,,clear,3,C3 D3 E3,1,sulfur scroll,245,234,512,93.55,75,85,true,16.0
+045,salt scroll sulfur,4,2,True,,True,True,magician,clear,4,E2 D2 D3 D4 E4,1,sulfur scroll,194,200,512,76.95,75,85,false,11.0
+046,gilding salt scroll stone sulfur,1,0,True,,True,True,fool magician,lastMove,1,D5 E6 D7 C6 D5,1,sulfur salt gilding,149,153,512,58.98,75,85,true,16.0
+047,salt scroll stone sulfur,1,1,False,,True,True,,clear,10,B3 B2 C2,1,sulfur salt,30,29,512,11.52,75,85,true,29.0
+048,gilding salt scroll stone sulfur,1,0,True,,True,False,,clear,2,B4 B5 B6,1,scroll sulfur gilding,49,43,512,17.97,75,85,true,22.0
+049,gilding salt scroll sulfur,1,1,False,,True,True,magician,clear,4,C6 C7 B7,1,gilding sulfur scroll,18,17,512,6.84,20,30,true,14.0
+050,gilding salt scroll sulfur,1,0,True,,True,False,,clear,4,H7 H6 G6 G5 F5,1,sulfur scroll gilding,256,256,512,100.00,75,85,true,16.0
+051,salt scroll sulfur,1,0,True,,True,True,,recovery,11,A1 B1 C1,1,sulfur salt,111,100,512,41.21,75,85,true,16.0
+052,mercury salt scroll sulfur,4,4,False,,False,True,,longFill,4,E3 F3 F2,1,salt sulfur scroll,196,201,512,77.54,75,85,false,19.0
+053,gilding mercury salt scroll sulfur,1,1,False,,True,True,,clear,1,D5 D4 E4 E5 E6 D6,1,mercury gilding salt sulfur,137,131,512,52.34,75,85,true,21.0
+054,gilding mercury salt scroll stone sulfur,1,1,False,,True,True,magician,longFill,1,F1 G2 F3 E2 F1,1,sulfur salt mercury gilding,98,91,512,36.91,45,55,true,19.0
+055,gilding mercury salt stone,15,12,False,,True,True,magician,clear,2,D5 D4 E4 F4,1,salt mercury,191,201,512,76.56,75,85,false,26.0
+056,gilding salt scroll stone sulfur,1,0,True,,True,True,,clear,6,C1 B1,1,sulfur gilding salt,157,159,512,61.72,75,85,true,21.0
+057,gilding scroll shutter stone sulfur,15,15,False,,True,True,,clear,2,D7 E7 E8 D8,1,stone gilding scroll,209,209,512,81.64,75,85,false,20.5
+058,salt scroll shutter stone,4,4,False,,True,True,,chain,5,G8 F8 E8,1,stone scroll,40,33,512,14.26,75,85,true,32.0
+059,gilding mercury salt scroll stone,21,18,False,,True,False,,alternate,4,E5 F5 F6 F7,1,stone mercury gilding scroll,181,189,512,72.27,75,85,false,28.0
+060,gilding mercury salt stone sulfur,21,17,False,,True,False,fool,clear,2,B5 C5 C4 C3 C2 C1,1,sulfur mercury salt gilding,188,193,512,74.41,75,85,false,23.0
+061,gilding mercury salt scroll stone sulfur,7,6,True,,True,True,fool magician,clear,5,B3 C4 B5 A4 B3,1,sulfur salt gilding scroll,50,63,512,22.07,45,55,true,19.0
+062,salt scroll sulfur,16,13,True,,True,True,,withoutDiamond,2,C4 C5 D5 D6 D7 E7 E6 E5,1,sulfur scroll,182,189,512,72.46,75,85,false,15.0
+063,gilding salt scroll stone sulfur,6,4,True,,True,True,magician,clear,8,A2 D2 D3 A3 A2,1,sulfur gilding scroll,79,72,512,29.49,75,85,true,29.0
+064,mercury scroll stone sulfur,15,12,False,,True,False,,clear,3,D5 C5 C4 D4 E4,1,mercury sulfur,200,191,512,76.37,75,85,false,23.0
+065,gilding salt scroll shutter stone sulfur,1,1,False,,True,True,,clear,2,A6 B6 B7 C7,1,gilding stone scroll shutter,131,119,512,48.83,75,85,true,15.0
+066,gilding mercury salt stone sulfur,21,16,True,,True,False,magician,lastMove,5,A3 A4 B4 C4 C5 C6 C7,1,mercury salt sulfur gilding,69,91,512,31.25,20,30,false,13.0
+067,salt scroll shutter sulfur,14,11,False,,True,True,,clear,20,C3 C2 D2,1,salt sulfur,47,44,512,17.77,75,85,true,27.0
+068,gilding mercury scroll stone sulfur,21,16,False,,True,True,magician,clear,4,C5 C6 B6 A6 A5 A4 A3,1,mercury sulfur gilding,152,144,512,57.81,75,85,true,28.0
+069,salt scroll sulfur,9,7,True,,True,True,,clear,5,D4,2,salt scroll,161,153,512,61.33,75,85,true,24.0
+070,mercury salt scroll shutter sulfur,21,15,False,,True,True,popess,longFill,4,E2 H5 E8 B5 E2,1,salt sulfur mercury,57,51,512,21.09,75,85,true,28.5
+071,gilding mercury scroll shutter stone sulfur,7,5,False,,True,True,popess,outlet1,6,F3 F4 E4 D4,1,stone gilding scroll shutter,223,229,512,88.28,75,85,false,24.0
+072,canal mercury salt scroll shutter sulfur,21,21,False,,True,True,,clear,10,G8 F8 F7,1,scroll mercury,10,7,512,3.32,75,85,true,32.0
+073,canal mercury salt scroll stone sulfur,21,20,False,,True,False,,recovery,4,D4 C4 C3 B3 B4,1,canal salt mercury sulfur,175,175,512,68.36,75,85,true,25.0
+074,gilding mercury salt scroll stone sulfur,28,23,True,,True,True,fool popess,clear,6,H7 H6 G6,3,stone sulfur gilding scroll,85,112,512,38.48,75,85,true,26.0
+075,gilding mercury salt shutter stone sulfur,28,23,False,,True,False,,clear,2,G6 H7 G8 F7 G6,1,mercury salt sulfur gilding,140,154,512,57.42,45,55,false,20.0
+076,scroll sulfur,6,4,True,,True,True,,chain,5,E6 D6 C6 B6 B5 B4 B3,1,sulfur scroll,91,79,512,33.20,75,85,true,21.0
+077,copper salt scroll sulfur,20,20,False,,True,True,,clear,6,F1 E1 E2 E3,1,salt sulfur copperOre,200,201,512,78.32,75,85,false,14.0
+078,canal copper gilding,14,14,False,,True,True,magician,clear,6,B6 C6 C5 B5,1,copperOre canal gilding,219,224,512,86.52,75,85,false,20.0
+079,copper gilding salt stone,34,31,False,,True,True,,longFill,6,C2 C3 C4,1,salt copperOre gilding,209,213,512,82.42,75,85,false,25.0
+080,copper mercury salt stone,68,61,False,,True,True,fool magician,clear,1,B3 B2 C2 C3 C4 C5 C6,1,mercury copperOre salt,235,245,512,93.75,75,85,true,18.0
+081,copper gilding,16,12,False,,True,False,,clear,7,B4 B5 A5,1,gilding copperOre,246,251,512,97.07,75,85,true,16.0
+082,copper gilding salt stone sulfur,55,53,False,,True,True,,longFill,6,D2 D1 C1,1,sulfur gilding copperOre,198,195,512,76.76,75,85,false,18.0
+083,canal copper mercury scroll shutter sulfur,84,78,False,,True,True,popess,clear,1,F6 G7 F8 E7 F6,1,sulfur canal copperOre mercury,68,71,512,27.15,20,30,false,12.0
+084,copper mercury shutter stone,68,61,False,,True,True,popess,clear,1,B8 B7 B6 C6,1,copperOre mercury,238,228,512,91.02,75,85,false,21.0
+085,canal copper gilding salt shutter,125,117,False,,True,False,,withoutDiamond,7,F4 H6 F8 D6 F4,1,salt canal copperOre gilding,219,222,512,86.13,75,85,false,28.0
+086,copper mercury scroll shutter stone,125,116,False,,True,True,fool magician,recovery,2,D4,1,mercury stone scroll,220,227,512,87.30,75,85,false,20.0
+087,copper mercury scroll shutter sulfur,125,115,False,,True,True,popess,clear,7,C6 D6 D7 D8,1,sulfur scroll copperOre,165,166,512,64.65,75,85,true,21.0
+088,copper gilding,15,10,True,,True,False,popess,clear,3,F3 F4 F5,1,copperOre gilding,16,26,512,8.20,20,30,true,12.0
+089,mercury scroll shutter stone,68,60,False,,True,True,magician,clear,18,B3 E3 E5 B5 B3,1,stone scroll,125,133,512,50.39,75,85,true,28.0
+090,canal mercury salt scroll shutter,125,114,False,,True,True,,clear,4,F7 H7 H8 F8 F7,1,canal scroll shutter,184,176,512,70.31,75,85,false,26.0
+091,copper gilding shutter stone sulfur,55,51,False,,True,True,,alternate,3,C4 D4 E4,1,sulfur copperOre gilding,218,219,512,85.35,75,85,false,24.0
+092,copper salt scroll sulfur vine,65,65,False,,True,True,,clear,3,H8 G8 F8 E8 E7 F7 F6 E6 E5 E4 F4,1,salt sulfur scroll,207,201,512,79.69,75,85,false,16.0
+093,salt scroll sulfur vine,46,46,False,,True,False,fool popess,longFill,4,C5 C6 B6,1,salt vine scroll,180,179,512,70.12,75,85,false,21.0
+094,gilding salt scroll stone sulfur,55,50,True,,True,True,,fillStamp,5,G5 G6 F6,1,stone gilding sulfur scroll,181,178,512,70.12,75,85,false,25.0
+095,copper salt stone sulfur,65,59,False,,True,True,empress,lastMove,9,B4 B3 B2 C2 C1,1,salt sulfur copperOre,245,244,512,95.51,75,85,true,20.0
+096,mercury scroll shutter sulfur,166,152,False,,True,True,empress,clear,5,F3 E3 D3 D4,1,sulfur mercury scroll,193,200,512,76.76,75,85,false,22.0
+097,mercury shutter,23,18,False,,True,True,empress,chain,6,G3 H4 G5 F4 G3,1,mercury shutter,145,148,512,57.23,20,30,true,8.0
+098,copper gilding,23,17,True,,True,False,magician,clear,1,G1 H2 G3 F2 G1,1,copperOre gilding,182,182,512,71.09,75,85,false,20.0
+099,gilding salt vine,88,84,False,,True,True,empress,clear,1,A5 G5 G6 A6 A5,1,gilding vine,232,228,512,89.84,75,85,false,15.0
+100,mercury salt stone sulfur,68,57,False,,True,True,,alternate,6,C1 D1 E1 E2 E3 D3 C3,1,salt sulfur mercury,217,228,512,86.91,75,85,false,17.0
+101,mercury scroll shutter stone,68,56,True,,True,True,,withoutDiamond,9,D4 D5 E5,1,mercury scroll,59,59,512,23.05,75,85,true,29.0
+102,iron salt sulfur,18,18,False,,True,True,,clear,2,E4,1,salt iron,230,218,512,87.50,75,85,false,17.0
+103,copper gilding iron stone vine,167,167,False,,True,False,,clear,5,D3 E4 D5 C4 D3,1,copperOre gilding vine,129,130,512,50.59,45,55,false,22.0
+104,canal gilding mercury salt shutter,357,342,False,,True,False,,lastMove,6,E1 F2 E3 D2 E1,1,canal salt gilding shutter,191,195,512,75.39,75,85,false,28.0
+105,copper mercury scroll shutter stone,357,341,True,,True,True,fool,clear,6,C8 C7 B7 B6 C6 C5,1,copperOre mercury,134,141,512,53.71,75,85,true,23.0
+106,copper gilding,18,13,True,,True,False,,clear,1,E1 G3 E5 C3 E1,1,copperOre gilding,249,250,512,97.46,75,85,true,16.0
+107,copper gilding iron sulfur vine,357,341,False,,True,True,empress magician,longFill,1,C2 E4 C6 A4 C2,1,sulfur copperOre gilding vine,183,200,512,74.80,75,85,false,19.0
+108,mercury scroll shutter sulfur,120,108,True,,True,False,,withoutDiamond,8,D5 D4 E4 E3 D3 C3 B3,1,sulfur mercury,95,89,512,35.94,45,55,true,21.0
+109,salt stone,27,21,False,,True,True,,chain,2,D4,1,salt stone,222,231,512,88.48,75,85,false,12.0
+110,canal iron mercury scroll shutter,357,340,False,,True,True,empress,alternate,12,E2 E3 E4,1,mercury canal scroll,189,184,512,72.85,75,85,false,26.0
+111,copper salt shutter sulfur vine,357,339,False,,True,True,popess,alternate,11,C1 C2,1,salt sulfur copperOre,164,159,512,63.09,75,85,true,19.0
+112,copper scroll stone vine,258,242,False,,True,True,,clear,7,B3 C3 C2,1,stone scroll copperOre,194,179,512,72.85,75,85,false,19.0
+113,iron salt scroll sulfur,65,60,False,,True,False,,clear,4,D2 D3 C3,1,sulfur scroll,10,6,512,3.13,45,55,true,22.0
+114,canal copper stone vine,258,240,False,,True,True,,alternate,6,B2 G2 G3 B3 B2,2,stone canal,245,250,512,96.68,75,85,true,13.0
+115,gilding iron salt sulfur,111,103,False,,True,True,emperor,fillStamp,10,E2 F2 G2,1,salt sulfur gilding,172,172,512,67.19,75,85,true,19.0
+116,mercury scroll shutter stone sulfur,246,231,False,,True,True,emperor,lastMove,14,F5 E5 E6,1,sulfur scroll shutter,109,132,512,47.07,75,85,true,24.0
+117,gilding iron salt,63,58,False,,True,False,,alternate,4,E5 F5 F6,1,iron gilding,190,174,512,71.09,75,85,false,27.0
+118,copper mercury shutter,70,67,False,,True,True,magician,withMagician,9,A3 A4 A5 B5 B6 C6 C7 D7,1,copperOre mercury,197,204,512,78.32,75,85,false,22.0
+119,iron mercury,27,20,False,,True,True,,clear,4,C4 B4 B3,1,mercury,247,252,512,97.46,75,85,true,11.0
+120,canal gilding salt stone sulfur vine,139,132,False,,True,False,popess,clear,2,C4 D5 C6 B5 C4,1,salt vine canal sulfur gilding,200,206,512,79.30,75,85,false,22.0
+121,copper scroll shutter,30,28,False,,True,True,,alternate,11,B7 A7 A6 A5 B5 C5,1,scroll copperOre,74,61,512,26.37,45,55,true,22.0
+122,salt shutter sulfur tin,55,55,False,,True,True,,clear,1,C3,1,salt sulfur tin,236,237,512,92.38,75,85,true,17.0
+123,gilding tin,5,5,False,,True,True,,clear,10,B5 C6 B7 A6 B5,2,gilding tin,252,252,512,98.44,75,85,true,12.0
+124,copper mercury scroll stone tin,371,354,False,,True,True,,clear,10,D3 E3 F3,1,scroll copperOre tin,231,239,512,91.80,75,85,true,16.0
+125,salt shutter stone vine,166,148,False,,True,False,magician popess,chain,7,A3 G3 G5 A5 A3,1,vine shutter,244,242,512,94.92,75,85,true,22.0
+126,canal copper gilding stone,65,58,False,,True,False,,clear,4,D4 D5 C5,1,gilding stone canal,208,204,512,80.47,45,55,true,17.0
+127,copper gilding iron tin vine,650,629,False,,True,True,,alternate,10,G6 H7 G8 F7 G6,2,iron copperOre gilding vine tin,209,219,512,83.59,75,85,false,23.0
+128,iron shutter sulfur tin,120,113,False,,True,True,,clear,17,A5 B5 C5,1,sulfur tin shutter iron,145,139,512,55.47,75,85,true,25.0
+129,bell copper mercury sulfur,175,175,False,,True,True,,alternate,1,F2 E2 D2 D3 C3,1,copperOre sulfur mercury,234,229,512,90.43,75,85,true,19.0
+130,bell iron scroll tin vine,415,415,False,,True,True,,outlet1,3,E7 D7 C7,4,vine bell iron tin scroll,231,238,512,91.60,75,85,true,14.0
+131,canal mercury salt shutter sulfur,616,596,False,,True,False,,clear,12,E4 G6 E8 C6 E4,1,sulfur canal salt,241,246,512,95.12,75,85,true,22.0
+132,gilding iron salt stone vine,1065,1041,False,,True,True,fool magician,clear,1,A2 C2 C7 A7 A2,1,gilding vine,9,15,512,4.69,20,30,true,15.0
+133,copper gilding scroll stone tin,441,436,False,,True,True,,clear,1,D3 F5 D7 B5 D3,1,copperOre stone gilding tin,208,213,512,82.23,75,85,false,18.0
+134,bell canal mercury salt shutter,455,447,False,,True,True,,clear,5,B6 A6 A5 B5,1,mercury canal,165,159,512,63.28,75,85,true,30.0
+135,scroll sulfur tin,126,119,False,,True,True,pope,lastMove,4,D3 E3 E4,1,sulfur tin scroll,194,198,512,76.56,75,85,false,20.0
+136,copper iron mercury shutter stone,1065,1038,False,,True,True,pope,longFill,5,E2,1,copperOre mercury shutter,169,170,512,66.21,75,85,true,31.0
+137,bell iron tin,126,118,False,,True,True,pope,alternate,5,B4 B3 B2,3,bell iron tin,249,247,512,96.88,75,85,true,8.0
+138,bell gilding salt vine,585,560,False,,True,True,pope,clear,5,D1 E1 E2 E3,2,bell salt gilding,133,138,512,52.93,75,85,true,20.0
+139,bell copper iron tin,194,186,False,,True,True,,trumpet,8,C4 D4 D5,7,copperOre bell iron tin,183,179,512,70.70,75,85,false,12.0
+140,iron mercury stone sulfur tin,1065,1037,False,,True,True,empress,clear,7,G2 F2 F3 E3,1,sulfur iron stone tin,256,256,512,100.00,75,85,true,13.0
+141,salt scroll shutter sulfur,194,185,True,,True,True,,clear,12,E3 E4 E5,1,salt sulfur scroll,42,27,512,13.48,45,55,true,22.0
+142,salt shutter silver sulfur,161,161,False,,True,True,,clear,1,C3,1,sulfur silver,224,229,512,88.48,75,85,false,27.0
+143,silver vine,8,8,False,,True,True,,chain,5,F4 G5 F6 E5 F4,1,vine silver,223,210,512,84.57,75,85,false,10.0
+144,canal copper mercury scroll silver,1720,1691,False,,True,True,,recovery,1,G2 H3 G4 F3 G2,1,mercury canal copperOre silver,213,217,512,83.98,75,85,false,22.0
+145,gilding salt silver tin vine,1720,1690,False,,True,True,pope,lastMove,1,C3 D4 C5 B4 C3,1,gilding salt silver vine tin,220,223,512,86.52,75,85,false,15.0
+146,salt scroll silver vine,850,822,False,,True,True,,longFill,7,C3 B3 A3,2,scroll salt silver,180,185,512,71.29,75,85,false,17.0
+147,copper gilding iron stone vine,616,592,True,,True,False,popess,clear,2,B4,1,stone vine gilding copperOre,144,140,512,55.47,75,85,true,29.0
+148,copper mercury shutter silver,465,447,False,,True,True,,clear,4,D6 E7 D8 C7 D6,1,mercury silver,65,69,512,26.17,45,55,true,16.0
+149,iron stone sulfur,276,265,False,,True,True,,chain,2,C4,1,sulfur iron,219,219,512,85.55,75,85,false,18.0
+150,gilding scroll shutter silver tin,770,764,False,,True,True,,clear,6,D3 D4 C4,1,tin gilding scroll,142,159,512,58.79,75,85,true,25.0
+151,bell canal copper gilding stone,231,226,False,,True,False,popess,recovery,10,A2 A1,1,copperOre canal gilding,256,256,512,100.00,75,85,true,17.0
+152,ink salt silver sulfur,185,185,False,,True,True,,alternate,6,D1 G4 D7 A4 D1,1,salt sulfur silver,164,163,512,63.87,75,85,true,20.0
+153,copper ink tin,45,45,False,,True,True,emperor pope,longFill,9,G4 F4 F3,2,ink tin copperOre,204,196,512,78.13,75,85,false,15.0
+154,canal copper mercury shutter tin,780,768,False,,True,True,magician,longFill,18,A3 A4 B4,2,tin canal copperOre,230,229,512,89.65,75,85,true,22.0
+155,salt scroll silver sulfur,455,441,False,,True,True,lovers,alternate,2,A3 A4 B4 B3 C3,1,salt sulfur scroll,219,224,512,86.52,75,85,false,18.0
+156,iron mercury shutter silver stone,2180,2146,False,,True,True,lovers,withoutDiamond,2,B1 C2 B3 A2 B1,1,mercury shutter silver,96,91,512,36.52,75,85,true,28.0
+157,bell gilding iron silver tin vine,3250,3242,False,,True,True,lovers,recovery,3,B1 D1 D4 B4 B1,6,silver tin gilding bell iron,193,193,512,75.39,45,55,true,10.0
+158,copper salt shutter tin,310,299,False,,True,True,,longFill,10,A2 A3 A4,1,salt copperOre tin,235,228,512,90.43,75,85,false,20.0
+159,iron stone sulfur tin vine,2180,2145,False,,True,True,,clear,16,G5 H5 H6,1,sulfur iron vine tin,248,252,512,97.66,75,85,true,18.0
+160,canal iron mercury stone,464,440,False,,True,False,popess,clear,6,C4 C3 C2,1,canal iron,234,243,512,93.16,75,85,true,19.0
+161,bell mercury scroll shutter,465,443,False,,True,True,,fillStamp,9,F6 G6 G7,1,mercury scroll,152,163,512,61.52,75,85,true,29.0
+162,ink lead salt sulfur,398,398,False,,True,True,,longFill,7,C3 E5 C7 A5 C3,1,salt sulfur,192,181,512,72.85,75,85,false,23.0
+163,copper gilding lead vine,251,250,False,,True,False,fool,recovery,17,D6 E7 D8 C7 D6,1,copperOre lead gilding,142,150,512,57.03,45,55,false,17.0
+164,ink iron scroll sulfur,715,687,False,,True,False,popess,clear,7,G6 F6 E6,1,iron scroll,235,246,512,93.95,75,85,true,21.0
+165,ink salt silver tin,1433,1395,False,,True,True,,recovery,6,E8 E7 E6,1,salt ink tin silver,226,236,512,90.23,75,85,false,12.0
+166,copper gilding salt shutter stone,1260,1252,False,,True,True,,clear,1,B1 C2 B3 A2 B1,1,copperOre salt gilding,240,236,512,92.97,75,85,true,18.0
+167,canal gilding silver,231,221,False,,True,True,,clear,3,E5 E4 F4,1,canal silver gilding,208,212,512,82.03,75,85,false,18.0
+168,canal copper mercury,231,223,False,,True,True,fool,clear,5,G5 H6 G7 F6 G5,1,mercury copperOre canal,134,118,512,49.22,45,55,false,13.0
+169,gilding iron shield stone sulfur,680,680,False,,True,True,,lastMove,4,D3,1,sulfur shield stone gilding,214,218,512,84.38,75,85,false,28.0
+170,shield shutter tin,57,57,False,,True,True,lovers,recovery,13,F1 F2 E2 E3,2,shield tin,256,254,512,99.61,75,85,true,10.0
+171,bell scroll silver vine,1876,1837,False,,True,True,,longFill,5,A2 B2 B3,4,bell silver scroll,197,196,512,76.76,75,85,false,19.0
+172,copper iron tin,288,276,False,,True,True,emperor,clear,10,E4 E3 E2,1,copperOre iron tin,241,242,512,94.34,75,85,true,19.0
+173,bell canal ink lead tin,4788,4750,False,,True,True,,clear,2,C4 C5 B5 B6,2,lead ink canal tin bell,161,172,512,65.04,45,55,true,13.0
+174,iron mercury,35,30,True,,True,False,,clear,9,H2 H3 G3 G2,1,iron,226,228,512,88.67,75,85,false,16.0
+175,lead salt scroll sulfur,916,900,False,,True,True,chariot,recovery,7,C5 D6 C7 B6 C5,1,lead salt sulfur,188,187,512,73.24,75,85,false,25.0
+176,bell lead shield shutter silver,1940,1930,False,,True,True,chariot,fillStamp,6,F3 E3 D3,4,lead silver bell,232,242,512,92.58,75,85,true,21.0
+177,copper gilding salt shield,424,413,False,,True,False,chariot,alternate,6,C1 D1 D2 E2,1,copperOre salt gilding,250,245,512,96.68,75,85,true,21.0
+178,lead shutter silver sulfur,665,652,False,,True,True,,clear,3,C2 D3 C4 B3 C2,1,sulfur silver,138,139,512,54.10,75,85,true,28.0
+179,bell salt stone tin,916,897,False,,True,True,,clear,4,G7 H7 H6,2,bell salt tin,219,212,512,84.18,75,85,false,16.0
+180,bell copper iron vine,1876,1832,False,,True,True,fool,clear,17,C8 B8 B7 B6,2,copperOre bell,247,245,512,96.09,75,85,true,21.0
+181,mercury scroll stone,294,283,False,,True,True,,longFill,3,E1 F1 F2 E2,1,mercury scroll stone,160,163,512,63.09,45,55,true,14.0
+182,gold shield shutter sulfur,344,344,False,,True,True,,clear,6,F4 E4 E5,1,nugget sulfur,226,222,512,87.50,75,85,false,22.0
+183,gilding gold shield silver tin,986,986,False,,True,True,,alternate,16,G4 F4 F3,3,silver nugget shield tin gilding,153,155,512,60.16,75,85,true,25.0
+184,canal copper ink iron sulfur,2080,2053,False,,True,False,fool magician,alternate,1,C7 D7 D6 C6 B6,1,ink canal,210,202,512,80.47,75,85,false,19.0
+185,iron salt shutter stone vine,2080,2052,False,,True,False,,chain,5,G5 H6 G7 F6 G5,1,salt shutter,169,169,512,66.02,75,85,true,29.0
+186,gilding gold mercury salt silver stone,13846,13837,False,,True,True,,clear,1,C6 D7 C8 B7 C6,1,gilding salt silver mercury,207,220,512,83.40,75,85,false,18.0
+187,canal copper gilding ink lead tin,13846,13836,False,,True,True,,alternate,7,B7 B6 B5,2,ink canal lead copperOre tin,126,139,512,51.76,75,85,true,19.0
+188,gold scroll shield silver tin,2926,2911,False,,True,True,,fillStamp,8,A8 A7 A6 B6,2,shield nugget scroll silver tin,73,83,512,30.47,45,55,true,20.0
+189,stone sulfur vine,602,584,False,,True,True,,clear,4,F5,1,sulfur stone vine,224,218,512,86.33,75,85,false,11.0
+190,canal copper gold mercury scroll shutter,13846,13835,False,,True,True,,clear,3,E2 F2 F3 F4 E4,1,canal mercury copperOre,195,184,512,74.02,75,85,false,26.0
+191,bell gold iron salt tin,2926,2913,False,,True,True,lovers pope,withoutDiamond,1,E2 F2 F3,3,iron bell tin salt,249,249,512,97.27,75,85,true,17.0
+192,bell gold mirror shutter tin,1295,1295,False,,True,True,popess,longFill,5,E7 D7 D6 D5,4,bell shutter nugget tin,254,253,512,99.02,75,85,true,16.0
+193,iron mirror salt vine,306,306,False,,True,False,chariot,chain,6,D1 E2 D3 C2 D1,1,salt vine,204,213,512,81.45,75,85,false,25.0
+194,copper lead scroll,160,155,False,,True,False,chariot magician,longFill,8,F6 F7 E7,1,lead copperOre scroll,113,112,512,43.95,45,55,false,21.0
+195,ink salt sulfur,708,688,False,,True,True,justice,alternate,2,C4,1,salt sulfur ink,251,249,512,97.66,75,85,true,9.0
+196,bell gold iron shield silver vine,20748,20736,False,,True,True,justice,alternate,5,D5 E5 E4 E3 E2 E1 D1 D2,4,bell silver,73,86,512,31.05,75,85,true,27.0
+197,bell mirror shield sulfur,1659,1638,False,,True,True,justice,directional,9,G4 G5 G6,2,sulfur bell,219,214,512,84.57,75,85,false,22.0
+198,mercury mirror salt shutter,1680,1652,False,,True,True,popess,clear,7,G5 G4 G3 F3 E3 D3 C3 C2 C1,1,salt mercury,203,200,512,78.71,75,85,false,22.0
+199,gilding silver tin,441,427,False,,True,True,emperor magician,directional,5,F4 G5 F6 E5 F4,3,gilding tin silver,201,211,512,80.47,75,85,false,13.0
+200,bell copper ink mirror stone,9394,9348,False,,True,True,,clear,17,D1,2,bell stone,145,151,512,57.81,75,85,true,20.0
+201,lead mercury scroll shutter,640,621,False,,True,False,chariot,recovery,3,C3 B3 B4,1,mercury scroll,41,36,512,15.04,45,55,true,22.0
+202,phosphorus shield stone sulfur,525,525,False,,True,True,,alternate,2,C5 D6 C7 B6 C5,1,phosphorus sulfur,197,196,512,76.76,75,85,false,23.0
+203,gilding iron phosphorus shield silver sulfur,4347,4347,False,,True,True,,clear,1,B3 C4 B5 A4 B3,1,sulfur shield gilding silver,68,64,512,25.78,75,85,true,30.0
+204,canal copper phosphorus salt tin,6006,5991,False,,True,True,empress,longFill,5,C3 E5 C7 A5 C3,2,tin salt copperOre canal,136,122,512,50.39,75,85,true,20.0
+205,canal phosphorus salt shutter vine,12824,12776,False,,True,True,emperor magician,clear,2,D7 C7 C6,1,canal vine,78,75,512,29.88,75,85,true,30.0
+206,gold ink iron phosphorus silver,12824,12775,False,,True,True,,chain,11,B5 B6 C6 D6,1,silver nugget,168,164,512,64.84,75,85,true,25.0
+207,copper gilding mirror phosphorus,870,856,False,,True,False,,alternate,5,D2 F4 D6 B4 D2,1,gilding copperOre phosphorus,222,219,512,86.13,45,55,true,19.0
+208,mercury phosphorus scroll,288,279,False,,True,False,,clear,4,D6 C6 B6,1,mercury scroll,159,148,512,59.96,75,85,true,25.0
+209,bell ink phosphorus shutter stone,12824,12774,False,,True,True,,chain,21,E3 F4 E5 D4 E3,1,shutter phosphorus,161,172,512,65.04,75,85,true,29.0
+210,canal gold lead mirror tin,6006,5990,False,,True,True,,longFill,13,B3 A3 A4,3,nugget lead canal tin,246,249,512,96.68,75,85,true,18.0
+211,gilding iron phosphorus,270,261,False,,True,False,popess,clear,14,D7 C7 C6,1,iron gilding,188,203,512,76.37,75,85,false,25.0
+212,flower gold phosphorus silver tin vine,12950,12950,False,,True,True,,clear,10,D3 D2 D1 C1,1,phosphorus tin silver,241,241,512,94.14,75,85,true,17.0
+213,bell flower salt vine,932,932,False,,True,True,,clear,2,D7 C7 C6 C5,1,salt flower bell,256,255,512,99.80,45,55,true,6.0
+214,copper flower mercury scroll stone,8316,8296,False,,True,True,,clear,3,D8 E8 F8 F7,1,copperOre stone mercury flower scroll,231,227,512,89.45,75,85,false,14.0
+215,mercury phosphorus shield sulfur,4932,4879,False,,True,True,hermit,chain,4,F5 F6 E6 D6 C6 B6,1,sulfur mercury,197,193,512,76.17,75,85,false,23.0
+216,gold iron lead salt shield,6006,5989,False,,True,True,hermit,clear,15,F7 G7,1,lead nugget,145,155,512,58.59,75,85,true,26.0
+217,bell flower ink lead mirror sulfur,43470,43455,False,,True,True,pope,clear,2,F6 E6 E5 E4 E3,1,flower bell ink,214,219,512,84.57,75,85,false,17.0
+218,scroll shutter silver tin,2808,2776,False,,True,True,fool justice,clear,10,D7,1,scroll tin shutter silver,165,162,512,63.87,75,85,true,23.0
+219,bell canal copper ink iron mirror,43470,43454,False,,True,True,magician,clear,1,E1 F2 E3 D2 E1,1,canal ink copperOre,109,88,512,38.48,75,85,true,30.0
+220,flower gilding phosphorus stone vine,6420,6387,False,,True,False,hermit,clear,5,E3 E4 E5 F5,1,vine flower stone,224,221,512,86.91,75,85,false,22.0
+221,flower gold mercury shutter,2808,2775,False,,True,True,,withoutDiamond,4,B4 C4 C3 C2,1,nugget mercury flower,188,179,512,71.68,45,55,true,13.0
+222,antimony shield silver tin,624,624,False,,True,True,,alternate,12,D5 D4 E4,3,antimony silver tin,173,168,512,66.60,75,85,true,22.0
+223,antimony salt shield stone sulfur vine,7092,7092,False,,True,False,,directional,5,E8,1,sulfur antimony vine,160,159,512,62.30,75,85,true,27.0
+224,antimony canal copper ink lead salt,61092,61074,False,,True,True,,clear,4,E6,1,salt antimony canal,213,218,512,84.18,75,85,false,22.0
+225,antimony flower gilding shutter sulfur,22332,22277,False,,True,True,,clear,6,F5,1,sulfur flower antimony gilding,159,174,512,65.04,75,85,true,21.0
+226,antimony gilding iron phosphorus silver,22332,22276,False,,True,True,,clear,1,E6 F7 E8 D7 E6,1,antimony silver gilding,95,109,512,39.84,45,55,false,21.0
+227,antimony copper ink mirror silver,22332,22275,False,,True,True,,withoutDiamond,11,E6,1,antimony silver copperOre,207,214,512,82.23,75,85,false,17.0
+228,antimony gold mercury scroll,3540,3505,False,,True,True,,longFill,5,A5 A4 B4 C4 C5 C6,1,mercury antimony scroll,122,100,512,43.36,75,85,true,23.0
+229,cogwheel lead shutter stone,732,732,False,,True,True,,chain,5,C2,1,stone shutter,196,195,512,76.37,75,85,false,28.0
+230,bell cogwheel mirror tin,732,731,False,,True,True,hermit,fillStamp,5,G6 F6 E6,6,tin cogwheel bell,255,253,512,99.22,75,85,true,13.0
+231,bell cogwheel gilding gold iron,11250,11231,False,,True,True,,recovery,14,E3,3,bell nugget gilding,229,229,512,89.45,75,85,true,27.0
+232,cogwheel flower lead phosphorus tin vine,83676,83657,False,,True,True,,clear,7,B5 A5 A4 A3,2,flower cogwheel tin,214,221,512,84.96,75,85,false,18.0
+233,canal salt shield sulfur vine,9135,9103,False,,True,False,,directional,5,F1 E1 D1,1,sulfur salt canal,194,201,512,77.15,75,85,false,23.0
+234,copper lead mercury scroll shield,4221,4212,False,,True,False,,clear,6,C6 C7 C8 D8,1,lead scroll shield,151,143,512,57.42,75,85,true,27.0
+235,antimony ink mirror phosphorus salt,9135,9101,False,,True,False,wheel,clear,13,C7 D7 E7,1,salt phosphorus,215,232,512,87.30,75,85,false,25.0
+236,gold iron mercury shutter stone sulfur,61092,61075,False,,True,True,wheel,clear,8,B3 B4 B5 C5 C6 C7 D7 E7 E6,1,sulfur mercury,94,85,512,34.96,75,85,true,28.0
+237,antimony bell cogwheel,1315,1291,False,,True,True,wheel,lastMove,4,D3 E3 E4,3,antimony bell,150,145,512,57.62,20,30,true,11.0
+238,canal cogwheel copper silver tin,15000,14977,False,,True,True,,clear,4,E6 F7 E8 D7 E6,1,copperOre silver tin canal,247,241,512,95.31,75,85,true,15.0
+239,bell ink iron mirror phosphorus sulfur,83676,83655,False,,True,True,wheel,clear,4,C5 D6 C7 B6 C5,1,sulfur ink,59,46,512,20.51,75,85,true,31.0
+240,flower gilding lead silver stone vine,83676,83654,False,,True,True,,clear,2,B3 B2 C2,1,flower stone vine,219,229,512,87.50,75,85,false,17.0
+241,antimony cogwheel flower shield tin,15000,14976,False,,True,True,,directional,1,D4 E5 D6 C5 D4,1,shield cogwheel flower tin antimony,245,249,512,96.48,75,85,true,13.0
+242,gold mercury shutter zinc,1590,1590,False,,True,True,,clear,14,F4 F3 E3 D3,2,zinc nugget,220,229,512,87.70,75,85,false,19.0
+243,copper ink salt shutter stone zinc,13307,13307,False,,True,False,,longFill,2,H8 G8 F8 E8 D8 D7,3,copperOre zinc ink,168,168,512,65.63,45,55,true,18.0
+244,canal salt scroll silver sulfur vine,113463,113439,False,,True,True,,alternate,3,D1 E2 D3 C2 D1,1,sulfur canal salt vine silver,127,116,512,47.46,75,85,true,24.0
+245,flower gilding phosphorus shield tin,36720,36656,False,,True,True,,clear,2,C3 D3 D2,1,phosphorus flower gilding tin,130,138,512,52.34,75,85,true,24.0
+246,copper gilding iron mirror phosphorus silver,38340,38338,False,,True,True,,clear,8,C2 D3 C4 B3 C2,1,silver gilding copperOre,33,35,512,13.28,75,85,true,27.0
+247,bell ink phosphorus silver,8985,8924,False,,True,True,,fillStamp,5,D6 D7 E7,6,bell silver,167,150,512,61.91,75,85,true,26.0
+248,copper gold mercury scroll shutter,19635,19610,False,,True,True,,alternate,5,D1 D2 D3 E3 E4 F4,1,mercury scroll,62,65,512,24.80,75,85,true,30.0
+249,antimony elastic salt sulfur,1020,1020,False,,True,True,,clear,1,H5 G5 F5 E5 D5 C5 B5 B4 C4 D4 E4 F4 F3 F2,1,salt sulfur antimony elastic,173,178,512,68.55,75,85,true,21.0
+250,elastic flower lead mirror silver vine,37182,37182,False,,True,True,,longFill,5,B2 C2 D2 D3 E3 F3 G3 G4 F4 E4 E5 D5 C5 C6 C7 C8,1,lead elastic silver,235,230,512,90.82,75,85,true,14.0
+251,canal gilding gold iron shield tin,150645,150618,False,,True,True,,lastMove,11,E4,2,canal shield nugget iron gilding tin,84,81,512,32.23,45,55,true,21.0
+252,antimony bell cogwheel tin vine zinc,150645,150617,False,,True,True,,recovery,5,D1 E1 F1,7,zinc cogwheel bell antimony tin,251,250,512,97.85,75,85,true,12.0
+253,canal mercury mirror phosphorus scroll tin,113463,113436,False,,True,True,,withoutDiamond,4,D1 D2 D3 E3,1,canal mercury scroll tin,109,108,512,42.38,75,85,true,24.0
+254,copper phosphorus shield shutter zinc,15000,14992,False,,True,True,,fillStamp,13,F2 G2 G3,3,shutter shield copperOre,169,162,512,64.65,75,85,true,28.0
+255,iron salt sulfur,1045,1028,True,,True,True,strength,clear,1,B4 C4 C5 D5,1,salt sulfur,223,213,512,85.16,75,85,false,24.5
+256,antimony iron mercury stone zinc,21418,21379,False,,True,False,strength,longFill,2,A8 B8 C8,3,zinc stone iron mercury,136,137,512,53.32,75,85,true,23.0
+257,bell cogwheel elastic gold ink sulfur,150645,150615,False,,True,True,strength,longFill,6,H2 G2 F2 E2 D2 C2 C3 D3 E3 F3 F4 F5 F6 F7 F8 G8,2,sulfur elastic bell cogwheel nugget,92,84,512,34.38,75,85,true,24.0
+258,cogwheel copper phosphorus scroll tin,15000,14991,False,,True,True,,longFill,8,F5 F4 G4,1,phosphorus copperOre tin scroll,113,116,512,44.73,75,85,true,24.0
+259,bell flower ink lead mirror silver,150645,150614,False,,True,True,strength,recovery,2,D5 D6 C6 C5,4,ink bell flower silver,222,225,512,87.30,75,85,false,15.0
+260,elastic salt scroll sulfur zinc,21418,21378,False,,True,False,,alternate,6,F3 E3 E2 E1 F1 F2 G2 G3 G4 F4 E4 D4 C4 C5 C6 C7 C8 B8 A8,2,sulfur salt zinc elastic,196,201,512,77.54,75,85,false,23.0

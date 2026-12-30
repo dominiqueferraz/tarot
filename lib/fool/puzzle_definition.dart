@@ -877,7 +877,7 @@ PuzzleDefinition readCompanionBoard(
 class PuzzleCatalog {
   PuzzleCatalog._(this.puzzles);
 
-  static const boardVersion = 112;
+  static const boardVersion = 114;
   static const assetPath = 'assets/puzzles/elements.json';
   static const _clearedPrefix = 'cleared:';
   final List<PuzzleDefinition> puzzles;
@@ -912,12 +912,12 @@ class PuzzleCatalog {
           );
         }
         if ([
-              level.gilding,
               level.stains.isNotEmpty,
+              level.opening.contains(ElementTile.mercury),
               level.vines.isNotEmpty,
             ].where((present) => present).length >
             1) {
-          throw const FormatException('Only one spreader per board.');
+          throw const FormatException('Only one contaminant per board.');
         }
         if (base.size.columns < 5 || base.size.rows < 5) {
           throw const FormatException(

@@ -1,41 +1,46 @@
 # VII · The Chariot · 161–180
 
-## Playable deals · version 112
+## Playable deals · version 114
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-On 180, Vines can reach the cards beside the three Iron pieces. Check that Iron and the Fool remain free even as the branches grow. See [spread targets](../mechanics.md#playable-orchard).
-
-On 168, D3, E3 and F4 leave the harnesses free and give the foals a route past the Mercury. On 175 the opening Lead pieces remain exposed. The D3 Scroll covers Sulfur between the first two lanes. The blanks at A6 and G2 leave both right-hand Lead lanes free.
+On 163 Copper and Lead share the board with Vines and Gilding. This combination works without numbered supply.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 161 | Normal | 8 × 8 | 33 | foals, 7 sulfur, 21 sword, 3 shutter, 13 wand | 0 |
-| 162 | Normal | 8 × 8 | 36 | 3 lead, 7 salt, 4 sulfur, 9 cup, 3 ink | 1 |
-| 163 | Hard | 8 × 8 | 24 | 3 copper ore, 3 salt, 3 lead, 3 vine, 10 cup | 0 |
-| 164 | Normal | 8 × 8 | 30 | 4 ink, 10 sulfur, 4 iron | 0 |
-| 165 | Normal | 8 × 8 | 36 | 3 salt, 3 ink | 0 |
-| 166 | Normal | 8 × 7 | 36 | 3 copper ore, 4 salt, 11 sword, 3 shutter, 3 stone | 0 |
-| 167 | Normal | 8 × 7 | 27 | 33 sword, 7 canal, 5 silver | 0 |
-| 168 | Hard | 8 × 8 | 24 | foals, 4 wand, 3 mercury, 10 sword, 3 scroll | 0 |
-| 169 | Normal | 8 × 7 | 36 | 6 sulfur, 20 wand, 3 iron, 3 shield, 18 cup | 0 |
-| 170 | Normal | 8 × 7 | 25 | 6 sulfur, 12 wand, 3 shield, 51 gilding | 0 |
-| 171 | Normal | 8 × 8 | 36 | 6 bell, 3 salt, 3 vine | 0 |
-| 172 | Normal | 8 × 7 | 29 | 6 copper ore, 31 coin, 4 iron | 0 |
-| 173 | Hard | 8 × 8 | 20 | 3 lead, 3 ink, 5 canal, 15 tin, 52 wand | 0 |
-| 174 | Normal | 8 × 8 | 30 | foals, 3 sulfur, 18 cup, 4 stone, 13 sword, 3 mercury | 0 |
-| 175 | Normal | 8 × 7 | 36 | 3 lead, 4 salt, 4 sulfur, 3 scroll, 3 coin | 0 |
-| 176 | Normal | 8 × 7 | 36 | 3 lead, 8 silver, 3 shutter, 10 coin, 10 wand | 0 |
-| 177 | Normal | 8 × 7 | 36 | 5 shield, 6 copper ore, 5 salt, 8 sword | 0 |
-| 178 | Normal | 8 × 7 | 34 | foals, 3 lead, 5 sulfur, 8 cup, 3 shutter | 0 |
-| 179 | Normal | 8 × 7 | 29 | 9 bell, 6 salt, 3 stone, 36 wand | 0 |
-| 180 | Normal | 8 × 8 | 36 | 3 copper ore, 3 iron, 19 coin, 3 vine, 10 sword | 0 |
+| 161 | Normal | 8 × 8 | 36 | foals, 3 bell, 3 mercury | 0 |
+| 162 | Normal | 8 × 8 | 36 | 3 lead, 4 sulfur, 3 ink | 1 |
+| 163 | Hard | 8 × 8 | 20 | 3 copper ore, 3 lead, 3 vine, 61 gilding, 3 sulfur, 3 scroll | 0 |
+| 164 | Normal | 8 × 8 | 33 | 3 ink, 3 sulfur, 4 iron, 3 scroll, 3 bell, 3 stone | 0 |
+| 165 | Normal | 8 × 8 | 26 | 3 salt, 3 ink, 3 tin, 3 silver | 0 |
+| 166 | Normal | 8 × 7 | 36 | 3 copper ore, 4 salt, 3 shutter, 3 stone, 50 gilding, 3 bell, 3 scroll | 0 |
+| 167 | Normal | 8 × 7 | 24 | 7 canal, 5 silver, 52 gilding, 3 bell, 3 scroll | 0 |
+| 168 | Hard | 8 × 8 | 16 | foals, 3 mercury, 3 copper ore, 3 canal, 3 sulfur, 3 tin | 0 |
+| 169 | Normal | 8 × 7 | 36 | 6 sulfur, 3 iron, 3 shield | 0 |
+| 170 | Normal | 8 × 7 | 24 | 3 shield, 7 tin, 3 shutter, 3 salt, 4 scroll | 0 |
+| 171 | Normal | 8 × 8 | 36 | 3 bell, 3 vine, 3 silver, 3 scroll, 3 copper ore, 4 shutter | 0 |
+| 172 | Normal | 8 × 7 | 24 | 10 copper ore, 4 iron, 6 tin, 3 silver, 3 scroll | 0 |
+| 173 | Hard | 8 × 8 | 16 | 3 lead, 3 ink, 5 canal, 15 tin, 3 bell, 3 silver, 58 gilding | 0 |
+| 174 | Normal | 8 × 8 | 24 | foals, 3 mercury, 3 iron, 3 salt, 3 sulfur | 0 |
+| 175 | Normal | 8 × 7 | 36 | 3 lead, 4 sulfur, 3 scroll | 0 |
+| 176 | Normal | 8 × 7 | 36 | 3 lead, 4 silver, 3 shutter, 3 bell, 3 shield, 3 salt, 3 stone | 0 |
+| 177 | Normal | 8 × 7 | 36 | 3 shield, 3 copper ore, 3 salt, 51 gilding | 0 |
+| 178 | Normal | 8 × 7 | 36 | foals, 3 lead, 4 sulfur, 3 shutter, 3 silver | 0 |
+| 179 | Normal | 8 × 7 | 29 | 9 bell, 6 salt, 3 stone, 3 tin, 3 scroll, 3 shutter | 0 |
+| 180 | Normal | 8 × 8 | 36 | 3 copper ore, 3 iron, 3 vine, 3 bell, 3 silver | 0 |
 
 **162 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** Tap the Five at D4 to clear space under the Lead. D3, C4 and D5 hold Salt and C5 is a plain Cup. The first blast leaves all three deliveries to the player and a Salt trace at B2–B3 using the grain moved from C6. Normal Salt refills use an interval of six.
 
 The 175 lesson still opens with D4 and demonstrates exposed targets. [Advance](../mechanics.md#playable-harbour-road) also works on a return visit to a deal without elements.
 
 ## Earlier design and playtests
+
+### Opening notes before version 113
+
+On 180, Vines can reach the cards beside the three Iron pieces. Check that Iron and the Fool remain free even as the branches grow. See [spread targets](../mechanics.md#playable-orchard).
+
+On 168, D3, E3 and F4 leave the harnesses free and give the foals a route past the Mercury. On 175 the opening Lead pieces remain exposed. The D3 Scroll covers Sulfur between the first two lanes. The blanks at A6 and G2 leave both right-hand Lead lanes free.
+
 
 The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.
 

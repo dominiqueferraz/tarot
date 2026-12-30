@@ -130,15 +130,21 @@ For playback changes, run `bin/test integration_test/campaign_audio_test.dart --
 
 ## Mechanic rotation
 
-The [six-obstacle study](obstacle-proposal.md) is historical. The playable catalog uses Scrolls, Shutters, Gilding and Flowers. Every deal has one definition, including its animal where scheduled. Older versions are read only for restoring saves.
+The [six-obstacle study](obstacle-proposal.md) is historical. The [registry](mechanics.csv) lists every playable obstacle and element. Every deal has one definition, including its animal where scheduled. Older versions are read only for restoring saves.
 
 The [mechanic schedule](mechanics.csv) and [rank limits](ranks.csv) feed the [authoring tool](../../bin/mechanic_rotation.py). The [plan](mechanic-plan.csv) records the selected set before goals. The [rotation test](../../test/mechanic_rotation_test.dart) compares every row with the actual opening and supply, including active companions. Its `build/mechanic-rotation.csv` also lists the changes and objectives.
 
-The live catalog has 260 deals. The deterministic checks use the playable opening and supply for each deal, including all 48 with animals. Count each core mechanism once, excluding slides and blank variants.
+The live catalog has 260 deals. The deterministic checks use the playable opening and supply for each deal, including all 48 with animals. Count each scoring family and companion once. Numbered cards, trumps, slides and blank variants add no objective.
+
+Run `python3 -m bin.goal_combinations` to compare each plan with earlier deals. The [version 114 audit](goal-review-114.csv) fixes board dimensions, family count, planned aids, variants, companions and compulsory appearances. Each candidate is an unordered set of eligible families. Counts precede placement and route checks. For each deal, the five columns starting with `replay_key` show a winning replay key, turn, gesture, number of resolution waves and counters advanced. Replay keys identify stored paths. For each path check the counters against their remaining quotas before play. Prefer the stroke advancing the most distinct counters and use wave count to break ties. A single wave can advance several counters. The tray count includes companion arrivals and suit goals. The phase separates the opening ramp, introductions and ordinary deals. The remaining columns report two groups of 256 simulated players. The `confirmed` flag requires both confidence intervals to miss the target on the same side. Changing a quota, a suit, a companion or a trump does not make a new family combination. See [campaign goals](../mechanics.md#campaign-goals) for the suit fallback.
+
+On December 30 the owner replaced per-mechanic high and low limits with variety across the playable campaign. Use the existing variety tests on the goal families alone. At least 90% of adjacent deals should change the combination. Across all full 20-deal windows, average at least 4,115 distinct sets per 241 windows (about 17.08 per window). Include onboarding in the comparisons. Version 114 changes sets on 237 of 259 transitions and totals 4,172 distinct sets across 241 windows (17.31 per window). The earlier core comparison including numbered supply remains a separate check. If a proposed set repeats one of the previous 19, the planner tries replacing one optional family with the highest-scoring legal alternative that makes the set new. Preserve required families, urgent returns and numbered supply.
+
+The [former bounds](rotation-baseline.csv) and [review of all 30 differences](rotation-review-113.csv) are historical evidence. The three candidate adjustments were never applied. No historical extrema constrain new plans.
 
 ### Level contents and play
 
-Run `python3 -m bin.mechanic_balance --plan` to check rolling availability from the plan and catalog alone. Read `build/mechanic-offers.csv` alongside the opening and refill checks in `test/mechanic_rotation_test.dart` and `test/rank_supply_test.dart`. A planned variant means a fixed opening appearance. Every unlocked blank can also fall on a numbered board. A refill cannot satisfy a missing planned opening. Run `dart test/card_arrivals.dart 16` for actual arrivals in `build/card-arrivals.csv`, counting opening stock, incoming pieces, direct fills and other creations separately.
+Run `python3 -m bin.mechanic_balance --plan` to check goal variety and rolling availability from the plan and catalog alone. Read `build/mechanic-offers.csv` alongside the opening and refill checks in `test/mechanic_rotation_test.dart` and `test/rank_supply_test.dart`. A planned variant means a fixed opening appearance. Every unlocked blank can also fall on a numbered board. A refill cannot satisfy a missing planned opening. Run `dart test/card_arrivals.dart 16` for actual arrivals in `build/card-arrivals.csv`, counting opening stock, incoming pieces, direct fills and other creations separately.
 
 Run `bin/test test/campaign_routes_test.dart` to replay the recorded solutions and losses. Use the separate simulation below to review player choices. A player can win without using every offered mechanic. The reference route does not prescribe a free move.
 
@@ -148,13 +154,13 @@ Run `bin/test test/element_play_calibration_test.dart` or `dart test/blind_diffi
 
 * Sum the per-deal [rates](mechanics.csv) from debut through the current level. Divide each per-20 target by 20 before adding it. Use the chapter fraction below for companions. Actual use adds the fraction of attempts using the entity on each level. Track the share of all attempts that both used it and won separately. A rank is available on numbered boards from its debut. An action’s line starts when it unlocks. Availability of an action does not guarantee a legal stroke on every opening.
 * Report offer and use percentages over the trailing 20 deals from debut, including partial windows. Sum each included deal’s target for comparison. On December 29 the owner confirmed four companion encounters per chapter. Both rates follow the [companion schedule](../campaign.md#companion-goals), four divided by the chapter length on each eligible deal. The registry gives the 20-deal chapter rate.
-* The owner approved lower growth rates on December 29. From 166 through 211 the old rates needed at least 10 Mercury, eight Vine and eight Ink deals after allowing two deals of shortfall each. Version 101 had 22 boards with the required 8 × 8 footprint. Version 102 has 23. Use 4, 3 and 3 appearances per 20 respectively, with use targets of 3.5, 2.5 and 2.5. Flowers retain their rate. The shared 8 × 8 slot still permits only one of Vines, Ink, Mercury and [Flowers](../mechanics.md#flowers).
-* Compare each rolling offer percentage with `pool_target_pct`. For each deal, hold its core slot count, companions, trumps and required supply fixed. Enumerate feasible sets from mechanics revealed by that deal. Respect lessons, return deadlines, first-25 limits, board size, element and obstacle coverage, animal restrictions, [spreader exclusivity](../mechanics.md#companion-goals) and the single growth slot. Weight sets by the product of the included mechanics’ odds (rate divided by one minus rate). Fit the odds for each obstacle across its first 25 boards to stay within its practice bounds, redistributing the other slots among feasible sets. For a partial practice period reserve only what cannot wait for the remaining deals. The planner fits completed history only. The retrospective report uses all available observations in each practice period. A compulsory appearance counts as one in both the actual and expected totals. A physically impossible choice contributes zero expected offers. A card variant can use its share of numbered boards only when numbered cards are present. Slides keep their independent rate outside required practice.
-* `offer_delta` is the actual count minus the sum of these shares in the current window. `distribution` shows the direction. Check both surpluses and deficits even when `review` says `minimum met`. The [regression baseline](rotation-baseline.csv) records the smallest and largest signed deviations reviewed for each rotating mechanic. Use the version 105 limits except for the [reviewed version 107 changes](rotation-review-107.csv). Fail a new low or high in any window, even when the minimums pass. Compare to five decimals as in the report. Check all windows from debut, including partial windows. Companion timing follows the chapter and actions have use checks. Review a changed extreme before revising the baseline. Never recalibrate it automatically.
+* On December 30 the owner requested equal representation as goal families unlock. Use the same nominal appearance rate of three per 20 for each family. This fits 25 families alongside numbered supply and companions. Cap target uses at the available appearances. Required lessons, board dimensions and practice bounds affect the feasible share. [Contaminants and spreaders](../mechanics.md#companion-goals) have separate limits. Mercury, Ink, Vines and Flowers require the full board.
+* Compare each rolling offer percentage with `pool_target_pct`. For each deal, hold its core slot count, companions, trumps and required supply fixed. Enumerate feasible sets from mechanics revealed by that deal. Respect lessons, return deadlines, first-25 limits, board size, element and obstacle coverage, animal restrictions and [contaminant and spreader limits](../mechanics.md#companion-goals). Weight sets by the product of the included mechanics’ odds (rate divided by one minus rate). Fit the odds for each obstacle across its first 25 boards to stay within its practice bounds, redistributing the other slots among feasible sets. For a partial practice period reserve only what cannot wait for the remaining deals. The planner fits completed history only. The retrospective report uses all available observations in each practice period. A compulsory appearance counts as one in both the actual and expected totals. A physically impossible choice contributes zero expected offers. A card variant can use its share of numbered boards only when numbered cards are present. Slides keep their independent rate outside required practice.
+* `offer_delta` measures actual appearances minus expected appearances in the window. Use its direction and magnitude to inform selection alongside the recent combinations. The minimum practice and use checks remain independent.
 * On December 29 the owner confirmed that [mixed traces](../mechanics.md) are a shared action once unlocked. The `spark` event records player choices from 026 without a separate rotation slot or use quota. Its rolling use percentage still includes every deal from debut.
 * A surplus cannot excuse a later drought. For each measure the gap is the previous gap plus this level’s target minus actual, floored at zero. Review a gap exceeding the smaller of two deals and three quarters of the 20-level target. `offer more` points to the plan. `improve use` points to the board. Check the supporting and winning routes before increasing a quota.
 * On December 29 the owner rejected the 001–220 exemption. Fail the campaign audit at the first excess appearance or use gap for each entity from debut, even if later deals catch up. Carry the shortfall through every chapter and catalog revision. The [20-level return rule](../product-requirements.md#practice-and-rotation) also applies continuously.
-* The planner measures each appearance shortfall from debut. A mechanic takes priority if another missed opportunity would exceed its permitted gap. For a shared slot, also reserve time for the other competing mechanics, using the larger group for members of both. Rank urgent requests by the fraction of their permitted gap already due. Otherwise the planner caps accrued demand at 1.5 appearances and scales it by the target frequency. Before a return becomes urgent, subtract 0.25 per excess appearance or add 0.25 per missing appearance across the previous 19 deals, up to one point either way. Subtract 0.5 for an immediate repeat or add 0.25 for a mechanic absent from the last four deals. Break close calls with less than 0.1 of seeded variation. Required lessons take precedence. The current core rates reserve 90 of the nominal 100 slots per 20 levels before Strength, 94 with Zinc and 96 with elastic bands. Variants and ranks do not each consume another core slot.
+* The planner measures each appearance shortfall from debut. A mechanic takes priority if another missed opportunity would exceed its permitted gap. For a shared slot, also reserve time for the other competing mechanics, using the larger group for members of both. Rank urgent requests by the fraction of their permitted gap already due. Otherwise the planner caps accrued demand at 1.5 appearances and scales it by the target frequency. Before a return becomes urgent, subtract 0.25 per excess appearance or add 0.25 per missing appearance across the previous 19 deals, up to one point either way. Subtract 0.5 for an immediate repeat or add 0.25 for a mechanic absent from the last four deals. Break close calls with less than 0.1 of seeded variation. Required lessons take precedence. The current core rates reserve 85 of the nominal 100 slots per 20 levels before Strength, 88 with Zinc and 91 with elastic bands. Variants and ranks do not each consume another core slot.
 * Arcana have no appearance or use targets. Existing authored cards remain visible in the catalog and the raw observations. The [reserve tests](../../test/arcana_reserve_test.dart) verify acquisition for all pool sizes through 22 using synthetic slots beyond the implemented cards. Spending frequency has no bearing on the [award probability](../mechanics.md#arcana-reserve).
 
 ### Spreader eligibility review · version 107
@@ -169,80 +175,76 @@ On December 29 the owner authorized reviewing each changed bound after making sp
 
 | Core mechanics and variants, all windows since debut | Minimum | Maximum | Mean absolute |
 |---|---:|---:|---:|
-| Rolling deviations (minimum, maximum, mean absolute) | -3.6615 | 3.3770 | 0.9083 |
+| Rolling deviations (minimum, maximum, mean absolute) | -6.0900 | 5.3543 | 1.2303 |
 
-These figures measure appearances, including partial windows. Across the 241 full windows of 20 deals, players encounter an average of 17.07 distinct core combinations, up from 17.01 in version 104. The mix changes on 243 of 259 transitions, counting core cards, elements and obstacles separately from companions, trumps and variants. The regression test recomputes all three from the plan. Review any change to the distribution alongside the separately scheduled companions, ranks and use checks.
+These figures measure appearances, including partial windows. Across the 241 full windows of 20 deals, players encounter an average of 17.61 distinct core combinations. The mix changes on 242 of 259 transitions, counting core cards, elements and obstacles separately from companions, trumps and variants. The regression test recomputes all three from the plan. Review any change to the distribution alongside the separately scheduled companions, ranks and use checks.
 
 The table tracks returning mechanics and the largest remaining differences. Each comparison uses the same levels in both versions. The estimated shares reflect the supply and slots in that version. Keep fractional expectations for review without rounding them into quotas.
 
-| Mechanic | Levels | 104 offers | 104 expected | 107 offers | 107 expected |
+| Mechanic | Levels | 104 offers | 104 expected | 114 offers | 114 expected |
 |---|---|---:|---:|---:|---:|
-| scroll | 025–044 | 7 | 9.10 | 8 | 9.50 |
-| stone | 064–083 | 8 | 9.02 | 8 | 9.00 |
-| salt | 064–083 | 9 | 9.84 | 10 | 9.77 |
-| mercury | 070–089 | 7 | 3.21 | 5 | 3.21 |
-| scroll | 063–082 | 2 | 4.55 | 3 | 4.52 |
-| copper | 077–090 | 3 | 4.68 | 4 | 4.68 |
-| sulfur | 100–119 | 9 | 8.73 | 8 | 8.74 |
-| silver | 150–169 | 6 | 2.91 | 5 | 3.00 |
-| numbered | 158–177 | 13 | 17.13 | 15 | 17.27 |
-| numbered | 175–194 | 14 | 17.91 | 15 | 17.92 |
-| numbered | 192–211 | 14 | 17.66 | 14 | 17.66 |
-| mercury | 196–215 | 5 | 1.69 | 5 | 1.62 |
+| scroll | 025–044 | 7 | 9.10 | 11 | 11.23 |
+| stone | 064–083 | 8 | 9.02 | 11 | 12.72 |
+| salt | 064–083 | 9 | 9.84 | 13 | 13.07 |
+| mercury | 070–089 | 7 | 3.21 | 14 | 9.03 |
+| scroll | 063–082 | 2 | 4.55 | 13 | 12.90 |
+| copper | 077–090 | 3 | 4.68 | 13 | 9.31 |
+| sulfur | 100–119 | 9 | 8.73 | 11 | 9.94 |
+| silver | 150–169 | 6 | 2.91 | 8 | 6.55 |
+| numbered | 158–177 | 13 | 17.13 | 15 | 18.89 |
+| numbered | 175–194 | 14 | 17.91 | 15 | 19.07 |
+| numbered | 192–211 | 14 | 17.66 | 14 | 18.18 |
+| mercury | 196–215 | 5 | 1.69 | 4 | 2.50 |
 
-### Version 107 offers
+### Version 114 offers
 
-On December 29 the owner approved changes to Bell placement across the deficient practice windows and layout changes to bring follow-up shapes within range. On 223 the Bell replaces Mirrors. On 252 it replaces Ink. Retain introductions, tray size, numeric minima and move limits. See the [board plan](mechanic-plan.csv) and the [combined checks](campaign-checklist.md). The table below reflects the current plan, including the change to Gilding on 199, 200 and 203.
+From 025 the 54 introductions have three goals each. The remaining 182 deals have 36 trays of four, 64 of five, 55 of six and 27 of seven. The planner fills the largest cumulative deficit against the [target mix](../product-requirements.md#practice-and-rotation) across chapter boundaries. Companion arrivals count once. Numbered cards and authored trumps carry no goal.
 
-**Earlier revisions.**
-
-Version 106 kept the version 105 mechanic plan. See the [checklist](campaign-checklist.md) for ready-made cards and actual refills. Version 105 revised 38 deals, including 11 changes to the mechanic mix. The December 29 animal review in version 102 changed 37 of 260 sets from version 101. Keep the [animal schedule](../campaign.md#companion-goals) intact. That review changed the footprint on 206, enlarged to 8 × 8 for Ink. The puppy stays on 022, with Gilding practice on 023. The longest uninterrupted absence after debut fell from 104 deals for Gilding and 48 for Scrolls to the values below. The [regression test](../../test/mechanic_rotation_test.py) recreates the two gaps at 127–230 and 176–223. It requires failures at 142 and 191 respectively. Count the unfinished stretch at the end of the catalog. Eligibility starts on the debut deal, including lessons. For the latest use and difficulty checks see the [campaign checklist](campaign-checklist.md).
-
-From 038, the 223 boards offer two, three, four, five and six core mechanics on 11, 22, 56, 89 and 45 deals respectively. From 076, the corresponding objective counts are 9, 19, 47, 74 and 36. A companion contributes one objective. Iron occupies one core slot and serves as both element and obstacle. The table includes authored trumps for reference.
+On 027, 028, 030–032 and 035–037 the fourth goal is a suit. Adding another obstacle to any of those boards would exceed a practice limit with the other boards in place. Scrolls occupy 14 of their first 25 boards, Gilding eight and Stone eight. The audit lists combinations at the authored family count. Check the additional family separately against all reserved practice appearances before using a suit.
 
 | Mechanic | First | Boards | Since debut | On 101–260 | Longest absence |
 |---|---:|---:|---:|---:|---:|
 | Companion | 003 | 48 | 18.6% | 32 | 10 |
 | Sliders | 004 | 75 | 29.2% | 47 | 6 |
 | Numbered cards | 005 | 208 | 81.2% | 127 | 3 |
-| Salt | 011 | 118 | 47.2% | 60 | 5 |
-| Scroll | 013 | 54 | 21.8% | 20 | 15 |
+| Salt | 011 | 127 | 50.8% | 55 | 9 |
+| Scroll | 013 | 112 | 45.2% | 52 | 9 |
 | Fool | 019 | 19 | 7.9% | 7 | 42 |
-| Gilding | 021 | 29 | 12.1% | 13 | 15 |
-| Sulfur | 026 | 105 | 44.7% | 59 | 5 |
-| Stone | 029 | 57 | 24.6% | 34 | 10 |
+| Gilding | 021 | 75 | 31.2% | 38 | 11 |
+| Sulfur | 026 | 118 | 50.2% | 57 | 10 |
+| Stone | 029 | 74 | 31.9% | 39 | 12 |
 | Stamped blanks | 039 | 48 | 21.6% | 32 | 12 |
 | Magician | 045 | 24 | 11.1% | 10 | 41 |
-| Mercury | 052 | 43 | 20.6% | 31 | 8 |
-| Shutter | 057 | 33 | 16.2% | 24 | 12 |
+| Mercury | 052 | 68 | 32.5% | 39 | 10 |
+| Shutter | 057 | 65 | 31.9% | 46 | 7 |
 | Cracked blanks | 062 | 48 | 24.1% | 38 | 12 |
 | Popess | 070 | 18 | 9.4% | 10 | 49 |
-| Canal | 072 | 24 | 12.7% | 18 | 14 |
-| Copper | 077 | 45 | 24.5% | 36 | 7 |
+| Canal | 072 | 33 | 17.5% | 27 | 13 |
+| Copper | 077 | 73 | 39.7% | 56 | 6 |
 | Press blanks | 082 | 45 | 25.1% | 39 | 11 |
-| Vines | 092 | 29 | 17.2% | 25 | 11 |
+| Vines | 092 | 38 | 22.5% | 35 | 9 |
 | Empress | 095 | 8 | 4.8% | 4 | 63 |
-| Iron | 102 | 38 | 23.9% | 38 | 9 |
+| Iron | 102 | 45 | 28.3% | 45 | 7 |
 | Emperor | 115 | 6 | 4.1% | 6 | 55 |
-| Tin | 122 | 24 | 17.3% | 24 | 11 |
-| Bell | 129 | 19 | 14.4% | 19 | 12 |
+| Tin | 122 | 47 | 33.8% | 47 | 7 |
+| Bell | 129 | 36 | 27.3% | 36 | 11 |
 | Pope | 135 | 8 | 6.3% | 8 | 43 |
-| Silver | 142 | 20 | 16.8% | 20 | 13 |
-| Ink | 152 | 18 | 16.5% | 18 | 12 |
+| Silver | 142 | 40 | 33.6% | 40 | 10 |
+| Ink | 152 | 22 | 20.2% | 22 | 10 |
 | Lovers | 155 | 5 | 4.7% | 5 | 69 |
 | Lead | 162 | 19 | 19.2% | 19 | 9 |
-| Shield | 169 | 19 | 20.7% | 19 | 8 |
+| Shield | 169 | 20 | 21.7% | 20 | 11 |
 | Chariot | 175 | 6 | 7.0% | 6 | 59 |
-| Gold | 182 | 12 | 15.2% | 12 | 12 |
-| Mirror | 192 | 10 | 14.5% | 10 | 10 |
+| Gold | 182 | 20 | 25.3% | 20 | 9 |
+| Mirror | 192 | 17 | 24.6% | 17 | 7 |
 | Justice | 195 | 4 | 6.1% | 4 | 42 |
-| Phosphorus | 202 | 15 | 25.4% | 15 | 8 |
-| Flower | 212 | 8 | 16.3% | 8 | 10 |
+| Phosphorus | 202 | 20 | 33.9% | 20 | 8 |
+| Flower | 212 | 13 | 26.5% | 13 | 8 |
 | Hermit | 215 | 4 | 8.7% | 4 | 30 |
-| Antimony | 222 | 9 | 23.1% | 9 | 8 |
-| Cogwheel | 229 | 7 | 21.9% | 7 | 6 |
+| Antimony | 222 | 14 | 35.9% | 14 | 7 |
+| Cogwheel | 229 | 9 | 28.1% | 9 | 13 |
 | Wheel of Fortune | 235 | 4 | 15.4% | 4 | 21 |
-| Zinc | 242 | 6 | 31.6% | 6 | 4 |
+| Zinc | 242 | 10 | 52.6% | 10 | 3 |
 | Elastic | 249 | 4 | 33.3% | 4 | 6 |
 | Strength | 255 | 4 | 66.7% | 4 | 1 |
 

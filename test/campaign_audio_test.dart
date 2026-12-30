@@ -524,8 +524,8 @@ void main() {
     ), Duration.zero);
     expect(blast?.sound, BoardSound.explosion);
     heard.add(blast!.sound);
-    final quarry = ElementDeal(catalog.puzzles[46]);
-    final column = quarry.size.parseCell('E3');
+    final quarry = ElementDeal(catalog.puzzles[35]);
+    final column = quarry.size.parseCell('C1');
     quarry.board[column] = ElementTile.popessColumn;
     final hit = CascadeSounds(31)
         .stroke(quarry, quarry.inspect([column])!, Duration.zero);
