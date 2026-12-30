@@ -23,6 +23,7 @@ class _BoardMarks extends StatelessWidget {
     this.flights,
     this.flowers, {
     this.opened = const {},
+    this.shutters,
     required this.scrolls,
     required this.halfOpenScrolls,
     required this.inscriptions,
@@ -32,6 +33,7 @@ class _BoardMarks extends StatelessWidget {
   });
   final Map<int, ScrollSpell> inscriptions;
   final Map<int, List<int>> flights;
+  final Set<int>? shutters;
   final Set<int> opened, flowers, scrolls, halfOpenScrolls, hits;
   final Animation<double>? release;
   final Widget Function(int, Widget)? fall;
@@ -58,7 +60,7 @@ class _BoardMarks extends StatelessWidget {
         Offset(deal.size.columnOf(i) + .5, deal.size.rowOf(i) + .5) * pitch;
     return Stack(
       children: [
-        for (final i in deal.shutters)
+        for (final i in shutters ?? deal.shutters)
           Positioned.fromRect(
             rect: Rect.fromCenter(
               center: at(i),

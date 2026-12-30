@@ -9,14 +9,38 @@ void showElementHelp(
   BoardMetrics? metrics,
   bool legacySquirrel = false,
 ]) {
+  final pages = elementHelpPages(
+    context,
+    revealed,
+    artwork,
+    catalog,
+    companion,
+    metrics,
+    legacySquirrel,
+  );
+  showDeckDialog<void>(context: context, builder: (_) => pages);
+}
+
+MechanicPages elementHelpPages(
+  BuildContext context,
+  Set<HelpMechanic> revealed,
+  Artwork artwork,
+  PuzzleCatalog catalog, [
+  Companion? companion,
+  BoardMetrics? metrics,
+  bool legacySquirrel = false,
+]) {
   final s = AppLocalizations.of(context)!;
+  final hasCorners = revealed.any(HelpMechanic.traceable.contains);
+  final hasMaterials = revealed.any(HelpMechanic.materials.contains);
+  final chains = revealed.contains(HelpMechanic.elementCascade);
   final rules = <(HelpMechanic?, String, String)>[
     (null, s.helpTraceTab, s.elementTrace),
     if (revealed.contains(HelpMechanic.elementShapes))
       (
         HelpMechanic.elementShapes,
         s.helpRectanglesTitle,
-        s.elementRectangleRule,
+        hasCorners ? s.elementShapeHits : s.elementRectangleRule,
       ),
     if (revealed.contains(HelpMechanic.elementWater))
       (HelpMechanic.elementWater, s.elementWater, s.elementWaterRule),
@@ -35,22 +59,20 @@ void showElementHelp(
       (
         HelpMechanic.elementDiamond,
         s.helpDiamondsTitle,
-        '${s.elementDiamond} ${s.elementStrokeDirection}',
+        '${s.diamondOutline} ${s.elementStrokeDirection}',
       ),
     if (revealed.contains(HelpMechanic.elementSalt))
       (HelpMechanic.elementSalt, s.elementSalt, s.elementSaltRule),
-    if (revealed.contains(HelpMechanic.elementSaltShapes))
-      (
-        HelpMechanic.elementSaltShapes,
-        s.helpSaltShapesTitle,
-        s.elementSaltShapeRule,
-      ),
     if (revealed.contains(HelpMechanic.elementScroll))
       (HelpMechanic.elementScroll, s.boardScroll, s.scrollRule),
     if (revealed.contains(HelpMechanic.elementFool))
       (HelpMechanic.elementFool, s.foolChapter, s.elementRenew),
     if (revealed.contains(HelpMechanic.arcanaReserve))
-      (HelpMechanic.arcanaReserve, s.reserveTitle, s.reserveRule),
+      (
+        HelpMechanic.arcanaReserve,
+        s.reserveTitle,
+        chains ? s.reserveRule : s.reserveShapeRule,
+      ),
     if (revealed.contains(HelpMechanic.elementGilding))
       (HelpMechanic.elementGilding, s.boardGilding, s.gildingRule),
     if (revealed.contains(HelpMechanic.elementFour))
@@ -92,11 +114,7 @@ void showElementHelp(
     if (revealed.contains(HelpMechanic.elementPress))
       (HelpMechanic.elementPress, s.orchardPress, s.orchardPressRule),
     if (revealed.contains(HelpMechanic.elementIron))
-      (
-        HelpMechanic.elementIron,
-        s.bridgeIron,
-        s.bridgeIronRule(DeckTradition.of(context).shortPopess(s)),
-      ),
+      (HelpMechanic.elementIron, s.bridgeIron, s.bridgeIronRule),
     if (revealed.contains(HelpMechanic.elementEmperor))
       (HelpMechanic.elementEmperor, s.emperorOrder, s.emperorOrderRule),
     if (revealed.contains(HelpMechanic.elementTin))
@@ -122,7 +140,13 @@ void showElementHelp(
     if (revealed.contains(HelpMechanic.elementNine))
       (HelpMechanic.elementNine, s.chariotNine, s.chariotNineRule),
     if (revealed.contains(HelpMechanic.elementAdvance))
-      (HelpMechanic.elementAdvance, s.chariotAdvance, s.chariotAdvanceRule),
+      (
+        HelpMechanic.elementAdvance,
+        s.chariotAdvance,
+        revealed.contains(HelpMechanic.elementLead)
+            ? s.chariotAdvanceRule
+            : s.guideAdvance,
+      ),
     if (revealed.contains(HelpMechanic.elementMirror))
       (HelpMechanic.elementMirror, s.mirror, s.mirrorRule),
     if (revealed.contains(HelpMechanic.elementGold))
@@ -142,7 +166,7 @@ void showElementHelp(
     if (revealed.contains(HelpMechanic.elementAntimony))
       (HelpMechanic.elementAntimony, s.antimony, s.antimonyRule),
     if (revealed.contains(HelpMechanic.elementRevolution))
-      (HelpMechanic.elementRevolution, s.revolution, s.revolutionRule),
+      (HelpMechanic.elementRevolution, s.revolution, s.guideRevolution),
     if (revealed.contains(HelpMechanic.elementZinc))
       (HelpMechanic.elementZinc, s.zinc, s.zincRule),
     if (revealed.contains(HelpMechanic.elementElastic))
@@ -157,132 +181,142 @@ void showElementHelp(
       if (rule.$1 == HelpMechanic.arcanaReserve) 'reservePlacement',
     ],
   ];
-  showDeckDialog<void>(
-    context: context,
-    builder: (context) => MechanicPages([
-      for (final (topic, title, caption) in rules) ...[
+  return MechanicPages([
+    for (final (topic, title, caption) in rules) ...[
+      (
+        title,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 12,
+          children: [
+            if (examples[topic]?.firstOrNull case final example?)
+              if (topic == HelpMechanic.arcanaReserve)
+                _ReserveCascadeDemo(
+                  chains
+                      ? example
+                      : examples[HelpMechanic.elementShapes]?.firstOrNull ??
+                            example,
+                  artwork,
+                  revealed,
+                )
+              else
+                _ElementDemo(example, artwork, revealed),
+            Text(caption),
+            for (final example in (examples[topic] ?? const <_HelpMove>[]).skip(
+              1,
+            ))
+              _ElementDemo(example, artwork, revealed),
+            if (topic == null) ...[
+              if (hasMaterials) Text(s.elementTraceStop),
+              if (companion != null) ...[
+                if (companion == Companion.puppy ||
+                    companion == Companion.squirrel && legacySquirrel ||
+                    const {
+                      Companion.kitten,
+                      Companion.owlet,
+                      Companion.ram,
+                      Companion.elephant,
+                    }.contains(companion))
+                  Text(s.companionRule),
+                if (companion != Companion.puppy &&
+                    !(companion == Companion.squirrel && legacySquirrel))
+                  Text(companion.words(s).hint),
+                if (companion == Companion.ram &&
+                    revealed.contains(HelpMechanic.elementIron))
+                  Text(s.ramIronRule),
+                if (companion == Companion.lion) Text(s.lionLandingRule),
+                if (companion == Companion.serpents)
+                  Text(s.serpentsEscapeRule)
+                else if (companion == Companion.eaglet ||
+                    companion == Companion.magpie ||
+                    companion == Companion.moth ||
+                    companion == Companion.lion ||
+                    companion == Companion.squirrel && !legacySquirrel)
+                  Text(s.companionEscapeRule),
+              ],
+              Text(s.elementGoalRule),
+              Text(s.resultScoreRule),
+              if (revealed.contains(HelpMechanic.elementShapes))
+                Text(s.shapeScoreRule),
+            ],
+            if (topic == HelpMechanic.elementDiamond && hasMaterials)
+              Text(s.diamondPurification),
+            if (topic == HelpMechanic.elementPress &&
+                revealed.contains(HelpMechanic.elementEmpress))
+              Text(s.pressGrowRule),
+            if (topic == HelpMechanic.elementGold &&
+                revealed.contains(HelpMechanic.elementTen))
+              Text(s.goldRanks),
+            if (topic == HelpMechanic.elementBlank) ...[
+              if (revealed.contains(HelpMechanic.elementBlastBlank)) ...[
+                if (examples[HelpMechanic.elementBlastBlank]?.firstOrNull
+                    case final demo?)
+                  _ElementDemo(demo, artwork, revealed),
+                Text(s.elementBlastAbsorption),
+              ],
+            ],
+            if (topic == HelpMechanic.elementShapes) Text(s.shapeSweep),
+            if (topic == HelpMechanic.elementShapes && hasCorners) ...[
+              Text(s.shapeElementSweep),
+              if (revealed.contains(HelpMechanic.elementBlank) &&
+                  revealed.contains(HelpMechanic.elementTwo))
+                Text(s.elementShapeBlank),
+            ],
+            if (topic == HelpMechanic.elementShapes &&
+                revealed.contains(HelpMechanic.elementBlank) &&
+                revealed.contains(HelpMechanic.elementTwo))
+              Text(s.shapeCardsRule),
+            if (topic == HelpMechanic.elementShapes &&
+                revealed.any(
+                  const {
+                    HelpMechanic.elementShield,
+                    HelpMechanic.elementCogwheel,
+                    HelpMechanic.elementMirror,
+                  }.contains,
+                ))
+              Text(s.shapeDefense),
+            if (topic == HelpMechanic.arcanaReserve) Text(s.reserveDrawRule),
+            if (topic == HelpMechanic.elementMagician)
+              Text(hasCorners ? s.elementWildcardRule : s.guideWildcard),
+            if (topic == HelpMechanic.elementRevolution &&
+                revealed.contains(HelpMechanic.elementShield) &&
+                revealed.contains(HelpMechanic.elementMirror) &&
+                revealed.contains(HelpMechanic.elementCogwheel))
+              Text(s.revolutionObstacles),
+            if (topic == HelpMechanic.elementSalt) const SaltStages(),
+            if (topic == HelpMechanic.elementCopper)
+              _ElementStages(artwork, const [
+                ElementTile.copperOre,
+                ElementTile.moltenCopper,
+                ElementTile.copperIngot,
+                ElementTile.coin,
+              ]),
+            if (topic == HelpMechanic.elementPhosphorus)
+              _ElementStages(artwork, const [
+                ElementTile.phosphorus,
+                ElementTile.phosphorusRed,
+                ElementTile.phosphorusViolet,
+                ElementTile.phosphorusBlack,
+              ]),
+            if (topic == HelpMechanic.elementPhosphorus &&
+                revealed.contains(HelpMechanic.elementDiamond))
+              Text(s.phosphorusDiamond),
+            if (topic == HelpMechanic.elementSulfur) SulfurStages(artwork),
+          ],
+        ),
+      ),
+      if (topic == HelpMechanic.arcanaReserve)
         (
-          title,
+          s.reservePlacementTitle,
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 12,
             children: [
-              if (examples[topic]?.firstOrNull case final example?)
-                if (topic == HelpMechanic.arcanaReserve)
-                  _ReserveCascadeDemo(example, artwork)
-                else
-                  _ElementDemo(example, artwork),
-              Text(caption),
-              for (final example
-                  in (examples[topic] ?? const <_HelpMove>[]).skip(1))
-                _ElementDemo(example, artwork),
-              if (topic == null) ...[
-                if (revealed.contains(HelpMechanic.elementSalt))
-                  Text(s.elementTraceStop),
-                if (companion != null) ...[
-                  if (companion == Companion.puppy ||
-                      companion == Companion.squirrel && legacySquirrel ||
-                      const {
-                        Companion.kitten,
-                        Companion.owlet,
-                        Companion.ram,
-                        Companion.elephant,
-                      }.contains(companion))
-                    Text(s.companionRule),
-                  if (companion != Companion.puppy &&
-                      !(companion == Companion.squirrel && legacySquirrel))
-                    Text(companion.words(s).hint),
-                  if (companion == Companion.ram &&
-                      revealed.contains(HelpMechanic.elementIron))
-                    Text(s.ramIronRule),
-                  if (companion == Companion.lion) Text(s.lionLandingRule),
-                  if (companion == Companion.serpents)
-                    Text(s.serpentsEscapeRule)
-                  else if (companion == Companion.eaglet ||
-                      companion == Companion.magpie ||
-                      companion == Companion.moth ||
-                      companion == Companion.lion ||
-                      companion == Companion.squirrel && !legacySquirrel)
-                    Text(s.companionEscapeRule),
-                ],
-                Text(s.elementGoalRule),
-                Text(s.resultScoreRule),
-                if (revealed.contains(HelpMechanic.elementShapes))
-                  Text(s.shapeScoreRule),
-              ],
-              if (topic == HelpMechanic.elementPress &&
-                  revealed.contains(HelpMechanic.elementEmpress))
-                Text(s.pressGrowRule),
-              if (topic == HelpMechanic.elementGold &&
-                  revealed.contains(HelpMechanic.elementTen))
-                Text(s.goldRanks),
-              if (topic == HelpMechanic.elementBlank) ...[
-                if (revealed.contains(HelpMechanic.elementBlastBlank)) ...[
-                  if (examples[HelpMechanic.elementBlastBlank]?.firstOrNull
-                      case final demo?)
-                    _ElementDemo(demo, artwork),
-                  Text(s.elementBlastAbsorption),
-                ],
-              ],
-              if (topic == HelpMechanic.elementShapes &&
-                  revealed.contains(HelpMechanic.elementBlank) &&
-                  revealed.contains(HelpMechanic.elementTwo))
-                Text(s.shapeCardsRule),
-              if ((topic == HelpMechanic.elementShapes ||
-                      topic == HelpMechanic.elementDiamond) &&
-                  revealed.contains(HelpMechanic.elementSaltShapes) &&
-                  revealed.contains(HelpMechanic.elementTwo))
-                Text(s.elementShapeHits),
-              if (topic == HelpMechanic.elementShapes &&
-                  revealed.contains(HelpMechanic.elementSalt))
-                Text(s.squareRefillRule),
-              if (topic == HelpMechanic.elementDiamond)
-                Text(s.diamondRefillRule),
-              if (topic == HelpMechanic.arcanaReserve) Text(s.reserveDrawRule),
-              if (topic == HelpMechanic.elementMagician)
-                Text(s.elementWildcardRule),
-              if (topic == HelpMechanic.elementRevolution &&
-                  revealed.contains(HelpMechanic.elementShield) &&
-                  revealed.contains(HelpMechanic.elementMirror) &&
-                  revealed.contains(HelpMechanic.elementCogwheel))
-                Text(s.revolutionObstacles),
-              if (topic == HelpMechanic.elementSalt) const SaltStages(),
-              if (topic == HelpMechanic.elementCopper)
-                _ElementStages(artwork, const [
-                  ElementTile.copperOre,
-                  ElementTile.moltenCopper,
-                  ElementTile.copperIngot,
-                  ElementTile.coin,
-                ]),
-              if (topic == HelpMechanic.elementPhosphorus)
-                _ElementStages(artwork, const [
-                  ElementTile.phosphorus,
-                  ElementTile.phosphorusRed,
-                  ElementTile.phosphorusViolet,
-                  ElementTile.phosphorusBlack,
-                ]),
-              if ((topic == HelpMechanic.elementDiamond ||
-                      topic == HelpMechanic.elementPhosphorus) &&
-                  revealed.contains(HelpMechanic.elementDiamond) &&
-                  revealed.contains(HelpMechanic.elementPhosphorus))
-                Text(s.phosphorusDiamond),
-              if (topic == HelpMechanic.elementSulfur) SulfurStages(artwork),
+              _ReservePlacementDemo(artwork),
+              Text(s.reservePlacementRule),
             ],
           ),
         ),
-        if (topic == HelpMechanic.arcanaReserve)
-          (
-            s.reservePlacementTitle,
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 12,
-              children: [
-                _ReservePlacementDemo(artwork),
-                Text(s.reservePlacementRule),
-              ],
-            ),
-          ),
-      ],
-    ], onRead: (i) => metrics?.count('help', topics[i])),
-  );
+    ],
+  ], onRead: (i) => metrics?.count('help', topics[i]));
 }

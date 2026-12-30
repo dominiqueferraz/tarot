@@ -236,6 +236,21 @@ class _CampaignPageState extends State<CampaignPage> {
   Set<FoolFragment> _earnedFragments(FragmentSeries series) =>
       series.earned(_completed.map((puzzle) => int.parse(puzzle.id)));
 
+  List<ElementTile> get _earnedArcana => [
+    if (_ownsFool) ElementTile.fool,
+    if (_ownsMagician) ElementTile.magician,
+    if (_ownsPopess) ElementTile.popessRow,
+    if (_ownsEmpress) ElementTile.empress,
+    if (_ownsEmperor) ElementTile.emperor,
+    if (_ownsPope) ElementTile.pope,
+    if (_ownsLovers) ElementTile.lovers,
+    if (_ownsChariot) ElementTile.chariot,
+    if (_ownsJustice) ElementTile.justice,
+    if (_ownsHermit) ElementTile.hermit,
+    if (_ownsWheel) ElementTile.wheel,
+    if (_ownsStrength) ElementTile.strength,
+  ];
+
   bool get _ownsFool => _completed.any((p) => p.awardsFool);
   bool get _ownsMagician => _completed.any((p) => p.awardsMagician);
   bool get _ownsPopess => _completed.any((p) => p.awardsPopess);
@@ -367,9 +382,14 @@ class _CampaignPageState extends State<CampaignPage> {
   }
 
   void _showHelp(BuildContext context) {
+    final puzzles = widget.catalog.puzzles;
+    final current = puzzles[math.min(_unlockedIndex, puzzles.length - 1)];
     showElementHelp(
       context,
-      widget.helpProgress.revealed,
+      widget.helpProgress.forLevel(
+        current,
+        reserve: widget.reserve == null ? const [] : _earnedArcana,
+      ),
       widget.artwork,
       widget.catalog,
     );
@@ -411,20 +431,7 @@ class _CampaignPageState extends State<CampaignPage> {
           artwork: widget.artwork,
           lives: widget.lives,
           reserve: widget.reserve,
-          earnedArcana: [
-            if (_ownsFool) ElementTile.fool,
-            if (_ownsMagician) ElementTile.magician,
-            if (_ownsPopess) ElementTile.popessRow,
-            if (_ownsEmpress) ElementTile.empress,
-            if (_ownsEmperor) ElementTile.emperor,
-            if (_ownsPope) ElementTile.pope,
-            if (_ownsLovers) ElementTile.lovers,
-            if (_ownsChariot) ElementTile.chariot,
-            if (_ownsJustice) ElementTile.justice,
-            if (_ownsHermit) ElementTile.hermit,
-            if (_ownsWheel) ElementTile.wheel,
-            if (_ownsStrength) ElementTile.strength,
-          ],
+          earnedArcana: _earnedArcana,
           onClear: cleared,
           onSound: widget.audio?.playEffect,
           musicPosition: widget.audio?.musicPosition,

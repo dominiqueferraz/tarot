@@ -1301,8 +1301,8 @@ Future<void> replayElementChapter(
     if (puzzle.id == '017') {
       await tester.tap(find.byTooltip(s.howToPlay));
       await tester.pumpAndSettle();
-      await selectHelpLesson(tester, s, s.elementWater);
-      expect(find.text(s.elementWaterRule), findsOneWidget);
+      await selectHelpLesson(tester, s, s.boardScroll);
+      expect(find.text(s.scrollRule), findsOneWidget);
       await selectHelpLesson(tester, s, s.elementSalt);
       expect(find.text(s.elementSaltRule), findsOneWidget);
       expect(find.byType(SaltStages), findsOneWidget);

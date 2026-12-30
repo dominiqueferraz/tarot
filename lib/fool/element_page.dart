@@ -976,7 +976,11 @@ class _ElementPageState extends State<ElementPage>
                 onBack: leave,
                 onHelp: () => showElementHelp(
                   context,
-                  {...widget.helpProgress.revealed, ..._lessonTopics},
+                  widget.helpProgress.forLevel(
+                    widget.puzzle,
+                    live: _lessonTopics,
+                    reserve: hasReserve ? widget.earnedArcana : const [],
+                  ),
                   widget.artwork,
                   widget.catalog,
                   deal.animal,

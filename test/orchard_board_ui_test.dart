@@ -7,6 +7,7 @@ import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
+import 'package:tarot_squared/fool/mechanic_pages.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
@@ -295,9 +296,14 @@ void main() {
       expect(origin, findsNothing);
       await tester.tap(find.byTooltip(s.howToPlay));
       await tester.pumpAndSettle();
+      final titles = tester
+          .widget<MechanicPages>(find.byType(MechanicPages))
+          .lessons
+          .map((page) => page.$1);
+      expect(titles, isNot(contains(s.orchardVine)));
       for (final (title, rule) in [
         (s.orchardCopper, s.orchardCopperRule),
-        (s.orchardVine, s.orchardVineRule),
+
         (s.orchardSix, s.orchardSixRule),
         (s.empressCard, s.orchardGrowRule),
         (s.orchardPress, s.orchardPressRule),

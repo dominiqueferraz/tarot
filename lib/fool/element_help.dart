@@ -125,7 +125,6 @@ class _HelpMove {
               tile.grain &&
               route.any((i) => deal.board[i].hits > 1))
             HelpMechanic.elementSalt,
-          if (action.isShape && tile.grain) HelpMechanic.elementSaltShapes,
           if (action.kind == ElementMove.renew) HelpMechanic.elementFool,
           if (action.kind == ElementMove.trace && tile.isSulfur)
             HelpMechanic.elementSulfur,
@@ -195,14 +194,10 @@ class _HelpMove {
             continue;
           }
           final lesson = examples.putIfAbsent(topic, () => []);
-          if (lesson.isEmpty) {
+          if (lesson.isEmpty ||
+              topic == HelpMechanic.elementIron &&
+                  lesson.first.puzzle == puzzle) {
             lesson.add(move);
-          } else if (lesson.first.puzzle == puzzle) {
-            if (topic == HelpMechanic.elementIron ||
-                (topic == HelpMechanic.elementSaltShapes &&
-                    action.kind == ElementMove.diamond)) {
-              lesson.add(move);
-            }
           }
         }
         if (action.kind == ElementMove.transmute &&
@@ -239,11 +234,6 @@ class _HelpMove {
         final stroke = deal.inspect(path);
         if (stroke == null) break;
         final move = _HelpMove(deal, stroke);
-        if (debuts[HelpMechanic.elementSaltShapes] == puzzle &&
-            stroke.isShape &&
-            move.before[path.first].grain) {
-          examples[HelpMechanic.elementSaltShapes] = [move];
-        }
         if (debuts[HelpMechanic.elementScroll] == puzzle) {
           final lesson = examples.putIfAbsent(
             HelpMechanic.elementScroll,
@@ -386,7 +376,8 @@ class _HelpMove {
 }
 
 class _ElementDemo extends StatelessWidget {
-  const _ElementDemo(this.move, this.artwork);
+  const _ElementDemo(this.move, this.artwork, this.visible);
+  final Set<HelpMechanic> visible;
   final _HelpMove move;
   final Artwork artwork;
 
@@ -397,7 +388,9 @@ class _ElementDemo extends StatelessWidget {
     final grid = shownPuzzle.size;
     final window = move.window;
     final action = move.stroke;
-    final waves = action.resolutions;
+    final waves = visible.contains(HelpMechanic.elementCascade)
+        ? action.resolutions
+        : action.resolutions.take(1).toList();
     final gesture = ((time - .07) / .37).clamp(0.0, 1.0);
     final effects = ((time - .46) / .39).clamp(0.0, 1.0);
     final beat = effects * math.max(1, waves.length);
@@ -410,10 +403,52 @@ class _ElementDemo extends StatelessWidget {
         ? progress
         : ((progress - .45) / .55).clamp(0.0, 1.0);
     final landed = time >= .85;
-    final board = landed ? move.after : refill?.board ?? move.before;
+    final substitutions = <ElementTile, ElementTile>{};
+    if (action.kind == ElementMove.spark) {
+      final originals = action.path.map((i) => move.before[i].base).toSet();
+      final available = ElementTile.values
+          .where(
+            (tile) =>
+                tile.traceableElement &&
+                tile == tile.base &&
+                !originals.contains(tile) &&
+                visible.contains(HelpMechanic.forPiece(tile)),
+          )
+          .iterator;
+      for (final tile in originals) {
+        if (!visible.contains(HelpMechanic.forPiece(tile)) &&
+            available.moveNext()) {
+          substitutions[tile] = available.current;
+        }
+      }
+    }
+    ElementTile shown(ElementTile tile) {
+      final topic = HelpMechanic.illustration(tile);
+      if (topic == null || visible.contains(topic)) return tile;
+      return substitutions[tile.base] ?? tile.cardSuit ?? ElementTile.water;
+    }
+
+    final board = (landed ? move.after : refill?.board ?? move.before)
+        .map(shown)
+        .toList();
     final marks = landed ? move.afterMarks : move.beforeMarks;
-    final vines = landed ? move.afterVines : refill?.vines ?? move.beforeVines;
-    final presses = landed
+    final flowers = visible.contains(HelpMechanic.elementFlower)
+        ? marks?.flowers ?? const <int>{}
+        : const <int>{};
+    final scrolls = visible.contains(HelpMechanic.elementScroll)
+        ? marks?.scrolls ?? const <int>{}
+        : const <int>{};
+    final shutters = visible.contains(HelpMechanic.elementShutter)
+        ? marks?.shutters ?? const <int>{}
+        : const <int>{};
+    final vines = !visible.contains(HelpMechanic.elementVine)
+        ? const <int>{}
+        : landed
+        ? move.afterVines
+        : refill?.vines ?? move.beforeVines;
+    final presses = !visible.contains(HelpMechanic.elementPress)
+        ? const <int>{}
+        : landed
         ? move.afterPresses
         : refill?.presses ?? move.beforePresses;
     final wallStrength = landed
@@ -436,7 +471,7 @@ class _ElementDemo extends StatelessWidget {
       if (action.kind == ElementMove.grow &&
           time >= .12 &&
           action.cells.contains(cell)) {
-        return board[cell].grown!;
+        return board[cell].grown ?? board[cell];
       }
       if (move.wildcardShapes[cell] case final shape?
           when path.take(drawn).contains(cell)) {
@@ -475,27 +510,33 @@ class _ElementDemo extends StatelessWidget {
               child: Container(
                 width: window.width * pitch,
                 height: window.height * pitch,
+                color: const Color(0xFFFFFFFF),
                 foregroundDecoration: BoxDecoration(
                   border: Border.all(color: mutedInk, width: 1.3),
                 ),
                 child: Stack(
                   clipBehavior: Clip.hardEdge,
                   children: [
-                    Positioned(
-                      left: -window.left * pitch,
-                      top: -window.top * pitch,
-                      width: grid.columns * pitch,
-                      height: grid.rows * pitch,
-                      child: CustomPaint(
-                        painter: BoardFootprintPainter(
-                          puzzle: shownPuzzle,
-                          devicePixelRatio: MediaQuery.devicePixelRatioOf(
-                            context,
+                    if (visible.contains(HelpMechanic.elementWater) &&
+                        (shownPuzzle.elements.triangles.isEmpty ||
+                            visible.contains(HelpMechanic.elementSlide)))
+                      Positioned(
+                        left: -window.left * pitch,
+                        top: -window.top * pitch,
+                        width: grid.columns * pitch,
+                        height: grid.rows * pitch,
+                        child: CustomPaint(
+                          painter: BoardFootprintPainter(
+                            puzzle: shownPuzzle,
+                            devicePixelRatio: MediaQuery.devicePixelRatioOf(
+                              context,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    if (marks != null && marks.level.gilding)
+                    if (marks != null &&
+                        visible.contains(HelpMechanic.elementGilding) &&
+                        marks.level.gilding)
                       Positioned.fill(
                         child: _Gilding(
                           marks,
@@ -506,7 +547,9 @@ class _ElementDemo extends StatelessWidget {
                           motion: AlwaysStoppedAnimation(phase),
                         ),
                       ),
-                    if (marks != null && marks.level.canals.isNotEmpty)
+                    if (marks != null &&
+                        visible.contains(HelpMechanic.elementCanal) &&
+                        marks.level.canals.isNotEmpty)
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _CanalBed(
@@ -556,18 +599,20 @@ class _ElementDemo extends StatelessWidget {
                                 Opacity(
                                   opacity:
                                       marks != null &&
-                                          (marks.flowers.contains(i) ||
-                                              marks.scrolls.contains(i) &&
+                                          (flowers.contains(i) ||
+                                              scrolls.contains(i) &&
                                                   !marks.halfOpenScrolls
                                                       .contains(i) ||
-                                              marks.shutters.contains(i) &&
+                                              shutters.contains(i) &&
                                                   !marks.openShutters.contains(
                                                     i,
                                                   ))
                                       ? 0
-                                      : marks?.scrolls.contains(i) == true ||
-                                            marks?.openShutters.contains(i) ==
-                                                true ||
+                                      : scrolls.contains(i) ||
+                                            shutters.contains(i) &&
+                                                marks!.openShutters.contains(
+                                                  i,
+                                                ) ||
                                             vines.contains(i)
                                       ? _coveredOpacity
                                       : board[i] != ElementTile.stone &&
@@ -613,11 +658,9 @@ class _ElementDemo extends StatelessWidget {
                                           child: _PieceInset(
                                             pitch: pitch,
                                             canal: false,
-                                            underScroll:
-                                                marks?.scrolls.contains(i) ==
-                                                true,
+                                            underScroll: scrolls.contains(i),
                                             child: ElementGlyph(
-                                              tileAt(i, last + 1),
+                                              shown(tileAt(i, last + 1)),
                                               artwork,
                                               facing:
                                                   (landed
@@ -636,9 +679,13 @@ class _ElementDemo extends StatelessWidget {
                         child: _BoardMarks(
                           marks,
                           pitch,
-                          landed ? const {} : wave?.seedFlights ?? const {},
-                          marks.flowers,
-                          scrolls: marks.scrolls,
+                          landed ||
+                                  !visible.contains(HelpMechanic.elementFlower)
+                              ? const {}
+                              : wave?.seedFlights ?? const {},
+                          flowers,
+                          shutters: shutters,
+                          scrolls: scrolls,
                           inscriptions: marks.inscriptions,
                           halfOpenScrolls: marks.halfOpenScrolls,
                           release: landed
@@ -659,7 +706,8 @@ class _ElementDemo extends StatelessWidget {
                               : const {},
                         ),
                       ),
-                    if (move.ink.stains.isNotEmpty)
+                    if (visible.contains(HelpMechanic.elementInk) &&
+                        move.ink.stains.isNotEmpty)
                       Positioned.fill(
                         child: CustomPaint(
                           painter: InkPoolPainter(
@@ -705,6 +753,7 @@ class _ElementDemo extends StatelessWidget {
                     if (!landed &&
                         phase > 0 &&
                         wave != null &&
+                        visible.contains(HelpMechanic.elementZinc) &&
                         wave.zincArcs.isNotEmpty)
                       Positioned.fill(
                         child: CustomPaint(
@@ -731,7 +780,9 @@ class _ElementDemo extends StatelessWidget {
                             tip,
                             time < (band ? .46 : .54),
                             [
-                              if (phase > 0 && wave != null)
+                              if (phase > 0 &&
+                                  wave != null &&
+                                  visible.contains(HelpMechanic.elementScroll))
                                 for (final (_, ray) in wave.spellPaths)
                                   for (var n = 1; n < ray.length; n++)
                                     (at(ray[n - 1]), at(ray[n])),
@@ -820,7 +871,8 @@ class _HelpGesture extends CustomPainter {
 }
 
 class _ReserveCascadeDemo extends StatelessWidget {
-  const _ReserveCascadeDemo(this.move, this.artwork);
+  const _ReserveCascadeDemo(this.move, this.artwork, this.visible);
+  final Set<HelpMechanic> visible;
   final _HelpMove move;
   final Artwork artwork;
 
@@ -839,7 +891,7 @@ class _ReserveCascadeDemo extends StatelessWidget {
           Flexible(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 116),
-              child: _ElementDemo(move, artwork),
+              child: _ElementDemo(move, artwork, visible),
             ),
           ),
           Column(
@@ -924,11 +976,19 @@ class _ReservePlacementDemo extends StatelessWidget {
                         width: layout.target,
                         height: layout.target,
                       ),
-                      child: _WheelSymbol(
-                        card: entry.key,
-                        count: entry.key == awarded ? 1 : null,
-                        selected: entry.key == awarded,
-                      ),
+                      child: entry.key != awarded
+                          ? const Center(
+                              child: Icon(
+                                Icons.lock_outline,
+                                color: mutedInk,
+                                size: 16,
+                              ),
+                            )
+                          : _WheelSymbol(
+                              card: entry.key,
+                              count: entry.key == awarded ? 1 : null,
+                              selected: entry.key == awarded,
+                            ),
                     ),
                 ],
                 if (!placed)

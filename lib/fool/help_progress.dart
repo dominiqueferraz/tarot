@@ -17,7 +17,6 @@ enum HelpMechanic {
   elementCascade,
   elementDiamond,
   elementSalt,
-  elementSaltShapes,
   elementFool,
   elementFour,
   elementSulfur,
@@ -107,6 +106,32 @@ enum HelpMechanic {
   static HelpMechanic? forPiece(ElementTile tile) =>
       _pieceLessons[tile.goalKey];
 
+  static const ranks = [
+    elementTwo,
+    elementThree,
+    elementFour,
+    elementFive,
+    elementSix,
+    elementSeven,
+    elementEight,
+    elementNine,
+    elementTen,
+  ];
+
+  static HelpMechanic? illustration(ElementTile tile) {
+    if (tile.numbered) return ranks[tile.rank - 2];
+    if (tile.stamped) return elementStamped;
+    if (tile == ElementTile.blank) return elementBlank;
+    if (tile == ElementTile.press) return elementPress;
+    if (tile.isWildcard) return elementMagician;
+    return forPiece(tile);
+  }
+
+  static final traceable = _pieces(
+    ElementTile.values.where((t) => t.traceableElement),
+  );
+  static final materials = _pieces(ElementTile.values.where((t) => t.material));
+
   static Set<HelpMechanic> _pieces(Iterable<ElementTile> board) => {
     for (final tile in board) ?forPiece(tile),
   };
@@ -120,33 +145,21 @@ enum HelpMechanic {
       if (level.canals.isNotEmpty) elementCanal,
       if (level.goals.containsKey(ElementTile.scroll)) elementScroll,
       if (level.goals.containsKey(ElementTile.gilding)) elementGilding,
-      if (level.goals.containsKey(ElementTile.shutter)) elementShutter,
-      if (level.goals.containsKey(ElementTile.flower)) elementFlower,
-      if (level.maxRank >= 10) elementTen,
-      if (level.maxRank >= 9) elementNine,
-      if (level.maxRank >= 8) elementEight,
-      if (level.maxRank >= 7) elementSeven,
-      if (level.maxRank >= 6) elementSix,
+      if (level.shutters.isNotEmpty) elementShutter,
+      if (level.flowers.isNotEmpty) elementFlower,
       if (level.presses.isNotEmpty) elementPress,
-      if (level.maxRank >= 5) elementFive,
+      for (var rank = 2; rank <= level.maxRank; rank++) ranks[rank - 2],
       ..._pieces(level.opening),
       ..._pieces(ElementTile.values.where(level.refills)),
       if (level.opening.any((tile) => tile.stamped)) elementStamped,
       elementShapes,
       if (puzzle.masked.any(puzzle.isWaterGap)) elementWater,
-      if (level.maxRank > 0 && puzzle.id.compareTo('005') >= 0) ...{
+      if (level.maxRank > 0) ...{
         elementBlank,
         elementBlastBlank,
-        elementTwo,
-        elementThree,
         elementCascade,
       },
       if (puzzle.allowsDiamonds) elementDiamond,
-      if (level.opening.any((tile) => tile.grain) || level.saltEvery > 0) ...{
-        elementSalt,
-        elementSaltShapes,
-      },
-      if (level.maxRank >= 4) elementFour,
       if (level.triangles.isNotEmpty) elementSlide,
       if (level.sulfurLines) elementSpark,
     };
@@ -156,7 +169,6 @@ enum HelpMechanic {
     ElementDeal deal,
     ElementStroke? stroke,
   ) {
-    final tile = stroke == null ? null : deal.board[stroke.path.first];
     final madeRank =
         stroke?.kind == ElementMove.make ||
             stroke?.kind == ElementMove.crackFire
@@ -170,8 +182,8 @@ enum HelpMechanic {
       if (deal.level.canals.isNotEmpty) elementCanal,
       if (deal.level.goals.containsKey(ElementTile.scroll)) elementScroll,
       if (deal.level.goals.containsKey(ElementTile.gilding)) elementGilding,
-      if (deal.level.goals.containsKey(ElementTile.shutter)) elementShutter,
-      if (deal.level.goals.containsKey(ElementTile.flower)) elementFlower,
+      if (deal.shutters.isNotEmpty) elementShutter,
+      if (deal.flowers.isNotEmpty) elementFlower,
       if (deal.level.hasZinc) elementZinc,
       if (deal.level.hasLead) elementLead,
       if (showsRank(10)) elementTen,
@@ -189,7 +201,6 @@ enum HelpMechanic {
       if (stroke?.kind == ElementMove.spark) elementSpark,
       if (stroke?.kind == ElementMove.rectangle) elementShapes,
       if (stroke?.kind == ElementMove.diamond) elementDiamond,
-      if (tile?.grain == true && stroke?.isShape == true) elementSaltShapes,
       if (deal.board.contains(ElementTile.blank) || madeRank > 0) elementBlank,
       if (stroke?.resolutions.any(
             (wave) =>
@@ -231,11 +242,14 @@ class HelpProgress {
       if (puzzle.elements.companion case final animal?) {
         _introductions.putIfAbsent(animal, () => puzzle.id);
       }
+      final topics = HelpMechanic.completedElements(puzzle);
+      for (final topic in topics) {
+        _debut.putIfAbsent(topic, () => puzzle.id);
+      }
       final cleared = progress.cleared(index);
       if (!cleared && (allowLockedLevels || !progress.unlocked(index))) {
         continue;
       }
-      final topics = HelpMechanic.completedElements(puzzle);
       if (cleared) _revealed.addAll(topics);
       if (!allowLockedLevels) reachable.addAll(topics);
     }
@@ -245,6 +259,53 @@ class HelpProgress {
   final Future<void> Function(List<String>)? save;
   final Set<HelpMechanic> _revealed;
   final _introductions = <Companion, String>{};
+
+  final _debut = <HelpMechanic, String>{};
+
+  Set<HelpMechanic> forLevel(
+    PuzzleDefinition puzzle, {
+    Set<HelpMechanic> live = const {},
+    Iterable<ElementTile> reserve = const [],
+  }) {
+    final level = puzzle.elements;
+    final possible = HelpMechanic.completedElements(puzzle);
+    final learned = {..._revealed, ...live};
+    for (final tile in [
+      ...level.opening,
+      ?level.tuning.lessonCard?.piece,
+      for (final draw in level.tuning.lessonSupply.values) ...draw.values,
+    ]) {
+      if (HelpMechanic.illustration(tile) case final topic?) {
+        possible.add(topic);
+      }
+    }
+    if (level.maxRank > 0) {
+      final phase = int.parse(puzzle.id);
+      for (var slot = 2; slot < 29; slot++) {
+        final tile = RankSupply.blank(phase, slot, ElementTile.cup);
+        if (HelpMechanic.illustration(tile) case final topic?) {
+          possible.add(topic);
+        }
+      }
+    }
+    possible.remove(HelpMechanic.arcanaReserve);
+    if (reserve.isNotEmpty && puzzle.id.compareTo(ArcanaReserve.debut) >= 0) {
+      possible.add(HelpMechanic.arcanaReserve);
+      for (final card in reserve) {
+        if (card == ElementTile.justice && level.maxRank == 0) continue;
+        if (HelpMechanic.forPiece(card) case final topic?) possible.add(topic);
+      }
+    }
+    possible.removeWhere(
+      (topic) =>
+          !learned.contains(topic) ||
+          (_debut[topic] ?? '999').compareTo(puzzle.id) > 0,
+    );
+    if (possible.intersection(HelpMechanic.traceable).length < 2) {
+      possible.remove(HelpMechanic.elementSpark);
+    }
+    return possible;
+  }
 
   bool introducesCompanion(PuzzleDefinition puzzle) =>
       _introductions[puzzle.elements.companion] == puzzle.id;

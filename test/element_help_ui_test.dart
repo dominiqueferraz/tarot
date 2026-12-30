@@ -3,12 +3,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show MaterialLocalizations;
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/help_progress.dart';
 import 'package:tarot_squared/fool/mechanic_pages.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
 import 'element_board_fixture.dart';
+import 'element_replays.dart';
 
 void main() {
   setUpElementBoard();
@@ -41,7 +45,7 @@ void main() {
         HelpMechanic.elementThree,
         HelpMechanic.elementCascade,
       ],
-      11: [HelpMechanic.elementSalt, HelpMechanic.elementSaltShapes],
+      11: [HelpMechanic.elementSalt],
       13: [HelpMechanic.elementScroll],
       16: [HelpMechanic.elementDiamond],
       19: [HelpMechanic.elementFool],
@@ -92,9 +96,105 @@ void main() {
       255: [HelpMechanic.elementWhirlwind],
     };
     final saved = [for (final topic in HelpMechanic.values) topic.name];
+    final replay = HelpProgress(
+      catalog: catalog,
+      clearedCount: catalog.puzzles.length,
+    );
     final taught = <HelpMechanic>{};
     for (var cleared = 0; cleared < catalog.puzzles.length; cleared++) {
       final current = orderedDebuts[cleared + 1] ?? const [];
+      final puzzle = catalog.puzzles[cleared];
+      final first = HelpProgress(catalog: catalog, clearedCount: cleared);
+      final before = first.forLevel(puzzle, reserve: ArcanaReserve.cards);
+      expect(before.difference(taught), isEmpty, reason: puzzle.id);
+      final after = replay.forLevel(puzzle, reserve: ArcanaReserve.cards);
+      expect(
+        after.difference({...taught, ...current}),
+        isEmpty,
+        reason: puzzle.id,
+      );
+      expect(after, containsAll(current), reason: puzzle.id);
+      expect(
+        first.forLevel(
+          puzzle,
+          live: current.toSet(),
+          reserve: ArcanaReserve.cards,
+        ),
+        after,
+        reason: puzzle.id,
+      );
+      final level = puzzle.elements;
+      expect(
+        after.contains(HelpMechanic.elementDiamond),
+        puzzle.allowsDiamonds,
+      );
+      expect(after.contains(HelpMechanic.elementVine), level.vines.isNotEmpty);
+      expect(after.contains(HelpMechanic.elementInk), level.stains.isNotEmpty);
+      expect(
+        after.contains(HelpMechanic.elementSlide),
+        level.triangles.isNotEmpty,
+      );
+      expect(
+        after.contains(HelpMechanic.elementWater),
+        puzzle.masked.isNotEmpty,
+      );
+      expect(
+        after.contains(HelpMechanic.elementCanal),
+        level.canals.isNotEmpty,
+      );
+      expect(
+        after.contains(HelpMechanic.elementScroll),
+        level.scrolls.isNotEmpty,
+      );
+      expect(
+        after.contains(HelpMechanic.elementFlower),
+        level.flowers.isNotEmpty,
+      );
+      expect(
+        after.contains(HelpMechanic.elementShutter),
+        level.shutters.isNotEmpty,
+      );
+      expect(after.contains(HelpMechanic.elementGilding), level.gilding);
+      expect(
+        after.contains(HelpMechanic.elementSpark),
+        level.sulfurLines &&
+            after.intersection(HelpMechanic.traceable).length >= 2,
+      );
+      for (final (rank, topic) in HelpMechanic.ranks.indexed) {
+        expect(
+          after.contains(topic),
+          level.maxRank >= rank + 2,
+          reason: puzzle.id,
+        );
+      }
+      final stock = {
+        ...level.opening,
+        ...ElementTile.values.where(level.refills),
+      };
+      final expected = stock.map(HelpMechanic.forPiece).nonNulls.toSet();
+      for (final topic
+          in ElementTile.values
+              .where((t) => t.coverElement)
+              .map(HelpMechanic.forPiece)
+              .nonNulls
+              .toSet()) {
+        expect(
+          after.contains(topic),
+          expected.contains(topic),
+          reason: '${puzzle.id} $topic',
+        );
+      }
+      if (level.maxRank > 0) {
+        for (final slot in [2, 22, 26, 28]) {
+          final tile = RankSupply.blank(cleared + 1, slot, ElementTile.cup);
+          expect(
+            after,
+            contains(HelpMechanic.illustration(tile)),
+            reason: puzzle.id,
+          );
+        }
+      }
+
       expect(
         HelpProgress(catalog: catalog, clearedCount: cleared).revealed,
         taught,
@@ -112,7 +212,156 @@ void main() {
       );
     }
   });
+  test(
+    'opening pieces, subsequent falls and chains keep their applicable lessons',
+    () {
+      final progress = HelpProgress(
+        catalog: catalog,
+        clearedCount: catalog.puzzles.length,
+      );
+      var laterWaves = 0;
+      for (final puzzle in catalog.puzzles) {
+        final topics = progress.forLevel(puzzle, reserve: ArcanaReserve.cards);
+        void check(Iterable<ElementTile> board) {
+          final observed = board
+              .map(HelpMechanic.illustration)
+              .nonNulls
+              .toSet();
+          expect(observed.difference(topics), isEmpty, reason: puzzle.id);
+        }
+
+        final deal = ElementDeal(puzzle);
+        check(deal.board);
+        for (final step in elementReplays[puzzle.id]!['clear']!.split(';')) {
+          final path = step.split(' ').map(deal.size.parseCell).toList();
+          final action = deal.inspect(path)!;
+          expect(deal.play(path), isTrue, reason: puzzle.id);
+          for (final wave in action.resolutions) {
+            if (wave.refillBefore case final refill?) {
+              laterWaves++;
+              check(refill.board);
+            }
+          }
+          check(deal.board);
+        }
+        expect(deal.won, isTrue, reason: puzzle.id);
+      }
+      expect(laterWaves, greaterThan(0));
+    },
+  );
+
   for (final language in ['en', 'pt', 'es']) {
+    testWidgets(
+      'every $language guide follows its deal and teaching progress',
+      (tester) async {
+        final s = lookupAppLocalizations(Locale(language));
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            catalog: catalog,
+            artwork: art,
+            initialLanguage: language,
+          ),
+        );
+        await tester.tap(find.text(s.play));
+        await tester.pumpAndSettle();
+        final context = tester.element(find.byTooltip(s.howToPlay));
+        final replay = HelpProgress(
+          catalog: catalog,
+          clearedCount: catalog.puzzles.length,
+        );
+        final progress = HelpProgress(catalog: catalog, clearedCount: 0);
+        for (final puzzle in catalog.puzzles) {
+          final deal = ElementDeal(puzzle);
+          final hint = deal.tutorialStep;
+          final live = HelpMechanic.elementLesson(
+            deal,
+            hint == null ? null : deal.inspect(hint),
+          );
+          final first = progress.forLevel(
+            puzzle,
+            live: live,
+            reserve: ArcanaReserve.cards,
+          );
+          final later = replay.forLevel(puzzle, reserve: ArcanaReserve.cards);
+          expect(first.difference(later), isEmpty, reason: puzzle.id);
+          for (final visible in [first, later]) {
+            final pages = elementHelpPages(
+              context,
+              visible,
+              art,
+              catalog,
+              deal.animal,
+            ).lessons;
+            final titles = pages.map((page) => page.$1).toSet();
+            final captions = [
+              for (final (_, body) in pages)
+                for (final t in (body as Column).children.whereType<Text>())
+                  t.data!,
+            ];
+            final reason = '$language ${puzzle.id}';
+            expect(titles, hasLength(pages.length), reason: reason);
+            expect(
+              titles.contains(s.helpDiamondsTitle),
+              visible.contains(HelpMechanic.elementDiamond),
+              reason: reason,
+            );
+            expect(
+              titles.contains(s.helpRectanglesTitle),
+              visible.contains(HelpMechanic.elementShapes),
+              reason: reason,
+            );
+            expect(
+              titles.contains(s.elementSalt),
+              visible.contains(HelpMechanic.elementSalt),
+              reason: reason,
+            );
+            expect(
+              titles.contains(s.reservePlacementTitle),
+              visible.contains(HelpMechanic.arcanaReserve),
+              reason: reason,
+            );
+            expect(
+              captions.contains(s.elementShapeHits),
+              visible.contains(HelpMechanic.elementShapes) &&
+                  visible.any(HelpMechanic.traceable.contains),
+              reason: reason,
+            );
+            expect(
+              captions.contains(s.diamondPurification),
+              visible.contains(HelpMechanic.elementDiamond) &&
+                  visible.any(HelpMechanic.materials.contains),
+              reason: reason,
+            );
+            expect(
+              captions.contains(s.goldRanks),
+              visible.contains(HelpMechanic.elementTen) &&
+                  visible.contains(HelpMechanic.elementGold),
+              reason: reason,
+            );
+            expect(
+              captions.contains(s.pressGrowRule),
+              visible.contains(HelpMechanic.elementPress) &&
+                  visible.contains(HelpMechanic.elementEmpress),
+              reason: reason,
+            );
+            expect(
+              [...titles, ...captions].join(' '),
+              isNot(
+                matches(
+                  RegExp(
+                    r'%|\b[0-9]{3}\b|\b(level|nível|nivel)\b',
+                    caseSensitive: false,
+                  ),
+                ),
+              ),
+              reason: reason,
+            );
+          }
+          progress.reveal(HelpMechanic.completedElements(puzzle));
+        }
+      },
+    );
+
     testWidgets('help waits for related lessons in $language', (tester) async {
       final s = lookupAppLocalizations(Locale(language));
       await tester.pumpWidget(
@@ -158,10 +407,10 @@ void main() {
             for (final label in (body as Column).children.whereType<Text>())
               label.data,
         ];
+        expect(captions, contains(s.elementTraceStop));
         for (final caption in [
           s.pressGrowRule,
           s.goldRanks,
-          s.elementTraceStop,
           s.shapeScoreRule,
         ]) {
           expect(captions.contains(caption), learned, reason: caption);
@@ -171,6 +420,78 @@ void main() {
       }
     });
   }
+
+  testWidgets(
+    'replaying 018 filters examples before, during and after the move',
+    (tester) async {
+      final s = lookupAppLocalizations(const Locale('en'));
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          catalog: catalog,
+          artwork: art,
+          initialLanguage: 'en',
+          unlockedPuzzle: '260',
+        ),
+      );
+      await tester.tap(find.text(s.play));
+      await tester.pumpAndSettle();
+      final progress = HelpProgress(
+        catalog: catalog,
+        clearedCount: catalog.puzzles.length,
+      );
+      final topics = progress.forLevel(
+        catalog.puzzles[17],
+        reserve: ArcanaReserve.cards,
+      );
+      expect(topics, isNot(contains(HelpMechanic.elementBlank)));
+      expect(topics, isNot(contains(HelpMechanic.arcanaReserve)));
+      showElementHelp(
+        tester.element(find.byTooltip(s.howToPlay)),
+        topics,
+        art,
+        catalog,
+      );
+      await tester.pumpAndSettle();
+      final guide = find.byType(MechanicPages);
+      final titles = tester
+          .widget<MechanicPages>(guide)
+          .lessons
+          .map((page) => page.$1)
+          .toList();
+      expect(titles, [
+        s.helpTraceTab,
+        s.helpRectanglesTitle,
+        s.elementWater,
+        s.elementSlide,
+        s.helpDiamondsTitle,
+        s.elementSalt,
+        s.boardScroll,
+      ]);
+      for (var page = 0; page < titles.length; page++) {
+        tester
+            .widget<PageView>(find.byType(PageView))
+            .controller!
+            .jumpToPage(page);
+        await tester.pump();
+        for (final millis in [0, 1100, 650, 600, 700]) {
+          await tester.pump(Duration(milliseconds: millis));
+          final tiles = tester
+              .widgetList<ElementGlyph>(
+                find.descendant(of: guide, matching: find.byType(ElementGlyph)),
+              )
+              .map((glyph) => glyph.tile);
+          expect(tiles, isNotEmpty, reason: titles[page]);
+          expect(
+            tiles.where((t) => !t.pip && !t.grain && t != ElementTile.water),
+            isEmpty,
+            reason: titles[page],
+          );
+        }
+      }
+      await tester.tap(find.byTooltip(s.close));
+      await tester.pumpAndSettle();
+    },
+  );
 
   testWidgets('only the active lesson moves and reduced motion holds a still', (
     tester,
@@ -226,6 +547,25 @@ void main() {
         await tester.tap(find.byTooltip(s.howToPlay));
         await tester.pumpAndSettle();
         final guide = find.byType(MechanicPages);
+        final pathTitles = tester
+            .widget<MechanicPages>(guide)
+            .lessons
+            .map((entry) => entry.$1);
+        expect(
+          pathTitles,
+          containsAll([s.elementSalt, s.elementSulfur, s.boardScroll]),
+        );
+        expect(pathTitles, isNot(contains(s.orchardVine)));
+        expect(pathTitles, isNot(contains(s.justiceTen)));
+        await tester.tap(find.byTooltip(s.close));
+        await tester.pumpAndSettle();
+        showElementHelp(
+          tester.element(find.byTooltip(s.howToPlay)),
+          HelpMechanic.values.toSet(),
+          art,
+          catalog,
+        );
+        await tester.pumpAndSettle();
         final next = MaterialLocalizations.of(tester.element(guide))
             .nextPageTooltip;
         final titles = [
@@ -239,7 +579,6 @@ void main() {
           s.helpCascadesTitle,
           s.helpDiamondsTitle,
           s.elementSalt,
-          s.helpSaltShapesTitle,
           s.boardScroll,
           s.foolChapter,
           s.reserveTitle,
@@ -295,11 +634,22 @@ void main() {
         for (final (title, body) in lessons) {
           final captions = (body as Column).children.whereType<Text>();
           expect(captions, isNotEmpty, reason: title);
+          expect(
+            [title, ...captions.map((c) => c.data)].join(' '),
+            isNot(
+              matches(
+                RegExp(
+                  r'%|\b[0-9]{3}\b|\b(level|nível|nivel)\b',
+                  caseSensitive: false,
+                ),
+              ),
+            ),
+          );
           for (final caption in captions) {
             expect(caption.data?.trim() ?? '', isNotEmpty, reason: title);
           }
         }
-        final pages = language == 'en' ? titles : titles.take(2);
+        final pages = titles;
         for (final (page, title) in pages.indexed) {
           expect(
             find.descendant(of: guide, matching: find.text(title)),
