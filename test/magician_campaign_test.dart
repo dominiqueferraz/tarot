@@ -162,11 +162,14 @@ void main() {
             );
           }
           if (stroke.isShape) {
-            expect(stroke.cascades, isFalse);
+            final inside = deal.outlines
+                .firstWhere((o) => o.path.toSet().containsAll(stroke.path))
+                .inside;
             if (stroke.kind == ElementMove.diamond) {
               expect(
                 stroke.cells.every(
                   (i) =>
+                      inside.contains(i) ||
                       deal.board[stroke.path.first].tracesWith(deal.board[i]) ||
                       deal.board[i].traceableElement,
                 ),
@@ -175,7 +178,9 @@ void main() {
             } else {
               final mark = deal.board[stroke.path.first];
               expect(
-                stroke.cells.every((i) => mark.tracesWith(deal.board[i])),
+                stroke.cells.every(
+                  (i) => inside.contains(i) || mark.tracesWith(deal.board[i]),
+                ),
                 isTrue,
               );
             }

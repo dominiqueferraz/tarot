@@ -158,7 +158,7 @@ void main() {
     ('rectangle', 'A1 E1 E4 A4 A1', 'C1'),
     ('diamond', 'C1 E3 C5 A3 C1', 'D2'),
   ]) {
-    test('$shape reaches Tin only through Purification', () {
+    test('$shape triggers the enclosed Tin and its cross', () {
       final d = board({edge: 't', 'C3': 't', 'C7': 'i', 'G3': 'r', 'G6': 't'});
       final at = d.size.parseCell;
       final route = stroke.split(' ').map(at).toList();
@@ -167,11 +167,13 @@ void main() {
         wave.targets.intersection(
           {edge, 'C3', 'C7', 'G3', 'G6'}.map(at).toSet(),
         ),
-        shape == 'diamond' ? hasLength(5) : isEmpty,
+        shape == 'diamond'
+            ? hasLength(5)
+            : {'C3', 'C7', 'G3', edge}.map(at).toSet(),
       );
       expect(d.play(route), isTrue);
-      expect(d.progress[ElementTile.tin], shape == 'diamond' ? 3 : null);
-      expect(d.progress[ElementTile.copperOre], shape == 'diamond' ? 2 : null);
+      expect(d.progress[ElementTile.tin], shape == 'diamond' ? 3 : 2);
+      expect(d.progress[ElementTile.copperOre], 2);
     });
   }
 

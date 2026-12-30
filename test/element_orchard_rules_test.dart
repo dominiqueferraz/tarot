@@ -344,7 +344,7 @@ void main() {
     ('rectangle', 'A1 E1 E4 A4 A1', 'C1'),
     ('diamond', 'C1 E3 C5 A3 C1', 'D2'),
   ]) {
-    test('a $name hits matches and adds Purification for diamonds', () {
+    test('a $name hits its interior, matches and any Purification targets', () {
       final path = route(outline);
       for (final corner in [
         ElementTile.wand,
@@ -373,7 +373,12 @@ void main() {
         final move = deal.inspect(path)!;
         final expected = {
           for (final (i, tile) in deal.board.indexed)
-            if (corner.tracesWith(tile) ||
+            if ((switch (name) {
+                  'square' => 'B2 C2 D2 B3 C3 D3 B4 C4 D4',
+                  'rectangle' => 'B2 C2 D2 B3 C3 D3',
+                  _ => 'C2 B3 C3 D3 C4',
+                }).split(' ').map(at).contains(i) ||
+                corner.tracesWith(tile) ||
                 name == 'diamond' && tile.traceableElement)
               i,
         };

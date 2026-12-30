@@ -57,6 +57,39 @@ void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final puzzles = PuzzleCatalog.parse(source).puzzles;
 
+  test('a rejected terminal hit leaves independent traces available', () {
+    final View view = (
+      size: const VisibleSize(3, 2),
+      board: const [
+        Tile.cup,
+        Tile.cup,
+        Tile.tin,
+        Tile.cup,
+        Tile.cup,
+        Tile.pope,
+      ],
+      goals: const {Tile.tin: 3},
+      moves: 1,
+      hint: null,
+      optional: false,
+      rank: 3,
+      diamonds: false,
+      sparks: false,
+      anchored: const {},
+    );
+    final considered = <List<int>>[];
+    final stroke = BlindPlayer(Persona.expert, 3).choose(
+      view,
+      rejected: [
+        [0, 1, 2],
+      ],
+      considered: considered,
+    );
+    expect(stroke, isNotNull);
+    expect(considered, isNotEmpty);
+    expect(considered.any((path) => path.last == 2), isFalse);
+  });
+
   test('blind players find every legal straight and bent band', () {
     for (final p in puzzles.where((p) => p.elements.hasElastic)) {
       final deal = ElementDeal(p);
@@ -252,6 +285,19 @@ void main() {
     expect(press.hint, isNotNull);
     expect(press.optional, isTrue);
   });
+
+  test(
+    'shape estimates include hidden Scrolls, other suits and exposed targets',
+    () {
+      final deal = ElementDeal(puzzles[14]);
+      final at = deal.size.parseCell;
+      final corners = 'C1 E1 E5 C5'.split(' ').map(at).toList();
+      final hits = shapeHits(visible(deal), corners, Tile.cup, diamond: false);
+      expect(hits, containsAll([at('D2'), at('D3'), at('D4')]));
+      expect(hits.intersection({at('B4'), at('F4'), at('C4')}), isEmpty);
+      expect(hits, deal.inspect([...corners, corners.first])!.firstImpact);
+    },
+  );
 
   test('013 shows both scroll strokes and stops after release', () {
     final deal = ElementDeal(puzzles[12]);

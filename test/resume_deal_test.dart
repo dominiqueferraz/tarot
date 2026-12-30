@@ -56,6 +56,7 @@ void main() {
         final old = ReplayDeal(
           catalog.savedDealPuzzle(puzzle, 90),
           legacyBands: true,
+          legacyShapeInterior: true,
         );
         expect(old.level.goals[ElementTile.elastic], 2);
         expect(old.play(old.elasticPaths.first), isTrue);
@@ -319,6 +320,7 @@ void main() {
             legacyIntervals: version < 89,
             legacyLion: version < 110,
             legacyBands: version < 115,
+            legacyShapeInterior: version < 116,
             legacyBell: version < 110,
             legacyCardSupply: version < 106,
             legacyShapeRefill: version < 100,
@@ -736,9 +738,14 @@ void main() {
       final old = ReplayDeal(
         puzzle,
         legacyObstacleHits: true,
+        legacyShapeInterior: true,
         legacySquareMoves: 4,
       );
-      final current = ReplayDeal(puzzle, legacyObstacleHits: true);
+      final current = ReplayDeal(
+        puzzle,
+        legacyShapeInterior: true,
+        legacyObstacleHits: true,
+      );
       final actions = <List<Object>>[];
       for (final step in [
         'A4 B4',
@@ -828,10 +835,15 @@ void main() {
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles[17], 42);
     final old = ReplayDeal(
       puzzle,
+      legacyShapeInterior: true,
       legacyDiamondMoves: 6,
       legacyCardSupply: true,
     );
-    final current = ReplayDeal(puzzle, legacyCardSupply: true);
+    final current = ReplayDeal(
+      puzzle,
+      legacyShapeInterior: true,
+      legacyCardSupply: true,
+    );
     final actions = <List<Object>>[];
     for (final step in [
       'B5 C5 C4',
@@ -887,9 +899,14 @@ void main() {
     final old = ReplayDeal(
       puzzle,
       legacyObstacleHits: true,
+      legacyShapeInterior: true,
       legacyFollowUpMoves: 6,
     );
-    final current = ReplayDeal(puzzle, legacyObstacleHits: true);
+    final current = ReplayDeal(
+      puzzle,
+      legacyShapeInterior: true,
+      legacyObstacleHits: true,
+    );
     final actions = <List<Object>>[];
     for (final step in [
       'A4 B4',
@@ -1065,6 +1082,7 @@ void main() {
       catalog.savedDealPuzzle(p, 90),
       legacyCardSupply: true,
       refillSeed: 98,
+      legacyShapeInterior: true,
       legacySupply: true,
       legacyGilding: true,
       fixedScrolls: true,

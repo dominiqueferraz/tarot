@@ -2,6 +2,15 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Interior hits · December 30 · version 116
+
+- [x] The owner requested [one hit inside each outline](../mechanics.md#interior-hits), corrected the direction rule and chose the newer campaign for promotion. Based on `d495cfc`, retained the entire version 115 catalog, including goals, limits, supply, seeds and bands. The earlier tuning and difficulty measurements used a superseded catalog. Historical moves through 115 retain the previous enclosure rule. Checked incompatible resets during and between deals and compatible resumes.
+- [x] Replayed all recorded wins, losses and companion routes. Verified the [combined moves](goal-review-116.csv) against live progress and wave counts on every deal. Each example from 011 advances at least two numeric goals. Checked activation, directional defenses, exposed and covered pieces, gate progress, overlapping hits, later blasts, blind play, three languages, motion and reduced motion.
+- [x] Flutter analysis passed. On the Tarot Arcana Review iOS simulator, closed C1–E1–E5–C5–C1 on 015. The enclosed Scroll opened halfway for one move.
+- [x] The broader host run passed 1,942 checks and reported 23 failures. After updating routes, score expectations, previews and chapter version labels, nine of those passed in reruns of 453 and four checks. The suites overlap.
+- [ ] Reproduced 13 failures on unchanged `d495cfc` in board marks (3), Archivist rules (4), the reserve book (1), Chariot (1), Justice (3) and the Strength and Tin cover test (1). They include the Canal length on 114, cover priority on 038 and seed targeting on 212. Keep these checks open. The owner deferred balancing. Normal refills made a new rectangle after 8.60% of sampled squares, above the existing 8% ceiling. Retain the outstanding difficulty and use checks from the [goal review](#campaign-goal-counts--december-30--version-114).
+- [ ] Keep the separate object, artwork and header work out of this promotion. Repeat affected checks on integration, including Android, physical sound and haptics.
+
 ## Elastic bands · December 30 · version 115
 
 - [x] Integrated the [owner correction](../mechanics.md#elastic-bands) on `0dea74f`. Preserve the 113 and 114 goal history. The only catalog edits rearrange the same pieces on 249, 250, 257 and 260. Salt blocked the lesson on 249, and several ends had no legal opening partner. Verified all 260 goal maps, move limits, seeds and supplies against 114. Each end has a legal opening connection.

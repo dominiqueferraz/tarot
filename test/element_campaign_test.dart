@@ -86,7 +86,7 @@ void main() {
     for (final (seed, moves) in [
       (
         1932171135,
-        'C4 B4 B5 B6;E1 G3 E5 C3 E1;E7 E6 F6;G6 F6 F5 G5;F5 F4 F3 E3 E2;F4 F3 E3 D3;D1 E1 E2;C1 D1;B6 B7',
+        'C4 B4 B5 B6;E1 G3 E5 C3 E1;D1 E1;E6 E7 D7;B6 B7;F4 F5;E6 E5',
       ),
       (
         4161795414,
@@ -556,7 +556,11 @@ void main() {
       allowsDiamonds: false,
       companions: false,
     );
-    final deal = ReplayDeal(puzzle, legacyCardSupply: true);
+    final deal = ReplayDeal(
+      puzzle,
+      legacyShapeInterior: true,
+      legacyCardSupply: true,
+    );
     for (final path in deal.level.guide) {
       expect(deal.play(path), isTrue);
     }
@@ -1136,6 +1140,9 @@ void main() {
       final area = deal.inspect(corners)!;
       expect(area.kind, ElementMove.rectangle);
       expect(area.cells, {
+        ...(route.startsWith('A') ? 'B2 C2 D2' : 'C2 C3 C4 C5')
+            .split(' ')
+            .map(cell),
         for (var i = 0; i < deal.board.length; i++)
           if (deal.board[i] == ElementTile.sword) i,
       });
@@ -1151,6 +1158,7 @@ void main() {
       deal.board[i] = ElementTile.sword;
     }
     expect(deal.inspect(perimeter)?.cells, {
+      ...'B2 C2 D2'.split(' ').map(cell),
       for (final (i, t) in deal.board.indexed)
         if (t == ElementTile.sword) i,
     });
@@ -1283,10 +1291,7 @@ void main() {
         .split(' ')
         .map(puzzle.size.parseCell)
         .toList();
-    expect(
-      deal.inspect(square)!.cells,
-      isNot(contains(puzzle.size.parseCell('F3'))),
-    );
+    expect(deal.inspect(square)!.cells, contains(puzzle.size.parseCell('F3')));
     expect(deal.play(square), isTrue);
     final fresh = ElementDeal(puzzle);
     final trace = fresh.options().firstWhere(
@@ -1345,34 +1350,31 @@ void main() {
     expect(d.moves, 1);
   });
 
-  test(
-    'a rectangle queues matching cards in board order regardless of location',
-    () {
-      final d = ElementDeal(plainFixture), at = d.size.parseCell;
-      d.board.fillRange(0, d.board.length, ElementTile.wand);
-      final path = 'B2 E2 E5 B5 B2'.split(' ').map(at).toList();
-      for (final i in path) {
-        d.board[i] = ElementTile.coin;
-      }
-      d.board[at('A1')] = ElementTile.coin2;
-      d.board[at('C3')] = ElementTile.sword2;
-      d.board[at('D3')] = ElementTile.blank;
-      d.board[at('D4')] = ElementTile.coin3;
-      d.board[at('G6')] = ElementTile.coin2;
-      d.board[at('F6')] = ElementTile.coin;
-      final stroke = d.inspect(path)!;
-      expect(stroke.cells, {...path, ...'A1 D4 G6 F6'.split(' ').map(at)});
-      expect(stroke.resolutions.first.absorbed, {at('D3'): ElementTile.coin2});
-      expect(
-        stroke.resolutions[1].refillBefore!.armed,
-        'A1 D4 G6'.split(' ').map(at).toList(),
-      );
-      final preview = d.gains(stroke);
-      expect(d.play(path), isTrue);
-      expect(scoredGoals(d), preview);
-      expect(d.moves, 1);
-    },
-  );
+  test('a rectangle queues matching and enclosed cards in board order', () {
+    final d = ElementDeal(plainFixture), at = d.size.parseCell;
+    d.board.fillRange(0, d.board.length, ElementTile.wand);
+    final path = 'B2 E2 E5 B5 B2'.split(' ').map(at).toList();
+    for (final i in path) {
+      d.board[i] = ElementTile.coin;
+    }
+    d.board[at('A1')] = ElementTile.coin2;
+    d.board[at('C3')] = ElementTile.sword2;
+    d.board[at('D3')] = ElementTile.blank;
+    d.board[at('D4')] = ElementTile.coin3;
+    d.board[at('G6')] = ElementTile.coin2;
+    d.board[at('F6')] = ElementTile.coin;
+    final stroke = d.inspect(path)!;
+    expect(stroke.cells, {...path, ...'A1 C3 C4 D4 G6 F6'.split(' ').map(at)});
+    expect(stroke.resolutions.first.absorbed, {at('D3'): ElementTile.coin2});
+    expect(
+      stroke.resolutions[1].refillBefore!.armed,
+      'A1 C4 D4 G6'.split(' ').map(at).toList(),
+    );
+    final preview = d.gains(stroke);
+    expect(d.play(path), isTrue);
+    expect(scoredGoals(d), preview);
+    expect(d.moves, 1);
+  });
 
   for (final diamond in [false, true]) {
     test(
@@ -1394,7 +1396,12 @@ void main() {
         d.board[at('D2')] = ElementTile.stampedWand;
         d.board[at('D4')] = ElementTile.stampedCup;
         final stroke = d.inspect(path)!;
-        expect(stroke.cells, {...path, at('A1'), at('G6')});
+        expect(stroke.cells, {
+          ...path,
+          at('A1'),
+          at('G6'),
+          ...(diamond ? 'C3 E3' : 'C2 E2 C3 E3 C4 E4').split(' ').map(at),
+        });
         expect(stroke.resolutions.first.absorbed, {
           at('D3'): ElementTile.wand2,
           at('D2'): ElementTile.wand2,
@@ -1411,7 +1418,7 @@ void main() {
         expect(d.moves, 1);
         expect(
           d.board.where((tile) => tile == ElementTile.wand2),
-          hasLength(2),
+          hasLength(3),
         );
       },
     );
@@ -1453,7 +1460,10 @@ void main() {
     expect(survivingCards(d), isEmpty);
   });
   test('018 a purified grain hardens again every two untouched moves', () {
-    final d = ElementDeal(catalog.savedDealPuzzle(catalog.puzzles[17], 42));
+    final d = ReplayDeal(
+      catalog.savedDealPuzzle(catalog.puzzles[17], 42),
+      legacyShapeInterior: true,
+    );
     final grain = d.size.parseCell('B3');
     for (final (step, expected) in [
       ('G7 G6 G5', ElementTile.settling),
@@ -1552,7 +1562,7 @@ void main() {
       );
       expect(action.cells, containsAll({...path, edge, inside}));
       expect(action.cells.contains(outside), isTrue);
-      expect(action.cells.contains(at('C3')), isFalse);
+      expect(action.cells.contains(at('C3')), isTrue);
       final clears = {path[1], path[3], inside, outside};
       expect(
         action.resolutions.single.disappearing
@@ -1578,7 +1588,7 @@ void main() {
     }
   });
 
-  test('Salt shapes respect fixed obstacles and leave cards alone', () {
+  test('Salt shapes respect fixed obstacles and fire enclosed cards', () {
     for (final route in ['C4 E4 E5 C5 C4', 'E1 G3 E5 C3 E1']) {
       final data = jsonDecode(File(PuzzleCatalog.assetPath).readAsStringSync());
       data['diamondFrom'] = '011';
@@ -1599,7 +1609,9 @@ void main() {
       d.board[at('D3')] = ElementTile.cup3;
       d.board[at('G6')] = ElementTile.coin2;
       final shot = d.inspect(path)!;
-      expect(shot.resolutions.single.targets, path.toSet());
+      expect(shot.resolutions.first.targets, containsAll({...path, at('D3')}));
+      expect(shot.resolutions.first.targets, isNot(contains(at('G6'))));
+      expect(shot.resolutions[1].refillBefore!.armed, hasLength(1));
       expect(d.play(path), isTrue);
     }
   });
@@ -1628,7 +1640,7 @@ void main() {
   });
 
   test(
-    'a suit rectangle leaves Salt untouched even where the outline crosses it',
+    'a suit rectangle hits enclosed Salt but skips Salt on and beyond the edge',
     () {
       final d = ElementDeal(plainFixture), at = d.size.parseCell;
       d.board.fillRange(0, d.board.length, ElementTile.wand);
@@ -1636,9 +1648,9 @@ void main() {
         d.board[at(cell)] = ElementTile.crystal;
       }
       final stroke = d.inspect('B2 D2 D4 B4 B2'.split(' ').map(at).toList())!;
-      expect(stroke.firstImpact.where((i) => d.board[i].grain), isEmpty);
+      expect(stroke.firstImpact.where((i) => d.board[i].grain), [at('C3')]);
       expect(d.play(stroke.path), isTrue);
-      expect(d.board.where((t) => t == ElementTile.crystal), hasLength(5));
+      expect(d.board.where((t) => t == ElementTile.crystal), hasLength(4));
     },
   );
 

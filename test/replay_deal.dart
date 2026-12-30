@@ -37,6 +37,7 @@ class _ReplayPolicy implements ReplayPolicy {
     required this.legacyRefillChoices,
     required this.legacyLion,
     required this.legacyBands,
+    required this.legacyShapeInterior,
     required this.legacyBell,
     required this.legacyCardSupply,
     required this.legacyShapeRefill,
@@ -101,6 +102,8 @@ class _ReplayPolicy implements ReplayPolicy {
   @override
   final bool legacyBands;
   @override
+  final bool legacyShapeInterior;
+  @override
   final bool legacyBell;
   @override
   final bool legacyCardSupply;
@@ -156,6 +159,7 @@ class ReplayDeal extends ElementDeal {
     bool legacyRefillChoices = false,
     bool legacyLion = false,
     bool legacyBands = false,
+    bool legacyShapeInterior = false,
     bool legacyBell = false,
     bool legacyCardSupply = false,
     bool legacyShapeRefill = false,
@@ -196,6 +200,7 @@ class ReplayDeal extends ElementDeal {
            legacyRefillChoices: legacyRefillChoices,
            legacyLion: legacyLion,
            legacyBands: legacyBands,
+           legacyShapeInterior: legacyShapeInterior,
            legacyBell: legacyBell,
            legacyCardSupply: legacyCardSupply,
            legacyShapeRefill: legacyShapeRefill,

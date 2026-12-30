@@ -89,13 +89,13 @@ void main() {
       final move = deal.inspect(path)!;
       expect(
         move.firstImpact,
-        'E1 C2 B3 D3 C4 B5 C5'.split(' ').map(at).toSet(),
+        'E1 C2 B3 C3 D3 C4 B5 C5'.split(' ').map(at).toSet(),
       );
       expect(deal.gains(move), 0);
       expect(deal.play(path), isTrue);
       expect(deal.wallStrengthAt(at('B1')), 2);
       expect(deal.board[at('A1')], ElementTile.iron);
-      expect(deal.board[at('C3')], ElementTile.iron);
+      expect(deal.board[at('C3')], ElementTile.warpedIron);
       expect(deal.board[at('A5')], ElementTile.warpedIron);
       expect(deal.board[at('D1')], ElementTile.water);
       expect(deal.board[at('B5')].grain, isFalse);
@@ -113,23 +113,20 @@ void main() {
     expect(move.firstImpact, containsAll([at('A1'), at('B1')]));
     expect(wave.inkHits, isEmpty);
     expect(wave.vineHits, isEmpty);
-    expect(
-      move.firstImpact.intersection({at('B5'), at('D5'), at('C3')}),
-      isEmpty,
-    );
+    expect(move.firstImpact.intersection({at('B5'), at('D5')}), isEmpty);
   });
 
-  test('neither outline directly hits enclosed Iron', () {
+  test('each outline takes one layer off enclosed Iron', () {
     for (final outline in ['A1 E1 E5 A5 A1', 'C1 E3 C5 A3 C1']) {
       final deal = fixture(['CCCCC', 'CCCCC', 'CCIJC', 'CCCCC', 'CCCCC']);
       final at = deal.size.parseCell;
       final path = outline.split(' ').map(at).toList();
       final move = deal.inspect(path)!;
-      expect(move.firstImpact.intersection({at('C3'), at('D3')}), isEmpty);
-      expect(deal.gains(move), 0);
+      expect(move.firstImpact, containsAll([at('C3'), at('D3')]));
+      expect(deal.gains(move), 1);
       expect(deal.play(path), isTrue);
-      expect(deal.board[at('C3')], ElementTile.iron);
-      expect(deal.board[at('D3')], ElementTile.warpedIron);
+      expect(deal.board[at('C3')], ElementTile.warpedIron);
+      expect(deal.board[at('D3')].isIron, isFalse);
     }
   });
 

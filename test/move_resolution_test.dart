@@ -36,8 +36,8 @@ void checkMoveResolution({
     ('229', 'turn', 1),
     ('053', 'mercury', 6),
     ('072', 'mercury', 9),
-    ('092', 'vine', 13),
-    ('153', 'longFill', 21),
+    ('092', 'vine', 11),
+    ('153', 'lastMove', 6),
     ('240', 'flower', 1),
   ]) {
     for (final (fast, reduced) in [
@@ -60,7 +60,7 @@ void checkMoveResolution({
               'F1 G1',
               'C8 C7 C6',
               'A2 G2 G6 A6 A2',
-              'A1 B1 B2 A2 A1',
+              'A1 B1',
             ],
             '072' => [
               'D2 D3 D4',
@@ -77,18 +77,16 @@ void checkMoveResolution({
             '092' => [
               'B6 B5 B4',
               'B4 E4 E6 B6 B4',
+              'F7 F8 E8',
+              'A3 A4 A5',
+              'H8 H7',
+              'D3 D4 D5 C5',
+              'E8 F8 F7',
+              'B1 D1 D3 B3 B1',
+              'D5 D4 D3',
+              'A2 D2 D3 A3 A2',
               'A6 E6 E8 A8 A6',
-              'A7 B7 B8 C8',
-              'D5 D6 C6',
-              'A7 A6',
-              'F3 E3',
-              'E2 D2 D1',
-              'B2 B1',
-              'F2 G2 G3',
-              'A6 B6',
-              'C8',
-              'D1',
-              'B1 E1 E3 B3 B1',
+              'B1 B2',
             ],
             '192' => ['E7 D7', 'D1'],
             '240' => ['A2 B2 C2', 'G1 H1'],
@@ -278,7 +276,7 @@ void checkMoveResolution({
             }
           }
           if (id == '092') {
-            expect(deal.vines, contains(deal.size.parseCell('E4')));
+            expect(deal.vines, contains(deal.size.parseCell('G7')));
           }
           if (id == '240') {
             expect(deal.flowers, isNot(contains(deal.size.parseCell('C2'))));

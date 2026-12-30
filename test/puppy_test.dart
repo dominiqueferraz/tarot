@@ -187,7 +187,11 @@ void main() {
     });
   }
   test('a trace has to reach the door and cannot cross it', () {
-    final d = ReplayDeal(original, legacyObstacleHits: true);
+    final d = ReplayDeal(
+      original,
+      legacyShapeInterior: true,
+      legacyObstacleHits: true,
+    );
     expect(d.play(path('C6 C7 D7 E7 F7')), isFalse);
     expect(d.play(path('B1 B2 A2 A3')), isTrue);
     expect(d.play(path('A3 A4 B4 B5 B6')), isTrue);
@@ -307,7 +311,11 @@ void main() {
     'only crossing halfway can trigger an escape, even on a large trace',
     () {
       for (final remaining in [21, 15]) {
-        final d = ReplayDeal(original, legacyObstacleHits: true);
+        final d = ReplayDeal(
+          original,
+          legacyShapeInterior: true,
+          legacyObstacleHits: true,
+        );
         for (final step in left.split(';')) {
           expect(d.play(path(step)), isTrue);
         }
@@ -367,7 +375,11 @@ void main() {
     expect(escapes, greaterThan(0));
   });
   test('a board connected all the way to the door keeps the puppy home', () {
-    final d = ReplayDeal(original, legacyObstacleHits: true);
+    final d = ReplayDeal(
+      original,
+      legacyShapeInterior: true,
+      legacyObstacleHits: true,
+    );
     for (final step in left.split(';')) {
       expect(d.play(path(step)), isTrue);
     }
@@ -381,7 +393,11 @@ void main() {
   });
   test('no escape in the final five moves or on a winning clearance', () {
     for (final late in [false, true]) {
-      final d = ReplayDeal(original, legacyObstacleHits: true);
+      final d = ReplayDeal(
+        original,
+        legacyShapeInterior: true,
+        legacyObstacleHits: true,
+      );
       final steps = puppyReplays.first.split(';');
       for (final step in steps.take(5)) {
         expect(d.play(path(step)), isTrue);
@@ -432,7 +448,11 @@ void main() {
     expect(saved.elements.persistentHome, isTrue);
   });
   test('a late first arrival never triggers an immediate escape', () {
-    final d = ReplayDeal(original, legacyObstacleHits: true);
+    final d = ReplayDeal(
+      original,
+      legacyShapeInterior: true,
+      legacyObstacleHits: true,
+    );
     for (final step in left.split(';').take(2)) {
       expect(d.play(path(step)), isTrue);
     }
@@ -443,14 +463,22 @@ void main() {
     expect(d.companionHome, isTrue);
   });
   test('Cups alone cannot win', () {
-    final d = ReplayDeal(original, legacyObstacleHits: true);
+    final d = ReplayDeal(
+      original,
+      legacyShapeInterior: true,
+      legacyObstacleHits: true,
+    );
     d.progress[ElementTile.cup] = 38;
     expect(d.finished, isFalse);
   });
   test('the original two objectives are required on the winning move', () {
     for (final (i, route) in puppyReplays.indexed) {
       var escapes = 0;
-      final d = ReplayDeal(original, legacyObstacleHits: true);
+      final d = ReplayDeal(
+        original,
+        legacyShapeInterior: true,
+        legacyObstacleHits: true,
+      );
       for (final step in route.split(';')) {
         expect(d.finished, isFalse);
         final wasHome = d.companionHome;

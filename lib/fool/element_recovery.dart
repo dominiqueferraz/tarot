@@ -611,6 +611,9 @@ extension _ElementRecovery on ElementDeal {
             return 1;
           }
           final hit =
+              !legacyShapeInterior &&
+                  o.inside.contains(cell) &&
+                  _interiorHit(cell) ||
               o.diamond &&
                   (purified.contains(cell) || tile.grain && !covered(cell)) ||
               (!o.diamond || moves > legacyShapeMoves) &&

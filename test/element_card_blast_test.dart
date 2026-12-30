@@ -57,6 +57,52 @@ void main() {
       ],
     }),
   ).puzzles.single;
+  for (final text in ['A3 C3 C5 A5 A3', 'A3 D3 D5 A5 A3', 'B3 C4 B5 A4 B3']) {
+    test('$text wears Stone once and respects all directional defenses', () {
+      for (final tile in [
+        ElementTile.shield,
+        ElementTile.cogwheel,
+        ElementTile.mirror,
+        ElementTile.stone,
+      ]) {
+        final deal = ElementDeal(
+          tile == ElementTile.stone
+              ? fixture(wallStrength: 3)
+              : fixture(openingTarget: tile),
+        );
+        final cell = deal.size.parseCell('B4');
+        final path = text.split(' ').map(deal.size.parseCell).toList();
+        expect(
+          deal.inspect(path)!.firstImpact.contains(cell),
+          tile == ElementTile.stone,
+        );
+        expect(deal.play(path), isTrue);
+        expect(deal.board[cell], tile);
+        if (tile == ElementTile.stone) expect(deal.wallStrengthAt(cell), 2);
+      }
+    });
+  }
+  test(
+    'a card inside the shape can break a shield only from its handle side',
+    () {
+      for (final side in [1, 3]) {
+        final d = ElementDeal(fixture(openingTarget: ElementTile.shield));
+        final at = d.size.parseCell;
+        final path = 'A3 D3 D5 A5 A3'.split(' ').map(at).toList();
+        final shield = at('B4');
+        d.facing[shield] = side;
+        for (final i in path) {
+          d.board[i] = ElementTile.cup;
+        }
+        d.board[at('C4')] = ElementTile.wand2;
+        final [shape, blast] = d.inspect(path)!.resolutions;
+        expect(shape.targets, isNot(contains(shield)));
+        expect(blast.targets.contains(shield), side == 1);
+        expect(d.play(path), isTrue);
+        expect(d.facing.containsKey(shield), side != 1);
+      }
+    },
+  );
   final puzzle = fixture();
   final at = puzzle.size.parseCell;
   for (final win in [true, false]) {
@@ -202,15 +248,6 @@ void main() {
             deal.board[at('B3')] = ElementTile.blank;
           }
           final stroke = deal.inspect(path)!;
-          if (trigger == _Trigger.diamond &&
-              card.cardSuit != ElementTile.coin) {
-            expect(stroke.resolutions.single.origin, isNull);
-            expect(stroke.cells, isNot(contains(source)));
-            expect(deal.play(path), isTrue);
-            expect(deal.moves, 1);
-            expect(deal.board, contains(card));
-            return;
-          }
           expect(
             stroke.resolutions,
             hasLength(trigger == _Trigger.tap ? 1 : 2),

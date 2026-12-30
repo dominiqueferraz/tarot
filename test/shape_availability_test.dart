@@ -27,14 +27,14 @@ void main() {
 
   test('a prepared square survives a clear that leaves its corners intact', () {
     final deal = afterGuide();
-    final prepared = 'B4 C4 C5 B5 B4'
+    final prepared = 'B5 D5 D6 B6 B5'
         .split(' ')
         .map(deal.size.parseCell)
         .toList();
     final corners = prepared.map((i) => deal.board[i]).toList();
     expect(deal.inspect(prepared)?.kind, ElementMove.rectangle);
     expect(
-      deal.play('A2 E2 E5 A5 A2'.split(' ').map(deal.size.parseCell).toList()),
+      deal.play('A2 F2 F5 A5 A2'.split(' ').map(deal.size.parseCell).toList()),
       isTrue,
     );
     expect(prepared.map((i) => deal.board[i]), corners);
@@ -45,21 +45,26 @@ void main() {
     final deal = afterGuide();
     List<int> path(String text) =>
         text.split(' ').map(deal.size.parseCell).toList();
-    expect(deal.play(path('D3 E3 E6 D6 D3')), isTrue);
+    expect(deal.play(path('D4 F4 F6 D6 D4')), isTrue);
     expect(
       deal.options().where((move) => move.kind == ElementMove.rectangle),
       isEmpty,
     );
-    expect(deal.play(path('C2 B2 B3')), isTrue);
-    expect(deal.inspect(path('C1 D1 D6 C6 C1'))?.kind, ElementMove.rectangle);
+    expect(deal.play(path('B1 B2')), isTrue);
+    expect(deal.inspect(path('B1 C1 C2 B2 B1'))?.kind, ElementMove.rectangle);
   });
 
   test('010 can now supply a winning Wands square after the third move', () {
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles[9], 27);
-    final current = ElementDeal(puzzle, refillSeed: 3281074554);
+    final current = ReplayDeal(
+      puzzle,
+      legacyShapeInterior: true,
+      refillSeed: 3281074554,
+    );
     final previous = ReplayDeal(
       puzzle,
       refillSeed: 3281074554,
+      legacyShapeInterior: true,
       legacyFollowUpMoves: 3,
     );
     List<int> path(String text) =>

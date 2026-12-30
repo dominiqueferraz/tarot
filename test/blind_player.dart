@@ -90,11 +90,42 @@ class _Skill {
 
 typedef _Shape = ({List<int> corners, List<int> edge, bool diamond});
 
-bool _encloses(_Shape shape, int cell, int width) {
-  final c = shape.corners;
+Set<int> shapeHits(
+  View view,
+  List<int> corners,
+  Tile mark, {
+  required bool diamond,
+}) {
+  final size = view.size;
+  bool acceptsHit(int i, Tile tile) {
+    if (tile == Tile.water) {
+      return size.stains.contains(i) ||
+          size.vines.contains(i) ||
+          size.shutters.contains(i) ||
+          size.scrolls.contains(i) ||
+          size.flowers.contains(i);
+    }
+    return tile != Tile.elastic &&
+        !size.facing.containsKey(i) &&
+        !tile.trump &&
+        !tile.blankCard;
+  }
+
+  return {
+    if (diamond) ...diamondHits(view),
+    for (final (i, tile) in view.board.indexed)
+      if (_encloses(corners, diamond, i, size.columns) && acceptsHit(i, tile) ||
+          mark.tracesWith(tile) ||
+          tile.numbered && tile.cardSuit == mark ||
+          tile == Tile.wild && corners.contains(i))
+        i,
+  };
+}
+
+bool _encloses(List<int> c, bool diamond, int cell, int width) {
   final x = cell % width;
   final y = cell ~/ width;
-  if (!shape.diamond) {
+  if (!diamond) {
     return x > c.first % width &&
         x < c[2] % width &&
         y > c.first ~/ width &&
@@ -760,6 +791,17 @@ final class BlindPlayer {
           );
     }
 
+    final rejectedEnds = <int>{};
+    for (final path in rejected) {
+      if (path.length >= 3 &&
+          board[path.first].pip &&
+          !board[path.last].pip &&
+          !board[path.last].blankCard &&
+          !board[path.last].trump) {
+        rejectedEnds.add(path.last);
+      }
+    }
+
     void consider(
       List<int> path,
       Iterable<int> hits, {
@@ -770,6 +812,12 @@ final class BlindPlayer {
       int challenge = 0,
     }) {
       if (usesPower(path)) return;
+      if (perimeter == null &&
+          path.length >= 3 &&
+          board[path.first].pip &&
+          rejectedEnds.contains(path.last)) {
+        return;
+      }
       if (rejected.any(
         (r) =>
             r.length == path.length &&
@@ -1026,16 +1074,7 @@ final class BlindPlayer {
         continue;
       }
       final path = [...c.skip(start), ...c.take(start), c[start]];
-      final purification = shape.diamond ? diamondHits(view) : const <int>{};
-      final hits = <int>{
-        ...purification,
-        for (final (i, tile) in view.board.indexed)
-          if (tile == Tile.bell && _encloses(shape, i, size.columns) ||
-              t.tracesWith(tile) ||
-              tile.numbered && tile.cardSuit == t ||
-              tile == Tile.wild && c.contains(i))
-            i,
-      };
+      final hits = shapeHits(view, c, t, diamond: shape.diamond);
       consider(path, hits, perimeter: shape.edge, diamond: shape.diamond);
     }
     final w = size.columns;

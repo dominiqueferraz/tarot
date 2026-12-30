@@ -245,6 +245,7 @@ abstract interface class ReplayPolicy {
   bool get legacySupply;
   bool get legacyRefillChoices;
   bool get legacyBands;
+  bool get legacyShapeInterior;
   bool get legacyLion;
   bool get legacyBell;
   bool get legacyCardSupply;
@@ -390,6 +391,7 @@ class ElementDeal {
   bool get legacySupply => _rules.replay?.legacySupply ?? false;
   bool get legacyRefillChoices => _rules.replay?.legacyRefillChoices ?? false;
   bool get legacyBands => _rules.replay?.legacyBands ?? false;
+  bool get legacyShapeInterior => _rules.replay?.legacyShapeInterior ?? false;
   bool get legacyLion => _rules.replay?.legacyLion ?? false;
   bool get legacyBell => _rules.replay?.legacyBell ?? false;
   bool get legacyCardSupply => _rules.replay?.legacyCardSupply ?? false;
@@ -1116,6 +1118,10 @@ class ElementDeal {
     return null;
   }
 
+  bool _interiorHit(int cell) =>
+      !occupied(cell) &&
+      (covered(cell) || !board[cell].directional && _canHit(board[cell]));
+
   ElementStroke _shape(ElementOutline o, List<int> path) {
     final mark = inheritedTile(path, o.path.first);
     final legacy = moves < legacyShapeMoves || _legacyPowerRules;
@@ -1138,7 +1144,11 @@ class ElementDeal {
       path,
       {
         if (o.diamond) ..._purificationTargets,
-        ...bellMarks.keys.where(o.inside.contains),
+        if (legacyShapeInterior)
+          ...bellMarks.keys.where(o.inside.contains)
+        else
+          for (final i in o.inside)
+            if (_interiorHit(i)) i,
         for (final (i, tile) in board.indexed)
           if (mark.tracesWith(tile) ||
               tile == ElementTile.wild && o.path.contains(i))
@@ -1146,7 +1156,10 @@ class ElementDeal {
       },
       {
         for (final (i, tile) in board.indexed)
-          if (tile.numbered && tile.cardSuit == mark) i,
+          if (tile.numbered &&
+              (tile.cardSuit == mark ||
+                  !legacyShapeInterior && o.inside.contains(i)))
+            i,
       },
       shapeAbsorption: fills,
     );

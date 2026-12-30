@@ -55,6 +55,87 @@ ElementDeal board(
 );
 
 void main() {
+  for (final outline in [
+    'B2 F2 F6 B6 B2',
+    'B2 F2 F5 B5 B2',
+    'D2 F4 D6 B4 D2',
+  ]) {
+    test('$outline hits enclosed covers without needing a matching piece', () {
+      for (final mark in ['scroll', 'shutter', 'flower', 'vine', 'ink']) {
+        final d = board(mark, ['D4'], 1);
+        final at = d.size.parseCell;
+        final cell = at('D4');
+        final path = outline.split(' ').map(at).toList();
+        if (mark == 'flower') {
+          d.flowers
+            ..clear()
+            ..add(cell);
+          d.board[0] = ElementTile.coin;
+          d.board[cell] = ElementTile.flower;
+        } else {
+          d.board[cell] = ElementTile.crystal;
+        }
+        for (final i in path) {
+          d.board[i] = ElementTile.wand;
+        }
+        final action = d.inspect(path)!;
+        final wave = action.resolutions.first;
+        expect(action.firstImpact, contains(cell), reason: mark);
+        expect(wave.targets, isNot(contains(cell)));
+        if (mark == 'flower') expect(wave.seedFlights[cell], hasLength(3));
+        expect(d.play(path), isTrue);
+        switch (mark) {
+          case 'scroll':
+            expect(d.halfOpenScrolls, hasLength(1));
+          case 'shutter':
+            expect(d.openShutters, {cell});
+          case 'flower':
+            expect(d.flowers, isEmpty);
+          case 'vine':
+            expect(d.vines, isEmpty);
+          case 'ink':
+            expect(d.stains, isEmpty);
+        }
+        if (mark != 'flower' && mark != 'scroll') {
+          expect(d.board, contains(ElementTile.crystal));
+        }
+      }
+    });
+  }
+
+  test(
+    'a diamond hits the gate under an enclosed element but not a remote one',
+    () {
+      final d = board('canal', ['B4 C4 D4 E4', 'B7 C7 D7 E7'], 4);
+      final at = d.size.parseCell;
+      d.board[at('D4')] = d.board[at('D7')] = ElementTile.crystal;
+      final path = 'D2 F4 D6 B4 D2'.split(' ').map(at).toList();
+      expect(d.inspect(path)!.firstImpact, containsAll([at('D4'), at('D7')]));
+      expect(d.play(path), isTrue);
+      expect(d.filledCanalCells, {at('D4')});
+    },
+  );
+
+  test(
+    'a rectangle opens and then releases an enclosed Scroll on the next move',
+    () {
+      final d = board('scroll', ['D4'], 1);
+      final at = d.size.parseCell;
+      final path = 'B2 F2 F6 B6 B2'.split(' ').map(at).toList();
+      for (final i in path) {
+        d.board[i] = ElementTile.wand;
+      }
+      expect(d.play(path), isTrue);
+      expect(d.halfOpenScrolls, {at('D5')});
+      for (final i in path) {
+        d.board[i] = ElementTile.wand;
+      }
+      expect(d.inspect(path)!.resolutions.first.spellPaths, isNotEmpty);
+      expect(d.play(path), isTrue);
+      expect(d.progress[ElementTile.scroll], 1);
+    },
+  );
+
   test('longer canal routes keep independent gates and preserve old saves', () {
     final catalog = replayCatalog(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
@@ -550,7 +631,12 @@ void main() {
         File(PuzzleCatalog.assetPath).readAsStringSync(),
       );
       final puzzle = catalog.savedDealPuzzle(catalog.puzzles[48], 94);
-      final d = ReplayDeal(puzzle, legacySupply: true, plainScrolls: true);
+      final d = ReplayDeal(
+        puzzle,
+        legacyShapeInterior: true,
+        legacySupply: true,
+        plainScrolls: true,
+      );
       final cell = d.size.parseCell;
       List<int> path(String s) => s.split(' ').map(cell).toList();
       expect(d.play(path('A3 G3 G6 A6 A3')), isTrue);
@@ -578,7 +664,12 @@ void main() {
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles[48], 94);
-    final d = ReplayDeal(puzzle, legacySupply: true, plainScrolls: true);
+    final d = ReplayDeal(
+      puzzle,
+      legacyShapeInterior: true,
+      legacySupply: true,
+      plainScrolls: true,
+    );
     final cell = d.size.parseCell;
     expect(d.play('A3 G3 G6 A6 A3'.split(' ').map(cell).toList()), isTrue);
     d.halfOpenScrolls.add(cell('C4'));
@@ -1052,10 +1143,7 @@ void main() {
       final d = golden(edge.last);
       d.board[10] = ElementTile.salt;
       expect(d.play(path), isTrue);
-      expect(d.gilded, {
-        for (var i = 0; i < 64; i++)
-          if (i != 10 || path.first == 2) i,
-      });
+      expect(d.gilded, {for (var i = 0; i < 64; i++) i});
     }
   });
   test('a chain of removals reaches an outline and continues beyond it', () {

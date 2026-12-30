@@ -60,9 +60,9 @@ void main() {
       expect(deal.play(path), isTrue);
     }
     expect(waves, 2);
-    expect(deal.points, 645);
+    expect(deal.points, 578);
     expect(deal.finishCascade()!.resolutions, hasLength(4));
-    expect(deal.points, 645);
+    expect(deal.points, 578);
   });
 
   test(
@@ -99,7 +99,7 @@ void main() {
           isTrue,
         );
       }
-      expect(resumed.elements.points, 1440);
+      expect(resumed.elements.points, 2900);
     },
   );
 }

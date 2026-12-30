@@ -143,7 +143,7 @@ void main() {
     expect(
       deal.gilded.map(deal.size.cellLabel),
       unorderedEquals(
-        'E4 E5 D5 A2 B2 C2 D2 D3 D4 C5 B5 A5 A4 A3 C3 E2 A1'.split(' '),
+        'E4 E5 D5 A2 B2 C2 D2 D3 D4 C5 B5 A5 A4 A3 B3 C3 B4 C4 E2 A1'.split(' '),
       ),
     );
     for (final cell in ['E4', 'E5', 'D5', 'C3', 'A1']) {

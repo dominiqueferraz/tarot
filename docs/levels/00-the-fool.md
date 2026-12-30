@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 115
+## Playable deals · version 116
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -49,7 +49,7 @@ The Wands at C3–D3–E3 reach E4. Unroll halfway to show the Water inscription
 
 ### 016 · The Drawbridge
 
-The opening Cups diamond purifies four grains. Eight more Salt and three Scrolls remain on Standard. The 33 moves include the diamond. The Wand from A4 falls to A5, completing B4–C5–B6–A5–B4. Players can use it immediately or choose another move. No refill placement or hint is required. Check that the player can finish a half-open Scroll before it closes.
+The opening Cups diamond purifies four grains. C2 takes one hit even though it is also enclosed. Eight more Salt and three Scrolls remain on Standard. The 33 moves include the diamond. The Wand from A4 falls to A5, completing B4–C5–B6–A5–B4. Players can use it immediately or choose another move. No refill placement or hint is required. Check that the player can finish a half-open Scroll before it closes.
 
 ### 019 · Lamp and Line
 
@@ -98,7 +98,7 @@ All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#
 
 | Level and title | Role | Goal | Decision |
 |---|---|---|---|
-| 001 · The Fool’s Step | Debut | Cups | Trace A4–B4 to drop a Cup into A4. Close the Cups square, then the wide Swords rectangle. Compare their board-wide matches. |
+| 001 · The Fool’s Step | Debut | Cups | Trace A4–B4 to drop a Cup into A4. Close the Cups square, then the wide Swords rectangle. Compare their board-wide matches and [interior hits](../mechanics.md#interior-hits). |
 | 002 · Lamplighter | Debut | Swords | Trace the Swords square around the hatched obstacle. Notice the distant Swords that clear and the Coins that remain. |
 | 003 · High Water | Practice | Puppy, Cups | Set up a Cups sweep or trace the accessible Cups while the board falls. |
 | 004 · Quay Cord | Debut · triangular hatches | Wands, Swords | Trace C3–D3 to slide the Wand from B2 into C3. Close C3–F3–F4–C4–C3 or start with the Swords square at D4 instead. |
@@ -112,7 +112,7 @@ All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#
 | 012 · The Ferry Bell | Practice | Salt, Threes | Clear the Salt at C2–D2 or A3–A4 before it hardens. Fire the Three at B4 to reach the grains, then feed three matching pips into a blank for another Three. The hatch at F4 feeds E4 from F3. |
 | 013 · The Upper Basin | Reprise | Salt, Wands | Choose between the top pair at B1–C1 and the lower pair at E4–E5 while setting up a Wands sweep. |
 | 014 · The Night Cord | Twist | Salt, Twos | Clear E4 to slide Salt from F3 to the left, or soften the vertical pair with a Two. |
-| 015 · The Bank Path | Rest | Salt, Coins | Work from F1–F2 or A4–B4, then look for Coin corners. |
+| 015 · The Bank Path | Rest | Salt, Coins | Compare F1–F2 or A4–B4 with C1–E1–E5–C5–C1. The Cups rectangle opens the Scroll at D4. |
 | 016 · The Drawbridge | Debut | Salt, Twos | Close the Cups diamond. Purification reaches C2 and the distant grains at A1 and G1. Build Twos independently. |
 | 017 · The Broken Road | Hard | Puppy, Salt, Threes | Decide whether to lead the puppy down column C before breaking up the Swords. Save a route to a blank for the next Three. |
 | 018 · Across the Channel | Combination | Salt, Coins | Sweep Coins before Salt hardens or soften the grains first. The supply has no numbered cards. Clear C6 to draw a card from B5. |
