@@ -28,7 +28,9 @@ The [refill rules](../mechanics.md#playable-fool-prologue) release the reserve f
 
 - [x] The uninstrumented supply report matched all 20,600 observations byte for byte. Flutter analysis and the 35 blind mechanics and player tests passed. Both 256-player cohorts completed the campaign with 100,868 wins in 133,120 first attempts. All 260 pooled estimates were in range. The three calibration tests passed. The usage report lists 6,015 minimums met and 235 shared actions.
 - [x] The host run passed 2,198 checks and caught a stale route report on 219 while the evidence was being regenerated. The route check passed on rerun with the corrected report. Shape availability passed the unchanged 2–8% follow-up square check. The matching simulation recorded 647 new squares in 8,516 eligible cases (7.60%).
-- [ ] Promotion remains on hold for the rotation work. Local main was still at `ecfdcf4` during validation. Reconcile any concurrent changes and save versions before promotion. Host checks do not establish device feedback, physical haptics or human difficulty. Combined iOS and Android playthroughs remain outstanding.
+- [x] The owner authorized local promotion after rotation reconciliation. The rebase onto `ecfdcf4` already included the planner from `0dea74f`. All 260 live mechanic sets, including authored trumps, matched the plan. Version 118 supersedes main’s version 116 through the version 117 integration. Separate preview, artwork and header work remains outside this change.
+- [x] On December 30 the promotion run passed Flutter analysis, 67 Python tests and all 2,237 Flutter tests, including the route check. The two cohorts reproduced the recorded results exactly. All 260 estimates remained in range.
+- [ ] Combined iOS and Android playthroughs, physical haptics and human difficulty checks remain outstanding.
 
 ## Object classification · December 30 · version 117
 
