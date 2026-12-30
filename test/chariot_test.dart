@@ -76,7 +76,8 @@ void main() {
         deal.board[exit] = ElementTile.cup;
         deal.board[exit - deal.size.columns] = ElementTile.lead;
       }
-      final salt = deal.board.indexWhere((e) => e.grain);
+      final salt = deal.board.indexOf(ElementTile.sulfur);
+      deal.board[salt] = ElementTile.salt;
       expect(salt, isNonNegative);
       expect(deal.inspect([start])!.cells, contains(salt));
       expect(deal.play([start]), isTrue);

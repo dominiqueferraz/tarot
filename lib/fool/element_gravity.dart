@@ -22,19 +22,8 @@ extension _ElementGravity on ElementDeal {
     _moveInscriptions(turn.cell);
     for (final cells in [
       presses,
-      stains,
-      vines,
-      if (level.hasMarks) ...[
-        scrolls,
-        halfOpenScrolls,
-        _struckScrolls,
-        _revealedScrolls,
-        flowers,
-        shutters,
-        openShutters,
-        gilded,
-        filledCanalCells,
-      ],
+      for (final layer in _layers) ...layer.positions,
+      if (level.hasMarks) ...[gilded, filledCanalCells],
     ]) {
       final moved = cells.map(turn.cell).toList();
       cells
@@ -162,11 +151,13 @@ extension _ElementGravity on ElementDeal {
   }) {
     final converted = <int>{};
     int? firstPip;
+    ElementTile? converter;
     final burning = <int>{};
     var touchesSalt = false;
     final ironHits = <int, int>{};
     for (var i = 0; i < board.length; i++) {
-      if (board[i] != ElementTile.mercury || heldByCover(i)) continue;
+      if (!board[i].converts || heldByCover(i)) continue;
+      converter ??= board[i];
       int? pip;
       for (final j in size.neighbours(i)) {
         if (heldByCover(j)) continue;
@@ -236,7 +227,7 @@ extension _ElementGravity on ElementDeal {
           )
         : null;
     for (final i in converted) {
-      board[i] = ElementTile.mercury;
+      board[i] = converter!;
     }
     for (final i in ageing) {
       _age(i);
@@ -281,7 +272,7 @@ extension _ElementGravity on ElementDeal {
 
   Map<int, ElementTile> _wildForms(List<int> path) => {
     for (final i in path)
-      if (board[i] == ElementTile.wild) i: inheritedTile(path, i),
+      if (board[i].isWildcard) i: inheritedTile(path, i),
   };
 
   Set<int> _clearAndDrop(
@@ -327,7 +318,7 @@ extension _ElementGravity on ElementDeal {
         _wallStrength.remove(i);
         final key = tile.goalKey;
         if (level.goals.containsKey(key)) {
-          if (tile == ElementTile.bell) {
+          if (tile.type.scoring == Scoring.hit) {
             progress[key] = level.goals[key]!;
           } else {
             progress.update(key, (n) => n + 1, ifAbsent: () => 1);
@@ -335,7 +326,9 @@ extension _ElementGravity on ElementDeal {
         }
         continue;
       }
-      if (kind == ElementMove.equalize || tile == ElementTile.lead) continue;
+      if (kind == ElementMove.equalize || tile.removal == Removal.deliver) {
+        continue;
+      }
       if (kind == ElementMove.grow) {
         board[i] = tile.grown!;
         continue;
@@ -346,7 +339,7 @@ extension _ElementGravity on ElementDeal {
         continue;
       }
       final extra = doubleSeeds.contains(i) ? 1 : 0;
-      if (tile == ElementTile.bell) {
+      if (tile.type.stages == Stages.rings) {
         final left = bellMarks[i]! - 1 - extra;
         if (extra > 0) progress.update(tile, (n) => n + 1, ifAbsent: () => 1);
         if (left == 0) {
@@ -357,11 +350,7 @@ extension _ElementGravity on ElementDeal {
           continue;
         }
       }
-      if (tile.isIron && tile.hits > (ironHits[i] ?? 1) + extra) {
-        board[i] = ElementTile.warpedIron;
-        continue;
-      }
-      if (tile == ElementTile.stone) {
+      if (tile.type.stages == Stages.studs) {
         final remaining = _wallStrength[i]! - stoneDamage - extra;
         if (remaining > 0) {
           _wallStrength[i] = remaining;
@@ -369,23 +358,19 @@ extension _ElementGravity on ElementDeal {
         }
         _wallStrength.remove(i);
       }
-      final stage = extra == 1 ? tile.nextPhosphorus ?? tile : tile;
-      if (stage.nextPhosphorus case final next?) {
+      final damage =
+          tile.type.stages == Stages.harden && _burnsThroughSalt(kind)
+          ? tile.hits
+          : (ironHits[i] ?? 1) + extra;
+      if (tile.afterDamage(damage, legacySalt: moves < legacySaltMoves)
+          case final next?) {
         board[i] = next;
-      } else if (tile.grain &&
-          tile.hits > 1 + extra &&
-          !_burnsThroughSalt(kind)) {
-        board[i] = moves < legacySaltMoves
-            ? (tile.hits == 3
-                  ? ElementTile.legacySemi
-                  : ElementTile.legacyFresh)
-            : (tile.hits - extra == 3 ? ElementTile.semi : ElementTile.salt);
       } else {
         holes.add(i);
         final key = traceForms[i] ?? tile.goalKey;
         if (score &&
-            (collect || tile.isIron || tile.isPhosphorus) &&
-            (tile != ElementTile.elastic ||
+            (collect || tile.type.scoring == Scoring.breakage) &&
+            (tile.type.scoring != Scoring.pair ||
                 level.legacyElastic ||
                 i == path.first) &&
             level.goals.containsKey(key)) {
@@ -408,7 +393,6 @@ extension _ElementGravity on ElementDeal {
         ),
       );
     }
-    stains.removeAll(inkHits);
     if (escortEnd != null && animal == Companion.foals) {
       final second = path.first == secondFoal;
       holes.add(path.first);
@@ -446,16 +430,20 @@ extension _ElementGravity on ElementDeal {
     if (homeCell case final home?) held.add(home);
     held.addAll(level.harnesses);
     if (secondFoal case final second?) held.add(second);
-    held.addAll(bellMarks.keys.where((i) => !holes.contains(i)));
+    facing.removeWhere((cell, _) => holes.contains(cell));
+    void holdFixed(Iterable<int> cells) {
+      for (final i in cells) {
+        if (board[i].type.heldInFall && !holes.contains(i)) held.add(i);
+      }
+    }
+
+    holdFixed(bellMarks.keys);
     if (legacyBands && hasElastic) {
       held.addAll(_liveEnds.where((i) => !holes.contains(i)));
     }
-    held.addAll(_wallStrength.keys);
-    facing.removeWhere((cell, _) => holes.contains(cell));
-    held.addAll(facing.keys);
-    held.addAll(
-      level.ironCells.where((i) => board[i].isIron && !holes.contains(i)),
-    );
+    holdFixed(_wallStrength.keys);
+    holdFixed(facing.keys);
+    holdFixed(level.fixedCells);
     formedAt = null;
     if (kind == ElementMove.make) {
       final end = path.last;
@@ -463,28 +451,31 @@ extension _ElementGravity on ElementDeal {
       board[end] = board[path.first].filledCard(path.length - 1);
       if (presses.contains(end)) formedAt = end;
     }
-    if (!legacyObstacleHits) held.addAll(stains);
-    if (scrolls.isNotEmpty) {
-      if (fixedScrolls) {
-        held.addAll(scrolls);
-      } else {
-        _struckScrolls.addAll(scrolls.where(vineHits.contains));
+    for (final layer in _fallLayers) {
+      final cells = layer.cells;
+      if (cells.isEmpty) continue;
+      final type = layer.type;
+      final pool = type.propagation == Propagation.pool;
+      final hits = pool ? inkHits : vineHits;
+      if (layer.open == null) {
+        if (type.occupiesPiece) holes.addAll(cells.intersection(hits));
+        cells.removeAll(hits);
+        if (legacyAdjacency && type.propagation == Propagation.branch) {
+          cells.removeWhere(
+            (cell) => size.neighbours(cell).any(holes.contains),
+          );
+        }
+        if (type.propagation == Propagation.branch &&
+            level.hasObstacleCounter) {
+          _countObstacles();
+        }
+      }
+      if (type.mobility == Mobility.withHost && !fixedScrolls) {
+        layer.struck!.addAll(cells.where(hits.contains));
         destinations ??= <int, int>{};
+      } else if (!pool || !legacyObstacleHits) {
+        held.addAll(cells);
       }
-    }
-    held.addAll(shutters);
-    if (level.flowers.isNotEmpty) {
-      holes.addAll(flowers.intersection(vineHits));
-      flowers.removeAll(vineHits);
-      held.addAll(flowers);
-    }
-    if (vines.isNotEmpty) {
-      vines.removeAll(vineHits);
-      if (legacyAdjacency) {
-        vines.removeWhere((cell) => size.neighbours(cell).any(holes.contains));
-      }
-      if (level.hasObstacleCounter) _countObstacles();
-      held.addAll(vines);
     }
     if (fences.isNotEmpty) {
       fences.removeWhere((e) => holes.contains(e.$1) || holes.contains(e.$2));
@@ -530,9 +521,9 @@ extension _ElementGravity on ElementDeal {
       if (level.hasLead && sources.isNotEmpty) {
         for (var index = 1; index < sources.length; index++) {
           final lead = sources[index], below = sources[index - 1];
-          if (board[lead] == ElementTile.lead &&
-              !scrolls.contains(lead) &&
-              !scrolls.contains(below) &&
+          if (board[lead].delivery &&
+              !_movesWithHost(lead) &&
+              !_movesWithHost(below) &&
               (pushesLead || !legacyInteractions && clear.contains(lead)) &&
               below - lead == size.columns) {
             sources[index] = below;
@@ -540,12 +531,12 @@ extension _ElementGravity on ElementDeal {
           }
         }
         while (sources.isNotEmpty &&
-            board[sources.first] == ElementTile.lead &&
-            !scrolls.contains(sources.first) &&
+            board[sources.first].delivery &&
+            !_movesWithHost(sources.first) &&
             size.rowOf(cells.first) == size.rows - 1) {
-          sources.removeAt(0);
-          if (score) {
-            progress.update(ElementTile.lead, (n) => n + 1, ifAbsent: () => 1);
+          final delivered = board[sources.removeAt(0)];
+          if (score && delivered.type.scoring == Scoring.delivery) {
+            progress.update(delivered.goalKey, (n) => n + 1, ifAbsent: () => 1);
           }
         }
       }
@@ -575,21 +566,23 @@ extension _ElementGravity on ElementDeal {
           if (tile.isSulfur) sulfur++;
           if (tile.isCopper) copper++;
           if (tile.blankCard) blanks++;
-          if (tile == ElementTile.press) presses.add(cells[j]);
+          if (tile.clamped) presses.add(cells[j]);
           incoming.add(cells[j]);
         } else {
           board[cells[j]] = ElementTile.water;
         }
       }
     }
-    if (!fixedScrolls && scrolls.isNotEmpty) {
-      _moveInscriptions((cell) => destinations![cell]!);
-      for (final group in [
-        scrolls,
-        halfOpenScrolls,
-        _struckScrolls,
-        _revealedScrolls,
-      ]) {
+    for (final layer in _layers) {
+      if (fixedScrolls ||
+          layer.type.mobility != Mobility.withHost ||
+          layer.cells.isEmpty) {
+        continue;
+      }
+      if (layer.type.reaction == Reaction.spell) {
+        _moveInscriptions((cell) => destinations![cell]!);
+      }
+      for (final group in layer.positions) {
         final landed = {for (final i in group) destinations![i]!};
         group
           ..clear()

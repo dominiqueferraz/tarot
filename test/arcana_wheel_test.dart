@@ -161,11 +161,11 @@ void main() {
         catalog: catalog,
         artwork: art,
         initialLanguage: 'en',
-        unlockedPuzzle: '179',
+        unlockedPuzzle: '171',
       ),
     );
     await tester.pumpAndSettle();
-    await openPhase(tester, '179');
+    await openPhase(tester, '171');
     final gauge = tester.getRect(find.byKey(const Key('reserve-gauge')));
     final face = tester.getRect(find.byKey(const Key('reserve-gauge-face')));
     final moves = tester.getRect(

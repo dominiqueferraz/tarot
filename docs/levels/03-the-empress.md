@@ -1,6 +1,6 @@
 # III · The Empress · 076–100
 
-## Playable deals · version 116
+## Playable deals · version 117
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -9,30 +9,30 @@ On 089 the eaglet and a Scroll each offer an opening action. On 099 the player c
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 076 | Normal | 7 × 6 | 36 | eaglet, 3 sulfur, 3 scroll | 0 |
-| 077 | Normal | 6 × 6 | 36 | 3 sulfur, 3 copper ore, 3 scroll | 0 |
-| 078 | Normal | 6 × 7 | 36 | 3 copper ore, 6 canal, 34 gilding, 3 salt, 3 sulfur | 0 |
-| 079 | Normal | 8 × 7 | 36 | 3 stone, 3 salt, 3 copper ore, 42 gilding, 4 scroll | 0 |
-| 080 | Normal | 8 × 8 | 24 | 5 stone, 3 mercury, 8 copper ore, 5 salt, 3 sulfur | 0 |
+| 077 | Normal | 6 × 6 | 36 | 4 sulfur, 3 copper ore, 3 scroll | 0 |
+| 078 | Normal | 6 × 7 | 36 | 3 copper ore, 6 canal, 3 salt, 3 sulfur, 3 scroll | 0 |
+| 079 | Normal | 8 × 7 | 36 | 3 stone, 3 salt, 3 copper ore, 42 gilding, 3 scroll | 0 |
+| 080 | Normal | 8 × 8 | 24 | 5 stone, 3 mercury, 8 copper ore, 5 salt, 9 sulfur | 0 |
 | 081 | Normal | 8 × 8 | 24 | 55 gilding, 6 copper ore, 3 mercury, 3 scroll | 0 |
-| 082 | Normal | 7 × 7 | 24 | 6 salt, 3 stone, 3 copper ore | 0 |
-| 083 | Extra Hard | 8 × 8 | 15 | 3 sulfur, 4 canal, 3 copper ore, 3 mercury, 3 scroll, 3 shutter | 0 |
+| 082 | Normal | 7 × 7 | 24 | 9 salt, 3 stone, 8 copper ore | 0 |
+| 083 | Extra Hard | 8 × 8 | 15 | 3 sulfur, 4 canal, 3 copper ore, 3 mercury, 3 shutter, 3 salt | 0 |
 | 084 | Normal | 8 × 8 | 28 | eaglet, 3 shutter, 3 copper ore, 3 mercury, 3 stone | 0 |
-| 085 | Normal | 8 × 8 | 36 | 3 salt, 9 canal, 3 copper ore, 55 gilding, 3 shutter, 4 mercury, 4 stone | 0 |
-| 086 | Normal | 8 × 8 | 36 | 3 shutter, 3 copper ore, 3 mercury | 0 |
-| 087 | Normal | 8 × 8 | 36 | 3 sulfur, 3 scroll, 3 mercury, 3 copper ore, 3 shutter, 61 gilding | 0 |
-| 088 | Extra Hard | 7 × 7 | 15 | 3 copper ore, 34 gilding, 3 sulfur, 3 scroll | 0 |
+| 085 | Normal | 8 × 8 | 36 | 3 salt, 9 canal, 3 copper ore, 3 shutter, 4 mercury, 4 stone, 3 sulfur | 0 |
+| 086 | Normal | 8 × 8 | 36 | 3 shutter, 5 copper ore, 58 gilding | 0 |
+| 087 | Normal | 8 × 8 | 34 | 3 sulfur, 3 scroll, 3 mercury, 3 copper ore, 3 shutter, 61 gilding | 0 |
+| 088 | Extra Hard | 7 × 7 | 13 | 3 copper ore, 34 gilding, 3 sulfur, 3 salt | 0 |
 | 089 | Normal | 8 × 8 | 36 | eaglet, 3 mercury, 3 stone, 3 scroll, 3 shutter, 3 salt | 0 |
-| 090 | Normal | 8 × 8 | 36 | 3 salt, 8 canal, 3 mercury, 3 scroll, 3 shutter, 3 copper ore, 3 stone | 0 |
+| 090 | Normal | 8 × 8 | 36 | 3 salt, 8 canal, 3 mercury, 3 shutter, 3 copper ore, 3 stone, 3 sulfur | 0 |
 | 091 | Normal | 6 × 6 | 36 | 3 sulfur, 3 copper ore, 4 stone, 32 gilding, 3 shutter | 0 |
-| 092 | Normal | 8 × 8 | 36 | 3 salt, 3 sulfur, 3 vine | 2 |
+| 092 | Normal | 8 × 8 | 24 | 3 salt, 7 sulfur, 3 vine | 2 |
 | 093 | Normal | 8 × 8 | 36 | 3 salt, 3 vine, 3 sulfur, 3 scroll, 3 copper ore, 4 shutter | 0 |
 | 094 | Normal | 7 × 7 | 36 | 3 salt, 3 stone, 37 gilding, 3 sulfur, 3 scroll | 0 |
-| 095 | Normal | 7 × 7 | 27 | 7 sulfur, 3 stone, 5 copper ore | 0 |
+| 095 | Normal | 7 × 7 | 24 | 10 sulfur, 3 stone, 8 copper ore | 0 |
 | 096 | Normal | 8 × 8 | 36 | 3 sulfur, 3 shutter, 3 mercury, 3 scroll, 3 salt, 55 gilding | 0 |
-| 097 | Extra Hard | 8 × 8 | 15 | 3 mercury, 3 shutter, 3 salt, 3 scroll | 0 |
-| 098 | Normal | 8 × 8 | 25 | 10 copper ore, 53 gilding, 3 mercury, 3 sulfur | 0 |
-| 099 | Normal | 8 × 8 | 24 | 54 gilding, 3 salt, 4 vine, 3 sulfur, 3 scroll | 0 |
-| 100 | Normal | 8 × 8 | 24 | eaglet, 4 salt, 5 sulfur, 4 mercury, 3 stone | 0 |
+| 097 | Extra Hard | 8 × 8 | 13 | 3 mercury, 3 shutter, 3 salt, 3 copper ore | 0 |
+| 098 | Normal | 8 × 8 | 28 | 10 copper ore, 53 gilding, 3 mercury, 3 sulfur | 0 |
+| 099 | Normal | 8 × 8 | 30 | 54 gilding, 3 salt, 4 vine, 3 sulfur, 3 scroll | 0 |
+| 100 | Normal | 8 × 8 | 24 | eaglet, 4 salt, 10 sulfur, 3 stone, 3 copper ore | 0 |
 
 On 092, trace B6–B5–B4 to uncover the Cup, then close B4–E4–E6–B6–B4. The other two Vines start at F5 and G5 beside the teaching rectangle, within reach of the same working area. The three Scrolls stay clear of both gestures.
 

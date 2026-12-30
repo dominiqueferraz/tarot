@@ -11,7 +11,7 @@ class SpreaderTest(unittest.TestCase):
 
     def test_no_two_of_either_kind(self):
         self.assertEqual(CONTAMINANTS, {"ink", "vine", "mercury"})
-        self.assertEqual(SPREADERS, {"gilding"})
+        self.assertEqual(SPREADERS, {"gilding", "canal"})
         for group in (CONTAMINANTS, SPREADERS):
             for a, b in combinations(sorted(group), 2):
                 with self.subTest(a=a, b=b), self.assertRaises(ValueError):

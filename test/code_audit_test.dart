@@ -47,8 +47,8 @@ void main() {
     () {
       for (final target in [ElementTile.blank, ElementTile.chariot]) {
         for (final tin in [false, true]) {
-          final d = open(212);
-          d.flowers.clear();
+          final d = open(188);
+          d.scrolls.clear();
           d.board.fillRange(0, d.board.length, ElementTile.wand);
           d.board[0] = ElementTile.strength;
           d.board[1] = tin ? ElementTile.tin : ElementTile.cup;

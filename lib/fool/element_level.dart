@@ -2,236 +2,318 @@ import 'dart:math';
 
 import 'stroke.dart';
 
-enum ElementTile {
-  wand('W'),
-  cup('C'),
-  sword('S'),
-  coin('O'),
-  water('.'),
-  blank('_'),
-  fool('F'),
-  salt('a'),
-  settling('b'),
-  semi('c'),
-  forming('d'),
-  crystal('e'),
-  legacySemi('f'),
-  legacyFresh('g'),
-  wand2('W2', wand, 2),
-  wand3('W3', wand, 3),
-  wand4('W4', wand, 4),
-  cup2('C2', cup, 2),
-  cup3('C3', cup, 3),
-  cup4('C4', cup, 4),
-  sword2('S2', sword, 2),
-  sword3('S3', sword, 3),
-  sword4('S4', sword, 4),
-  coin2('O2', coin, 2),
-  coin3('O3', coin, 3),
-  coin4('O4', coin, 4),
-  sulfur('u'),
-  kindling('v'),
-  kindled('k'),
-  burning('h'),
-  stone('#'),
-  magician('M'),
-  wild('*'),
-  mercury('m'),
-  cracked('!'),
-  popessRow('P'),
-  popessColumn('Q'),
-  wand5('W5', wand, 5),
-  cup5('C5', cup, 5),
-  sword5('S5', sword, 5),
-  coin5('O5', coin, 5),
-  copperOre('r'),
-  moltenCopper('l'),
-  copperIngot('i'),
-  wand6('W6', wand, 6),
-  cup6('C6', cup, 6),
-  sword6('S6', sword, 6),
-  coin6('O6', coin, 6),
-  empress('E'),
-  emperor('R'),
-  press('='),
-  iron('I'),
-  warpedIron('J'),
-  tin('t'),
-  pope('V'),
-  wand7('W7', wand, 7),
-  cup7('C7', cup, 7),
-  sword7('S7', sword, 7),
-  coin7('O7', coin, 7),
-  silver('z'),
-  lovers('L'),
-  wand8('W8', wand, 8),
-  cup8('C8', cup, 8),
-  sword8('S8', sword, 8),
-  coin8('O8', coin, 8),
-  stampedWand('H', wand),
-  stampedCup('K', cup),
-  stampedSword('Y', sword),
-  stampedCoin('N', coin),
-  lead('p'),
-  chariot('T'),
-  wand9('W9', wand, 9),
-  cup9('C9', cup, 9),
-  sword9('S9', sword, 9),
-  coin9('O9', coin, 9),
-  justice('U'),
-  wand10('W10', wand, 10),
-  cup10('C10', cup, 10),
-  sword10('S10', sword, 10),
-  coin10('O10', coin, 10),
-  gold('q'),
-  nugget('n'),
-  phosphorus('~'),
-  phosphorusRed('%'),
-  phosphorusViolet('x'),
-  phosphorusBlack('y'),
-  hermit('Z'),
-  antimony('@'),
-  wheel('&'),
-  shield('['),
-  cogwheel(']'),
-  mirror('?'),
-  bell('|'),
-  fence('fence'),
-  ink('ink'),
-  vine('vine'),
-  zinc('+'),
-  elastic(':'),
-  strength(r'$'),
-  scroll('scroll'),
-  shutter('shutter'),
-  gilding('gilding'),
-  canal('canal'),
-  flower('flower');
+part 'object_types.dart';
 
-  const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
+enum ObjectFamily { card, element, obstacle, terrain, escort, edge, trump }
+
+enum HitTarget { ordinary, material, surface }
+
+enum Occupancy { piece, cover, floor, terrain, escort, edge }
+
+enum Mobility { fall, fixed, clamp, withHost, delivery, escort }
+
+enum Propagation { none, convert, branch, pool, contact, route }
+
+enum Reaction {
+  none,
+  blast,
+  cross,
+  opposite,
+  upward,
+  arc,
+  scatter,
+  echo,
+  seeds,
+  spell;
+
+  bool get chains => this == cross || this == opposite || this == upward;
+}
+
+enum Scoring {
+  none,
+  collect,
+  breakage,
+  hit,
+  pair,
+  delivery,
+  release,
+  remaining,
+  area,
+  route,
+  arrival;
+
+  bool get mark => this == release || this == area || this == route;
+}
+
+enum ObjectRole { ordinary, contaminant, spreader, aid }
+
+enum ShapeBorder { match, inherit, pass, block }
+
+enum ShapeInterior { hit, arm, fill, floor, ignore }
+
+enum Defense { none, fixedFace, turningFace, reflect }
+
+enum Stages {
+  none,
+  age,
+  alternate,
+  harden,
+  damage,
+  studs,
+  rings,
+  consecutive,
+  separate;
+
+  bool get ages => this == age || this == alternate || this == harden;
+}
+
+enum Removal {
+  trace,
+  inherit,
+  fire,
+  fill,
+  fillAndFire,
+  clampedFill,
+  hit,
+  deliver,
+  wear,
+  entrySide,
+  traceEnd,
+  joinEnds,
+  release,
+  paint,
+  route,
+  persistent,
+  arrive,
+  replay,
+  activate;
+
+  bool get acceptsEffect => switch (this) {
+    trace ||
+    inherit ||
+    fire ||
+    hit ||
+    deliver ||
+    wear ||
+    entrySide ||
+    release => true,
+    fill ||
+    fillAndFire ||
+    clampedFill ||
+    traceEnd ||
+    joinEnds ||
+    paint ||
+    route ||
+    persistent ||
+    arrive ||
+    replay ||
+    activate => false,
+  };
+}
+
+extension ObjectBehavior on ObjectType {
+  bool get occupiesPiece => occupancy == Occupancy.piece;
+  bool get barrier =>
+      family == ObjectFamily.obstacle && occupiesPiece && !interceptsHits;
+  bool get interceptsHits => target == HitTarget.surface;
+  bool get heldInFall =>
+      occupiesPiece && mobility == Mobility.fixed && !interceptsHits;
+}
+
+enum ElementTile {
+  wand(ObjectType.pip, 'W'),
+  cup(ObjectType.pip, 'C'),
+  sword(ObjectType.pip, 'S'),
+  coin(ObjectType.pip, 'O'),
+  water(ObjectType.water, '.'),
+  blank(ObjectType.blank, '_'),
+  fool(ObjectType.fool, 'F'),
+  salt(ObjectType.salt, 'a'),
+  settling(ObjectType.salt, 'b'),
+  semi(ObjectType.salt, 'c'),
+  forming(ObjectType.salt, 'd'),
+  crystal(ObjectType.salt, 'e'),
+  legacySemi(ObjectType.salt, 'f'),
+  legacyFresh(ObjectType.salt, 'g'),
+  wand2(ObjectType.numbered, 'W2', wand, 2),
+  wand3(ObjectType.numbered, 'W3', wand, 3),
+  wand4(ObjectType.numbered, 'W4', wand, 4),
+  cup2(ObjectType.numbered, 'C2', cup, 2),
+  cup3(ObjectType.numbered, 'C3', cup, 3),
+  cup4(ObjectType.numbered, 'C4', cup, 4),
+  sword2(ObjectType.numbered, 'S2', sword, 2),
+  sword3(ObjectType.numbered, 'S3', sword, 3),
+  sword4(ObjectType.numbered, 'S4', sword, 4),
+  coin2(ObjectType.numbered, 'O2', coin, 2),
+  coin3(ObjectType.numbered, 'O3', coin, 3),
+  coin4(ObjectType.numbered, 'O4', coin, 4),
+  sulfur(ObjectType.sulfur, 'u'),
+  kindling(ObjectType.sulfur, 'v'),
+  kindled(ObjectType.sulfur, 'k'),
+  burning(ObjectType.sulfur, 'h'),
+  stone(ObjectType.stone, '#'),
+  magician(ObjectType.magician, 'M'),
+  wild(ObjectType.wild, '*'),
+  mercury(ObjectType.mercury, 'm'),
+  cracked(ObjectType.cracked, '!'),
+  popessRow(ObjectType.popess, 'P'),
+  popessColumn(ObjectType.popess, 'Q'),
+  wand5(ObjectType.numbered, 'W5', wand, 5),
+  cup5(ObjectType.numbered, 'C5', cup, 5),
+  sword5(ObjectType.numbered, 'S5', sword, 5),
+  coin5(ObjectType.numbered, 'O5', coin, 5),
+  copperOre(ObjectType.copper, 'r'),
+  moltenCopper(ObjectType.copper, 'l'),
+  copperIngot(ObjectType.copper, 'i'),
+  wand6(ObjectType.numbered, 'W6', wand, 6),
+  cup6(ObjectType.numbered, 'C6', cup, 6),
+  sword6(ObjectType.numbered, 'S6', sword, 6),
+  coin6(ObjectType.numbered, 'O6', coin, 6),
+  empress(ObjectType.empress, 'E'),
+  emperor(ObjectType.emperor, 'R'),
+  press(ObjectType.press, '='),
+  iron(ObjectType.iron, 'I'),
+  warpedIron(ObjectType.iron, 'J'),
+  tin(ObjectType.tin, 't'),
+  pope(ObjectType.pope, 'V'),
+  wand7(ObjectType.numbered, 'W7', wand, 7),
+  cup7(ObjectType.numbered, 'C7', cup, 7),
+  sword7(ObjectType.numbered, 'S7', sword, 7),
+  coin7(ObjectType.numbered, 'O7', coin, 7),
+  silver(ObjectType.silver, 'z'),
+  lovers(ObjectType.lovers, 'L'),
+  wand8(ObjectType.numbered, 'W8', wand, 8),
+  cup8(ObjectType.numbered, 'C8', cup, 8),
+  sword8(ObjectType.numbered, 'S8', sword, 8),
+  coin8(ObjectType.numbered, 'O8', coin, 8),
+  stampedWand(ObjectType.stamp, 'H', wand),
+  stampedCup(ObjectType.stamp, 'K', cup),
+  stampedSword(ObjectType.stamp, 'Y', sword),
+  stampedCoin(ObjectType.stamp, 'N', coin),
+  lead(ObjectType.lead, 'p'),
+  chariot(ObjectType.chariot, 'T'),
+  wand9(ObjectType.numbered, 'W9', wand, 9),
+  cup9(ObjectType.numbered, 'C9', cup, 9),
+  sword9(ObjectType.numbered, 'S9', sword, 9),
+  coin9(ObjectType.numbered, 'O9', coin, 9),
+  justice(ObjectType.justice, 'U'),
+  wand10(ObjectType.numbered, 'W10', wand, 10),
+  cup10(ObjectType.numbered, 'C10', cup, 10),
+  sword10(ObjectType.numbered, 'S10', sword, 10),
+  coin10(ObjectType.numbered, 'O10', coin, 10),
+  gold(ObjectType.gold, 'q'),
+  nugget(ObjectType.nugget, 'n'),
+  phosphorus(ObjectType.phosphorus, '~'),
+  phosphorusRed(ObjectType.phosphorus, '%'),
+  phosphorusViolet(ObjectType.phosphorus, 'x'),
+  phosphorusBlack(ObjectType.phosphorus, 'y'),
+  hermit(ObjectType.hermit, 'Z'),
+  antimony(ObjectType.antimony, '@'),
+  wheel(ObjectType.wheel, '&'),
+  shield(ObjectType.shield, '['),
+  cogwheel(ObjectType.cogwheel, ']'),
+  mirror(ObjectType.mirror, '?'),
+  bell(ObjectType.bell, '|'),
+  fence(ObjectType.fence, 'fence'),
+  ink(ObjectType.ink, 'ink'),
+  vine(ObjectType.vine, 'vine'),
+  zinc(ObjectType.zinc, '+'),
+  elastic(ObjectType.elastic, ':'),
+  strength(ObjectType.strength, r'$'),
+  scroll(ObjectType.scroll, 'scroll'),
+  shutter(ObjectType.shutter, 'shutter'),
+  gilding(ObjectType.gilding, 'gilding'),
+  canal(ObjectType.canal, 'canal'),
+  flower(ObjectType.flower, 'flower');
+
+  const ElementTile(this.type, this.symbol, [this.cardSuit, this.rank = 0]);
+  final ObjectType type;
+  ObjectFamily get family => type.family;
+  Removal get removal => type.removal;
   final ElementTile? cardSuit;
   final int rank;
   final String symbol;
-  bool get trump =>
-      popess ||
-      switch (this) {
-        fool ||
-        magician ||
-        empress ||
-        emperor ||
-        pope ||
-        lovers ||
-        chariot ||
-        justice ||
-        hermit ||
-        wheel ||
-        strength => true,
-        _ => false,
-      };
-  bool get fixedObstacle =>
-      isIron || this == stone || this == elastic || this == bell || directional;
+  bool get trump => family == ObjectFamily.trump;
+  bool get fixedObstacle => type.barrier;
+  bool get hasStuds => type.stages == Stages.studs;
+  bool get rings => type.stages == Stages.rings;
+  bool get delivery => type.mobility == Mobility.delivery;
+  bool get paired => removal == Removal.joinEnds;
+  bool get clamped => type.mobility == Mobility.clamp;
+  Reaction get reaction => type.reaction;
+  bool get converts => type.propagation == Propagation.convert;
+  bool get isWildcard => removal == Removal.inherit;
+  ElementTile get objective => reaction == Reaction.scatter ? nugget : goalKey;
   bool get tapAction =>
       numbered ||
-      this == antimony ||
+      reaction == Reaction.upward ||
       trump && this != pope && this != lovers && this != wheel;
-  bool get coverElement =>
-      traceableElement ||
-      this == tin ||
-      this == silver ||
-      this == gold ||
-      this == lead ||
-      this == antimony ||
-      this == zinc;
-
-  bool get card => pip || numbered || blankCard || this == wild;
-  bool get canHoldScroll => pip || numbered || blankCard || coverElement;
+  bool get coverElement => family == ObjectFamily.element;
+  bool get card => family == ObjectFamily.card;
+  bool get canHoldScroll => canHoldSpread && removal != Removal.inherit;
   bool get canHoldSpread => card || coverElement;
-  bool get reactsOnHit => this == tin || this == silver || this == antimony;
-  bool get campaignGoal =>
-      pip ||
-      growingObstacle ||
-      boardMark ||
-      goalKey == this && (fixedObstacle || coverElement && this != gold);
+  bool get acceptsSeed => removal.acceptsEffect && reaction != Reaction.seeds;
+  bool get reactsOnHit => reaction.chains;
+  bool get campaignGoal => type.scoring != Scoring.none && goalKey == this;
   bool get pulseOnTouch =>
       traceable ||
       blankCard ||
-      this == wild ||
-      this == elastic ||
+      isWildcard ||
+      paired ||
       tapAction && !numbered ||
       this == lovers ||
       this == wheel;
   bool get traceable => pip || traceableElement;
-  bool get material => coverElement || isIron;
-  bool get stopsAntimony => fixedObstacle && this != elastic;
-  bool get boardMark =>
-      this == canal ||
-      this == scroll ||
-      this == shutter ||
-      this == gilding ||
-      this == flower;
-  bool get growingObstacle => this == fence || this == ink || this == vine;
-  bool get rotates => this == cogwheel || this == mirror;
-  bool get directional => this == shield || rotates;
-  bool get isIron => this == iron || this == warpedIron;
-  bool get isCopper => index >= copperOre.index && index <= copperIngot.index;
-  bool get agesAfterMove => element || isCopper || popess;
-  bool get popess => this == popessRow || this == popessColumn;
-  bool get stamped => index >= stampedWand.index && index <= stampedCoin.index;
+  bool get material => type.target == HitTarget.material;
+  bool get stopsAntimony => fixedObstacle && removal != Removal.joinEnds;
+  bool get boardMark => type.scoring.mark;
+  bool get growingObstacle => type.scoring == Scoring.remaining;
+  bool get reflects => type.defense == Defense.reflect;
+  bool get rotates => type.defense == Defense.turningFace || reflects;
+  bool get directional => type.defense != Defense.none;
+  bool get needsEntrySide => directional && !reflects;
+  bool get isIron => type == ObjectType.iron;
+  bool get isCopper => type == ObjectType.copper;
+  bool get damageable =>
+      type.stages == Stages.damage || type.stages == Stages.harden;
+  bool get agesAfterMove => type.stages.ages;
+  bool get popess => type == ObjectType.popess;
+  bool get stamped => blankCard && cardSuit != null;
   bool get blankCard =>
-      this == blank || stamped || this == cracked || this == press;
+      removal == Removal.fill ||
+      removal == Removal.fillAndFire ||
+      removal == Removal.clampedFill;
   bool acceptsTrace(ElementTile suit) =>
       blankCard && (!stamped || cardSuit == suit);
   bool absorbs(ElementTile suit) =>
-      this == blank || stamped && cardSuit == suit;
-  bool get pip => index <= coin.index;
-  bool get grain => index >= salt.index && index <= legacyFresh.index;
-  bool get isSulfur => index >= sulfur.index && index <= burning.index;
+      removal == Removal.fill && (!stamped || cardSuit == suit);
+  bool get pip => card && removal == Removal.trace;
+  bool get grain => type == ObjectType.salt;
+  bool get isSulfur => type == ObjectType.sulfur;
   bool get element => grain || isSulfur;
-  bool get isPhosphorus =>
-      index >= phosphorus.index && index <= phosphorusBlack.index;
-  ElementTile? get nextPhosphorus => switch (this) {
-    phosphorus => phosphorusRed,
-    phosphorusRed => phosphorusViolet,
-    phosphorusViolet => phosphorusBlack,
-    _ => null,
-  };
-  bool get mixes => element || isCopper || this == mercury || this == nugget;
-  bool get traceableElement => mixes || isPhosphorus;
-  ElementTile get base => grain
-      ? salt
-      : isSulfur
-      ? sulfur
-      : isCopper
-      ? copperOre
-      : isPhosphorus
-      ? phosphorus
-      : this;
-  ElementTile get goalKey => isIron ? iron : base;
-  int get hits => switch (this) {
-    phosphorus => 4,
-    phosphorusViolet => 2,
-    phosphorusRed || crystal => 3,
-    semi || forming || legacySemi || iron => 2,
-    _ => 1,
-  };
-  ElementTile get aged => switch (this) {
-    popessRow => popessColumn,
-    popessColumn => popessRow,
-    copperOre => moltenCopper,
-    moltenCopper => copperIngot,
-    copperIngot => coin,
-    sulfur => kindling,
-    kindling => kindled,
-    kindled => burning,
-    salt => settling,
-    settling => semi,
-    semi => forming,
-    forming => crystal,
-    _ => this,
-  };
+  bool get isPhosphorus => type == ObjectType.phosphorus;
+  ElementTile? get nextPhosphorus => isPhosphorus ? _damageState : null;
+  bool get mixes => traceableElement && type.stages != Stages.damage;
+  bool get traceableElement => coverElement && removal == Removal.trace;
+  ElementTile get base => _baseState;
+  ElementTile get goalKey => _goalState;
+  int get hits => _hitsState;
+
+  ElementTile? afterDamage(int amount, {required bool legacySalt}) {
+    if (amount <= 0) return this;
+    if (amount >= hits) return null;
+    if (legacySalt && _legacyDamageState != null) return _legacyDamageState;
+    var current = this;
+    for (var i = 0; i < amount; i++) {
+      current = current._damageState!;
+    }
+    return current;
+  }
+
+  ElementTile get aged => _ageState;
   bool tracesWith(ElementTile other) =>
       traceableElement ? other.base == base : pip && this == other;
-  bool get numbered => rank > 0;
+  bool get numbered => reaction == Reaction.blast;
   ElementTile filledCard(int rank) =>
       values.firstWhere((card) => card.cardSuit == this && card.rank == rank);
   ElementTile? get grown {
@@ -441,7 +523,7 @@ class ElementLevel {
          data['flowers'] == null
              ? {
                  for (final (i, tile) in tiles.indexed)
-                   if (tile == ElementTile.flower) i,
+                   if (tile.reaction == Reaction.seeds) i,
                }
              : (data['flowers'] as List).cast<String>().map(size.parseCell),
        ),
@@ -527,7 +609,7 @@ class ElementLevel {
         bands != null && !legacyElastic && bands * 2 != elasticEnds.length) {
       throw const FormatException('Each elastic band needs two ends.');
     }
-    final bells = tiles.where((t) => t == ElementTile.bell).length;
+    final bells = tiles.where((t) => t.type.stages == Stages.rings).length;
     if ((goals[ElementTile.bell] ?? 0) != 3 * bells) {
       throw const FormatException('A Bell requires exactly three hits.');
     }
@@ -540,9 +622,7 @@ class ElementLevel {
       );
     }
     for (final tile in [
-      ElementTile.shield,
-      ElementTile.cogwheel,
-      ElementTile.mirror,
+      ...ElementTile.values.where((tile) => tile.directional),
       if (zincEvery == 0) ElementTile.zinc,
       if (antimonyEvery == 0) ElementTile.antimony,
     ]) {
@@ -582,7 +662,8 @@ class ElementLevel {
       throw const FormatException('Invalid board mark supply');
     }
     if (tiles.any(
-          (t) => t.boardMark && t != ElementTile.flower || t.growingObstacle,
+          (t) =>
+              t.boardMark && t.reaction != Reaction.seeds || t.growingObstacle,
         ) ||
         (goals[ElementTile.vine] ?? vines.length) != vines.length ||
         (goals[ElementTile.fence] ?? fences.length) != fences.length ||
@@ -633,10 +714,10 @@ class ElementLevel {
     }
     final ingots = [
       for (final (i, t) in opening.indexed)
-        if (t == ElementTile.lead) i,
+        if (t.delivery) i,
     ];
     if ((goals[ElementTile.nugget] ?? 0) >
-            2 * opening.where((t) => t == ElementTile.gold).length ||
+            2 * opening.where((t) => t.reaction == Reaction.scatter).length ||
         hasGold && maxRank == 0) {
       throw const FormatException(
         'Gold needs numbered cards and enough ingots.',
@@ -842,10 +923,17 @@ class ElementLevel {
   int get canalTarget =>
       canals.fold<int>(0, (total, r) => total + r.length - 2);
   final bool gilding;
+  late final layers = <ElementTile, Set<int>>{
+    ElementTile.ink: stains,
+    ElementTile.vine: vines,
+    ElementTile.flower: flowers,
+    ElementTile.scroll: scrolls,
+    ElementTile.shutter: shutters,
+  };
+  bool get spreadsByContact =>
+      gilding && ObjectType.gilding.propagation == Propagation.contact;
   late final hasMarks =
-      scrolls.isNotEmpty ||
-      shutters.isNotEmpty ||
-      flowers.isNotEmpty ||
+      layers.entries.any((e) => e.key.boardMark && e.value.isNotEmpty) ||
       gilding ||
       canals.isNotEmpty;
   final Set<int> stains;
@@ -858,16 +946,11 @@ class ElementLevel {
       <int>{
         if (companion == Companion.foals) ...[homeCell! - 1, homeCell! + 1],
       };
-  late final hasGold = opening.contains(ElementTile.gold);
-  late final hasLead = opening.contains(ElementTile.lead);
+  late final hasGold = opening.any((t) => t.reaction == Reaction.scatter);
+  late final hasLead = opening.any((t) => t.delivery);
   Iterable<int> get _companionSpace sync* {
     for (final (cell, tile) in opening.indexed) {
-      if (tile != ElementTile.water &&
-          tile != ElementTile.bell &&
-          tile != ElementTile.elastic &&
-          tile != ElementTile.stone &&
-          !tile.directional &&
-          !tile.isIron) {
+      if (tile != ElementTile.water && !tile.fixedObstacle) {
         yield cell;
       }
     }
@@ -896,6 +979,35 @@ class ElementLevel {
   }
 
   bool get hasCompanion => companion != null;
+
+  Set<ObjectType> get objects => {
+    for (final tile in opening) tile.type,
+    for (final tile in ElementTile.values.where(refills)) tile.type,
+    for (final tile in goals.keys) tile.type,
+    if (hasCompanion) ObjectType.companion,
+    if (triangles.isNotEmpty) ObjectType.slide,
+    if (gilding) ObjectType.gilding,
+    for (final layer in layers.entries)
+      if (layer.value.isNotEmpty) layer.key.type,
+    if (canals.isNotEmpty) ObjectType.canal,
+    if (fences.isNotEmpty) ObjectType.fence,
+    if (maxRank > 0) ObjectType.numbered,
+  };
+
+  void validateObjectMix() {
+    final seen = <ObjectRole>{};
+    for (final object in objects) {
+      final role = object.role;
+      if ((role == ObjectRole.contaminant || role == ObjectRole.spreader) &&
+          !seen.add(role)) {
+        throw FormatException('Only one ${role.name} per board.');
+      }
+      if (hasCompanion && !object.allowsCompanion) {
+        throw FormatException('Companion cannot accompany ${object.name}.');
+      }
+    }
+  }
+
   int? refillInterval(ElementTile tile) => switch (tile) {
     ElementTile.salt => saltEvery,
     ElementTile.sulfur => sulfurEvery,
@@ -914,7 +1026,7 @@ class ElementLevel {
   late final hasObstacleCounter = goals.keys.any((t) => t.growingObstacle);
   late final bellCells = {
     for (final (i, t) in opening.indexed)
-      if (t == ElementTile.bell) i,
+      if (t.type.stages == Stages.rings) i,
   };
   final Map<int, int> stones;
   final Map<int, int> triangles;
@@ -953,6 +1065,10 @@ class ElementLevel {
     return List.unmodifiable(lanes);
   }
 
+  late final fixedCells = [
+    for (final (i, tile) in opening.indexed)
+      if (tile.type.heldInFall) i,
+  ];
   late final Set<int> ironCells = Set.unmodifiable({
     for (final (cell, tile) in opening.indexed)
       if (tile.isIron) cell,
@@ -970,10 +1086,11 @@ class ElementLevel {
   final int tinEvery, popeArrival, silverEvery, loversArrival;
   final Map<int, int> facing;
   final int antimonyEvery, phosphorusEvery, zincEvery;
-  late final hasZinc = zincEvery > 0 || opening.contains(ElementTile.zinc);
+  late final hasZinc =
+      zincEvery > 0 || opening.any((t) => t.reaction == Reaction.arc);
   late final elasticEnds = {
     for (final (i, tile) in opening.indexed)
-      if (tile == ElementTile.elastic) i,
+      if (tile.paired) i,
   };
   bool get legacyElastic =>
       elasticEnds.length == 2 && goals[ElementTile.elastic] == 2;
@@ -982,19 +1099,20 @@ class ElementLevel {
       opening.any((t) => t.reactsOnHit) ||
       ElementTile.values.any((t) => t.reactsOnHit && refills(t));
   late final bool hasAntimony =
-      antimonyEvery > 0 || opening.contains(ElementTile.antimony);
+      antimonyEvery > 0 || opening.any((t) => t.reaction == Reaction.upward);
   late final bool hasPhosphorus =
       phosphorusEvery > 0 || opening.any((t) => t.isPhosphorus);
   late final bool hasSilver =
-      silverEvery > 0 || opening.contains(ElementTile.silver);
+      silverEvery > 0 || opening.any((t) => t.reaction == Reaction.opposite);
   final int popessArrival, copperEvery, empressArrival, emperorArrival;
   final Set<Fence> fences;
   final Set<int> vines;
   late final Set<int> presses = Set.unmodifiable({
     for (final (cell, tile) in opening.indexed)
-      if (tile == ElementTile.press) cell,
+      if (tile.clamped) cell,
   });
-  late final bool hasTin = tinEvery > 0 || opening.contains(ElementTile.tin);
+  late final bool hasTin =
+      tinEvery > 0 || opening.any((t) => t.reaction == Reaction.cross);
   late final bool openingHasSulfur = opening.any((tile) => tile.isSulfur);
   final List<List<int>> guide, suggestions;
 

@@ -8,6 +8,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'archivist_replays.dart';
 import 'blind_calibration.dart';
+import 'saved_puzzles.dart';
 
 void main() {
   final data = jsonDecode(
@@ -20,6 +21,8 @@ void main() {
       'maxRank': 5,
       'facing': {},
       'scrolls': [],
+      'shutters': [],
+      'gilding': false,
       'lesson': [],
       'openingValues': {},
       'goals': {'a': 99, 'u': 99, 'm': 99, 'r': 99},
@@ -281,9 +284,13 @@ void main() {
   });
 
   test('the teaching windows offer a choice of orientation and of fill', () {
-    final catalog = PuzzleCatalog.parse(jsonEncode(data));
-    ElementDeal open(String id) =>
-        ElementDeal(catalog.puzzles.singleWhere((p) => p.id == id));
+    final catalog = replayCatalog(jsonEncode(data));
+    ElementDeal open(String id) => ElementDeal(
+      catalog.savedDealPuzzle(
+        catalog.puzzles.singleWhere((p) => p.id == id),
+        112,
+      ),
+    );
     final now = open('071'), later = open('071');
     expect(
       now.inspect(path(now, 'D4'))!.firstImpact,

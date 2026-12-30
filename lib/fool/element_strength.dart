@@ -2,17 +2,16 @@ part of 'element_deal.dart';
 
 extension StrengthMoves on ElementDeal {
   bool _isEnd(int cell) =>
-      cell >= 0 && cell < board.length && board[cell] == ElementTile.elastic;
+      cell >= 0 && cell < board.length && board[cell].paired;
 
   Iterable<int> get _liveEnds sync* {
     if (!level.hasElastic) return;
     for (final (cell, tile) in board.indexed) {
-      if (tile == ElementTile.elastic) yield cell;
+      if (tile.paired) yield cell;
     }
   }
 
-  bool get hasElastic =>
-      level.hasElastic && board.any((tile) => tile == ElementTile.elastic);
+  bool get hasElastic => level.hasElastic && board.any((tile) => tile.paired);
 
   bool _bandStep(int from, int cell) =>
       size.neighbours(from).contains(cell) &&
@@ -136,10 +135,8 @@ extension StrengthMoves on ElementDeal {
     return tile.pip ||
         tile.numbered ||
         tile.blankCard ||
-        tile == ElementTile.wild ||
-        !_canHit(tile) &&
-            tile != ElementTile.water &&
-            tile != ElementTile.elastic;
+        tile.isWildcard ||
+        !_canHit(tile) && tile != ElementTile.water && !tile.paired;
   }
 
   Iterable<List<int>> _lionPaths(int start) sync* {
@@ -154,9 +151,7 @@ extension StrengthMoves on ElementDeal {
             covered(cell) ||
             fenced(path.last, cell) ||
             cell != homeCell && board[cell] == ElementTile.water ||
-            (legacyLion
-                ? board[cell] == ElementTile.elastic
-                : board[cell].fixedObstacle)) {
+            (legacyLion ? board[cell].paired : board[cell].fixedObstacle)) {
           break;
         }
         path.add(cell);
@@ -253,7 +248,7 @@ extension _ZincDischarge on ElementDeal {
     final rows = <int, List<int>>{};
     final columns = <int, List<int>>{};
     for (final (cell, tile) in board.indexed) {
-      if (tile != ElementTile.zinc || heldByCover(cell)) continue;
+      if (tile.reaction != Reaction.arc || heldByCover(cell)) continue;
       (rows[size.rowOf(cell)] ??= []).add(cell);
       (columns[size.columnOf(cell)] ??= []).add(cell);
     }

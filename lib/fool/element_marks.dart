@@ -78,9 +78,10 @@ extension BoardMarks on ElementDeal {
       if (!action.burnouts.contains(cell) && !masked.contains(cell)) yield cell;
     }
     for (final cell in wave.vineHits) {
-      if (halfOpenScrolls.contains(cell) ||
-          openShutters.contains(cell) ||
-          flowers.contains(cell)) {
+      final layer = _surfaceLayer(cell);
+      if (layer != null &&
+          layer.type.scoring == Scoring.release &&
+          (layer.open == null || layer.open!.contains(cell))) {
         yield cell;
       }
     }
@@ -151,7 +152,7 @@ extension BoardMarks on ElementDeal {
             _elementTarget(board[i]),
       );
     }
-    if (level.gilding && !legacyGilding) {
+    if (level.spreadsByContact && !legacyGilding) {
       return (
         hits: hits,
         gold: {
@@ -161,7 +162,7 @@ extension BoardMarks on ElementDeal {
         },
       );
     }
-    if (level.gilding &&
+    if (level.spreadsByContact &&
         (action.kind == ElementMove.trace ||
             action.kind == ElementMove.make ||
             action.kind == ElementMove.crackFire ||
@@ -179,7 +180,7 @@ extension BoardMarks on ElementDeal {
         }
       }
     }
-    if (level.gilding && action.isShape) {
+    if (level.spreadsByContact && action.isShape) {
       final corners = action.kind == ElementMove.diamond
           ? size.diamondCorners(path)
           : size.rectangleCorners(path);
@@ -228,45 +229,23 @@ extension BoardMarks on ElementDeal {
   ) {
     final hits = marks.hits;
 
-    if (level.canals.isNotEmpty) {
+    if (level.canals.isNotEmpty &&
+        ObjectType.canal.propagation == Propagation.route) {
       filledCanalCells.addAll(canalGates.where(hits.contains).toList());
     }
     gilded.addAll(marks.gold);
-    if (level.gilding && legacyGilding) {
+    if (level.spreadsByContact && legacyGilding) {
       gilded.addAll(hits.where((i) => !masked.contains(i)));
     }
     final touched = {for (final wave in action.resolutions) ...wave.vineHits};
-    if (scrolls.isNotEmpty) {
-      final struck = fixedScrolls ? touched : _struckScrolls;
-      reclosedScroll = halfOpenScrolls
-          .where((i) => !struck.contains(i))
-          .firstOrNull;
-      scrolls.removeWhere(
-        (i) => struck.contains(i) && halfOpenScrolls.contains(i),
-      );
-      _revealedScrolls.retainAll(scrolls);
-      inscriptions = {for (final i in scrolls) i: ?inscriptions[i]};
-      halfOpenScrolls
-        ..clear()
-        ..addAll(scrolls.where(struck.contains));
-      _struckScrolls.clear();
-    }
-    if (shutters.isNotEmpty) {
-      shutters.removeWhere(
-        (i) => touched.contains(i) && openShutters.contains(i),
-      );
-      openShutters
-        ..retainAll(shutters)
-        ..addAll(shutters.where(touched.contains));
-    }
+    _finishLayers(touched);
     for (final goal in level.goals.keys) {
       if (!goal.boardMark) continue;
-      progress[goal] = switch (goal) {
-        ElementTile.canal => filledCanalCells.length,
-        ElementTile.scroll => level.scrolls.length - scrolls.length,
-        ElementTile.shutter => level.shutters.length - shutters.length,
-        ElementTile.flower => level.flowers.length - flowers.length,
-        _ => gilded.length,
+      progress[goal] = switch (goal.type.scoring) {
+        Scoring.route => filledCanalCells.length,
+        Scoring.release => level.layers[goal]!.length - _stock(goal),
+        Scoring.area => gilded.length,
+        _ => throw StateError('Missing progress rule for ${goal.name}'),
       };
     }
   }

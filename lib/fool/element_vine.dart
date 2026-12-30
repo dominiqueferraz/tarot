@@ -7,8 +7,8 @@ extension OrchardVine on ElementDeal {
         (!legacyObstacleHits || !tile.coverElement || tile.traceableElement);
   }
 
-  void _extendVine() {
-    final choices = vines
+  void _extendBranch(Set<int> cells) {
+    final choices = cells
         .expand(size.neighbours)
         .where(_canGrowVine)
         .toSet()
@@ -24,8 +24,8 @@ extension OrchardVine on ElementDeal {
 
     choices.shuffle(random);
     if (!legacyObstacleHits) {
-      vines.add(_coverOrder(choices).first);
-      if (!_hasMove) _takeOver(vines);
+      cells.add(_coverOrder(choices).first);
+      if (!_hasMove) _takeOver(cells);
       return;
     }
     while (choices.isNotEmpty) {
@@ -34,9 +34,9 @@ extension OrchardVine on ElementDeal {
           ? 1
           : 0;
       final cell = choices.removeAt(index);
-      vines.add(cell);
+      cells.add(cell);
       if (options(traceDepth: 2).isNotEmpty) return;
-      vines.remove(cell);
+      cells.remove(cell);
     }
   }
 }

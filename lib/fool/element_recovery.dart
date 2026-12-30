@@ -242,7 +242,7 @@ extension _ElementRecovery on ElementDeal {
 
     for (final goal in dry) {
       if (_breakable(goal)) {
-        final targets = goal == ElementTile.stone
+        final targets = goal.hasStuds
             ? _wallStrength.keys.toSet()
             : level.ironCells.where((i) => board[i].isIron).toSet();
         if (_dropBreaker(slots, targets)) return;
@@ -302,8 +302,7 @@ extension _ElementRecovery on ElementDeal {
   }
 
   bool _breakable(ElementTile goal) =>
-      _ranksInRefill.isNotEmpty &&
-      (goal == ElementTile.stone || goal == ElementTile.iron);
+      _ranksInRefill.isNotEmpty && (goal.hasStuds || goal == ElementTile.iron);
 
   bool _connectedToGold(Iterable<int> cells) =>
       !level.gilding || !connectedGilding || cells.any(gilded.contains);
@@ -458,8 +457,8 @@ extension _ElementRecovery on ElementDeal {
     if (tile == ElementTile.burning || tile.blankCard) return 0;
     final key = tile.goalKey;
     if (_owed(key) <= 0) return 0;
-    if (tile == ElementTile.stone) return 1 / math.max(1, wallStrengthAt(cell));
-    return tile.grain || tile.isIron || tile.isPhosphorus ? 1 / tile.hits : 1;
+    if (tile.hasStuds) return 1 / math.max(1, wallStrengthAt(cell));
+    return 1 / tile.hits;
   }
 
   bool get _oneInTwenty => (_seed >>> 8) % 20 == 0;
@@ -517,7 +516,7 @@ extension _ElementRecovery on ElementDeal {
             continue;
           }
           if (facing.containsKey(end) &&
-              board[end] != ElementTile.mirror &&
+              !board[end].reflects &&
               !_obstacleEnd(near, end)) {
             continue;
           }
@@ -531,7 +530,7 @@ extension _ElementRecovery on ElementDeal {
             }
             if (!covered(end) &&
                 !facing.containsKey(end) &&
-                board[end] != ElementTile.stone) {
+                !board[end].hasStuds) {
               if (board[end] != board[near]) continue;
             }
             if (board[slot] == board[near] ||

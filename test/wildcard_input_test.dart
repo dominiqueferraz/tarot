@@ -45,11 +45,11 @@ void main({Future<void> Function(WidgetTester)? capture}) {
         Offset(deal.size.columnOf(i) + .5, deal.size.rowOf(i) + .5) * pitch;
     await tester.tapAt(center(at('A3')));
     await tester.pumpAndSettle();
-    expect(deal.board[at('E4')], ElementTile.mercury);
-    expect(deal.board[at('E5')], ElementTile.wild);
+    expect(deal.board[at('F4')], ElementTile.mercury);
+    expect(deal.board[at('F3')], ElementTile.wild);
     final before = deal.progress[ElementTile.mercury] ?? 0;
-    final gesture = await tester.startGesture(center(at('E4')));
-    await gesture.moveTo(center(at('E5')));
+    final gesture = await tester.startGesture(center(at('F4')));
+    await gesture.moveTo(center(at('F3')));
     await tester.pumpAndSettle();
     await capture?.call(tester);
     await gesture.up();

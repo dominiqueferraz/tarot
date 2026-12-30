@@ -126,7 +126,7 @@ void main() {
           );
           final strokes = id == '169'
               ? ['F4 F5 E5', 'E3 D3 D4']
-              : ['A5 B5', 'D1 D2 D3'];
+              : ['A4 A5', 'D1 D2 D3'];
           for (final (index, stroke) in strokes.indexed) {
             await dragStroke(tester, stroke, size: deal.size);
             expect(deal.moves, index + 1, reason: '$id $stroke');

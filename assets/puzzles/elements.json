@@ -104,9 +104,7 @@
         "S": 20
       },
       "seed": 41448,
-      "suggestions": [
-        "C3 D3"
-      ],
+      "suggestions": ["C3 D3"],
       "maxRank": 0,
       "saltEvery": 0,
       "foolArrival": 0,
@@ -430,11 +428,11 @@
         "F4"
       ],
       "board": [
-        "C_CCCCa",
-        "CC_WCCO",
-        "CCCWCCC",
-        "CaWaCaW",
-        ".CCCC.C"
+        "S_CSCCa",
+        "CS_WSSS",
+        "CSSWSCS",
+        "SaWaSaS",
+        ".SCSC.C"
       ],
       "goals": {
         "a": 5,
@@ -574,9 +572,7 @@
       "id": "019",
       "scene": "lampAndLine",
       "textKey": "lampAndLine",
-      "suggestions": [
-        "A2"
-      ],
+      "suggestions": ["A2"],
       "board": [
         "S_WaCOOW",
         "FOaaaaaC",
@@ -647,10 +643,7 @@
         "C7",
         "F5"
       ],
-      "suggestions": [
-        "F7 G7",
-        "D2 G2 G3 D3 D2"
-      ],
+      "suggestions": ["F7 G7", "D2 G2 G3 D3 D2"],
       "randomIntervals": {
         "salt": 6
       }
@@ -684,9 +677,7 @@
       "difficulty": "normal",
       "openingValues": {},
       "saltStock": 5,
-      "suggestions": [
-        "E2 D2 D3"
-      ]
+      "suggestions": ["E2 D2 D3"]
     },
     {
       "id": "022",
@@ -733,21 +724,21 @@
         "SSCCWCC",
         "SSSC_CC",
         ">SW..C<",
-        "CCCaCCC",
-        "WCCCWSC",
-        "C_CWCCC",
-        ".WCCCC."
+        "CCCaOCC",
+        "WCWCWSW",
+        "C_OWOSC",
+        ".COCCC."
       ],
       "openingValues": {},
       "goals": {
-        "a": 6,
+        "a": 8,
         "gilding": 43
       },
       "seed": 609677,
       "maxRank": 3,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 25,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": false,
       "saltEvery": 6,
@@ -823,7 +814,9 @@
       "moves": 36,
       "difficulty": "normal",
       "saltStock": 5,
-      "randomIntervals": {"salt": 5},
+      "randomIntervals": {
+        "salt": 5
+      },
       "scrolls": [
         "D1",
         "C1",
@@ -904,7 +897,10 @@
         "D3",
         "F7"
       ],
-      "randomIntervals": {"salt": 2, "sulfur": 3}
+      "randomIntervals": {
+        "salt": 2,
+        "sulfur": 3
+      }
     },
     {
       "id": "028",
@@ -946,18 +942,18 @@
       "scene": "winter029",
       "textKey": "twoClocks",
       "board": [
-        "COSWC.",
-        "WW_W#1W",
-        "CaaOOS",
-        "OS#1uuS",
-        "OCaa_S",
-        "CuuS#1S",
+        "CWSWC.",
+        "OC_C#1W",
+        "CaaOOC",
+        "WS#1uuW",
+        "OWaa_O",
+        "SuuO#1S",
         ">OCSOO"
       ],
       "openingValues": {},
       "goals": {
         "a": 6,
-        "u": 6,
+        "u": 10,
         "#": 3
       },
       "seed": 539740,
@@ -968,11 +964,13 @@
       "sulfurEvery": 5,
       "foolArrival": 11,
       "lesson": [],
-      "moves": 33,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurStock": 2,
       "saltStock": 3,
-      "randomIntervals": {"sulfur": 14}
+      "randomIntervals": {
+        "sulfur": 14
+      }
     },
     {
       "id": "030",
@@ -1004,25 +1002,28 @@
       "moves": 34,
       "difficulty": "normal",
       "sulfurStock": 4,
-      "randomIntervals": {"sulfur": 7, "salt": 10}
+      "randomIntervals": {
+        "sulfur": 7,
+        "salt": 10
+      }
     },
     {
       "id": "031",
       "scene": "winter031",
       "textKey": "stoneMortar",
       "board": [
-        "..WCSCCO",
-        "WO_SC_WC",
-        "FCCuWWCS",
-        "WCCu..WW",
-        "OWWSCCWO",
-        "CCSaaSS<",
-        "WWCCWSW."
+        "..WSSCSO",
+        "SO_SO_OC",
+        "FCCuOWCC",
+        "WOCu..WW",
+        "OCCOWSWC",
+        "SCSaaOS<",
+        "WWCCWWW."
       ],
       "openingValues": {},
       "goals": {
         "a": 3,
-        "u": 3,
+        "u": 5,
         "gilding": 50,
         "S": 13
       },
@@ -1030,7 +1031,7 @@
       "maxRank": 3,
       "sulfurLines": true,
       "lesson": [],
-      "moves": 25,
+      "moves": 24,
       "difficulty": "normal",
       "saltEvery": 5,
       "foolArrival": 0,
@@ -1140,7 +1141,9 @@
       ],
       "moves": 36,
       "difficulty": "normal",
-      "openingValues": {"D4": 3},
+      "openingValues": {
+        "D4": 3
+      },
       "saltStock": 8,
       "sulfurEvery": 6,
       "scrolls": [
@@ -1148,7 +1151,10 @@
         "D3",
         "G3"
       ],
-      "randomIntervals": {"salt": 5, "sulfur": 4}
+      "randomIntervals": {
+        "salt": 5,
+        "sulfur": 4
+      }
     },
     {
       "id": "035",
@@ -1195,7 +1201,9 @@
         "WSOOCaa",
         ".SOWWCC"
       ],
-      "openingValues": {"E3": 4},
+      "openingValues": {
+        "E3": 4
+      },
       "goals": {
         "a": 10,
         "u": 12,
@@ -1211,10 +1219,13 @@
       "lesson": [
         "E3"
       ],
-      "moves": 24,
+      "moves": 36,
       "difficulty": "normal",
       "saltStock": 8,
-      "randomIntervals": {"salt": 10, "sulfur": 8}
+      "randomIntervals": {
+        "salt": 10,
+        "sulfur": 8
+      }
     },
     {
       "id": "037",
@@ -1254,18 +1265,18 @@
       "scene": "winter038",
       "textKey": "dryChannel",
       "board": [
-        "..OSSSWO",
-        "SWSSOWWS",
-        "SWWFWSSW",
-        "Sau<SSSW",
-        "WWaW.OWO",
-        "WWCCCC#1S",
+        "..OSSSWS",
+        "SSSSOWWS",
+        "SWWFWSSS",
+        "SSS<auSW",
+        "WWWa.OSS",
+        "SWSSCS#1S",
         "SO#1W#1SSW",
-        "CWWWOC.."
+        "CWWSOS.."
       ],
       "openingValues": {},
       "goals": {
-        "a": 8,
+        "a": 3,
         "scroll": 3,
         "#": 3,
         "u": 3
@@ -1273,16 +1284,16 @@
       "seed": 629659,
       "maxRank": 0,
       "lesson": [],
-      "moves": 24,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
       "scrolls": [
-        "C6",
-        "C5",
-        "B4"
+        "E4",
+        "D5",
+        "F4"
       ],
       "sulfurEvery": 5
     },
@@ -1321,7 +1332,9 @@
       "sulfurLines": true,
       "sulfurStock": 2,
       "saltStock": 5,
-      "randomIntervals": {"sulfur": 8}
+      "randomIntervals": {
+        "sulfur": 8
+      }
     },
     {
       "id": "040",
@@ -1334,11 +1347,11 @@
       "textKey": "crossGrain",
       "board": [
         "OSSSWS.",
-        "WaauW_W",
-        "SWWWSWS",
-        "SWSHWSW",
-        "WSWSSS_",
-        "SSSWWCW",
+        "SSSua_S",
+        "SSSaSSS",
+        "SSSHWSS",
+        "WSSSSS_",
+        "SSSSWCS",
         ".WSSSWS"
       ],
       "openingValues": {},
@@ -1358,24 +1371,29 @@
       "sulfurEvery": 6,
       "scrolls": [
         "D2",
-        "A4",
-        "D5"
+        "D3",
+        "E2"
       ],
-      "randomIntervals": {"sulfur": 5, "salt": 4}
+      "randomIntervals": {
+        "sulfur": 5,
+        "salt": 4
+      }
     },
     {
       "id": "041",
       "scene": "winter041",
       "textKey": "looseType",
       "board": [
-        ".OWaWS",
-        "COCWua",
-        "OCSSOO",
+        ".OWCWS",
+        "COCWOW",
+        "OaSSuO",
         "OW_COO",
-        "WCOWOW",
+        "WCOaOW",
         "W_OOO."
       ],
-      "openingValues": {"E1": 4},
+      "openingValues": {
+        "E1": 4
+      },
       "goals": {
         "a": 3,
         "scroll": 3,
@@ -1391,7 +1409,9 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
-      "randomIntervals": {"salt": 5},
+      "randomIntervals": {
+        "salt": 5
+      },
       "scrolls": [
         "B3",
         "E3",
@@ -1406,13 +1426,13 @@
       "scene": "winter042",
       "textKey": "backRoom",
       "board": [
-        "C_OOS.",
-        "SWCSO.",
-        "#1CuaYS",
-        "WCuaSS",
-        "CFC#1SC",
-        ">C_C#1S",
-        ".OC#1WC"
+        "W_WWW.",
+        "WWW#1W.",
+        "WW#1uYW",
+        "WuaaWW",
+        "WFW#1#1W",
+        ">W_WWW",
+        ".WWWWW"
       ],
       "openingValues": {},
       "goals": {
@@ -1431,11 +1451,14 @@
       "foolArrival": 0,
       "sulfurEvery": 8,
       "sulfurStock": 4,
-      "randomIntervals": {"sulfur": 7, "salt": 4},
+      "randomIntervals": {
+        "sulfur": 2,
+        "salt": 2
+      },
       "scrolls": [
-        "C2",
-        "D2",
-        "B2"
+        "C4",
+        "D4",
+        "D3"
       ]
     },
     {
@@ -1487,13 +1510,13 @@
       "scene": "winter044",
       "textKey": "visitor",
       "board": [
-        ".SOOCW",
-        "WSa#1WO",
-        "CuuO#1S",
-        "WSS_OW",
-        "OSSuuS",
-        "S#1WSOC",
-        "CWCWC."
+        ".SWWCW",
+        "WSa#1SW",
+        "WuuW#1W",
+        "WSW_SW",
+        "WWSuuW",
+        "S#1SSSC",
+        "WSWWS."
       ],
       "openingValues": {},
       "goals": {
@@ -1513,11 +1536,13 @@
       "sulfurLines": true,
       "sulfurStock": 2,
       "scrolls": [
-        "B5",
-        "C6",
-        "E2"
+        "C2",
+        "D5",
+        "E5"
       ],
-      "randomIntervals": {"sulfur": 3}
+      "randomIntervals": {
+        "sulfur": 5
+      }
     },
     {
       "id": "045",
@@ -1555,24 +1580,27 @@
         "E4",
         "D5"
       ],
-      "randomIntervals": {"salt": 1, "sulfur": 3}
+      "randomIntervals": {
+        "salt": 1,
+        "sulfur": 3
+      }
     },
     {
       "id": "046",
       "scene": "winter046",
       "textKey": "printerLamp",
       "scrolls": [
-        "A6",
-        "A4",
-        "A5"
+        "D3",
+        "D4",
+        "C3"
       ],
       "board": [
         ".CCCCCC",
-        ".#1CCOuC",
-        "CCCuCCH",
-        "CFMCCC_",
-        "CCCC#1CC",
-        "C_C#1CC<",
+        ".CC#1#1CC",
+        "C#1CuCCH",
+        "CFMuCC_",
+        "CCCCCCC",
+        "C_CCCC<",
         "CCCCCC."
       ],
       "openingValues": {},
@@ -1591,7 +1619,9 @@
       "foolArrival": 0,
       "sulfurEvery": 5,
       "sulfurStock": 4,
-      "randomIntervals": {"sulfur": 3},
+      "randomIntervals": {
+        "sulfur": 3
+      },
       "gilding": true,
       "saltEvery": 0
     },
@@ -1605,13 +1635,13 @@
       "scene": "winter047",
       "textKey": "oneWayIn",
       "board": [
-        "OSWOC.",
-        "SSSWOS",
-        "S_uWOS",
-        "WaaOCW",
-        "WuuS_W",
-        "OWWOCS",
-        ".OOWOW"
+        "OOOOC.",
+        "OOOOOS",
+        "S_OuOO",
+        "OOOaOO",
+        "Ouua_O",
+        "OOOOOO",
+        ".OOOOW"
       ],
       "openingValues": {},
       "goals": {
@@ -1630,11 +1660,14 @@
       "sulfurLines": true,
       "sulfurStock": 2,
       "scrolls": [
-        "B4",
-        "C4",
-        "D2"
+        "D4",
+        "D5",
+        "D3"
       ],
-      "randomIntervals": {"salt": 5, "sulfur": 3}
+      "randomIntervals": {
+        "salt": 5,
+        "sulfur": 3
+      }
     },
     {
       "id": "048",
@@ -1667,7 +1700,7 @@
       "saltEvery": 8,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 24,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "gilding": true,
@@ -1679,13 +1712,13 @@
       "scene": "winter049",
       "textKey": "printersError",
       "board": [
-        ".WWOOWW",
-        "WOOO_CO",
-        "OWWWCCW",
-        "WSSMOWu",
-        "OOOSOua",
-        "OOW_OOC",
-        "COCSSO."
+        ".SSOSSS",
+        "WSSS_SS",
+        "SWSuSSS",
+        "WSSMuaW",
+        "SSOSSSS",
+        "OSS_OOC",
+        "SSSSSO."
       ],
       "openingValues": {},
       "goals": {
@@ -1699,17 +1732,20 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 15,
+      "moves": 10,
       "difficulty": "superHard",
       "sulfurLines": true,
       "magicianArrival": 8,
       "saltStock": 7,
-      "randomIntervals": {"salt": 6, "sulfur": 3},
+      "randomIntervals": {
+        "salt": 6,
+        "sulfur": 3
+      },
       "gilding": true,
       "scrolls": [
-        "B6",
-        "F3",
-        "C2"
+        "D3",
+        "E4",
+        "F4"
       ],
       "sulfurEvery": 5
     },
@@ -1745,11 +1781,14 @@
       "sulfurEvery": 5,
       "sulfurStock": 4,
       "scrolls": [
-        "F3",
-        "F2",
-        "E3"
+        "A5",
+        "F7",
+        "B5"
       ],
-      "randomIntervals": {"sulfur": 5, "salt": 6},
+      "randomIntervals": {
+        "sulfur": 5,
+        "salt": 6
+      },
       "gilding": true
     },
     {
@@ -1788,7 +1827,9 @@
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 3,
-      "randomIntervals": {"sulfur": 7},
+      "randomIntervals": {
+        "sulfur": 7
+      },
       "saltEvery": 0
     },
     {
@@ -1820,7 +1861,7 @@
         "A1 A2",
         "B6 C6"
       ],
-      "moves": 36,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 3,
@@ -1836,13 +1877,13 @@
       "scene": "archive053",
       "textKey": "archive053",
       "board": [
-        "SCWOSSSW",
-        "C_CCSSCC",
-        "WSCWCWSC",
-        "NW_amCCW",
-        "SSCmm<CS",
-        "COuuaWS.",
-        ".SCWWWCS",
+        "SSSOSSSW",
+        "S_SCSSCS",
+        "SSCSaWSC",
+        "NW_CmCCS",
+        "SSCmm<SS",
+        "SSuuaWS.",
+        ".SSWWSCS",
         ".SOSSSC."
       ],
       "openingValues": {},
@@ -1851,7 +1892,7 @@
         "gilding": 59,
         "a": 3,
         "u": 3,
-        "scroll": 4
+        "scroll": 3
       },
       "seed": 212842,
       "maxRank": 5,
@@ -1863,10 +1904,9 @@
       "foolArrival": 0,
       "gilding": true,
       "scrolls": [
-        "F7",
-        "B5",
-        "D2",
-        "G7"
+        "D6",
+        "E3",
+        "E6"
       ],
       "sulfurEvery": 5
     },
@@ -1876,18 +1916,18 @@
       "scene": "archive054",
       "textKey": "archive054",
       "board": [
-        ".CC_CCO.",
-        ".umuCCCO",
+        ".CS_CCW.",
+        ".umuCSCO",
         "C#1mmOC#1C",
-        "OaOmC_O.",
-        "COOaC#1OO",
-        "CCCOOOaO",
-        "OCCMOOOO",
-        "CKCOOOCO"
+        "OaOmW_C.",
+        "COOaO#1CS",
+        "WOOCOOaO",
+        "OCOMOOOS",
+        "CKCOOWCO"
       ],
       "openingValues": {},
       "goals": {
-        "u": 3,
+        "u": 9,
         "#": 3,
         "a": 4,
         "m": 4,
@@ -1896,14 +1936,17 @@
       "seed": 213839,
       "maxRank": 5,
       "lesson": [],
-      "moves": 24,
+      "moves": 21,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 8,
       "foolArrival": 0,
       "sulfurEvery": 10,
       "sulfurStock": 4,
-      "randomIntervals": {"sulfur": 6, "salt": 4},
+      "randomIntervals": {
+        "sulfur": 6,
+        "salt": 4
+      },
       "saltStock": 5,
       "gilding": true
     },
@@ -1912,14 +1955,14 @@
       "scene": "archive055",
       "textKey": "archive055",
       "board": [
-        "SOSSOC.S",
-        ">SC#1SaSC",
-        "MC_SSS#1C",
-        "C#1OamCCS",
-        "OCSmS.SO",
-        ".C.C._CO",
-        "COOOCSuC",
-        "OOC.OOmO"
+        "WCCWCW.C",
+        ">WC#1CaCC",
+        "MW_CCS#1C",
+        "W#1WamCCS",
+        "OCWmC.CC",
+        ".W.C._CW",
+        "CuCWCWuW",
+        "OOC.WOmO"
       ],
       "openingValues": {},
       "goals": {
@@ -1939,13 +1982,15 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
-      "randomIntervals": {"salt": 4},
+      "randomIntervals": {
+        "salt": 4
+      },
       "gilding": true,
       "scrolls": [
-        "H4",
+        "F2",
+        "D4",
         "B7",
-        "B2",
-        "D7"
+        "G7"
       ],
       "sulfurEvery": 5
     },
@@ -1954,12 +1999,12 @@
       "scene": "archive056",
       "textKey": "archive056",
       "board": [
-        "CCCSO.",
-        "CO#1C_C",
-        "CuW#1C.",
-        "CaaC#1C",
-        "CCCSCO",
-        "CCCCuC"
+        "SSSSS.",
+        "SSaS_S",
+        "S#1auS.",
+        "SS#1SSu",
+        "SSS#1SS",
+        "SSSSSS"
       ],
       "openingValues": {},
       "goals": {
@@ -1980,11 +2025,14 @@
       "sulfurLines": true,
       "sulfurStock": 2,
       "gilding": true,
-      "randomIntervals": {"sulfur": 5, "salt": 5},
+      "randomIntervals": {
+        "sulfur": 5,
+        "salt": 3
+      },
       "scrolls": [
-        "B1",
-        "B2",
-        "C1"
+        "D3",
+        "C3",
+        "C2"
       ]
     },
     {
@@ -2005,13 +2053,13 @@
       "openingValues": {},
       "goals": {
         "shutter": 3,
-        "u": 3,
+        "u": 10,
         "scroll": 3
       },
       "seed": 216830,
       "maxRank": 5,
       "lesson": [],
-      "moves": 36,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -2022,12 +2070,14 @@
         "G1"
       ],
       "scrolls": [
-        "C5",
+        "C3",
         "C6",
-        "D5"
+        "C2"
       ],
       "sulfurEvery": 5,
-      "randomIntervals": {"sulfur": 7}
+      "randomIntervals": {
+        "sulfur": 7
+      }
     },
     {
       "id": "058",
@@ -2039,19 +2089,19 @@
       "scene": "archive058",
       "textKey": "archive058",
       "shutters": [
-        "E5",
-        "D5",
-        "F7"
+        "F4",
+        "E4",
+        "D5"
       ],
       "board": [
-        ".WSSWSO",
-        "O_SOOaO",
-        "SSS_CSS",
-        "SSOSSOS",
-        "S#1SaO#1O",
-        "OO#1WSS.",
-        ".OSOOSS",
-        "SOO.OOO"
+        ".OOOWOO",
+        "O_O#1OOO",
+        "OO#1_#1OO",
+        "OOaSaOO",
+        "OOOSOOO",
+        "OOOWOO.",
+        ".OSOOOS",
+        "OOO.OOO"
       ],
       "openingValues": {},
       "goals": {
@@ -2070,30 +2120,32 @@
       "foolArrival": 0,
       "saltStock": 4,
       "scrolls": [
-        "E6",
-        "E4",
-        "E7"
+        "D4",
+        "C4",
+        "C5"
       ],
-      "randomIntervals": {"salt": 7}
+      "randomIntervals": {
+        "salt": 7
+      }
     },
     {
       "id": "059",
       "scene": "archive059",
       "textKey": "archive059",
       "board": [
-        ".CaSSO.W",
-        ".aaCSSCC",
-        "WmmWC.W.",
-        "SOmOS.CC",
-        "CWSWCS#1C",
-        "OC#1S#1CWW",
-        "CSO.OSSC",
-        "WSCS#1SOW"
+        ".CCCCC.C",
+        ".WCCSSCC",
+        "CmmCC.C.",
+        "SCmCa.CC",
+        "CCCaaC#1C",
+        "CC#1C#1CWC",
+        "CSC.OSSC",
+        "WCCS#1CCW"
       ],
       "openingValues": {},
       "goals": {
         "#": 4,
-        "a": 6,
+        "a": 4,
         "m": 3,
         "gilding": 57,
         "scroll": 3
@@ -2107,12 +2159,14 @@
       "saltEvery": 6,
       "foolArrival": 0,
       "saltStock": 5,
-      "randomIntervals": {"salt": 6},
+      "randomIntervals": {
+        "salt": 6
+      },
       "gilding": true,
       "scrolls": [
+        "E4",
         "D5",
-        "F7",
-        "G7"
+        "E5"
       ]
     },
     {
@@ -2140,12 +2194,14 @@
       "seed": 221815,
       "maxRank": 0,
       "lesson": [],
-      "moves": 30,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
       "foolArrival": 0,
-      "randomIntervals": {"sulfur": 9},
+      "randomIntervals": {
+        "sulfur": 9
+      },
       "sulfurEvery": 6,
       "sulfurStock": 5,
       "gilding": true
@@ -2155,14 +2211,14 @@
       "scene": "archive061",
       "textKey": "archive061",
       "board": [
-        "..SCCOS_",
-        "OOma#1SOS",
-        "CCmaCCOC",
-        "C#1W..SCu",
-        "SCCCSSHO",
-        "SOSC_mSM",
-        "O#1CFOuSO",
-        "WCSSCC.."
+        "..SCSOS_",
+        "OSmS#1SOS",
+        "CSmSCSOC",
+        "C#1S..SSC",
+        "SSCuaaHS",
+        "SSSS_mSM",
+        "S#1SFOuSO",
+        "WCSSSC.."
       ],
       "openingValues": {},
       "goals": {
@@ -2176,7 +2232,7 @@
       "seed": 729569,
       "maxRank": 5,
       "lesson": [],
-      "moves": 24,
+      "moves": 22,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -2184,11 +2240,14 @@
       "sulfurEvery": 6,
       "gilding": true,
       "scrolls": [
-        "D8",
-        "B8",
-        "C8"
+        "E5",
+        "F5",
+        "D5"
       ],
-      "randomIntervals": {"salt": 5, "sulfur": 4}
+      "randomIntervals": {
+        "salt": 5,
+        "sulfur": 4
+      }
     },
     {
       "id": "062",
@@ -2228,20 +2287,22 @@
       "optionalGuide": true,
       "sulfurStock": 2,
       "saltStock": 3,
-      "randomIntervals": {"salt": 4}
+      "randomIntervals": {
+        "salt": 4
+      }
     },
     {
       "id": "063",
       "scene": "archive063",
       "textKey": "archive063",
       "board": [
-        ".WWWW.",
-        "WW#1SWW",
-        "W!SSWW",
-        "MCu#1W.",
-        "OaauWW",
-        "W#1SWCO",
-        ".._W_."
+        ".CCCW.",
+        "CC#1CCC",
+        "C!uSCC",
+        "Mua#1C.",
+        "CCaCWC",
+        "W#1CCCO",
+        ".._C_."
       ],
       "openingValues": {},
       "goals": {
@@ -2260,12 +2321,15 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
-      "randomIntervals": {"salt": 5, "sulfur": 7},
+      "randomIntervals": {
+        "salt": 5,
+        "sulfur": 7
+      },
       "gilding": true,
       "scrolls": [
-        "C3",
-        "D3",
-        "C4"
+        "B4",
+        "C4",
+        "C3"
       ],
       "sulfurEvery": 5
     },
@@ -2304,8 +2368,8 @@
       "foolArrival": 0,
       "saltEvery": 0,
       "scrolls": [
-        "E2",
-        "B3",
+        "C4",
+        "C5",
         "C7"
       ],
       "sulfurEvery": 5
@@ -2316,11 +2380,11 @@
       "textKey": "archive065",
       "board": [
         ".OOOO.",
+        "OOaOOO",
         "OOO#1OO",
-        "SCOOOO",
-        "aaO_OO",
-        "OO#1OOO",
+        "OOa_#1O",
         "OOO#1OO",
+        "OOOOOO",
         "OOOOO."
       ],
       "openingValues": {},
@@ -2339,17 +2403,19 @@
       "sulfurLines": true,
       "saltEvery": 5,
       "foolArrival": 0,
-      "randomIntervals": {"salt": 7},
+      "randomIntervals": {
+        "salt": 7
+      },
       "gilding": true,
       "scrolls": [
-        "C3",
-        "C2",
-        "C4"
+        "C4",
+        "B3",
+        "C3"
       ],
       "shutters": [
-        "E7",
-        "D7",
-        "E6"
+        "C2",
+        "B4",
+        "B5"
       ]
     },
     {
@@ -2385,7 +2451,10 @@
       "foolArrival": 0,
       "gilding": true,
       "sulfurEvery": 5,
-      "randomIntervals": {"salt": 4, "sulfur": 6}
+      "randomIntervals": {
+        "salt": 4,
+        "sulfur": 6
+      }
     },
     {
       "id": "067",
@@ -2406,9 +2475,11 @@
         "WCSCSS.",
         "CCCWSC."
       ],
-      "openingValues": {"D7": 3},
+      "openingValues": {
+        "D7": 3
+      },
       "goals": {
-        "a": 6,
+        "a": 10,
         "u": 8,
         "shutter": 3
       },
@@ -2421,31 +2492,34 @@
         "A4 A3 B3 C3 C4 B4 B5",
         "B5"
       ],
-      "moves": 36,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 3,
       "saltStock": 6,
-      "randomIntervals": {"salt": 6, "sulfur": 4}
+      "randomIntervals": {
+        "salt": 6,
+        "sulfur": 4
+      }
     },
     {
       "id": "068",
       "scene": "archive068",
       "textKey": "archive068",
       "scrolls": [
-        "B4",
-        "C2",
+        "F5",
+        "D5",
         "D6"
       ],
       "board": [
-        "WWWCC.OC",
-        "C#1WC#1SCC",
-        "CCCMWW.S",
-        "CSO_OO.C",
-        "WmmW#1WWC",
-        "uumCC.CO",
-        "W.W_CC.C",
-        "W.W.OO.C"
+        "WCCCC.CC",
+        "CCCCCCCC",
+        "CCCMCW.S",
+        "CS#1_#1C.C",
+        "CmmuCuCC",
+        "C#1mCC.CC",
+        "C.W_CC.C",
+        "C.C.OO.C"
       ],
       "openingValues": {},
       "goals": {
@@ -2458,7 +2532,7 @@
       "seed": 226904,
       "maxRank": 6,
       "lesson": [],
-      "moves": 36,
+      "moves": 32,
       "difficulty": "normal",
       "sulfurLines": true,
       "foolArrival": 0,
@@ -2477,11 +2551,11 @@
       "textKey": "archive069",
       "board": [
         "WWWWWS.",
-        "auuO_WW",
-        "OaOWWOW",
-        "_WWWWWW",
-        "WOHWWOO",
-        "...WOWS"
+        "aWWO_WW",
+        "WWuuWWW",
+        "_WWaWWW",
+        "WOHWWWO",
+        "...WWWS"
       ],
       "openingValues": {},
       "goals": {
@@ -2497,12 +2571,15 @@
       "sulfurLines": true,
       "saltEvery": 5,
       "foolArrival": 0,
-      "randomIntervals": {"salt": 5, "sulfur": 5},
+      "randomIntervals": {
+        "salt": 5,
+        "sulfur": 5
+      },
       "saltStock": 5,
       "scrolls": [
-        "F5",
         "D3",
-        "F3"
+        "C3",
+        "D4"
       ],
       "sulfurEvery": 5
     },
@@ -2540,9 +2617,9 @@
       "optionalGuide": true,
       "saltStock": 3,
       "scrolls": [
-        "F2",
+        "E3",
         "C7",
-        "H4"
+        "A4"
       ]
     },
     {
@@ -2550,14 +2627,14 @@
       "scene": "archive071",
       "textKey": "archive071",
       "board": [
-        "WWOWWCW.",
-        "OCWOuO_C",
-        "WO#1CmO.C",
-        "_#1WPOWWO",
-        "WWOWOCHW",
-        "CCW>umC.",
-        "CumC#1CCO",
-        "SSSOOCWW"
+        "CCCCCCC.",
+        "CCC#1CC_C",
+        "CC#1CCC.C",
+        "_#1CPmCCC",
+        "CmuuuCHC",
+        "CCC>CCC.",
+        "CCCmCCCC",
+        "CCCCCCCC"
       ],
       "openingValues": {},
       "goals": {
@@ -2578,17 +2655,19 @@
       "foolArrival": 0,
       "sulfurEvery": 7,
       "sulfurStock": 5,
-      "randomIntervals": {"sulfur": 4},
+      "randomIntervals": {
+        "sulfur": 3
+      },
       "gilding": true,
       "scrolls": [
-        "C2",
-        "B2",
-        "D2"
+        "D5",
+        "C5",
+        "E5"
       ],
       "shutters": [
-        "H3",
-        "H4",
-        "H5"
+        "D7",
+        "E4",
+        "B5"
       ]
     },
     {
@@ -2610,14 +2689,14 @@
       "goals": {
         "canal": 5,
         "m": 4,
-        "a": 3
+        "a": 6
       },
       "seed": 231785,
       "maxRank": 6,
       "lesson": [
         "D2 D3 D4"
       ],
-      "moves": 35,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -2632,14 +2711,14 @@
       "scene": "archive073",
       "textKey": "archive073",
       "board": [
-        "OO.OOWOO",
-        "OaaWSSOO",
-        "uamWOWOW",
-        "WCCCOmmO",
-        "WWOO#1umO",
-        "WW#1WW<O.",
-        "OOO#1W.WO",
-        "WOOWWWOO"
+        "OO.OOOOO",
+        "OOOWOOOO",
+        "uaOWOOOW",
+        "OOOam#1OO",
+        "O#1auO#1mO",
+        "OOOmm<O.",
+        "OOOOO.OO",
+        "OOOWWOOO"
       ],
       "openingValues": {},
       "goals": {
@@ -2649,7 +2728,7 @@
         "#": 3,
         "u": 3,
         "scroll": 3,
-        "shutter": 4
+        "shutter": 3
       },
       "seed": 232782,
       "maxRank": 0,
@@ -2664,17 +2743,19 @@
       ],
       "saltStock": 5,
       "scrolls": [
-        "G1",
-        "H1",
-        "F1"
+        "D5",
+        "C5",
+        "D4"
       ],
       "sulfurEvery": 5,
-      "randomIntervals": {"salt": 4, "sulfur": 5},
+      "randomIntervals": {
+        "salt": 4,
+        "sulfur": 5
+      },
       "shutters": [
-        "B5",
-        "E3",
-        "B7",
-        "B6"
+        "E6",
+        "D6",
+        "E4"
       ]
     },
     {
@@ -2682,14 +2763,14 @@
       "scene": "archive074",
       "textKey": "archive074",
       "board": [
-        "OOSOO..O",
-        ">OOO#1O_C",
-        "OO#1OCCOO",
-        "Oma#1O_OC",
-        "OmmCOOO<",
-        "OOOOOOOO",
-        "OOFuuO.W",
-        "OOPaOO.."
+        "OOOOO..O",
+        ">OOOOO_O",
+        "OOOu#1OOO",
+        "OOOu#1_OO",
+        "OmamaOO<",
+        "OOO#1mOOO",
+        "OOFOOO.O",
+        "OOPOOO.."
       ],
       "openingValues": {},
       "goals": {
@@ -2699,7 +2780,7 @@
         "u": 3,
         "gilding": 57,
         "scroll": 3,
-        "shutter": 4
+        "shutter": 3
       },
       "seed": 233779,
       "maxRank": 6,
@@ -2712,17 +2793,19 @@
       "saltStock": 4,
       "gilding": true,
       "scrolls": [
-        "F6",
-        "E6",
-        "G6"
+        "D4",
+        "D3",
+        "C5"
       ],
       "sulfurEvery": 5,
-      "randomIntervals": {"salt": 5, "sulfur": 7},
+      "randomIntervals": {
+        "salt": 4,
+        "sulfur": 2
+      },
       "shutters": [
-        "H3",
-        "A7",
-        "C2",
-        "E5"
+        "D5",
+        "E5",
+        "E6"
       ]
     },
     {
@@ -2731,14 +2814,14 @@
       "scene": "archive075",
       "textKey": "archive075",
       "board": [
-        "WOOOWOOO",
-        "OOuam#1OW",
-        "COWua#1OO",
-        "CC#1WmO..",
-        "WmSSOWWW",
-        "OWOWC.WW",
-        ".WWWWO.O",
-        "WWWOW.OO"
+        "OOOOOOOO",
+        "OOOOOOOO",
+        "Oua#1mOOO",
+        "OO#1O#1m..",
+        "OOOOmOau",
+        "OOOOO.OO",
+        ".OOOOO.O",
+        "OOOOO.OO"
       ],
       "openingValues": {},
       "goals": {
@@ -2759,12 +2842,15 @@
       "foolArrival": 0,
       "gilding": true,
       "shutters": [
-        "A3",
-        "A4",
-        "B3"
+        "E3",
+        "E5",
+        "F4"
       ],
       "sulfurEvery": 5,
-      "randomIntervals": {"salt": 6, "sulfur": 5}
+      "randomIntervals": {
+        "salt": 4,
+        "sulfur": 2
+      }
     },
     {
       "id": "076",
@@ -2777,8 +2863,8 @@
       "textKey": "orchard077",
       "board": [
         "WW.WW.W",
-        "WWWWWWu",
-        "WW.WW.W",
+        "WWWWWWW",
+        "WW.Wu.W",
         "WWWWW_W",
         "WW.Cu.W",
         "WWWWWWW"
@@ -2798,11 +2884,13 @@
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 3,
-      "randomIntervals": {"sulfur": 7},
+      "randomIntervals": {
+        "sulfur": 3
+      },
       "scrolls": [
-        "D4",
-        "E2",
-        "B2"
+        "E4",
+        "E5",
+        "E3"
       ]
     },
     {
@@ -2818,14 +2906,14 @@
       "board": [
         "OO..CC",
         "OS..uS",
-        "OWOOW_",
+        "OuOOW_",
         "OSOWOO",
         "OSiruW",
         ".OSOO."
       ],
       "openingValues": {},
       "goals": {
-        "u": 3,
+        "u": 4,
         "r": 3,
         "scroll": 3
       },
@@ -2841,7 +2929,10 @@
       "difficulty": "normal",
       "sulfurLines": true,
       "optionalGuide": true,
-      "randomIntervals": {"sulfur": 5, "copperOre": 7},
+      "randomIntervals": {
+        "sulfur": 5,
+        "copperOre": 7
+      },
       "saltEvery": 0
     },
     {
@@ -2849,21 +2940,21 @@
       "scene": "orchard078",
       "textKey": "orchard078",
       "board": [
-        ".SCCC.",
-        "Sau_CC",
-        "HrWS!C",
-        "CWWCrC",
-        "SCSMS_",
-        ".WOOS.",
-        "..SC.."
+        ".CCCC.",
+        "CCC_OC",
+        "HCuC!C",
+        "CCrarC",
+        "CCCMC_",
+        ".CCCC.",
+        "..CC.."
       ],
       "openingValues": {},
       "goals": {
         "r": 3,
         "canal": 6,
-        "gilding": 34,
         "a": 3,
-        "u": 3
+        "u": 3,
+        "scroll": 3
       },
       "seed": 450347,
       "maxRank": 6,
@@ -2877,22 +2968,28 @@
       "canals": [
         "D3 C3 C4 B4 B5 B6 C6 D6"
       ],
-      "gilding": true,
-      "randomIntervals": {"copperOre": 4},
-      "sulfurEvery": 5
+      "randomIntervals": {
+        "copperOre": 5
+      },
+      "sulfurEvery": 5,
+      "scrolls": [
+        "D4",
+        "C3",
+        "C4"
+      ]
     },
     {
       "id": "079",
       "scene": "orchard079",
       "textKey": "orchard079",
       "board": [
-        "..OOWW..",
-        ".OO#1arC.",
-        "WWOWC_SW",
-        "C#1O..W!W",
-        "CWraO_SC",
-        ">WOWWCO.",
-        "..OO#1C.."
+        "..OOOO..",
+        ".OOO#1OO.",
+        "OOO#1#1_OO",
+        "OOO..O!O",
+        "WOrra_OC",
+        ">OOWaOO.",
+        "..OOOO.."
       ],
       "openingValues": {},
       "goals": {
@@ -2900,7 +2997,7 @@
         "a": 3,
         "r": 3,
         "gilding": 42,
-        "scroll": 4
+        "scroll": 3
       },
       "seed": 453600,
       "maxRank": 6,
@@ -2910,15 +3007,17 @@
       "sulfurLines": true,
       "saltEvery": 5,
       "foolArrival": 0,
-      "randomIntervals": {"salt": 3, "copperOre": 7},
+      "randomIntervals": {
+        "salt": 3,
+        "copperOre": 7
+      },
       "saltStock": 5,
       "gilding": true,
       "copperEvery": 7,
       "scrolls": [
-        "C3",
-        "C6",
+        "E5",
         "E6",
-        "C2"
+        "D5"
       ]
     },
     {
@@ -2941,7 +3040,7 @@
         "m": 3,
         "r": 8,
         "a": 5,
-        "u": 3
+        "u": 9
       },
       "seed": 456853,
       "maxRank": 6,
@@ -2987,8 +3086,8 @@
       "copperEvery": 7,
       "scrolls": [
         "D6",
-        "B3",
-        "G2"
+        "D4",
+        "E4"
       ]
     },
     {
@@ -3007,9 +3106,9 @@
       ],
       "openingValues": {},
       "goals": {
-        "a": 6,
+        "a": 9,
         "#": 3,
-        "r": 3
+        "r": 8
       },
       "seed": 508901,
       "maxRank": 6,
@@ -3023,7 +3122,10 @@
       "difficulty": "normal",
       "sulfurLines": true,
       "optionalGuide": true,
-      "randomIntervals": {"salt": 6, "copperOre": 5}
+      "randomIntervals": {
+        "salt": 6,
+        "copperOre": 5
+      }
     },
     {
       "id": "083",
@@ -3031,14 +3133,14 @@
       "scene": "orchard083",
       "textKey": "orchard083",
       "board": [
-        "WWW.OWWW",
-        "WPW.WOCC",
-        "WWOOurOC",
-        ".WO=OO.W",
-        "W_...WO.",
-        "OOOO_OWW",
-        "OmurOWO.",
-        "WmmWOOWW"
+        "OOO.OOOO",
+        "OPO.OOCC",
+        "OOOOurOC",
+        ".OO=OO.O",
+        "O_...OO.",
+        "OOOO_OOO",
+        "OmurOOO.",
+        "OmmOOOOO"
       ],
       "openingValues": {},
       "goals": {
@@ -3046,8 +3148,8 @@
         "canal": 4,
         "r": 3,
         "m": 3,
-        "scroll": 3,
-        "shutter": 3
+        "shutter": 3,
+        "a": 3
       },
       "seed": 466612,
       "maxRank": 6,
@@ -3055,25 +3157,24 @@
       "moves": 15,
       "difficulty": "superHard",
       "sulfurLines": true,
-      "saltEvery": 0,
+      "saltEvery": 5,
       "foolArrival": 0,
       "sulfurEvery": 5,
       "sulfurStock": 4,
       "canals": [
         "E3 E2 F2 G2 H2 H3"
       ],
-      "scrolls": [
-        "F1",
-        "H1",
-        "E1"
-      ],
       "shutters": [
-        "A6",
-        "A5",
-        "A7"
+        "E3",
+        "F3",
+        "C7"
       ],
       "copperEvery": 7,
-      "randomIntervals": {"sulfur": 3, "copperOre": 7}
+      "randomIntervals": {
+        "sulfur": 3,
+        "copperOre": 7,
+        "salt": 4
+      }
     },
     {
       "id": "084",
@@ -3085,9 +3186,9 @@
       "scene": "orchard084",
       "textKey": "orchard084",
       "shutters": [
-        "F1",
-        "E7",
-        "C2"
+        "C6",
+        "C7",
+        "B6"
       ],
       "board": [
         ".CCW_WOC",
@@ -3135,10 +3236,10 @@
         "a": 3,
         "canal": 9,
         "r": 3,
-        "gilding": 55,
         "shutter": 3,
         "m": 4,
-        "#": 4
+        "#": 4,
+        "u": 3
       },
       "seed": 473118,
       "maxRank": 0,
@@ -3152,14 +3253,18 @@
       "canals": [
         "C4 D4 E4 F4 G4 G3 G2 F2 E2 D2 C2"
       ],
-      "gilding": true,
       "shutters": [
-        "B4",
-        "G5",
-        "H7"
+        "C5",
+        "E5",
+        "E7"
       ],
       "copperEvery": 7,
-      "randomIntervals": {"salt": 6, "copperOre": 6}
+      "randomIntervals": {
+        "salt": 6,
+        "copperOre": 6,
+        "sulfur": 4
+      },
+      "sulfurEvery": 5
     },
     {
       "id": "086",
@@ -3167,25 +3272,27 @@
       "scene": "orchard086",
       "textKey": "orchard086",
       "shutters": [
-        "D8",
-        "C8",
-        "E8"
+        "B2",
+        "C3",
+        "G6"
       ],
       "board": [
-        "WWCOWMW.",
-        "Orm_OWFO",
-        "SmmWSWOS",
-        "WWSWWWSW",
-        "OOOOSO.S",
-        "SCSWOOr.",
-        "S_WSS.SO",
-        "OSSOWS.."
+        "WWCWWMO.",
+        "WrO_WOFW",
+        "OOWWSWOW",
+        "WWSWWWWO",
+        "WWWWWO.O",
+        "WWOOWOr.",
+        "W_WWW.WO",
+        "WWSWWO.."
       ],
-      "openingValues": {"D4": 7},
+      "openingValues": {
+        "D4": 7
+      },
       "goals": {
         "shutter": 3,
-        "r": 3,
-        "m": 3
+        "r": 5,
+        "gilding": 58
       },
       "seed": 227797,
       "maxRank": 7,
@@ -3196,26 +3303,29 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "copperEvery": 5,
-      "randomIntervals": {"copperOre": 3}
+      "randomIntervals": {
+        "copperOre": 3
+      },
+      "gilding": true
     },
     {
       "id": "087",
       "scene": "orchard087",
       "textKey": "orchard087",
       "scrolls": [
+        "D5",
         "D4",
-        "E1",
-        "F2"
+        "E5"
       ],
       "board": [
-        "SSSWu..W",
-        "_OCPmCCC",
-        "WCWSmmWC",
-        "CC_urrCO",
-        "!.CSCCSS",
-        "CSSSNWSW",
-        "SCSWSCCC",
-        "SSSSCCCS"
+        "CSCCC..C",
+        "_CCPCCCC",
+        "CCCCCCCC",
+        "CC_urCCC",
+        "!.murCSC",
+        "CCmmNCCC",
+        "CCCCCCCC",
+        "CSCCCCCC"
       ],
       "openingValues": {},
       "goals": {
@@ -3229,7 +3339,7 @@
       "seed": 479624,
       "maxRank": 7,
       "lesson": [],
-      "moves": 36,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -3237,12 +3347,15 @@
       "sulfurEvery": 5,
       "sulfurStock": 4,
       "shutters": [
-        "D7",
-        "G6",
-        "B7"
+        "C5",
+        "D6",
+        "C6"
       ],
       "copperEvery": 7,
-      "randomIntervals": {"sulfur": 4, "copperOre": 7},
+      "randomIntervals": {
+        "sulfur": 4,
+        "copperOre": 7
+      },
       "gilding": true
     },
     {
@@ -3251,37 +3364,35 @@
       "scene": "orchard088",
       "textKey": "orchard088",
       "board": [
-        "..CSCW.",
-        ".CWCSC.",
-        "WW..CWC",
-        "CS...W.",
-        "WWWCurC",
-        ".WWSWrC",
-        "..CWPS."
+        "..CCCC.",
+        ".CCrCC.",
+        "CC..CCC",
+        "CC...C.",
+        "CCruCCC",
+        ".CCCCCC",
+        "..CCPC."
       ],
       "openingValues": {},
       "goals": {
         "r": 3,
         "gilding": 34,
         "u": 3,
-        "scroll": 3
+        "a": 3
       },
       "seed": 482877,
       "maxRank": 0,
       "lesson": [],
-      "moves": 15,
+      "moves": 13,
       "difficulty": "superHard",
       "sulfurLines": true,
       "foolArrival": 0,
-      "saltEvery": 0,
+      "saltEvery": 5,
       "gilding": true,
       "copperEvery": 7,
-      "randomIntervals": {"copperOre": 5},
-      "scrolls": [
-        "B5",
-        "E2",
-        "C6"
-      ],
+      "randomIntervals": {
+        "copperOre": 5,
+        "salt": 4
+      },
       "sulfurEvery": 5
     },
     {
@@ -3294,14 +3405,14 @@
       "scene": "orchard089",
       "textKey": "orchard089",
       "board": [
-        "SCW.OCMC",
-        "SCCmaCWO",
-        "W#1Wmm<..",
-        "WSW#1_CW_",
-        ">OCCCSCO",
-        ".SWOCSHS",
-        "C#1SW..SO",
-        "WCWO..WW"
+        "CCC.CCMW",
+        "WCWmaCCW",
+        "W#1Cmm<..",
+        "CCW#1_CW_",
+        ">CCWCCCC",
+        ".CCCCSHC",
+        "C#1SC..CC",
+        "WWCC..CC"
       ],
       "openingValues": {},
       "goals": {
@@ -3320,14 +3431,14 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "scrolls": [
+        "E2",
         "D6",
-        "C6",
-        "A2"
+        "C6"
       ],
       "shutters": [
-        "B2",
-        "F2",
-        "C2"
+        "D2",
+        "D3",
+        "E3"
       ]
     },
     {
@@ -3335,13 +3446,13 @@
       "scene": "orchard090",
       "textKey": "orchard090",
       "board": [
-        "..S_WW.S",
-        ".W#1WWWSW",
-        "W#1WmO_WW",
-        ".WWmraWW",
-        "..CaHO<W",
-        "WWWmWSSW",
-        ".WCCO#1OW",
+        "..W_WW.W",
+        ".WW#1WWWW",
+        "WWW#1a_WW",
+        ".WWmra#1W",
+        "..WmHm<W",
+        "WWWWWWWW",
+        ".WWWWWWW",
         "WWWWWWWW"
       ],
       "openingValues": {},
@@ -3349,10 +3460,10 @@
         "a": 3,
         "canal": 8,
         "m": 3,
-        "scroll": 3,
         "shutter": 3,
         "r": 3,
-        "#": 3
+        "#": 3,
+        "u": 3
       },
       "seed": 489383,
       "maxRank": 7,
@@ -3366,18 +3477,17 @@
       "canals": [
         "C4 C5 C6 C7 D7 E7 E6 F6 G6 G7"
       ],
-      "scrolls": [
-        "E1",
-        "E2",
-        "E3"
-      ],
       "shutters": [
-        "H2",
-        "H3",
-        "H1"
+        "D4",
+        "D5",
+        "F5"
       ],
-      "randomIntervals": {"salt": 5},
-      "copperEvery": 7
+      "randomIntervals": {
+        "salt": 2,
+        "sulfur": 4
+      },
+      "copperEvery": 7,
+      "sulfurEvery": 5
     },
     {
       "id": "091",
@@ -3413,11 +3523,14 @@
       "saltEvery": 0,
       "gilding": true,
       "shutters": [
-        "B2",
-        "C5",
-        "D5"
+        "C4",
+        "D4",
+        "E4"
       ],
-      "randomIntervals": {"sulfur": 3, "copperOre": 5}
+      "randomIntervals": {
+        "sulfur": 3,
+        "copperOre": 5
+      }
     },
     {
       "id": "092",
@@ -3442,7 +3555,7 @@
       "openingValues": {},
       "goals": {
         "a": 3,
-        "u": 3,
+        "u": 7,
         "vine": 3
       },
       "seed": 460106,
@@ -3454,12 +3567,15 @@
         "B6 B5 B4",
         "B4 E4 E6 B6 B4"
       ],
-      "moves": 36,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 4,
       "saltStock": 7,
-      "randomIntervals": {"salt": 2, "sulfur": 6}
+      "randomIntervals": {
+        "salt": 2,
+        "sulfur": 6
+      }
     },
     {
       "id": "093",
@@ -3470,8 +3586,8 @@
         ".SOSSOC.",
         "COOSOCOS",
         "SS<OC>FC",
-        "OCSruuSS",
-        "COOOaaOC",
+        "OCSOOOSS",
+        "CuOraauC",
         "SSO..OOC",
         ".CO..PC."
       ],
@@ -3494,21 +3610,24 @@
       "foolArrival": 0,
       "saltStock": 4,
       "vines": [
-        "E6",
-        "F6",
-        "G6"
+        "G6",
+        "C6",
+        "B6"
       ],
       "scrolls": [
-        "B6",
-        "F2",
-        "E3"
+        "E6",
+        "F6",
+        "D6"
       ],
       "sulfurEvery": 5,
-      "randomIntervals": {"salt": 5, "sulfur": 7},
+      "randomIntervals": {
+        "salt": 5,
+        "sulfur": 7
+      },
       "shutters": [
-        "B5",
-        "E2",
-        "D3",
+        "A5",
+        "A6",
+        "A7",
         "G7"
       ],
       "copperEvery": 7
@@ -3519,12 +3638,12 @@
       "textKey": "orchard094",
       "board": [
         "CWWH...",
-        "CWW#1C..",
-        "C#1_CWC.",
-        "WC=#1CWC",
-        ".CCW!WW",
-        "..Wau_C",
-        "...uaWC"
+        "WWW#1C..",
+        "WW_CuW.",
+        "WW=#1a#1W",
+        ".WWW!aW",
+        "..WWW_W",
+        "...uWWW"
       ],
       "openingValues": {},
       "goals": {
@@ -3543,11 +3662,14 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
-      "randomIntervals": {"salt": 6, "sulfur": 6},
+      "randomIntervals": {
+        "salt": 6,
+        "sulfur": 6
+      },
       "gilding": true,
       "scrolls": [
-        "F4",
-        "F3",
+        "E4",
+        "E3",
         "F5"
       ],
       "sulfurEvery": 5
@@ -3567,9 +3689,9 @@
       ],
       "openingValues": {},
       "goals": {
-        "u": 7,
+        "u": 10,
         "#": 3,
-        "r": 5
+        "r": 8
       },
       "seed": 492636,
       "maxRank": 7,
@@ -3579,12 +3701,14 @@
       "lesson": [
         "D4"
       ],
-      "moves": 27,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "optionalGuide": true,
       "empressArrival": 18,
-      "randomIntervals": {"sulfur": 15},
+      "randomIntervals": {
+        "sulfur": 15
+      },
       "saltEvery": 0
     },
     {
@@ -3592,14 +3716,14 @@
       "scene": "orchard096",
       "textKey": "orchard096",
       "board": [
-        ".SSSCW.S",
-        "WSCWau.W",
-        ".SCSWCCW",
-        "Om!ESC.C",
-        ".SOSWSCC",
-        "_CC_SS..",
-        "WmWWSuCO",
-        ".OWmWCCS"
+        ".OOOOO.O",
+        "OOOOuO.O",
+        ".OOOaCOO",
+        "OO!EmW.O",
+        ".OOummOO",
+        "_OO_OO..",
+        "OOOOOOOO",
+        ".OOOOOOO"
       ],
       "openingValues": {},
       "goals": {
@@ -3621,16 +3745,18 @@
       "sulfurEvery": 5,
       "sulfurStock": 4,
       "shutters": [
-        "F2",
-        "F7",
-        "D8"
+        "D5",
+        "E2",
+        "F5"
       ],
       "scrolls": [
-        "B2",
-        "D2",
-        "G8"
+        "E3",
+        "F4",
+        "F3"
       ],
-      "randomIntervals": {"sulfur": 6},
+      "randomIntervals": {
+        "sulfur": 2
+      },
       "gilding": true
     },
     {
@@ -3639,40 +3765,39 @@
       "scene": "orchard097",
       "textKey": "orchard097",
       "board": [
-        "SCOCWS.S",
-        "WCmmmS.W",
-        "=CWWaWOO",
-        "C_ECOS.O",
-        "...CSOOO",
-        "WWCCCOWC",
-        ".WOCCCOO",
-        "COOOOO.S"
+        "CCOCWC.C",
+        "CCCCCS.W",
+        "=CCCCCCO",
+        "C_ECOm.C",
+        "...maCCO",
+        "CCCCmCCC",
+        ".CCCCCCO",
+        "CCOCCC.C"
       ],
       "openingValues": {},
       "goals": {
         "m": 3,
         "shutter": 3,
         "a": 3,
-        "scroll": 3
+        "r": 3
       },
       "seed": 512156,
       "maxRank": 7,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 15,
+      "moves": 13,
       "difficulty": "superHard",
       "sulfurLines": true,
       "saltEvery": 5,
       "shutters": [
-        "E4",
-        "D7",
-        "E7"
+        "D5",
+        "E6",
+        "F4"
       ],
-      "scrolls": [
-        "E5",
-        "C7",
-        "F7"
-      ]
+      "copperEvery": 5,
+      "randomIntervals": {
+        "copperOre": 4
+      }
     },
     {
       "id": "098",
@@ -3698,7 +3823,7 @@
       "seed": 515407,
       "maxRank": 0,
       "lesson": [],
-      "moves": 25,
+      "moves": 28,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -3712,14 +3837,14 @@
       "scene": "orchard099",
       "textKey": "orchard099",
       "board": [
-        "..SOWS..",
-        ".SS_SOO.",
-        "SSSS_OOS",
-        "SCOOS_SW",
-        "SE_OuSSO",
-        "SWSOaaSS",
-        ".SSOOOSS",
-        ".SOSSS.."
+        "..SSSS..",
+        ".SS_SSO.",
+        "SSSa_SSS",
+        "SSSSS_SS",
+        "SE_SSSSS",
+        "SSSuaSSS",
+        ".SSSSOSS",
+        ".SSSSS.."
       ],
       "openingValues": {},
       "goals": {
@@ -3732,7 +3857,7 @@
       "seed": 518660,
       "maxRank": 7,
       "lesson": [],
-      "moves": 24,
+      "moves": 30,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -3745,9 +3870,9 @@
         "D4"
       ],
       "scrolls": [
-        "B3",
-        "F2",
-        "G3"
+        "E6",
+        "D6",
+        "D3"
       ],
       "sulfurEvery": 5
     },
@@ -3762,8 +3887,8 @@
       "textKey": "orchard100",
       "board": [
         "..WWWS..",
-        ".S#1WmmW.",
-        "SWWCmmWW",
+        ".S#1WCCW.",
+        "SWWCCCWW",
         "WC#1WCW=W",
         ".WW#1WWW.",
         "..WOWW..",
@@ -3773,9 +3898,9 @@
       "openingValues": {},
       "goals": {
         "a": 4,
-        "u": 5,
-        "m": 4,
-        "#": 3
+        "u": 10,
+        "#": 3,
+        "r": 3
       },
       "seed": 521913,
       "maxRank": 7,
@@ -3786,9 +3911,13 @@
       "difficulty": "normal",
       "sulfurLines": true,
       "saltStock": 7,
-      "randomIntervals": {"salt": 5},
+      "randomIntervals": {
+        "salt": 5,
+        "copperOre": 4
+      },
       "sulfurEvery": 6,
-      "sulfurStock": 2
+      "sulfurStock": 2,
+      "copperEvery": 5
     },
     {
       "id": "101",
@@ -3800,14 +3929,14 @@
       "scene": "bridge103",
       "textKey": "bridge103",
       "board": [
-        "CSC.CCCS",
-        "CCSWWCmC",
-        "SW...CCW",
-        "SWCSWOC.",
-        "S_WSSCCC",
-        "CC...WmW",
-        "WmC.CWWS",
-        "SCWWWWWW"
+        "CWW.WWWW",
+        "WWWWWWWW",
+        "WW...WWW",
+        "WWWmWWW.",
+        "W_WmmWWW",
+        "CW...WWW",
+        "WWW.WWWW",
+        "WWWWWWWW"
       ],
       "openingValues": {},
       "goals": {
@@ -3824,9 +3953,9 @@
       "difficulty": "normal",
       "sulfurLines": true,
       "shutters": [
-        "E8",
-        "G8",
-        "A3"
+        "E5",
+        "D5",
+        "D4"
       ]
     },
     {
@@ -3842,7 +3971,10 @@
         "OCWIaa",
         "OWCCSW"
       ],
-      "openingValues": {"C4": 2, "E4": 2},
+      "openingValues": {
+        "C4": 2,
+        "E4": 2
+      },
       "goals": {
         "a": 7,
         "u": 10,
@@ -3869,14 +4001,14 @@
       "scene": "bridge102",
       "textKey": "bridge102",
       "board": [
-        ".OOrIISC",
-        "SOOCIO#1S",
-        "OrOSO.OS",
-        "CSOSOCOO",
-        "OCSSOSSS",
-        ".>SOCC#1C",
-        "OO#1SOSOS",
-        "..OSSSC."
+        ".OWrIIWW",
+        "WWWWIW#1W",
+        "WrWWW.WC",
+        "WWWWWWWW",
+        "WWWWWWWW",
+        ".>WWWW#1W",
+        "WW#1WWWWW",
+        "..WWWWW."
       ],
       "openingValues": {},
       "goals": {
@@ -3903,10 +4035,12 @@
         "H4",
         "G4"
       ],
-      "randomIntervals": {"copperOre": 7},
+      "randomIntervals": {
+        "copperOre": 5
+      },
       "scrolls": [
-        "E7",
-        "D6",
+        "D1",
+        "B3",
         "D3"
       ],
       "shutters": [
@@ -3921,23 +4055,23 @@
       "scene": "bridge104",
       "textKey": "bridge104",
       "board": [
-        ".SOCSOS.",
+        ".SOCSSS.",
         "SSSSSSWO",
-        "SS#1SS#1SW",
-        "SSS..SmS",
-        "SS#1SSmmW",
-        ".SSSSma.",
+        "SS#1aS#1SW",
+        "SSa..SmS",
+        "SS#1aSmmW",
+        ".SSSSmS.",
         "SS....SS",
-        "SSaa.SS."
+        "SSSS.SS."
       ],
       "openingValues": {},
       "goals": {
         "canal": 9,
         "a": 4,
         "m": 4,
-        "gilding": 52,
-        "shutter": 3,
-        "#": 3
+        "#": 3,
+        "r": 3,
+        "u": 3
       },
       "seed": 166845,
       "maxRank": 0,
@@ -3951,13 +4085,13 @@
         "B1 C1 D1 E1 F1 G1 G2 H2 H3 H4 H5"
       ],
       "saltStock": 6,
-      "gilding": true,
-      "shutters": [
-        "F2",
-        "E2",
-        "D2"
-      ],
-      "randomIntervals": {"salt": 7}
+      "randomIntervals": {
+        "salt": 7,
+        "copperOre": 4,
+        "sulfur": 4
+      },
+      "copperEvery": 5,
+      "sulfurEvery": 5
     },
     {
       "id": "105",
@@ -3991,33 +4125,35 @@
       "foolArrival": 0,
       "copperEvery": 7,
       "scrolls": [
-        "H5",
-        "H4",
+        "D5",
+        "E5",
         "H6"
       ],
       "shutters": [
-        "D2",
-        "C2",
-        "D3"
+        "C5",
+        "C4",
+        "F5"
       ],
-      "randomIntervals": {"copperOre": 7}
+      "randomIntervals": {
+        "copperOre": 7
+      }
     },
     {
       "id": "106",
       "scene": "bridge106",
       "textKey": "bridge106",
       "board": [
-        "WW..OCC",
-        "SOOWWWW",
-        "WOOWWSO",
-        "..WOOSO",
-        "WWWuOOO",
-        "CarrS..",
+        "CC..CCC",
+        "CCCCWCC",
+        "COCCCCC",
+        "..raCCC",
+        "CCCuCCC",
+        "CCWrC..",
         ".WOC..."
       ],
       "openingValues": {},
       "goals": {
-        "r": 7,
+        "r": 4,
         "gilding": 39,
         "a": 3,
         "u": 3,
@@ -4026,7 +4162,7 @@
       "seed": 170047,
       "maxRank": 0,
       "lesson": [],
-      "moves": 27,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "foolArrival": 0,
@@ -4034,9 +4170,9 @@
       "gilding": true,
       "copperEvery": 7,
       "scrolls": [
-        "D3",
-        "E3",
-        "F2"
+        "D5",
+        "D4",
+        "C4"
       ],
       "sulfurEvery": 5
     },
@@ -4045,23 +4181,23 @@
       "scene": "bridge107",
       "textKey": "bridge107",
       "board": [
-        "CC..CC.C",
-        "CECCruCC",
-        "CMKCruC.",
-        "CC<.auCC",
-        "CCC=CC!C",
-        "CCCCCIIC",
-        "..=C..IC",
-        "CCCC.CCC"
+        "WW..WW.W",
+        "WEWWruWW",
+        "WMKWruC.",
+        "WW<.auWW",
+        "WWW=WW!W",
+        "WWCWWIIW",
+        "..=W..IW",
+        "WWWW.WOW"
       ],
       "openingValues": {},
       "goals": {
         "I": 3,
         "u": 4,
         "r": 3,
-        "gilding": 53,
         "vine": 3,
-        "a": 3
+        "a": 3,
+        "canal": 4
       },
       "seed": 171648,
       "maxRank": 7,
@@ -4073,14 +4209,19 @@
       "foolArrival": 0,
       "sulfurEvery": 5,
       "sulfurStock": 5,
-      "gilding": true,
       "vines": [
-        "E5",
-        "E6",
-        "F5"
+        "E2",
+        "F2",
+        "E3"
       ],
       "copperEvery": 7,
-      "randomIntervals": {"sulfur": 6, "copperOre": 7}
+      "randomIntervals": {
+        "sulfur": 5,
+        "copperOre": 5
+      },
+      "canals": [
+        "B5 B6 C6 D6 E6 E5"
+      ]
     },
     {
       "id": "108",
@@ -4093,13 +4234,13 @@
       "textKey": "bridge108",
       "board": [
         "..WWW...",
-        ".WWWWS.S",
-        "CWSmmWWS",
-        "SWSSWWWW",
-        ".uWSSSWS",
-        "..SSWSSm",
-        "SuSSWWSW",
-        "SSS.WSWS"
+        ".WWWSS.S",
+        "CWWmmWWW",
+        "SWuSSuWW",
+        ".WWWmWWW",
+        "..WWWSSW",
+        "WWWWWWWW",
+        "WWW.WWWW"
       ],
       "openingValues": {},
       "goals": {
@@ -4118,16 +4259,18 @@
       "foolArrival": 0,
       "sulfurEvery": 5,
       "sulfurStock": 4,
-      "randomIntervals": {"sulfur": 6},
+      "randomIntervals": {
+        "sulfur": 6
+      },
       "shutters": [
-        "H6",
-        "B7",
-        "B5"
+        "E5",
+        "F4",
+        "C4"
       ],
       "scrolls": [
-        "E5",
-        "D5",
-        "F5"
+        "E4",
+        "D4",
+        "E2"
       ]
     },
     {
@@ -4145,7 +4288,9 @@
         "WWWOWCWC",
         "W.SCCWOS"
       ],
-      "openingValues": {"D4": 8},
+      "openingValues": {
+        "D4": 8
+      },
       "goals": {
         "a": 6,
         "#": 3,
@@ -4156,7 +4301,7 @@
       "lesson": [
         "D4"
       ],
-      "moves": 28,
+      "moves": 26,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -4200,14 +4345,14 @@
         "C5 C6 C7 B7 A7 A6"
       ],
       "scrolls": [
-        "C2",
+        "E6",
         "E2",
         "D2"
       ],
       "shutters": [
-        "H5",
-        "G5",
-        "H4"
+        "C5",
+        "D5",
+        "E5"
       ],
       "copperEvery": 7
     },
@@ -4216,14 +4361,14 @@
       "scene": "bridge111",
       "textKey": "bridge111",
       "board": [
-        "OOu..COC",
-        "OOC!OOWS",
-        "CSCCuW#1S",
-        "WC.PW.WW",
-        "SaOWSS#1W",
-        "CrraCOWC",
-        "WCW..C#1O",
-        ".OO..WS."
+        "COC..CCC",
+        "CuC!OCCO",
+        "CSOOCC#1C",
+        "CC.PO.CC",
+        "COrCrC#1C",
+        "OCCaOuaC",
+        "CCC..C#1C",
+        ".CC..CC."
       ],
       "openingValues": {},
       "goals": {
@@ -4233,7 +4378,7 @@
         "r": 3,
         "vine": 3,
         "#": 3,
-        "scroll": 3
+        "canal": 4
       },
       "seed": 178242,
       "maxRank": 8,
@@ -4248,20 +4393,22 @@
       "sulfurStock": 3,
       "saltStock": 4,
       "shutters": [
+        "E5",
         "D6",
-        "E3",
-        "B5"
+        "C5"
       ],
-      "randomIntervals": {"salt": 3, "sulfur": 6, "copperOre": 3},
+      "randomIntervals": {
+        "salt": 3,
+        "sulfur": 6,
+        "copperOre": 3
+      },
       "vines": [
         "G6",
         "B2",
         "F6"
       ],
-      "scrolls": [
-        "B3",
-        "F2",
-        "E5"
+      "canals": [
+        "B3 B4 B5 B6 C6 D6"
       ]
     },
     {
@@ -4277,7 +4424,7 @@
         "..CW..WW",
         ".CCCW.#1W",
         "!CWC#1WWW",
-        "_NrCWWWW",
+        "_NCWWWWW",
         ".WCWW.OC",
         "...O..W#1",
         "..WW..WW",
@@ -4304,7 +4451,9 @@
         "C3"
       ],
       "copperEvery": 7,
-      "randomIntervals": {"copperOre": 4}
+      "randomIntervals": {
+        "copperOre": 4
+      }
     },
     {
       "id": "113",
@@ -4329,13 +4478,13 @@
         "a": 3,
         "u": 3,
         "I": 3,
-        "scroll": 3
+        "r": 3
       },
       "seed": 181254,
       "maxRank": 0,
       "saltEvery": 3,
       "sulfurEvery": 5,
-      "copperEvery": 0,
+      "copperEvery": 5,
       "foolArrival": 0,
       "lesson": [],
       "moves": 24,
@@ -4343,12 +4492,11 @@
       "sulfurLines": true,
       "sulfurStock": 4,
       "saltStock": 8,
-      "scrolls": [
-        "B4",
-        "F3",
-        "C2"
-      ],
-      "randomIntervals": {"salt": 4, "sulfur": 6}
+      "randomIntervals": {
+        "salt": 5,
+        "sulfur": 4,
+        "copperOre": 4
+      }
     },
     {
       "id": "114",
@@ -4362,21 +4510,21 @@
       "board": [
         "..WWWW..",
         ".WWWWWY.",
-        "WWWrWWSW",
-        "rS<.WW#1O",
-        "W#1SWW#1WW",
-        ".CWWCWW.",
-        "WWS..WS_",
-        "WW....OW"
+        "WWWrWWWW",
+        "WW<.WW#1W",
+        "W#1SrW#1WW",
+        ".CWWWWW.",
+        "WWS..WW_",
+        "WW....WW"
       ],
       "openingValues": {},
       "goals": {
         "vine": 3,
         "#": 3,
         "r": 3,
-        "canal": 3,
-        "gilding": 48,
-        "shutter": 4
+        "canal": 4,
+        "shutter": 3,
+        "a": 3
       },
       "seed": 182855,
       "maxRank": 8,
@@ -4384,19 +4532,20 @@
       "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
-      "saltEvery": 0,
+      "saltEvery": 5,
       "foolArrival": 0,
       "copperEvery": 7,
-      "randomIntervals": {"copperOre": 7},
+      "randomIntervals": {
+        "copperOre": 7,
+        "salt": 4
+      },
       "canals": [
-        "B2 C2 D2 E2 F2"
+        "B2 C2 D2 E2 F2 F3"
       ],
-      "gilding": true,
       "shutters": [
-        "B7",
-        "B3",
-        "E1",
-        "F3"
+        "D5",
+        "D3",
+        "G5"
       ]
     },
     {
@@ -4411,10 +4560,12 @@
         "O_IOSSS",
         "SSSOSS."
       ],
-      "openingValues": {"C2": 2},
+      "openingValues": {
+        "C2": 2
+      },
       "goals": {
-        "a": 3,
-        "u": 3,
+        "a": 9,
+        "u": 7,
         "I": 3
       },
       "seed": 178052,
@@ -4426,35 +4577,38 @@
       "lesson": [
         "D4"
       ],
-      "moves": 25,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "optionalGuide": true,
       "emperorArrival": 23,
       "sulfurStock": 3,
-      "randomIntervals": {"salt": 4, "sulfur": 6}
+      "randomIntervals": {
+        "salt": 4,
+        "sulfur": 6
+      }
     },
     {
       "id": "116",
       "scene": "bridge116",
       "textKey": "bridge116",
       "board": [
-        "CSC...CS",
-        "OC#1COuRC",
-        ".SCSO#1S.",
-        "COS_CC#1O",
-        "CmmOCC<C",
-        "OmuSOCSC",
-        "..CS...O",
-        "SCSSOC.C"
+        "CCC...CC",
+        "CCC#1OCRC",
+        ".#1uCCCC.",
+        "CuO_CCCC",
+        "C#1CCCC<C",
+        "CCCCCCCC",
+        "..CC...C",
+        "SCCCCC.C"
       ],
       "openingValues": {},
       "goals": {
         "u": 3,
         "#": 3,
-        "m": 3,
-        "scroll": 3,
-        "shutter": 3
+        "shutter": 3,
+        "r": 3,
+        "gilding": 52
       },
       "seed": 186057,
       "maxRank": 8,
@@ -4466,17 +4620,17 @@
       "foolArrival": 0,
       "sulfurEvery": 5,
       "sulfurStock": 4,
-      "randomIntervals": {"sulfur": 3},
-      "scrolls": [
-        "E6",
-        "E5",
-        "D5"
-      ],
+      "randomIntervals": {
+        "sulfur": 3,
+        "copperOre": 4
+      },
       "shutters": [
-        "C4",
+        "B4",
         "C3",
-        "B4"
-      ]
+        "C5"
+      ],
+      "copperEvery": 5,
+      "gilding": true
     },
     {
       "id": "117",
@@ -4523,19 +4677,19 @@
       "scene": "bridge118",
       "textKey": "bridge118",
       "board": [
-        "SW....CC",
-        "SM=..WWW",
-        "CSCSSSSW",
-        "WSSrSCOW",
-        "WC._C.OO",
-        "OSCCauWW",
-        ".SmrmmW.",
-        "..SWOS.."
+        "SS....SS",
+        "SM=..SSS",
+        "CSSmSSSS",
+        "SSrrSCSS",
+        "WC._S.SS",
+        "OSSCauSS",
+        ".SmSSmS.",
+        "..SSSS.."
       ],
       "openingValues": {},
       "goals": {
-        "r": 4,
-        "shutter": 4,
+        "r": 3,
+        "shutter": 3,
         "m": 3,
         "a": 3,
         "u": 3
@@ -4543,19 +4697,20 @@
       "seed": 189259,
       "maxRank": 8,
       "lesson": [],
-      "moves": 31,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
       "foolArrival": 0,
       "copperEvery": 7,
       "shutters": [
-        "F3",
-        "D7",
-        "D4",
-        "G2"
+        "D3",
+        "C4",
+        "D4"
       ],
-      "randomIntervals": {"copperOre": 6},
+      "randomIntervals": {
+        "copperOre": 6
+      },
       "sulfurEvery": 5
     },
     {
@@ -4576,7 +4731,7 @@
       "goals": {
         "I": 3,
         "m": 3,
-        "r": 3,
+        "r": 5,
         "a": 3
       },
       "seed": 190861,
@@ -4594,18 +4749,18 @@
       "scene": "bridge120",
       "textKey": "bridge120",
       "vines": [
-        "E2",
-        "D2",
-        "F1"
+        "D4",
+        "C4",
+        "D3"
       ],
       "board": [
         "SSS..SSS",
-        "SP#1SSCCO",
-        "SSSSSS.O",
-        "S#1SCOSSO",
-        "SS.SS.SS",
-        "SaSSSSSS",
-        ".ua..S#1.",
+        "SPSSSSSS",
+        "SS#1a#1S.O",
+        "SSauOSSS",
+        "SS.#1S.SS",
+        "SSSSSSSS",
+        ".SS..SS.",
         "SuS..SSS"
       ],
       "openingValues": {},
@@ -4615,7 +4770,7 @@
         "vine": 3,
         "canal": 7,
         "u": 3,
-        "gilding": 53
+        "r": 3
       },
       "seed": 192461,
       "maxRank": 0,
@@ -4629,9 +4784,13 @@
       "canals": [
         "D4 E4 F4 F3 F2 G2 H2 H3 H4"
       ],
-      "gilding": true,
       "sulfurEvery": 5,
-      "randomIntervals": {"salt": 3, "sulfur": 7}
+      "randomIntervals": {
+        "salt": 3,
+        "sulfur": 7,
+        "copperOre": 4
+      },
+      "copperEvery": 5
     },
     {
       "id": "121",
@@ -4665,12 +4824,14 @@
       "difficulty": "hard",
       "sulfurLines": true,
       "scrolls": [
-        "D2",
+        "E3",
         "C3",
         "F3"
       ],
       "copperEvery": 7,
-      "randomIntervals": {"copperOre": 4}
+      "randomIntervals": {
+        "copperOre": 4
+      }
     },
     {
       "id": "122",
@@ -4678,9 +4839,9 @@
       "scene": "foundry121",
       "textKey": "foundry121",
       "shutters": [
-        "C1",
+        "B2",
         "E3",
-        "C5"
+        "B4"
       ],
       "board": [
         ".CSCCu.",
@@ -4690,7 +4851,9 @@
         "SWWWCS_",
         "SWWtWSO"
       ],
-      "openingValues": {"C3": 2},
+      "openingValues": {
+        "C3": 2
+      },
       "goals": {
         "u": 10,
         "t": 10,
@@ -4707,7 +4870,9 @@
       "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
-      "randomIntervals": {"tin": 25},
+      "randomIntervals": {
+        "tin": 25
+      },
       "saltEvery": 0
     },
     {
@@ -4741,9 +4906,9 @@
       "gilding": true,
       "tinEvery": 8,
       "scrolls": [
-        "B3",
-        "B2",
-        "E5"
+        "D4",
+        "E3",
+        "F4"
       ],
       "sulfurEvery": 5
     },
@@ -4753,19 +4918,19 @@
       "scene": "foundry124",
       "textKey": "foundry124",
       "board": [
-        ".SStSWSO",
-        ".SCS_CS.",
-        ".W#1tSWSS",
-        "S#1O#1SOCS",
-        "SSYO=OSS",
-        "SOWOCS.C",
-        "SurrSS.O",
-        "mammSS.O"
+        ".CCCCCCC",
+        ".CCC_C#1.",
+        ".CCC#1#1CS",
+        "SCCCttrC",
+        "CCYC=CCC",
+        "CCCCCC.C",
+        "CuCrCC.C",
+        "mammCS.C"
       ],
       "openingValues": {},
       "goals": {
         "m": 3,
-        "scroll": 4,
+        "scroll": 3,
         "r": 3,
         "#": 3,
         "t": 3,
@@ -4775,15 +4940,14 @@
       "seed": 292749,
       "maxRank": 8,
       "lesson": [],
-      "moves": 33,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "foolArrival": 0,
       "scrolls": [
-        "B3",
-        "D6",
-        "G2",
-        "G4"
+        "F4",
+        "G4",
+        "E4"
       ],
       "saltEvery": 5,
       "copperEvery": 7,
@@ -4795,19 +4959,19 @@
       "scene": "foundry125",
       "textKey": "foundry125",
       "vines": [
-        "B4",
-        "C4",
-        "A4"
+        "F6",
+        "C5",
+        "E6"
       ],
       "board": [
-        "WW..POOW",
-        "OWWOO#1OW",
-        "OOaaMWOO",
-        "OWOWWOOW",
-        "WWWOOWOO",
-        "OWOWO#1WW",
-        "WWOWOO#1O",
-        "WW..OWO."
+        "OO..POOO",
+        "OOO#1OOOO",
+        "OOOOMOOO",
+        "OOOOaOOO",
+        "O#1OOOO#1O",
+        "OOOaOOOO",
+        "OOOOOOOO",
+        "OO..OOO."
       ],
       "openingValues": {},
       "goals": {
@@ -4826,40 +4990,41 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
-      "randomIntervals": {"salt": 6},
+      "randomIntervals": {
+        "salt": 2
+      },
       "shutters": [
-        "F7",
-        "E7",
-        "E6"
+        "E5",
+        "D5",
+        "F4"
       ],
       "scrolls": [
+        "E4",
         "D6",
-        "C5",
-        "G4"
+        "D4"
       ]
     },
     {
       "id": "126",
       "scene": "foundry126",
       "textKey": "foundry126",
-      "gilding": true,
       "board": [
-        ".OrCOO.",
-        "CWOW#1OS",
-        "COWWO#1S",
-        "SrWWSWC",
-        "CO#1C#1CO",
-        "OOSSCCO",
-        ">SWCOr."
+        ".CCCCC.",
+        "C#1CO#1#1C",
+        "CCCOC#1C",
+        "CCCrrOC",
+        "CCCrCCC",
+        "CCCCCCC",
+        ">CCCCC."
       ],
       "openingValues": {},
       "goals": {
-        "r": 8,
-        "gilding": 45,
+        "r": 4,
         "#": 4,
-        "canal": 3,
-        "scroll": 4,
-        "shutter": 3
+        "canal": 4,
+        "scroll": 3,
+        "shutter": 3,
+        "u": 5
       },
       "seed": 966697416,
       "maxRank": 0,
@@ -4867,23 +5032,26 @@
       "copperEvery": 20,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 20,
+      "moves": 24,
       "difficulty": "hard",
       "sulfurLines": true,
       "canals": [
-        "D2 D3 C3 C4 D4"
+        "D2 D3 C3 C4 D4 E4"
       ],
       "scrolls": [
-        "B2",
-        "B6",
-        "D6",
-        "E6"
+        "D4",
+        "E4",
+        "D5"
       ],
       "shutters": [
+        "D3",
         "F4",
-        "C2",
-        "F6"
-      ]
+        "D2"
+      ],
+      "sulfurEvery": 5,
+      "randomIntervals": {
+        "sulfur": 2
+      }
     },
     {
       "id": "127",
@@ -4893,10 +5061,10 @@
         "tWWWSCO.",
         "SWIWWOIS",
         "COW_HIW.",
-        "OrrOWW.O",
+        "OOCOWW.O",
         "OWSWI<.O",
-        "OWtCWSSS",
-        "CCOCOCWW",
+        "OWCCWSSS",
+        "CtOrrCWW",
         "OCWWSOOO"
       ],
       "openingValues": {},
@@ -4957,7 +5125,7 @@
       "seed": 295657,
       "maxRank": 8,
       "lesson": [],
-      "moves": 26,
+      "moves": 28,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -4965,7 +5133,9 @@
       "sulfurEvery": 5,
       "sulfurStock": 4,
       "tinEvery": 12,
-      "randomIntervals": {"tin": 11}
+      "randomIntervals": {
+        "tin": 11
+      }
     },
     {
       "id": "129",
@@ -5001,7 +5171,9 @@
       "sulfurEvery": 5,
       "sulfurStock": 4,
       "optionalGuide": true,
-      "randomIntervals": {"sulfur": 15}
+      "randomIntervals": {
+        "sulfur": 15
+      }
     },
     {
       "id": "130",
@@ -5040,8 +5212,8 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "scrolls": [
-        "B5",
-        "B2",
+        "F8",
+        "D5",
         "H7"
       ],
       "tinEvery": 8
@@ -5072,7 +5244,7 @@
       "seed": 938380666,
       "maxRank": 0,
       "lesson": [],
-      "moves": 31,
+      "moves": 26,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 6,
@@ -5082,11 +5254,14 @@
       "canals": [
         "C4 D4 D5 D6 E6 F6 F5 F4 F3"
       ],
-      "randomIntervals": {"sulfur": 5, "salt": 5},
+      "randomIntervals": {
+        "sulfur": 5,
+        "salt": 5
+      },
       "shutters": [
-        "D7",
-        "F7",
-        "B5"
+        "D3",
+        "C3",
+        "C4"
       ],
       "copperEvery": 7
     },
@@ -5123,7 +5298,9 @@
       "saltEvery": 3,
       "foolArrival": 0,
       "saltStock": 7,
-      "randomIntervals": {"salt": 5},
+      "randomIntervals": {
+        "salt": 5
+      },
       "gilding": true,
       "vines": [
         "F7",
@@ -5131,9 +5308,9 @@
         "H7"
       ],
       "shutters": [
-        "G2",
+        "E6",
         "G5",
-        "B5"
+        "A6"
       ],
       "tinEvery": 8
     },
@@ -5168,12 +5345,14 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "copperEvery": 4,
-      "randomIntervals": {"copperOre": 10},
+      "randomIntervals": {
+        "copperOre": 10
+      },
       "gilding": true,
       "scrolls": [
-        "F2",
-        "E5",
-        "E3"
+        "B3",
+        "C6",
+        "D6"
       ],
       "tinEvery": 8
     },
@@ -5187,14 +5366,14 @@
       "scene": "foundry134",
       "textKey": "foundry134",
       "board": [
-        "OOW..WSW",
-        "CmaOOCCW",
-        "COWSCS|O",
-        "WOS_Smma",
-        "OOOWCmWS",
-        "OO_OWSCW",
-        ".WOCWWO.",
-        "WCW..WOO"
+        "OOW..OOW",
+        "OOOOOOCO",
+        "OOOOmO|O",
+        "OOO_ammO",
+        "OOOOamWO",
+        "OO_OOOOO",
+        ".WOCOWO.",
+        "OCO..OOO"
       ],
       "openingValues": {},
       "goals": {
@@ -5202,7 +5381,7 @@
         "shutter": 3,
         "|": 3,
         "m": 4,
-        "canal": 3
+        "canal": 4
       },
       "seed": 300019,
       "maxRank": 8,
@@ -5213,14 +5392,16 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
-      "randomIntervals": {"salt": 4},
+      "randomIntervals": {
+        "salt": 4
+      },
       "shutters": [
-        "H4",
-        "C2",
-        "C3"
+        "E4",
+        "E5",
+        "E3"
       ],
       "canals": [
-        "A5 A6 B6 B5 C5"
+        "A5 A6 B6 B5 C5 D5"
       ]
     },
     {
@@ -5242,7 +5423,9 @@
         "utSWCOC",
         "C_OCCWO"
       ],
-      "openingValues": {"C4": 2},
+      "openingValues": {
+        "C4": 2
+      },
       "goals": {
         "u": 16,
         "t": 9,
@@ -5257,7 +5440,7 @@
       "lesson": [
         "C4"
       ],
-      "moves": 24,
+      "moves": 27,
       "difficulty": "normal",
       "sulfurLines": true,
       "optionalGuide": true,
@@ -5292,16 +5475,16 @@
       "seed": 300746,
       "maxRank": 8,
       "lesson": [],
-      "moves": 36,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
       "foolArrival": 0,
       "copperEvery": 7,
       "shutters": [
-        "D3",
-        "A5",
-        "D2"
+        "F5",
+        "G5",
+        "E2"
       ],
       "tinEvery": 8
     },
@@ -5343,19 +5526,19 @@
       "scene": "foundry138",
       "textKey": "foundry138",
       "vines": [
-        "G1",
-        "G2",
+        "F3",
+        "G4",
         "G3"
       ],
       "board": [
-        "._OOVOS.",
-        "OO_OOOSS",
-        "CWCS|aSS",
-        "OSSSSSaO",
-        "OOS.WOSO",
-        "OSSSOSSW",
-        ".!CSOHO.",
-        "OOS..OOS"
+        "._OSVSS.",
+        "SS_SSSCS",
+        "SCSS|aSC",
+        "SCSSSSaS",
+        "SSS.SCSS",
+        "SSCSSSSS",
+        ".!SCSHS.",
+        "CSS..SSS"
       ],
       "openingValues": {},
       "goals": {
@@ -5373,7 +5556,9 @@
       "saltEvery": 6,
       "foolArrival": 0,
       "gilding": true,
-      "randomIntervals": {"salt": 7}
+      "randomIntervals": {
+        "salt": 7
+      }
     },
     {
       "id": "139",
@@ -5385,14 +5570,14 @@
       "scene": "foundry139",
       "textKey": "foundry139",
       "board": [
-        "rSOSt..",
-        "SIOItSO",
-        "SSSWOSS",
-        "SS_S|SO",
-        "OSOOWSS",
-        "SOSrOOO",
-        "SOOOISO",
-        "..SOOSS"
+        "SSSSS..",
+        "SSSSSSS",
+        "SStWSSS",
+        "SS_|SSr",
+        "SSIIIrS",
+        "SSSSSSS",
+        "SStSSSS",
+        "..SSSSS"
       ],
       "openingValues": {},
       "goals": {
@@ -5410,7 +5595,10 @@
       "foolArrival": 0,
       "copperEvery": 7,
       "saltEvery": 0,
-      "randomIntervals": {"copperOre": 3, "tin": 7},
+      "randomIntervals": {
+        "copperOre": 2,
+        "tin": 5
+      },
       "tinEvery": 8
     },
     {
@@ -5418,35 +5606,37 @@
       "scene": "foundry140",
       "textKey": "foundry140",
       "board": [
-        ".WSWSWW.",
-        ".W#1CC#1S.",
-        "WIWO#1StW",
-        "WIIWW_OS",
-        "SSCSSSSS",
-        "WWWaWmmS",
-        "SEWuWSmW",
+        ".WOWSWW.",
+        ".W#1OC#1S.",
+        "WIWO#1WtW",
+        "WIICW_OS",
+        "SSCCWWSO",
+        "WWCaWmmW",
+        "SEWuWOmW",
         "WSW.._uS"
       ],
       "openingValues": {},
       "goals": {
-        "u": 3,
+        "u": 8,
         "I": 3,
         "m": 3,
         "#": 3,
-        "t": 3,
-        "a": 3
+        "t": 7,
+        "a": 9
       },
       "seed": 304381,
       "maxRank": 8,
       "lesson": [],
-      "moves": 36,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
       "foolArrival": 0,
       "sulfurEvery": 5,
       "sulfurStock": 4,
-      "randomIntervals": {"sulfur": 5},
+      "randomIntervals": {
+        "sulfur": 5
+      },
       "tinEvery": 7
     },
     {
@@ -5474,7 +5664,7 @@
       ],
       "openingValues": {},
       "goals": {
-        "u": 3,
+        "u": 5,
         "scroll": 3
       },
       "seed": 764037,
@@ -5482,11 +5672,13 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 24,
+      "moves": 16,
       "difficulty": "hard",
       "sulfurLines": true,
       "sulfurStock": 2,
-      "randomIntervals": {"sulfur": 4},
+      "randomIntervals": {
+        "sulfur": 4
+      },
       "saltEvery": 0
     },
     {
@@ -5495,7 +5687,7 @@
       "scene": "lovers141",
       "textKey": "lovers141",
       "shutters": [
-        "D1",
+        "A2",
         "E1",
         "A4"
       ],
@@ -5507,10 +5699,12 @@
         "zOOW_COS",
         "OOSOWSOW"
       ],
-      "openingValues": {"C3": 2},
+      "openingValues": {
+        "C3": 2
+      },
       "goals": {
         "u": 6,
-        "z": 6,
+        "z": 10,
         "shutter": 3
       },
       "seed": 848753,
@@ -5521,11 +5715,13 @@
       "lesson": [
         "C3"
       ],
-      "moves": 36,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 2,
-      "randomIntervals": {"sulfur": 5},
+      "randomIntervals": {
+        "sulfur": 5
+      },
       "saltEvery": 0
     },
     {
@@ -5540,11 +5736,11 @@
       ],
       "board": [
         ".CWWCO..",
-        "CtWzWuSS",
+        "CCWzWCSS",
         "OCSCWCSO",
         "WWS_OCCS",
-        "C>CSS.OW",
-        "CCOzCOS.",
+        "t>CSS.OW",
+        "CuOzCOS.",
         "COSWOSOO",
         ".OWCWWSC"
       ],
@@ -5558,7 +5754,7 @@
       "seed": 473726,
       "maxRank": 8,
       "lesson": [],
-      "moves": 36,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -5573,14 +5769,14 @@
       "scene": "lovers144",
       "textKey": "lovers144",
       "board": [
-        ".COOCCO_",
-        "..CCzSOW",
-        "OCOOWOOO",
-        "CuCSrCOO",
-        "CrmmmSCO",
-        "COCWSSO.",
-        "OCCzOC..",
-        ".O.CCCOS"
+        ".CCCCCC_",
+        "..CCCCCC",
+        "CCCOCCCC",
+        "CCCuCCCC",
+        "CrmmmSCC",
+        "CCzrCSC.",
+        "CCCzOC..",
+        ".O.CCCOC"
       ],
       "openingValues": {},
       "goals": {
@@ -5604,13 +5800,16 @@
       ],
       "saltEvery": 0,
       "scrolls": [
-        "D2",
-        "D1",
-        "C2"
+        "D6",
+        "C6",
+        "D4"
       ],
       "copperEvery": 7,
       "silverEvery": 8,
-      "randomIntervals": {"copperOre": 4, "silver": 6},
+      "randomIntervals": {
+        "copperOre": 4,
+        "silver": 6
+      },
       "sulfurEvery": 5
     },
     {
@@ -5618,14 +5817,14 @@
       "scene": "lovers145",
       "textKey": "lovers145",
       "board": [
-        ".OCOCC..",
-        "CVOOCCOC",
-        "WNOzOzOO",
-        "OOtOOO=O",
-        "COOC_COC",
-        ">OCCCtOC",
-        "CCaaOOCC",
-        "..COCC.."
+        ".CCCCC..",
+        "CVCCCCCC",
+        "CNCtCCCC",
+        "CCtzCC=C",
+        "CCzC_aCC",
+        ">CCaCCCC",
+        "CCCCCCCC",
+        "..CCCC.."
       ],
       "openingValues": {},
       "goals": {
@@ -5639,24 +5838,24 @@
       "seed": 968208,
       "maxRank": 8,
       "lesson": [],
-      "moves": 24,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
       "foolArrival": 0,
       "gilding": true,
       "vines": [
-        "B5",
-        "G5",
-        "D5",
-        "G7"
+        "C4",
+        "D3",
+        "F5",
+        "D5"
       ],
       "tinEvery": 8,
       "silverEvery": 8,
       "scrolls": [
-        "D2",
-        "C6",
-        "E4"
+        "C5",
+        "D6",
+        "D4"
       ]
     },
     {
@@ -5664,14 +5863,14 @@
       "scene": "lovers146",
       "textKey": "lovers146",
       "board": [
-        "aOCCWC..",
-        "OzCaWzC.",
-        "OCOOCSOO",
-        "OSCCSCSC",
-        "CSOOOOWS",
-        "._YCSaSC",
-        "..O=CCWW",
-        "WCO.WO.C"
+        "OOOOOO..",
+        "OOOOOOO.",
+        "OOOOazOO",
+        "OOOaaWOO",
+        "OOOOzOOO",
+        "._YOOOOO",
+        "..O=OOOO",
+        "OOO.OO.O"
       ],
       "openingValues": {},
       "goals": {
@@ -5689,18 +5888,21 @@
       "saltEvery": 6,
       "foolArrival": 0,
       "scrolls": [
-        "A1",
-        "F6",
-        "D2"
+        "E4",
+        "E3",
+        "D4"
       ],
       "saltStock": 6,
       "vines": [
-        "G5",
+        "F4",
         "E5",
-        "F4"
+        "F3"
       ],
       "silverEvery": 8,
-      "randomIntervals": {"salt": 5, "silver": 7}
+      "randomIntervals": {
+        "salt": 2,
+        "silver": 5
+      }
     },
     {
       "id": "147",
@@ -5708,13 +5910,13 @@
       "textKey": "lovers147",
       "board": [
         "..SSWC..",
-        ".POS#1SSS",
-        "CCrIOWCC",
-        "CCIISC#1C",
-        "Sr.#1CSOW",
-        "OOS<.S#1C",
-        "S#1SSWCS.",
-        "OOOOCOWS"
+        ".PSO#1COC",
+        "CCrIOOCC",
+        "SOIICS#1C",
+        "Sr.#1CCCC",
+        "OOO<.O#1O",
+        "O#1SOCCO.",
+        "COCOSSOC"
       ],
       "openingValues": {},
       "goals": {
@@ -5723,8 +5925,8 @@
         "vine": 3,
         "gilding": 55,
         "r": 3,
-        "scroll": 4,
-        "shutter": 4
+        "shutter": 3,
+        "u": 3
       },
       "seed": 617141,
       "maxRank": 0,
@@ -5741,18 +5943,15 @@
       ],
       "gilding": true,
       "copperEvery": 7,
-      "scrolls": [
-        "F3",
-        "F7",
-        "H3",
-        "F5"
-      ],
       "shutters": [
-        "C7",
-        "E7",
-        "G3",
-        "A6"
-      ]
+        "E3",
+        "D2",
+        "D7"
+      ],
+      "sulfurEvery": 5,
+      "randomIntervals": {
+        "sulfur": 4
+      }
     },
     {
       "id": "148",
@@ -5789,11 +5988,13 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "copperEvery": 7,
-      "randomIntervals": {"copperOre": 5},
+      "randomIntervals": {
+        "copperOre": 5
+      },
       "shutters": [
         "E5",
         "F3",
-        "B3"
+        "E4"
       ],
       "silverEvery": 8
     },
@@ -5812,7 +6013,9 @@
         "WOO.SCSS",
         ".CSWSWSO"
       ],
-      "openingValues": {"C4": 9},
+      "openingValues": {
+        "C4": 9
+      },
       "goals": {
         "u": 10,
         "I": 3,
@@ -5831,50 +6034,51 @@
       "sulfurEvery": 5,
       "sulfurStock": 4,
       "optionalGuide": true,
-      "randomIntervals": {"sulfur": 10}
+      "randomIntervals": {
+        "sulfur": 10
+      }
     },
     {
       "id": "150",
       "scene": "lovers150",
       "textKey": "lovers150",
       "board": [
-        ".HWOOWC",
-        "WW!W.WS",
-        "WCWW.SW",
-        "SWCztCt",
-        "_C<CzWC",
-        "WS.WCWC",
-        "CSWCCC."
+        ".HCCCCC",
+        "CC!z.WC",
+        "CCCt.CC",
+        "CCztCCC",
+        "_C<CCCC",
+        "CC.WCCC",
+        "CCCCCC."
       ],
       "openingValues": {},
       "goals": {
         "z": 3,
         "t": 3,
         "gilding": 43,
-        "shutter": 4,
+        "shutter": 3,
         "scroll": 3
       },
       "seed": 368759,
       "maxRank": 9,
       "lesson": [],
-      "moves": 33,
+      "moves": 30,
       "difficulty": "normal",
       "sulfurLines": true,
       "foolArrival": 0,
       "saltEvery": 0,
       "gilding": true,
       "shutters": [
-        "F5",
-        "B7",
-        "B6",
-        "E7"
+        "F3",
+        "C3",
+        "C4"
       ],
       "tinEvery": 8,
       "silverEvery": 8,
       "scrolls": [
-        "B4",
-        "C4",
-        "D5"
+        "D2",
+        "D4",
+        "D3"
       ]
     },
     {
@@ -5895,23 +6099,25 @@
         "r": 3,
         "canal": 5,
         "#": 3,
-        "gilding": 44,
-        "|": 3
+        "|": 3,
+        "a": 3
       },
       "seed": 217257,
       "maxRank": 0,
       "lesson": [],
-      "moves": 36,
+      "moves": 29,
       "difficulty": "normal",
       "sulfurLines": true,
-      "saltEvery": 0,
+      "saltEvery": 5,
       "foolArrival": 0,
       "copperEvery": 7,
-      "randomIntervals": {"copperOre": 7},
+      "randomIntervals": {
+        "copperOre": 7,
+        "salt": 4
+      },
       "canals": [
         "A1 B1 B2 A2 A3 B3 C3"
-      ],
-      "gilding": true
+      ]
     },
     {
       "id": "152",
@@ -5931,7 +6137,7 @@
       "openingValues": {},
       "goals": {
         "a": 4,
-        "z": 4,
+        "z": 6,
         "ink": 3
       },
       "seed": 431401,
@@ -5942,7 +6148,7 @@
       "lesson": [
         "A3 B3 B4"
       ],
-      "moves": 29,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltStock": 6,
@@ -5952,7 +6158,9 @@
         "C3"
       ],
       "optionalGuide": true,
-      "randomIntervals": {"salt": 4}
+      "randomIntervals": {
+        "salt": 4
+      }
     },
     {
       "id": "153",
@@ -6006,20 +6214,20 @@
       "textKey": "lovers154",
       "board": [
         "CO.=CC..",
-        "OC.CSCS_",
-        "SSCWWCMW",
-        "CSmOOSCC",
-        "WOmmSCtt",
-        "OCOC.OSS",
-        ".SrW.SWS",
-        "SWWO_SSS"
+        "CC.CCCC_",
+        "SCCCCCMW",
+        "CCCmCCCC",
+        "WOCmmCtt",
+        "CCCC.CSC",
+        ".CrC.SCC",
+        "CCWO_CCC"
       ],
       "openingValues": {},
       "goals": {
         "m": 3,
         "t": 3,
         "shutter": 3,
-        "canal": 3,
+        "canal": 4,
         "r": 3
       },
       "seed": 343421,
@@ -6031,13 +6239,13 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "shutters": [
-        "E4",
-        "G6",
-        "E2"
+        "D5",
+        "E5",
+        "D4"
       ],
       "tinEvery": 8,
       "canals": [
-        "H6 H7 H8 G8 F8"
+        "B3 C3 D3 E3 F3 F4"
       ],
       "copperEvery": 7
     },
@@ -6059,7 +6267,9 @@
         ".WOOCWO.",
         "OOO..OC_"
       ],
-      "openingValues": {"B2": 5},
+      "openingValues": {
+        "B2": 5
+      },
       "goals": {
         "a": 3,
         "z": 4,
@@ -6079,31 +6289,34 @@
       "saltStock": 5,
       "optionalGuide": true,
       "loversArrival": 24,
-      "randomIntervals": {"salt": 5, "silver": 15}
+      "randomIntervals": {
+        "salt": 5,
+        "silver": 15
+      }
     },
     {
       "id": "156",
       "scene": "lovers156",
       "textKey": "lovers156",
       "board": [
-        "WWSCCW#1W",
-        "WzW!=#1mW",
-        ".W_CCma.",
-        ".!LOImu.",
-        "WWWWWCWC",
-        "IWCWO#1CC",
-        "CI_..WCC",
-        ".WWW.WWC"
+        "WWWmWWWW",
+        "WWW!=mIW",
+        ".I_Wzam.",
+        ".!L#1uWW.",
+        "WWW#1#1IWW",
+        "WWWWWWWW",
+        "WW_..WWW",
+        ".WWW.WWW"
       ],
       "openingValues": {},
       "goals": {
         "#": 3,
         "m": 3,
         "I": 3,
-        "shutter": 3,
         "z": 3,
         "a": 3,
-        "u": 3
+        "u": 3,
+        "t": 3
       },
       "seed": 382100,
       "maxRank": 9,
@@ -6113,32 +6326,31 @@
       "sulfurLines": true,
       "saltEvery": 5,
       "foolArrival": 0,
-      "shutters": [
-        "G8",
-        "G6",
-        "H7"
-      ],
       "silverEvery": 7,
-      "sulfurEvery": 5
+      "sulfurEvery": 5,
+      "tinEvery": 5,
+      "randomIntervals": {
+        "tin": 4
+      }
     },
     {
       "id": "157",
       "scene": "lovers157",
       "textKey": "lovers157",
       "board": [
-        ".CCCSSC.",
-        "SKWtSSCC",
-        "CS|SCzCS",
-        "S!SLCCzS",
-        "CCzStCCS",
-        "SCCIS_SC",
-        "CICW|SIC",
-        ".COOSS.."
+        ".WSOtSO.",
+        "CKWCWzzO",
+        "OS|SCSSS",
+        "S!CLCCCC",
+        "CWzCtCCS",
+        "SWOIS_SO",
+        "CISC|SIO",
+        ".COOOC.."
       ],
       "openingValues": {},
       "goals": {
         "z": 6,
-        "t": 5,
+        "t": 10,
         "gilding": 59,
         "|": 6,
         "I": 3,
@@ -6153,7 +6365,9 @@
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 0,
-      "randomIntervals": {"silver": 18},
+      "randomIntervals": {
+        "silver": 18
+      },
       "tinEvery": 9,
       "gilding": true,
       "vines": [
@@ -6201,7 +6415,11 @@
       "difficulty": "normal",
       "sulfurLines": true,
       "saltStock": 5,
-      "randomIntervals": {"salt": 6, "copperOre": 3, "tin": 7},
+      "randomIntervals": {
+        "salt": 6,
+        "copperOre": 3,
+        "tin": 7
+      },
       "copperEvery": 7,
       "tinEvery": 8
     },
@@ -6212,9 +6430,9 @@
       "textKey": "lovers159",
       "board": [
         "CC.CS.SS",
-        "OWCWS_CC",
+        "OWtWS_CC",
         "OCCS#1OSO",
-        "WW#1CtOCC",
+        "WW#1CCOCC",
         "CCWCSWIW",
         "CCIWCICW",
         "C.OSOW.C",
@@ -6231,7 +6449,7 @@
       "seed": 623995,
       "maxRank": 9,
       "lesson": [],
-      "moves": 36,
+      "moves": 26,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -6269,7 +6487,7 @@
       "seed": 328092,
       "maxRank": 0,
       "lesson": [],
-      "moves": 26,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -6327,7 +6545,9 @@
         "WSSWCOCS",
         ".OWWO.S."
       ],
-      "openingValues": {"D4": 5},
+      "openingValues": {
+        "D4": 5
+      },
       "goals": {
         "p": 3,
         "u": 4,
@@ -6339,7 +6559,7 @@
       "lesson": [
         "D4"
       ],
-      "moves": 36,
+      "moves": 31,
       "difficulty": "normal",
       "optionalGuide": false,
       "sulfurEvery": 5,
@@ -6350,7 +6570,9 @@
         "F4",
         "F5"
       ],
-      "randomIntervals": {"sulfur": 6},
+      "randomIntervals": {
+        "sulfur": 6
+      },
       "saltEvery": 0
     },
     {
@@ -6358,7 +6580,7 @@
       "scene": "chariot163",
       "textKey": "chariot163",
       "vines": [
-        "D3",
+        "D1",
         "E3",
         "F3"
       ],
@@ -6384,18 +6606,20 @@
       "seed": 51345,
       "maxRank": 0,
       "lesson": [],
-      "moves": 20,
+      "moves": 22,
       "difficulty": "hard",
       "sulfurLines": true,
       "foolArrival": 0,
       "copperEvery": 7,
-      "randomIntervals": {"copperOre": 4},
+      "randomIntervals": {
+        "copperOre": 4
+      },
       "saltEvery": 0,
       "gilding": true,
       "scrolls": [
         "F6",
         "F7",
-        "C3"
+        "G3"
       ],
       "sulfurEvery": 5
     },
@@ -6404,13 +6628,13 @@
       "scene": "chariot164",
       "textKey": "chariot164",
       "board": [
-        ".CSOCOPS",
+        ".OSOOOPS",
         ".OCIS|SO",
-        "SuSS#1OIO",
-        "OOuOOSOO",
-        "O#1SSCIS<",
-        "SSOSSSW.",
-        ".C#1WOISS",
+        "OuOO#1OIO",
+        "OOOOuOOO",
+        "O#1OSCIS<",
+        "SSOSOSO.",
+        ".C#1WOIOS",
         "SOOOSS.O"
       ],
       "openingValues": {},
@@ -6425,7 +6649,7 @@
       "seed": 51660,
       "maxRank": 0,
       "lesson": [],
-      "moves": 33,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "foolArrival": 0,
@@ -6439,65 +6663,67 @@
       "saltEvery": 0,
       "scrolls": [
         "E4",
-        "C6",
-        "E6"
+        "D4",
+        "D5"
       ],
-      "randomIntervals": {"sulfur": 7}
+      "randomIntervals": {
+        "sulfur": 7
+      }
     },
     {
       "id": "165",
       "scene": "chariot165",
       "textKey": "chariot165",
       "board": [
-        "OOOSCSSW",
-        "WSS_SSOS",
+        "OOOCSSSW",
+        "OCW_SCOO",
         "O.WCtOCO",
-        "SCaaO.CO",
+        "SWaaC.CW",
         ".WStO_SO",
-        ".SSWSSSS",
-        "WzOCzSCW",
-        ".OW.S.CO"
+        ".SSOSCWW",
+        "WWCCWWCW",
+        ".OW.O.CS"
       ],
       "openingValues": {},
       "goals": {
         "a": 3,
         "ink": 3,
-        "t": 3,
-        "z": 3
+        "t": 5,
+        "gilding": 57
       },
       "seed": 51975,
       "maxRank": 9,
       "lesson": [],
-      "moves": 26,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 6,
       "foolArrival": 0,
-      "silverEvery": 9,
       "tinEvery": 9,
       "ink": [
         "C4",
         "D4",
         "D5"
-      ]
+      ],
+      "gilding": true
     },
     {
       "id": "166",
       "scene": "chariot166",
       "textKey": "chariot166",
       "shutters": [
-        "G5",
-        "H5",
-        "G4"
+        "E6",
+        "E5",
+        "E4"
       ],
       "board": [
-        "CCCCaCCC",
-        "CCC#1Ca#1C",
-        ".CCrCCCC",
-        "CW>CC.CC",
-        "CC.#1aSCC",
-        ".CCCCr_O",
-        "CCCC|CC."
+        "CCCCCCCC",
+        "CCC|C#1CC",
+        ".CC#1r#1CC",
+        "CC>aa.CC",
+        "CC.CaCCC",
+        ".CCCrC_C",
+        "CCCCCCC."
       ],
       "openingValues": {},
       "goals": {
@@ -6507,51 +6733,51 @@
         "#": 3,
         "gilding": 50,
         "|": 3,
-        "scroll": 3
+        "t": 3
       },
       "seed": 55440,
       "maxRank": 9,
       "lesson": [],
-      "moves": 36,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
       "foolArrival": 0,
       "copperEvery": 7,
       "saltStock": 4,
-      "randomIntervals": {"salt": 3, "copperOre": 5},
+      "randomIntervals": {
+        "salt": 2,
+        "copperOre": 4,
+        "tin": 4
+      },
       "gilding": true,
-      "scrolls": [
-        "B2",
-        "C7",
-        "B3"
-      ]
+      "tinEvery": 5
     },
     {
       "id": "167",
       "scene": "chariot167",
       "textKey": "chariot167",
       "board": [
-        "CWCOWCSC",
-        "O_S|CWz.",
-        "WSOCSWH.",
-        ">WSCSzOW",
-        "._COCWSC",
-        "OSCSSC_O",
-        "OWWCOWOO"
+        "WWSOWSOC",
+        "C_C|SOz.",
+        "WOOCSSH.",
+        ">WSWCzOC",
+        "._COSSCO",
+        "WSWCSO_S",
+        "WWWCOCOS"
       ],
       "openingValues": {},
       "goals": {
         "canal": 7,
-        "z": 5,
-        "gilding": 52,
+        "z": 10,
         "|": 3,
-        "scroll": 3
+        "scroll": 3,
+        "t": 6
       },
       "seed": 52605,
       "maxRank": 9,
       "lesson": [],
-      "moves": 24,
+      "moves": 30,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -6560,12 +6786,15 @@
         "B4 C4 D4 E4 E5 E6 D6 C6 C7"
       ],
       "silverEvery": 9,
-      "gilding": true,
       "scrolls": [
-        "E3",
+        "G2",
         "D5",
-        "C3"
-      ]
+        "F4"
+      ],
+      "tinEvery": 5,
+      "randomIntervals": {
+        "tin": 4
+      }
     },
     {
       "id": "168",
@@ -6585,7 +6814,7 @@
       "goals": {
         "m": 3,
         "r": 3,
-        "canal": 3,
+        "canal": 4,
         "u": 3,
         "t": 3
       },
@@ -6605,7 +6834,7 @@
       "foolArrival": 0,
       "copperEvery": 7,
       "canals": [
-        "D7 E7 F7 G7 H7"
+        "D7 E7 F7 G7 H7 H6"
       ],
       "sulfurEvery": 5,
       "tinEvery": 8
@@ -6633,57 +6862,66 @@
       "seed": 55125,
       "maxRank": 9,
       "lesson": [],
-      "moves": 36,
+      "moves": 26,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
       "sulfurEvery": 5,
       "sulfurStock": 4,
-      "facing": {"D4": 0, "G5": 1, "F2": 0},
-      "randomIntervals": {"sulfur": 7}
+      "facing": {
+        "D4": 0,
+        "G5": 1,
+        "F2": 0
+      },
+      "randomIntervals": {
+        "sulfur": 7
+      }
     },
     {
       "id": "170",
       "scene": "chariot170",
       "textKey": "chariot170",
       "board": [
-        "CCSCCOOC",
-        "SOtWS[SC",
-        ".CCSaC_S",
-        ".S[LStO.",
-        "SSCCSWS.",
-        "S>CSC[CC",
-        "SSCCCCOS"
+        "SSSSSSSS",
+        "SSS[SSSS",
+        ".SS[tC_S",
+        ".SaLtCS.",
+        "SSS[SSS.",
+        "S>SSSSSS",
+        "SSSSSSSS"
       ],
       "openingValues": {},
       "goals": {
         "[": 3,
-        "t": 7,
+        "t": 3,
         "shutter": 3,
         "a": 3,
-        "scroll": 4
+        "scroll": 3
       },
       "seed": 54180,
       "maxRank": 9,
       "lesson": [],
-      "moves": 24,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
       "foolArrival": 0,
-      "facing": {"C4": 0, "F6": 0, "F2": 2},
+      "facing": {
+        "D3": 3,
+        "D2": 1,
+        "D5": 0
+      },
       "shutters": [
         "E5",
-        "D6",
-        "G7"
+        "E3",
+        "F4"
       ],
       "tinEvery": 8,
       "scrolls": [
-        "D5",
-        "C7",
-        "D1",
-        "C6"
+        "E4",
+        "C4",
+        "F3"
       ]
     },
     {
@@ -6694,10 +6932,10 @@
         "OOOOOOOO",
         "OOO.OOOO",
         "OOO.O|OO",
-        "OzOOOOOO",
-        "OOOO._OO",
-        "OOzO.OOO",
-        "OOOrOOOO",
+        "OOrzOOOO",
+        "OOOz._OO",
+        "OOOO.OOO",
+        "OOOOOOOO",
         "OO.O..OO"
       ],
       "openingValues": {},
@@ -6712,28 +6950,30 @@
       "seed": 53235,
       "maxRank": 9,
       "lesson": [],
-      "moves": 36,
+      "moves": 30,
       "difficulty": "normal",
       "sulfurLines": true,
       "foolArrival": 0,
       "vines": [
-        "G8",
-        "G6",
-        "G7"
+        "C3",
+        "C5",
+        "G4"
       ],
       "saltEvery": 0,
       "scrolls": [
-        "B2",
-        "C2",
-        "B1"
+        "D4",
+        "C4",
+        "D5"
       ],
       "silverEvery": 8,
-      "randomIntervals": {"silver": 7},
+      "randomIntervals": {
+        "silver": 7
+      },
       "shutters": [
-        "B7",
-        "G4",
+        "F4",
+        "D6",
         "E4",
-        "G2"
+        "E3"
       ],
       "copperEvery": 7
     },
@@ -6742,26 +6982,26 @@
       "scene": "chariot172",
       "textKey": "chariot172",
       "board": [
-        "SOSCIIWr",
-        ".OCCCINO",
-        "WOWCW.SS",
-        "CWWzCR_O",
-        "W.CWIOWC",
-        "WWrtCSS.",
-        "OCCOSCCS"
+        "WWWCIIWC",
+        ".WWCCINO",
+        "WWWWr.WS",
+        "WWWzrR_W",
+        "W.WWIOWW",
+        "WWWtCSW.",
+        "WCWWSCCS"
       ],
       "openingValues": {},
       "goals": {
-        "r": 10,
+        "r": 6,
         "I": 4,
-        "t": 6,
+        "t": 3,
         "z": 3,
         "scroll": 3
       },
       "seed": 53550,
       "maxRank": 9,
       "lesson": [],
-      "moves": 24,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -6769,9 +7009,9 @@
       "copperEvery": 7,
       "tinEvery": 16,
       "scrolls": [
-        "B3",
-        "F6",
-        "C2"
+        "D4",
+        "E4",
+        "E3"
       ],
       "silverEvery": 8
     },
@@ -6794,15 +7034,15 @@
         "p": 3,
         "ink": 3,
         "canal": 5,
-        "t": 15,
+        "t": 9,
         "|": 3,
         "z": 3,
-        "gilding": 58
+        "r": 3
       },
       "seed": 54495,
       "maxRank": 9,
       "lesson": [],
-      "moves": 16,
+      "moves": 19,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -6816,8 +7056,11 @@
         "G1 F1 E1 D1 C1 C2 B2"
       ],
       "tinEvery": 15,
-      "gilding": true,
-      "silverEvery": 8
+      "silverEvery": 8,
+      "copperEvery": 5,
+      "randomIntervals": {
+        "copperOre": 4
+      }
     },
     {
       "id": "174",
@@ -6881,7 +7124,7 @@
       "lesson": [
         "D4"
       ],
-      "moves": 36,
+      "moves": 34,
       "difficulty": "normal",
       "optionalGuide": true,
       "sulfurEvery": 5,
@@ -6889,10 +7132,12 @@
       "sulfurStock": 3,
       "scrolls": [
         "D3",
-        "G4",
-        "G7"
+        "C5",
+        "A5"
       ],
-      "randomIntervals": {"sulfur": 1},
+      "randomIntervals": {
+        "sulfur": 1
+      },
       "saltEvery": 0
     },
     {
@@ -6901,22 +7146,22 @@
       "textKey": "chariot176",
       "board": [
         ".ppCCp_.",
-        ".C_C_CC.",
-        "C[C|CC[C",
-        "aCTCCzCC",
-        "CCC#1[CC#1",
-        "CCCzCzCC",
-        ".CCC#1CC."
+        ".C_C_#1C.",
+        "CzCCz#1CC",
+        "CCT|z[#1C",
+        "CC[[aCCC",
+        "CCCCCCCC",
+        ".CCCCCC."
       ],
       "openingValues": {},
       "goals": {
         "p": 3,
         "z": 4,
-        "shutter": 3,
         "|": 3,
         "[": 3,
         "a": 3,
-        "#": 3
+        "#": 3,
+        "t": 3
       },
       "seed": 52290,
       "maxRank": 9,
@@ -6927,13 +7172,16 @@
       "difficulty": "normal",
       "silverEvery": 25,
       "sulfurLines": true,
-      "shutters": [
-        "G6",
-        "G4",
-        "G5"
-      ],
-      "facing": {"E5": 0, "G3": 3, "B3": 0},
-      "randomIntervals": {"silver": 4}
+      "facing": {
+        "F4": 0,
+        "D5": 2,
+        "C5": 2
+      },
+      "randomIntervals": {
+        "silver": 5,
+        "tin": 4
+      },
+      "tinEvery": 5
     },
     {
       "id": "177",
@@ -6958,15 +7206,22 @@
       "seed": 55755,
       "maxRank": 0,
       "lesson": [],
-      "moves": 36,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "foolArrival": 0,
-      "facing": {"F2": 2, "F4": 1, "C4": 2},
+      "facing": {
+        "F2": 2,
+        "F4": 1,
+        "C4": 2
+      },
       "saltEvery": 6,
       "copperEvery": 9,
       "gilding": true,
-      "randomIntervals": {"salt": 5, "copperOre": 5}
+      "randomIntervals": {
+        "salt": 5,
+        "copperOre": 5
+      }
     },
     {
       "id": "178",
@@ -7005,12 +7260,15 @@
       "sulfurLines": true,
       "sulfurStock": 3,
       "shutters": [
-        "B1",
-        "H5",
+        "C4",
+        "D6",
         "F3"
       ],
       "silverEvery": 8,
-      "randomIntervals": {"sulfur": 7, "silver": 5}
+      "randomIntervals": {
+        "sulfur": 7,
+        "silver": 5
+      }
     },
     {
       "id": "179",
@@ -7018,42 +7276,41 @@
       "textKey": "chariot179",
       "board": [
         "=OWCWSC|",
-        "Wa.C#1OOW",
-        "CWCC.WtS",
-        ".OCCOYt.",
-        "|WCaOO#1O",
-        "S#1WSO.C|",
-        "OOCO!CSS"
+        "CO.C#1OOW",
+        "CWCC.WCC",
+        ".OCtaYO.",
+        "|CCatC#1O",
+        "S#1WCC.C|",
+        "COCC!CSC"
       ],
       "openingValues": {},
       "goals": {
         "|": 9,
-        "a": 6,
+        "a": 3,
         "#": 3,
         "t": 3,
-        "scroll": 3,
-        "shutter": 3
+        "shutter": 3,
+        "z": 3
       },
       "seed": 56385,
       "maxRank": 9,
       "lesson": [],
-      "moves": 29,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 6,
       "foolArrival": 0,
       "tinEvery": 10,
-      "randomIntervals": {"tin": 11},
-      "scrolls": [
-        "C4",
-        "G7",
-        "D1"
-      ],
+      "randomIntervals": {
+        "tin": 11,
+        "silver": 4
+      },
       "shutters": [
-        "G2",
         "D4",
-        "F2"
-      ]
+        "D5",
+        "E4"
+      ],
+      "silverEvery": 5
     },
     {
       "id": "180",
@@ -7062,9 +7319,9 @@
       "board": [
         ".CCCCCC.",
         ".CCCCCC.",
-        "CIIICCrC",
-        "CC.CzCCC",
-        "CCWCCrC_",
+        "CIIICCCC",
+        "CC.zCCCC",
+        "CCrrCWC_",
         "C|CCCSCC",
         ">CCCCCF.",
         "CCC.C.CC"
@@ -7086,7 +7343,9 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "copperEvery": 7,
-      "randomIntervals": {"copperOre": 6},
+      "randomIntervals": {
+        "copperOre": 6
+      },
       "vines": [
         "D5",
         "C5",
@@ -7117,7 +7376,7 @@
       "maxRank": 9,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 24,
+      "moves": 17,
       "difficulty": "hard",
       "sulfurEvery": 0,
       "sulfurLines": true,
@@ -7147,7 +7406,9 @@
         "C[WCSOOC",
         ".SWCSO[."
       ],
-      "openingValues": {"D4": 5},
+      "openingValues": {
+        "D4": 5
+      },
       "goals": {
         "n": 3,
         "u": 6,
@@ -7158,15 +7419,21 @@
       "lesson": [
         "D4"
       ],
-      "moves": 34,
+      "moves": 31,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
       "sulfurEvery": 5,
       "sulfurStock": 4,
-      "facing": {"B6": 0, "H5": 3, "G7": 0},
-      "randomIntervals": {"sulfur": 15}
+      "facing": {
+        "B6": 0,
+        "H5": 3,
+        "G7": 0
+      },
+      "randomIntervals": {
+        "sulfur": 15
+      }
     },
     {
       "id": "183",
@@ -7200,7 +7467,12 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "silverEvery": 7,
-      "facing": {"D4": 0, "G2": 2, "B3": 1, "D6": 2},
+      "facing": {
+        "D4": 0,
+        "G2": 2,
+        "B3": 1,
+        "D6": 2
+      },
       "gilding": true,
       "tinEvery": 8,
       "copperEvery": 7
@@ -7221,23 +7493,26 @@
       ],
       "openingValues": {},
       "goals": {
-        "u": 3,
+        "u": 8,
         "I": 3,
         "r": 3,
         "ink": 3,
-        "canal": 3
+        "canal": 4
       },
       "seed": 92284,
       "maxRank": 0,
       "lesson": [],
-      "moves": 27,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
       "sulfurEvery": 3,
       "sulfurStock": 4,
-      "randomIntervals": {"sulfur": 4, "copperOre": 6},
+      "randomIntervals": {
+        "sulfur": 4,
+        "copperOre": 6
+      },
       "copperEvery": 4,
       "ink": [
         "B5",
@@ -7245,7 +7520,7 @@
         "B6"
       ],
       "canals": [
-        "D6 C6 C7 D7 E7"
+        "D6 C6 C7 D7 E7 F7"
       ]
     },
     {
@@ -7262,8 +7537,8 @@
         "CCIICCCC",
         "CCICC#1C#1",
         "..CCCC..",
-        "CCC#1CaCC",
-        "CCCCaCCC",
+        "CCC#1CCCC",
+        "aaCCCCCC",
         "CCCCCCC.",
         "C.CC.CC."
       ],
@@ -7289,7 +7564,9 @@
         "E7",
         "D8"
       ],
-      "randomIntervals": {"salt": 4}
+      "randomIntervals": {
+        "salt": 4
+      }
     },
     {
       "id": "186",
@@ -7317,14 +7594,17 @@
       "seed": 92296,
       "maxRank": 9,
       "lesson": [],
-      "moves": 36,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 6,
       "foolArrival": 0,
       "gilding": true,
       "silverEvery": 8,
-      "randomIntervals": {"salt": 3, "silver": 7}
+      "randomIntervals": {
+        "salt": 3,
+        "silver": 7
+      }
     },
     {
       "id": "187",
@@ -7346,30 +7626,34 @@
         "canal": 8,
         "p": 3,
         "r": 3,
-        "gilding": 56,
-        "t": 3
+        "t": 3,
+        "z": 3
       },
       "seed": 92287,
       "maxRank": 9,
       "lesson": [],
-      "moves": 36,
+      "moves": 29,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
       "ink": [
-        "D4",
-        "D5",
-        "D2"
+        "G5",
+        "G6",
+        "F8"
       ],
       "canals": [
         "C3 C4 B4 B5 B6 B7",
         "E4 E3 E2 F2 G2 G1"
       ],
-      "gilding": true,
       "copperEvery": 7,
       "tinEvery": 8,
-      "randomIntervals": {"copperOre": 5, "tin": 3}
+      "randomIntervals": {
+        "copperOre": 5,
+        "tin": 3,
+        "silver": 4
+      },
+      "silverEvery": 5
     },
     {
       "id": "188",
@@ -7406,11 +7690,15 @@
       },
       "saltEvery": 0,
       "foolArrival": 0,
-      "facing": {"H3": 3, "C5": 1, "F5": 0},
+      "facing": {
+        "H3": 3,
+        "C5": 1,
+        "F5": 0
+      },
       "scrolls": [
         "C6",
-        "D3",
-        "D6"
+        "C2",
+        "C8"
       ],
       "silverEvery": 8,
       "tinEvery": 7
@@ -7435,7 +7723,9 @@
         ".SOWCuC.",
         "CCCSS.S."
       ],
-      "openingValues": {"F5": 10},
+      "openingValues": {
+        "F5": 10
+      },
       "goals": {
         "u": 4,
         "#": 3,
@@ -7446,7 +7736,7 @@
       "lesson": [
         "F5"
       ],
-      "moves": 31,
+      "moves": 28,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -7454,7 +7744,9 @@
       "sulfurEvery": 5,
       "sulfurStock": 4,
       "optionalGuide": true,
-      "randomIntervals": {"sulfur": 4}
+      "randomIntervals": {
+        "sulfur": 4
+      }
     },
     {
       "id": "190",
@@ -7474,10 +7766,10 @@
       "goals": {
         "canal": 7,
         "m": 3,
-        "scroll": 3,
         "n": 3,
         "shutter": 3,
-        "r": 3
+        "r": 3,
+        "t": 3
       },
       "seed": 92292,
       "maxRank": 10,
@@ -7490,18 +7782,17 @@
       "canals": [
         "D5 D4 D3 D2 E2 F2 F3 F4 F5"
       ],
-      "scrolls": [
-        "E3",
-        "D4",
-        "G3"
-      ],
       "shutters": [
-        "C3",
-        "C2",
-        "C5"
+        "F4",
+        "F3",
+        "B7"
       ],
       "copperEvery": 7,
-      "randomIntervals": {"copperOre": 3}
+      "randomIntervals": {
+        "copperOre": 3,
+        "tin": 4
+      },
+      "tinEvery": 5
     },
     {
       "id": "191",
@@ -7512,22 +7803,22 @@
         ".OOqWW=W",
         ".CSSC|OV",
         "OOCOaa!S",
-        "WSOCqSC<",
-        "COOtW_L.",
-        "OWCCC..."
+        "WSOSqOW<",
+        "WOOtW_L.",
+        "OWWCC..."
       ],
       "openingValues": {},
       "goals": {
         "I": 3,
         "|": 3,
         "n": 3,
-        "t": 3,
-        "a": 4
+        "t": 7,
+        "a": 8
       },
       "seed": 92289,
       "maxRank": 10,
       "lesson": [],
-      "moves": 36,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 6,
@@ -7558,11 +7849,15 @@
       "seed": 92290,
       "maxRank": 10,
       "lesson": [],
-      "moves": 28,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "foolArrival": 0,
-      "facing": {"D3": 0, "F6": 0, "C2": 1},
+      "facing": {
+        "D3": 0,
+        "F6": 0,
+        "C2": 1
+      },
       "saltEvery": 0
     },
     {
@@ -7600,29 +7895,37 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
-      "facing": {"D4": 0, "C6": 2, "E6": 2, "F4": 0, "G7": 2},
-      "randomIntervals": {"salt": 5}
+      "facing": {
+        "D4": 0,
+        "C6": 2,
+        "E6": 2,
+        "F4": 0,
+        "G7": 2
+      },
+      "randomIntervals": {
+        "salt": 5
+      }
     },
     {
       "id": "194",
       "scene": "justice194",
       "textKey": "justice194",
       "board": [
-        ".CppWpC.",
-        "O.CCWW.S",
-        "MOOWSOCT",
-        "SarOOOWS",
-        "SWOOuOOS",
-        "S.OWrS.C",
-        ".SOWSOW."
+        ".CppCpC.",
+        "C.CCCC.C",
+        "MOOCCuCT",
+        "CCCCOCCC",
+        "CCCCCCCC",
+        "C.rarC.C",
+        ".CCCCCC."
       ],
       "openingValues": {},
       "goals": {
         "p": 3,
-        "r": 4,
-        "scroll": 3,
+        "r": 3,
         "a": 3,
-        "u": 3
+        "u": 3,
+        "shutter": 3
       },
       "seed": 92294,
       "maxRank": 0,
@@ -7638,13 +7941,15 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "copperEvery": 7,
-      "randomIntervals": {"copperOre": 18},
-      "scrolls": [
-        "B1",
-        "E6",
-        "C4"
-      ],
-      "sulfurEvery": 5
+      "randomIntervals": {
+        "copperOre": 2
+      },
+      "sulfurEvery": 5,
+      "shutters": [
+        "D6",
+        "C6",
+        "E6"
+      ]
     },
     {
       "id": "195",
@@ -7660,14 +7965,16 @@
         "uCWSCCaS",
         "W.WCCWC."
       ],
-      "openingValues": {"C4": 5},
+      "openingValues": {
+        "C4": 5
+      },
       "ink": [
         "D4",
         "D5",
         "C5"
       ],
       "goals": {
-        "a": 4,
+        "a": 10,
         "u": 5,
         "ink": 3
       },
@@ -7691,14 +7998,14 @@
       "scene": "justice196",
       "textKey": "justice196",
       "board": [
-        ".CzCCqC.",
-        "C[C|CICC",
-        "CC.CC.IC",
-        "CCCUCC_C",
-        "CC.CC.CC",
-        "C[CI_C[C",
-        ".CCqCCC.",
-        "CC.CzCCC"
+        ".CCCCCC.",
+        "CCCCICCC",
+        "CC.[I.CC",
+        "CC[UCz_C",
+        "C[.zC.IC",
+        "CC|C_qCC",
+        ".CCCqCC.",
+        "CC.CCCCC"
       ],
       "openingValues": {},
       "goals": {
@@ -7708,42 +8015,45 @@
         "[": 3,
         "z": 3,
         "vine": 3,
-        "scroll": 3
+        "t": 3
       },
       "seed": 92286,
       "maxRank": 10,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 36,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
-      "facing": {"B6": 2, "B2": 0, "G6": 0},
+      "facing": {
+        "D3": 0,
+        "B5": 0,
+        "C4": 3
+      },
       "vines": [
-        "A3",
-        "A4",
-        "A5"
+        "F6",
+        "E7",
+        "F4"
       ],
       "silverEvery": 8,
-      "randomIntervals": {"silver": 7},
-      "scrolls": [
-        "F7",
-        "B4",
-        "E3"
-      ]
+      "randomIntervals": {
+        "silver": 7,
+        "tin": 4
+      },
+      "tinEvery": 5
     },
     {
       "id": "197",
       "scene": "justice197",
       "textKey": "justice197",
       "board": [
-        ".SSu_WW.",
-        "WSSaWUWS",
-        ".SSWWu?.",
-        "WSSS[WWS",
-        "._WSW?W.",
-        "SS?[=W|S",
-        "._[WWSS."
+        ".WWW_WW.",
+        "WWW?WUWW",
+        ".W[|W?W.",
+        "?W[WuuWW",
+        "._W[aWW.",
+        "WWWW=WWW",
+        "._WWWWW."
       ],
       "openingValues": {},
       "goals": {
@@ -7764,12 +8074,21 @@
       "foolArrival": 0,
       "sulfurEvery": 12,
       "sulfurStock": 4,
-      "facing": {"G3": 0, "C6": 3, "F5": 1, "E4": 0, "D6": 0, "C7": 1},
-      "randomIntervals": {"sulfur": 6},
+      "facing": {
+        "D2": 0,
+        "F3": 1,
+        "A4": 3,
+        "C3": 3,
+        "C4": 1,
+        "D5": 3
+      },
+      "randomIntervals": {
+        "sulfur": 2
+      },
       "shutters": [
-        "B2",
-        "C4",
-        "D4"
+        "E4",
+        "E5",
+        "F4"
       ]
     },
     {
@@ -7777,23 +8096,23 @@
       "scene": "justice198",
       "textKey": "justice198",
       "board": [
-        ".SSWOW_.",
-        ".CS?S?Sa",
-        "CCSS?CuO",
-        "WC.COamC",
-        "OOSOOmmS",
-        "WSOzWSS.",
-        ".OWC_WP.",
-        ".WCOCCOW"
+        ".OOOOO_.",
+        ".OOO?OOO",
+        "O?zOOCOO",
+        "O?.OOOOm",
+        "OuOOaaOm",
+        "OOOOmOO.",
+        ".OOO_OP.",
+        ".OOOOOOO"
       ],
       "openingValues": {},
       "goals": {
         "a": 3,
-        "shutter": 3,
         "m": 3,
         "?": 3,
         "z": 3,
-        "u": 3
+        "u": 3,
+        "t": 3
       },
       "seed": 92298,
       "maxRank": 10,
@@ -7809,27 +8128,30 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 5,
-      "shutters": [
-        "H2",
-        "F4",
-        "B5"
-      ],
-      "facing": {"E3": 0, "F2": 3, "D2": 3},
+      "facing": {
+        "B3": 3,
+        "B4": 3,
+        "E2": 0
+      },
       "sulfurEvery": 5,
-      "silverEvery": 8
+      "silverEvery": 8,
+      "tinEvery": 5,
+      "randomIntervals": {
+        "tin": 4
+      }
     },
     {
       "id": "199",
       "scene": "justice199",
       "textKey": "justice199",
       "board": [
-        ".OWROOOS",
-        "WOrWOSOW",
-        "OOOOSWS_",
-        ".tSSOSzS",
-        "_OWOOOOW",
-        ".OOMOWO.",
-        "..OOSO.."
+        ".WOROzCC",
+        "tOCCOCCC",
+        "OSCOrOC_",
+        ".SCOrWOC",
+        "_OWOSCSC",
+        ".CWMOSS.",
+        "..WWWS.."
       ],
       "openingValues": {},
       "goals": {
@@ -7837,7 +8159,7 @@
         "t": 3,
         "z": 3,
         "r": 3,
-        "scroll": 4
+        "u": 3
       },
       "seed": 92299,
       "maxRank": 10,
@@ -7850,13 +8172,11 @@
       "gilding": true,
       "tinEvery": 10,
       "silverEvery": 12,
-      "scrolls": [
-        "G2",
-        "F6",
-        "F3",
-        "C5"
-      ],
-      "copperEvery": 7
+      "copperEvery": 7,
+      "sulfurEvery": 5,
+      "randomIntervals": {
+        "sulfur": 4
+      }
     },
     {
       "id": "200",
@@ -7889,27 +8209,33 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "copperEvery": 7,
-      "randomIntervals": {"copperOre": 3},
+      "randomIntervals": {
+        "copperOre": 3
+      },
       "ink": [
         "G5",
         "F5",
         "G6"
       ],
-      "facing": {"F6": 1, "E2": 2, "G3": 0}
+      "facing": {
+        "F6": 1,
+        "E2": 2,
+        "G3": 0
+      }
     },
     {
       "id": "201",
       "scene": "hermit202",
       "textKey": "hermit202",
       "board": [
-        ".pOppSS.",
-        "OOSSOCTC",
-        "SCOOSSS<",
-        "CSOCOSCS",
-        "SCCOSSOC",
-        ".CCCSSSO",
-        ".CSSOS..",
-        "COOCS..."
+        ".pOppOO.",
+        "OWSOCCTC",
+        "OCOWSSS<",
+        "CSOSOSCO",
+        "OCCOSWOC",
+        ".SCSSWSO",
+        ".WSOOS..",
+        "WOOCC..."
       ],
       "openingValues": {},
       "goals": {
@@ -7919,7 +8245,7 @@
       "seed": 98102,
       "maxRank": 0,
       "lesson": [],
-      "moves": 24,
+      "moves": 16,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -7967,21 +8293,27 @@
       "foolArrival": 0,
       "phosphorusEvery": 8,
       "optionalGuide": true,
-      "facing": {"B5": 1, "E1": 2, "F5": 1},
-      "randomIntervals": {"phosphorus": 10}
+      "facing": {
+        "B5": 1,
+        "E1": 2,
+        "F5": 1
+      },
+      "randomIntervals": {
+        "phosphorus": 10
+      }
     },
     {
       "id": "203",
       "scene": "hermit203",
       "textKey": "hermit203",
       "board": [
-        "...O[W..",
-        ".OO%C[OO",
-        ".Ouu=OWO",
-        "OzOu~W[O",
-        "OOIIOzCS",
-        ".CCI_OO.",
-        "..OOCCO."
+        "...OOO..",
+        ".OOO[OOO",
+        ".%uu=[IO",
+        "OzIu~[OO",
+        "OOOOIzOO",
+        ".OOO_OO.",
+        "..OOOOO."
       ],
       "openingValues": {},
       "goals": {
@@ -8002,9 +8334,17 @@
       "foolArrival": 0,
       "sulfurEvery": 5,
       "sulfurStock": 3,
-      "facing": {"E1": 1, "G4": 3, "F2": 2},
+      "facing": {
+        "E2": 2,
+        "F3": 3,
+        "F4": 3
+      },
       "gilding": true,
-      "randomIntervals": {"sulfur": 7, "silver": 7, "phosphorus": 6},
+      "randomIntervals": {
+        "sulfur": 7,
+        "silver": 7,
+        "phosphorus": 6
+      },
       "silverEvery": 8,
       "phosphorusEvery": 8
     },
@@ -8013,12 +8353,12 @@
       "scene": "hermit204",
       "textKey": "hermit204",
       "board": [
-        "..SWrC..",
-        ".WtWarOW",
-        "WWCKWCS<",
-        "SySO%OaC",
-        "WOtSC=WO",
-        "._OCSEWW",
+        "..WWrC..",
+        ".WtWarWW",
+        "WWCKWWW<",
+        "WyWW%WaC",
+        "WOtWW=WO",
+        "._OWWEWW",
         "..WWWO.."
       ],
       "openingValues": {},
@@ -8027,7 +8367,7 @@
         "t": 3,
         "a": 3,
         "r": 3,
-        "canal": 3
+        "canal": 4
       },
       "seed": 98104,
       "maxRank": 10,
@@ -8041,7 +8381,7 @@
       "tinEvery": 8,
       "copperEvery": 7,
       "canals": [
-        "C6 C7 D7 E7 F7"
+        "C6 C7 D7 E7 F7 F6"
       ]
     },
     {
@@ -8050,14 +8390,14 @@
       "scene": "hermit205",
       "textKey": "hermit205",
       "board": [
-        "SWCOCW..",
-        "_O!SOOW.",
-        "COSRCWSC",
-        "SCSCMOWO",
-        "..WSSWC.",
-        ".SOWOWO_",
-        ".tCu~~C.",
-        "SCC.COOO"
+        "CCCCCC..",
+        "_C!CCOC.",
+        "CCCRWCSC",
+        "CC~~MCCC",
+        "..utCCC.",
+        ".SCCCCC_",
+        ".CCCCCC.",
+        "CCC.COCC"
       ],
       "openingValues": {},
       "goals": {
@@ -8081,17 +8421,20 @@
         "C4 C5 C6 D6 E6 F6 F5 F4 G4"
       ],
       "vines": [
-        "C7",
-        "C6",
-        "D6"
+        "B4",
+        "C5",
+        "E3"
       ],
       "shutters": [
-        "F2",
-        "E2",
-        "B3"
+        "D4",
+        "C4",
+        "D5"
       ],
       "phosphorusEvery": 8,
-      "randomIntervals": {"salt": 6, "phosphorus": 7},
+      "randomIntervals": {
+        "salt": 6,
+        "phosphorus": 7
+      },
       "sulfurEvery": 5,
       "tinEvery": 8
     },
@@ -8100,14 +8443,14 @@
       "scene": "hermit206",
       "textKey": "hermit206",
       "board": [
-        ".SCSCCC.",
-        "CSSzqqS.",
-        ">SISSCSS",
-        "SCCCISSS",
-        "CC~SC!SC",
-        ".C~SISC.",
-        ".SSSSS..",
-        "CCSCSCSC"
+        ".CCCCCC.",
+        "CCSzqqC.",
+        ">CISCCSS",
+        "SCCCICSC",
+        "CC~SC!CC",
+        ".C~CISC.",
+        ".SCCCC..",
+        "CCSCCCCC"
       ],
       "openingValues": {},
       "goals": {
@@ -8132,7 +8475,10 @@
         "D2"
       ],
       "phosphorusEvery": 8,
-      "randomIntervals": {"silver": 7, "phosphorus": 3}
+      "randomIntervals": {
+        "silver": 7,
+        "phosphorus": 3
+      }
     },
     {
       "id": "207",
@@ -8158,14 +8504,21 @@
       "seed": 98107,
       "maxRank": 0,
       "lesson": [],
-      "moves": 24,
+      "moves": 19,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
       "phosphorusEvery": 8,
-      "facing": {"D4": 0, "C2": 2, "D6": 2},
-      "randomIntervals": {"phosphorus": 6, "copperOre": 7},
+      "facing": {
+        "D4": 0,
+        "C2": 2,
+        "D6": 2
+      },
+      "randomIntervals": {
+        "phosphorus": 6,
+        "copperOre": 7
+      },
       "copperEvery": 9,
       "gilding": true,
       "sulfurEvery": 5
@@ -8204,11 +8557,13 @@
         "start": "B4",
         "home": "G6"
       },
-      "randomIntervals": {"phosphorus": 7},
+      "randomIntervals": {
+        "phosphorus": 7
+      },
       "scrolls": [
-        "E6",
-        "G3",
-        "B6"
+        "D4",
+        "D3",
+        "D5"
       ]
     },
     {
@@ -8216,14 +8571,14 @@
       "scene": "hermit209",
       "textKey": "hermit209",
       "board": [
-        "...WW#1..",
-        ".CCWOCW.",
-        "_CWW|COC",
-        "CC#1WOO#1O",
-        "_CCW~~OO",
-        ".=WOraO.",
-        "...WOW..",
-        "WOOOCOC."
+        "...OOO..",
+        ".OO#1OOO.",
+        "_OOO#1OOO",
+        "O#1Cr|OOO",
+        "_O~~WOOO",
+        ".=OaOOO.",
+        "...OOO..",
+        "OOOOOOO."
       ],
       "openingValues": {},
       "goals": {
@@ -8243,18 +8598,20 @@
       "sulfurLines": true,
       "foolArrival": 0,
       "shutters": [
-        "G3",
-        "F3",
-        "H3"
+        "D5",
+        "C5",
+        "D6"
       ],
       "saltEvery": 5,
       "ink": [
-        "D5",
-        "C5",
-        "B5"
+        "E5",
+        "C4",
+        "D4"
       ],
       "phosphorusEvery": 8,
-      "randomIntervals": {"phosphorus": 5},
+      "randomIntervals": {
+        "phosphorus": 2
+      },
       "copperEvery": 7
     },
     {
@@ -8264,12 +8621,12 @@
       "textKey": "hermit210",
       "board": [
         ".pppSC..",
-        "WCSSqqt.",
-        "Wt?OCSHC",
-        "WOWCS?S_",
-        ".S?WOCOO",
-        "WCO?WWW.",
-        ".SWWSO.."
+        "CCSSqqt.",
+        "St?CCSHO",
+        "OSOSS?W_",
+        ".S?SSWOC",
+        "WCS?CWW.",
+        ".WCCOS.."
       ],
       "openingValues": {},
       "goals": {
@@ -8277,17 +8634,22 @@
         "n": 3,
         "p": 3,
         "canal": 5,
-        "t": 3
+        "t": 9
       },
       "seed": 98112,
       "maxRank": 10,
       "lesson": [],
-      "moves": 31,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
-      "facing": {"D6": 1, "F4": 0, "C3": 0, "C5": 3},
+      "facing": {
+        "D6": 2,
+        "F4": 3,
+        "C3": 0,
+        "C5": 0
+      },
       "canals": [
         "E1 D1 C1 B1 B2 A2 A3"
       ],
@@ -8298,13 +8660,13 @@
       "scene": "hermit211",
       "textKey": "hermit211",
       "board": [
-        "SCOCCCC.",
-        ">IOSCCI.",
-        ".PCOSr~%",
-        "OC|WSISW",
-        "WCSSWSSO",
-        ".WICWWC.",
-        "..OCSC.."
+        "SSSSSSS.",
+        ">IOSSSI.",
+        ".PSOSr~%",
+        "SS|SSISS",
+        "SSSSSSSS",
+        ".SICSSS.",
+        "..SSSS.."
       ],
       "openingValues": {},
       "goals": {
@@ -8317,7 +8679,7 @@
       "seed": 98109,
       "maxRank": 0,
       "lesson": [],
-      "moves": 32,
+      "moves": 31,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -8332,13 +8694,13 @@
       "scene": "hermit212",
       "textKey": "hermit212",
       "board": [
-        "..OWSO..",
+        "..OqSO..",
         ".COCWCCS",
         "CSSW=WS<",
-        "CqSNCWWS",
-        ".OOWqO✿.",
+        "CWSNCWWS",
+        ".OOWCO✿.",
         ".O✿OWOC.",
-        "..OCCWO.",
+        "..OCqWO.",
         ".CC✿SSS."
       ],
       "openingValues": {},
@@ -8366,28 +8728,28 @@
       "scene": "hermit213",
       "textKey": "hermit213",
       "board": [
-        "..WOWW..",
-        "O_W|CWC.",
-        "OSCWCCWW",
-        "SzWtCWCC",
-        "WO✿a✿SCW",
-        ".OCa✿OWC",
-        "..CCOW..",
-        ".WWW.CW."
+        "..WCOC..",
+        "S_S|WCC.",
+        "OSOSSOCC",
+        "CzCWWCSS",
+        "OO✿O✿OSS",
+        ".OaW✿COW",
+        "..atWC..",
+        ".CSO.WO."
       ],
       "openingValues": {},
       "goals": {
-        "a": 3,
+        "a": 9,
         "flower": 3,
         "|": 3,
         "vine": 3,
-        "z": 3,
-        "t": 3
+        "z": 10,
+        "t": 9
       },
       "seed": 98113,
       "maxRank": 10,
       "lesson": [],
-      "moves": 24,
+      "moves": 16,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -8398,7 +8760,9 @@
         "C7",
         "D7"
       ],
-      "randomIntervals": {"salt": 7},
+      "randomIntervals": {
+        "salt": 7
+      },
       "tinEvery": 8,
       "silverEvery": 8
     },
@@ -8427,7 +8791,7 @@
       "seed": 98114,
       "maxRank": 10,
       "lesson": [],
-      "moves": 32,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -8438,10 +8802,12 @@
         "start": "B3",
         "home": "B5"
       },
-      "randomIntervals": {"copperOre": 15},
+      "randomIntervals": {
+        "copperOre": 15
+      },
       "scrolls": [
-        "E4",
-        "D5",
+        "F3",
+        "F2",
         "G6"
       ]
     },
@@ -8461,7 +8827,7 @@
       ],
       "openingValues": {},
       "goals": {
-        "u": 4,
+        "u": 10,
         "[": 3,
         "m": 3
       },
@@ -8470,7 +8836,7 @@
       "lesson": [
         "E4"
       ],
-      "moves": 36,
+      "moves": 28,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -8478,7 +8844,11 @@
       "sulfurEvery": 5,
       "sulfurStock": 3,
       "optionalGuide": true,
-      "facing": {"C1": 2, "G3": 0, "B4": 2}
+      "facing": {
+        "C1": 2,
+        "G3": 0,
+        "B4": 2
+      }
     },
     {
       "id": "216",
@@ -8487,11 +8857,11 @@
       "textKey": "hermit216",
       "board": [
         "pOOpOp..",
-        "OOaOIOO.",
-        "OO_OO[OO",
-        "OIOZ[Oa.",
-        "[OqOOqO.",
-        "OISO_OO.",
+        "OOOOOOO.",
+        "OO_qOOOO",
+        "OO[ZI[O.",
+        "O[aqaIO.",
+        "OOIO_OO.",
         "OOOOOOO."
       ],
       "openingValues": {},
@@ -8501,8 +8871,8 @@
         "n": 3,
         "I": 3,
         "[": 3,
-        "scroll": 4,
-        "shutter": 3
+        "shutter": 3,
+        "t": 3
       },
       "seed": 98110,
       "maxRank": 10,
@@ -8512,19 +8882,21 @@
       "sulfurLines": true,
       "saltEvery": 6,
       "foolArrival": 0,
-      "randomIntervals": {"salt": 6},
-      "facing": {"F3": 1, "A5": 2, "E4": 0},
-      "scrolls": [
-        "G6",
-        "B2",
-        "G2",
-        "C7"
-      ],
+      "randomIntervals": {
+        "salt": 4,
+        "tin": 4
+      },
+      "facing": {
+        "C4": 1,
+        "B5": 0,
+        "F4": 1
+      },
       "shutters": [
-        "B1",
-        "E7",
-        "B3"
-      ]
+        "A1",
+        "D5",
+        "D3"
+      ],
+      "tinEvery": 5
     },
     {
       "id": "217",
@@ -8559,12 +8931,19 @@
       "foolArrival": 0,
       "sulfurEvery": 3,
       "sulfurStock": 2,
-      "randomIntervals": {"sulfur": 5},
-      "facing": {"C5": 3, "E7": 2, "C3": 3, "B6": 3},
+      "randomIntervals": {
+        "sulfur": 5
+      },
+      "facing": {
+        "C5": 3,
+        "E7": 2,
+        "C3": 3,
+        "B6": 3
+      },
       "ink": [
-        "G5",
-        "C7",
-        "G3"
+        "E1",
+        "B1",
+        "F1"
       ]
     },
     {
@@ -8572,23 +8951,23 @@
       "scene": "hermit218",
       "textKey": "hermit218",
       "board": [
-        "..COuO..",
-        ".OttmmO.",
-        "OWOOWm_O",
-        "OOFzWOOO",
-        "OWOOUOWW",
-        ".WzOOOO.",
-        ".OW_OWO.",
-        "OOW.O.O."
+        "..OOOO..",
+        ".OttOOO.",
+        "OWOOOO_O",
+        "OOFOmOOO",
+        "OOO|UOWO",
+        ".OOOuOO.",
+        ".OO_mmO.",
+        "OOO.O.O."
       ],
       "openingValues": {},
       "goals": {
         "scroll": 3,
         "t": 3,
         "shutter": 3,
-        "z": 3,
         "m": 3,
-        "u": 3
+        "u": 3,
+        "|": 3
       },
       "seed": 98118,
       "maxRank": 10,
@@ -8604,18 +8983,19 @@
         "home": "G5"
       },
       "scrolls": [
-        "F6",
-        "C5",
-        "E4"
+        "E6",
+        "C2",
+        "D2"
       ],
       "shutters": [
-        "F4",
-        "B5",
-        "E3"
+        "E7",
+        "F7",
+        "E4"
       ],
       "tinEvery": 8,
-      "silverEvery": 8,
-      "randomIntervals": {"silver": 5, "tin": 6},
+      "randomIntervals": {
+        "tin": 3
+      },
       "sulfurEvery": 5
     },
     {
@@ -8623,14 +9003,14 @@
       "scene": "hermit219",
       "textKey": "hermit219",
       "board": [
-        ".SSSCS..",
-        "IMCCICC.",
-        "CC!CCS|C",
-        "CCCCI?C?",
-        "CCr=CC?S",
-        ".CrC!SS.",
-        "..SCCS..",
-        "SSSC.CCC"
+        ".SSSSS..",
+        "SMICSSS.",
+        "CS!SIISC",
+        "SSrrS?S?",
+        "CSS=|S?S",
+        ".SSS!SS.",
+        "..SSSS..",
+        "SSSC.SSS"
       ],
       "openingValues": {},
       "goals": {
@@ -8654,13 +9034,19 @@
         "B5 C5 C6 D6 E6 F6 F5"
       ],
       "ink": [
-        "D7",
-        "C8",
-        "E7"
+        "D4",
+        "D3",
+        "C4"
       ],
-      "facing": {"G5": 2, "H4": 2, "F4": 1},
+      "facing": {
+        "G5": 2,
+        "H4": 2,
+        "F4": 1
+      },
       "copperEvery": 7,
-      "randomIntervals": {"copperOre": 5}
+      "randomIntervals": {
+        "copperOre": 5
+      }
     },
     {
       "id": "220",
@@ -8669,8 +9055,8 @@
       "board": [
         "..CCSC..",
         ".C#1CS#1C.",
-        "C✿O~SO✿C",
-        "WW%WZSWS",
+        "C✿%~SO✿C",
+        "WWOWZSWS",
         ".CO#1O✿O.",
         ".SWO#1SS.",
         "..O✿CW..",
@@ -8687,12 +9073,14 @@
       "seed": 98120,
       "maxRank": 0,
       "lesson": [],
-      "moves": 30,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "foolArrival": 0,
       "phosphorusEvery": 8,
-      "randomIntervals": {"phosphorus": 8},
+      "randomIntervals": {
+        "phosphorus": 8
+      },
       "vines": [
         "H3",
         "C3",
@@ -8749,16 +9137,16 @@
       ],
       "openingValues": {},
       "goals": {
-        "@": 10,
+        "@": 6,
         "[": 3,
-        "z": 10
+        "z": 6
       },
       "seed": 107922,
       "maxRank": 10,
       "lesson": [
         "D6"
       ],
-      "moves": 25,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -8766,19 +9154,23 @@
       "optionalGuide": true,
       "antimonyEvery": 19,
       "silverEvery": 22,
-      "facing": {"F3": 3, "E5": 1, "D7": 1}
+      "facing": {
+        "F3": 3,
+        "E5": 1,
+        "D7": 1
+      }
     },
     {
       "id": "223",
       "scene": "wheel223",
       "textKey": "wheel223",
       "board": [
-        ".SOWOW..",
-        "W[S[O[OW",
-        ">OWOOO#1O",
-        "WSCOaCWO",
+        ".OOOOW..",
+        "O[O[O[OO",
+        ">OOOOO#1O",
+        "OSCOaOOO",
         "OW#1uOuaO",
-        ".OOW@WW.",
+        ".OOW@OO.",
         ".WWO@#1..",
         "OO.OOOOO"
       ],
@@ -8808,8 +9200,15 @@
         "D5",
         "E4"
       ],
-      "randomIntervals": {"salt": 12, "sulfur": 8},
-      "facing": {"D2": 3, "F2": 0, "B2": 1}
+      "randomIntervals": {
+        "salt": 12,
+        "sulfur": 8
+      },
+      "facing": {
+        "D2": 1,
+        "F2": 3,
+        "B2": 1
+      }
     },
     {
       "id": "224",
@@ -8825,25 +9224,31 @@
         "SCWOWWWO",
         ".SWCSSS."
       ],
-      "openingValues": {"F1": 8},
+      "openingValues": {
+        "F1": 8
+      },
       "goals": {
         "p": 3,
         "r": 3,
         "a": 3,
         "ink": 3,
         "@": 3,
-        "canal": 3
+        "canal": 4
       },
       "seed": 107924,
       "maxRank": 10,
       "lesson": [],
-      "moves": 36,
+      "moves": 26,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 6,
       "foolArrival": 0,
       "copperEvery": 8,
-      "randomIntervals": {"salt": 5, "copperOre": 7, "antimony": 5},
+      "randomIntervals": {
+        "salt": 5,
+        "copperOre": 7,
+        "antimony": 5
+      },
       "ink": [
         "C1",
         "D1",
@@ -8851,7 +9256,7 @@
       ],
       "antimonyEvery": 8,
       "canals": [
-        "B2 C2 C3 D3 E3"
+        "B2 C2 C3 D3 E3 F3"
       ]
     },
     {
@@ -8890,9 +9295,9 @@
       "sulfurStock": 3,
       "gilding": true,
       "shutters": [
-        "E4",
-        "C4",
-        "B5"
+        "F4",
+        "D2",
+        "D1"
       ],
       "antimonyEvery": 8,
       "tinEvery": 8
@@ -8922,7 +9327,7 @@
       "seed": 107926,
       "maxRank": 10,
       "lesson": [],
-      "moves": 24,
+      "moves": 21,
       "difficulty": "hard",
       "sulfurLines": true,
       "foolArrival": 0,
@@ -8931,21 +9336,25 @@
       "phosphorusEvery": 8,
       "saltEvery": 0,
       "gilding": true,
-      "randomIntervals": {"silver": 6, "phosphorus": 5, "antimony": 7}
+      "randomIntervals": {
+        "silver": 6,
+        "phosphorus": 5,
+        "antimony": 7
+      }
     },
     {
       "id": "227",
       "scene": "wheel227",
       "textKey": "wheel227",
       "board": [
-        ".CWSW...",
-        "W@C?OSCO",
-        "OWzCCKCW",
-        "S~O?COWO",
-        "SrSSOWzC",
-        "WtOO@WS.",
-        "..WOC?.W",
-        "SWS.OOCO"
+        ".CCCC...",
+        "C@C?CCCC",
+        "CCCCCKCC",
+        "C~C?CCCO",
+        "SCCrtCzC",
+        "CCCz@CC.",
+        "..WCC?.C",
+        "CWS.COCC"
       ],
       "openingValues": {},
       "goals": {
@@ -8965,12 +9374,16 @@
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
-      "facing": {"D4": 2, "D2": 0, "F7": 0},
+      "facing": {
+        "D4": 2,
+        "D2": 0,
+        "F7": 0
+      },
       "copperEvery": 9,
       "ink": [
-        "B5",
-        "C5",
-        "C6"
+        "D5",
+        "D6",
+        "E5"
       ],
       "silverEvery": 8,
       "antimonyEvery": 8,
@@ -8982,14 +9395,14 @@
       "scene": "wheel228",
       "textKey": "wheel228",
       "board": [
-        "..CCOC..",
-        "OCCOCqO.",
-        ">CCOCO@O",
-        "CqCOCmCC",
-        "CSCCWmCO",
-        "OCOO@C_O",
-        "..mOOO..",
-        ".OCCOOCO"
+        "..CCCC..",
+        "CCCCCqC.",
+        ">CCCCCCO",
+        "CqC@@mCC",
+        "CSCCWmCC",
+        "CCOCCC_C",
+        "..mCCC..",
+        ".CCCCOCC"
       ],
       "openingValues": {},
       "goals": {
@@ -9001,7 +9414,7 @@
       "seed": 107928,
       "maxRank": 10,
       "lesson": [],
-      "moves": 36,
+      "moves": 30,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -9012,12 +9425,14 @@
         "home": "E5"
       },
       "scrolls": [
-        "C3",
         "D4",
-        "H4"
+        "E4",
+        "G4"
       ],
       "antimonyEvery": 8,
-      "randomIntervals": {"antimony": 7}
+      "randomIntervals": {
+        "antimony": 7
+      }
     },
     {
       "id": "229",
@@ -9039,7 +9454,9 @@
         "CCCWCSOW",
         ".CCSCWO."
       ],
-      "openingValues": {"E4": 2},
+      "openingValues": {
+        "E4": 2
+      },
       "goals": {
         "p": 3,
         "]": 3,
@@ -9048,12 +9465,16 @@
       "seed": 98106,
       "maxRank": 10,
       "lesson": [],
-      "moves": 36,
+      "moves": 31,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
-      "facing": {"D4": 0, "E3": 0, "F4": 0},
+      "facing": {
+        "D4": 0,
+        "E3": 0,
+        "F4": 0
+      },
       "suggestions": ["B2 C2", "E4"]
     },
     {
@@ -9061,32 +9482,39 @@
       "scene": "wheel230",
       "textKey": "wheel230",
       "board": [
-        "..WSW..",
-        ".SCW?O.",
-        "WSt]W?W",
-        "C?WZ]tH",
-        "OW@SWWC",
-        "S]CW|OO",
-        ".WOCW.."
+        "..WOS..",
+        ".SSS?W.",
+        "WSt]O?O",
+        "W?CZ]tH",
+        "WO@OSCW",
+        "W]OW|WW",
+        ".CSWS.."
       ],
       "openingValues": {},
       "goals": {
-        "t": 8,
+        "t": 10,
         "]": 3,
         "|": 3,
         "?": 3,
-        "@": 3
+        "@": 10
       },
       "seed": 107932,
       "maxRank": 10,
       "lesson": [],
-      "moves": 29,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
       "tinEvery": 12,
-      "facing": {"D3": 0, "B6": 0, "E4": 1, "F3": 0, "B4": 1, "E2": 0},
+      "facing": {
+        "D3": 3,
+        "B6": 0,
+        "E4": 1,
+        "F3": 3,
+        "B4": 0,
+        "E2": 3
+      },
       "antimonyEvery": 8
     },
     {
@@ -9119,7 +9547,11 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "gilding": true,
-      "facing": {"D6": 0, "G3": 2, "F4": 0}
+      "facing": {
+        "D6": 0,
+        "G3": 2,
+        "F4": 0
+      }
     },
     {
       "id": "232",
@@ -9152,11 +9584,15 @@
       "sulfurLines": true,
       "foolArrival": 0,
       "saltEvery": 0,
-      "facing": {"E5": 0, "D4": 2, "E2": 3},
+      "facing": {
+        "E5": 0,
+        "D4": 2,
+        "E2": 3
+      },
       "vines": [
-        "C7",
-        "E7",
-        "G3"
+        "C1",
+        "B1",
+        "D1"
       ],
       "tinEvery": 8,
       "phosphorusEvery": 8
@@ -9186,7 +9622,7 @@
       "seed": 107933,
       "maxRank": 0,
       "lesson": [],
-      "moves": 32,
+      "moves": 35,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -9194,7 +9630,11 @@
       "saltStock": 4,
       "sulfurEvery": 5,
       "sulfurStock": 3,
-      "facing": {"G6": 0, "E6": 2, "B5": 1},
+      "facing": {
+        "G6": 0,
+        "E6": 2,
+        "B5": 1
+      },
       "canals": [
         "C1 D1 E1 F1 F2 G2 G3"
       ],
@@ -9246,8 +9686,14 @@
         "D2",
         "F2"
       ],
-      "randomIntervals": {"copperOre": 3},
-      "facing": {"D5": 2, "G4": 0, "D7": 2}
+      "randomIntervals": {
+        "copperOre": 3
+      },
+      "facing": {
+        "D5": 2,
+        "G4": 0,
+        "D7": 2
+      }
     },
     {
       "id": "235",
@@ -9286,8 +9732,14 @@
         "D6",
         "D7"
       ],
-      "facing": {"D4": 1, "G5": 0, "D2": 1},
-      "randomIntervals": {"antimony": 6},
+      "facing": {
+        "D4": 1,
+        "G5": 0,
+        "D2": 1
+      },
+      "randomIntervals": {
+        "antimony": 6
+      },
       "saltEvery": 0
     },
     {
@@ -9295,14 +9747,14 @@
       "scene": "wheel236",
       "textKey": "wheel236",
       "board": [
-        "..qSWC..",
-        ".WS#1SSW.",
-        "SW!CSqSS",
-        "SWC&WWWS",
-        "W#1CSIS#1S",
-        ".SWImmu.",
-        "..CCmu..",
-        ".WISCWSO"
+        "..WSWW..",
+        ".WW#1#1SW.",
+        "WW!mqWWW",
+        "WWW&qIWS",
+        "WWWSIW#1W",
+        ".WWImWu.",
+        "..WCmu..",
+        ".WWSWWWW"
       ],
       "openingValues": {},
       "goals": {
@@ -9323,10 +9775,12 @@
       "foolArrival": 0,
       "sulfurEvery": 11,
       "sulfurStock": 3,
-      "randomIntervals": {"sulfur": 7},
+      "randomIntervals": {
+        "sulfur": 7
+      },
       "shutters": [
-        "B3",
-        "G3",
+        "E4",
+        "D3",
         "E3"
       ]
     },
@@ -9335,22 +9789,22 @@
       "scene": "wheel237",
       "textKey": "wheel237",
       "board": [
-        "..CmSS..",
-        ".CmmC]O.",
-        "C]S&OS]O",
-        "OO@C|COC",
-        "SCSONO@S",
-        ".OSOOOC.",
-        "..C@SO..",
-        "CSC.CCCO"
+        "..CmCC..",
+        ".CmmCCO.",
+        "CCC&]@CC",
+        "CCC]C@@C",
+        "CCOCNC]C",
+        ".CCCCCC.",
+        "..CCCC..",
+        "CCC.CCCC"
       ],
       "openingValues": {},
       "goals": {
         "@": 4,
-        "|": 3,
         "]": 3,
         "m": 3,
-        "scroll": 3
+        "scroll": 3,
+        "t": 3
       },
       "seed": 107937,
       "maxRank": 10,
@@ -9361,40 +9815,48 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "antimonyEvery": 19,
-      "facing": {"F2": 0, "G3": 0, "B3": 0},
-      "randomIntervals": {"antimony": 3},
+      "facing": {
+        "D4": 0,
+        "E3": 0,
+        "G5": 0
+      },
+      "randomIntervals": {
+        "antimony": 3,
+        "tin": 4
+      },
       "scrolls": [
-        "C6",
-        "F6",
-        "E7"
-      ]
+        "F4",
+        "F3",
+        "G4"
+      ],
+      "tinEvery": 5
     },
     {
       "id": "238",
       "scene": "wheel238",
       "textKey": "wheel238",
       "board": [
-        "..WWWO..",
-        ".OWO=WO.",
-        "OW]OOWOO",
-        "OzWOOW]O",
-        "WOWWC]WO",
-        ".OzOWOOO",
-        "..WWtW..",
-        "WWO.WOO."
+        "..WCSO..",
+        ".OSO=WO.",
+        "SW]WSWOO",
+        "WzOWCW]W",
+        "OWWCC]WO",
+        ".WzSCOOO",
+        "..WStS..",
+        "CCC.WOO."
       ],
       "openingValues": {},
       "goals": {
-        "r": 3,
+        "r": 10,
         "]": 3,
         "z": 3,
-        "t": 3,
-        "canal": 3
+        "t": 4,
+        "canal": 4
       },
       "seed": 107938,
       "maxRank": 10,
       "lesson": [],
-      "moves": 36,
+      "moves": 30,
       "difficulty": "normal",
       "sulfurLines": true,
       "foolArrival": 0,
@@ -9405,12 +9867,18 @@
         "home": "E5"
       },
       "tinEvery": 8,
-      "randomIntervals": {"copperOre": 2},
+      "randomIntervals": {
+        "copperOre": 2
+      },
       "saltEvery": 0,
-      "facing": {"F5": 2, "C3": 3, "G4": 2},
+      "facing": {
+        "F5": 1,
+        "C3": 2,
+        "G4": 0
+      },
       "silverEvery": 8,
       "canals": [
-        "H4 H5 H6 G6 F6"
+        "H4 H5 H6 G6 F6 E6"
       ]
     },
     {
@@ -9418,23 +9886,23 @@
       "scene": "wheel239",
       "textKey": "wheel239",
       "board": [
-        "..OCOO..",
-        ".OOu%CO.",
-        "OW~OW?OO",
-        "O&OO|OIO",
-        "O?O=C?OO",
-        ".OIOCIO.",
         "..OOOO..",
-        "...OW..."
+        ".OOOWOO.",
+        "O%OOO?OO",
+        "O&OOOOOO",
+        "O?C=|?OO",
+        ".OOC~OC.",
+        "..OOuO..",
+        "...OO..."
       ],
       "openingValues": {},
       "goals": {
         "~": 3,
         "u": 3,
         "|": 3,
-        "I": 3,
         "?": 3,
-        "ink": 3
+        "ink": 3,
+        "t": 3
       },
       "seed": 107939,
       "maxRank": 10,
@@ -9447,13 +9915,22 @@
       "phosphorusEvery": 8,
       "sulfurEvery": 5,
       "sulfurStock": 4,
-      "randomIntervals": {"phosphorus": 5, "sulfur": 6},
-      "facing": {"F5": 0, "F3": 2, "B5": 2},
+      "randomIntervals": {
+        "phosphorus": 5,
+        "sulfur": 6,
+        "tin": 4
+      },
+      "facing": {
+        "F5": 0,
+        "F3": 2,
+        "B5": 2
+      },
       "ink": [
-        "B2",
+        "E7",
         "B3",
-        "C2"
-      ]
+        "E6"
+      ],
+      "tinEvery": 5
     },
     {
       "id": "240",
@@ -9489,9 +9966,9 @@
       "silverEvery": 9,
       "gilding": true,
       "vines": [
-        "D4",
-        "B6",
-        "G5"
+        "D1",
+        "C1",
+        "E1"
       ]
     },
     {
@@ -9539,15 +10016,15 @@
         "CC+OOCOW",
         "SCCNS+WC",
         "WCOCCWSC",
-        ".WSCCWW.",
+        ".WSqCWW.",
         "..SWWW..",
-        ".OWWSCC."
+        ".OWWqCC."
       ],
       "openingValues": {},
       "goals": {
         "+": 3,
         "shutter": 4,
-        "n": 3
+        "n": 6
       },
       "seed": 107942,
       "maxRank": 10,
@@ -9567,7 +10044,9 @@
         "E8",
         "C2"
       ],
-      "randomIntervals": {"zinc": 15}
+      "randomIntervals": {
+        "zinc": 15
+      }
     },
     {
       "id": "243",
@@ -9577,17 +10056,17 @@
         ".CCCCC..",
         "CC+#1CCCC",
         "CCCCCa+C",
-        "CCCCrrCW",
-        "C+CSCCCS",
-        ".CCCSCC.",
-        ".CCC#1C#1.",
+        "CCCCrraW",
+        "C+CSCraS",
+        ".CCraCC.",
+        ".CCa#1C#1.",
         "CC.CCCCC"
       ],
       "openingValues": {},
       "goals": {
-        "r": 3,
+        "r": 5,
         "+": 4,
-        "a": 3,
+        "a": 6,
         "#": 3,
         "ink": 3,
         "shutter": 3
@@ -9603,7 +10082,11 @@
       "copperEvery": 8,
       "zincEvery": 8,
       "saltStock": 4,
-      "randomIntervals": {"zinc": 3, "copperOre": 4, "salt": 5},
+      "randomIntervals": {
+        "zinc": 3,
+        "copperOre": 4,
+        "salt": 5
+      },
       "ink": [
         "D6",
         "D7",
@@ -9620,14 +10103,14 @@
       "scene": "strength244",
       "textKey": "strength244",
       "board": [
-        "..CCSW.S",
-        ".CSaSuCS",
-        "W!SCSCCC",
-        "SSSCW+SC",
-        "CzCCCCW.",
-        ".SSSCCWS",
-        "..CCSW.C",
-        "WSSWWWCS"
+        "..CSSS.S",
+        ".SSSSSCS",
+        "S!S+SSCS",
+        "SS✿Sau✿S",
+        "SSSSzSS.",
+        ".SS✿SSSS",
+        "..SSSS.S",
+        "SSSSSSSS"
       ],
       "openingValues": {},
       "goals": {
@@ -9635,9 +10118,9 @@
         "canal": 8,
         "scroll": 3,
         "a": 3,
-        "vine": 3,
         "z": 3,
-        "+": 3
+        "+": 3,
+        "flower": 3
       },
       "seed": 107944,
       "maxRank": 10,
@@ -9654,17 +10137,16 @@
         "C5 D5 E5 E6 E7 D7"
       ],
       "scrolls": [
-        "D2",
-        "F2",
-        "D4"
+        "E4",
+        "F4",
+        "D3"
       ],
       "saltStock": 6,
-      "vines": [
-        "C7",
-        "F6",
-        "H4"
-      ],
-      "randomIntervals": {"salt": 3, "sulfur": 5, "silver": 3},
+      "randomIntervals": {
+        "salt": 2,
+        "sulfur": 5,
+        "silver": 5
+      },
       "silverEvery": 8,
       "zincEvery": 8
     },
@@ -9674,14 +10156,14 @@
       "scene": "strength245",
       "textKey": "strength245",
       "board": [
-        ".WWCW[..",
-        "W✿C✿CWSC",
+        ".CCCW[..",
+        "C✿C✿CCCC",
         ">C✿C[CtC",
-        "_CWOCWWC",
-        "OOCOC%CC",
-        ".CO~S[C.",
-        "..WWCC..",
-        "..WWCCWW"
+        "_CCCCWCC",
+        "CCCOC%CC",
+        ".CO~C[C.",
+        "..WCCC..",
+        "..WCCCCC"
       ],
       "openingValues": {},
       "goals": {
@@ -9700,7 +10182,11 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "phosphorusEvery": 8,
-      "facing": {"E3": 2, "F1": 3, "F6": 2},
+      "facing": {
+        "E3": 0,
+        "F1": 2,
+        "F6": 2
+      },
       "gilding": true,
       "tinEvery": 8
     },
@@ -9709,13 +10195,13 @@
       "scene": "strength246",
       "textKey": "strength246",
       "board": [
-        "..OOWW..",
-        ".S?+WrW.",
-        "CW?CIO~C",
-        "O?CIICKO",
-        "CC=WWzSC",
-        ".CWSrSC.",
-        "..W!WW.."
+        "..CCCC..",
+        ".C?+CrC.",
+        "CC?CIC~C",
+        "C?CIICKC",
+        "CC=CCzCC",
+        ".CCCrCC.",
+        "..W!WC.."
       ],
       "openingValues": {},
       "goals": {
@@ -9730,14 +10216,18 @@
       "seed": 107956,
       "maxRank": 10,
       "lesson": [],
-      "moves": 29,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
       "silverEvery": 26,
       "gilding": true,
-      "facing": {"B4": 3, "C2": 2, "C3": 1},
+      "facing": {
+        "B4": 3,
+        "C2": 2,
+        "C3": 1
+      },
       "copperEvery": 7,
       "phosphorusEvery": 8,
       "zincEvery": 8
@@ -9749,8 +10239,8 @@
       "board": [
         "..SWCC..",
         ".COSSWC.",
-        "CCzOWzWW",
-        "OCS|WSSS",
+        "CCSOWzWW",
+        "OCS|WzSS",
         "CKCCCCOS",
         ".SCOWCO.",
         "..OO|C..",
@@ -9784,23 +10274,23 @@
       "scene": "strength248",
       "textKey": "strength248",
       "board": [
-        "..OCCq..",
-        ".WCCOCC.",
-        "CCrqO+CC",
-        "CCCCCCCW",
-        "CCCCCWrC",
-        ".OmSYCS.",
+        "..CCCC..",
+        ".WCCCCC.",
+        "CCCCCCCC",
+        "CCCrmqCC",
+        "CC+rCWCC",
+        ".CCCYqC.",
         ".CCCmC..",
-        ".CCOmCS."
+        ".CCCmCC."
       ],
       "openingValues": {},
       "goals": {
         "shutter": 3,
         "n": 3,
         "m": 3,
-        "scroll": 3,
         "r": 3,
-        "+": 3
+        "+": 3,
+        "t": 3
       },
       "seed": 107948,
       "maxRank": 10,
@@ -9816,18 +10306,17 @@
         "home": "F5"
       },
       "shutters": [
-        "C3",
-        "C6",
-        "F1"
+        "D4",
+        "E4",
+        "F6"
       ],
-      "scrolls": [
-        "D5",
-        "B4",
-        "F4"
-      ],
-      "randomIntervals": {"copperOre": 6},
+      "randomIntervals": {
+        "copperOre": 2,
+        "tin": 4
+      },
       "copperEvery": 8,
-      "zincEvery": 8
+      "zincEvery": 8,
+      "tinEvery": 5
     },
     {
       "id": "249",
@@ -9853,7 +10342,7 @@
       "lesson": [
         "B2 B3 B4 B5 A5"
       ],
-      "moves": 24,
+      "moves": 32,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -9861,7 +10350,10 @@
       "optionalGuide": true,
       "saltStock": 4,
       "antimonyEvery": 8,
-      "randomIntervals": {"antimony": 15, "salt": 6}
+      "randomIntervals": {
+        "antimony": 15,
+        "salt": 6
+      }
     },
     {
       "id": "250",
@@ -9895,11 +10387,15 @@
       "sulfurLines": true,
       "foolArrival": 0,
       "saltEvery": 0,
-      "facing": {"E7": 1, "G3": 0, "E5": 0},
+      "facing": {
+        "E7": 1,
+        "G3": 0,
+        "E5": 0
+      },
       "vines": [
-        "G5",
-        "F2",
-        "C5"
+        "D1",
+        "E1",
+        "C1"
       ],
       "silverEvery": 8
     },
@@ -9908,23 +10404,23 @@
       "scene": "strength251",
       "textKey": "strength251",
       "board": [
-        "..WOOW..",
-        "WSS_SSO.",
-        ">WIWWWIW",
-        "OSSWqCO[",
-        "OqSOIOWO",
-        ".WW!W[O.",
-        "..OO[W..",
-        "WOO.OtWW"
+        "..OOOO..",
+        "OOO_OOO.",
+        ">OqOOOOO",
+        "Oq[[IOOO",
+        "OII[OOOO",
+        ".OO!OOO.",
+        "..OOOO..",
+        "OOO.tOOO"
       ],
       "openingValues": {},
       "goals": {
-        "canal": 8,
         "[": 3,
         "n": 3,
         "I": 3,
         "gilding": 51,
-        "t": 3
+        "t": 3,
+        "r": 3
       },
       "seed": 107949,
       "maxRank": 10,
@@ -9933,49 +10429,61 @@
       "difficulty": "hard",
       "sulfurLines": true,
       "foolArrival": 0,
-      "canals": [
-        "D4 C4 B4 B3 B2 C2 D2 E2 F2 F3"
-      ],
-      "facing": {"F6": 3, "H4": 3, "E7": 3},
+      "facing": {
+        "D4": 2,
+        "C4": 3,
+        "D5": 3
+      },
       "saltEvery": 0,
       "gilding": true,
-      "randomIntervals": {"tin": 7},
-      "tinEvery": 8
+      "randomIntervals": {
+        "tin": 3,
+        "copperOre": 2
+      },
+      "tinEvery": 8,
+      "copperEvery": 5
     },
     {
       "id": "252",
       "scene": "strength252",
       "textKey": "strength252",
       "board": [
-        "..COSS..",
-        ".OS@O@S.",
-        "OSCSS]CO",
-        "St=]|tCS",
-        "OO]S+SSO",
-        ".+SS]SS.",
-        "..SWOS..",
-        "OOOC.SSC"
+        "..WOOW..",
+        ".WW@OCO.",
+        "SCOSW]@O",
+        "St=]|OCC",
+        "SS]CCStW",
+        ".+OO]OS.",
+        "..O+OS..",
+        "OOWC.SSO"
       ],
       "openingValues": {},
       "goals": {
         "+": 4,
         "]": 4,
         "|": 3,
-        "@": 4,
-        "t": 7,
+        "@": 9,
+        "t": 8,
         "vine": 3
       },
       "seed": 107950,
       "maxRank": 10,
       "lesson": [],
-      "moves": 25,
+      "moves": 30,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
       "zincEvery": 8,
-      "facing": {"D4": 0, "E6": 2, "C5": 2, "F3": 1},
-      "randomIntervals": {"zinc": 14},
+      "facing": {
+        "D4": 0,
+        "E6": 1,
+        "C5": 1,
+        "F3": 0
+      },
+      "randomIntervals": {
+        "zinc": 14
+      },
       "vines": [
         "G5",
         "G3",
@@ -9989,42 +10497,46 @@
       "scene": "strength253",
       "textKey": "strength253",
       "board": [
-        ".C?OOW..",
-        "mmWOWSS.",
-        "OSO~OSC?",
-        ">WS=?WSW",
-        "SCCKOtSC",
-        ".SSSSCt.",
-        "..SmCW..",
-        "CCWWS..W"
+        ".C?CCW..",
+        "mmWWCSS.",
+        "CCCCWWW?",
+        ">CC=?CWC",
+        "SCWKC~tC",
+        ".CCWCtC.",
+        "..CmCC..",
+        "WCCCC..C"
       ],
       "openingValues": {},
       "goals": {
         "?": 3,
-        "canal": 11,
+        "canal": 12,
         "m": 3,
         "scroll": 3,
-        "t": 8,
-        "~": 4
+        "t": 3,
+        "~": 3
       },
       "seed": 107953,
       "maxRank": 10,
       "lesson": [],
-      "moves": 30,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
-      "facing": {"E4": 2, "H3": 2, "C1": 1},
+      "facing": {
+        "E4": 2,
+        "H3": 2,
+        "C1": 1
+      },
       "canals": [
-        "C6 D6 E6 E7 E8",
+        "C6 D6 E6 E7 E8 D8",
         "D2 E2 F2 F3 F4 G4",
         "C2 C3 B3 B4 B5 C5"
       ],
       "scrolls": [
-        "C4",
-        "E1",
-        "G3"
+        "F5",
+        "G5",
+        "F6"
       ],
       "tinEvery": 8,
       "phosphorusEvery": 8
@@ -10070,8 +10582,16 @@
         "home": "B6"
       },
       "copperEvery": 8,
-      "randomIntervals": {"phosphorus": 7, "copperOre": 3, "zinc": 5},
-      "facing": {"E4": 3, "E2": 1, "A3": 2},
+      "randomIntervals": {
+        "phosphorus": 7,
+        "copperOre": 3,
+        "zinc": 5
+      },
+      "facing": {
+        "E4": 3,
+        "E2": 1,
+        "A3": 2
+      },
       "zincEvery": 8
     },
     {
@@ -10099,7 +10619,7 @@
       "lesson": [
         "D4"
       ],
-      "moves": 35,
+      "moves": 30,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -10108,7 +10628,10 @@
       "saltStock": 4,
       "sulfurEvery": 5,
       "sulfurStock": 3,
-      "randomIntervals": {"salt": 3, "sulfur": 3}
+      "randomIntervals": {
+        "salt": 3,
+        "sulfur": 3
+      }
     },
     {
       "id": "256",
@@ -10118,8 +10641,8 @@
         ".CWSC...",
         "SC#1#1CC..",
         "W+CCCCOC",
-        "OC$JI@@C",
-        "SCSICmW+",
+        "OC$CC@@C",
+        "SCSCCmW+",
         ".mm#1CCS.",
         "..CWO#1..",
         "WW#1WCSW."
@@ -10128,8 +10651,8 @@
         "+": 9,
         "@": 11,
         "#": 5,
-        "I": 3,
-        "m": 3
+        "m": 3,
+        "r": 3
       },
       "seed": 107955,
       "maxRank": 0,
@@ -10141,30 +10664,34 @@
       "foolArrival": 0,
       "antimonyEvery": 7,
       "zincEvery": 8,
-      "randomIntervals": {"antimony": 9}
+      "randomIntervals": {
+        "antimony": 9,
+        "copperOre": 4
+      },
+      "copperEvery": 5
     },
     {
       "id": "257",
       "scene": "strength257",
       "textKey": "strength257",
       "board": [
-        "..WWWS..",
-        ".O]WSqOW",
-        ":WWO|Ou<",
-        "O$::O]SS",
-        "OuO_uO]O",
-        ".:WuW+W.",
-        ".::SqS..",
-        ":W:.SSO."
+        "..SSSS..",
+        ".SSSSSSS",
+        ":SSSC]S<",
+        "S$::q]SS",
+        "SuS_uu]S",
+        ".:Suq+S.",
+        ".::SSS..",
+        ":S:.SSS."
       ],
       "goals": {
         "u": 5,
         ":": 4,
-        "|": 3,
         "]": 3,
         "n": 3,
         "ink": 3,
-        "+": 3
+        "+": 3,
+        "t": 3
       },
       "seed": 107957,
       "maxRank": 10,
@@ -10177,27 +10704,35 @@
       "sulfurEvery": 5,
       "sulfurStock": 3,
       "openingValues": {},
-      "randomIntervals": {"sulfur": 6},
-      "facing": {"C2": 3, "G5": 3, "F4": 2},
+      "randomIntervals": {
+        "sulfur": 3,
+        "tin": 4
+      },
+      "facing": {
+        "G5": 3,
+        "F4": 2,
+        "F3": 3
+      },
       "ink": [
-        "C3",
-        "B3",
-        "D3"
+        "E6",
+        "E4",
+        "F5"
       ],
-      "zincEvery": 8
+      "zincEvery": 8,
+      "tinEvery": 5
     },
     {
       "id": "258",
       "scene": "strength258",
       "textKey": "strength258",
       "board": [
-        "..SOrO..",
-        ".OSSOSO.",
-        "OS~OS]OS",
-        "]O]!SOSK",
-        "SStSOO%O",
-        ".rtOWSO.",
-        "..OSSS.."
+        "..SSSS..",
+        ".OSSSSS.",
+        "SS~tr]SS",
+        "SS]!]OSK",
+        "SStSSS%S",
+        ".rSOWSO.",
+        "..SSSS.."
       ],
       "openingValues": {},
       "goals": {
@@ -10205,7 +10740,7 @@
         "]": 3,
         "r": 3,
         "t": 3,
-        "scroll": 3
+        "z": 3
       },
       "seed": 107958,
       "maxRank": 10,
@@ -10221,24 +10756,29 @@
         "start": "B2",
         "home": "E6"
       },
-      "facing": {"C4": 3, "F3": 2, "A4": 0},
-      "scrolls": [
-        "F6",
-        "G3",
-        "E3"
-      ],
+      "facing": {
+        "C4": 3,
+        "F3": 2,
+        "E4": 0
+      },
       "copperEvery": 7,
       "tinEvery": 8,
-      "randomIntervals": {"copperOre": 5, "tin": 3, "phosphorus": 6}
+      "randomIntervals": {
+        "copperOre": 2,
+        "tin": 5,
+        "phosphorus": 2,
+        "silver": 4
+      },
+      "silverEvery": 5
     },
     {
       "id": "259",
       "scene": "strength259",
       "textKey": "strength259",
       "board": [
-        ".pppOO..",
+        ".pppzO..",
         "CSSSS?O.",
-        ".OzC=S✿O",
+        ".OOC=S✿O",
         "S✿SzS$SC",
         "SO✿SSS?O",
         ".WSSO|O.",
@@ -10268,7 +10808,11 @@
         "C1",
         "E1"
       ],
-      "facing": {"F2": 2, "B8": 1, "G5": 1},
+      "facing": {
+        "F2": 2,
+        "B8": 1,
+        "G5": 1
+      },
       "silverEvery": 8
     },
     {
@@ -10277,21 +10821,21 @@
       "scene": "strength260",
       "textKey": "strength260",
       "board": [
-        "..OOOS..",
-        "OCS+OuO.",
-        ">OaSS:OO",
-        "SOSWS:CW",
-        "WO:OuW+O",
-        ".O:OW:S.",
-        "..:CWO..",
-        "SSOaWOO."
+        "..SOOO..",
+        "OSOOOuO.",
+        ">SaOO:SS",
+        "OOOOa:SO",
+        "OS:Ou++S",
+        ".O:OO:O.",
+        "..:COO..",
+        "OSSOOOO."
       ],
       "goals": {
-        "u": 7,
-        "a": 5,
-        "+": 8,
+        "u": 3,
+        "a": 3,
+        "+": 3,
         ":": 3,
-        "scroll": 4
+        "scroll": 3
       },
       "seed": 107960,
       "maxRank": 0,
@@ -10306,10 +10850,9 @@
       "sulfurStock": 3,
       "zincEvery": 8,
       "scrolls": [
-        "D2",
-        "D8",
-        "E5",
-        "F2"
+        "F5",
+        "E4",
+        "E5"
       ]
     }
   ]

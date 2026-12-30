@@ -1,6 +1,6 @@
 # V · The Pope · 121–140
 
-## Playable deals · version 116
+## Playable deals · version 117
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -11,23 +11,23 @@ On 138 Vines grow while the player works on Salt, Bell and Gilding. On 139 the e
 | 121 | Hard | 6 × 7 | 24 | elephant, 3 scroll, 3 copper ore | 0 |
 | 122 | Normal | 7 × 6 | 24 | 10 sulfur, 10 tin, 3 shutter | 1 |
 | 123 | Normal | 7 × 7 | 24 | 46 gilding, 3 tin, 3 sulfur, 3 scroll | 0 |
-| 124 | Normal | 8 × 8 | 33 | 3 mercury, 4 scroll, 3 copper ore, 3 stone, 3 tin, 3 salt, 3 sulfur | 0 |
+| 124 | Normal | 8 × 8 | 36 | 3 mercury, 3 scroll, 3 copper ore, 3 stone, 3 tin, 3 salt, 3 sulfur | 0 |
 | 125 | Normal | 8 × 8 | 36 | 3 vine, 3 salt, 3 stone, 3 shutter, 3 scroll | 0 |
-| 126 | Hard | 7 × 7 | 20 | 8 copper ore, 45 gilding, 4 stone, 3 canal, 4 scroll, 3 shutter | 0 |
+| 126 | Hard | 7 × 7 | 24 | 4 copper ore, 4 stone, 4 canal, 3 scroll, 3 shutter, 5 sulfur | 0 |
 | 127 | Normal | 8 × 8 | 30 | 4 iron, 3 copper ore, 59 gilding, 3 vine, 3 tin | 0 |
-| 128 | Normal | 8 × 7 | 26 | elephant, 12 sulfur, 10 tin, 3 shutter, 3 iron | 0 |
+| 128 | Normal | 8 × 7 | 28 | elephant, 12 sulfur, 10 tin, 3 shutter, 3 iron | 0 |
 | 129 | Normal | 8 × 8 | 25 | 8 sulfur, 3 bell, 3 mercury | 0 |
 | 130 | Normal | 8 × 8 | 24 | 4 vine, 6 bell, 3 iron, 3 tin, 3 scroll | 0 |
-| 131 | Normal | 8 × 8 | 31 | 5 sulfur, 3 mercury, 7 canal, 3 salt, 3 shutter, 3 copper ore | 0 |
+| 131 | Normal | 8 × 8 | 26 | 5 sulfur, 3 mercury, 7 canal, 3 salt, 3 shutter, 3 copper ore | 0 |
 | 132 | Extra Hard | 8 × 8 | 15 | 3 salt, 3 iron, 3 stone, 61 gilding, 3 vine, 3 tin, 3 shutter | 0 |
 | 133 | Normal | 7 × 8 | 24 | 11 copper ore, 5 stone, 54 gilding, 3 tin, 3 scroll | 0 |
-| 134 | Normal | 8 × 8 | 36 | elephant, 3 salt, 3 shutter, 3 bell, 4 mercury, 3 canal | 0 |
-| 135 | Normal | 7 × 7 | 24 | 16 sulfur, 9 tin, 3 scroll | 0 |
-| 136 | Normal | 8 × 8 | 36 | 5 copper ore, 3 stone, 3 mercury, 3 iron, 3 shutter, 3 salt, 3 tin | 0 |
+| 134 | Normal | 8 × 8 | 36 | elephant, 3 salt, 3 shutter, 3 bell, 4 mercury, 4 canal | 0 |
+| 135 | Normal | 7 × 7 | 27 | 16 sulfur, 9 tin, 3 scroll | 0 |
+| 136 | Normal | 8 × 8 | 34 | 5 copper ore, 3 stone, 3 mercury, 3 iron, 3 shutter, 3 salt, 3 tin | 0 |
 | 137 | Normal | 7 × 7 | 24 | 6 bell, 4 iron, 4 tin, 3 copper ore, 3 salt | 0 |
 | 138 | Normal | 8 × 8 | 36 | 3 bell, 3 vine, 3 salt, 57 gilding | 0 |
 | 139 | Normal | 7 × 8 | 36 | elephant, 3 copper ore, 3 bell, 3 iron, 3 tin | 0 |
-| 140 | Normal | 8 × 8 | 36 | 3 sulfur, 3 iron, 3 mercury, 3 stone, 3 tin, 3 salt | 0 |
+| 140 | Normal | 8 × 8 | 24 | 8 sulfur, 3 iron, 3 mercury, 3 stone, 7 tin, 9 salt | 0 |
 
 On 125 the Magician stays available while branches grow. The recorded Magician route closes B2–G2–G5–B5–B2 and taps E3. The alternate route and the route without a diamond were also renewed.
 

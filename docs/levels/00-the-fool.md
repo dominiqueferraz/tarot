@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 116
+## Playable deals · version 117
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -30,7 +30,7 @@ Only Salt is available on 011 and 012. Scrolls join on 013. The last suit quota 
 | 020 | Normal | 8 × 8 | 36 | 6 salt, 3 scroll, 9 wand | 0 |
 | 021 | Normal | 7 × 7 | 29 | 9 salt, 48 gilding | 0 |
 | 022 | Normal | 7 × 6 | 36 | puppy, 9 salt, 3 scroll | 0 |
-| 023 | Normal | 7 × 7 | 25 | 6 salt, 43 gilding | 0 |
+| 023 | Normal | 7 × 7 | 24 | 8 salt, 43 gilding | 0 |
 | 024 | Hard | 8 × 8 | 24 | 8 salt, 4 scroll | 0 |
 
 ### 005 · The Ferryman’s Fare

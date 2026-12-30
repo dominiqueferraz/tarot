@@ -15,6 +15,30 @@ import 'package:tarot_squared/main.dart';
 import 'saved_puzzles.dart';
 import 'app_test.dart' show english, openPhase, dragStroke;
 
+class _HistoricalCatalog implements PuzzleCatalog {
+  _HistoricalCatalog(this.current, PuzzleDefinition replay)
+    : puzzles = List.unmodifiable([
+        for (final p in current.puzzles) p.id == replay.id ? replay : p,
+      ]);
+
+  final PuzzleCatalog current;
+  @override
+  final List<PuzzleDefinition> puzzles;
+
+  @override
+  int unlockedIndex(String? progress) => current.unlockedIndex(progress);
+
+  @override
+  PuzzleDefinition? next(PuzzleDefinition puzzle) {
+    final i = puzzles.indexOf(puzzle);
+    return i >= 0 && i + 1 < puzzles.length ? puzzles[i + 1] : null;
+  }
+
+  @override
+  String progressAfter(PuzzleDefinition puzzle) =>
+      current.progressAfter(current.puzzles[puzzles.indexOf(puzzle)]);
+}
+
 class _DealSeed extends Fake implements Random {
   _DealSeed(this.seed);
   final int seed;
@@ -143,7 +167,9 @@ void main() {
     expect(
       deal.gilded.map(deal.size.cellLabel),
       unorderedEquals(
-        'E4 E5 D5 A2 B2 C2 D2 D3 D4 C5 B5 A5 A4 A3 B3 C3 B4 C4 E2 A1'.split(' '),
+        'E4 E5 D5 A2 B2 C2 D2 D3 D4 C5 B5 A5 A4 A3 B3 C3 B4 C4 E2 A1'.split(
+          ' ',
+        ),
       ),
     );
     for (final cell in ['E4', 'E5', 'D5', 'C3', 'A1']) {
@@ -195,21 +221,13 @@ void main() {
   testWidgets(
     'historical gilded puppy and house keep their gold after escape',
     (tester) async {
-      final source = jsonDecode(catalogSource);
       final original = catalog;
       addTearDown(() => catalog = original);
-      final board = source['puzzles'][21] as Map;
-      for (
-        var version = PuzzleCatalog.boardVersion - 1;
-        version >= 101;
-        version--
-      ) {
-        if (savedDealOverrides['$version']?['022'] case final Map patch) {
-          board.addAll(patch);
-        }
-      }
-      board.removeWhere((key, value) => value == null);
-      catalog = PuzzleCatalog.parse(jsonEncode(source));
+      final history = replayCatalog(catalogSource);
+      catalog = _HistoricalCatalog(
+        history,
+        history.savedDealPuzzle(history.puzzles[21], 101),
+      );
       await open(tester, '022', 'en', 53);
       final deal = tester
           .widget<ElementPage>(find.byType(ElementPage))

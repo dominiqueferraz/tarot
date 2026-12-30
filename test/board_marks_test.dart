@@ -1277,9 +1277,10 @@ void main() {
     expect(draws, hasLength(9));
   });
   test('two seeds take a crystal through two stages without scoring it', () {
-    final p = PuzzleCatalog.parse(
+    final catalog = replayCatalog(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
-    ).puzzles[211];
+    );
+    final p = catalog.savedDealPuzzle(catalog.puzzles[211], 112);
     final d = ElementDeal(p);
     for (final (i, t) in d.board.indexed) {
       if (t.grain) d.board[i] = ElementTile.cup;

@@ -185,6 +185,9 @@ void main() {
   ) async {
     final source = jsonDecode(catalogSource);
     source['puzzles'][76]['scrolls'][0] = 'A3';
+    source['puzzles'][76]['board'][2] = 'OaOOW_';
+    source['puzzles'][76]['saltEvery'] = 5;
+    source['puzzles'][76]['goals']['a'] = 3;
     source['puzzles'][76]['board'][3] = 'CruWSu';
     final original = catalog;
     addTearDown(() => catalog = original);
@@ -215,6 +218,7 @@ void main() {
     source['puzzles'][43]['saltEvery'] = 5;
     source['puzzles'][43]['goals']['a'] = 3;
     source['puzzles'][43]['board'][2] = 'OauOSS';
+    source['puzzles'][43]['board'][3] = 'W#2S_OW';
     final original = catalog;
     addTearDown(() => catalog = original);
     catalog = PuzzleCatalog.parse(jsonEncode(source));

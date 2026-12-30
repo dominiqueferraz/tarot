@@ -877,7 +877,7 @@ PuzzleDefinition readCompanionBoard(
 class PuzzleCatalog {
   PuzzleCatalog._(this.puzzles);
 
-  static const boardVersion = 116;
+  static const boardVersion = 117;
   static const assetPath = 'assets/puzzles/elements.json';
   static const _clearedPrefix = 'cleared:';
   final List<PuzzleDefinition> puzzles;
@@ -911,14 +911,7 @@ class PuzzleCatalog {
             'Place each flower in its own board square.',
           );
         }
-        if ([
-              level.stains.isNotEmpty,
-              level.opening.contains(ElementTile.mercury),
-              level.vines.isNotEmpty,
-            ].where((present) => present).length >
-            1) {
-          throw const FormatException('Only one contaminant per board.');
-        }
+        level.validateObjectMix();
         if (base.size.columns < 5 || base.size.rows < 5) {
           throw const FormatException(
             'Campaign boards need at least 5 columns and 5 rows.',

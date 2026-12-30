@@ -177,8 +177,33 @@ void main() {
     },
   );
 
-  test('every board offers at most one contaminant', () {
+  test('Canals and Gilding cannot share the spreader slot', () {
+    final catalog = jsonDecode(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    );
+    final board = (catalog['puzzles'] as List).firstWhere(
+      (row) => row['canals'] != null,
+    );
+    board['gilding'] = true;
+    expect(
+      () => PuzzleCatalog.parse(jsonEncode(catalog)),
+      throwsA(
+        isA<FormatException>().having(
+          (error) => error.message,
+          'message',
+          contains('Only one spreader'),
+        ),
+      ),
+    );
+  });
+
+  test('every board offers at most one contaminant and one spreader', () {
     for (final (i, puzzle) in puzzles.indexed) {
+      expect(
+        mixes[i].intersection({'canal', 'gilding'}).length,
+        lessThanOrEqualTo(1),
+        reason: puzzle.id,
+      );
       expect(
         mixes[i].intersection({'vine', 'ink', 'mercury'}).length,
         lessThanOrEqualTo(1),

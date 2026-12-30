@@ -175,7 +175,7 @@ void main() {
     final at = deal.size.parseCell;
     final reserve = ArcanaReserve(saved: ['0', '0', '0', '1', '0']);
     expect(reserve.place(deal, at('C1'), ElementTile.popessRow), isTrue);
-    final stroke = [at('A2'), at('A3')];
+    final stroke = [at('A3'), at('A4')];
     expect(deal.play(stroke), isTrue);
     expect(deal.board[at('C1')], ElementTile.popessColumn);
     final sweep = deal.inspect([at('C1')])!;

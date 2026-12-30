@@ -1,6 +1,6 @@
 # VII · The Chariot · 161–180
 
-## Playable deals · version 116
+## Playable deals · version 117
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -9,24 +9,24 @@ On 163 Copper and Lead share the board with Vines and Gilding. This combination 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 161 | Normal | 8 × 8 | 36 | foals, 3 bell, 3 mercury | 0 |
-| 162 | Normal | 8 × 8 | 36 | 3 lead, 4 sulfur, 3 ink | 1 |
-| 163 | Hard | 8 × 8 | 20 | 3 copper ore, 3 lead, 3 vine, 61 gilding, 3 sulfur, 3 scroll | 0 |
-| 164 | Normal | 8 × 8 | 33 | 3 ink, 3 sulfur, 4 iron, 3 scroll, 3 bell, 3 stone | 0 |
-| 165 | Normal | 8 × 8 | 26 | 3 salt, 3 ink, 3 tin, 3 silver | 0 |
-| 166 | Normal | 8 × 7 | 36 | 3 copper ore, 4 salt, 3 shutter, 3 stone, 50 gilding, 3 bell, 3 scroll | 0 |
-| 167 | Normal | 8 × 7 | 24 | 7 canal, 5 silver, 52 gilding, 3 bell, 3 scroll | 0 |
-| 168 | Hard | 8 × 8 | 16 | foals, 3 mercury, 3 copper ore, 3 canal, 3 sulfur, 3 tin | 0 |
-| 169 | Normal | 8 × 7 | 36 | 6 sulfur, 3 iron, 3 shield | 0 |
-| 170 | Normal | 8 × 7 | 24 | 3 shield, 7 tin, 3 shutter, 3 salt, 4 scroll | 0 |
-| 171 | Normal | 8 × 8 | 36 | 3 bell, 3 vine, 3 silver, 3 scroll, 3 copper ore, 4 shutter | 0 |
-| 172 | Normal | 8 × 7 | 24 | 10 copper ore, 4 iron, 6 tin, 3 silver, 3 scroll | 0 |
-| 173 | Hard | 8 × 8 | 16 | 3 lead, 3 ink, 5 canal, 15 tin, 3 bell, 3 silver, 58 gilding | 0 |
+| 162 | Normal | 8 × 8 | 31 | 3 lead, 4 sulfur, 3 ink | 1 |
+| 163 | Hard | 8 × 8 | 22 | 3 copper ore, 3 lead, 3 vine, 61 gilding, 3 sulfur, 3 scroll | 0 |
+| 164 | Normal | 8 × 8 | 36 | 3 ink, 3 sulfur, 4 iron, 3 scroll, 3 bell, 3 stone | 0 |
+| 165 | Normal | 8 × 8 | 34 | 3 salt, 3 ink, 5 tin, 57 gilding | 0 |
+| 166 | Normal | 8 × 7 | 24 | 3 copper ore, 4 salt, 3 shutter, 3 stone, 50 gilding, 3 bell, 3 tin | 0 |
+| 167 | Normal | 8 × 7 | 30 | 7 canal, 10 silver, 3 bell, 3 scroll, 6 tin | 0 |
+| 168 | Hard | 8 × 8 | 16 | foals, 3 mercury, 3 copper ore, 4 canal, 3 sulfur, 3 tin | 0 |
+| 169 | Normal | 8 × 7 | 26 | 6 sulfur, 3 iron, 3 shield | 0 |
+| 170 | Normal | 8 × 7 | 36 | 3 shield, 3 tin, 3 shutter, 3 salt, 3 scroll | 0 |
+| 171 | Normal | 8 × 8 | 30 | 3 bell, 3 vine, 3 silver, 3 scroll, 3 copper ore, 4 shutter | 0 |
+| 172 | Normal | 8 × 7 | 36 | 6 copper ore, 4 iron, 3 tin, 3 silver, 3 scroll | 0 |
+| 173 | Hard | 8 × 8 | 19 | 3 lead, 3 ink, 5 canal, 9 tin, 3 bell, 3 silver, 3 copper ore | 0 |
 | 174 | Normal | 8 × 8 | 24 | foals, 3 mercury, 3 iron, 3 salt, 3 sulfur | 0 |
-| 175 | Normal | 8 × 7 | 36 | 3 lead, 4 sulfur, 3 scroll | 0 |
-| 176 | Normal | 8 × 7 | 36 | 3 lead, 4 silver, 3 shutter, 3 bell, 3 shield, 3 salt, 3 stone | 0 |
-| 177 | Normal | 8 × 7 | 36 | 3 shield, 3 copper ore, 3 salt, 51 gilding | 0 |
+| 175 | Normal | 8 × 7 | 34 | 3 lead, 4 sulfur, 3 scroll | 0 |
+| 176 | Normal | 8 × 7 | 36 | 3 lead, 4 silver, 3 bell, 3 shield, 3 salt, 3 stone, 3 tin | 0 |
+| 177 | Normal | 8 × 7 | 24 | 3 shield, 3 copper ore, 3 salt, 51 gilding | 0 |
 | 178 | Normal | 8 × 7 | 36 | foals, 3 lead, 4 sulfur, 3 shutter, 3 silver | 0 |
-| 179 | Normal | 8 × 7 | 29 | 9 bell, 6 salt, 3 stone, 3 tin, 3 scroll, 3 shutter | 0 |
+| 179 | Normal | 8 × 7 | 36 | 9 bell, 3 salt, 3 stone, 3 tin, 3 shutter, 3 silver | 0 |
 | 180 | Normal | 8 × 8 | 36 | 3 copper ore, 3 iron, 3 vine, 3 bell, 3 silver | 0 |
 
 **162 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** Tap the Five at D4 to clear space under the Lead. D3, C4 and D5 hold Salt and C5 is a plain Cup. The first blast leaves all three deliveries to the player and a Salt trace at B2–B3 using the grain moved from C6. Normal Salt refills use an interval of six.

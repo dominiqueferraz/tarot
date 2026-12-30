@@ -5,7 +5,7 @@
 | [Project README](../README.md) | How to author a board, run the app, check a change and archive a build |
 | [Product requirements](product-requirements.md) | What the game must be, look like and prove, including the [experimental calibration review](product-requirements.md#experimental-calibration-review) |
 | [Playthrough diagnostics](playthrough-diagnostics.md) | How to collect, export and review human playtests |
-| [Mechanics](mechanics.md) | Playable rules, turn order and proposed ranked design |
+| [Mechanics](mechanics.md) | Playable rules, [object classification](mechanics.md#object-classification), turn order and proposed ranked design |
 | [Trumps](trumps.md) | Twelve playable powers, their supply and the 22-card ranked design |
 | [Campaign](campaign.md) | Playable chapter schedules and the longer ranked plan |
 | [Change review](product-requirements.md#change-review) | How approvals, corrections and verification carry across implementation work |

@@ -1,6 +1,6 @@
 # VI · The Lovers · 141–160
 
-## Playable deals · version 116
+## Playable deals · version 117
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,26 +8,26 @@ On 157 Silver and Tin share the board with Bell, Iron, Gilding and Vines. The Lo
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 141 | Hard | 7 × 7 | 24 | serpents, 3 sulfur, 3 scroll | 0 |
-| 142 | Normal | 8 × 6 | 36 | 6 sulfur, 6 silver, 3 shutter | 1 |
-| 143 | Normal | 8 × 8 | 36 | 4 vine, 3 silver, 3 sulfur, 3 tin | 0 |
+| 141 | Hard | 7 × 7 | 16 | serpents, 5 sulfur, 3 scroll | 0 |
+| 142 | Normal | 8 × 6 | 34 | 6 sulfur, 10 silver, 3 shutter | 1 |
+| 143 | Normal | 8 × 8 | 34 | 4 vine, 3 silver, 3 sulfur, 3 tin | 0 |
 | 144 | Normal | 8 × 8 | 36 | 3 mercury, 12 canal, 3 copper ore, 3 silver, 3 scroll, 3 sulfur | 0 |
-| 145 | Normal | 8 × 8 | 24 | 56 gilding, 3 salt, 3 silver, 4 vine, 3 tin, 3 scroll | 0 |
+| 145 | Normal | 8 × 8 | 36 | 56 gilding, 3 salt, 3 silver, 4 vine, 3 tin, 3 scroll | 0 |
 | 146 | Normal | 8 × 8 | 36 | 3 scroll, 4 salt, 3 silver, 3 vine | 0 |
-| 147 | Normal | 8 × 8 | 36 | 3 iron, 5 stone, 3 vine, 55 gilding, 3 copper ore, 4 scroll, 4 shutter | 0 |
+| 147 | Normal | 8 × 8 | 36 | 3 iron, 5 stone, 3 vine, 55 gilding, 3 copper ore, 3 shutter, 3 sulfur | 0 |
 | 148 | Hard | 8 × 8 | 17 | serpents, 3 copper ore, 3 shutter, 3 mercury, 3 silver | 0 |
 | 149 | Normal | 8 × 8 | 24 | 10 sulfur, 3 iron, 3 stone | 0 |
-| 150 | Normal | 7 × 7 | 33 | 3 silver, 3 tin, 43 gilding, 4 shutter, 3 scroll | 0 |
-| 151 | Normal | 7 × 7 | 36 | 3 copper ore, 5 canal, 3 stone, 44 gilding, 3 bell | 0 |
-| 152 | Normal | 8 × 8 | 29 | 4 salt, 4 silver, 3 ink | 0 |
+| 150 | Normal | 7 × 7 | 30 | 3 silver, 3 tin, 43 gilding, 3 shutter, 3 scroll | 0 |
+| 151 | Normal | 7 × 7 | 29 | 3 copper ore, 5 canal, 3 stone, 3 bell, 3 salt | 0 |
+| 152 | Normal | 8 × 8 | 24 | 4 salt, 6 silver, 3 ink | 0 |
 | 153 | Normal | 8 × 8 | 34 | 3 ink, 3 tin, 3 copper ore, 3 silver, 3 sulfur | 0 |
-| 154 | Normal | 8 × 8 | 36 | serpents, 3 mercury, 3 tin, 3 shutter, 3 canal, 3 copper ore | 0 |
+| 154 | Normal | 8 × 8 | 36 | serpents, 3 mercury, 3 tin, 3 shutter, 4 canal, 3 copper ore | 0 |
 | 155 | Normal | 8 × 7 | 36 | 3 salt, 4 silver, 3 scroll | 0 |
-| 156 | Normal | 8 × 8 | 36 | 3 stone, 3 mercury, 3 iron, 3 shutter, 3 silver, 3 salt, 3 sulfur | 0 |
-| 157 | Hard | 8 × 8 | 16 | 6 silver, 5 tin, 59 gilding, 6 bell, 3 iron, 3 vine | 0 |
+| 156 | Normal | 8 × 8 | 36 | 3 stone, 3 mercury, 3 iron, 3 silver, 3 salt, 3 sulfur, 3 tin | 0 |
+| 157 | Hard | 8 × 8 | 16 | 6 silver, 10 tin, 59 gilding, 6 bell, 3 iron, 3 vine | 0 |
 | 158 | Normal | 7 × 7 | 36 | serpents, 4 salt, 3 shutter, 4 copper ore, 3 tin | 0 |
-| 159 | Normal | 8 × 8 | 36 | 3 sulfur, 3 stone, 3 iron, 3 vine, 3 tin | 0 |
-| 160 | Normal | 8 × 8 | 26 | 4 stone, 3 mercury, 7 canal, 3 iron | 0 |
+| 159 | Normal | 8 × 8 | 26 | 3 sulfur, 3 stone, 3 iron, 3 vine, 3 tin | 0 |
+| 160 | Normal | 8 × 8 | 24 | 4 stone, 3 mercury, 7 canal, 3 iron | 0 |
 
 **142 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** Tap the Two at C3. Silver at B3 reflects the hit onto Sulfur at G3. D3 is a plain Cup, so the lesson ends after that reflection. Seven Silver remain.
 

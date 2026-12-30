@@ -32,8 +32,7 @@ extension _Bell on ElementDeal {
     final quotas = {for (final goal in level.goals.keys) goal: _owed(goal)};
     for (final i in {...clear, ...pending}) {
       final tile = board[i];
-      if (tile.hits == 1 &&
-          (tile != ElementTile.stone || wallStrengthAt(i) == 1)) {
+      if (tile.hits == 1 && (!tile.hasStuds || wallStrengthAt(i) == 1)) {
         quotas.update(tile.goalKey, (n) => n - 1, ifAbsent: () => 0);
       }
     }
@@ -44,7 +43,7 @@ extension _Bell on ElementDeal {
                 .where(
                   (i) =>
                       _canHit(board[i]) &&
-                      board[i] != ElementTile.mirror &&
+                      !board[i].reflects &&
                       (paths != null || _exposed(i, origin, paths)),
                 )
                 .toSet()
@@ -53,11 +52,11 @@ extension _Bell on ElementDeal {
       return {
         for (final i in hits)
           if (!trapped.contains(i) &&
-              (!clear.contains(i) || board[i] == ElementTile.bell) &&
+              (!clear.contains(i) || board[i].rings) &&
               !pending.contains(i) &&
               (quotas[board[i].goalKey] ?? 0) > 0 &&
               board[i].hits == 1 &&
-              (board[i] != ElementTile.stone || wallStrengthAt(i) == 1))
+              (!board[i].hasStuds || wallStrengthAt(i) == 1))
             i,
       };
     }

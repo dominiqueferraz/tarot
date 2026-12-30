@@ -63,6 +63,9 @@ void main() {
                   goal.key.name,
             ];
             expect(advanced.join(' '), example[13], reason: label);
+            if (int.parse(puzzle.id) > 10) {
+              expect(advanced.length, greaterThanOrEqualTo(2), reason: label);
+            }
             verified = true;
           } else {
             expect(deal.play(path), isTrue, reason: '$label at $step');

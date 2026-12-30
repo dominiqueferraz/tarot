@@ -9,6 +9,12 @@ import random
 from pathlib import Path
 
 
+if __package__:
+    from .object_types import OBJECTS, matching
+else:
+    from object_types import OBJECTS, matching
+
+
 directory = Path(__file__).resolve().parents[1] / "docs/levels"
 
 
@@ -23,14 +29,16 @@ def registry():
     rules = {r["mechanic"]: r for r in records}
     if len(rules) != len(records):
         raise ValueError("Duplicate scheduled mechanic")
+    if missing := rules.keys() - OBJECTS.keys():
+        raise ValueError(f"Unclassified mechanics: {sorted(missing)}")
     validate_rates(rules)
     return rules
 
 
-CONTAMINANTS = {"ink", "vine", "mercury"}
-SPREADERS = {"gilding"}
-COMPANION_EXCLUSIONS = {"ink", "vine", "gilding"}
-FULL_SIZE = CONTAMINANTS | {"flower"}
+CONTAMINANTS = matching("role", "contaminant")
+SPREADERS = matching("role", "spreader")
+COMPANION_EXCLUSIONS = matching("companion", "no")
+FULL_SIZE = matching("footprint", "full")
 VARIANTS = {"fixed_variant", "card_variant"}
 
 

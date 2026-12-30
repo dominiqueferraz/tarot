@@ -76,9 +76,9 @@ extension ElementEscort on ElementDeal {
         if (masked.contains(cell) || routes.containsKey(cell)) continue;
         if (board[cell].isIron ||
             board[cell].directional ||
-            board[cell] == ElementTile.elastic ||
-            board[cell] == ElementTile.bell ||
-            board[cell] == ElementTile.stone) {
+            board[cell].paired ||
+            board[cell].rings ||
+            board[cell].hasStuds) {
           continue;
         }
         routes[cell] = [...route, cell];
@@ -344,7 +344,7 @@ extension ElementEscort on ElementDeal {
       final wall = path.last + step;
       if (path.indexed.every((p) => p.$2 == path.first + p.$1 * step) &&
           size.neighbours(path.last).contains(wall) &&
-          (board[wall].isIron || board[wall] == ElementTile.stone)) {
+          (board[wall].isIron || board[wall].hasStuds)) {
         return ElementStroke._(
           ElementMove.trace,
           path,

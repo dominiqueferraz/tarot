@@ -42,7 +42,7 @@ void main() {
       112,
       0,
       3,
-      'F4 F3;G1 H1;D7 D8;D4 D5;H3 H2;D2 D1;C2 D2;D5 E5;D5 C5;H2 H1;G1 H1;C7 D7;B8 A8;C2 B2;C8 B8 A8;B3 C3;C1 D1;C4 C3;D2 D1;D8 C8 B8;B8;B4 A4 A3;A4;B4 C4;A4 A3;A4 A3;A3 A4;B3 A3 A4;D7;D6 D7;B4 B3;A3 A4;A3 A4',
+      'G6 G7 H7;G1 H1;D8 D7;D7 D6;H2 H3;E5 D5 D4;D5 E5 E4 D4;D4 D3;D7 D6;C2 D2 D1;C1 D1 D2;D4 D3;B8 A8;D7 D6;D2 D3 E3;E2 D2 D3;B8 C8;C5 B5;B3 A3 A4;D6 D5;C1 D1;D7 D6;D6 D7 D8;C3 B3;B3 A3 A4;B4 B3;D7 D6;D6 D7;A4;D8 C8;C4 B4;B3 A3 A4;A3 A4',
     ),
   ]) {
     test('growth takes over $level on the last playable action', () {

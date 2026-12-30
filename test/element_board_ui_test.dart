@@ -263,7 +263,7 @@ void main() {
     }
   });
 
-  for (final level in ['129', '142']) {
+  for (final level in ['080', '129', '142']) {
     testWidgets(
       'element symbols update the board and goals and survive relaunch on $level',
       (tester) async {
@@ -303,13 +303,11 @@ void main() {
                   .toSet(),
               {
                 ElementTile.sulfur,
-                if (level == '142') ...{
-                  ElementTile.salt,
-                  ElementTile.silver,
-                } else ...{
+                if (level == '080') ...{
                   ElementTile.copperOre,
-                  ElementTile.mercury,
+                  ElementTile.salt,
                 },
+                if (level == '142') ElementTile.silver else ElementTile.mercury,
               },
             );
             final signs = find.descendant(

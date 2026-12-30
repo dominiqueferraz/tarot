@@ -354,7 +354,7 @@ class MechanicRotationTest(unittest.TestCase):
         self.assertIn("improve use", failures[0])
 
     def test_gilding_does_not_require_a_full_size_board(self):
-        self.assertEqual(SPREADERS, {"gilding"})
+        self.assertEqual(SPREADERS, {"gilding", "canal"})
         self.assertEqual(COMPANION_EXCLUSIONS, {"vine", "ink", "gilding"})
         self.assertEqual(FULL_SIZE, {"vine", "ink", "mercury", "flower"})
 

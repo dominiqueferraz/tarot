@@ -1,6 +1,6 @@
 # II · The Popess · 051–075
 
-## Playable deals · version 116
+## Playable deals · version 117
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -9,29 +9,29 @@ On 053 Mercury and Gilding share the board with Salt, Sulfur and Scrolls. Only M
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 051 | Normal | 7 × 6 | 36 | owlet, 3 sulfur, 3 scroll | 0 |
-| 052 | Normal | 8 × 8 | 36 | 3 sulfur, 3 mercury, 3 scroll | 2 |
-| 053 | Normal | 8 × 8 | 36 | 3 mercury, 59 gilding, 3 salt, 3 sulfur, 4 scroll | 0 |
-| 054 | Hard | 8 × 8 | 24 | 3 sulfur, 3 stone, 4 salt, 4 mercury, 60 gilding | 0 |
+| 052 | Normal | 8 × 8 | 24 | 3 sulfur, 3 mercury, 3 scroll | 2 |
+| 053 | Normal | 8 × 8 | 36 | 3 mercury, 59 gilding, 3 salt, 3 sulfur, 3 scroll | 0 |
+| 054 | Hard | 8 × 8 | 21 | 9 sulfur, 3 stone, 4 salt, 4 mercury, 60 gilding | 0 |
 | 055 | Normal | 8 × 8 | 36 | 3 salt, 3 mercury, 3 stone, 57 gilding, 3 sulfur, 4 scroll | 0 |
 | 056 | Normal | 6 × 6 | 36 | 3 sulfur, 34 gilding, 3 salt, 3 stone, 3 scroll | 0 |
-| 057 | Normal | 8 × 8 | 36 | 3 shutter, 3 sulfur, 3 scroll | 0 |
+| 057 | Normal | 8 × 8 | 24 | 3 shutter, 10 sulfur, 3 scroll | 0 |
 | 058 | Normal | 7 × 8 | 36 | owlet, 3 salt, 3 shutter, 3 stone, 3 scroll | 0 |
-| 059 | Normal | 8 × 8 | 36 | 4 stone, 6 salt, 3 mercury, 57 gilding, 3 scroll | 0 |
-| 060 | Normal | 8 × 8 | 30 | 7 sulfur, 3 mercury, 3 salt, 3 stone, 55 gilding | 0 |
-| 061 | Hard | 8 × 8 | 24 | 3 stone, 3 sulfur, 3 mercury, 3 salt, 58 gilding, 3 scroll | 0 |
+| 059 | Normal | 8 × 8 | 36 | 4 stone, 4 salt, 3 mercury, 57 gilding, 3 scroll | 0 |
+| 060 | Normal | 8 × 8 | 36 | 7 sulfur, 3 mercury, 3 salt, 3 stone, 55 gilding | 0 |
+| 061 | Hard | 8 × 8 | 22 | 3 stone, 3 sulfur, 3 mercury, 3 salt, 58 gilding, 3 scroll | 0 |
 | 062 | Normal | 7 × 7 | 24 | 4 salt, 3 sulfur, 3 scroll | 0 |
 | 063 | Normal | 6 × 7 | 36 | 3 salt, 3 stone, 3 sulfur, 36 gilding, 3 scroll | 0 |
 | 064 | Normal | 8 × 8 | 33 | owlet, 3 stone, 4 mercury, 3 sulfur, 3 scroll | 0 |
 | 065 | Normal | 6 × 7 | 36 | 39 gilding, 3 salt, 3 stone, 3 scroll, 3 shutter | 0 |
 | 066 | Extra Hard | 8 × 8 | 15 | 3 mercury, 3 stone, 3 salt, 3 sulfur, 60 gilding | 0 |
-| 067 | Normal | 7 × 7 | 36 | 6 salt, 8 sulfur, 3 shutter | 2 |
-| 068 | Normal | 8 × 8 | 36 | 3 scroll, 3 mercury, 3 stone, 3 sulfur, 55 gilding | 0 |
+| 067 | Normal | 7 × 7 | 24 | 10 salt, 8 sulfur, 3 shutter | 2 |
+| 068 | Normal | 8 × 8 | 32 | 3 scroll, 3 mercury, 3 stone, 3 sulfur, 55 gilding | 0 |
 | 069 | Normal | 7 × 6 | 36 | owlet, 3 salt, 3 sulfur, 3 scroll | 0 |
 | 070 | Normal | 8 × 8 | 36 | 3 salt, 3 mercury, 3 scroll | 0 |
 | 071 | Normal | 8 × 8 | 36 | 4 sulfur, 3 stone, 3 mercury, 60 gilding, 3 scroll, 3 shutter | 0 |
-| 072 | Normal | 8 × 8 | 35 | 5 canal, 4 mercury, 3 salt | 0 |
-| 073 | Normal | 8 × 8 | 36 | 6 canal, 4 salt, 4 mercury, 3 stone, 3 sulfur, 3 scroll, 4 shutter | 0 |
-| 074 | Normal | 8 × 8 | 36 | 3 salt, 3 stone, 3 mercury, 3 sulfur, 57 gilding, 3 scroll, 4 shutter | 0 |
+| 072 | Normal | 8 × 8 | 24 | 5 canal, 4 mercury, 6 salt | 0 |
+| 073 | Normal | 8 × 8 | 36 | 6 canal, 4 salt, 4 mercury, 3 stone, 3 sulfur, 3 scroll, 3 shutter | 0 |
+| 074 | Normal | 8 × 8 | 36 | 3 salt, 3 stone, 3 mercury, 3 sulfur, 57 gilding, 3 scroll, 3 shutter | 0 |
 | 075 | Hard | 8 × 8 | 24 | 3 mercury, 3 stone, 3 salt, 3 sulfur, 58 gilding, 3 shutter | 0 |
 
 **052 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** With the extra beads at G7 and C8, C6 is the first source. After A1–A2 turns B6 into a bead, trace B6–C6. This collects two of three Mercury. The player decides how to contain the remaining spill.

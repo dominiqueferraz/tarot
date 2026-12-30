@@ -139,7 +139,7 @@ void main() {
   });
 
   test('197 Equalize turns a three-nugget Seven into a four-nugget Eight', () {
-    final d = deal(197);
+    final d = ElementDeal(campaign.savedDealPuzzle(puzzles[196], 112));
     d.board[d.size.parseCell('G1')] = ElementTile.cup7;
     final at = d.size.parseCell;
     int count() => d
@@ -161,7 +161,7 @@ void main() {
     );
     for (final id in [181, 182, 186, 197]) {
       final current = catalog.puzzles[id - 1];
-      expect(current.elements.hasGold, id == 182 || id == 197);
+      expect(current.elements.hasGold, id == 182 || id == 186);
       if (id != 182) continue;
       final prior = catalog.savedDealPuzzle(current, 43);
       expect(prior.elements.hasGold, isFalse);
@@ -280,7 +280,10 @@ void main() {
       expect(d.play(path), isTrue);
       expect(d.companionHome, isTrue);
       expect(d.progress[ElementTile.coin], isNull);
-      final counted = deal(188);
+      final p = puzzles[187];
+      final counted = ElementDeal(
+        p.withTargets(p.limit, {...p.elements.goals, ElementTile.coin: 3}),
+      );
       expect(
         counted.play(
           'G3 F3 E3'.split(' ').map(counted.size.parseCell).toList(),

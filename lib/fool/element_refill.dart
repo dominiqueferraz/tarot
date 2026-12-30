@@ -251,8 +251,7 @@ extension _ElementRefillSupply on ElementDeal {
         }
         final fixed = {
           for (final cell in path.take(4))
-            if (!slots.contains(cell) && board[cell] != ElementTile.wild)
-              board[cell],
+            if (!slots.contains(cell) && !board[cell].isWildcard) board[cell],
         };
         if (fixed.length > 1 || fixed.isNotEmpty && !fixed.single.pip) continue;
         for (final suit in fixed.isEmpty ? ElementTile.values.take(4) : fixed) {

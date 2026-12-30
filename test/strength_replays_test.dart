@@ -98,10 +98,10 @@ void main() {
       (254, 1, 6, 'B2', 'A4 B4 B5;G2 F2 E2'),
       (
         258,
-        4,
-        17,
-        'E2',
-        'C2 B2 B3;E4 E3;C3 C4 B4;F6 G6;E1 D1;B4;C4 C5;D5 C5 C4;C6 C5;C6 C5;D4 D3',
+        26,
+        7,
+        'B2',
+        'E3 F3;G4 G3 G2 F2 F1;C3 C4 C5;D1 E1 F1;D1 E1 E3 D3 D1;D1 E1 E3 D3 D1;D1 E1;G3 H3;C1 E1 E3 C3 C1;F6 G6;C3 B3;D1 C1;F2 E2;E2 F2 G2',
       ),
     ]) {
       final puzzle = puzzles[level - 1];

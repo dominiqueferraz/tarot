@@ -16,6 +16,7 @@ part 'element_gravity.dart';
 part 'element_fence.dart';
 part 'element_vine.dart';
 part 'element_marks.dart';
+part 'element_layers.dart';
 
 enum ScrollSpell {
   earth(1, 1),
@@ -244,9 +245,9 @@ abstract interface class ReplayPolicy {
   bool get legacyIntervals;
   bool get legacySupply;
   bool get legacyRefillChoices;
+  bool get legacyLion;
   bool get legacyBands;
   bool get legacyShapeInterior;
-  bool get legacyLion;
   bool get legacyBell;
   bool get legacyCardSupply;
   bool get legacyShapeRefill;
@@ -318,7 +319,6 @@ class ElementDeal {
        _masked = puzzle.masked,
        board = [...puzzle.elements.opening],
        fences = Set.of(puzzle.elements.fences),
-       vines = Set.of(puzzle.elements.vines),
        presses = Set.of(puzzle.elements.presses),
        _wallStrength = Map.of(puzzle.elements.stones),
        _seed =
@@ -329,7 +329,7 @@ class ElementDeal {
                ? _rules.refillSeed
                : null) ??
            puzzle.elements.seed {
-    if (level.gilding && connectedGilding && !legacyGilding) {
+    if (level.spreadsByContact && connectedGilding && !legacyGilding) {
       if (homeCell case final home?) gilded.add(home);
       final cells = [
         for (var i = 0; i < board.length; i++)
@@ -390,9 +390,9 @@ class ElementDeal {
   bool get legacyIntervals => _rules.replay?.legacyIntervals ?? false;
   bool get legacySupply => _rules.replay?.legacySupply ?? false;
   bool get legacyRefillChoices => _rules.replay?.legacyRefillChoices ?? false;
+  bool get legacyLion => _rules.replay?.legacyLion ?? false;
   bool get legacyBands => _rules.replay?.legacyBands ?? false;
   bool get legacyShapeInterior => _rules.replay?.legacyShapeInterior ?? false;
-  bool get legacyLion => _rules.replay?.legacyLion ?? false;
   bool get legacyBell => _rules.replay?.legacyBell ?? false;
   bool get legacyCardSupply => _rules.replay?.legacyCardSupply ?? false;
   bool get legacyShapeRefill => _rules.replay?.legacyShapeRefill ?? false;
@@ -411,14 +411,14 @@ class ElementDeal {
   bool _elementTarget(ElementTile tile) =>
       tile.material &&
       !(legacyInteractions &&
-          (tile == ElementTile.gold || tile == ElementTile.lead));
+          (tile.reaction == Reaction.scatter || tile.delivery));
 
   bool _obstacleEnd(int from, int to) {
     if (legacyObstacleHits || legacyAdjacency) return false;
     final tile = board[to];
-    return tile == ElementTile.stone ||
+    return tile.removal == Removal.wear ||
         facing.containsKey(to) &&
-            (tile == ElementTile.shield || tile == ElementTile.cogwheel) &&
+            tile.needsEntrySide &&
             _exposed(to, from, null);
   }
 
@@ -448,7 +448,7 @@ class ElementDeal {
 
   final List<ElementTile> board;
   final Set<Fence> fences;
-  late final scrolls = {...level.scrolls};
+  late final scrolls = _layerByTile[ElementTile.scroll]!.cells;
   bool get fixedScrolls => _rules.replay?.fixedScrolls ?? false;
   late Map<int, ScrollSpell> inscriptions = {
     if (_rules.replay?.plainScrolls != true)
@@ -456,13 +456,13 @@ class ElementDeal {
         cell: ScrollSpell
             .values[(int.parse(puzzle.id) + index) % ScrollSpell.values.length],
   };
-  final _revealedScrolls = <int>{};
-  final halfOpenScrolls = <int>{};
+  late final _revealedScrolls = _layerByTile[ElementTile.scroll]!.revealed!;
+  late final halfOpenScrolls = _layerByTile[ElementTile.scroll]!.open!;
   int? reclosedScroll;
-  final _struckScrolls = <int>{};
-  late final shutters = {...level.shutters};
-  final openShutters = <int>{};
-  late final flowers = {...level.flowers};
+  late final _struckScrolls = _layerByTile[ElementTile.scroll]!.struck!;
+  late final shutters = _layerByTile[ElementTile.shutter]!.cells;
+  late final openShutters = _layerByTile[ElementTile.shutter]!.open!;
+  late final flowers = _layerByTile[ElementTile.flower]!.cells;
   final filledCanalCells = <int>{};
   Iterable<int> get canalGates sync* {
     for (final route in level.canals) {
@@ -479,7 +479,7 @@ class ElementDeal {
       filledCanalCells.contains(cell) ||
       level.canals.any((route) => route[0] == cell || route[1] == cell);
   final gilded = <int>{};
-  final Set<int> vines;
+  late final vines = _layerByTile[ElementTile.vine]!.cells;
   final Set<int> presses;
   final progress = <ElementTile, int>{};
   int moves = 0, arrivals = 0;
@@ -520,6 +520,15 @@ class ElementDeal {
   );
   final Map<int, int> _wallStrength;
   int wallStrengthAt(int cell) => _wallStrength[cell] ?? 0;
+
+  int hitsRemaining(int cell) => switch (surfaceAt(cell).stages) {
+    Stages.studs => wallStrengthAt(cell),
+    Stages.rings => bellMarks[cell]!,
+    Stages.consecutive ||
+    Stages.separate => _surfaceLayer(cell)!.open!.contains(cell) ? 1 : 2,
+    Stages.damage || Stages.harden => board[cell].hits,
+    Stages.none || Stages.age || Stages.alternate => 1,
+  };
   int _seed;
   int _scorelessMoves = 0;
   int _lastRescue = -100;
@@ -550,19 +559,38 @@ class ElementDeal {
   int get remaining => puzzle.limit - moves;
   bool heldByCover(int cell) =>
       legacyObstacleHits ? vines.contains(cell) : covered(cell);
-  bool get hasCovers =>
-      vines.isNotEmpty ||
-      stains.isNotEmpty ||
-      flowers.isNotEmpty ||
-      scrolls.isNotEmpty ||
-      shutters.isNotEmpty;
-  bool covered(int cell) =>
-      vines.contains(cell) ||
-      stains.contains(cell) ||
-      flowers.contains(cell) ||
-      scrolls.contains(cell) ||
-      shutters.contains(cell);
-  late final stains = {...level.stains};
+  late final _layerByTile = {
+    for (final entry in level.layers.entries)
+      entry.key: _Layer(entry.key, entry.value),
+  };
+  late final _layers = _layerByTile.values
+      .where((layer) => layer.type.interceptsHits)
+      .toList(growable: false);
+  late final _fallLayers = [
+    for (var phase = 0; phase <= 3; phase++)
+      for (final layer in _layers)
+        if (layer.fallPhase == phase) layer,
+  ];
+  _Layer? _propagator(Propagation mode) {
+    for (final layer in _layers) {
+      if (layer.type.propagation == mode && layer.cells.isNotEmpty) {
+        return layer;
+      }
+    }
+    return null;
+  }
+
+  late final _seedLayers = _layers
+      .where((layer) => layer.type.reaction == Reaction.seeds)
+      .toList();
+  Set<int> get _seedSources => switch (_seedLayers.length) {
+    0 => const {},
+    1 => _seedLayers.first.cells,
+    _ => {for (final layer in _seedLayers) ...layer.cells},
+  };
+  bool get hasCovers => _layers.any((layer) => layer.cells.isNotEmpty);
+  bool covered(int cell) => _surfaceLayer(cell) != null;
+  late final stains = _layerByTile[ElementTile.ink]!.cells;
   Iterable<int> flightSteps(int cell) sync* {
     yield* size.neighbours(cell);
     if (animal == Companion.magpie) {
@@ -578,8 +606,8 @@ class ElementDeal {
     }
   }
 
-  Iterable<List<int>> _pools() sync* {
-    final unseen = {...stains};
+  Iterable<List<int>> _pools(Set<int> cells) sync* {
+    final unseen = {...cells};
     while (unseen.isNotEmpty) {
       final pool = [unseen.first];
       unseen.remove(pool.first);
@@ -593,7 +621,7 @@ class ElementDeal {
   Set<int>? _legacyClears;
   Map<int, int> get _legacyInkTargets {
     final result = <int, int>{};
-    for (final pool in _pools()) {
+    for (final pool in _pools(stains)) {
       final choices = {
         for (final c in pool)
           ...size
@@ -617,7 +645,7 @@ class ElementDeal {
 
   void _legacySpreadInk(Map<int, int> warnings, Set<int> cleared) {
     final next = <int>{};
-    for (final pool in _pools()) {
+    for (final pool in _pools(stains)) {
       var cleaned = false;
       for (final c in pool) {
         if (cleared.contains(c) || size.neighbours(c).any(cleared.contains)) {
@@ -644,10 +672,7 @@ class ElementDeal {
     for (final i in cells) {
       final tile = board[i];
       if (tile.coverElement && !covered(i)) {
-        if (_owed(
-              tile == ElementTile.gold ? ElementTile.nugget : tile.goalKey,
-            ) >
-            0) {
+        if (_owed(tile.objective) > 0) {
           yield i;
         } else {
           others.add(i);
@@ -669,9 +694,9 @@ class ElementDeal {
       !occupied(i) &&
       !masked.contains(i);
 
-  void _spreadInk(List<List<int>> pools) {
+  void _spreadPools(Set<int> cells, List<List<int>> pools) {
     for (final pool in pools) {
-      if (!pool.every(stains.contains)) continue;
+      if (!pool.every(cells.contains)) continue;
       final choices = pool
           .expand(size.neighbours)
           .where(_canSpread)
@@ -681,7 +706,7 @@ class ElementDeal {
       final offset =
           ((refillSeed ?? level.seed) + pool.first * 17 + moves * 31) %
           choices.length;
-      stains.add(
+      cells.add(
         _coverOrder([...choices.skip(offset), ...choices.take(offset)]).first,
       );
     }
@@ -715,9 +740,7 @@ class ElementDeal {
       : homeCell;
   bool isFlight(int cell) =>
       animal == Companion.owlet &&
-      (masked.contains(cell) ||
-          board[cell] == ElementTile.stone ||
-          board[cell].isIron);
+      (masked.contains(cell) || board[cell].hasStuds || board[cell].isIron);
 
   int distance(int a, int b) =>
       (size.columnOf(a) - size.columnOf(b)).abs() +
@@ -826,7 +849,7 @@ class ElementDeal {
     if (moves >= level.suggestions.length) return null;
     if (teachesScroll && moves == 1) return scrollReleaseHint;
     final move = inspect(level.suggestions[moves]);
-    if (level.gilding &&
+    if (level.spreadsByContact &&
         connectedGilding &&
         level.tuning.hint == LessonHint.gilding) {
       bool spreads(ElementStroke stroke) =>
@@ -942,59 +965,48 @@ class ElementDeal {
   late final bellMarks = {for (final i in level.bellCells) i: 3};
   bool get hasBell => bellMarks.isNotEmpty;
 
-  bool _blocked(ElementOutline shape) =>
-      bellMarks.keys.any(shape.onEdge) ||
-      _liveEnds.any(shape.onEdge) ||
-      fences.isNotEmpty && _crossesFence(shape._perimeter, closed: true) ||
-      scrolls.any(shape.onEdge) ||
-      shutters.any(shape.onEdge) ||
-      vines.any(shape.onEdge) ||
-      stains.any(shape.onEdge) ||
-      flowers.any(shape.onEdge) ||
-      secondFoal != null && shape.onEdge(secondFoal!) ||
-      level.harnesses.any(shape.onEdge) ||
-      facing.keys.any(shape.onEdge) ||
-      animalCell != null && shape.onEdge(animalCell!) ||
-      homeCell != null && shape.onEdge(homeCell!) ||
-      _wallStrength.isNotEmpty &&
-          _wallStrength.keys.any(
-            (cell) => shape.area.contains(cell) && !shape.inside.contains(cell),
-          ) ||
-      level.ironCells.isNotEmpty &&
-          level.ironCells.any(
-            (cell) =>
-                board[cell].isIron &&
-                shape.area.contains(cell) &&
-                !shape.inside.contains(cell),
-          );
+  ObjectType surfaceAt(int i) {
+    if (occupied(i)) return ObjectType.companion;
+    return _surfaceLayer(i)?.type ?? board[i].type;
+  }
+
+  bool _blocked(ElementOutline shape) {
+    if (fences.isNotEmpty && _crossesFence(shape._perimeter, closed: true)) {
+      return true;
+    }
+    for (final cell in shape._perimeter) {
+      if (surfaceAt(cell).border == ShapeBorder.block) return true;
+    }
+    return false;
+  }
 
   bool _matching(ElementOutline shape, [List<int>? traced]) {
-    if (_blocked(shape)) return false;
     var mark = board[shape.path.first];
-    if (mark == ElementTile.wild) {
+    if (mark.type.border == ShapeBorder.inherit) {
       for (final i in shape.path.take(4)) {
-        if (board[i] != ElementTile.wild) {
+        if (board[i].type.border != ShapeBorder.inherit) {
           mark = board[i];
           break;
         }
       }
     }
-    if (!mark.traceable) return false;
+    if (mark.type.border != ShapeBorder.match) return false;
     for (final i in shape.path.take(4)) {
       final tile = board[i];
-      if (tile == ElementTile.wild) {
+      if (tile.type.border == ShapeBorder.inherit) {
         if (traced != null && !mark.tracesWith(inheritedTile(traced, i))) {
           return false;
         }
-      } else if (!mark.tracesWith(tile)) {
+      } else if (tile.type.border != ShapeBorder.match ||
+          !mark.tracesWith(tile)) {
         return false;
       }
     }
-    return true;
+    return !_blocked(shape);
   }
 
   ElementTile inheritedTile(List<int> path, int cell) {
-    if (board[cell] != ElementTile.wild) return board[cell];
+    if (!board[cell].isWildcard) return board[cell];
     if (path.length >= 5 && path.first == path.last) {
       final corners = size.rectangleCorners(path) ?? size.diamondCorners(path);
       if (corners != null) {
@@ -1002,29 +1014,29 @@ class ElementDeal {
         if (corner < 0) return ElementTile.wild;
         for (var distance = 1; distance < corners.length; distance++) {
           final previous = board[corners[(corner - distance) % corners.length]];
-          if (previous != ElementTile.wild) return previous.base;
+          if (!previous.isWildcard) return previous.base;
         }
         return ElementTile.wild;
       }
     }
     var previous = path.indexOf(cell) - 1;
-    while (previous >= 0 && board[path[previous]] == ElementTile.wild) {
+    while (previous >= 0 && board[path[previous]].isWildcard) {
       previous--;
     }
     return previous < 0 ? ElementTile.wild : board[path[previous]].base;
   }
 
   List<int> _shapePath(ElementOutline shape) {
-    if (board[shape.path.first] != ElementTile.wild) return shape.path;
+    if (!board[shape.path.first].isWildcard) return shape.path;
     final corners = shape.path.take(4).toList();
-    final start = corners.indexWhere((i) => board[i] != ElementTile.wild);
+    final start = corners.indexWhere((i) => !board[i].isWildcard);
     return [...corners.skip(start), ...corners.take(start), corners[start]];
   }
 
   bool _extends(List<int> path, int cell) {
     if (covered(cell)) return false;
     final first = board[path.first], next = board[cell];
-    if (next == ElementTile.wild) return first.traceable;
+    if (next.isWildcard) return first.traceable;
     return first.tracesWith(next) ||
         level.sulfurLines && _mixes(first) && _mixes(next);
   }
@@ -1033,7 +1045,7 @@ class ElementDeal {
       index >= 2 &&
       (legacyAdjacency || board[path.first].pip) &&
       index == path.length - 1 &&
-      board[path[index]] == ElementTile.mirror;
+      board[path[index]].reflects;
 
   bool canContinueElementStroke(List<int> path) {
     if (_crossesFence(path)) return false;
@@ -1041,8 +1053,8 @@ class ElementDeal {
       return endsOnElement(path) && inspect(path) != null;
     }
     final first = board[path.first];
-    if (first == ElementTile.elastic) return canExtendElastic(path);
-    if (board[path.last] == ElementTile.bell) return inspect(path) != null;
+    if (first.paired) return canExtendElastic(path);
+    if (board[path.last].rings) return inspect(path) != null;
     if (first.pip &&
         path.length > 2 &&
         path
@@ -1077,7 +1089,7 @@ class ElementDeal {
   Iterable<int> get _purificationTargets sync* {
     if (!legacyAdjacency) {
       for (final (i, tile) in board.indexed) {
-        if (!covered(i) && !tile.isIron && _elementTarget(tile)) yield i;
+        if (!covered(i) && tile.coverElement && _elementTarget(tile)) yield i;
       }
       return;
     }
@@ -1085,9 +1097,7 @@ class ElementDeal {
     yield* bellMarks.keys;
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
-      if (legacyInteractions
-          ? tile.grain || tile.isPhosphorus || tile.isIron
-          : _elementTarget(tile)) {
+      if (legacyInteractions ? tile.damageable : _elementTarget(tile)) {
         yield i;
       }
     }
@@ -1118,9 +1128,11 @@ class ElementDeal {
     return null;
   }
 
-  bool _interiorHit(int cell) =>
-      !occupied(cell) &&
-      (covered(cell) || !board[cell].directional && _canHit(board[cell]));
+  bool _interiorHit(int cell) => switch (surfaceAt(cell).interior) {
+    ShapeInterior.hit => covered(cell) || _canHit(board[cell]),
+    ShapeInterior.arm => true,
+    ShapeInterior.fill || ShapeInterior.ignore || ShapeInterior.floor => false,
+  };
 
   ElementStroke _shape(ElementOutline o, List<int> path) {
     final mark = inheritedTile(path, o.path.first);
@@ -1128,7 +1140,7 @@ class ElementDeal {
     final fills = <int, ElementTile>{
       if (!legacy)
         for (final i in o.inside)
-          if (board[i].blankCard)
+          if (board[i].type.interior == ShapeInterior.fill)
             if ((mark.pip ? mark : _nearestPip(i)) case final suit?)
               if (board[i].absorbs(suit)) i: suit.filledCard(2),
     };
@@ -1150,13 +1162,11 @@ class ElementDeal {
           for (final i in o.inside)
             if (_interiorHit(i)) i,
         for (final (i, tile) in board.indexed)
-          if (mark.tracesWith(tile) ||
-              tile == ElementTile.wild && o.path.contains(i))
-            i,
+          if (mark.tracesWith(tile) || tile.isWildcard && o.path.contains(i)) i,
       },
       {
         for (final (i, tile) in board.indexed)
-          if (tile.numbered &&
+          if (tile.type.interior == ShapeInterior.arm &&
               (tile.cardSuit == mark ||
                   !legacyShapeInterior && o.inside.contains(i)))
             i,
@@ -1174,7 +1184,7 @@ class ElementDeal {
     for (final tile in ElementTile.values)
       tile.traceable
           ? 1 << _traceFamilies.indexOf(tile.base)
-          : tile == ElementTile.wild
+          : tile.isWildcard
           ? _wildMarks
           : 0,
   ];
@@ -1212,7 +1222,7 @@ class ElementDeal {
     final wild = level.sulfurLines ? _wildMarks | _mixedMark : _wildMarks;
     if (level.sulfurLines) {
       for (var i = 0; i < marks.length; i++) {
-        if (_mixes(tiles[i]) || tiles[i] == ElementTile.wild) {
+        if (_mixes(tiles[i]) || tiles[i].isWildcard) {
           marks[i] |= _mixedMark;
         }
       }
@@ -1261,10 +1271,10 @@ class ElementDeal {
         pips.add(i);
       } else if (tile != ElementTile.water &&
           !tile.fixedObstacle &&
-          tile != ElementTile.lead &&
-          tile != ElementTile.gold &&
+          !tile.delivery &&
+          tile.reaction != Reaction.scatter &&
           tile != ElementTile.nugget &&
-          tile != ElementTile.wild) {
+          !tile.isWildcard) {
         spare.add(i);
       }
     }
@@ -1348,7 +1358,7 @@ class ElementDeal {
     for (var i = 0; i < board.length; i++)
       if (board[i] != ElementTile.water &&
           !board[i].fixedObstacle &&
-          board[i] != ElementTile.lead &&
+          !board[i].delivery &&
           !heldByCover(i) &&
           !enclosedByFence(i) &&
           !presses.contains(i))
@@ -1542,7 +1552,7 @@ class ElementDeal {
     if (isAnimal(path.first)) return _escort(path);
     if (occupied(path.last)) return null;
     final start = path.first, tile = board[start];
-    if (tile == ElementTile.elastic) return _contract(path);
+    if (tile.paired) return _contract(path);
     if (tile == ElementTile.strength && path.length == 1) {
       return _whirlwind(path);
     }
@@ -1649,12 +1659,14 @@ class ElementDeal {
       if (tile == ElementTile.fool) {
         return _simple(ElementMove.renew, path, {}, start);
       }
-      if (!tile.numbered && tile != ElementTile.antimony) return null;
+      if (!tile.numbered && tile.reaction != Reaction.upward) return null;
       return _resolve(ElementMove.tap, path, <int>{}, {start});
     }
     if (path.last == start) {
       final corners = size.rectangleCorners(path) ?? size.diamondCorners(path);
-      if (corners == null || tile == ElementTile.wild) return null;
+      if (corners == null || tile.type.border == ShapeBorder.inherit) {
+        return null;
+      }
       for (final shape in outlines) {
         if (shape.path.take(4).every(corners.contains) &&
             _matching(shape, path)) {
@@ -1669,7 +1681,7 @@ class ElementDeal {
     }
     if (_crossesFence(path)) return null;
     final fillsCard = board[path.last].blankCard;
-    final rings = board[path.last] == ElementTile.bell;
+    final rings = board[path.last].rings;
     final hitsElement =
         tile.pip &&
         (_elementTarget(board[path.last]) ||
@@ -1698,7 +1710,7 @@ class ElementDeal {
   }
 
   ElementStroke _fill(List<int> path) {
-    if (board[path.last] != ElementTile.cracked) {
+    if (board[path.last].removal != Removal.fillAndFire) {
       final cells = path.toSet();
       if (legacyAdjacency && level.hasPhosphorus) {
         cells.addAll(_legacyPhosphorus(path.take(path.length - 1)));
@@ -1758,16 +1770,16 @@ class ElementDeal {
           if (tile == ElementTile.water) break;
           if (!path.contains(i) &&
               (tile.traceableElement ||
-                  tile == ElementTile.silver ||
-                  tile == ElementTile.tin ||
+                  tile.reaction == Reaction.opposite ||
+                  tile.reaction == Reaction.cross ||
                   tile.pip ||
                   tile.numbered ||
                   tile.isIron ||
-                  tile == ElementTile.stone ||
-                  tile == ElementTile.wild)) {
+                  tile.hasStuds ||
+                  tile.isWildcard)) {
             ray.add(i);
           }
-          if (tile == ElementTile.stone || tile.isIron) break;
+          if (tile.hasStuds || tile.isIron) break;
           x += dx;
           y += dy;
         }
@@ -1790,8 +1802,8 @@ class ElementDeal {
         sparkHits: hits,
       );
     }
-    return scrolls.contains(path.last) ||
-            board[path.last] == ElementTile.bell ||
+    return _surfaceLayer(path.last)?.type.reaction == Reaction.spell ||
+            board[path.last].rings ||
             endsOnElement(path) ||
             level.hasPhosphorus ||
             board[path.first].element ||
@@ -1861,7 +1873,7 @@ class ElementDeal {
   Iterable<int> cardDestinations(List<int> pips) sync* {
     if (pips.length < 2 ||
         !board[pips.first].pip ||
-        board[pips.last] == ElementTile.mirror ||
+        board[pips.last].reflects ||
         pips.length > level.maxRank) {
       return;
     }
@@ -2005,7 +2017,7 @@ class ElementDeal {
       if (covered(i) || fenced(path.last, i)) continue;
       if ((legacyAdjacency || board[path.first].pip) &&
           path.length >= 2 &&
-          board[i] == ElementTile.mirror) {
+          board[i].reflects) {
         yield _trace([...path, i]);
         continue;
       }
@@ -2091,7 +2103,7 @@ class ElementDeal {
         ? _unfinishedSuits.where((suit) => _pipCount(suit) < 2).toList()
         : const <ElementTile>[];
     final before = adaptRefill ? _remainingGoals : 0;
-    final partialBefore = halfOpenScrolls.length + openShutters.length;
+    final partialBefore = _partialHits;
     final counters =
         adaptRefill &&
             (!legacyObstacleHits || level.hasObstacleCounter || level.hasMarks)
@@ -2121,7 +2133,7 @@ class ElementDeal {
           : switch (stroke.kind) {
               ElementMove.trace || ElementMove.spark =>
                 path.length -
-                    (board[path.last] == ElementTile.bell ? 1 : 0) -
+                    (board[path.last].rings ? 1 : 0) -
                     (isAnimal(path.first) ? 1 : 0) -
                     (isDestination(path.first, path.last) ? 1 : 0) -
                     (isAnimal(path.first) && path.any(isFlight) ? 1 : 0),
@@ -2135,19 +2147,21 @@ class ElementDeal {
         (stroke.isShape || stroke.cascades)) {
       combinations++;
     }
-    final turn = stroke.clockwise != null && stains.isNotEmpty
+    final poolCells = _propagator(Propagation.pool)?.cells;
+    final branches = _propagator(Propagation.branch)?.cells;
+    final turn = stroke.clockwise != null && poolCells != null
         ? BoardTurn(size, clockwise: stroke.clockwise!)
         : null;
     final prior = legacyAdjacency && stains.isNotEmpty
         ? _legacyInkTargets
         : null;
-    final pools = stains.isEmpty || legacyAdjacency
+    final pools = poolCells == null || legacyAdjacency
         ? null
-        : _pools()
+        : _pools(poolCells)
               .map((pool) => turn == null ? pool : pool.map(turn.cell).toList())
               .toList();
     final marks = level.hasMarks ? _markHits(stroke) : null;
-    final vineCount = vines.length;
+    final branchCount = branches?.length;
     final railCount = fences.length;
     final incoming = _settleStroke(stroke, showSpread: showSpread);
     if (_substantialRefills < 3) {
@@ -2165,9 +2179,9 @@ class ElementDeal {
     if (railCount > 0 && fences.length == railCount) {
       _rules.replay?.extendFence(this);
     }
-    final stainsBeforeGrowth = stains.length;
-    if (pools != null) _spreadInk(pools);
-    final inkGrew = stains.length > stainsBeforeGrowth;
+    final beforeGrowth = poolCells?.length;
+    if (pools != null) _spreadPools(poolCells!, pools);
+    final poolGrew = poolCells != null && poolCells.length > beforeGrowth!;
     if (prior != null) {
       if (turn != null) {
         _legacySpreadInk(
@@ -2208,7 +2222,7 @@ class ElementDeal {
       _missedTurn = true;
     }
     final scoreless =
-        partialBefore >= halfOpenScrolls.length + openShutters.length &&
+        partialBefore >= _partialHits &&
         (counters == null
             ? adaptRefill && _remainingGoals == before
             : !counters.entries.any(
@@ -2348,7 +2362,7 @@ class ElementDeal {
         !playedCompanion) {
       _followHighestCard();
     }
-    if (level.gilding &&
+    if (level.spreadsByContact &&
         connectedGilding &&
         wander != null &&
         gilded.contains(wander!.first)) {
@@ -2365,7 +2379,7 @@ class ElementDeal {
         moves < puzzle.compulsoryMoves) {
       _prepareLesson(incoming);
     }
-    if (!finished && inkGrew && !_hasMove) _takeOver(stains);
+    if (!finished && poolGrew && !_hasMove) _takeOver(poolCells);
     if (!finished && !_guidedSupply && !_hasRefillMove) {
       if (stroke.kind == ElementMove.renew) {
         _restorePair(preservePieces: true);
@@ -2373,8 +2387,8 @@ class ElementDeal {
         _restoreMove(incoming);
       }
     }
-    if (!finished && vineCount > 0 && vines.length == vineCount) {
-      _extendVine();
+    if (!finished && branches != null && branches.length == branchCount) {
+      _extendBranch(branches);
       if (!finished &&
           !legacyRefillChoices &&
           !_guidedSupply &&
@@ -2406,18 +2420,6 @@ class ElementDeal {
       _seed = refillSeed!;
     }
     return true;
-  }
-
-  void _countObstacles() {
-    if (level.goals[ElementTile.vine] case final opening?) {
-      progress[ElementTile.vine] = opening - vines.length;
-    }
-    if (level.goals[ElementTile.fence] case final opening?) {
-      progress[ElementTile.fence] = opening - fences.length;
-    }
-    if (level.goals[ElementTile.ink] case final opening?) {
-      progress[ElementTile.ink] = opening - stains.length;
-    }
   }
 
   int get _remainingGoals => level.goals.entries.fold(
@@ -2650,10 +2652,10 @@ class ElementDeal {
         return;
       }
     }
-    if (stains.isNotEmpty) {
-      _takeOver(stains);
-    } else if (vines.isNotEmpty) {
-      _takeOver(vines);
+    final growth =
+        _propagator(Propagation.pool) ?? _propagator(Propagation.branch);
+    if (growth != null) {
+      _takeOver(growth.cells);
     } else {
       throw StateError('No connected pair of playable cells in ${puzzle.id}');
     }
@@ -2667,11 +2669,13 @@ class ElementDeal {
         animal == Companion.lion ||
         level.hasLead ||
         level.goals.containsKey(ElementTile.iron) &&
-            board.contains(ElementTile.mercury) &&
+            board.any((tile) => tile.converts) &&
             board.contains(ElementTile.burning)) {
-      final inkGoal = level.goals.containsKey(ElementTile.ink);
+      final poolGoal = level.goals.keys.any(
+        (g) => g.type.propagation == Propagation.pool,
+      );
       final settled = _previewDeal().._copySupplyAndBoard(this);
-      if (inkGoal) {
+      if (poolGoal) {
         settled
           .._scorelessMoves = _scorelessMoves
           .._lastRescue = _lastRescue
@@ -2688,21 +2692,16 @@ class ElementDeal {
           level.hasLead &&
           action.kind != ElementMove.revolution) {
         for (final lane in level.refillLanes) {
-          final start = lane.indexWhere((i) => board[i] == ElementTile.lead);
+          final start = lane.indexWhere((i) => board[i].delivery);
           if (start <= 0) continue;
-          final finish = lane.indexWhere(
-            (i) => settled.board[i] == ElementTile.lead,
-          );
+          final finish = lane.indexWhere((i) => settled.board[i].delivery);
           if (finish >= 0 && finish < start) travel++;
         }
       }
       return level.goals.entries.fold(travel, (total, goal) {
-        final before = switch (goal.key) {
-          ElementTile.vine => goal.value - vines.length,
-          ElementTile.fence => goal.value - fences.length,
-          ElementTile.ink => goal.value - stains.length,
-          _ => math.min(progress[goal.key] ?? 0, goal.value),
-        };
+        final before = goal.key.growingObstacle
+            ? goal.value - _stock(goal.key)
+            : math.min(progress[goal.key] ?? 0, goal.value);
         final after = math.min(settled.progress[goal.key] ?? 0, goal.value);
         return total + math.max(0, after - before);
       });
@@ -2732,11 +2731,11 @@ class ElementDeal {
           t.isIron && t.hits > (ironSparks[cell] ?? 1)) {
         continue;
       }
-      if (t == ElementTile.stone &&
+      if (t.hasStuds &&
           (tail?.state ?? this).wallStrengthAt(cell) > action.stoneDamage) {
         continue;
       }
-      final key = t == ElementTile.wild && tail == null
+      final key = t.isWildcard && tail == null
           ? inheritedTile(action.path, cell)
           : t.goalKey;
       counts.update(key, (v) => v + 1, ifAbsent: () => 1);
