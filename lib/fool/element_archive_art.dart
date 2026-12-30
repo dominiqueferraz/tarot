@@ -66,8 +66,13 @@ class _MercuryReaction extends CustomPainter {
       artwork.paint(
         canvas,
         Art.mercury,
-        origin: Offset(.5, .5) * side,
-        scale: side * .84 / Art.mercury.rasterSize.width,
+        origin:
+            (const Offset(.5, .5) + _materialOffset(ElementTile.mercury)) *
+            side,
+        scale:
+            side *
+            _materialScale(ElementTile.mercury) /
+            Art.mercury.rasterSize.width,
       );
       canvas.restore();
     }

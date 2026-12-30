@@ -134,7 +134,7 @@ class ElementGlyph extends StatelessWidget {
     }
     if (goalScale case final scale?) {
       final bounds = _goalBounds(tile);
-      final drawing = _fitGoal(bounds, scale, _materialFace(tile, scale: 1));
+      final drawing = _fitGoal(bounds, scale, _materialFace(tile));
       final sign = _ElementSign.forTile(context, tile, frame: scale);
       if (sign == null) return drawing;
       return Stack(
@@ -807,7 +807,7 @@ class _ElementSign extends CustomPainter {
     };
     if (bounds.isEmpty) return;
     final scale = .245 * side / bounds.longestSide;
-    final center = size.center(Offset.zero) + const Offset(.425, -.425) * side;
+    final center = size.center(Offset.zero) + const Offset(.4, -.4) * side;
     canvas.save();
     canvas.translate(center.dx, center.dy);
     canvas.scale(scale);
@@ -850,27 +850,63 @@ class _MaterialGlyph extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomPaint(
       foregroundPainter: _ElementSign.forTile(context, tile),
-      child: _materialFace(tile),
+      child: FractionalTranslation(
+        translation: _materialOffset(tile),
+        child: FractionallySizedBox(
+          widthFactor: _materialScale(tile),
+          heightFactor: _materialScale(tile),
+          child: _materialFace(tile),
+        ),
+      ),
     );
   }
 }
 
-Widget _materialFace(ElementTile tile, {double frame = 1, double? scale}) {
-  scale ??= switch (tile) {
-    ElementTile.sulfur ||
-    ElementTile.kindled ||
-    ElementTile.salt ||
-    ElementTile.moltenCopper => .98,
-    ElementTile.antimony => .90,
-    ElementTile.phosphorus ||
-    ElementTile.phosphorusRed ||
-    ElementTile.phosphorusViolet ||
-    ElementTile.phosphorusBlack => .80,
-    ElementTile.iron || ElementTile.warpedIron => .74,
-    ElementTile.lead => .68,
-    ElementTile.gold || ElementTile.copperOre => .79,
-    _ => .84,
+Rect _materialBounds(ElementTile tile) =>
+    _goalBounds(tile == ElementTile.kindled ? ElementTile.sulfur : tile);
+
+double _materialScale(ElementTile tile) =>
+    .70 / _materialBounds(tile).longestSide;
+
+Offset _materialOffset(ElementTile tile) {
+  final inset = switch (tile) {
+    ElementTile.lead => .11,
+    ElementTile.iron || ElementTile.copperOre || ElementTile.silver => .08,
+    _ => .035,
   };
+  return Offset(-inset, inset) +
+      (const Offset(.5, .5) - _materialBounds(tile).center) *
+          _materialScale(tile);
+}
+
+Widget _materialFace(ElementTile tile) {
+  if (tile.grain) {
+    return ColorFiltered(
+      colorFilter: const ColorFilter.matrix([
+        .73,
+        0,
+        0,
+        0,
+        68,
+        0,
+        .73,
+        0,
+        0,
+        63,
+        0,
+        0,
+        .73,
+        0,
+        57,
+        0,
+        0,
+        0,
+        1,
+        0,
+      ]),
+      child: boardIcon(tile),
+    );
+  }
   final icon = tile == ElementTile.kindled
       ? ColorFiltered(
           colorFilter: const ColorFilter.matrix([
@@ -898,13 +934,9 @@ Widget _materialFace(ElementTile tile, {double frame = 1, double? scale}) {
           child: boardIcon(ElementTile.sulfur),
         )
       : boardIcon(tile);
-  return FractionallySizedBox(
-    widthFactor: scale * frame,
-    heightFactor: scale * frame,
-    child: tile.isPhosphorus
-        ? CustomPaint(foregroundPainter: _PhosphorusMark(tile), child: icon)
-        : icon,
-  );
+  return tile.isPhosphorus
+      ? CustomPaint(foregroundPainter: _PhosphorusMark(tile), child: icon)
+      : icon;
 }
 
 class _Reflection extends CustomPainter {

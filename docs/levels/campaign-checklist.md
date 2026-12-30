@@ -2,6 +2,11 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Element illustrations · December 29 · version 107
+
+- [x] Applied the owner's [element sizing and sign placement](../product-requirements.md) request across the shared artwork, including the Salt stages and Mercury conversions. Checked every material stage for visible size, sign alignment and clearance, and stable placement with signs hidden. Analyzer clean and 75 focused tests passed across the board, goals, help, Iron and Orchard.
+- [x] Opened 142 with symbols on and off on the iOS phone simulator and Android tablet emulator. Also checked 232 and 255 on iOS. Physical devices remain unverified. Gameplay and catalog data are unchanged.
+
 ## India ink clearance · December 29 · version 107
 
 - [x] The owner requested a visible gap around exposed artwork and small droplets in white space. Apply the same [Ink presentation](../mechanics.md#playable-orchard) to the live board and help demonstrations. Check the full outline of a surrounded obstacle during growth and the placement of droplets beside pips, Salt and the Bell. Changes to neighboring tiles repaint the pool without replaying spread.

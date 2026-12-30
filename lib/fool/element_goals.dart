@@ -102,6 +102,16 @@ class _GoalTip extends StatelessWidget {
 
 Rect _goalBounds(Enum piece) => switch (piece) {
   Companion.puppy => const Rect.fromLTWH(.02, .00, .95, 1.00),
+  ElementTile.semi => const Rect.fromLTWH(.10, .20, .80, .66),
+  ElementTile.crystal => const Rect.fromLTWH(.10, .16, .78, .73),
+  ElementTile.moltenCopper => const Rect.fromLTWH(.04, .37, .91, .42),
+  ElementTile.copperIngot => const Rect.fromLTWH(.06, .18, .87, .63),
+  ElementTile.warpedIron => const Rect.fromLTWH(.04, .26, .92, .52),
+  ElementTile.gold => const Rect.fromLTWH(.04, .14, .88, .68),
+  ElementTile.phosphorusRed => const Rect.fromLTWH(.20, .02, .60, .94),
+  ElementTile.phosphorusViolet => const Rect.fromLTWH(.23, .05, .55, .86),
+  ElementTile.phosphorus ||
+  ElementTile.phosphorusBlack => const Rect.fromLTWH(.25, .05, .52, .86),
   ElementTile.salt => const Rect.fromLTWH(.10, .33, .80, .53),
   ElementTile.scroll => const Rect.fromLTWH(.07, .06, .87, .88),
   ElementTile.gilding => const Rect.fromLTWH(.12, .10, .75, .79),
@@ -130,7 +140,6 @@ Rect _goalBounds(Enum piece) => switch (piece) {
   ElementTile.nugget => const Rect.fromLTWH(.07, .12, .86, .70),
   ElementTile.mirror => const Rect.fromLTWH(.07, .07, .87, .87),
   Companion.moth => const Rect.fromLTWH(.00, .14, 1.00, .82),
-  ElementTile.phosphorusBlack => const Rect.fromLTWH(.25, .05, .52, .85),
   ElementTile.flower => const Rect.fromLTWH(.02, .03, .95, .91),
   Companion.squirrel => const Rect.fromLTWH(.03, .06, .95, .86),
   ElementTile.antimony => const Rect.fromLTWH(.13, .03, .71, .86),

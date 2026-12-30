@@ -163,6 +163,7 @@ void main() {
   testWidgets('material art and optional signs follow every stage', (
     tester,
   ) async {
+    final frames = <ElementTile, Rect>{};
     for (final visible in [true, false]) {
       for (final tile in ElementTile.values.where(
         (tile) =>
@@ -220,13 +221,17 @@ void main() {
           visible ? isNotNull : isNull,
           reason: tile.name,
         );
+        if (tile.grain) expect(find.byType(ColorFiltered), findsOneWidget);
+        final bounds = tester
+            .getRect(find.byType(Image))
+            .shift(-tester.getTopLeft(glyph));
         if (visible) {
-          final bounds = tester
-              .getRect(find.byType(Image))
-              .shift(-tester.getTopLeft(glyph));
+          frames[tile] = bounds;
           await tester.runAsync(
             () => _checkSign(face, bounds, paint.foregroundPainter!),
           );
+        } else {
+          expect(bounds, frames[tile], reason: tile.name);
         }
       }
     }
@@ -468,6 +473,15 @@ Future<void> _checkSign(
   image.dispose();
   codec.dispose();
   int alpha(int x, int y) => data.getUint8((224 * y + x) * 4 + 3);
+  Rect? silhouette;
+  for (var y = 0; y < 112; y++) {
+    for (var x = 0; x < 112; x++) {
+      if (alpha(112 + x, y) < 16) continue;
+      final pixel = Rect.fromLTWH(x.toDouble(), y.toDouble(), 1, 1);
+      silhouette = silhouette?.expandToInclude(pixel) ?? pixel;
+    }
+  }
+  expect(silhouette!.longestSide, closeTo(67.2, 2), reason: tile.name);
   Rect? ink;
   for (var y = 0; y < 112; y++) {
     for (var x = 0; x < 112; x++) {
@@ -487,7 +501,7 @@ Future<void> _checkSign(
     }
   }
   expect(ink, isNotNull, reason: tile.name);
-  expect(ink!.center.dx, closeTo(96.8, 1), reason: tile.name);
-  expect(ink.center.dy, closeTo(15.2, 1), reason: tile.name);
+  expect(ink!.center.dx, closeTo(94.4, 1), reason: tile.name);
+  expect(ink.center.dy, closeTo(17.6, 1), reason: tile.name);
   expect(ink.longestSide, closeTo(27, 1.5), reason: tile.name);
 }
