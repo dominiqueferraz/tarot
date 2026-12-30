@@ -14,9 +14,18 @@ Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) aut
 - [x] Flutter analysis and 67 focused tests passed. The wider app run reported a missing ink shader in the English award test. All three localized award cases passed on a separate rerun. No calibration run for this guide-only change.
 - [ ] No physical-device or Android run. The campaign-wide checks inspect generated pages and engine states. They do not capture every animation frame on every device.
 
-### Separate engine finding
+### Move recovery investigation
 
 - [ ] A second run with random supply reached `ElementDeal._restorePair` with no connected pair of playable cells on 179 and 188. The other 258 deals finished this check. This run used the unchanged version 118 engine, standard pace and refill seed 101. Each turn used the current tutorial step, otherwise the suggested stroke, otherwise the first option at trace depth three. The last move of each sequence throws. Gameplay changes are outside the guide review.
+
+Both failures were reproduced against `7f8d443`. After the final fall neither board had a legal move, even with optional powers included. The ordinary recovery in [ElementDeal](../../lib/fool/element_deal.dart) tries a rectangle with four pip corners, a pip beside another pip or ordinary blank, then a pip pair using another exposed pip as a donor. Each board had only one exposed pip and no adjacent ordinary blank. Neither had Ink or Vines. The fallback threw instead of satisfying [refill safety](../mechanics.md#arcana-reserve).
+
+| Deal | Last trace | Moves left | Only exposed pip | Diagnostic result |
+|---|---|---:|---|---|
+| 179 | E7–F7, Coins | 5 | E1, Swords | Swapping B1 Tin with G1 Salt enabled B1–B2. A matching Sword instead of F1 Silver also enabled E1–F1. |
+| 188 | D8–E8, Swords | 1 | D1, Coins | No single swap of exposed movable pieces restored play. A matching Coin instead of E1 Tin enabled D1–E1. |
+
+These were temporary board probes, not changes to the supply or approved recovery rules. A swap-only fix would miss 188. A candidate for review is to revise an incoming piece only when ordinary recovery has failed, then check the resulting move with the engine. Any change needs campaign-wide verification, including targets that rely on the displaced material.
 
 - 179, move 31 — `A2 A3;A2 B2;B2 B3;B2 B3;B1 C1;D2 D3;F2 G2;G2 H2 H3 G3 G2;B1 C1;H2 H3;G3 G4;G3 G4;A7 B7;C6 D6 D7 C7 C6;F1 F2;A2 B2;B3 C3;B3 C3;E1 F1;B4 C4;F4 G4;E1 F1;A6 A7;G6 G7;G1 G2;G2 G3;A7 B7;B1 C1;B5 C5;B1 C1;E7 F7`
 - 188, move 23 — `G3 F3;F3 E3;C1 D1 D3 C3 C1;F2 F3;G6 H6;H6 H7;F7 F8;F4 G4;A8 B8;C1 D1;C1 D1;E1 F1;E1 F1;B2 B3;B2 B3;F6 F7;F2 G2;C3 D3;C1 D1;A5 B5;A1 A2;C7 D7;D8 E8`
