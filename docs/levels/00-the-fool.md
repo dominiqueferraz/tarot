@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 117
+## Playable deals · version 118
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -15,22 +15,22 @@ Only Salt is available on 011 and 012. Scrolls join on 013. The last suit quota 
 | 005 | Normal | 8 × 8 | 35 | 62 cup | 7 |
 | 006 | Normal | 8 × 6 | 33 | 23 wand, 29 cup | 0 |
 | 007 | Normal | 7 × 6 | 35 | 33 sword | 0 |
-| 008 | Normal | 6 × 7 | 24 | 16 coin, 19 cup | 0 |
+| 008 | Normal | 6 × 7 | 24 | 16 coin, 20 cup | 0 |
 | 009 | Normal | 8 × 8 | 36 | puppy, 29 coin | 0 |
 | 010 | Normal | 8 × 8 | 24 | 18 wand, 9 sword, 16 coin | 0 |
-| 011 | Normal | 8 × 6 | 32 | 16 salt, 18 wand | 3 |
-| 012 | Normal | 6 × 5 | 36 | 10 salt, 18 cup | 0 |
+| 011 | Normal | 8 × 6 | 32 | 16 salt, 19 wand | 3 |
+| 012 | Normal | 6 × 5 | 36 | 9 salt, 18 cup | 0 |
 | 013 | Normal | 6 × 6 | 36 | 5 salt, 3 scroll | 0 |
-| 014 | Normal | 6 × 5 | 36 | 5 salt, 4 scroll | 0 |
+| 014 | Normal | 6 × 5 | 36 | 5 salt, 3 scroll | 0 |
 | 015 | Normal | 7 × 5 | 36 | 5 salt, 3 coin, 3 scroll | 0 |
-| 016 | Normal | 7 × 7 | 33 | 12 salt, 3 scroll | 1 |
-| 017 | Hard | 7 × 6 | 24 | puppy, 4 salt, 3 scroll | 0 |
+| 016 | Normal | 7 × 7 | 33 | 13 salt, 3 scroll | 1 |
+| 017 | Hard | 7 × 6 | 24 | puppy, 5 salt, 3 scroll | 0 |
 | 018 | Normal | 8 × 8 | 32 | 8 salt, 15 coin, 4 scroll | 0 |
-| 019 | Normal | 8 × 6 | 36 | 10 salt, 3 scroll | 1 |
-| 020 | Normal | 8 × 8 | 36 | 6 salt, 3 scroll, 9 wand | 0 |
-| 021 | Normal | 7 × 7 | 29 | 9 salt, 48 gilding | 0 |
+| 019 | Normal | 8 × 6 | 32 | 10 salt, 3 scroll | 1 |
+| 020 | Normal | 8 × 8 | 35 | 6 salt, 3 scroll, 9 wand | 0 |
+| 021 | Normal | 7 × 7 | 28 | 9 salt, 48 gilding | 0 |
 | 022 | Normal | 7 × 6 | 36 | puppy, 9 salt, 3 scroll | 0 |
-| 023 | Normal | 7 × 7 | 24 | 8 salt, 43 gilding | 0 |
+| 023 | Normal | 7 × 7 | 27 | 8 salt, 43 gilding | 0 |
 | 024 | Hard | 8 × 8 | 24 | 8 salt, 4 scroll | 0 |
 
 ### 005 · The Ferryman’s Fare
@@ -39,7 +39,7 @@ The seventh stroke closes the Cups square and fires its numbered cards. Free pla
 
 ### 011 · The Crossing
 
-Trace C1–C2 to collect fresh Salt, then A2–B2 to let untouched grains harden. Trace B3–B4 to take a layer off each grain. Free play starts with 29 standard moves, 14 Salt and 16 Wands still owed.
+Trace C1–C2 to collect fresh Salt, then A2–B2 to let untouched grains harden. Trace B3–B4 to take a layer off each grain. Free play starts with 29 standard moves, 14 Salt and 17 Wands still owed.
 
 The optional Wands trace G2–G3–G4 stops at the first grain. The suggested B3–C3–C4–B4 square then hits every grain, including the full crystals. A different move dismisses the suggestions. See the [version 96 checks](campaign-checklist.md#tutorials--version-96).
 
@@ -49,7 +49,11 @@ The Wands at C3–D3–E3 reach E4. Unroll halfway to show the Water inscription
 
 ### 016 · The Drawbridge
 
-The opening Cups diamond purifies four grains. C2 takes one hit even though it is also enclosed. Eight more Salt and three Scrolls remain on Standard. The 33 moves include the diamond. The Wand from A4 falls to A5, completing B4–C5–B6–A5–B4. Players can use it immediately or choose another move. No refill placement or hint is required. Check that the player can finish a half-open Scroll before it closes.
+The opening Cups diamond purifies four grains. C2 takes one hit even though it is also enclosed. Nine more Salt and three Scrolls remain on Standard. The 33 moves include the diamond. The Wand from A4 falls to A5, completing B4–C5–B6–A5–B4. Players can use it immediately or choose another move. No refill placement or hint is required. Check that the player can finish a half-open Scroll before it closes.
+
+### 017 · The Broken Road
+
+Lead the puppy from G1 to D3. The Scrolls at D5 and F5 cover Salt, and the one at E5 covers a Wand. The remaining three grains must arrive through refills.
 
 ### 019 · Lamp and Line
 

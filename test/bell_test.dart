@@ -306,6 +306,10 @@ void main() {
       saved = s;
     });
     final d = active.elements;
+    final setup = path(d, 'B6 B7 C7');
+    expect(d.play(setup), isTrue);
+    active.move(setup);
+    await active.pending;
     final move = d.options().firstWhere(
       (m) => d.bellMarks.containsKey(m.path.last),
     );

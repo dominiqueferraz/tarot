@@ -3,6 +3,27 @@ import 'dart:math';
 import 'element_level.dart';
 import 'puzzle_definition.dart';
 
+extension CampaignGoals on PuzzleCatalog {
+  void validateGoalQuantities() {
+    for (final puzzle in puzzles) {
+      for (final pace in RefillPace.values) {
+        final quantities = pace.targets(puzzle).elements.goals.values;
+        if (quantities.any((value) => value < 3)) {
+          throw FormatException(
+            'Puzzle ${puzzle.id} at ${pace.name} needs at least three per goal.',
+          );
+        }
+        if (quantities.length > 1 &&
+            quantities.every((v) => v == quantities.first)) {
+          throw FormatException(
+            'Puzzle ${puzzle.id} at ${pace.name} needs varied goal quantities.',
+          );
+        }
+      }
+    }
+  }
+}
+
 enum RefillPace {
   standard,
   confident,

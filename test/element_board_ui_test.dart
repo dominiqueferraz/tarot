@@ -404,10 +404,10 @@ void main() {
           .widget<ElementPage>(find.byType(ElementPage))
           .active!
           .elements;
-      for (final corner in ['B2', 'G2', 'B5', 'G5']) {
+      for (final corner in ['B2', 'G2', 'B7', 'G7']) {
         deal.board[size.parseCell(corner)] = ElementTile.cup;
       }
-      await trace('B2 G2 G5 B5 B2');
+      await trace('B2 G2 G7 B7 B2');
       expect(moves(), start - 1);
     },
   );

@@ -1,6 +1,6 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 117
+## Playable deals · version 118
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,26 +8,26 @@ On 254 the Lion shares the board with Zinc, Copper, Phosphorus, Shields and Shut
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 241 | Normal | 8 × 8 | 29 | lion, 3 flower, 7 antimony | 0 |
-| 242 | Normal | 8 × 8 | 31 | 3 zinc, 4 shutter, 6 nugget | 0 |
-| 243 | Hard | 8 × 8 | 24 | 5 copper ore, 4 zinc, 6 salt, 3 stone, 3 ink, 3 shutter | 0 |
+| 241 | Normal | 8 × 8 | 24 | lion, 4 flower, 8 antimony | 0 |
+| 242 | Normal | 8 × 8 | 24 | 9 zinc, 4 shutter, 6 nugget | 0 |
+| 243 | Hard | 8 × 8 | 24 | 3 copper ore, 4 zinc, 4 salt, 3 stone, 3 ink, 3 shutter | 0 |
 | 244 | Normal | 8 × 8 | 36 | 3 sulfur, 8 canal, 3 scroll, 3 salt, 3 silver, 3 zinc, 3 flower | 0 |
-| 245 | Normal | 8 × 8 | 36 | 3 phosphorus, 3 shield, 3 flower, 52 gilding, 3 tin | 0 |
-| 246 | Normal | 8 × 7 | 36 | 3 silver, 3 iron, 44 gilding, 3 copper ore, 3 mirror, 3 phosphorus, 3 zinc | 0 |
-| 247 | Normal | 8 × 8 | 32 | 6 bell, 3 ink, 8 silver, 4 phosphorus | 0 |
-| 248 | Normal | 8 × 8 | 36 | lion, 3 shutter, 3 nugget, 3 mercury, 3 copper ore, 3 zinc, 3 tin | 0 |
-| 249 | Normal | 8 × 7 | 32 | 8 salt, 8 antimony, 3 elastic | 0 |
+| 245 | Normal | 8 × 8 | 36 | 3 phosphorus, 3 shield, 3 flower, 4 tin, 3 silver | 0 |
+| 246 | Normal | 8 × 7 | 36 | 3 silver, 3 iron, 44 gilding, 3 copper ore, 3 phosphorus, 3 zinc, 3 tin | 0 |
+| 247 | Normal | 8 × 8 | 36 | 6 bell, 3 ink, 3 silver, 3 phosphorus | 0 |
+| 248 | Normal | 8 × 8 | 36 | lion, 3 shutter, 4 nugget, 3 mercury, 3 copper ore, 7 zinc, 3 tin | 0 |
+| 249 | Normal | 8 × 7 | 24 | 7 salt, 4 antimony, 3 elastic | 0 |
 | 250 | Normal | 8 × 8 | 29 | 3 lead, 3 flower, 5 elastic, 3 mirror, 3 vine, 3 silver | 0 |
-| 251 | Hard | 8 × 8 | 24 | 3 shield, 3 nugget, 3 iron, 51 gilding, 3 tin, 3 copper ore | 0 |
-| 252 | Normal | 8 × 8 | 30 | 4 zinc, 4 cogwheel, 3 bell, 9 antimony, 8 tin, 3 vine | 0 |
-| 253 | Normal | 8 × 8 | 36 | 3 mirror, 12 canal, 3 mercury, 3 scroll, 3 tin, 3 phosphorus | 0 |
-| 254 | Normal | 8 × 7 | 36 | lion, 3 phosphorus, 3 shutter, 3 shield, 3 zinc, 3 copper ore | 0 |
-| 255 | Normal | 7 × 7 | 30 | 9 salt, 11 sulfur, 3 iron | 0 |
+| 251 | Hard | 8 × 8 | 24 | 3 shield, 3 nugget, 3 iron, 51 gilding, 3 tin, 8 copper ore | 0 |
+| 252 | Normal | 8 × 8 | 24 | 4 zinc, 4 cogwheel, 3 bell, 10 antimony, 10 tin, 3 vine | 0 |
+| 253 | Normal | 8 × 8 | 36 | 3 mirror, 12 canal, 3 mercury, 3 scroll, 6 tin, 3 phosphorus | 0 |
+| 254 | Normal | 8 × 7 | 36 | lion, 3 phosphorus, 3 shutter, 3 shield, 4 zinc, 3 copper ore | 0 |
+| 255 | Normal | 7 × 7 | 28 | 3 salt, 11 sulfur, 3 iron | 0 |
 | 256 | Normal | 8 × 8 | 26 | 9 zinc, 11 antimony, 5 stone, 3 mercury, 3 copper ore | 0 |
 | 257 | Normal | 8 × 8 | 36 | 5 sulfur, 4 elastic, 3 cogwheel, 3 nugget, 3 ink, 3 zinc, 3 tin | 0 |
-| 258 | Normal | 8 × 7 | 36 | lion, 3 phosphorus, 3 cogwheel, 3 copper ore, 3 tin, 3 silver | 0 |
-| 259 | Normal | 8 × 8 | 27 | 3 lead, 4 ink, 6 bell, 4 flower, 3 mirror, 3 silver | 0 |
-| 260 | Normal | 8 × 8 | 36 | 3 sulfur, 3 salt, 3 zinc, 3 elastic, 3 scroll | 0 |
+| 258 | Normal | 8 × 7 | 36 | lion, 3 phosphorus, 3 cogwheel, 3 copper ore, 4 tin, 3 silver | 0 |
+| 259 | Normal | 8 × 8 | 28 | 3 lead, 4 ink, 6 bell, 4 flower, 3 mirror, 3 silver | 0 |
+| 260 | Normal | 8 × 8 | 36 | 4 sulfur, 3 salt, 3 zinc, 3 elastic, 3 scroll | 0 |
 
 ## Lion routes
 

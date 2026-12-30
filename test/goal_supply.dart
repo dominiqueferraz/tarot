@@ -12,18 +12,14 @@ import 'blind_player.dart';
 void main() {
   final catalog = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
-  );
+  )..validateGoalQuantities();
   final file = File('build/goal-supply.csv')
     ..parent.createSync(recursive: true);
   final output = file.openWrite()
     ..writeln(
       'level,pace,seed,goal,opening,quota,loaded_cycle,finished_move,won',
     );
-  for (final pace in [
-    RefillPace.standard,
-    RefillPace.blazing,
-    RefillPace.retryAgain,
-  ]) {
+  for (final pace in RefillPace.values) {
     for (final seed in [0, 1, 10000, 10001]) {
       final player = BlindPlayer(Persona.average, seed);
       for (final (i, p) in catalog.puzzles.indexed) {

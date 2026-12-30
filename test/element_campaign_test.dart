@@ -356,6 +356,48 @@ void main() {
     expect(patterns(false), seeded);
   });
 
+  test('the campaign rejects starting quantities below three', () {
+    catalog.validateGoalQuantities();
+    for (final key in ['C', 'scroll']) {
+      for (final quantity in [1, 2]) {
+        final data = jsonDecode(source) as Map;
+        final puzzles = data['puzzles'] as List;
+        final puzzle = puzzles.firstWhere((p) => p['goals'][key] != null);
+        puzzle['goals'][key] = quantity;
+        if (key == 'scroll') {
+          puzzle['scrolls'] = (puzzle['scrolls'] as List)
+              .take(quantity)
+              .toList();
+        }
+        final altered = PuzzleCatalog.parse(jsonEncode(data));
+        expect(altered.validateGoalQuantities, throwsFormatException);
+      }
+    }
+  });
+
+  test('the campaign rejects a tie introduced by adaptive pace', () {
+    final data = jsonDecode(source) as Map;
+    final eighth = (data['puzzles'] as List)[7];
+    eighth['goals'] = {'O': 16, 'C': 19};
+    final altered = PuzzleCatalog.parse(jsonEncode(data));
+    expect(altered.validateGoalQuantities, throwsFormatException);
+  });
+
+  test('multiple numeric goals vary at every pace', () {
+    for (final puzzle in variants) {
+      for (final pace in RefillPace.values) {
+        final goals = pace.targets(puzzle).elements.goals;
+        if (goals.length > 1) {
+          expect(
+            goals.values.toSet().length,
+            greaterThan(1),
+            reason: '${puzzle.id} $pace $goals',
+          );
+        }
+      }
+    }
+  });
+
   test('all quotas start at three or more and refillable goals need arrivals at every pace', () {
     for (final puzzle in variants) {
       for (final pace in RefillPace.values) {
@@ -1269,8 +1311,15 @@ void main() {
           expect(deal.inspect(outline.path), isNotNull, reason: puzzle.id);
           final shape = deal.inspect(outline.path)!;
           expect(shape.resolutions.first.origin, isNull);
-          final shot = shape.resolutions[1];
+          final shot = shape.resolutions
+              .skip(1)
+              .skipWhile(
+                (stage) => stage.zincArcs.isNotEmpty && stage.origin == null,
+              )
+              .first;
           final refill = shot.refillBefore!;
+          expect(shot.origin, isNotNull, reason: puzzle.id);
+          expect(shape.resolutions[1].refillBefore!.armed.first, shot.origin);
           final landing = shot.origin!;
           expect(refill.armed.first, landing);
           expect(refill.board[landing].numbered, isTrue);

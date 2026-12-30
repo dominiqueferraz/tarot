@@ -2,6 +2,34 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Campaign rebalance · December 30 · version 118
+
+- [x] The owner requested a full rebalance under the integrated planner and unchanged calibration rules. Starting from version 117, changed 217 deals, including 147 opening grids, 134 goal maps, 112 sets of random refill intervals, 88 move budgets and 19 numbered opportunities. These counts overlap. Kept the original seeds, tier assignments, companions, compulsory moves, optional suggestions and adaptive tuning.
+- [x] Updated the [plan](mechanic-plan.csv) before assigning goals. Replaced Gilding with Canals on 074, Tin on 147 and 203, and Silver on 245. Changed Shutters to Silver on 209, Lead to Tin on 234 and Mirrors to Tin on 246. All 260 sets are eligible. The plan audit and 67 Python checks passed.
+- [x] Enforced the owner’s [quantity decision](../mechanics.md#campaign-goals) at startup and in the supply audit. Checked 260 deals at all ten paces. The minimum starting quantity is three. All 254 deals with multiple numeric goals have at least two different quantities at every pace. The other six have one numeric goal. The owner included 008 in the correction. It opens with 16 Coins and 20 Cups. On 017 the player needs five Salt and three Scrolls before adjustments.
+- [x] Rechecked openings with 19 seed settings per pace. Every refillable quota needs arrivals. Kept both independent Canal gates on 219 and all three on 253. Adjusted a card on 228 to retain a return route after the Squirrel escapes. The resolution check on 254 follows the armed card through an intervening Zinc discharge.
+- [x] Retained 217 version 117 board patches. All 1,927 historical routes kept their outcomes. Replayed 1,928 current routes, including escorts, and checked outlet use and multi-goal moves against the [per-deal evidence](goal-review-118.csv).
+- [x] Ran the [refill audit](README.md#refill-timing) at every pace using seeds 0, 1, 10000 and 10001. Of 260 deals, 250 have refillable goals. None of the 20,600 sampled quotas were fully available at the opening. The table counts quotas by the first substantial refill cycle when enough pieces had arrived. The last two columns count pieces held back in an instrumented copy of the running deal, excluding previews.
+
+| Pace | Before cycle 3 | Cycle 3 or later | Never observed | Early reserve | Missed goal pause |
+|---|---:|---:|---:|---:|---:|
+| standard | 546 | 1511 | 3 | 5396 | 3381 |
+| confident | 544 | 1515 | 1 | 5374 | 3510 |
+| skilled | 549 | 1510 | 1 | 5359 | 3329 |
+| blazing | 522 | 1536 | 2 | 4216 | 3492 |
+| master | 516 | 1542 | 2 | 4224 | 3724 |
+| supported | 1409 | 649 | 2 | 0 | 0 |
+| retryClose | 1298 | 761 | 1 | 0 | 0 |
+| retry | 1356 | 704 | 0 | 0 | 0 |
+| retryAgainClose | 1384 | 675 | 1 | 0 | 0 |
+| retryAgain | 1393 | 667 | 0 | 0 | 0 |
+
+The [refill rules](../mechanics.md#playable-fool-prologue) release the reserve for support and retries. The 13 shortages occurred on lost attempts. Twelve involved Salt on 012, 021, 030, 102, 115, 151, 213 and 249. One involved Silver on 246. A different sequence of legal moves won each of those 13 deals with its original pace and refill seed. No production seed or calibration result changed.
+
+- [x] The uninstrumented supply report matched all 20,600 observations byte for byte. Flutter analysis and the 35 blind mechanics and player tests passed. Both 256-player cohorts completed the campaign with 100,868 wins in 133,120 first attempts. All 260 pooled estimates were in range. The three calibration tests passed. The usage report lists 6,015 minimums met and 235 shared actions.
+- [x] The host run passed 2,198 checks and caught a stale route report on 219 while the evidence was being regenerated. The route check passed on rerun with the corrected report. Shape availability passed the unchanged 2–8% follow-up square check. The matching simulation recorded 647 new squares in 8,516 eligible cases (7.60%).
+- [ ] Promotion remains on hold for the rotation work. Local main was still at `ecfdcf4` during validation. Reconcile any concurrent changes and save versions before promotion. Host checks do not establish device feedback, physical haptics or human difficulty. Combined iOS and Android playthroughs remain outstanding.
+
 ## Object classification · December 30 · version 117
 
 - [x] Integrated the owner’s [classification decision](../mechanics.md#object-classification) with the goal planner, elastic paths and directional interior hits from `ecfdcf4`. The separate header, artwork and preview worktrees are outside this check. Promotion is on hold.

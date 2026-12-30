@@ -151,7 +151,9 @@ void main() {
       expect(h.paceFor(hard), RefillPace.master);
       expect(h.paceFor(puzzles.first), h.pace);
       final active = ActiveDeal(hard, (_) async {}, history: h);
-      expect(active.elements.puzzle.limit, 16);
+      expect(active.elements.puzzle.limit, 21);
+      final short = catalog.savedDealPuzzle(hard, 117);
+      expect(RefillPace.master.targets(short).limit, 16);
       final longer = ActiveDeal(puzzles[53], null, history: h);
       expect(longer.elements.puzzle.limit, 18);
       h.record(active.elements.puzzle, active.elements.puzzle.limit, won: false);
@@ -370,19 +372,20 @@ void main() {
 
   test('088 keeps historical budgets and caps Master at the live limit', () {
     final current = puzzles[87];
-    final puzzle = current.withTargets(15, current.elements.goals);
     final previous = catalog.savedDealPuzzle(current, 90);
     expect(RefillPace.master.targets(previous).limit, 12);
-    expect(RefillPace.master.targets(puzzle).limit, 14);
-    expect(RefillPace.retryClose.targets(puzzle).limit, 14);
-    expect(RefillPace.retry.targets(puzzle).limit, puzzle.limit);
-    expect(RefillPace.blazing.targets(puzzle).limit, 12);
-    expect(current.limit, 13);
+    expect(RefillPace.master.targets(current).limit, 14);
+    expect(RefillPace.retryClose.targets(current).limit, 14);
+    expect(RefillPace.retry.targets(current).limit, current.limit);
+    expect(RefillPace.blazing.targets(current).limit, 12);
+    expect(current.limit, 15);
+    final shorter = catalog.savedDealPuzzle(current, 117);
+    expect(shorter.limit, 13);
     expect(current.elements.tuning.masterFloor, 14);
-    expect(RefillPace.master.targets(current).limit, 13);
-    expect(RefillPace.retryClose.targets(current).limit, 13);
-    expect(RefillPace.retry.targets(current).limit, 13);
-    expect(RefillPace.blazing.targets(current).limit, 11);
+    expect(RefillPace.master.targets(shorter).limit, 13);
+    expect(RefillPace.retryClose.targets(shorter).limit, 13);
+    expect(RefillPace.retry.targets(shorter).limit, 13);
+    expect(RefillPace.blazing.targets(shorter).limit, 11);
   });
 
   test('refill pressure applies to the first draw on lessons', () {

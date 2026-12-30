@@ -37,7 +37,7 @@ void checkMoveResolution({
     ('053', 'longFill', 2),
     ('072', 'recovery', 5),
     ('092', 'vine', 11),
-    ('153', 'lastMove', 6),
+    ('153', 'ink', 2),
     ('240', 'flower', 1),
   ]) {
     for (final (fast, reduced) in [
@@ -67,6 +67,7 @@ void checkMoveResolution({
               'A6 E6 E8 A8 A6',
               'B1 B2',
             ],
+            '153' => ['F6 F5 E5 D5 C5', 'E4 H4 H7 E7 E4', 'H1 H2'],
             '192' => ['E7 D7', 'D1'],
             '240' => ['A2 B2 C2', 'G1 H1'],
             '229' => ['B2 C2', 'E4'],

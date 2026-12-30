@@ -1,6 +1,6 @@
 # IX · The Hermit · 201–220
 
-## Playable deals · version 117
+## Playable deals · version 118
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,26 +8,26 @@ On 220 Flowers can assist with Phosphorus, Stone, Vines and Gilding. Each Flower
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 201 | Hard | 8 × 8 | 16 | moth, 3 lead, 3 scroll | 0 |
-| 202 | Normal | 8 × 7 | 36 | 5 phosphorus, 3 stone, 3 shield | 0 |
-| 203 | Normal | 8 × 7 | 36 | 4 sulfur, 3 iron, 3 shield, 44 gilding, 3 silver, 3 phosphorus | 0 |
-| 204 | Normal | 8 × 7 | 36 | 3 phosphorus, 3 tin, 3 salt, 3 copper ore, 4 canal | 0 |
+| 201 | Hard | 8 × 8 | 18 | moth, 4 lead, 3 scroll | 0 |
+| 202 | Normal | 8 × 7 | 35 | 7 phosphorus, 3 stone, 3 shield | 0 |
+| 203 | Normal | 8 × 7 | 36 | 4 sulfur, 3 iron, 3 shield, 3 silver, 3 phosphorus, 4 tin | 0 |
+| 204 | Normal | 8 × 7 | 36 | 4 phosphorus, 3 tin, 3 salt, 3 copper ore, 4 canal | 0 |
 | 205 | Normal | 8 × 8 | 36 | 7 canal, 3 salt, 3 vine, 3 phosphorus, 3 shutter, 3 sulfur, 3 tin | 0 |
-| 206 | Normal | 8 × 8 | 36 | 3 silver, 3 iron, 3 ink, 3 phosphorus, 3 nugget | 0 |
-| 207 | Hard | 8 × 7 | 19 | 3 mirror, 43 gilding, 3 copper ore, 3 phosphorus, 3 sulfur | 0 |
-| 208 | Normal | 8 × 8 | 36 | moth, 4 phosphorus, 3 mercury, 3 scroll | 0 |
-| 209 | Normal | 8 × 8 | 36 | 3 stone, 3 shutter, 3 bell, 3 phosphorus, 3 ink, 3 copper ore, 3 salt | 0 |
+| 206 | Normal | 8 × 8 | 36 | 3 silver, 3 iron, 3 ink, 3 phosphorus, 4 nugget | 0 |
+| 207 | Hard | 8 × 7 | 20 | 3 mirror, 43 gilding, 3 copper ore, 3 phosphorus, 3 sulfur | 0 |
+| 208 | Normal | 8 × 8 | 36 | moth, 3 phosphorus, 4 mercury, 3 scroll | 0 |
+| 209 | Normal | 8 × 8 | 36 | 3 stone, 3 bell, 3 phosphorus, 3 ink, 3 copper ore, 3 salt, 4 silver | 0 |
 | 210 | Normal | 8 × 7 | 24 | 4 mirror, 3 nugget, 3 lead, 5 canal, 9 tin | 0 |
 | 211 | Normal | 8 × 7 | 31 | 3 phosphorus, 4 iron, 46 gilding, 3 bell, 3 copper ore | 0 |
-| 212 | Normal | 8 × 8 | 24 | 3 flower, 3 nugget, 3 vine | 0 |
+| 212 | Normal | 8 × 8 | 29 | 3 flower, 4 nugget, 3 vine | 0 |
 | 213 | Hard | 8 × 8 | 16 | 9 salt, 3 flower, 3 bell, 3 vine, 10 silver, 9 tin | 0 |
-| 214 | Normal | 8 × 8 | 24 | moth, 3 copper ore, 3 stone, 3 mercury, 3 flower, 3 scroll | 0 |
+| 214 | Normal | 8 × 8 | 36 | moth, 4 copper ore, 3 stone, 3 mercury, 3 flower, 3 scroll | 0 |
 | 215 | Normal | 8 × 8 | 28 | 10 sulfur, 3 shield, 3 mercury | 0 |
-| 216 | Normal | 8 × 7 | 36 | 3 lead, 3 salt, 3 nugget, 3 iron, 3 shield, 3 shutter, 3 tin | 0 |
-| 217 | Normal | 8 × 8 | 26 | 3 lead, 3 sulfur, 3 flower, 3 bell, 4 mirror, 3 ink | 0 |
-| 218 | Normal | 8 × 8 | 36 | moth, 3 scroll, 3 tin, 3 shutter, 3 mercury, 3 sulfur, 3 bell | 0 |
-| 219 | Normal | 8 × 8 | 36 | 3 iron, 10 canal, 3 ink, 3 bell, 3 mirror, 3 copper ore | 0 |
-| 220 | Normal | 8 × 8 | 36 | 3 phosphorus, 3 vine, 4 flower, 4 stone, 49 gilding | 0 |
+| 216 | Normal | 8 × 7 | 33 | 3 lead, 3 salt, 4 nugget, 3 iron, 3 shield, 3 shutter, 3 tin | 0 |
+| 217 | Normal | 8 × 8 | 24 | 3 lead, 4 sulfur, 3 flower, 3 bell, 4 mirror, 3 ink | 0 |
+| 218 | Normal | 8 × 8 | 36 | moth, 3 scroll, 4 tin, 3 shutter, 3 mercury, 3 sulfur, 3 bell | 0 |
+| 219 | Normal | 8 × 8 | 36 | 3 iron, 7 canal, 3 ink, 3 bell, 3 mirror, 3 copper ore | 0 |
+| 220 | Normal | 8 × 8 | 31 | 3 phosphorus, 3 vine, 4 flower, 4 stone, 49 gilding | 0 |
 
 On 205, check that the hat stays free during Vine growth. The revised clear opens with B8–B7–C7 and the recovery opens with E5–D5–D6.
 

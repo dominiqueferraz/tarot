@@ -218,6 +218,7 @@ void main() {
                             d.distance(move.path.first, home),
                   ),
                   isTrue,
+                  reason: '${puzzle.id} seed $seed',
                 );
               }
               expect(
@@ -469,7 +470,7 @@ void main() {
   });
   test('trumpet fires adjacent numbers and reserves the landing throughout the cascade', () {
     final d = open(121);
-    final route = path(d, 'C5 D5 D6');
+    final route = path(d, 'C5 C6 D6');
     d.board[d.size.parseCell('E6')] = ElementTile.wand4;
     final action = d.inspect(route)!;
     expect(action.cascades, isTrue);

@@ -186,7 +186,10 @@ void main() {
     final active = ActiveDeal(puzzle, (value) async {
       saved = value;
     });
-    final path = ['G2', 'F2'].map(puzzle.size.parseCell).toList();
+    final path = 'C6 D6 D8 C8 C6'
+        .split(' ')
+        .map(puzzle.size.parseCell)
+        .toList();
     expect(active.elements.play(path), isTrue);
     active.move(path);
     await active.pending;

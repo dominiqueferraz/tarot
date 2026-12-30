@@ -41,7 +41,7 @@ Future<void> _startApp() async {
   List<String>? savedLives;
   List<String>? savedReserve;
   List<String>? savedPace;
-  final catalog = PuzzleCatalog.parse(catalogSource);
+  final catalog = PuzzleCatalog.parse(catalogSource)..validateGoalQuantities();
   String? savedDeal;
   SharedPreferencesAsync? campaign;
   try {

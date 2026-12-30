@@ -1,6 +1,6 @@
 # X · Wheel of Fortune · 221–240
 
-## Playable deals · version 117
+## Playable deals · version 118
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,26 +8,26 @@ On 240 Flowers can help clear the Vines while the player delivers Lead, uses Sil
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 221 | Hard | 8 × 8 | 16 | squirrel, 3 nugget, 3 flower | 0 |
-| 222 | Normal | 7 × 7 | 36 | 6 antimony, 3 shield, 6 silver | 0 |
-| 223 | Normal | 8 × 8 | 36 | 3 salt, 3 sulfur, 3 antimony, 3 stone, 3 vine, 3 shield | 0 |
+| 221 | Hard | 8 × 8 | 16 | squirrel, 6 nugget, 3 flower | 0 |
+| 222 | Normal | 7 × 7 | 24 | 7 antimony, 3 shield, 6 silver | 0 |
+| 223 | Normal | 8 × 8 | 36 | 3 salt, 4 sulfur, 3 antimony, 3 stone, 3 vine, 3 shield | 0 |
 | 224 | Normal | 8 × 8 | 26 | 3 lead, 3 copper ore, 3 salt, 3 ink, 3 antimony, 4 canal | 0 |
 | 225 | Normal | 8 × 8 | 26 | 10 sulfur, 3 flower, 5 antimony, 48 gilding, 3 shutter, 4 mercury, 3 tin | 0 |
-| 226 | Hard | 8 × 8 | 21 | 4 antimony, 3 silver, 3 iron, 53 gilding, 3 phosphorus | 0 |
-| 227 | Normal | 8 × 8 | 36 | 3 mirror, 3 ink, 3 antimony, 3 silver, 3 copper ore, 3 phosphorus, 3 tin | 0 |
-| 228 | Normal | 8 × 8 | 30 | squirrel, 3 mercury, 3 antimony, 3 nugget, 3 scroll | 0 |
-| 229 | Normal | 8 × 7 | 31 | 3 lead, 3 cogwheel, 4 shutter | 0 |
-| 230 | Normal | 7 × 7 | 24 | 10 tin, 3 cogwheel, 3 bell, 3 mirror, 10 antimony | 0 |
-| 231 | Normal | 8 × 7 | 36 | 3 bell, 3 iron, 3 nugget, 47 gilding, 3 cogwheel | 0 |
-| 232 | Normal | 8 × 8 | 25 | 3 lead, 3 flower, 3 cogwheel, 3 phosphorus, 3 tin, 3 vine | 0 |
+| 226 | Hard | 8 × 8 | 24 | 4 antimony, 3 silver, 3 iron, 53 gilding, 3 phosphorus | 0 |
+| 227 | Normal | 8 × 8 | 36 | 3 mirror, 3 ink, 3 antimony, 3 silver, 3 copper ore, 3 phosphorus, 4 tin | 0 |
+| 228 | Normal | 8 × 8 | 36 | squirrel, 4 mercury, 3 antimony, 3 nugget, 3 scroll | 0 |
+| 229 | Normal | 8 × 7 | 33 | 3 lead, 3 cogwheel, 4 shutter | 0 |
+| 230 | Normal | 7 × 7 | 24 | 10 tin, 3 cogwheel, 9 bell, 3 mirror, 10 antimony | 0 |
+| 231 | Normal | 8 × 7 | 33 | 3 bell, 3 iron, 3 nugget, 47 gilding, 3 cogwheel | 0 |
+| 232 | Normal | 8 × 8 | 25 | 3 lead, 3 flower, 3 cogwheel, 3 phosphorus, 4 tin, 3 vine | 0 |
 | 233 | Normal | 8 × 8 | 35 | 3 sulfur, 3 salt, 3 shield, 5 canal, 3 vine | 0 |
-| 234 | Normal | 8 × 8 | 36 | squirrel, 3 lead, 4 copper ore, 3 scroll, 3 mercury, 3 shield | 0 |
-| 235 | Normal | 8 × 8 | 36 | 3 antimony, 3 mirror, 3 ink | 0 |
-| 236 | Normal | 8 × 8 | 36 | 3 sulfur, 3 stone, 3 nugget, 3 iron, 3 mercury, 3 shutter | 0 |
+| 234 | Normal | 8 × 8 | 36 | squirrel, 4 copper ore, 3 scroll, 3 mercury, 3 shield, 3 tin | 0 |
+| 235 | Normal | 8 × 8 | 24 | 6 antimony, 3 mirror, 3 ink | 0 |
+| 236 | Normal | 8 × 8 | 36 | 3 sulfur, 3 stone, 3 nugget, 3 iron, 4 mercury, 3 shutter | 0 |
 | 237 | Extra Hard | 8 × 8 | 15 | 4 antimony, 3 cogwheel, 3 mercury, 3 scroll, 3 tin | 0 |
-| 238 | Normal | 8 × 8 | 30 | squirrel, 10 copper ore, 3 cogwheel, 3 silver, 4 tin, 4 canal | 0 |
-| 239 | Normal | 8 × 8 | 36 | 3 phosphorus, 3 sulfur, 3 bell, 3 mirror, 3 ink, 3 tin | 0 |
-| 240 | Normal | 8 × 8 | 24 | 3 lead, 3 flower, 12 silver, 4 stone, 63 gilding, 3 vine | 0 |
+| 238 | Normal | 8 × 8 | 27 | squirrel, 10 copper ore, 3 cogwheel, 3 silver, 4 tin, 4 canal | 0 |
+| 239 | Normal | 8 × 8 | 36 | 3 phosphorus, 4 sulfur, 3 bell, 3 mirror, 3 ink, 4 tin | 0 |
+| 240 | Normal | 8 × 8 | 24 | 3 lead, 3 flower, 16 silver, 4 stone, 63 gilding, 3 vine | 0 |
 
 **229 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** The optional B2–C2 trace turns all three upward gaps to the right. Tapping E4 then breaks D4 alone. The remaining two Cogwheels turn again, so the player must time the next strike.
 

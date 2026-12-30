@@ -136,9 +136,9 @@ The [mechanic schedule](mechanics.csv) and [rank limits](ranks.csv) feed the [au
 
 The live catalog has 260 deals. The deterministic checks use the playable opening and supply for each deal, including all 48 with animals. Count each scoring family and companion once. Numbered cards, trumps, slides and blank variants add no objective.
 
-Run `python3 -m bin.goal_combinations` to compare each plan with earlier deals. The [version 117 audit](goal-review-117.csv) fixes board dimensions, family count, planned aids, variants, companions and compulsory appearances. Each candidate is an unordered set of eligible families. Counts precede placement and route checks. For each deal, the five columns starting with `replay_key` show a winning replay key, turn, gesture, number of resolution waves and counters advanced. Replay keys identify stored paths. For each path check the counters against their remaining quotas before play. Prefer the stroke advancing the most distinct counters and use wave count to break ties. A single wave can advance several counters. The tray count includes companion arrivals and suit goals. The phase separates the opening ramp, introductions and ordinary deals. The last eight columns report two groups of 256 simulated players, as in the [version 114 audit](goal-review-114.csv). The `confirmed` flag requires both confidence intervals to miss the target on the same side. Changing a quota, a suit, a companion or a trump does not make a new family combination. See [campaign goals](../mechanics.md#campaign-goals) for the suit fallback.
+Run `python3 -m bin.goal_combinations` to compare each plan with earlier deals. The [version 118 audit](goal-review-118.csv) fixes board dimensions, family count, planned aids, variants, companions and compulsory appearances. Each candidate is an unordered set of eligible families. Counts precede placement and route checks. For each deal, the five columns starting with `replay_key` show a winning replay key, turn, gesture, number of resolution waves and counters advanced. Replay keys identify stored paths. For each path check the counters against their remaining quotas before play. Prefer the stroke advancing the most distinct counters and use wave count to break ties. A single wave can advance several counters. The tray count includes companion arrivals and suit goals. The phase separates the opening ramp, introductions and ordinary deals. The last eight columns report two groups of 256 simulated players, as in the [version 114 audit](goal-review-114.csv). The `confirmed` flag requires both confidence intervals to miss the target on the same side. Changing a quota, a suit, a companion or a trump does not make a new family combination. See [campaign goals](../mechanics.md#campaign-goals) for the suit fallback.
 
-On December 30 the owner replaced per-mechanic high and low limits with variety across the playable campaign. Use the existing variety tests on the goal families alone. At least 90% of adjacent deals should change the combination. Across all full 20-deal windows, average at least 4,115 distinct sets per 241 windows (about 17.08 per window). Include onboarding in the comparisons. Version 117 changes sets on 237 of 259 transitions and totals 4,157 distinct sets across 241 windows (17.25 per window). The earlier core comparison including numbered supply remains a separate check. If a proposed set repeats one of the previous 19, the planner tries replacing one optional family with the highest-scoring legal alternative that makes the set new. Preserve required families, urgent returns and numbered supply.
+On December 30 the owner replaced per-mechanic high and low limits with variety across the playable campaign. Use the existing variety tests on the goal families alone. At least 90% of adjacent deals should change the combination. Across all full 20-deal windows, average at least 4,115 distinct sets per 241 windows (about 17.08 per window). Include onboarding in the comparisons. Version 118 changes sets on 236 of 259 transitions and totals 4,138 distinct sets across 241 windows (17.17 per window). The earlier core comparison including numbered supply remains a separate check. If a proposed set repeats one of the previous 19, the planner tries replacing one optional family with the highest-scoring legal alternative that makes the set new. Preserve required families, urgent returns and numbered supply.
 
 The [former bounds](rotation-baseline.csv) and [review of all 30 differences](rotation-review-113.csv) are historical evidence. The three candidate adjustments were never applied. No historical extrema constrain new plans.
 
@@ -175,28 +175,28 @@ On December 29 the owner authorized reviewing each changed bound after making sp
 
 | Core mechanics and variants, all windows since debut | Minimum | Maximum | Mean absolute |
 |---|---:|---:|---:|
-| Rolling deviations (minimum, maximum, mean absolute) | -5.9984 | 5.6441 | 1.3272 |
+| Rolling deviations (minimum, maximum, mean absolute) | -5.1879 | 5.5318 | 1.2646 |
 
 These figures measure appearances, including partial windows. Across the 241 full windows of 20 deals, players encounter an average of 17.61 distinct core combinations. The mix changes on 242 of 259 transitions, counting core cards, elements and obstacles separately from companions, trumps and variants. The regression test recomputes all three from the plan. Review any change to the distribution alongside the separately scheduled companions, ranks and use checks.
 
 The table tracks returning mechanics and the largest remaining differences. Each comparison uses the same levels in both versions. The estimated shares reflect the supply and slots in that version. Keep fractional expectations for review without rounding them into quotas.
 
-| Mechanic | Levels | 104 offers | 104 expected | 117 offers | 117 expected |
+| Mechanic | Levels | 104 offers | 104 expected | 118 offers | 118 expected |
 |---|---|---:|---:|---:|---:|
 | scroll | 025–044 | 7 | 9.10 | 11 | 11.23 |
-| stone | 064–083 | 8 | 9.02 | 11 | 13.20 |
-| salt | 064–083 | 9 | 9.84 | 14 | 13.54 |
-| mercury | 070–089 | 7 | 3.21 | 13 | 9.38 |
-| scroll | 063–082 | 2 | 4.55 | 14 | 13.35 |
-| copper | 077–090 | 3 | 4.68 | 13 | 9.49 |
-| sulfur | 100–119 | 9 | 8.73 | 12 | 10.37 |
+| stone | 064–083 | 8 | 9.02 | 11 | 13.82 |
+| salt | 064–083 | 9 | 9.84 | 14 | 14.21 |
+| mercury | 070–089 | 7 | 3.21 | 13 | 9.79 |
+| scroll | 063–082 | 2 | 4.55 | 14 | 13.99 |
+| copper | 077–090 | 3 | 4.68 | 13 | 9.77 |
+| sulfur | 100–119 | 9 | 8.73 | 12 | 10.49 |
 | silver | 150–169 | 6 | 2.91 | 7 | 6.73 |
 | numbered | 158–177 | 13 | 17.13 | 15 | 18.93 |
 | numbered | 175–194 | 14 | 17.91 | 15 | 19.09 |
-| numbered | 192–211 | 14 | 17.66 | 14 | 18.20 |
-| mercury | 196–215 | 5 | 1.69 | 4 | 2.52 |
+| numbered | 192–211 | 14 | 17.66 | 15 | 18.35 |
+| mercury | 196–215 | 5 | 1.69 | 4 | 2.56 |
 
-### Version 117 offers
+### Version 118 offers
 
 From 025 the 54 introductions have three goals each. The remaining 182 deals have 36 trays of four, 64 of five, 55 of six and 27 of seven. The planner fills the largest cumulative deficit against the [target mix](../product-requirements.md#practice-and-rotation) across chapter boundaries. Companion arrivals count once. Numbered cards and authored trumps carry no goal.
 
@@ -206,37 +206,37 @@ On 027, 028, 030–032 and 035–037 the fourth goal is a suit. Adding another o
 |---|---:|---:|---:|---:|---:|
 | Companion | 003 | 48 | 18.6% | 32 | 10 |
 | Sliders | 004 | 75 | 29.2% | 47 | 6 |
-| Numbered cards | 005 | 208 | 81.2% | 127 | 3 |
+| Numbered cards | 005 | 227 | 88.7% | 137 | 2 |
 | Salt | 011 | 131 | 52.4% | 57 | 9 |
 | Scroll | 013 | 96 | 38.7% | 39 | 12 |
 | Fool | 019 | 19 | 7.9% | 7 | 42 |
-| Gilding | 021 | 67 | 27.9% | 31 | 12 |
+| Gilding | 021 | 63 | 26.2% | 28 | 12 |
 | Sulfur | 026 | 124 | 52.8% | 61 | 10 |
 | Stone | 029 | 74 | 31.9% | 39 | 12 |
 | Stamped blanks | 039 | 48 | 21.6% | 32 | 12 |
 | Magician | 045 | 24 | 11.1% | 10 | 41 |
 | Mercury | 052 | 65 | 31.1% | 38 | 10 |
-| Shutter | 057 | 62 | 30.4% | 43 | 7 |
+| Shutter | 057 | 61 | 29.9% | 42 | 10 |
 | Cracked blanks | 062 | 48 | 24.1% | 38 | 12 |
 | Popess | 070 | 18 | 9.4% | 10 | 49 |
-| Canal | 072 | 34 | 18.0% | 28 | 13 |
+| Canal | 072 | 35 | 18.5% | 28 | 13 |
 | Copper | 077 | 82 | 44.6% | 63 | 6 |
 | Press blanks | 082 | 45 | 25.1% | 39 | 11 |
 | Vines | 092 | 37 | 21.9% | 34 | 9 |
 | Empress | 095 | 8 | 4.8% | 4 | 63 |
 | Iron | 102 | 43 | 27.0% | 43 | 9 |
 | Emperor | 115 | 6 | 4.1% | 6 | 55 |
-| Tin | 122 | 59 | 42.4% | 59 | 6 |
+| Tin | 122 | 63 | 45.3% | 63 | 6 |
 | Bell | 129 | 35 | 26.5% | 35 | 11 |
 | Pope | 135 | 8 | 6.3% | 8 | 43 |
-| Silver | 142 | 41 | 34.5% | 41 | 10 |
+| Silver | 142 | 43 | 36.1% | 43 | 10 |
 | Ink | 152 | 22 | 20.2% | 22 | 10 |
 | Lovers | 155 | 5 | 4.7% | 5 | 69 |
-| Lead | 162 | 19 | 19.2% | 19 | 9 |
+| Lead | 162 | 18 | 18.2% | 18 | 9 |
 | Shield | 169 | 20 | 21.7% | 20 | 11 |
 | Chariot | 175 | 6 | 7.0% | 6 | 59 |
 | Gold | 182 | 20 | 25.3% | 20 | 9 |
-| Mirror | 192 | 17 | 24.6% | 17 | 7 |
+| Mirror | 192 | 16 | 23.2% | 16 | 10 |
 | Justice | 195 | 4 | 6.1% | 4 | 42 |
 | Phosphorus | 202 | 20 | 33.9% | 20 | 8 |
 | Flower | 212 | 14 | 28.6% | 14 | 8 |
@@ -286,7 +286,7 @@ Test one cause at a time with the same player history and draws. Compare a budge
 
 ### Refill timing
 
-Run `dart test/goal_supply.dart` to write `build/goal-supply.csv`. The audit follows four fixed seeds at each of three pace settings. It counts each eligible goal separately, tracks fresh arrivals through intermediate waves and records the first cycle with enough total supply. After each wave, the credited pieces plus those still present give a lower bound on supply, including pieces transformed in place. A significant refill brings at least three fresh pieces. A zero means the quota was available before the first significant refill. Compare the opening and quota columns to distinguish opening stock from small arrivals. A blank means the threshold was never observed. The finished move is independent of the supply cycle. See the [refill rule](../mechanics.md#playable-fool-prologue) and [campaign checks](campaign-checklist.md).
+Run `dart test/goal_supply.dart` to write `build/goal-supply.csv`. The audit checks the starting quantities, then follows four fixed seeds at every pace, including support and retries. It counts each eligible goal separately, tracks fresh arrivals through intermediate waves and records the first cycle with enough total supply. After each wave, the credited pieces plus those still present give a lower bound on supply, including pieces transformed in place. A significant refill brings at least three fresh pieces. A zero means the quota was available before the first significant refill. Compare the opening and quota columns to distinguish opening stock from small arrivals. A blank means the threshold was never observed. The finished move is independent of the supply cycle. See the [refill rule](../mechanics.md#playable-fool-prologue) and [campaign checks](campaign-checklist.md).
 
 ### Direct hits and spreading boards · 001–260
 

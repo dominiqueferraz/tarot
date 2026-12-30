@@ -284,12 +284,12 @@ void main() {
           .active!
           .elements;
       final at = d.size.parseCell;
-      d.board[at('C5')] = ElementTile.wand2;
-      d.board[at('D5')] = ElementTile.cup2;
-      final action = d.inspect([at('D5')])!;
+      d.board[at('F2')] = ElementTile.wand2;
+      d.board[at('E2')] = ElementTile.cup2;
+      final action = d.inspect([at('E2')])!;
       expect(action.resolutions.first.seedFlights, isEmpty);
-      final targets = action.resolutions[1].seedFlights[at('C6')]!;
-      await dragStroke(tester, 'D5', size: d.size, settle: false);
+      final targets = action.resolutions[1].seedFlights[at('F1')]!;
+      await dragStroke(tester, 'E2', size: d.size, settle: false);
       await tester.pump();
       final effect = find.byKey(
         reduced
@@ -311,7 +311,7 @@ void main() {
         }
       }
       await tester.pumpAndSettle();
-      expect(d.flowers, isNot(contains(at('C6'))));
+      expect(d.flowers, isNot(contains(at('F1'))));
       expect(effect, findsNothing);
     });
     testWidgets(
