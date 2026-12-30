@@ -602,7 +602,6 @@ class _ElementPageState extends State<ElementPage>
       if (level.hasZinc) ElementTile.zinc,
       if (level.hasElastic) ElementTile.elastic,
       if (level.hasGold) ElementTile.nugget,
-      if (level.ironCells.isNotEmpty) ElementTile.warpedIron,
     ];
     for (final tile in stages) {
       unawaited(precacheImage(AssetImage(AppAssets.board(tile)), context));

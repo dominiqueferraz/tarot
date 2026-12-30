@@ -19,7 +19,7 @@ Widget _ironSection(
 
   return CustomPaint(
     key: key,
-    painter: ConnectedSprite(
+    painter: IronSprite(
       artwork.image(Art.connectedIron),
       (mask & ~lostLinks) + phase,
       previous: lostLinks == 0 ? null : mask + phase,

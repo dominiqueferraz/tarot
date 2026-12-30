@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart'
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/dialogs.dart' show SettingsScope;
 import 'package:tarot_squared/display_card.dart';
+import 'package:tarot_squared/fool/connected_art.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/hint_bubble.dart';
@@ -208,11 +209,17 @@ void main() {
           ElementTile.burning => ElementTile.sulfur,
           _ => tile,
         };
-        expect(
-          find.image(AssetImage(AppAssets.board(face))),
-          findsOneWidget,
-          reason: tile.name,
-        );
+        final bent = tile == ElementTile.warpedIron;
+        final drawing = bent
+            ? find.byWidgetPredicate(
+                (w) => w is CustomPaint && w.painter is IronSprite,
+              )
+            : find.image(AssetImage(AppAssets.board(face)));
+        expect(drawing, findsOneWidget, reason: tile.name);
+        final beam = bent
+            ? tester.widget<CustomPaint>(drawing).painter as IronSprite
+            : null;
+        if (bent) expect(beam!.frame, 48);
         final paint = tester.widget<CustomPaint>(
           find.descendant(of: glyph, matching: find.byType(CustomPaint)).first,
         );
@@ -222,13 +229,11 @@ void main() {
           reason: tile.name,
         );
         if (tile.grain) expect(find.byType(ColorFiltered), findsOneWidget);
-        final bounds = tester
-            .getRect(find.byType(Image))
-            .shift(-tester.getTopLeft(glyph));
+        final bounds = tester.getRect(drawing).shift(-tester.getTopLeft(glyph));
         if (visible) {
           frames[tile] = bounds;
           await tester.runAsync(
-            () => _checkSign(face, bounds, paint.foregroundPainter!),
+            () => _checkSign(face, bounds, paint.foregroundPainter!, beam),
           );
         } else {
           expect(bounds, frames[tile], reason: tile.name);
@@ -450,28 +455,34 @@ Future<void> _checkSign(
   ElementTile tile,
   Rect face,
   CustomPainter painter,
+  IronSprite? beam,
 ) async {
-  final asset = await rootBundle.load(AppAssets.board(tile));
-  final codec = await ui.instantiateImageCodec(Uint8List.sublistView(asset));
-  final image = (await codec.getNextFrame()).image;
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder)
     ..scale(2)
     ..translate(4, 4);
   painter.paint(canvas, const Size.square(48));
-  canvas.drawImageRect(
-    image,
-    Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
-    face.shift(const Offset(56, 0)),
-    Paint(),
-  );
+  canvas.translate(56 + face.left, face.top);
+  if (beam != null) {
+    beam.paint(canvas, face.size);
+  } else {
+    final asset = await rootBundle.load(AppAssets.board(tile));
+    final codec = await ui.instantiateImageCodec(Uint8List.sublistView(asset));
+    final image = (await codec.getNextFrame()).image;
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      Offset.zero & face.size,
+      Paint(),
+    );
+    image.dispose();
+    codec.dispose();
+  }
   final picture = recorder.endRecording();
   final raster = await picture.toImage(224, 112);
   final data = (await raster.toByteData())!;
   raster.dispose();
   picture.dispose();
-  image.dispose();
-  codec.dispose();
   int alpha(int x, int y) => data.getUint8((224 * y + x) * 4 + 3);
   Rect? silhouette;
   for (var y = 0; y < 112; y++) {
@@ -481,7 +492,12 @@ Future<void> _checkSign(
       silhouette = silhouette?.expandToInclude(pixel) ?? pixel;
     }
   }
-  expect(silhouette!.longestSide, closeTo(67.2, 2), reason: tile.name);
+  final wide = tile.isSulfur || tile == ElementTile.moltenCopper;
+  expect(
+    silhouette!.longestSide,
+    closeTo(wide ? 76.8 : 67.2, 2),
+    reason: tile.name,
+  );
   Rect? ink;
   for (var y = 0; y < 112; y++) {
     for (var x = 0; x < 112; x++) {
@@ -503,5 +519,6 @@ Future<void> _checkSign(
   expect(ink, isNotNull, reason: tile.name);
   expect(ink!.center.dx, closeTo(94.4, 1), reason: tile.name);
   expect(ink.center.dy, closeTo(17.6, 1), reason: tile.name);
-  expect(ink.longestSide, closeTo(27, 1.5), reason: tile.name);
+  expect(ink.width, closeTo(23, 1.5), reason: tile.name);
+  expect(ink.height, closeTo(23, 1.5), reason: tile.name);
 }

@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/artwork.dart';
@@ -48,6 +50,99 @@ void main() {
               }
             }
             expect(occupied, isFalse, reason: 'Iron frame $frame');
+          }
+        }
+      }
+    },
+  );
+
+  test(
+    'Iron bends smoothly with intact flanges and fixed link endpoints',
+    () async {
+      final sheet = art.image(Art.connectedIron);
+      final recorder = ui.PictureRecorder();
+      final canvas = Canvas(recorder);
+      for (var frame = 0; frame < 64; frame++) {
+        canvas.save();
+        canvas.translate(frame % 8 * 222.0, frame ~/ 8 * 222.0);
+        IronSprite(sheet, frame).paint(canvas, const Size.square(222));
+        canvas.restore();
+      }
+      final picture = recorder.endRecording();
+      final image = await picture.toImage(1776, 1776);
+      final pixels = (await image.toByteData())!;
+      image.dispose();
+      picture.dispose();
+      int alpha(int frame, int x, int y) => pixels.getUint8(
+        ((frame ~/ 8 * 222 + y) * 1776 + frame % 8 * 222 + x) * 4 + 3,
+      );
+      for (var frame = 0; frame < 64; frame++) {
+        for (var i = 0; i < 222; i++) {
+          for (final (x, y) in [(i, 0), (221, i), (i, 221), (0, i)]) {
+            if ((alpha(frame, x, y) > 110) != (alpha(frame % 16, x, y) > 110)) {
+              fail('Iron frame $frame moved the joint at $x, $y');
+            }
+          }
+        }
+        for (var y = 0; y < 63; y++) {
+          for (var x = 159; x < 222; x++) {
+            if (alpha(frame, x, y) > 32) {
+              fail('Iron frame $frame touches the sign');
+            }
+          }
+        }
+      }
+      List<int> metal(int frame, int x) => [
+        for (var y = 0; y < 222; y++)
+          if (alpha(frame, x, y) > 128) y,
+      ];
+      for (final frame in [16, 32, 48]) {
+        final center = metal(frame, 117);
+        final before = metal(frame - 16, 117);
+        expect(center.first - before.first, closeTo(3.4, 1.4));
+        expect(center.last - before.last, closeTo(3.4, 1.4));
+        expect(
+          center.last - center.first,
+          closeTo(before.last - before.first, 2),
+        );
+        for (var x = 68; x <= 164; x++) {
+          final slice = metal(frame, x);
+          final adjacent = metal(frame, x - 1);
+          expect(slice.first, closeTo(adjacent.first, 4));
+          expect(slice.last, closeTo(adjacent.last, 4));
+        }
+      }
+      for (final (x, lift) in [(65, 4), (163, 0)]) {
+        final end = metal(48, x);
+        final original = metal(0, x);
+        expect(original.first - end.first, closeTo(lift, 2));
+        expect(original.last - end.last, closeTo(lift, 2));
+      }
+      for (final top in [true, false]) {
+        double sag(int frame) {
+          int height(int x) {
+            final slice = metal(frame, x);
+            return top ? slice.first : slice.last;
+          }
+
+          return height(117) - ui.lerpDouble(height(65), height(163), 52 / 98)!;
+        }
+
+        expect(sag(48) - sag(0), closeTo(12, 1.5));
+      }
+      for (var mask = 0; mask < 16; mask++) {
+        for (var y = 80; y < 144; y++) {
+          final straight =
+              ((mask ~/ 8 * 222 + y) * 1776 + mask % 8 * 222 + 117) * 4;
+          final bent = straight + (6 * 222 + 11) * 1776 * 4;
+          for (var channel = 0; channel < 4; channel++) {
+            const centerDrop = 10.14;
+            final sample = ui.lerpDouble(
+              pixels.getUint8(straight + channel),
+              pixels.getUint8(straight + 1776 * 4 + channel),
+              11 - centerDrop,
+            )!;
+            expect(pixels.getUint8(bent + channel), closeTo(sample, 3));
           }
         }
       }

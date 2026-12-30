@@ -132,9 +132,12 @@ class ElementGlyph extends StatelessWidget {
     if (tile == ElementTile.wild || tile == ElementTile.elastic) {
       return boardIcon(tile);
     }
+    final bent = tile == ElementTile.warpedIron
+        ? CustomPaint(painter: IronSprite(artwork.image(Art.connectedIron), 48))
+        : null;
     if (goalScale case final scale?) {
       final bounds = _goalBounds(tile);
-      final drawing = _fitGoal(bounds, scale, _materialFace(tile));
+      final drawing = _fitGoal(bounds, scale, bent ?? _materialFace(tile));
       final sign = _ElementSign.forTile(context, tile, frame: scale);
       if (sign == null) return drawing;
       return Stack(
@@ -149,6 +152,7 @@ class ElementGlyph extends StatelessWidget {
         ],
       );
     }
+    if (bent != null) return _MaterialGlyph(tile, face: bent);
     if (tile.grain) return _SaltGlyph(tile.hits);
     if (tile.material) {
       return _MaterialGlyph(switch (tile) {
@@ -773,31 +777,23 @@ class _ElementSign extends CustomPainter {
         final mercury = tile == ElementTile.mercury;
         if (mercury) {
           sign
-            ..moveTo(-.09, -.16)
-            ..cubicTo(-.09, -.06, .09, -.06, .09, -.16);
+            ..moveTo(-.1775, -.16)
+            ..cubicTo(-.14, -.06, .14, -.06, .1775, -.16);
         }
         sign
           ..addOval(
             Rect.fromCircle(
-              center: Offset(0, mercury ? 0 : -.06),
-              radius: mercury ? .085 : .10,
+              center: Offset(0, mercury ? 0 : -.05),
+              radius: mercury ? .085 : .11,
             ),
           )
-          ..moveTo(0, mercury ? .085 : .04)
+          ..moveTo(0, mercury ? .085 : .06)
           ..lineTo(0, .195)
-          ..moveTo(-.075, .135)
-          ..lineTo(.075, .135);
+          ..moveTo(mercury ? -.11 : -.1775, .135)
+          ..lineTo(mercury ? .11 : .1775, .135);
       default:
         break;
     }
-    return sign;
-  }
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final side = size.shortestSide * frame;
-    if (side <= 0) return;
-    final sign = _paths.putIfAbsent(tile, () => _path(tile));
     final bounds = switch (tile) {
       ElementTile.silver => const Rect.fromLTRB(-.11125, -.135, .065, .135),
       ElementTile.antimony => const Rect.fromLTRB(-.13, -.125, .13, .1375),
@@ -805,18 +801,33 @@ class _ElementSign extends CustomPainter {
       ElementTile.lead => const Rect.fromLTRB(-.13, -.14, .11, .138),
       _ => sign.getBounds(),
     };
-    if (bounds.isEmpty) return;
-    final scale = .245 * side / bounds.longestSide;
+    if (bounds.isEmpty) return sign;
+    return sign
+        .shift(-bounds.center)
+        .transform(
+          Matrix4.diagonal3Values(
+            1 / bounds.width,
+            1 / bounds.height,
+            1,
+          ).storage,
+        );
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final side = size.shortestSide * frame;
+    if (side <= 0) return;
+    final sign = _paths.putIfAbsent(tile, () => _path(tile));
+    final scale = .208 * side;
     final center = size.center(Offset.zero) + const Offset(.4, -.4) * side;
     canvas.save();
     canvas.translate(center.dx, center.dy);
     canvas.scale(scale);
-    canvas.translate(-bounds.center.dx, -bounds.center.dy);
     canvas.drawPath(
       sign,
       Paint()
         ..color = const Color(0x998b9093)
-        ..strokeWidth = .036 * side / scale
+        ..strokeWidth = .031 * side / scale
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round
         ..style = PaintingStyle.stroke,
@@ -843,7 +854,8 @@ class _SaltGlyph extends StatelessWidget {
 }
 
 class _MaterialGlyph extends StatelessWidget {
-  const _MaterialGlyph(this.tile);
+  const _MaterialGlyph(this.tile, {this.face});
+  final Widget? face;
   final ElementTile tile;
 
   @override
@@ -855,7 +867,7 @@ class _MaterialGlyph extends StatelessWidget {
         child: FractionallySizedBox(
           widthFactor: _materialScale(tile),
           heightFactor: _materialScale(tile),
-          child: _materialFace(tile),
+          child: face ?? _materialFace(tile),
         ),
       ),
     );
@@ -865,13 +877,18 @@ class _MaterialGlyph extends StatelessWidget {
 Rect _materialBounds(ElementTile tile) =>
     _goalBounds(tile == ElementTile.kindled ? ElementTile.sulfur : tile);
 
-double _materialScale(ElementTile tile) =>
-    .70 / _materialBounds(tile).longestSide;
+double _materialScale(ElementTile tile) {
+  final span = tile.isSulfur || tile == ElementTile.moltenCopper ? .80 : .70;
+  return span / _materialBounds(tile).longestSide;
+}
 
 Offset _materialOffset(ElementTile tile) {
   final inset = switch (tile) {
     ElementTile.lead => .11,
-    ElementTile.iron || ElementTile.copperOre || ElementTile.silver => .08,
+    ElementTile.iron ||
+    ElementTile.warpedIron ||
+    ElementTile.copperOre ||
+    ElementTile.silver => .08,
     _ => .035,
   };
   return Offset(-inset, inset) +

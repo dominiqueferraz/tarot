@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
@@ -67,6 +68,68 @@ class ConnectedSprite extends CustomPainter {
       frame != old.frame ||
       previous != old.previous ||
       remaining != old.remaining;
+}
+
+class IronSprite extends ConnectedSprite {
+  const IronSprite(super.sheet, super.frame, {super.previous, super.remaining});
+
+  static final _bends = <int, ui.Vertices>{};
+
+  static ui.Vertices _bend(int frame) {
+    final mask = frame % 16;
+    final origin = Offset(mask % 8 * 224.0, mask ~/ 8 * 224.0);
+    final phase = .34 * (frame ~/ 16) / 3;
+    final points = <Offset>[];
+    final texture = <Offset>[];
+    final triangles = <int>[];
+    const rows = [1.0, 42.0, 76.0, 149.0, 180.0, 223.0];
+    const weights = [0.0, 0.0, 1.0, 1.0, .28, 0.0];
+    for (var col = 0; col <= 37; col++) {
+      final x = 1.0 + 6 * col;
+      final t = ((x - 70) / 96).clamp(0.0, 1.0);
+      final lift = 12 * ((x - 24) / 22).clamp(0.0, 1.0) * (1 - t);
+      final drop = phase * (36 * math.pow(math.sin(math.pi * t), 1.45) - lift);
+      for (final (row, y) in rows.indexed) {
+        final i = points.length;
+        points.add(Offset(x, y + drop * weights[row]));
+        texture.add(origin + Offset(x, y));
+        if (row > 0 && col > 0) {
+          final j = i - rows.length;
+          triangles.addAll([j - 1, j, i, j - 1, i, i - 1]);
+        }
+      }
+    }
+    return ui.Vertices(
+      ui.VertexMode.triangles,
+      points,
+      textureCoordinates: texture,
+      indices: triangles,
+    );
+  }
+
+  @override
+  void _draw(Canvas canvas, Size size, int index, double opacity) {
+    if (index < 16) return super._draw(canvas, size, index, opacity);
+    final shader = ui.ImageShader(
+      sheet,
+      TileMode.clamp,
+      TileMode.clamp,
+      Matrix4.identity().storage,
+      filterQuality: FilterQuality.low,
+    );
+    canvas.save();
+    canvas.scale(size.width / 222, size.height / 222);
+    canvas.translate(-1, -1);
+    canvas.drawVertices(
+      _bends.putIfAbsent(index, () => _bend(index)),
+      BlendMode.srcOver,
+      Paint()
+        ..shader = shader
+        ..color = Color.fromRGBO(255, 255, 255, opacity),
+    );
+    canvas.restore();
+    shader.dispose();
+  }
 }
 
 const vineGrowth = BoardMotion.coverDuration;
