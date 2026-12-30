@@ -215,6 +215,29 @@ void main() {
     }
   });
 
+  testWidgets('a shield is neither highlighted nor offered as a lion landing', (
+    tester,
+  ) async {
+    final game = await open(tester, 241);
+    final d = game.active.elements;
+    final cell = d.size.parseCell;
+    d.board[cell('E4')] = ElementTile.shield;
+    d.facing[cell('E4')] = 0;
+    final drag = await tester.startGesture(game.center(cell('B4')));
+    await tester.pump();
+    expect(find.byKey(const Key('lion-landing-E4')), findsNothing);
+    expect(find.byKey(const Key('lion-landing-F4')), findsNothing);
+    for (final name in ['C4', 'D4', 'E4']) {
+      await drag.moveTo(game.center(cell(name)));
+      await tester.pump();
+    }
+    await drag.up();
+    await tester.pumpAndSettle();
+    expect(d.moves, 0);
+    expect(d.animalCell, cell('B4'));
+    expect(d.board[cell('E4')], ElementTile.shield);
+  });
+
   testWidgets('the lion lands on a numbered card via accessibility', (
     tester,
   ) async {

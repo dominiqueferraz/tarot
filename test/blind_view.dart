@@ -28,7 +28,9 @@ final class VisibleSize {
     this.halfOpenScrolls = const {},
     this.canalGates = const {},
     this.underScrolls = const {},
+    this.bellMarks = const {},
   ]);
+  final Map<int, int> bellMarks;
   final Map<int, int> facing;
   final Map<int, Tile> underScrolls;
   final Set<int> canalGates;
@@ -212,6 +214,22 @@ enum Tile {
   final int rank;
   bool get isIron => this == iron || this == warpedIron;
   bool get isCopper => index >= copperOre.index && index <= copperIngot.index;
+  bool get trump =>
+      popess ||
+      switch (this) {
+        fool ||
+        magician ||
+        empress ||
+        emperor ||
+        pope ||
+        lovers ||
+        chariot ||
+        justice ||
+        hermit ||
+        wheel ||
+        strength => true,
+        _ => false,
+      };
   bool get popess => this == popessRow || this == popessColumn;
   bool get stamped => index >= stampedWand.index && index <= stampedCoin.index;
   bool get blankCard =>

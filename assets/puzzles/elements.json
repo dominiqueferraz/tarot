@@ -396,7 +396,8 @@
       "scrolls": [
         "E2",
         "D2",
-        "E4"
+        "E4",
+        "B1"
       ],
       "board": [
         "WaSC.C",
@@ -407,7 +408,7 @@
       ],
       "goals": {
         "a": 5,
-        "scroll": 3
+        "scroll": 4
       },
       "seed": 92606,
       "maxRank": 3,
@@ -552,9 +553,9 @@
         "..WWCW.."
       ],
       "goals": {
-        "a": 10,
+        "a": 8,
         "O": 15,
-        "scroll": 3
+        "scroll": 4
       },
       "seed": 146558,
       "maxRank": 0,
@@ -569,7 +570,8 @@
       "scrolls": [
         "F5",
         "C5",
-        "F3"
+        "F3",
+        "F7"
       ]
     },
     {
@@ -771,8 +773,8 @@
         "..WC_OOC"
       ],
       "goals": {
-        "a": 9,
-        "scroll": 3
+        "a": 8,
+        "scroll": 4
       },
       "seed": 156001,
       "maxRank": 3,
@@ -786,7 +788,8 @@
       "scrolls": [
         "F6",
         "D6",
-        "D2"
+        "D2",
+        "B5"
       ],
       "randomIntervals": {
         "salt": 3
@@ -988,7 +991,7 @@
       "textKey": "quietBench",
       "board": [
         ".WSCOW",
-        ".SCSuO",
+        ".S#1SuO",
         "CWOOuW",
         "Ouu#1_S",
         "#1SS#1WW",
@@ -998,7 +1001,7 @@
       "goals": {
         "a": 15,
         "u": 17,
-        "#": 3
+        "#": 4
       },
       "seed": 549731,
       "maxRank": 3,
@@ -1008,7 +1011,7 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 30,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurStock": 4,
       "randomIntervals": {
@@ -1065,7 +1068,7 @@
       "goals": {
         "a": 3,
         "u": 3,
-        "scroll": 3
+        "scroll": 4
       },
       "seed": 569713,
       "maxRank": 3,
@@ -1080,7 +1083,8 @@
       "scrolls": [
         "D2",
         "G3",
-        "B5"
+        "B5",
+        "D1"
       ]
     },
     {
@@ -1391,9 +1395,9 @@
       "board": [
         ".WOaW#1",
         "C#1CWOa",
-        "CCSCOW",
+        "CCS#1OW",
         "OS_C#1O",
-        "SCOCOC",
+        "SCO#1OC",
         "W_OSO."
       ],
       "openingValues": {
@@ -1401,7 +1405,7 @@
       },
       "goals": {
         "a": 19,
-        "#": 3
+        "#": 5
       },
       "seed": 639650,
       "maxRank": 4,
@@ -1573,7 +1577,8 @@
       "scrolls": [
         "D3",
         "F2",
-        "C5"
+        "C5",
+        "E6"
       ],
       "board": [
         ".SOCOOO",
@@ -1588,12 +1593,12 @@
       "goals": {
         "W": 27,
         "u": 6,
-        "scroll": 3
+        "scroll": 4
       },
       "seed": 699596,
       "maxRank": 5,
       "lesson": [],
-      "moves": 33,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -1727,8 +1732,8 @@
       "openingValues": {},
       "goals": {
         "u": 19,
-        "C": 34,
-        "scroll": 3
+        "C": 29,
+        "scroll": 4
       },
       "seed": 749551,
       "maxRank": 0,
@@ -1743,7 +1748,8 @@
       "scrolls": [
         "A5",
         "F7",
-        "G4"
+        "G4",
+        "E6"
       ],
       "randomIntervals": {
         "sulfur": 7
@@ -1877,7 +1883,7 @@
         "S#1SCWS#1O",
         "WaOCSOS.",
         "WCCaS#1O_",
-        "WSCSSWaW",
+        "WS#1SSWaW",
         "CCCMO_OO",
         "OKWCOSOS"
       ],
@@ -1885,7 +1891,7 @@
       "goals": {
         "u": 7,
         "C": 13,
-        "#": 3,
+        "#": 4,
         "a": 5
       },
       "seed": 213839,
@@ -1996,12 +2002,12 @@
       "goals": {
         "O": 24,
         "m": 3,
-        "shutter": 3
+        "shutter": 4
       },
       "seed": 216830,
       "maxRank": 5,
       "lesson": [],
-      "moves": 26,
+      "moves": 28,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -2009,7 +2015,8 @@
       "shutters": [
         "D1",
         "D6",
-        "B4"
+        "B4",
+        "G2"
       ]
     },
     {
@@ -2064,20 +2071,20 @@
         "WCCWC.W.",
         "SOOOS.CC",
         "CWSWCS#1C",
-        "OC#1SOCWW",
+        "OC#1S#1CWW",
         "CSO.OSSC",
         "WSCS#1SOW"
       ],
       "openingValues": {},
       "goals": {
         "C": 32,
-        "#": 3,
+        "#": 4,
         "a": 6
       },
       "seed": 218824,
       "maxRank": 0,
       "lesson": [],
-      "moves": 35,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 6,
@@ -2104,8 +2111,8 @@
       "openingValues": {},
       "goals": {
         "C": 18,
-        "scroll": 3,
-        "S": 26,
+        "scroll": 4,
+        "S": 22,
         "u": 7
       },
       "seed": 221815,
@@ -2119,7 +2126,8 @@
       "scrolls": [
         "F3",
         "B4",
-        "C1"
+        "C1",
+        "E2"
       ],
       "randomIntervals": {
         "sulfur": 9
@@ -2135,7 +2143,7 @@
         "..SOCOW_",
         "OOWO#1CCO",
         "CSCOOCSO",
-        "WSW..WWu",
+        "W#1W..WWu",
         "SOSOWWHC",
         "SOOO_WSM",
         "S#1SFSuSW",
@@ -2145,7 +2153,7 @@
       "goals": {
         "O": 18,
         "C": 24,
-        "#": 3,
+        "#": 4,
         "u": 4
       },
       "seed": 729569,
@@ -2313,11 +2321,11 @@
       "board": [
         "WW.WWOO.",
         "OCCmSOOW",
-        "CC#1SCOOO",
+        "CC#1SCO#1O",
         "mOWM#1OCW",
         "CWWWCWWO",
         ".#1SW>WSO",
-        "OmOCCOOC",
+        "OmOCC#1OC",
         "OOSWOWOC"
       ],
       "openingValues": {},
@@ -2325,7 +2333,7 @@
         "O": 22,
         "m": 3,
         "S": 7,
-        "#": 3
+        "#": 5
       },
       "seed": 224806,
       "maxRank": 0,
@@ -2511,7 +2519,7 @@
       "board": [
         "WWSSCCO.",
         "CCWSuS_S",
-        "SCOSOS.C",
+        "SC#1SOS.C",
         "_#2WPWSWW",
         "SSCOOWHS",
         "WCO>uCC.",
@@ -2522,12 +2530,12 @@
       "goals": {
         "S": 40,
         "u": 6,
-        "#": 3
+        "#": 4
       },
       "seed": 219821,
       "maxRank": 6,
       "lesson": [],
-      "moves": 33,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -2558,14 +2566,14 @@
         "u": 10,
         "C": 27,
         "canal": 5,
-        "scroll": 3
+        "scroll": 5
       },
       "seed": 231785,
       "maxRank": 6,
       "lesson": [
         "D2 D3 D4"
       ],
-      "moves": 29,
+      "moves": 35,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -2579,7 +2587,9 @@
       "scrolls": [
         "C7",
         "F3",
-        "G5"
+        "G5",
+        "B6",
+        "E7"
       ]
     },
     {
@@ -2622,7 +2632,7 @@
       "board": [
         "OCSWW..S",
         ">WSW#1C_C",
-        "SCWWCCCC",
+        "SC#1WCCCC",
         "CCC#1S_OC",
         "CWOCOWW<",
         "aCSWa#1SS",
@@ -2633,12 +2643,12 @@
       "goals": {
         "a": 4,
         "S": 10,
-        "#": 3
+        "#": 4
       },
       "seed": 233779,
       "maxRank": 6,
       "lesson": [],
-      "moves": 34,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -2654,7 +2664,7 @@
         "SOSWWWOC",
         "CSWWm#1SC",
         "CCWWS#1OO",
-        "CCOWmO..",
+        "CC#1WmO..",
         "CmSWWWSC",
         "OOCWC.CW",
         ".WWWOW.#1",
@@ -2665,12 +2675,12 @@
         "C": 17,
         "m": 3,
         "S": 15,
-        "#": 3
+        "#": 4
       },
       "seed": 259701,
       "maxRank": 0,
       "lesson": [],
-      "moves": 24,
+      "moves": 23,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -2835,8 +2845,8 @@
       "textKey": "orchard080",
       "board": [
         ".MCSS..O",
-        "COWCW#1OO",
-        "_mmCOSWS",
+        "COW#1W#1OO",
+        "_mmC#1SWS",
         "SYmFOSSS",
         "..WCCCWC",
         ".CWC#1SSS",
@@ -2847,7 +2857,7 @@
       "goals": {
         "S": 18,
         "W": 23,
-        "#": 3,
+        "#": 5,
         "m": 3
       },
       "seed": 456853,
@@ -3051,7 +3061,9 @@
       "shutters": [
         "G6",
         "C6",
-        "B2"
+        "B2",
+        "E3",
+        "B4"
       ],
       "board": [
         "WSCWSMW.",
@@ -3068,14 +3080,14 @@
       },
       "goals": {
         "W": 19,
-        "shutter": 3,
+        "shutter": 5,
         "S": 17,
         "r": 4
       },
       "seed": 227797,
       "maxRank": 7,
       "lesson": [],
-      "moves": 32,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -3089,7 +3101,8 @@
       "scrolls": [
         "D4",
         "E1",
-        "E2"
+        "E2",
+        "G5"
       ],
       "board": [
         "WSSWu..W",
@@ -3104,7 +3117,7 @@
       "openingValues": {},
       "goals": {
         "u": 9,
-        "scroll": 3,
+        "scroll": 4,
         "W": 18,
         "m": 3,
         "S": 16
@@ -3112,7 +3125,7 @@
       "seed": 479624,
       "maxRank": 7,
       "lesson": [],
-      "moves": 29,
+      "moves": 33,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -3233,7 +3246,7 @@
       "textKey": "orchard091",
       "board": [
         ".CO#1O.",
-        "WOOOOW",
+        "WO#1OOW",
         "CCC=_W",
         "S#1uurO",
         "WOWSOC",
@@ -3244,7 +3257,7 @@
         "u": 8,
         "r": 6,
         "C": 10,
-        "#": 3,
+        "#": 4,
         "S": 8
       },
       "seed": 505648,
@@ -3357,7 +3370,7 @@
       "textKey": "orchard094",
       "board": [
         "SOWH...",
-        "WWWWW..",
+        "WWW#1W..",
         "W#1_WWW.",
         "WW=#1C#1W",
         ".WWW!WW",
@@ -3367,7 +3380,7 @@
       "openingValues": {},
       "goals": {
         "a": 3,
-        "#": 3,
+        "#": 4,
         "gilding": 37
       },
       "seed": 502395,
@@ -3443,13 +3456,13 @@
         "u": 5,
         "C": 21,
         "O": 19,
-        "shutter": 3,
+        "shutter": 5,
         "m": 3
       },
       "seed": 495889,
       "maxRank": 7,
       "lesson": [],
-      "moves": 33,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -3459,7 +3472,9 @@
       "shutters": [
         "F2",
         "F7",
-        "D8"
+        "D8",
+        "B7",
+        "B4"
       ]
     },
     {
@@ -3470,7 +3485,8 @@
       "vines": [
         "C6",
         "E5",
-        "D2"
+        "D2",
+        "F3"
       ],
       "board": [
         "SCOCWS.S",
@@ -3485,7 +3501,7 @@
       "openingValues": {},
       "goals": {
         "r": 3,
-        "vine": 3,
+        "vine": 4,
         "O": 20,
         "S": 8
       },
@@ -3691,7 +3707,7 @@
       "scene": "bridge102",
       "textKey": "bridge102",
       "board": [
-        ".OOrICOS",
+        ".OOrIIOS",
         "SCOIIOOO",
         "OrOSS.SS",
         "SOOSOOCO",
@@ -3702,13 +3718,13 @@
       ],
       "openingValues": {},
       "goals": {
-        "I": 3,
+        "I": 4,
         "r": 13
       },
       "seed": 163643,
       "maxRank": 0,
       "lesson": [],
-      "moves": 18,
+      "moves": 20,
       "difficulty": "hard",
       "sulfurLines": true,
       "foolArrival": 0,
@@ -3768,12 +3784,12 @@
         "r": 5,
         "O": 34,
         "W": 14,
-        "vine": 3
+        "vine": 4
       },
       "seed": 168446,
       "maxRank": 7,
       "lesson": [],
-      "moves": 29,
+      "moves": 33,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -3782,7 +3798,8 @@
       "vines": [
         "E5",
         "D5",
-        "F5"
+        "F5",
+        "C3"
       ]
     },
     {
@@ -3979,7 +3996,7 @@
       "goals": {
         "a": 4,
         "u": 3,
-        "shutter": 3,
+        "shutter": 4,
         "O": 12
       },
       "seed": 178242,
@@ -3989,7 +4006,7 @@
       "copperEvery": 0,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 36,
+      "moves": 35,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 3,
@@ -3997,7 +4014,8 @@
       "shutters": [
         "D6",
         "G3",
-        "B5"
+        "B5",
+        "C1"
       ],
       "randomIntervals": {
         "salt": 10,
@@ -4090,7 +4108,9 @@
       "vines": [
         "D3",
         "A4",
-        "G3"
+        "G3",
+        "C2",
+        "E5"
       ],
       "board": [
         "..CWOO..",
@@ -4105,12 +4125,12 @@
       "openingValues": {},
       "goals": {
         "O": 28,
-        "vine": 3
+        "vine": 5
       },
       "seed": 182855,
       "maxRank": 8,
       "lesson": [],
-      "moves": 29,
+      "moves": 33,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -4165,7 +4185,7 @@
         "OC#1OSuRW",
         ".WSOW#1C.",
         "OWS_SC#1O",
-        "SWSOSO<O",
+        "SWSO#1O<O",
         "WWuSSSWO",
         "..OO...O",
         "OSCOOO.S"
@@ -4175,7 +4195,7 @@
         "u": 6,
         "O": 22,
         "W": 18,
-        "#": 3
+        "#": 4
       },
       "seed": 186057,
       "maxRank": 8,
@@ -4245,7 +4265,7 @@
       "goals": {
         "r": 4,
         "O": 8,
-        "shutter": 3,
+        "shutter": 4,
         "S": 18
       },
       "seed": 189259,
@@ -4260,7 +4280,8 @@
       "shutters": [
         "F3",
         "D7",
-        "D4"
+        "D4",
+        "G2"
       ],
       "randomIntervals": {
         "copperOre": 6
@@ -4429,14 +4450,14 @@
         "SOWWtWC",
         "OWCOOtS",
         "CCWSOWu",
-        "OWS!O=u",
+        "OIS!O=u",
         "OCO_SWW"
       ],
       "openingValues": {},
       "goals": {
         "u": 8,
         "W": 30,
-        "I": 3,
+        "I": 4,
         "C": 17
       },
       "seed": 292022,
@@ -4473,7 +4494,7 @@
         "a": 3,
         "W": 8,
         "m": 3,
-        "scroll": 3,
+        "scroll": 4,
         "C": 9
       },
       "seed": 292749,
@@ -4488,7 +4509,8 @@
       "scrolls": [
         "E4",
         "B4",
-        "G3"
+        "G3",
+        "B8"
       ],
       "randomIntervals": {
         "salt": 8
@@ -4502,7 +4524,8 @@
         "D3",
         "C3",
         "H1",
-        "H2"
+        "H2",
+        "F4"
       ],
       "board": [
         "WC..PSOS",
@@ -4516,7 +4539,7 @@
       ],
       "openingValues": {},
       "goals": {
-        "vine": 4,
+        "vine": 5,
         "a": 6,
         "S": 13,
         "C": 13
@@ -4544,7 +4567,7 @@
         "CWOW#1OS",
         "COWWO#1S",
         "SrWWSWC",
-        "COSC#1CO",
+        "CO#1C#1CO",
         "OOSSCCO",
         ">SWCOr."
       ],
@@ -4552,7 +4575,7 @@
       "goals": {
         "r": 5,
         "gilding": 45,
-        "#": 3,
+        "#": 4,
         "W": 12,
         "S": 12
       },
@@ -4562,7 +4585,7 @@
       "copperEvery": 20,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 21,
+      "moves": 22,
       "difficulty": "hard",
       "sulfurLines": true,
       "randomIntervals": {}
@@ -4573,7 +4596,7 @@
       "textKey": "foundry127",
       "board": [
         "tWWWSCO.",
-        "SWIWWOSS",
+        "SWIWWOIS",
         "COW_HIW.",
         "OSCOWW.O",
         "OWSWI<.O",
@@ -4584,12 +4607,12 @@
       "openingValues": {},
       "goals": {
         "W": 44,
-        "I": 3
+        "I": 4
       },
       "seed": 294930,
       "maxRank": 8,
       "lesson": [],
-      "moves": 32,
+      "moves": 30,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -4668,7 +4691,7 @@
       "lesson": [
         "D6 E6 E5 E4"
       ],
-      "moves": 26,
+      "moves": 25,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -4688,12 +4711,13 @@
       "vines": [
         "E6",
         "G1",
-        "B3"
+        "B3",
+        "G4"
       ],
       "board": [
         "=CCWCWuS",
-        "WWCOCSOS",
-        "CCCSC!SC",
+        "WWSOCSOS",
+        "CCCSC!|C",
         "CWC|WCWS",
         "CSWSCCCS",
         ".>OCu..W",
@@ -4704,14 +4728,14 @@
       "goals": {
         "u": 6,
         "S": 25,
-        "vine": 3,
+        "vine": 4,
         "C": 25,
-        "|": 3
+        "|": 6
       },
       "seed": 298565,
       "maxRank": 8,
       "lesson": [],
-      "moves": 29,
+      "moves": 33,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -4799,18 +4823,18 @@
       "textKey": "foundry133",
       "board": [
         "OCOO_OS",
-        "SOOOWCO",
+        "SO#1OWCO",
         "YrWOSOS",
         ".SO#1SS.",
         "WOWWOOO",
         "CWrOO#1S",
-        "WOSOSOO",
+        "WOSO#1OO",
         "W#1OSWCW"
       ],
       "openingValues": {},
       "goals": {
         "r": 3,
-        "#": 3,
+        "#": 5,
         "gilding": 54
       },
       "seed": 299292,
@@ -4850,7 +4874,7 @@
       "goals": {
         "a": 3,
         "W": 14,
-        "shutter": 3
+        "shutter": 4
       },
       "seed": 300019,
       "maxRank": 8,
@@ -4867,7 +4891,8 @@
       "shutters": [
         "H4",
         "C2",
-        "C3"
+        "C3",
+        "G5"
       ]
     },
     {
@@ -4956,14 +4981,14 @@
         "SCtS=tO",
         ".CI!CIS",
         ".WV|SS<",
-        "WOCWIW.",
-        "SSSCCWS",
+        "W|CWIW.",
+        "SSSCCIS",
         "SSSCCSC"
       ],
       "openingValues": {},
       "goals": {
-        "|": 3,
-        "I": 3,
+        "|": 6,
+        "I": 4,
         "W": 57
       },
       "seed": 302200,
@@ -4984,7 +5009,8 @@
       "vines": [
         "F3",
         "G4",
-        "A4"
+        "A4",
+        "E6"
       ],
       "board": [
         "._OSVWC.",
@@ -4999,13 +5025,13 @@
       "openingValues": {},
       "goals": {
         "|": 3,
-        "vine": 3,
+        "vine": 4,
         "a": 3
       },
       "seed": 302927,
       "maxRank": 8,
       "lesson": [],
-      "moves": 35,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 6,
@@ -5057,9 +5083,9 @@
       "board": [
         ".WSWWCW.",
         ".OSCCCS.",
-        "OISOWCOW",
+        "OISOWC|W",
         "OIICW_OO",
-        "WCCSOSOC",
+        "WCCIOSOC",
         "COCOWOCS",
         "OEWu|SOC",
         "SOS.._uS"
@@ -5068,14 +5094,14 @@
       "goals": {
         "u": 4,
         "S": 12,
-        "|": 3,
-        "I": 3,
+        "|": 6,
+        "I": 4,
         "O": 16
       },
       "seed": 304381,
       "maxRank": 8,
       "lesson": [],
-      "moves": 35,
+      "moves": 33,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -5183,7 +5209,8 @@
       "vines": [
         "A5",
         "B6",
-        "D2"
+        "D2",
+        "D6"
       ],
       "board": [
         ".CWWCO..",
@@ -5199,7 +5226,7 @@
       "goals": {
         "u": 3,
         "W": 13,
-        "vine": 3,
+        "vine": 4,
         "C": 16
       },
       "seed": 473726,
@@ -5297,7 +5324,7 @@
       ],
       "openingValues": {},
       "goals": {
-        "scroll": 3,
+        "scroll": 4,
         "W": 25,
         "a": 6
       },
@@ -5312,7 +5339,8 @@
       "scrolls": [
         "A1",
         "F6",
-        "D2"
+        "D2",
+        "D5"
       ],
       "saltStock": 6
     },
@@ -5322,11 +5350,11 @@
       "textKey": "lovers147",
       "board": [
         "..SSSC..",
-        ".POSSSSS",
+        ".POS#1SSS",
         "SCrIOWCC",
         "CCIISC#1C",
         "Sr.#1CWOW",
-        "OOS<.SOC",
+        "OOS<.S#1C",
         "S#1CSWCS.",
         "OOOOCOWS"
       ],
@@ -5335,13 +5363,13 @@
         "C": 26,
         "O": 21,
         "I": 3,
-        "#": 3,
+        "#": 5,
         "vine": 3
       },
       "seed": 617141,
       "maxRank": 0,
       "lesson": [],
-      "moves": 34,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -5482,21 +5510,21 @@
         "SCCOWWW",
         "CCO|OWW",
         "COWWSOC",
-        "rWWWWWS",
+        "rW|WWWS",
         "SWW...W"
       ],
       "openingValues": {},
       "goals": {
         "r": 3,
         "W": 26,
-        "|": 3,
+        "|": 6,
         "O": 16,
         "canal": 5
       },
       "seed": 217257,
       "maxRank": 0,
       "lesson": [],
-      "moves": 24,
+      "moves": 26,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -5698,20 +5726,20 @@
         ".W_COmO.",
         ".!LWCmC.",
         "OOOSWWCS",
-        "SCWSCC#1C",
-        "CO_..OCW",
+        "SCWSC#1#1C",
+        "CO_..OC#1",
         ".OSC.OWC"
       ],
       "openingValues": {},
       "goals": {
         "C": 35,
-        "#": 3,
+        "#": 5,
         "m": 3
       },
       "seed": 382100,
       "maxRank": 9,
       "lesson": [],
-      "moves": 30,
+      "moves": 33,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -5845,7 +5873,7 @@
         ".CCWWCC.",
         "SSICOCSC",
         "COCOW#1WW",
-        "SCWISCI#1",
+        "SCWI#1CI#1",
         "O#1OCWmWS",
         "OCSWSmCS",
         ".CW<.mW.",
@@ -5854,7 +5882,7 @@
       "openingValues": {},
       "goals": {
         "W": 31,
-        "#": 3,
+        "#": 4,
         "m": 3,
         "canal": 7,
         "I": 3,
@@ -6017,14 +6045,14 @@
         "SCuOWSWW",
         "WCCOCIS<",
         "SWOWOSW.",
-        ".CCWSOSC",
+        ".CCWSISC",
         "WWOSWO.W"
       ],
       "openingValues": {},
       "goals": {
         "ink": 4,
         "u": 10,
-        "I": 3
+        "I": 4
       },
       "seed": 51660,
       "maxRank": 0,
@@ -6282,13 +6310,13 @@
         "CWW.O|OO",
         "WCCaCCCO",
         "CCOW._OC",
-        "SCWO.CWO",
+        "SCWO.C|O",
         "SOSWWSSO",
         "SO.W..CW"
       ],
       "openingValues": {},
       "goals": {
-        "|": 3,
+        "|": 6,
         "a": 3,
         "vine": 3
       },
@@ -6315,7 +6343,7 @@
         ".OCCCINO",
         "WOWCW.SS",
         "CWWCCR_O",
-        "W.CWWOWC",
+        "W.CWIOWC",
         "WWrtCSS.",
         "OCCOSCCS"
       ],
@@ -6323,12 +6351,12 @@
       "goals": {
         "r": 6,
         "O": 31,
-        "I": 3
+        "I": 4
       },
       "seed": 53550,
       "maxRank": 9,
       "lesson": [],
-      "moves": 28,
+      "moves": 29,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -6380,7 +6408,7 @@
       "scene": "chariot174",
       "textKey": "chariot174",
       "board": [
-        ".OWOOWSC",
+        ".OWOO#1SC",
         "CS.CCuuS",
         "COOC#1WOW",
         "OCSOSSCS",
@@ -6393,7 +6421,7 @@
       "goals": {
         "u": 3,
         "C": 18,
-        "#": 3,
+        "#": 4,
         "S": 13,
         "m": 3
       },
@@ -6504,14 +6532,14 @@
         "CSOCCCCC",
         "..CrW[rO",
         ".aSTaWOC",
-        "COSCCOWW",
+        "CO[CC[WW",
         "SWC[CWC.",
         "OSWS[OO.",
         "OSOOOOWC"
       ],
       "openingValues": {},
       "goals": {
-        "[": 3,
+        "[": 5,
         "r": 6,
         "a": 7,
         "S": 12
@@ -6519,14 +6547,16 @@
       "seed": 55755,
       "maxRank": 0,
       "lesson": [],
-      "moves": 26,
+      "moves": 30,
       "difficulty": "normal",
       "sulfurLines": true,
       "foolArrival": 0,
       "facing": {
         "D5": 0,
         "F2": 1,
-        "E6": 2
+        "E6": 2,
+        "F4": 0,
+        "C4": 3
       },
       "saltEvery": 6,
       "randomIntervals": {},
@@ -6579,17 +6609,17 @@
       "scene": "chariot179",
       "textKey": "chariot179",
       "board": [
-        "=OWCWSCO",
+        "=OWCWSC|",
         "Wa.C#1OOW",
         "CWCC.WtS",
-        ".OC|OYt.",
-        "CWCaOO#1O",
-        "S#1WSO.CO",
+        ".OCCOYt.",
+        "|WCaOO#1O",
+        "S#1WSO.C|",
         "OOCO!CSS"
       ],
       "openingValues": {},
       "goals": {
-        "|": 3,
+        "|": 9,
         "a": 6,
         "#": 3,
         "W": 36
@@ -6751,7 +6781,7 @@
         "O[WzCSSW",
         "SWW[OCWC",
         "CSCWWqOO",
-        "CKOOCSW_",
+        "CKO[CSW_",
         ".SOCWOC."
       ],
       "openingValues": {},
@@ -6759,12 +6789,12 @@
         "z": 6,
         "O": 22,
         "n": 3,
-        "[": 3
+        "[": 4
       },
       "seed": 92283,
       "maxRank": 9,
       "lesson": [],
-      "moves": 30,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -6773,7 +6803,8 @@
       "facing": {
         "D4": 0,
         "G2": 2,
-        "B3": 1
+        "B3": 1,
+        "D6": 2
       }
     },
     {
@@ -6830,7 +6861,7 @@
       "board": [
         ".CWCWCSW",
         "SCIISCSS",
-        "WSIWWOO#1",
+        "WSIWW#1O#1",
         "..WWOO..",
         "OCS#1OaSO",
         "SCOOaSWW",
@@ -6839,9 +6870,9 @@
       ],
       "openingValues": {},
       "goals": {
-        "a": 5,
+        "a": 4,
         "O": 13,
-        "#": 3,
+        "#": 4,
         "I": 3,
         "vine": 3,
         "C": 12
@@ -6864,7 +6895,7 @@
         "CSWWWW..",
         "WSCCWCW.",
         "WCCWWWWC",
-        "CW_S#1CWm",
+        "CW_S#1C#1m",
         "C!W#1C=mm",
         "CCCWaW#1C",
         ".OCCaCW.",
@@ -6872,7 +6903,7 @@
       ],
       "openingValues": {},
       "goals": {
-        "#": 3,
+        "#": 4,
         "gilding": 55,
         "a": 3
       },
@@ -7060,7 +7091,7 @@
         "...OCIII",
         ".uuWWW=W",
         ".CSSCOOV",
-        "OOCOWW!S",
+        "OOCIWW!S",
         "WSOCOSC<",
         "CWOCW_L.",
         "OWCCC..."
@@ -7068,14 +7099,14 @@
       "openingValues": {},
       "goals": {
         "C": 17,
-        "I": 3,
+        "I": 4,
         "W": 14,
         "u": 3
       },
       "seed": 92289,
       "maxRank": 10,
       "lesson": [],
-      "moves": 35,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -7108,7 +7139,7 @@
       "seed": 92290,
       "maxRank": 10,
       "lesson": [],
-      "moves": 36,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 6,
@@ -7138,10 +7169,10 @@
         "COWOCWWW",
         "CWWCCWWW",
         "...CICCC",
-        "OTC?WCCC",
+        "OTC?W?CC",
         "WWSWI<..",
         "Wa?W?CWW",
-        "WCWWCIWW",
+        "WCWWCI?W",
         "W.CCaWCW"
       ],
       "openingValues": {},
@@ -7150,13 +7181,13 @@
         "O": 5,
         "I": 3,
         "vine": 3,
-        "?": 3,
+        "?": 5,
         "S": 4
       },
       "seed": 92293,
       "maxRank": 0,
       "lesson": [],
-      "moves": 33,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -7165,7 +7196,9 @@
       "facing": {
         "D4": 0,
         "C6": 2,
-        "E6": 2
+        "E6": 2,
+        "F4": 0,
+        "G7": 2
       },
       "randomIntervals": {
         "salt": 5
@@ -7408,7 +7441,7 @@
         ".W!WWSO.",
         "WOS#1WSWS",
         "W_SSWWWS",
-        "WSS|#1WSW",
+        "WSS|#1W|W",
         ".S_OSWO<",
         "..W#1SW..",
         "..WOWS.."
@@ -7416,7 +7449,7 @@
       "openingValues": {},
       "goals": {
         "r": 3,
-        "|": 3,
+        "|": 6,
         "#": 3,
         "ink": 3,
         "C": 8
@@ -7424,7 +7457,7 @@
       "seed": 92300,
       "maxRank": 10,
       "lesson": [],
-      "moves": 24,
+      "moves": 28,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -7682,19 +7715,19 @@
         "CWCu~%rS",
         "SCO?SSWW",
         "SOCWOSW.",
-        ".WOOW?S.",
+        ".WO?W?S.",
         "..CCWW.."
       ],
       "openingValues": {},
       "goals": {
-        "?": 3,
+        "?": 4,
         "u": 11,
         "W": 19
       },
       "seed": 98107,
       "maxRank": 0,
       "lesson": [],
-      "moves": 20,
+      "moves": 19,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -7703,7 +7736,8 @@
       "facing": {
         "D4": 3,
         "F6": 0,
-        "C2": 1
+        "C2": 1,
+        "D6": 1
       },
       "randomIntervals": {
         "phosphorus": 14,
@@ -7810,13 +7844,13 @@
         "WCSSqqt.",
         "Wt?OCSHC",
         "WOWCS?S_",
-        ".SCWOCOO",
+        ".S?WOCOO",
         "WCO?WWW.",
         ".SWWSO.."
       ],
       "openingValues": {},
       "goals": {
-        "?": 3,
+        "?": 4,
         "n": 3,
         "p": 3,
         "canal": 5,
@@ -7825,7 +7859,7 @@
       "seed": 98112,
       "maxRank": 10,
       "lesson": [],
-      "moves": 30,
+      "moves": 31,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -7833,7 +7867,8 @@
       "facing": {
         "D6": 1,
         "F4": 0,
-        "C3": 0
+        "C3": 0,
+        "C5": 3
       },
       "canals": [
         "E1 D1 C1 B1 B2 A2 A3"
@@ -7850,7 +7885,7 @@
         ".PCOSu~%",
         "OCuW|ISW",
         "WCSSWSSO",
-        ".WWCWWC.",
+        ".WICWWC.",
         "..OCSC.."
       ],
       "openingValues": {},
@@ -7860,12 +7895,12 @@
         "|": 3,
         "W": 10,
         "O": 10,
-        "I": 3
+        "I": 4
       },
       "seed": 98109,
       "maxRank": 0,
       "lesson": [],
-      "moves": 31,
+      "moves": 32,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -8049,9 +8084,9 @@
       "board": [
         "pWWpWp..",
         "OOaO?WW.",
-        "OW_OWWWO",
+        "OW_OW?WO",
         "WOOZOOa.",
-        "OOOOW?W.",
+        "O?OOW?W.",
         "WW?W_WW.",
         "OWOOOOO."
       ],
@@ -8059,7 +8094,7 @@
       "goals": {
         "p": 3,
         "S": 3,
-        "?": 3,
+        "?": 5,
         "a": 3,
         "gilding": 49
       },
@@ -8074,7 +8109,9 @@
       "facing": {
         "E2": 2,
         "F5": 0,
-        "C6": 3
+        "C6": 3,
+        "B5": 3,
+        "F3": 0
       },
       "randomIntervals": {"salt": 5},
       "gilding": true
@@ -8228,7 +8265,7 @@
       "seed": 98120,
       "maxRank": 0,
       "lesson": [],
-      "moves": 32,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 3,
@@ -8384,7 +8421,7 @@
         "WSSWSSWW",
         "WSSSSIWS",
         "SSSWWISS",
-        "WOWOSISS",
+        "WOWISISS",
         "WOOOWW_S",
         "SOWOWWWO",
         ".SWWSSO."
@@ -8392,16 +8429,16 @@
       "openingValues": {"F1": 8},
       "goals": {
         "p": 3,
-        "I": 3,
+        "I": 4,
         "r": 3,
         "a": 3,
         "C": 3,
-        "ink": 3
+        "ink": 4
       },
       "seed": 107924,
       "maxRank": 10,
       "lesson": [],
-      "moves": 27,
+      "moves": 31,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 6,
@@ -8414,7 +8451,8 @@
       "ink": [
         "C1",
         "D1",
-        "E1"
+        "E1",
+        "C7"
       ]
     },
     {
@@ -8428,7 +8466,7 @@
       ],
       "board": [
         "..CqSS..",
-        "SCWSuWO.",
+        "SC[SuWO.",
         ">WqSOO=O",
         "[OWWCWuS",
         "SCOttWCC",
@@ -8440,7 +8478,7 @@
       "goals": {
         "t": 10,
         "u": 10,
-        "[": 3,
+        "[": 4,
         "flower": 3,
         "n": 3,
         "S": 10
@@ -8448,7 +8486,7 @@
       "seed": 107925,
       "maxRank": 10,
       "lesson": [],
-      "moves": 25,
+      "moves": 29,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -8459,7 +8497,8 @@
       "facing": {
         "A4": 1,
         "D7": 0,
-        "F6": 0
+        "F6": 0,
+        "C2": 0
       }
     },
     {
@@ -8481,13 +8520,13 @@
         "a": 4,
         "@": 5,
         "S": 3,
-        "flower": 3,
+        "flower": 4,
         "z": 3
       },
       "seed": 107926,
       "maxRank": 10,
       "lesson": [],
-      "moves": 23,
+      "moves": 24,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -8498,7 +8537,8 @@
       "flowers": [
         "C5",
         "B4",
-        "B7"
+        "B7",
+        "E4"
       ],
       "phosphorusEvery": 8,
       "randomIntervals": {
@@ -8595,7 +8635,8 @@
       "shutters": [
         "E1",
         "B1",
-        "C1"
+        "C1",
+        "G3"
       ],
       "board": [
         ".ppCpSC.",
@@ -8614,7 +8655,7 @@
         "O": 14,
         "#": 3,
         "]": 3,
-        "shutter": 3,
+        "shutter": 4,
         "S": 7
       },
       "seed": 98106,
@@ -8644,7 +8685,7 @@
         ".IIWCO.",
         "WIt]WWW",
         "CWWZ]tH",
-        "[WWSWWC",
+        "[WWSWW[",
         "S]CWC[O",
         ".W[CW.."
       ],
@@ -8654,12 +8695,12 @@
         "W": 54,
         "I": 3,
         "]": 3,
-        "[": 3
+        "[": 4
       },
       "seed": 107932,
       "maxRank": 10,
       "lesson": [],
-      "moves": 28,
+      "moves": 29,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -8671,7 +8712,8 @@
         "E4": 1,
         "C7": 0,
         "A5": 1,
-        "F6": 3
+        "F6": 3,
+        "G5": 3
       }
     },
     {
@@ -8699,7 +8741,7 @@
       "seed": 107929,
       "maxRank": 10,
       "lesson": [],
-      "moves": 35,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -8942,10 +8984,10 @@
       "board": [
         "..WSCC..",
         ".OSOS]S.",
-        "CSS&SC]O",
+        "C]S&SC]O",
         "OO@]|CSS",
         "OCSSNO@C",
-        ".COWOSC.",
+        ".COWO]C.",
         "..S@CO..",
         "COO.OSOW"
       ],
@@ -8954,13 +8996,13 @@
         "@": 4,
         "O": 15,
         "|": 3,
-        "]": 3,
+        "]": 5,
         "S": 15
       },
       "seed": 107937,
       "maxRank": 10,
       "lesson": [],
-      "moves": 14,
+      "moves": 15,
       "difficulty": "superHard",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -8969,7 +9011,9 @@
       "facing": {
         "D4": 0,
         "F2": 0,
-        "G3": 2
+        "G3": 2,
+        "B3": 0,
+        "F6": 0
       },
       "randomIntervals": {
         "antimony": 16
@@ -9031,7 +9075,7 @@
         ".CCu%CW.",
         "SW~CW]SO",
         "W&CSOWOS",
-        "WS]=CCSC",
+        "WS]=CCS]",
         ".CSWCCC.",
         "..SO]C..",
         "...SW..."
@@ -9039,7 +9083,7 @@
       "openingValues": {},
       "goals": {
         "~": 3,
-        "]": 3,
+        "]": 4,
         "u": 4,
         "W": 9,
         "O": 8
@@ -9047,7 +9091,7 @@
       "seed": 107939,
       "maxRank": 10,
       "lesson": [],
-      "moves": 31,
+      "moves": 35,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -9056,7 +9100,8 @@
       "facing": {
         "C5": 1,
         "F3": 0,
-        "E7": 0
+        "E7": 0,
+        "H5": 0
       },
       "sulfurEvery": 5,
       "sulfurStock": 4,
@@ -9165,7 +9210,7 @@
       "goals": {
         "+": 3,
         "O": 9,
-        "shutter": 3,
+        "shutter": 4,
         "n": 3,
         "m": 3,
         "S": 8
@@ -9175,7 +9220,7 @@
       "lesson": [
         "B4 C4"
       ],
-      "moves": 36,
+      "moves": 35,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -9185,7 +9230,8 @@
       "shutters": [
         "D2",
         "D6",
-        "E8"
+        "E8",
+        "C2"
       ],
       "randomIntervals": {
         "zinc": 15
@@ -9202,7 +9248,7 @@
         "CCCCrrWW",
         "W+COOCCW",
         ".CCCWOW.",
-        ".CCWSO#1.",
+        ".CCW#1O#1.",
         "OW.CO#1CC"
       ],
       "openingValues": {},
@@ -9210,14 +9256,14 @@
         "r": 3,
         "+": 9,
         "a": 3,
-        "#": 3,
+        "#": 4,
         "ink": 3,
         "S": 5
       },
       "seed": 107943,
       "maxRank": 0,
       "lesson": [],
-      "moves": 17,
+      "moves": 20,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 2,
@@ -9254,7 +9300,7 @@
       "goals": {
         "u": 3,
         "canal": 8,
-        "scroll": 3,
+        "scroll": 4,
         "a": 3,
         "vine": 3
       },
@@ -9275,7 +9321,8 @@
       "scrolls": [
         "D2",
         "F2",
-        "D4"
+        "D4",
+        "H7"
       ],
       "saltStock": 6,
       "vines": [
@@ -9315,7 +9362,7 @@
       "seed": 107945,
       "maxRank": 10,
       "lesson": [],
-      "moves": 35,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -9378,11 +9425,11 @@
         "OCS|WzSS",
         "CKCCCCOS",
         ".SCOWCO.",
-        "..OOSC..",
+        "..OO|C..",
         "OOSCSSC."
       ],
       "goals": {
-        "|": 3,
+        "|": 6,
         "C": 23,
         "ink": 3,
         "z": 3
@@ -9499,20 +9546,20 @@
       ],
       "board": [
         "..pppO:.",
-        ".OWWWOO.",
+        ".:WW:OO.",
         "WWOW!OWO",
         "WO::WWaO",
-        "OWWaWrW:",
+        ":WWaWrW:",
         ".:OWWWO.",
         "..OOWW..",
-        "..SWW:.."
+        "..:WW:.."
       ],
       "openingValues": {},
       "goals": {
         "p": 3,
         "flower": 3,
         "C": 3,
-        ":": 3,
+        ":": 5,
         "a": 3,
         "r": 3
       },
@@ -9760,26 +9807,26 @@
       "textKey": "strength256",
       "board": [
         ".CWSC...",
-        "SCC#1CC..",
+        "SC#1#1CC..",
         "W+CCCCOC",
         "OC$JI@@C",
         "SCSICmW+",
         ".mm#1CCS.",
-        "..CWOC..",
+        "..CWO#1..",
         "WW#1WCSW."
       ],
       "goals": {
         "+": 7,
         "@": 11,
         "C": 32,
-        "#": 3,
+        "#": 5,
         "I": 3,
         "m": 3
       },
       "seed": 107955,
       "maxRank": 0,
       "lesson": [],
-      "moves": 27,
+      "moves": 31,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -9797,16 +9844,16 @@
       "board": [
         "..OS:W..",
         ".COWWSO:",
-        "OCSWCWu<",
+        ":CSWCWu<",
         "S$::OSOC",
         "WuC_uOSO",
         ".OCuWWC.",
-        ".SSOWC..",
+        ".S:OWC..",
         ":OC.SO:."
       ],
       "goals": {
         "u": 8,
-        ":": 3,
+        ":": 4,
         "O": 32,
         "vine": 3,
         "W": 14
@@ -9926,16 +9973,16 @@
       ],
       "goals": {
         "u": 7,
-        "a": 7,
+        "a": 5,
         "+": 8,
         ":": 3,
-        "scroll": 3,
+        "scroll": 4,
         "W": 10
       },
       "seed": 107960,
       "maxRank": 0,
       "lesson": [],
-      "moves": 34,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -9947,7 +9994,8 @@
       "scrolls": [
         "D2",
         "D8",
-        "E5"
+        "E5",
+        "F2"
       ]
     }
   ]

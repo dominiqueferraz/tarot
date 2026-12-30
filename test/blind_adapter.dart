@@ -203,6 +203,13 @@ View visible(
                     !d.flowers.contains(cell))
                   cell: d.board[cell].visibleTile,
             }),
+      d.hasBell
+          ? Map.unmodifiable({
+              for (final e in d.bellMarks.entries)
+                if (!covered.contains(e.key) && !d.covered(e.key))
+                  e.key: e.value,
+            })
+          : const {},
     ),
     board: List<Tile>.unmodifiable([
       for (final (i, t) in d.board.indexed)
@@ -217,4 +224,10 @@ View visible(
     sparks: d.level.sulfurLines,
     anchored: Set.unmodifiable(d.presses),
   );
+}
+
+bool triggersOptionalRite(ElementDeal deal, List<int> path) {
+  if (!deal.board.contains(ElementTile.pope)) return false;
+  final stroke = deal.inspect(path);
+  return stroke != null && deal.usesOptionalPower(stroke);
 }

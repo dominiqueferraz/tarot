@@ -1,6 +1,6 @@
 # III · The Empress · 076–100
 
-## Playable deals · version 107
+## Playable deals · version 110
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -12,24 +12,24 @@ On 077 the Scrolls at E2 and E5 hide Sulfur. Leave B3 blocking the Coin rectangl
 | 077 | Normal | 6 × 6 | 36 | 3 salt, 3 sulfur, 3 copper ore, 3 scroll, 3 cup | 0 |
 | 078 | Normal | 6 × 7 | 33 | 4 copper ore, 10 sword, 6 canal, 6 coin | 0 |
 | 079 | Normal | 8 × 7 | 34 | 3 stone, 26 sword, 4 salt | 0 |
-| 080 | Normal | 8 × 8 | 26 | 18 sword, 23 wand, 3 stone, 3 mercury | 0 |
+| 080 | Normal | 8 × 8 | 26 | 18 sword, 23 wand, 5 stone, 3 mercury | 0 |
 | 081 | Normal | 8 × 8 | 36 | 6 sulfur, 18 wand, 16 sword, 55 gilding | 0 |
 | 082 | Normal | 7 × 7 | 36 | 3 salt, 3 sulfur, 3 stone, 41 gilding, 3 copper ore, 3 cup | 0 |
 | 083 | Extra Hard | 8 × 8 | 15 | 3 sulfur, 12 coin, 4 canal | 0 |
 | 084 | Normal | 8 × 8 | 32 | eaglet, 9 sulfur, 3 shutter, 20 wand | 0 |
 | 085 | Normal | 8 × 8 | 36 | 10 salt, 9 canal | 0 |
-| 086 | Normal | 8 × 8 | 32 | 19 wand, 3 shutter, 17 sword, 4 copper ore | 0 |
-| 087 | Normal | 8 × 8 | 29 | 9 sulfur, 3 scroll, 18 wand, 3 mercury, 16 sword | 0 |
+| 086 | Normal | 8 × 8 | 36 | 19 wand, 5 shutter, 17 sword, 4 copper ore | 0 |
+| 087 | Normal | 8 × 8 | 33 | 9 sulfur, 4 scroll, 18 wand, 3 mercury, 16 sword | 0 |
 | 088 | Extra Hard | 7 × 7 | 15 | 3 salt, 3 coin, 3 wand, 3 scroll | 0 |
 | 089 | Normal | 8 × 8 | 35 | eaglet, 16 wand, 3 mercury, 21 sword, 3 stone | 0 |
 | 090 | Normal | 8 × 8 | 31 | 6 salt, 20 wand, 8 canal | 0 |
-| 091 | Normal | 6 × 6 | 29 | 8 sulfur, 6 copper ore, 10 cup, 3 stone, 8 sword | 0 |
+| 091 | Normal | 6 × 6 | 29 | 8 sulfur, 6 copper ore, 10 cup, 4 stone, 8 sword | 0 |
 | 092 | Normal | 8 × 8 | 36 | 3 salt, 3 sulfur, 3 scroll, 3 vine, 3 copper ore, 3 sword | 2 |
 | 093 | Normal | 8 × 8 | 35 | 5 salt, 13 cup, 12 coin, 3 vine | 0 |
-| 094 | Normal | 7 × 7 | 36 | 3 salt, 3 stone, 37 gilding | 0 |
+| 094 | Normal | 7 × 7 | 36 | 3 salt, 4 stone, 37 gilding | 0 |
 | 095 | Normal | 7 × 7 | 27 | 9 salt, 7 sulfur, 3 stone, 5 copper ore, 10 sword | 0 |
-| 096 | Normal | 8 × 8 | 33 | 5 sulfur, 21 cup, 19 coin, 3 shutter, 3 mercury | 0 |
-| 097 | Extra Hard | 8 × 8 | 15 | 3 copper ore, 3 vine, 20 coin, 8 sword | 0 |
+| 096 | Normal | 8 × 8 | 36 | 5 sulfur, 21 cup, 19 coin, 5 shutter, 3 mercury | 0 |
+| 097 | Extra Hard | 8 × 8 | 15 | 3 copper ore, 4 vine, 20 coin, 8 sword | 0 |
 | 098 | Normal | 8 × 8 | 30 | 5 copper ore, 18 cup, 3 vine, 17 wand | 0 |
 | 099 | Normal | 8 × 8 | 36 | 8 cup, 3 mercury, 6 wand, 54 gilding | 0 |
 | 100 | Normal | 8 × 8 | 36 | eaglet, 3 salt, 4 coin, 3 scroll, 3 sulfur | 0 |

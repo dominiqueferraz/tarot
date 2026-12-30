@@ -526,7 +526,7 @@ class ElementLevel {
       throw const FormatException('Each elastic band needs two ends.');
     }
     final bells = tiles.where((t) => t == ElementTile.bell).length;
-    if (bells > 1 || (goals[ElementTile.bell] ?? 0) != 3 * bells) {
+    if ((goals[ElementTile.bell] ?? 0) != 3 * bells) {
       throw const FormatException('A Bell requires exactly three hits.');
     }
     if (tiles.indexed.any(
@@ -907,7 +907,10 @@ class ElementLevel {
 
   final Map<ElementTile, int> goals;
   late final hasObstacleCounter = goals.keys.any((t) => t.growingObstacle);
-  late final int bellCell = opening.indexOf(ElementTile.bell);
+  late final bellCells = {
+    for (final (i, t) in opening.indexed)
+      if (t == ElementTile.bell) i,
+  };
   final Map<int, int> stones;
   final Map<int, int> triangles;
   late final outlets = Map<int, int>.unmodifiable({

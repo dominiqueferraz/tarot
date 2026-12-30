@@ -728,7 +728,11 @@ void main() {
       final paths = <List<int>>[];
       final player = BlindPlayer(Persona.expert, 2);
       while (paths.length < 40) {
-        final next = player.choose(view, rejected: paths);
+        final next = player.choose(
+          view,
+          rejected: paths,
+          allowOptionalPowers: true,
+        );
         if (next == null) return paths;
         paths.add(next);
       }
@@ -800,6 +804,54 @@ void main() {
       [a.moves, a.stars, a.left, a.rejected],
       [b.moves, b.stars, b.left, b.rejected],
     );
+  });
+
+  test('only the compulsory Fool is used on 019', () {
+    final puzzle = puzzles[18];
+    for (final persona in Persona.values) {
+      final uses = <int>[];
+      var turns = 0;
+      playBlind(
+        puzzle,
+        BlindPlayer(persona, 4),
+        onTurn: (view, stroke, _, _) {
+          if (view.board[stroke.path.first] == Tile.fool) uses.add(turns);
+          turns++;
+        },
+      );
+      expect(uses, [0]);
+    }
+  });
+
+  test('calibration actions replay without any reserve stock or awards', () {
+    final player = BlindPlayer(Persona.average, 4);
+    for (final puzzle in puzzles) {
+      player.beginDeal(4);
+      final replay = ElementDeal(puzzle);
+      final run = playBlind(
+        puzzle,
+        player,
+        onTurn: (view, stroke, _, _) {
+          expect(view.board, visible(replay).board, reason: puzzle.id);
+          if (replay.lesson == null || replay.level.optionalGuide) {
+            expect(
+              view.board[stroke.path.first].trump,
+              isFalse,
+              reason: puzzle.id,
+            );
+            expect(
+              stroke.resolutions.any((wave) => wave.echoOrigin != null),
+              isFalse,
+              reason: puzzle.id,
+            );
+          }
+          expect(replay.play(stroke.path), isTrue, reason: puzzle.id);
+        },
+      );
+      expect(replay.finished, isTrue, reason: puzzle.id);
+      expect(replay.won, run.stars > 0, reason: puzzle.id);
+      expect(replay.moves, run.moves, reason: puzzle.id);
+    }
   });
 
   test('every persona can finish every deal and replay deterministically', () {

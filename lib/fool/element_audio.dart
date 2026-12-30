@@ -108,7 +108,7 @@ extension ElementAudio on CascadeSounds {
       for (final (i, wave) in waves.indexed) {
         if (i != selected &&
             wave.detail != null &&
-            wave.detail?.sound != BoardSound.bell) {
+            wave.detail?.sound.rings != true) {
           waves[i] = (lead: wave.lead, detail: null);
         }
       }
@@ -139,6 +139,10 @@ BoardSound? _detail(
   BoardSound lead,
 ) {
   if (wave != null && wave.targets.any((i) => board[i] == ElementTile.bell)) {
+    final marks = wave.refillBefore?.bellMarks ?? deal.bellMarks;
+    final ringing = wave.targets.where(marks.containsKey).map((i) => marks[i]!);
+    if (ringing.contains(1)) return BoardSound.brokenBell;
+    if (ringing.contains(2)) return BoardSound.crackedBell;
     return BoardSound.bell;
   }
   if (wave?.echoOrigin != null) return BoardSound.rite;

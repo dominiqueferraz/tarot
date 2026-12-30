@@ -453,8 +453,7 @@ void main() {
             waves
                 .where(
                   (wave) =>
-                      wave.detail != null &&
-                      wave.detail?.sound != BoardSound.bell,
+                      wave.detail != null && wave.detail?.sound.rings != true,
                 )
                 .length,
             lessThanOrEqualTo(1),
@@ -464,7 +463,7 @@ void main() {
               final resolution = move.resolutions[index];
               final board = resolution.refillBefore?.board ?? deal.board;
               expect(
-                wave.detail?.sound == BoardSound.bell,
+                wave.detail?.sound.rings == true,
                 resolution.targets.any((i) => board[i] == ElementTile.bell),
               );
             }

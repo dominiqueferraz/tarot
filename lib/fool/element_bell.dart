@@ -1,7 +1,12 @@
 part of 'element_deal.dart';
 
 extension _Bell on ElementDeal {
-  Set<int> _echoSelection(Set<int> clear, List<int> pending, Set<int> trapped) {
+  Set<int> _echoSelection(
+    Set<int> clear,
+    List<int> pending,
+    Set<int> trapped,
+    int limit,
+  ) {
     final candidates = <int>[];
     final ordinary = <int>[];
     for (final (i, tile) in board.indexed) {
@@ -20,9 +25,9 @@ extension _Bell on ElementDeal {
     }
     if (candidates.isEmpty) {
       ordinary.shuffle(math.Random(_seed ^ moves ^ _owed(ElementTile.bell)));
-      return ordinary.take(3).toSet();
+      return ordinary.take(limit).toSet();
     }
-    if (candidates.length <= 3) return candidates.toSet();
+    if (candidates.length <= limit) return candidates.toSet();
 
     final quotas = {for (final goal in level.goals.keys) goal: _owed(goal)};
     for (final i in {...clear, ...pending}) {
@@ -60,25 +65,33 @@ extension _Bell on ElementDeal {
     final impacts = candidates.map(effects).toList();
     var best = -1;
     var chosen = <int>{};
-    for (var a = 0; a < candidates.length - 2; a++) {
-      for (var b = a + 1; b < candidates.length - 1; b++) {
-        for (var c = b + 1; c < candidates.length; c++) {
-          final counts = <ElementTile, int>{};
-          var score = 0;
-          for (final i in {...impacts[a], ...impacts[b], ...impacts[c]}) {
-            final key = board[i].goalKey;
-            if (counts.update(key, (n) => n + 1, ifAbsent: () => 1) <=
-                quotas[key]!) {
-              score++;
-            }
-          }
-          if (score > best) {
-            best = score;
-            chosen = {candidates[a], candidates[b], candidates[c]};
-          }
+    void choose(int first, List<int> group) {
+      if (group.length < limit) {
+        for (
+          var i = first;
+          i <= candidates.length - limit + group.length;
+          i++
+        ) {
+          choose(i + 1, [...group, i]);
+        }
+        return;
+      }
+      final counts = <ElementTile, int>{};
+      var score = 0;
+      for (final i in {for (final j in group) ...impacts[j]}) {
+        final key = board[i].goalKey;
+        if (counts.update(key, (n) => n + 1, ifAbsent: () => 1) <=
+            quotas[key]!) {
+          score++;
         }
       }
+      if (score > best) {
+        best = score;
+        chosen = {for (final j in group) candidates[j]};
+      }
     }
+
+    choose(0, []);
     return chosen;
   }
 }

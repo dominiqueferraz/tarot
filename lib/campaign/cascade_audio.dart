@@ -219,7 +219,11 @@ enum BoardSound {
   lionRoar('lion-roar'),
   zincArc('zinc-arc'),
   elastic('elastic'),
-  whirlwind('whirlwind');
+  whirlwind('whirlwind'),
+  crackedBell('cracked-bell'),
+  brokenBell('broken-bell');
+
+  bool get rings => this == bell || this == crackedBell || this == brokenBell;
 
   const BoardSound(this.asset, {this.recorded = false});
   final bool recorded;

@@ -292,6 +292,12 @@ class _Sound {
         bell(0, d, .68, partial: 2.38);
         tone(0, d * .5, .61, .53, attack: .006, decay: 3);
         tone(0, d * 3.02, .34, .22, decay: 4);
+      case BoardSound.crackedBell:
+      case BoardSound.brokenBell:
+        final split = sound == BoardSound.crackedBell ? .035 : .083;
+        bell(0, d, .56, partial: 2.38 + split * 4);
+        bell(.006, d * (1 + split), .41, level: .58, partial: 2.38 - split * 3);
+        tone(0, d * .5, .46, .48, attack: .004, decay: 3);
       case BoardSound.rite:
         bell(0, d * 1.5, .62, partial: 2.02);
         bell(.163, d * 1.5, .425, level: .33, partial: 2.02);

@@ -270,9 +270,9 @@ extension _BoardDrawing on _ElementPageState {
     final face = _BellFace(
       marks,
       active: !resolving,
-      strike: _ringing ? evaporation : null,
+      strike: _rings.containsKey(cell) ? evaporation : null,
     );
-    if (!_ringing || marks != 1) return face;
+    if (!_rings.containsKey(cell) || marks != 1) return face;
     return FadeTransition(
       key: ValueKey('evaporate-${deal.size.cellLabel(cell)}'),
       opacity: ReverseAnimation(
@@ -357,8 +357,7 @@ extension _BoardDrawing on _ElementPageState {
   Widget _board(double pitch, AppLocalizations s) {
     final size = deal.size;
     final tiles = spreading?.board ?? currentRefill?.board ?? deal.board;
-    final bellMarks =
-        3 - ((currentRefill?.progress ?? deal.progress)[ElementTile.bell] ?? 0);
+    final bellMarks = currentRefill?.bellMarks ?? deal.bellMarks;
     final w = pitch * size.columns, h = pitch * size.rows;
     _metrics?.data['cellDp'] = (pitch * 10).round() / 10;
     final tutorial = deal.tutorialStep;
@@ -549,7 +548,7 @@ extension _BoardDrawing on _ElementPageState {
       ElementMove.elastic => _wave == 0 ? null : 'numbered-card-burst',
       ElementMove.trace
           when _wave > 0 &&
-              (deal.level.bellCell >= 0 ||
+              (deal.level.bellCells.isNotEmpty ||
                   deal.level.hasZinc ||
                   deal.level.hasElastic ||
                   deal.animal == Companion.lion) =>
@@ -799,7 +798,7 @@ extension _BoardDrawing on _ElementPageState {
             : s.elementDestination;
       }
       if (tiles[i] == ElementTile.bell) {
-        return s.bellRemaining(_ringing ? bellMarks - 1 : bellMarks);
+        return s.bellRemaining(bellMarks[i]! - (_rings.containsKey(i) ? 1 : 0));
       }
       if (tiles[i] == ElementTile.stone) {
         return s.elementStoneRemaining(wallStrengthAt(i));
@@ -969,7 +968,7 @@ extension _BoardDrawing on _ElementPageState {
                       child: deal.occupied(i)
                           ? const SizedBox.shrink()
                           : tiles[i] == ElementTile.bell
-                          ? behindCover(i, _bellCell(i, bellMarks))
+                          ? behindCover(i, _bellCell(i, bellMarks[i]!))
                           : tiles[i] == ElementTile.stone
                           ? behindCover(
                               i,
@@ -1241,7 +1240,7 @@ extension _BoardDrawing on _ElementPageState {
                     ),
                   ),
                 ),
-              if (_ringing && shot != null)
+              for (final ring in _rings.entries)
                 Positioned.fill(
                   child: IgnorePointer(
                     child: CustomPaint(
@@ -1249,8 +1248,8 @@ extension _BoardDrawing on _ElementPageState {
                       painter: _EchoPulse(
                         evaporation,
                         pitch,
-                        centerOf(deal.level.bellCell),
-                        shot.pulse.map(centerOf).toList(),
+                        centerOf(ring.key),
+                        ring.value.map(centerOf).toList(),
                       ),
                     ),
                   ),

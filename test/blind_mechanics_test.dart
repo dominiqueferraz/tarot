@@ -92,6 +92,7 @@ void main() {
       expect(t.rank, piece.rank, reason: piece.name);
       expect(t.hits, piece.hits, reason: piece.name);
       expect(t.goalKey, piece.goalKey.visibleTile, reason: piece.name);
+      expect(t.trump, piece.trump, reason: piece.name);
       expect(t.traceableElement, piece.traceableElement, reason: piece.name);
       for (final suit in ElementTile.values.where((p) => p.pip)) {
         expect(
@@ -206,6 +207,7 @@ void main() {
           player,
           usage: usage,
           countSuggestedMoves: false,
+          allowOptionalPowers: true,
           recordChoices: false,
         );
         if (result.stars == 0) continue;

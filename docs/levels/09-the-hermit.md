@@ -1,6 +1,6 @@
 # IX · The Hermit · 201–220
 
-## Playable deals · version 107
+## Playable deals · version 110
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -16,20 +16,20 @@ On 203 Gilding returns after the Phosphorus lesson. Include the spaces under the
 | 204 | Normal | 8 × 7 | 36 | 3 phosphorus, 3 tin, 3 salt, 3 scroll, 9 coin | 0 |
 | 205 | Normal | 8 × 8 | 33 | 7 canal, 3 salt, 16 wand, 3 vine | 0 |
 | 206 | Normal | 8 × 8 | 32 | 3 silver, 3 iron, 3 ink, 3 wand | 0 |
-| 207 | Hard | 8 × 7 | 20 | 3 mirror, 11 sulfur, 19 wand | 0 |
+| 207 | Hard | 8 × 7 | 19 | 4 mirror, 11 sulfur, 19 wand | 0 |
 | 208 | Normal | 8 × 8 | 31 | moth, 4 phosphorus, 20 coin, 3 shield, 15 cup, 3 mercury | 0 |
 | 209 | Normal | 8 × 8 | 36 | 3 salt, 3 stone, 3 vine, 3 shutter, 12 cup | 0 |
-| 210 | Normal | 8 × 7 | 30 | 3 mirror, 3 nugget, 3 lead, 5 canal, 54 sword | 0 |
-| 211 | Normal | 8 × 7 | 31 | 3 phosphorus, 4 sulfur, 3 bell, 10 wand, 10 coin, 3 iron | 0 |
+| 210 | Normal | 8 × 7 | 31 | 4 mirror, 3 nugget, 3 lead, 5 canal, 54 sword | 0 |
+| 211 | Normal | 8 × 7 | 32 | 3 phosphorus, 4 sulfur, 3 bell, 10 wand, 10 coin, 4 iron | 0 |
 | 212 | Normal | 8 × 8 | 36 | 4 salt, 3 flower, 10 wand | 0 |
 | 213 | Hard | 8 × 8 | 18 | 7 sulfur, 8 salt, 3 flower | 0 |
 | 214 | Normal | 8 × 8 | 32 | moth, 3 copper ore, 25 cup, 3 stone, 20 sword, 3 mercury | 0 |
 | 215 | Normal | 8 × 8 | 27 | 4 phosphorus, 4 sulfur, 3 shield, 3 mercury, 13 cup | 0 |
-| 216 | Normal | 8 × 7 | 36 | 3 lead, 3 sword, 3 mirror, 3 salt, 49 gilding | 0 |
+| 216 | Normal | 8 × 7 | 36 | 3 lead, 3 sword, 5 mirror, 3 salt, 49 gilding | 0 |
 | 217 | Normal | 8 × 8 | 36 | 3 lead, 3 sulfur, 3 flower, 3 scroll | 0 |
 | 218 | Normal | 8 × 8 | 36 | moth, 6 cup, 7 sword, 3 scroll | 0 |
 | 219 | Normal | 8 × 8 | 25 | 3 sword, 3 iron, 4 wand, 10 canal, 3 ink | 0 |
-| 220 | Normal | 8 × 8 | 32 | 3 salt, 3 phosphorus, 3 bell, 11 coin, 3 vine | 0 |
+| 220 | Normal | 8 × 8 | 34 | 3 salt, 3 phosphorus, 3 bell, 11 coin, 3 vine | 0 |
 
 On 205, check that the hat stays free during Vine growth. The revised clear opens with B8–B7–C7 and the recovery opens with E5–D5–D6.
 

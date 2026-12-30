@@ -295,6 +295,7 @@ extension ElementCascade on ElementDeal {
     board: List.of(board),
     falls: Map.of(falls),
     wallStrength: Map.of(_wallStrength),
+    bellMarks: Map.of(bellMarks),
     fences: Set.of(fences),
     vines: Set.of(vines),
     stains: Set.of(stains),
@@ -526,7 +527,7 @@ extension ElementCascade on ElementDeal {
           : 1;
       bool disappears(int cell) =>
           (active.board[cell] != ElementTile.bell ||
-              active._owed(ElementTile.bell) == 1) &&
+              active.bellMarks[cell] == 1) &&
           active.board[cell] != ElementTile.lead &&
           (active.board[cell] == ElementTile.stone
               ? active.wallStrengthAt(cell) <= damage
@@ -584,20 +585,28 @@ extension ElementCascade on ElementDeal {
         }
       }
       pending.removeWhere(clear.contains);
-      final rings = active.hasBell && clear.contains(active.level.bellCell);
-      final pulse = rings
-          ? active._echoSelection(clear, pending, {
-              if (!legacyOpeningRules)
-                for (final cell in active.vines)
-                  if (!vineHits.contains(cell) &&
-                      !(legacyAdjacency &&
-                          active.size
-                              .neighbours(cell)
-                              .any((i) => clear.contains(i) && disappears(i))))
-                    cell,
-              if (!legacyAdjacency) ...active.stains.difference(inkHits),
-            })
-          : const <int>{};
+      final echoes = <int, Set<int>>{};
+      final pulse = <int>{};
+      for (final cell in active.bellMarks.keys.where(clear.contains)) {
+        final chosen = active._echoSelection(
+          {...clear, ...pulse},
+          pending,
+          {
+            if (!legacyOpeningRules)
+              for (final cell in active.vines)
+                if (!vineHits.contains(cell) &&
+                    !(legacyAdjacency &&
+                        active.size
+                            .neighbours(cell)
+                            .any((i) => clear.contains(i) && disappears(i))))
+                  cell,
+            if (!legacyAdjacency) ...active.stains.difference(inkHits),
+          },
+          legacyBell ? 3 : active.bellMarks[cell]!,
+        );
+        echoes[cell] = chosen;
+        pulse.addAll(chosen);
+      }
       for (final cell in pulse) {
         if (active.board[cell].pip) {
           clear.add(cell);
@@ -630,6 +639,7 @@ extension ElementCascade on ElementDeal {
         echoOrigin: repeat?.origin,
         zincArcs: arcs,
         pulse: pulse,
+        echoes: echoes,
         reflections: reflections ?? const {},
         reflectedPaths: paths?.reflections ?? const [],
         blocked: paths?.blocked ?? false,
@@ -796,6 +806,9 @@ extension ElementCascade on ElementDeal {
     presses
       ..clear()
       ..addAll(other.presses);
+    bellMarks
+      ..clear()
+      ..addAll(other.bellMarks);
     _wallStrength
       ..clear()
       ..addAll(other._wallStrength);

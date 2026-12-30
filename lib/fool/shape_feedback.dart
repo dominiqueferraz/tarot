@@ -36,6 +36,8 @@ BoardImpact _impact(BoardSound? sound) => switch (sound) {
   BoardSound.spark ||
   BoardSound.ingot ||
   BoardSound.bell ||
+  BoardSound.crackedBell ||
+  BoardSound.brokenBell ||
   BoardSound.rite ||
   BoardSound.grow ||
   BoardSound.equalize ||

@@ -64,6 +64,36 @@ class _BellMarks extends CustomPainter {
     canvas.scale(side / 100);
     final fill = Paint();
     final remaining = marks - (t > .35 ? 1 : 0);
+    if (marks > 0 && remaining < 3) {
+      final crack = Path()
+        ..moveTo(-26, 25)
+        ..lineTo(-16, 13)
+        ..lineTo(-20, 7)
+        ..lineTo(-13, -4)
+        ..lineTo(-15, -13);
+      if (remaining < 2) {
+        crack
+          ..moveTo(25, 25)
+          ..lineTo(15, 12)
+          ..lineTo(20, 3)
+          ..lineTo(12, -9)
+          ..lineTo(15, -22)
+          ..moveTo(12, -9)
+          ..lineTo(4, -16);
+      }
+      final stroke = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = 4
+        ..color = const Color(0xfff5ce83);
+      canvas.drawPath(crack, stroke);
+      canvas.drawPath(
+        crack,
+        stroke
+          ..strokeWidth = 2.6
+          ..color = const Color(0xff39212a),
+      );
+    }
     for (var i = 0; i < remaining; i++) {
       final x = (i - (remaining - 1) / 2) * 14;
       final diamond = Path()

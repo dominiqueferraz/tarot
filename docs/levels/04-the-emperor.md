@@ -1,6 +1,6 @@
 # IV · The Emperor · 101–120
 
-## Playable deals · version 107
+## Playable deals · version 110
 
 On 102, the two compulsory hits remove D4 and open the B4–F4–F6–B6 rectangle. D3 and D5 still hold Iron. On 115 the Emperor can fire on the first move. On 116 make a numbered card first. The [winning routes](../../test/bridge_deals_test.dart) use Order on move two, defer it or finish without it.
 
@@ -12,22 +12,22 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 |---|---|---|---:|---|---:|
 | 101 | Normal | 8 × 8 | 26 | ram, 3 mercury, 20 cup, 3 stone | 0 |
 | 102 | Normal | 6 × 6 | 26 | 7 salt, 10 sulfur, 3 iron, 11 wand | 2 |
-| 103 | Hard | 8 × 8 | 18 | 3 iron, 13 copper ore | 0 |
+| 103 | Hard | 8 × 8 | 20 | 4 iron, 13 copper ore | 0 |
 | 104 | Normal | 8 × 8 | 33 | 9 canal, 6 salt | 0 |
-| 105 | Normal | 8 × 8 | 29 | 5 copper ore, 34 coin, 14 wand, 3 vine | 0 |
+| 105 | Normal | 8 × 8 | 33 | 5 copper ore, 34 coin, 14 wand, 4 vine | 0 |
 | 106 | Normal | 7 × 7 | 36 | 3 iron, 3 salt | 0 |
 | 107 | Normal | 8 × 8 | 36 | 12 cup, 9 sword, 3 iron, 4 sulfur | 0 |
 | 108 | Hard | 8 × 8 | 21 | ram, 3 sulfur, 9 wand, 3 mercury, 3 shutter | 0 |
 | 109 | Normal | 8 × 8 | 36 | 6 salt, 26 wand, 3 stone | 0 |
 | 110 | Normal | 8 × 8 | 34 | 36 cup, 30 wand, 3 mercury, 8 canal | 0 |
-| 111 | Normal | 8 × 8 | 36 | 4 salt, 3 sulfur, 3 shutter, 12 coin | 0 |
+| 111 | Normal | 8 × 8 | 35 | 4 salt, 3 sulfur, 4 shutter, 12 coin | 0 |
 | 112 | Normal | 8 × 8 | 36 | 9 cup, 3 stone, 3 vine, 7 sword, 3 scroll | 0 |
 | 113 | Hard | 7 × 7 | 24 | ram, 3 salt, 3 sulfur, 3 iron, 5 cup | 0 |
-| 114 | Normal | 8 × 8 | 29 | 28 coin, 3 vine | 0 |
+| 114 | Normal | 8 × 8 | 33 | 28 coin, 5 vine | 0 |
 | 115 | Normal | 7 × 6 | 36 | 3 salt, 3 sulfur, 3 iron, 38 gilding, 5 wand | 0 |
-| 116 | Normal | 8 × 8 | 30 | 6 sulfur, 22 coin, 18 wand, 3 stone | 0 |
+| 116 | Normal | 8 × 8 | 30 | 6 sulfur, 22 coin, 18 wand, 4 stone | 0 |
 | 117 | Normal | 7 × 7 | 34 | 7 salt, 3 iron, 12 wand, 13 cup | 0 |
-| 118 | Normal | 8 × 8 | 28 | ram, 4 copper ore, 8 coin, 3 shutter, 18 sword | 0 |
+| 118 | Normal | 8 × 8 | 28 | ram, 4 copper ore, 8 coin, 4 shutter, 18 sword | 0 |
 | 119 | Normal | 8 × 8 | 36 | 51 gilding, 3 mercury | 0 |
 | 120 | Normal | 8 × 8 | 36 | 3 salt, 9 sword, 3 stone, 3 vine, 7 canal, 7 coin | 0 |
 

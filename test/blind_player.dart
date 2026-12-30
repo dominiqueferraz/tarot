@@ -413,6 +413,13 @@ final class BlindPlayer {
           if (to == start) continue;
           if (tile == Tile.water ||
               tile == Tile.elastic ||
+              tile.isIron ||
+              tile == Tile.stone ||
+              tile == Tile.shield ||
+              tile == Tile.mirror ||
+              tile == Tile.cogwheel ||
+              tile == Tile.bell ||
+              grid.shutters.contains(to) ||
               grid.stains.contains(to) ||
               grid.vines.contains(to) ||
               grid.flowers.contains(to) ||
@@ -591,6 +598,7 @@ final class BlindPlayer {
 
   List<int>? choose(
     View view, {
+    bool allowOptionalPowers = false,
     bool magpie = false,
     bool moth = false,
     bool squirrel = false,
@@ -601,11 +609,21 @@ final class BlindPlayer {
   }) {
     final p = _skill, board = view.board, size = view.size;
     _before = view.goals;
-    if (view.hint case final hint? when rejected.isEmpty && !delayedLearning) {
-      _learn(view, hint);
-    }
-    if (view.hint != null &&
+    bool usesPower(List<int> path) =>
+        !allowOptionalPowers &&
+        (board[path.first].trump ||
+            board[path.last].trump &&
+                (lion && path.first == escort?.start ||
+                    board[path.last] == Tile.lovers));
+    final suggested = view.hint;
+    final eligible =
+        suggested != null &&
         rejected.isEmpty &&
+        (!view.optional || !usesPower(suggested));
+    if (eligible && !delayedLearning) {
+      _learn(view, suggested);
+    }
+    if (eligible &&
         (!view.optional || _random.nextDouble() < .85 - .4 * p.planning)) {
       return view.hint;
     }
@@ -626,7 +644,7 @@ final class BlindPlayer {
         squirrel: squirrel,
         lion: lion,
       );
-      if (route != null) {
+      if (route != null && !usesPower(route)) {
         considered?.add(route);
         return route;
       }
@@ -704,6 +722,7 @@ final class BlindPlayer {
       bool demonstrated = false,
       int challenge = 0,
     }) {
+      if (usesPower(path)) return;
       if (rejected.any(
         (r) =>
             r.length == path.length &&
@@ -827,6 +846,7 @@ final class BlindPlayer {
         value += fresh * (focus.contains(Tile.gilding) ? 1.7 : .8);
       }
       for (final i in affected) {
+        if (size.bellMarks[i] case final marks?) value += marks;
         if (size.facing.containsKey(i) ||
             board[i] == Tile.stone ||
             board[i].isIron) {
@@ -1137,6 +1157,7 @@ final class BlindPlayer {
         lion: lion,
         onlyMove: true,
       );
+      if (fallback != null && usesPower(fallback)) return null;
       if (fallback != null) considered?.add(fallback);
       return fallback;
     }

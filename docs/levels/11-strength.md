@@ -1,6 +1,6 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 107
+## Playable deals · version 110
 
 On 252, the Bell at E4 takes three hits. Zinc starts at B6 and E5 in separate rows and columns, leaving the first discharge for play.
 
@@ -9,25 +9,29 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 241 | Normal | 8 × 8 | 36 | lion, 26 wand, 3 shield, 3 mercury, 4 sulfur, 11 sword | 0 |
-| 242 | Normal | 8 × 8 | 36 | 3 zinc, 9 coin, 3 shutter, 3 nugget, 3 mercury, 8 sword | 0 |
-| 243 | Hard | 8 × 8 | 17 | 3 copper ore, 9 zinc, 3 salt, 3 stone, 3 ink, 5 sword | 0 |
-| 244 | Normal | 8 × 8 | 36 | 3 sulfur, 8 canal, 3 scroll, 3 salt, 3 vine | 0 |
-| 245 | Normal | 8 × 8 | 35 | 3 phosphorus, 23 cup, 3 mirror, 3 cogwheel, 3 shield, 17 wand | 0 |
+| 242 | Normal | 8 × 8 | 35 | 3 zinc, 9 coin, 4 shutter, 3 nugget, 3 mercury, 8 sword | 0 |
+| 243 | Hard | 8 × 8 | 20 | 3 copper ore, 9 zinc, 3 salt, 4 stone, 3 ink, 5 sword | 0 |
+| 244 | Normal | 8 × 8 | 36 | 3 sulfur, 8 canal, 4 scroll, 3 salt, 3 vine | 0 |
+| 245 | Normal | 8 × 8 | 36 | 3 phosphorus, 23 cup, 3 mirror, 3 cogwheel, 3 shield, 17 wand | 0 |
 | 246 | Normal | 8 × 7 | 36 | 3 tin, 3 silver, 10 coin, 3 iron, 44 gilding, 3 stone | 0 |
-| 247 | Normal | 8 × 8 | 36 | 3 bell, 23 cup, 3 ink, 3 silver | 0 |
+| 247 | Normal | 8 × 8 | 36 | 6 bell, 23 cup, 3 ink, 3 silver | 0 |
 | 248 | Normal | 8 × 8 | 35 | lion, 3 zinc, 3 shutter, 3 nugget, 14 wand, 3 mercury | 0 |
 | 249 | Normal | 8 × 7 | 32 | 8 salt, 8 sulfur, 8 antimony, 3 elastic, 10 coin | 0 |
-| 250 | Normal | 8 × 8 | 36 | 3 lead, 3 flower, 3 cup, 3 elastic, 3 salt, 3 copper ore | 0 |
+| 250 | Normal | 8 × 8 | 36 | 3 lead, 3 flower, 3 cup, 5 elastic, 3 salt, 3 copper ore | 0 |
 | 251 | Hard | 8 × 8 | 24 | 3 salt, 3 sulfur, 8 canal, 3 shield, 3 coin, 3 cup | 0 |
 | 252 | Normal | 8 × 8 | 36 | 3 zinc, 14 coin, 3 cogwheel, 3 bell, 3 shield, 3 stone | 0 |
 | 253 | Normal | 8 × 8 | 36 | 9 wand, 9 coin, 3 iron, 3 mirror, 3 vine, 11 canal | 0 |
 | 254 | Normal | 8 × 7 | 36 | lion, 3 phosphorus, 3 shutter, 9 sword | 0 |
 | 255 | Normal | 7 × 7 | 27 | 9 salt, 11 sulfur, 3 iron, 12 cup | 0 |
-| 256 | Normal | 8 × 8 | 27 | 7 zinc, 11 antimony, 32 cup, 3 stone, 3 iron, 3 mercury | 0 |
-| 257 | Normal | 8 × 8 | 32 | 8 sulfur, 3 elastic, 32 coin, 3 vine, 14 wand | 0 |
+| 256 | Normal | 8 × 8 | 31 | 7 zinc, 11 antimony, 32 cup, 5 stone, 3 iron, 3 mercury | 0 |
+| 257 | Normal | 8 × 8 | 32 | 8 sulfur, 4 elastic, 32 coin, 3 vine, 14 wand | 0 |
 | 258 | Normal | 8 × 7 | 35 | lion, 4 antimony, 3 phosphorus, 3 cogwheel, 9 cup, 8 wand | 0 |
 | 259 | Normal | 8 × 8 | 36 | 3 lead, 19 wand, 3 stone, 3 ink, 12 cup | 0 |
-| 260 | Normal | 8 × 8 | 34 | 7 sulfur, 7 salt, 8 zinc, 3 elastic, 3 scroll, 10 wand | 0 |
+| 260 | Normal | 8 × 8 | 36 | 7 sulfur, 5 salt, 8 zinc, 3 elastic, 4 scroll, 10 wand | 0 |
+
+## Lion routes
+
+On 241, B4–F4 reaches the den directly. B4–E4 lands short. The Shield at B6 blocks B7 and B8. On 248 and 254, check the landing options on both sides of each Shutter before and after it opens. On 258, rotation changes which side can break a Cogwheel. Check the [Lion’s landing options](../mechanics.md#strength-design) again after it breaks.
 
 ## Elastic practice
 

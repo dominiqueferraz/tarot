@@ -268,12 +268,27 @@ void main() {
     expect(deal.moves, 1);
   });
 
+  test('obstacles block both lion landings and longer jumps', () {
+    for (final tile in ['I', 'J', '#4', '[', ']', '?', '|', ':']) {
+      final d = _deal(
+        {'D4': tile, if (tile == ':') 'G1': ':'},
+        facing: {if ('[]?'.contains(tile)) 'D4': 0},
+        goals: {if (tile == '|') '|': 3},
+        den: 'E4',
+      );
+      final start = _path('A4 B4 C4 D4');
+      expect(d.lionLandings, isNot(contains(_i('D4'))), reason: tile);
+      expect(d.canExtendLion(start), isFalse, reason: tile);
+      expect(d.play(start), isFalse, reason: tile);
+      expect(d.play([...start, _i('E4')]), isFalse, reason: tile);
+      expect(d.moves, 0);
+    }
+  });
+
   test(
-    'a lion breaks its entire landing target without hitting intervening cards',
+    'a lion clears its non-obstacle landing without hitting intervening cards',
     () {
       for (final entry in {
-        'I': ElementTile.iron,
-        '#4': ElementTile.stone,
         'W': ElementTile.wand,
         '~': ElementTile.phosphorus,
       }.entries) {
