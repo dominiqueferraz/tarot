@@ -113,7 +113,7 @@ Rect _goalBounds(Enum piece) => switch (piece) {
   ElementTile.phosphorus ||
   ElementTile.phosphorusBlack => const Rect.fromLTWH(.25, .05, .52, .86),
   ElementTile.salt => const Rect.fromLTWH(.10, .33, .80, .53),
-  ElementTile.scroll => const Rect.fromLTWH(.07, .06, .87, .88),
+  ElementTile.scroll => const Rect.fromLTWH(.072, .332, .84, .336),
   ElementTile.gilding => const Rect.fromLTWH(.12, .10, .75, .79),
   Companion.kitten => const Rect.fromLTWH(.06, .00, .88, 1.00),
   ElementTile.sulfur => const Rect.fromLTWH(.07, .37, .87, .41),

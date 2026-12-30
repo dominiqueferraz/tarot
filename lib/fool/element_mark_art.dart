@@ -219,7 +219,7 @@ class _Parchment extends CustomPainter {
   @override
   void paint(Canvas c, Size size) {
     const ink = Color(0xff85402b);
-    final width = math.max(1.55, 55 / size.shortestSide);
+    const width = 1.55;
     final pen = Paint()..strokeJoin = StrokeJoin.round;
     final line = Paint()
       ..style = PaintingStyle.stroke
