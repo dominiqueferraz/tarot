@@ -5,12 +5,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/artwork.dart';
+import 'package:tarot_squared/campaign/cascade_audio.dart';
 import 'package:tarot_squared/campaign/phase_preview.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
 import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/campaign_progress.dart';
 import 'package:tarot_squared/fool/arcana_reserve.dart';
+import 'package:tarot_squared/fool/element_audio.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/element_page.dart';
@@ -76,6 +78,68 @@ void main() {
       }
     },
   );
+  test(
+    'flowers survive a miss and replay the same hits and falls after saving',
+    () async {
+      for (final (index, p) in catalog.puzzles.indexed) {
+        if (p.elements.flowers.isEmpty) continue;
+        String? saved;
+        Future<void> write(String? value) async {
+          saved = value;
+        }
+
+        final active = ActiveDeal(p, write, refillRandom: Random(index));
+        final deal = active.elements;
+        for (final cell in p.elements.flowers) {
+          expect(deal.board[cell], ElementTile.flower, reason: p.id);
+        }
+        final miss = deal
+            .options(includeShapes: false, followOptionalGuide: false)
+            .firstWhere(
+              (m) =>
+                  m.path.length == 2 &&
+                  m.resolutions.every((wave) => wave.seedFlights.isEmpty),
+            );
+        expect(deal.play(miss.path), isTrue);
+        expect(deal.flowers, p.elements.flowers, reason: p.id);
+        active.move(miss.path);
+        final hit = deal
+            .options(followOptionalGuide: false)
+            .firstWhere((m) => deal.flowers.contains(m.path.last));
+        expect(
+          hit.resolutions.first.seedFlights[hit.path.last],
+          hasLength(3),
+          reason: p.id,
+        );
+        await active.pending;
+        final restored = ActiveDeal.restore(saved!, catalog, index, write)!;
+        expect(
+          restored.elements.inspect(hit.path)!.resolutions.first.seedFlights,
+          hit.resolutions.first.seedFlights,
+          reason: p.id,
+        );
+        final sounds = MarkSounds(deal);
+        expect(deal.play(hit.path), isTrue);
+        expect(sounds.changes(deal), contains(BoardSound.root));
+        expect(deal.flowers, isNot(contains(hit.path.last)));
+        expect(deal.board[hit.path.last], isNot(ElementTile.flower));
+        expect(
+          deal.progress[ElementTile.flower],
+          p.elements.flowers.length - deal.flowers.length,
+        );
+        expect(restored.elements.play(hit.path), isTrue);
+        restored.move(hit.path);
+        await restored.pending;
+        final resumed = ActiveDeal.restore(saved!, catalog, index, null)!;
+        expect(resumed.elements.board, deal.board, reason: p.id);
+        expect(resumed.elements.flowers, deal.flowers);
+        expect(resumed.elements.progress, deal.progress);
+        resumed.restart();
+        expect(resumed.elements.flowers, p.elements.flowers);
+      }
+    },
+  );
+
   test(
     '013 remembers the same first reveal across two saves and a retry',
     () async {

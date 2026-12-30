@@ -7915,7 +7915,9 @@
     },
     {
       "id": "212",
-      "tuning": {"hint": "flower"},
+      "tuning": {
+        "hint": "flower"
+      },
       "scene": "hermit212",
       "textKey": "hermit212",
       "board": [
@@ -7923,32 +7925,27 @@
         ".tOCWCCS",
         "CSzW=WS<",
         "CSSNCtWS",
-        ".OOWOrW.",
-        ".aSOWzC.",
+        ".OOWOr✿.",
+        ".a✿OWzC.",
         "..OCCWO.",
-        ".CCCaSS."
+        ".CC✿aSS."
       ],
       "openingValues": {},
       "goals": {
-        "a": 4,
+        "a": 12,
         "flower": 3,
-        "W": 10
+        "W": 25
       },
       "seed": 98116,
       "maxRank": 10,
       "lesson": [],
-      "moves": 36,
+      "moves": 27,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
       "copperEvery": 7,
-      "flowers": [
-        "B6",
-        "E8",
-        "F5"
-      ],
       "randomIntervals": {
         "salt": 3
       },
@@ -7963,21 +7960,21 @@
         "W_OCCOW.",
         "CSCSSWuW",
         "SSOSWWCO",
-        "SOOaSuOS",
-        ".OSaWWSC",
+        "SO✿a✿uOS",
+        ".OSa✿WSC",
         "..SWOW..",
         ".OCO.CS."
       ],
       "openingValues": {},
       "goals": {
-        "u": 7,
-        "a": 8,
+        "u": 13,
+        "a": 13,
         "flower": 3
       },
       "seed": 98113,
       "maxRank": 10,
       "lesson": [],
-      "moves": 18,
+      "moves": 16,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -7985,11 +7982,6 @@
       "saltStock": 4,
       "sulfurEvery": 5,
       "sulfurStock": 3,
-      "flowers": [
-        "D5",
-        "F5",
-        "D6"
-      ],
       "randomIntervals": {
         "sulfur": 7
       }
@@ -8122,8 +8114,8 @@
       "textKey": "hermit217",
       "board": [
         ".pOWppWS",
-        "VWOOOWS<",
-        "OWWCWWWW",
+        "V✿OOO✿S<",
+        "OWWC✿WWW",
         ".COOO=WO",
         ".OOWWOOO",
         "OOOCOWW.",
@@ -8133,25 +8125,20 @@
       "openingValues": {},
       "goals": {
         "p": 3,
-        "u": 3,
+        "u": 15,
         "flower": 3,
         "scroll": 3
       },
       "seed": 98117,
       "maxRank": 10,
       "lesson": [],
-      "moves": 36,
+      "moves": 27,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
       "sulfurEvery": 3,
-      "sulfurStock": 3,
-      "flowers": [
-        "B1",
-        "F1",
-        "E1"
-      ],
+      "sulfurStock": 2,
       "randomIntervals": {
         "sulfur": 4
       },
@@ -8459,17 +8446,12 @@
       "id": "225",
       "scene": "wheel225",
       "textKey": "wheel225",
-      "flowers": [
-        "E2",
-        "G4",
-        "C3"
-      ],
       "board": [
         "..CqSS..",
-        "SC[SuWO.",
-        ">WqSOO=O",
+        "SC[Su✿O.",
+        ">Wq✿OO=O",
         "[OWWCWuS",
-        "SCOttWCC",
+        "SCOttW✿C",
         ".WOO=[C.",
         "..S[!C..",
         "..WWCC.."
@@ -8486,7 +8468,7 @@
       "seed": 107925,
       "maxRank": 10,
       "lesson": [],
-      "moves": 29,
+      "moves": 30,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -8495,9 +8477,9 @@
       "sulfurStock": 3,
       "tinEvery": 24,
       "facing": {
-        "A4": 1,
+        "A4": 2,
         "D7": 0,
-        "F6": 0,
+        "F6": 2,
         "C2": 0
       }
     },
@@ -8509,24 +8491,24 @@
         "..CCO..O",
         ".CCOCWWW",
         "COOC~CW.",
-        "WzCOaC.W",
+        "Wz✿Oa✿.W",
         "OC@W=WOW",
-        "OCCCW@WW",
+        "O✿✿CW@WW",
         ".aCS@W.W",
         ".OCOCCW."
       ],
       "openingValues": {},
       "goals": {
-        "a": 4,
-        "@": 5,
+        "a": 9,
+        "@": 8,
         "S": 3,
         "flower": 4,
-        "z": 3
+        "z": 5
       },
       "seed": 107926,
       "maxRank": 10,
       "lesson": [],
-      "moves": 24,
+      "moves": 16,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -8534,12 +8516,6 @@
       "saltStock": 4,
       "antimonyEvery": 8,
       "silverEvery": 10,
-      "flowers": [
-        "C5",
-        "B4",
-        "B7",
-        "E4"
-      ],
       "phosphorusEvery": 8,
       "randomIntervals": {
         "salt": 6
@@ -8755,9 +8731,9 @@
       "board": [
         ".pppOW..",
         "OOOCIWCO",
-        "OaOOOWIO",
+        "✿a✿OOWIO",
         "uOOOO_Oa",
-        "CCOOIOOW",
+        "CCOOIOO✿",
         ".WO!O=O.",
         ".COOOW..",
         "OCOCOOO."
@@ -8774,20 +8750,18 @@
       "seed": 107930,
       "maxRank": 10,
       "lesson": [],
-      "moves": 36,
+      "moves": 28,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 3,
       "foolArrival": 0,
       "sulfurEvery": 3,
       "sulfurStock": 3,
-      "flowers": [
-        "A4",
-        "H4",
-        "B3"
-      ],
       "saltStock": 4,
-      "randomIntervals": {"salt": 6, "sulfur": 5}
+      "randomIntervals": {
+        "salt": 6,
+        "sulfur": 5
+      }
     },
     {
       "id": "233",
@@ -9114,14 +9088,9 @@
       "id": "240",
       "scene": "wheel240",
       "textKey": "wheel240",
-      "flowers": [
-        "D1",
-        "E1",
-        "C1"
-      ],
       "board": [
         "WWpppSSS",
-        "SSWSWzWS",
+        "SS✿✿✿zWS",
         ">WSSSCzW",
         "SIWSWIWW",
         "WSWS!WWW",
@@ -9132,15 +9101,15 @@
       "openingValues": {},
       "goals": {
         "p": 3,
-        "O": 3,
+        "O": 13,
         "flower": 3,
         "I": 3,
-        "z": 3
+        "z": 12
       },
       "seed": 107940,
       "maxRank": 10,
       "lesson": [],
-      "moves": 36,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -9536,21 +9505,18 @@
     },
     {
       "id": "250",
-      "tuning": {"masterFloor": 15},
+      "tuning": {
+        "masterFloor": 15
+      },
       "scene": "strength250",
       "textKey": "strength250",
-      "flowers": [
-        "F5",
-        "D5",
-        "G4"
-      ],
       "board": [
         "..pppO:.",
         ".:WW:OO.",
         "WWOW!OWO",
-        "WO::WWaO",
+        "WO::W✿aO",
         ":WWaWrW:",
-        ".:OWWWO.",
+        ".:O✿W✿O.",
         "..OOWW..",
         "..:WW:.."
       ],
@@ -9558,15 +9524,15 @@
       "goals": {
         "p": 3,
         "flower": 3,
-        "C": 3,
+        "C": 10,
         ":": 5,
-        "a": 3,
-        "r": 3
+        "a": 8,
+        "r": 10
       },
       "seed": 107952,
       "maxRank": 10,
       "lesson": [],
-      "moves": 36,
+      "moves": 29,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 3,

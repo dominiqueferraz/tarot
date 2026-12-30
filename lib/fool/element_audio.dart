@@ -386,7 +386,6 @@ class MarkSounds {
     if (halfOpen > released) {
       yield BoardSound.block;
     }
-    if (deal.flowers.length > flowers) yield BoardSound.grow;
     if (released > 0 ||
         deal.halfOpenScrolls.isNotEmpty ||
         deal.flowers.length < flowers) {

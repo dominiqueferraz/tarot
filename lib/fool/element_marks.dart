@@ -221,7 +221,6 @@ extension BoardMarks on ElementDeal {
   void _applyMarks(
     ElementStroke action,
     ({Set<int> hits, Set<int> gold}) marks,
-    int initialFlowers,
   ) {
     final hits = marks.hits;
 
@@ -255,21 +254,6 @@ extension BoardMarks on ElementDeal {
       openShutters
         ..retainAll(shutters)
         ..addAll(shutters.where(touched.contains));
-    }
-    if (flowers.isNotEmpty && initialFlowers == flowers.length) {
-      final eligible = [
-        for (final (i, tile) in board.indexed)
-          if (tile.canBloom &&
-              !occupied(i) &&
-              !covered(i) &&
-              flowers.every(
-                (j) =>
-                    (size.rowOf(i) - size.rowOf(j)).abs() > 1 ||
-                    (size.columnOf(i) - size.columnOf(j)).abs() > 1,
-              ))
-            i,
-      ]..shuffle(math.Random((refillSeed ?? level.seed) + 31 * moves));
-      flowers.addAll(_coverOrder(eligible).take(2));
     }
     for (final goal in level.goals.keys) {
       if (!goal.boardMark) continue;

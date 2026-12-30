@@ -274,7 +274,7 @@ extension _BoardPlayback on _ElementPageState {
           if (facing[entry.key] != entry.value) entry.key,
       };
       _changedCells = {
-        ...deal.flowers.difference(blooms),
+        ...blooms.difference(deal.flowers),
         ...deal.vines.difference(branches),
         ...branches.difference(deal.vines),
         ...deal.filledCanalCells.difference(canals),
@@ -294,9 +294,6 @@ extension _BoardPlayback on _ElementPageState {
             ...spread.ironHits,
           },
       };
-      _pollinators = animate && deal.flowers.length > blooms.length
-          ? blooms
-          : const {};
       _newVines = animate ? deal.vines.difference(branches) : const {};
       _newWater = animate ? deal.filledCanalCells.difference(canals) : const {};
       _newGold = animate && (action!.resolutions.isEmpty || deal.legacyGilding)
@@ -450,7 +447,7 @@ extension _BoardPlayback on _ElementPageState {
       if (!await coverCue || !mounted) return;
       _updateBoard(() {
         _changedCells = _opened = _turned = const {};
-        _pollinators = _newVines = _newWater = const {};
+        _newVines = _newWater = const {};
         _newGold = const [];
       });
     }
@@ -614,6 +611,7 @@ extension _BoardPlayback on _ElementPageState {
         final casting = resolution.spellPaths.isNotEmpty;
         evaporation.duration =
             casting ||
+                resolution.seedFlights.isNotEmpty ||
                 resolution.targets.any(
                   (cell) => tiles[cell] == ElementTile.bell,
                 )

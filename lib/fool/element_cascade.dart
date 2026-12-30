@@ -368,6 +368,52 @@ extension ElementCascade on ElementDeal {
     }
   }
 
+  List<int> _seedTargets(int source, int wave, Set<int> used) {
+    final obstacles = <int>[], elements = <int>[], cards = <int>[];
+    for (final (i, tile) in board.indexed) {
+      if (used.contains(i) || occupied(i) || flowers.contains(i)) continue;
+      if (covered(i)) {
+        if (!_struckScrolls.contains(i)) obstacles.add(i);
+      } else if (tile.fixedObstacle) {
+        if (tile != ElementTile.elastic &&
+            tile != ElementTile.mirror &&
+            _exposed(i, source, null)) {
+          obstacles.add(i);
+        }
+      } else if (tile.coverElement) {
+        final key = tile == ElementTile.gold
+            ? ElementTile.nugget
+            : tile.goalKey;
+        if ((progress[key] ?? 0) < (level.goals[key] ?? 0)) elements.add(i);
+      } else if (tile.card && _canHit(tile)) {
+        cards.add(i);
+      }
+    }
+    final random = math.Random(
+      (refillSeed ?? level.seed) + 31 * moves + 137 * wave + 997 * source,
+    );
+    final selected = <int>[];
+    bool multiple(int i) =>
+        !covered(i) &&
+        (board[i].hits > 1 ||
+            (bellMarks[i] ?? 0) > 1 ||
+            board[i] == ElementTile.stone && wallStrengthAt(i) > 1);
+    for (final group in [obstacles, elements, cards]) {
+      while (group.isNotEmpty && selected.length < 3) {
+        final weight = group.fold<int>(0, (n, i) => n + (multiple(i) ? 5 : 4));
+        var roll = random.nextInt(weight);
+        final target = group.firstWhere(
+          (i) => (roll -= multiple(i) ? 5 : 4) < 0,
+        );
+        if (!multiple(target) || selected.contains(target)) {
+          group.remove(target);
+        }
+        selected.add(target);
+      }
+    }
+    return selected;
+  }
+
   ElementStroke _resolve(
     ElementMove kind,
     List<int> path,
@@ -525,7 +571,7 @@ extension ElementCascade on ElementDeal {
                   active.shutters.isNotEmpty)
           ? <Set<int>>[]
           : null;
-      final resonant = legacyInteractions
+      var resonant = legacyInteractions
           ? active._legacyResonance(direct)
           : active._react(
               direct,
@@ -537,6 +583,33 @@ extension ElementCascade on ElementDeal {
               footprint: blast,
               reactions: reactions,
             );
+      Map<int, List<int>>? flights;
+      if (active.flowers.isNotEmpty) {
+        final used = {
+          ...blast,
+          ...resonant,
+          ...pending,
+          ?origin,
+          ...?reactions?.expand((r) => r),
+        };
+        while (true) {
+          final source = active.flowers
+              .where((i) => used.contains(i) && flights?.containsKey(i) != true)
+              .firstOrNull;
+          if (source == null) break;
+          final seeds = active._seedTargets(source, stages.length, used);
+          (flights ??= {})[source] = seeds;
+          final impacts = active._react(seeds.toSet(), null, paths, (
+            source,
+            target,
+          ) {
+            (reflections ??= {})[source] = target;
+          }, reactions: reactions);
+          resonant = {...resonant, ...impacts};
+          used.addAll(impacts);
+          if (reactions != null) used.addAll(reactions.expand((r) => r));
+        }
+      }
       final targets = legacyConnectedSalt
           ? active._connectedSalt(resonant)
           : resonant;
@@ -560,15 +633,21 @@ extension ElementCascade on ElementDeal {
       final damage = moves < legacyStoneMoves
           ? firingCard?.rank ?? math.max(1, rays.length)
           : 1;
+      final doubles = _doubleSeeds(flights);
       bool disappears(int cell) =>
           (active.board[cell] != ElementTile.bell ||
-              active.bellMarks[cell] == 1) &&
+              active.bellMarks[cell]! <= (doubles.contains(cell) ? 2 : 1)) &&
           active.board[cell] != ElementTile.lead &&
           (active.board[cell] == ElementTile.stone
-              ? active.wallStrengthAt(cell) <= damage
+              ? active.wallStrengthAt(cell) <=
+                    damage + (doubles.contains(cell) ? 1 : 0)
               : active.board[cell].grain && _burnsThroughSalt(kind) ||
                     active.board[cell].hits <=
-                        (isShape ? ironSparks[cell] ?? 1 : 1));
+                        (doubles.contains(cell)
+                            ? 2
+                            : isShape
+                            ? ironSparks[cell] ?? 1
+                            : 1));
       bool hit(int i) =>
           targets.contains(i) ||
           absorbed.containsKey(i) ||
@@ -679,6 +758,7 @@ extension ElementCascade on ElementDeal {
         echoes: echoes,
         reflections: reflections ?? const {},
         reflectedPaths: paths?.reflections ?? const [],
+        seedFlights: flights ?? const {},
         spellPaths: paths?.spells ?? const [],
         blocked: paths?.blocked ?? false,
         origin:
@@ -732,6 +812,7 @@ extension ElementCascade on ElementDeal {
         absorbed: absorbed,
         vineHits: vineHits,
         inkHits: inkHits,
+        doubleSeeds: doubles,
         ironHits: isShape ? ironSparks : const {},
         stoneDamage: damage,
         refill: !finishing || stages.length <= 3,

@@ -161,7 +161,6 @@ enum ElementTile {
       this == lovers ||
       this == wheel;
   bool get traceable => pip || traceableElement;
-  bool get canBloom => pip || coverElement;
   bool get material => coverElement || isIron;
   bool get stopsAntimony => fixedObstacle && this != elastic;
   bool get boardMark =>
@@ -439,9 +438,12 @@ class ElementLevel {
          ),
        ),
        flowers = Set.unmodifiable(
-         ((data['flowers'] as List?) ?? const []).cast<String>().map(
-           size.parseCell,
-         ),
+         data['flowers'] == null
+             ? {
+                 for (final (i, tile) in tiles.indexed)
+                   if (tile == ElementTile.flower) i,
+               }
+             : (data['flowers'] as List).cast<String>().map(size.parseCell),
        ),
        canals = _canals(data['canals'] as List?, size, tiles, triangles),
        gilding = data['gilding'] == true,
@@ -549,7 +551,8 @@ class ElementLevel {
       }
     }
     if (shutters.length != ((data['shutters'] as List?)?.length ?? 0) ||
-        flowers.length != ((data['flowers'] as List?)?.length ?? 0) ||
+        data['flowers'] != null &&
+            flowers.length != (data['flowers'] as List).length ||
         flowers.intersection(shutters).isNotEmpty ||
         scrolls.length != ((data['scrolls'] as List?)?.length ?? 0) ||
         scrolls.any(
@@ -578,7 +581,9 @@ class ElementLevel {
                     tiles.where((t) => t != ElementTile.water).length)) {
       throw const FormatException('Invalid board mark supply');
     }
-    if (tiles.any((t) => t.boardMark || t.growingObstacle) ||
+    if (tiles.any(
+          (t) => t.boardMark && t != ElementTile.flower || t.growingObstacle,
+        ) ||
         (goals[ElementTile.vine] ?? vines.length) != vines.length ||
         (goals[ElementTile.fence] ?? fences.length) != fences.length ||
         (goals[ElementTile.ink] ?? stains.length) != stains.length) {

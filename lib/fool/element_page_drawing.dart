@@ -85,10 +85,15 @@ extension _BoardDrawing on _ElementPageState {
     if (action.kind == ElementMove.make && _wave == 0 && !tile.isPhosphorus) {
       return glyph;
     }
+    final doubleHit = resolution.seedFlights.values.any(
+      (v) => v.where((i) => i == cell).length == 2,
+    );
     final transformed =
         resolution.absorbed[cell] ??
         (action.kind != ElementMove.renew && resolution.targets.contains(cell)
-            ? tile.nextPhosphorus
+            ? doubleHit
+                  ? tile.nextPhosphorus?.nextPhosphorus
+                  : tile.nextPhosphorus
             : null) ??
         (action.kind == ElementMove.grow && action.cells.contains(cell)
             ? tile.grown
@@ -137,6 +142,7 @@ extension _BoardDrawing on _ElementPageState {
         cell,
         tile,
         phase,
+        hits: doubleHit ? 2 : 1,
         removed: resolution.disappearing.contains(cell),
       );
     }
@@ -171,6 +177,7 @@ extension _BoardDrawing on _ElementPageState {
     int cell,
     ElementTile tile,
     Animation<double> phase, {
+    required int hits,
     required bool removed,
   }) {
     final dissolve = phase.drive(CurveTween(curve: const Interval(.18, .92)));
@@ -181,7 +188,10 @@ extension _BoardDrawing on _ElementPageState {
         fit: StackFit.expand,
         children: [
           if (!removed)
-            FadeTransition(opacity: dissolve, child: _SaltGlyph(tile.hits - 1)),
+            FadeTransition(
+              opacity: dissolve,
+              child: _SaltGlyph(tile.hits - hits),
+            ),
           FadeTransition(
             key: ValueKey('evaporate-${deal.size.cellLabel(cell)}'),
             opacity: ReverseAnimation(dissolve),
@@ -518,6 +528,7 @@ extension _BoardDrawing on _ElementPageState {
     final sources = <int>{
       ?wave?.origin,
       ?wave?.echoOrigin,
+      ...?wave?.seedFlights.keys,
       if (wave != null)
         for (final arc in wave.zincArcs) arc.first,
       if (still != null && _wave == 0 && wave?.origin == null) still.path.first,
@@ -1290,7 +1301,7 @@ extension _BoardDrawing on _ElementPageState {
                     child: _BoardMarks(
                       deal,
                       pitch,
-                      _pollinators,
+                      _falling ? const {} : shot?.seedFlights ?? const {},
                       flowers,
                       opened: _opened,
                       scrolls: scrolls,

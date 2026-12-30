@@ -60,13 +60,8 @@ void main() {
         expect(t.coverElement, elements.contains(family(t)), reason: t.name);
         expect(t.visibleTile.purifiable, t.coverElement, reason: t.name);
         expect(
-          t.canBloom,
-          t.pip || elements.contains(family(t)),
-          reason: t.name,
-        );
-        expect(
           t.canHoldScroll,
-          t.canBloom || t.numbered || t.blankCard,
+          t.pip || elements.contains(family(t)) || t.numbered || t.blankCard,
           reason: t.name,
         );
         expect(
@@ -89,11 +84,7 @@ void main() {
         }
         if (t.trump) {
           expect(t.pulseOnTouch, t != ElementTile.pope, reason: t.name);
-          expect(
-            t.canHoldSpread || t.canHoldScroll || t.canBloom,
-            isFalse,
-            reason: t.name,
-          );
+          expect(t.canHoldSpread || t.canHoldScroll, isFalse, reason: t.name);
         }
       }
     },

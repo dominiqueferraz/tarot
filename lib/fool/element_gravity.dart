@@ -1,5 +1,14 @@
 part of 'element_deal.dart';
 
+Set<int> _doubleSeeds(Map<int, List<int>>? flights) {
+  if (flights == null || flights.isEmpty) return const {};
+  final seen = <int>{};
+  return {
+    for (final target in flights.values.expand((v) => v))
+      if (!seen.add(target)) target,
+  };
+}
+
 extension _ElementGravity on ElementDeal {
   void _moveInscriptions(int Function(int) destination) {
     if (inscriptions.isEmpty) return;
@@ -119,6 +128,7 @@ extension _ElementGravity on ElementDeal {
       expired: level.archive ? const {} : _ageBeforeFall(survivors),
       destinations: destinations,
       stoneDamage: stroke.stoneDamage,
+      doubleSeeds: _doubleSeeds(stroke.resolutions.lastOrNull?.seedFlights),
       ironHits: stroke.charge != null
           ? {stroke.charge!: 2}
           : tail == null
@@ -285,6 +295,7 @@ extension _ElementGravity on ElementDeal {
     bool refill = true,
     bool score = true,
     Map<int, ElementTile> absorbed = const {},
+    Set<int> doubleSeeds = const {},
     Map<int, int> ironHits = const {},
     Set<int> expired = const {},
     Set<int> vineHits = const {},
@@ -334,8 +345,10 @@ extension _ElementGravity on ElementDeal {
         held.add(i);
         continue;
       }
+      final extra = doubleSeeds.contains(i) ? 1 : 0;
       if (tile == ElementTile.bell) {
-        final left = bellMarks[i]! - 1;
+        final left = bellMarks[i]! - 1 - extra;
+        if (extra > 0) progress.update(tile, (n) => n + 1, ifAbsent: () => 1);
         if (left == 0) {
           bellMarks.remove(i);
         } else {
@@ -344,26 +357,29 @@ extension _ElementGravity on ElementDeal {
           continue;
         }
       }
-      if (tile.isIron && tile.hits > (ironHits[i] ?? 1)) {
+      if (tile.isIron && tile.hits > (ironHits[i] ?? 1) + extra) {
         board[i] = ElementTile.warpedIron;
         continue;
       }
       if (tile == ElementTile.stone) {
-        final remaining = _wallStrength[i]! - stoneDamage;
+        final remaining = _wallStrength[i]! - stoneDamage - extra;
         if (remaining > 0) {
           _wallStrength[i] = remaining;
           continue;
         }
         _wallStrength.remove(i);
       }
-      if (tile.nextPhosphorus case final next?) {
+      final stage = extra == 1 ? tile.nextPhosphorus ?? tile : tile;
+      if (stage.nextPhosphorus case final next?) {
         board[i] = next;
-      } else if (tile.grain && tile.hits > 1 && !_burnsThroughSalt(kind)) {
+      } else if (tile.grain &&
+          tile.hits > 1 + extra &&
+          !_burnsThroughSalt(kind)) {
         board[i] = moves < legacySaltMoves
             ? (tile.hits == 3
                   ? ElementTile.legacySemi
                   : ElementTile.legacyFresh)
-            : (tile.hits == 3 ? ElementTile.semi : ElementTile.salt);
+            : (tile.hits - extra == 3 ? ElementTile.semi : ElementTile.salt);
       } else {
         holes.add(i);
         final key = traceForms[i] ?? tile.goalKey;
@@ -460,6 +476,7 @@ extension _ElementGravity on ElementDeal {
     }
     held.addAll(shutters);
     if (level.flowers.isNotEmpty) {
+      holes.addAll(flowers.intersection(vineHits));
       flowers.removeAll(vineHits);
       held.addAll(flowers);
     }

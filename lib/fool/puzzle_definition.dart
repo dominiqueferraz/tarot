@@ -755,6 +755,8 @@ class PuzzleDefinition {
       for (final (cell, symbol) in symbols.indexed)
         triangles.containsKey(cell)
             ? ElementTile.water
+            : symbol == '✿'
+            ? ElementTile.flower
             : ElementTile.read(symbol),
     ];
     final values = _openingValues(data, size, _field<int>(data, 'maxRank'));
@@ -875,7 +877,7 @@ PuzzleDefinition readCompanionBoard(
 class PuzzleCatalog {
   PuzzleCatalog._(this.puzzles);
 
-  static const boardVersion = 111;
+  static const boardVersion = 112;
   static const assetPath = 'assets/puzzles/elements.json';
   static const _clearedPrefix = 'cleared:';
   final List<PuzzleDefinition> puzzles;
@@ -904,6 +906,11 @@ class PuzzleCatalog {
           allowsDiamonds: allowsDiamonds,
         );
         final level = base.elements;
+        if (currentBoard['flowers'] != null) {
+          throw const FormatException(
+            'Place each flower in its own board square.',
+          );
+        }
         if ([
               level.gilding,
               level.stains.isNotEmpty,

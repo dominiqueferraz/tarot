@@ -173,6 +173,12 @@ void main() {
         d.flowers.clear();
         final cells = id == 152 ? d.stains : d.flowers;
         cells.add(d.size.parseCell('D4'));
+        if (id == 212) {
+          final source = cells.single;
+          d.board[source] = ElementTile.flower;
+          final action = d.inspect([source - 2, source - 1, source])!;
+          return action.resolutions.first.seedFlights[source]!.join(',');
+        }
         final stroke = d
             .options(includeShapes: false, followOptionalGuide: false)
             .firstWhere(

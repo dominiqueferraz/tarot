@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/campaign/cascade_audio.dart';
@@ -31,7 +32,10 @@ ElementDeal board(
           'id': '240',
           'scene': 'wheel240',
           'textKey': 'wheel240',
-          'board': ['${first.symbol}CCCCCCC', ...List.filled(7, 'CCCCCCCC')],
+          'board': [
+            if (mark == 'flower') '✿CCCCCCC' else '${first.symbol}CCCCCCC',
+            ...List.filled(7, 'CCCCCCCC'),
+          ],
           ?extraCover: ['A1'],
           'maxRank': 10,
           'seed': 41,
@@ -42,7 +46,8 @@ ElementDeal board(
           'foolArrival': 0,
           'saltEvery': 0,
           'lesson': [],
-          (mark == 'gilding' || mark == 'ink') ? mark : '${mark}s': cells,
+          if (mark != 'flower')
+            (mark == 'gilding' || mark == 'ink') ? mark : '${mark}s': cells,
         },
       ],
     }),
@@ -321,9 +326,9 @@ void main() {
             !d.occupied(i) &&
             d.board[i].coverElement,
       );
-      for (final i in Iterable<int>.generate(
-        d.board.length,
-      ).where((i) => d.covered(i) && !reserved.contains(i))) {
+      for (final i in Iterable<int>.generate(d.board.length).where(
+        (i) => d.covered(i) && !d.flowers.contains(i) && !reserved.contains(i),
+      )) {
         expect(
           free.any(
             (j) =>
@@ -338,18 +343,13 @@ void main() {
   });
 
   test('spreading covers use unfinished elements ahead of pips', () {
-    for (final mark in ['vine', 'ink', 'flower']) {
+    for (final mark in ['vine', 'ink']) {
       final d = board(mark, ['E5'], 1, sulfur: true);
-      final targets = mark == 'flower' ? [49, 50] : [35, 37];
+      final targets = [35, 37];
       d.board[targets.first] = ElementTile.sulfur;
       d.board[targets.last] = ElementTile.silver;
       expect(d.play([0, 1]), isTrue);
       expect(d.covered(targets.first), isTrue, reason: mark);
-      if (mark == 'flower') {
-        final growth = d.flowers.difference({36});
-        expect(growth, hasLength(2));
-        expect(growth.every((i) => d.board[i].coverElement), isTrue);
-      }
     }
   });
 
@@ -692,7 +692,7 @@ void main() {
     }
   });
   test('covers block pips, numbered cards and elements until release', () {
-    for (final mark in ['scroll', 'shutter', 'flower', 'vine', 'ink']) {
+    for (final mark in ['scroll', 'shutter', 'vine', 'ink']) {
       for (final tile in [
         ElementTile.cup,
         ElementTile.cup2,
@@ -904,7 +904,7 @@ void main() {
     expect(d.inspect([4, 5]), isNotNull);
   });
   test('covered pieces cannot burn, age or contribute to a goal', () {
-    for (final mark in ['scroll', 'shutter', 'flower', 'vine', 'ink']) {
+    for (final mark in ['scroll', 'shutter', 'vine', 'ink']) {
       final d = board(mark, ['C1'], 1);
       d.board[2] = ElementTile.burning;
       expect(d.inspect([2]), isNull, reason: mark);
@@ -1141,24 +1141,70 @@ void main() {
     expect(d.play([0, 1]), isTrue);
     expect(d.gilded, {0, 1});
   });
-  test('two distant flowers on a miss and none on a direct hit', () {
-    ElementDeal grow() {
-      final d = board('flower', ['C1', 'F7'], 2);
-      final sound = MarkSounds(d);
-      expect(d.play([8, 9]), isTrue);
-      expect(sound.changes(d), [BoardSound.grow]);
-      expect(d.flowers, hasLength(4));
-      for (final i in [2, 53]) {
-        expect(d.size.neighbours(i).where(d.flowers.contains), isEmpty);
-      }
-      return d;
+  test('seeds hit obstacles then goals then cards and arm numbered cards', () {
+    final d = board('flower', ['A1'], 1, sulfur: true);
+    d.board[3] = ElementTile.warpedIron;
+    d.board[4] = ElementTile.sulfur;
+    d.board.fillRange(5, 64, ElementTile.cup2);
+    final action = d.inspect([2, 1, 0])!;
+    final targets = action.resolutions.first.seedFlights[0]!;
+    expect(targets.take(2), [3, 4]);
+    expect(targets.last, greaterThanOrEqualTo(5));
+    expect(action.cascades, isTrue);
+  });
+  test(
+    'a later numbered wave blossoms and seeds cannot finish a closed Scroll',
+    () {
+      final d = board('flower', ['A1'], 1);
+      d.board[8] = ElementTile.wand2;
+      d.board[9] = ElementTile.cup2;
+      d.scrolls.add(45);
+      final action = d.inspect([9])!;
+      expect(action.resolutions.first.seedFlights, isEmpty);
+      final flights = action.resolutions.last.seedFlights;
+      expect(flights[0], hasLength(3));
+      expect(flights[0]!.where((i) => i == 45), hasLength(1));
+      expect(d.play(action.path), isTrue);
+      expect(d.halfOpenScrolls, hasLength(1));
+      expect(d.flowers, isEmpty);
+    },
+  );
+  test('Iron gets five of nine draws and can take two hits', () {
+    final puzzle = board('flower', ['A1'], 1).puzzle;
+    final draws = <int>{};
+    for (var seed = 0; draws.length < 9 && seed < 100; seed++) {
+      final draw = Random(seed).nextInt(9);
+      if (!draws.add(draw)) continue;
+      final d = ElementDeal(puzzle, refillSeed: seed);
+      d.board[3] = ElementTile.iron;
+      d.board[4] = ElementTile.warpedIron;
+      final action = d.inspect([2, 1, 0])!;
+      final targets = action.resolutions.single.seedFlights[0]!;
+      expect(targets.first, draw < 5 ? 3 : 4);
+      expect(targets, unorderedEquals([3, 3, 4]));
+      expect(action.resolutions.single.disappearing, containsAll([3, 4]));
+      expect(d.play(action.path), isTrue);
+      expect(d.board.any((t) => t.isIron), isFalse);
     }
-
-    expect(grow().flowers, grow().flowers);
-    final d = board('flower', ['C1', 'F7'], 2);
-    final sound = MarkSounds(d);
-    expect(d.play([0, 1, 2]), isTrue);
-    expect(d.flowers, {53});
-    expect(sound.changes(d), [BoardSound.root]);
+    expect(draws, hasLength(9));
+  });
+  test('two seeds take a crystal through two stages without scoring it', () {
+    final p = PuzzleCatalog.parse(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    ).puzzles[211];
+    final d = ElementDeal(p);
+    for (final (i, t) in d.board.indexed) {
+      if (t.grain) d.board[i] = ElementTile.cup;
+    }
+    d.board[17] = ElementTile.crystal;
+    final hit = d
+        .options(includeShapes: false, followOptionalGuide: false)
+        .firstWhere((m) => d.flowers.contains(m.path.last));
+    final targets = hit.resolutions.first.seedFlights.values.single;
+    expect(targets.take(2), [17, 17]);
+    expect(d.board[targets.last].card, isTrue);
+    expect(d.play(hit.path), isTrue);
+    expect(d.board, contains(ElementTile.salt));
+    expect(d.progress[ElementTile.salt] ?? 0, 0);
   });
 }

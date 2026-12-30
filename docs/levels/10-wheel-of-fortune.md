@@ -1,6 +1,8 @@
 # X · Wheel of Fortune · 221–240
 
-## Playable deals · version 111
+## Playable deals · version 112
+
+Check [Flower](../mechanics.md#flowers) targets against Shield openings on 225, exposed elements on 226 and both stages of Iron on 232 and 240. On 240 trace A2–B2–C2 to blossom below the Lead.
 
 On 224, check the Ink over the three Lead entrances. The Eight at F1 can fire immediately. Keep the delivery lanes open when revising the Iron group.
 
@@ -16,14 +18,14 @@ On 234 spread the Scrolls across B2, D2 and F2 over Copper. Keep the three Mercu
 | 222 | Normal | 7 × 7 | 25 | 10 antimony, 10 cup, 3 shield, 10 silver, 10 tin | 0 |
 | 223 | Normal | 8 × 8 | 36 | 3 salt, 3 sulfur, 3 antimony, 3 stone, 3 bell, 3 vine | 0 |
 | 224 | Normal | 8 × 8 | 31 | 3 lead, 4 iron, 3 copper ore, 3 salt, 3 cup, 4 ink | 0 |
-| 225 | Normal | 8 × 8 | 29 | 10 tin, 10 sulfur, 4 shield, 3 flower, 3 nugget, 10 sword | 0 |
-| 226 | Hard | 8 × 8 | 24 | 4 salt, 5 antimony, 3 sword, 4 flower, 3 silver | 0 |
+| 225 | Normal | 8 × 8 | 30 | 10 tin, 10 sulfur, 4 shield, 3 flower, 3 nugget, 10 sword | 0 |
+| 226 | Hard | 8 × 8 | 16 | 9 salt, 8 antimony, 3 sword, 4 flower, 5 silver | 0 |
 | 227 | Normal | 8 × 8 | 29 | 3 mirror, 3 stone, 3 ink | 0 |
 | 228 | Normal | 8 × 8 | 33 | squirrel, 4 sulfur, 22 cup, 3 mercury, 3 shutter | 0 |
 | 229 | Normal | 8 × 7 | 36 | 3 lead, 14 coin, 3 stone, 3 cogwheel, 4 shutter, 7 sword | 0 |
 | 230 | Normal | 7 × 7 | 32 | 8 tin, 54 wand, 3 iron, 3 cogwheel, 4 shield | 0 |
 | 231 | Normal | 8 × 7 | 27 | 9 wand, 3 bell, 3 iron, 3 nugget, 47 gilding, 11 cup | 0 |
-| 232 | Normal | 8 × 8 | 36 | 3 lead, 3 sulfur, 3 sword, 3 flower, 3 iron, 3 salt | 0 |
+| 232 | Normal | 8 × 8 | 28 | 3 lead, 3 sulfur, 3 sword, 3 flower, 3 iron, 3 salt | 0 |
 | 233 | Normal | 8 × 8 | 36 | 3 sulfur, 3 salt, 11 coin, 3 shield, 5 canal, 3 vine | 0 |
 | 234 | Normal | 8 × 8 | 36 | squirrel, 3 lead, 4 copper ore, 8 sword, 3 scroll, 3 mercury | 0 |
 | 235 | Normal | 8 × 8 | 36 | 3 salt, 3 antimony, 3 mirror, 3 ink, 13 cup | 0 |
@@ -31,7 +33,7 @@ On 234 spread the Scrolls across B2, D2 and F2 over Copper. Keep the three Mercu
 | 237 | Extra Hard | 8 × 8 | 15 | 4 antimony, 15 coin, 3 bell, 5 cogwheel, 15 sword | 0 |
 | 238 | Normal | 8 × 8 | 36 | squirrel, 3 copper ore, 3 cup, 3 salt, 3 scroll | 0 |
 | 239 | Normal | 8 × 8 | 35 | 3 phosphorus, 4 cogwheel, 4 sulfur, 9 wand, 8 coin | 0 |
-| 240 | Normal | 8 × 8 | 36 | 3 lead, 3 coin, 3 flower, 3 iron, 3 silver | 0 |
+| 240 | Normal | 8 × 8 | 24 | 3 lead, 13 coin, 3 flower, 3 iron, 12 silver | 0 |
 
 **229 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** The optional B2–C2 trace turns all three upward gaps to the right. Tapping E4 then breaks D4 alone. The remaining two Cogwheels turn again, so the player must time the next strike.
 

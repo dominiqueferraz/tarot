@@ -1,6 +1,6 @@
 # VI · The Lovers · 141–160
 
-## Playable deals · version 111
+## Playable deals · version 112
 
 On 144, trace the exposed Mercury at C5–D5–E5. On 155, draw the Five at B2 to the heart at E4. The Silver at D3 is exposed for the reflection.
 

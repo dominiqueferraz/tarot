@@ -879,9 +879,23 @@ final class BlindPlayer {
         }
       }
       if (size.flowers.isNotEmpty) {
-        value +=
-            size.flowers.where(affected.contains).length *
-            (view.goals.containsKey(Tile.flower) ? 80 : 1);
+        final blossoms = size.flowers.where(affected.contains).length;
+        if (blossoms > 0) {
+          final useful =
+              board
+                  .where(
+                    (tile) =>
+                        tile.isIron ||
+                        tile == Tile.stone ||
+                        tile.purifiable && focus.contains(tile.goalKey),
+                  )
+                  .length +
+              size.scrolls.length +
+              size.shutters.length;
+          value +=
+              blossoms * (view.goals.containsKey(Tile.flower) ? 80 : 1) +
+              min(3 * blossoms, useful);
+        }
       }
       if (size.shutters.isNotEmpty) {
         for (final cell in size.shutters.where(affected.contains)) {

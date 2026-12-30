@@ -1,6 +1,6 @@
 # V · The Pope · 121–140
 
-## Playable deals · version 111
+## Playable deals · version 112
 
 On 124, Mercury starts at A8, C8 and D8. Two Scrolls cover Salt at B3 and D6. The other two sit at G2 and G4. Choose between opening the Scrolls and containing the spill.
 

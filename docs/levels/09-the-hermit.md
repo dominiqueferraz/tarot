@@ -1,6 +1,6 @@
 # IX · The Hermit · 201–220
 
-## Playable deals · version 111
+## Playable deals · version 112
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,7 +8,7 @@ On 219, compare the Magician at B2, the three Iron pieces and the press at D5. I
 
 On 203 Gilding returns after the Phosphorus lesson. Include the spaces under the three Shields and Iron when planning coverage.
 
-On 204 the two Salt grains and C2 Tin carry Scrolls. On 217 the three Flowers protect the Lead ingots until cleared. The three Scrolls start separately at C4, D1 and C7.
+On 204 the two Salt grains and C2 Tin carry Scrolls. On 212 and 213 check [seed hits](../mechanics.md#flowers) on the exposed goal elements. On 217 the Flowers at B2, F2 and E3 are separate from all three Lead ingots. The three Scrolls start separately at C4, D1 and C7.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -23,12 +23,12 @@ On 204 the two Salt grains and C2 Tin carry Scrolls. On 217 the three Flowers pr
 | 209 | Normal | 8 × 8 | 36 | 3 salt, 3 stone, 3 vine, 3 shutter, 12 cup | 0 |
 | 210 | Normal | 8 × 7 | 31 | 4 mirror, 3 nugget, 3 lead, 5 canal, 54 sword | 0 |
 | 211 | Normal | 8 × 7 | 32 | 3 phosphorus, 4 sulfur, 3 bell, 10 wand, 10 coin, 4 iron | 0 |
-| 212 | Normal | 8 × 8 | 36 | 4 salt, 3 flower, 10 wand | 0 |
-| 213 | Hard | 8 × 8 | 18 | 7 sulfur, 8 salt, 3 flower | 0 |
+| 212 | Normal | 8 × 8 | 27 | 12 salt, 3 flower, 25 wand | 0 |
+| 213 | Hard | 8 × 8 | 16 | 13 sulfur, 13 salt, 3 flower | 0 |
 | 214 | Normal | 8 × 8 | 32 | moth, 3 copper ore, 25 cup, 3 stone, 20 sword, 3 mercury | 0 |
 | 215 | Normal | 8 × 8 | 36 | 4 phosphorus, 4 sulfur, 3 shield, 3 mercury, 11 cup | 0 |
 | 216 | Normal | 8 × 7 | 33 | 3 lead, 3 sword, 5 mirror, 8 salt, 49 gilding | 0 |
-| 217 | Normal | 8 × 8 | 36 | 3 lead, 3 sulfur, 3 flower, 3 scroll | 0 |
+| 217 | Normal | 8 × 8 | 27 | 3 lead, 15 sulfur, 3 flower, 3 scroll | 0 |
 | 218 | Normal | 8 × 8 | 36 | moth, 6 cup, 7 sword, 3 scroll | 0 |
 | 219 | Normal | 8 × 8 | 25 | 3 sword, 3 iron, 4 wand, 10 canal, 3 ink | 0 |
 | 220 | Normal | 8 × 8 | 34 | 3 salt, 3 phosphorus, 3 bell, 11 coin, 3 vine | 0 |

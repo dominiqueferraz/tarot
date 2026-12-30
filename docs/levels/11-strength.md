@@ -1,6 +1,8 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 111
+## Playable deals · version 112
+
+On 250 check that [Flower seeds](../mechanics.md#flowers) leave the anchored bands in place.
 
 On 244 the Scroll at F3 sits on the upper Canal beside G3. On 252, the Bell at E4 takes three hits. Zinc starts at B6 and E5 in separate rows and columns, leaving the first discharge for play.
 
@@ -17,7 +19,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 247 | Normal | 8 × 8 | 36 | 6 bell, 23 cup, 3 ink, 3 silver | 0 |
 | 248 | Normal | 8 × 8 | 35 | lion, 3 zinc, 3 shutter, 3 nugget, 14 wand, 3 mercury | 0 |
 | 249 | Normal | 8 × 7 | 32 | 8 salt, 8 sulfur, 8 antimony, 3 elastic, 10 coin | 0 |
-| 250 | Normal | 8 × 8 | 36 | 3 lead, 3 flower, 3 cup, 5 elastic, 3 salt, 3 copper ore | 0 |
+| 250 | Normal | 8 × 8 | 29 | 3 lead, 3 flower, 10 cup, 5 elastic, 8 salt, 10 copper ore | 0 |
 | 251 | Hard | 8 × 8 | 24 | 3 salt, 3 sulfur, 8 canal, 3 shield, 3 coin, 3 cup | 0 |
 | 252 | Normal | 8 × 8 | 36 | 3 zinc, 14 coin, 3 cogwheel, 3 bell, 3 shield, 3 stone | 0 |
 | 253 | Normal | 8 × 8 | 36 | 9 wand, 9 coin, 3 iron, 3 mirror, 3 vine, 11 canal | 0 |

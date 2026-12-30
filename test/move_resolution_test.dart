@@ -38,7 +38,7 @@ void checkMoveResolution({
     ('072', 'withoutDiamond', 13),
     ('092', 'vine', 7),
     ('153', 'longFill', 9),
-    ('240', 'flower', 3),
+    ('240', 'flower', 1),
   ]) {
     for (final (fast, reduced) in [
       (true, false),
@@ -64,7 +64,7 @@ void checkMoveResolution({
               'B1 C1',
             ],
             '192' => ['A5 B5', 'D1 D2 D3'],
-            '240' => ['C5 G5 G8 C8 C5', 'F5 E5 E6', 'C8 D8 D7 E7 E8', 'B2 C2'],
+            '240' => ['A2 B2 C2', 'G1 H1'],
             '229' => ['B2 C2', 'E4'],
             _ => elementReplays[id]![route]!.split(';'),
           };
@@ -120,7 +120,7 @@ void checkMoveResolution({
           final panel = id == '057';
           final turn = route == 'turn';
           final ordinary = id == '001';
-          expect(action.cascades, !panel && !turn && !ordinary);
+          expect(action.cascades, !panel && !turn && !ordinary && id != '240');
           final drag = await tester.startGesture(center(path.first));
           for (final i in path.skip(1)) {
             await drag.moveTo(center(i));
@@ -211,6 +211,13 @@ void checkMoveResolution({
               expect(marker, findsNothing);
             }
           } else {
+            if (id == '240') {
+              expect(find.byKey(const Key('flower-seeds')), findsOneWidget);
+              if (!fast) {
+                await tester.pump(const Duration(milliseconds: 320));
+                await capture?.call(tester, 'flower');
+              }
+            }
             if (deal.moves < number) await attempt(path, blocked: true);
             for (var frame = 0; frame < 150 && deal.moves < number; frame++) {
               await tester.pump(const Duration(milliseconds: 40));
@@ -247,11 +254,10 @@ void checkMoveResolution({
             expect(deal.vines, contains(deal.size.parseCell('G6')));
           }
           if (id == '240') {
-            expect(deal.flowers, contains(deal.size.parseCell('E3')));
-            if (!fast) await capture?.call(tester, 'flower');
+            expect(deal.flowers, isNot(contains(deal.size.parseCell('C2'))));
             expect(
-              find.byKey(Key(reduced ? 'still-hit-E3' : 'flower-block-E3')),
-              findsOneWidget,
+              action.resolutions.single.seedFlights.values.single,
+              hasLength(3),
             );
           }
           if (!ordinary || !reduced) {

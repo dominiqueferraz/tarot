@@ -632,7 +632,7 @@ class _ElementDemo extends StatelessWidget {
                         child: _BoardMarks(
                           marks,
                           pitch,
-                          const {},
+                          landed ? const {} : wave?.seedFlights ?? const {},
                           marks.flowers,
                           scrolls: marks.scrolls,
                           inscriptions: marks.inscriptions,

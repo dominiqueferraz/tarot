@@ -250,6 +250,7 @@ extension _ZincDischarge on ElementDeal {
             echoes: const {},
             reflections: const {},
             reflectedPaths: const [],
+            seedFlights: const {},
             spellPaths: const [],
             blocked: false,
             targets: action.cells,

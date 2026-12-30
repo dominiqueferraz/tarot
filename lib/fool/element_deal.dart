@@ -68,6 +68,7 @@ typedef ElementResolution = ({
   int? origin,
   int? echoOrigin,
   bool chainedGold,
+  Map<int, List<int>> seedFlights,
   List<List<int>> zincArcs,
   Set<int> pulse,
   Map<int, Set<int>> echoes,
@@ -1821,6 +1822,7 @@ class ElementDeal {
                 echoes: const {},
                 reflections: const {},
                 reflectedPaths: const [],
+                seedFlights: const {},
                 spellPaths: const [],
                 blocked: false,
                 targets: kind == ElementMove.renew
@@ -2129,7 +2131,6 @@ class ElementDeal {
         : _pools()
               .map((pool) => turn == null ? pool : pool.map(turn.cell).toList())
               .toList();
-    final initialFlowers = level.flowers.isEmpty ? 0 : flowers.length;
     final marks = level.hasMarks ? _markHits(stroke) : null;
     final vineCount = vines.length;
     final railCount = fences.length;
@@ -2145,7 +2146,7 @@ class ElementDeal {
       }
       if (incoming.length >= 3) _substantialRefills++;
     }
-    if (marks != null) _applyMarks(stroke, marks, initialFlowers);
+    if (marks != null) _applyMarks(stroke, marks);
     if (railCount > 0 && fences.length == railCount) {
       _rules.replay?.extendFence(this);
     }
@@ -2662,10 +2663,9 @@ class ElementDeal {
           .._lastCorners = _lastCorners
           .._play(action, false, _landingVersion);
       } else {
-        final n = settled.flowers.length;
         final marks = level.hasMarks ? settled._markHits(action) : null;
         settled._settleStroke(action, showSpread: false);
-        if (marks != null) settled._applyMarks(action, marks, n);
+        if (marks != null) settled._applyMarks(action, marks);
         if (level.hasObstacleCounter) settled._countObstacles();
       }
       var travel = 0;

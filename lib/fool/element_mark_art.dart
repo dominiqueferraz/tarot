@@ -20,7 +20,7 @@ class _BoardMarks extends StatelessWidget {
   const _BoardMarks(
     this.deal,
     this.pitch,
-    this.pollinators,
+    this.flights,
     this.flowers, {
     this.opened = const {},
     required this.scrolls,
@@ -31,7 +31,8 @@ class _BoardMarks extends StatelessWidget {
     this.hits = const {},
   });
   final Map<int, ScrollSpell> inscriptions;
-  final Set<int> opened, pollinators, flowers, scrolls, halfOpenScrolls, hits;
+  final Map<int, List<int>> flights;
+  final Set<int> opened, flowers, scrolls, halfOpenScrolls, hits;
   final Animation<double>? release;
   final Widget Function(int, Widget)? fall;
   final ElementDeal deal;
@@ -87,66 +88,30 @@ class _BoardMarks extends StatelessWidget {
               width: pitch * .62,
               height: pitch * .62,
             ),
-            child:
-                pollinators.isEmpty || MediaQuery.disableAnimationsOf(context)
-                ? _markGlyph(ElementTile.flower)
-                : TweenAnimationBuilder<double>(
-                    key: ValueKey(('pollen', deal.moves, i)),
-                    duration: GameMotion.durationOf(
-                      context,
-                      BoardMotion.coverDuration,
-                    ),
-                    tween: Tween(begin: 0, end: 1),
-                    builder: (_, value, _) {
-                      if (pollinators.contains(i)) {
-                        return CustomPaint(painter: _Flower(value));
-                      }
-                      final origin = pollinators.reduce(
-                        (a, b) =>
-                            deal.distance(i, a) <= deal.distance(i, b) ? a : b,
-                      );
-                      final flight = (value / .65).clamp(0.0, 1.0);
-                      final bloom = Curves.easeOutBack.transform(
-                        ((value - .65) / .35).clamp(0.0, 1.0),
-                      );
-                      return Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          Transform.scale(
-                            key: ValueKey(
-                              'flower-block-${deal.size.cellLabel(i)}',
-                            ),
-                            scale: .68 + .32 * bloom,
-                            child: _markGlyph(ElementTile.flower),
-                          ),
-                          if (flight < 1)
-                            Transform.translate(
-                              offset:
-                                  (at(origin) - at(i)) * (1 - flight) -
-                                  Offset(
-                                    0,
-                                    pitch * .55 * math.sin(math.pi * flight),
-                                  ),
-                              child: Transform.scale(
-                                scale: .25,
-                                child: const DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Color(0xffffb444),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Color(0xbfb84c19),
-                                        blurRadius: 6,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                        ],
-                      );
-                    },
-                  ),
+            child: flights.containsKey(i) && release != null
+                ? AnimatedBuilder(
+                    animation: release!,
+                    builder: (_, _) =>
+                        CustomPaint(painter: _Flower(release!.value)),
+                  )
+                : _markGlyph(ElementTile.flower),
+          ),
+        if (flights.isNotEmpty && release != null)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(
+                key: const Key('flower-seeds'),
+                painter: _SeedFlights(
+                  [
+                    for (final entry in flights.entries)
+                      for (final (index, target) in entry.value.indexed)
+                        (at(entry.key), at(target), index),
+                  ],
+                  pitch,
+                  release!,
+                ),
+              ),
+            ),
           ),
         for (final i in scrolls)
           Positioned(
@@ -517,6 +482,80 @@ class _Shutter extends CustomPainter {
   bool shouldRepaint(_Shutter old) => old.parted != parted;
 }
 
+class _SeedFlights extends CustomPainter {
+  _SeedFlights(this.routes, this.pitch, this.phase) : super(repaint: phase);
+  final List<(Offset, Offset, int)> routes;
+  final double pitch;
+  final Animation<double> phase;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final pen = Paint()..strokeCap = StrokeCap.round;
+    for (final (start, end, index) in routes) {
+      final t = ((phase.value - .1 - index * .055) / .74).clamp(0.0, 1.0);
+      if (t == 0) continue;
+      final delta = end - start;
+      final bend =
+          Offset(-delta.dy, delta.dx) /
+          delta.distance *
+          pitch *
+          [-1.05, .55, 1.25][index];
+      final mid = (start + end) * .5 + bend;
+      final control = Offset(
+        mid.dx.clamp(pitch * .18, size.width - pitch * .18),
+        mid.dy.clamp(pitch * .18, size.height - pitch * .18),
+      );
+      Offset at(double u) =>
+          start * ((1 - u) * (1 - u)) +
+          control * (2 * u * (1 - u)) +
+          end * (u * u);
+      for (var j = 9; j > 0; j--) {
+        canvas.drawLine(
+          at(math.max(0, t - j * .018)),
+          at(math.max(0, t - (j - 1) * .018)),
+          pen
+            ..color = const Color(0xffffcf54).withValues(alpha: (10 - j) * .085)
+            ..strokeWidth = pitch * .009 * (10 - j),
+        );
+      }
+      canvas.save();
+      final point = at(t);
+      canvas.translate(point.dx, point.dy);
+      canvas.rotate((point - at(math.max(0, t - .01))).direction);
+      canvas.scale(pitch);
+      final seed = Path()
+        ..moveTo(-.16, 0)
+        ..quadraticBezierTo(.09, -.17, .1, 0)
+        ..quadraticBezierTo(.09, .17, -.16, 0)
+        ..close();
+      canvas.drawPath(
+        seed,
+        pen
+          ..style = PaintingStyle.fill
+          ..color = const Color(0xffffcb48),
+      );
+      canvas.drawPath(
+        seed,
+        pen
+          ..style = PaintingStyle.stroke
+          ..color = const Color(0xff74311a)
+          ..strokeWidth = .025,
+      );
+      canvas.drawCircle(
+        const Offset(.025, -.022),
+        .03,
+        pen
+          ..style = PaintingStyle.fill
+          ..color = const Color(0xfffffae4),
+      );
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SeedFlights old) =>
+      routes != old.routes || pitch != old.pitch || phase != old.phase;
+}
+
 class _Flower extends CustomPainter {
   const _Flower([this.phase = 0]);
   final double phase;
@@ -646,23 +685,6 @@ class _Flower extends CustomPainter {
       const Color(0xffffb47b),
       3,
     );
-    if (phase > .17 && phase < 1) {
-      final t = (phase - .17) / .83;
-      for (int i = 0; i < 15; i++) {
-        final angle = i * 2.4;
-        final point = Offset(
-          math.cos(angle) * (8 + 86 * t) * (1 - i % 3 * .14),
-          -31 - 135 * t + 100 * t * t + math.sin(angle) * 45 * t,
-        );
-        c.drawCircle(
-          point,
-          (3.5 + i % 3) * (1 - t * t),
-          pen
-            ..style = PaintingStyle.fill
-            ..color = const Color(0xffeda728),
-        );
-      }
-    }
     c.restore();
   }
 

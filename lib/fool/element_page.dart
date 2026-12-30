@@ -485,7 +485,7 @@ class _ElementPageState extends State<ElementPage>
 
   List<int>? _running;
   bool _wanderPending = false;
-  Set<int> _pollinators = const {}, _newVines = const {}, _newWater = const {};
+  Set<int> _newVines = const {}, _newWater = const {};
   List<int> _newGold = const [];
   bool get _escaping =>
       _running != null &&
@@ -912,7 +912,7 @@ class _ElementPageState extends State<ElementPage>
           _startMetrics();
           _openingHintDismissed = false;
           _explainedScrollReturn = false;
-          _pollinators = _newVines = _newWater = const {};
+          _newVines = _newWater = const {};
           _newGold = const [];
           _practiceFoolHintDismissed = false;
           deal = widget.active?.elements ?? ElementDeal(widget.puzzle);

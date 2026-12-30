@@ -252,68 +252,50 @@ void main() {
     },
   );
   for (final reduced in [false, true]) {
-    testWidgets(
-      'Flowers travel to both new cells with reduced motion $reduced',
-      (tester) async {
-        tester.platformDispatcher.accessibilityFeaturesTestValue =
-            FakeAccessibilityFeatures(disableAnimations: reduced);
-        addTearDown(
-          tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
-        );
-        await open(tester, '212');
-        final d = tester
-            .widget<ElementPage>(find.byType(ElementPage))
-            .active!
-            .elements;
-        final move = d
-            .options(
-              traceDepth: 3,
-              includeShapes: false,
-              followOptionalGuide: false,
-            )
-            .firstWhere((m) => m.path.length == 2 && m.resolutions.isEmpty);
-        final before = {...d.flowers};
-        await dragStroke(
-          tester,
-          move.path.map(d.size.cellLabel).join(' '),
-          size: d.size,
-          settle: false,
-        );
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 65));
-        final added = d.flowers.difference(before);
-        expect(added, hasLength(2));
-        final board = tester.getRect(find.byKey(const Key('element-board')));
-        final pitch = board.width / d.size.columns;
-        for (final i in added) {
-          final pollen = find.byKey(ValueKey(('pollen', d.moves, i)));
-          if (reduced) {
-            expect(pollen, findsNothing);
-            continue;
-          }
-          final grain = find.descendant(
-            of: pollen,
-            matching: find.byType(DecoratedBox),
-          );
-          final destination =
-              board.topLeft +
-              Offset(d.size.columnOf(i) + .5, d.size.rowOf(i) + .5) * pitch;
+    testWidgets('a later wave releases seeds with reduced motion $reduced', (
+      tester,
+    ) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          FakeAccessibilityFeatures(disableAnimations: reduced);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await open(tester, '212', 'en', 77);
+      final d = tester
+          .widget<ElementPage>(find.byType(ElementPage))
+          .active!
+          .elements;
+      final at = d.size.parseCell;
+      d.board[at('C5')] = ElementTile.wand2;
+      d.board[at('D5')] = ElementTile.cup2;
+      final action = d.inspect([at('D5')])!;
+      expect(action.resolutions.first.seedFlights, isEmpty);
+      final targets = action.resolutions[1].seedFlights[at('C6')]!;
+      await dragStroke(tester, 'D5', size: d.size, settle: false);
+      await tester.pump();
+      final effect = find.byKey(
+        reduced
+            ? Key('still-hit-${d.size.cellLabel(targets.first)}')
+            : const Key('flower-seeds'),
+      );
+      expect(effect, findsNothing);
+      for (var i = 0; i < 50 && effect.evaluate().isEmpty; i++) {
+        await tester.pump(const Duration(milliseconds: 25));
+      }
+      expect(effect, findsOneWidget);
+      if (reduced) {
+        expect(find.byKey(const Key('flower-seeds')), findsNothing);
+        for (final target in targets) {
           expect(
-            (tester.getCenter(grain) - destination).distance,
-            greaterThan(pitch * .4),
+            find.byKey(Key('still-hit-${d.size.cellLabel(target)}')),
+            findsOneWidget,
           );
         }
-        await tester.pumpAndSettle();
-        for (final i in added) {
-          final pollen = find.byKey(ValueKey(('pollen', d.moves, i)));
-          expect(
-            find.descendant(of: pollen, matching: find.byType(DecoratedBox)),
-            findsNothing,
-          );
-          expect(d.flowers, contains(i));
-        }
-      },
-    );
+      }
+      await tester.pumpAndSettle();
+      expect(d.flowers, isNot(contains(at('C6'))));
+      expect(effect, findsNothing);
+    });
     testWidgets(
       'Gilding waits for the later blast on 023 with reduced motion $reduced',
       (tester) async {

@@ -2,6 +2,43 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Flower correction · December 30 · version 112
+
+- [x] Inspect all eight openings at `e030675` against the [owner correction](../mechanics.md#flowers). Version 111 put a piece under each of 25 Flowers, including every Lead ingot on 217 and 240. Place the Flowers in separate cells, preserving the exposed elements. Keep the original deal seeds. Use `✿` because the initial trial symbol collided with a retired piece on 179 in version 62. Preserve the historical openings through 106.
+- [x] In 80 average campaign histories at offsets 860000 and 870000, all 80 won on 212, 217 and 250 with the original limits. Compare 96 and 128 histories at the same offsets with revised limits and quotas. Change the openings of the Shields at A4 and F6 on 225. In the first two cohorts of 256 at offsets 0 and 10000, 217 and 250 missed low. Sulfur remained in 185 of 202 losses on 217 and Salt in 156 of 175 on 250. Allow three more moves on 217, lower Salt by two and add a move on 250. Also raise Sulfur by one on 213 and allow three more moves on 225, where all 142 losses left Shields.
+- [x] Check the seed priorities, two-stage hits, 5:4 relative weight, Scroll timing, a later numbered wave, ordinary refills, the minimum of three units per numeric goal and seeded replay. Exercise fast, slow and reduced motion on 240 in the Tarot Duo Tests simulator. Confirm the three seeds in flight. Verify the opening hint and help in English, Portuguese and Spanish.
+- [ ] Listen to the release and impact sounds and confirm haptics on hardware. The Android emulator was offline.
+- [x] Confirm main at `e030675` still uses 111. The separate square artwork worktree changes illustration guidance and earlier checklist entries. It has no competing catalog edits and stays separate.
+- [x] Run Flutter analysis, live opening and refill checks, all recorded routes, rotation, blind mechanics and player tests, compatibility resets, two saves and a restart on each Flower level, motion and reduced motion through a later wave, localized teaching, layout and help. Run the device checks separately from the host suites to avoid contention over Flutter’s test assets.
+- [x] Run the full simulated action and mechanic usage audit before promotion. All three checks passed in 281 seconds. The difficulty results matched the earlier run exactly. All 128 average profiles used Flowers on each of the eight deals. The appearance review uses the authored plan and supply. Of 49 deals from 212 to 260, 44 include suit goals. Six of the eight Flower deals include a suit goal, totalling six of 38 counters. The plan averages 45/8 core mechanics on Flower boards and 223/41 elsewhere in this range. No Flower board uses Gilding or Ink. The owner requested a separate campaign review.
+
+**Test scope.** The 603 regression checks took 78 seconds, separate from calibration. On the owner’s request, consolidate the Flower opening, miss and restore checks, keep the direct gesture in move resolution and the later wave in the introduction suite, and cover all nine weight outcomes with nine deals instead of 4,096. The focused rerun passed 21 checks in five seconds. Flutter analysis and all 56 Python checks passed.
+
+**Standard difficulty.** Two cohorts of 256 average players start from 001 at offsets 0 and 10000. Each carries practice and pace. First clears include all star ratings. Retry wins are conditional on a first loss. Recovery counts wins after passing up a scoring move. The intervals are the combined 95% Wilson intervals. No Flower deal cleared in four or fewer independent moves.
+
+| Deal | Wins by cohort | Clear rate (95%) | Moves min / median | Stars 1 / 2 / 3 | Retry wins | Recovery | Left on losses |
+|---|---|---|---|---|---|---|---|
+| 212 | 210 + 215 | 83.01% (79.51–86.01) | 12 / 22.0 | 265 / 101 / 59 | 70/87 | 422/509 | wand=64 salt=30 flower=3 |
+| 213 | 133 + 154 | 56.05% (51.73–60.29) | 11 / 15.0 | 233 / 49 / 5 | 134/225 | 127/283 | salt=183 sulfur=84 flower=1 |
+| 217 | 219 + 212 | 84.18% (80.77–87.08) | 15 / 23.0 | 302 / 101 / 28 | 70/81 | 358/433 | sulfur=72 lead=9 |
+| 225 | 196 + 209 | 79.10% (75.37–82.40) | 10 / 19.0 | 63 / 73 / 269 | 83/107 | 363/462 | shield=107 |
+| 226 | 108 + 126 | 45.70% (41.44–50.03) | 6 / 14.0 | 135 / 48 / 51 | 135/278 | 163/424 | salt=168 sword=104 antimony=99 silver=71 flower=15 |
+| 232 | 219 + 213 | 84.38% (80.98–87.26) | 9 / 19.0 | 115 / 128 / 189 | 74/80 | 401/480 | lead=46 salt=40 |
+| 240 | 207 + 210 | 81.45% (77.85–84.57) | 7 / 19.0 | 206 / 127 / 84 | 86/95 | 378/471 | lead=77 silver=16 coin=7 |
+| 250 | 200 + 209 | 79.88% (76.19–83.13) | 9 / 20.0 | 103 / 110 / 196 | 99/103 | 279/363 | salt=87 cup=13 lead=6 |
+
+**Separate skill sample.** Sixteen histories per profile from 900000 with ordinary pace changes and one retry after a loss. The beginner stops after 030. Percentages are first clears followed by conditional retry clears across all eligible deals in each tier.
+
+| Profile | Onboarding | Normal | Hard | Extra Hard |
+|---|---|---|---|---|
+| Beginner | 96.88% / 80.00% | 81.25% / 77.78% | 56.25% / 42.86% | — |
+| Casual | 96.88% / 80.00% | 75.81% / 78.00% | 54.69% / 52.71% | 16.07% / 19.15% |
+| Average | 96.88% / 80.00% | 78.72% / 81.56% | 51.12% / 52.51% | 21.43% / 20.45% |
+| Experienced | 100.00% | 91.40% / 94.59% | 68.30% / 71.83% | 40.18% / 59.70% |
+| Expert | 99.38% / 100.00% | 96.63% / 95.69% | 86.61% / 83.33% | 66.96% / 59.46% |
+
+All 260 levels recorded wins and no confirmed misses across 133,120 first attempts. Individual estimates outside their bands remain open for human review.
+
 ## Combined campaign · version 111
 
 The owner requested local promotion after reconciling the three independent trials below with the element artwork at `400e03b`, Scrolls through `3ed1db1` and obstacle goals through `f28ada0`. The combined results here supersede the open integration items in those trials. Only the existing historical test data through 106 is maintained. No intermediate catalog is archived.
