@@ -506,13 +506,9 @@ class _ElementPageState extends State<ElementPage>
   int get _phaseNumber => widget.catalog.puzzles.indexOf(widget.puzzle) + 1;
   ElementRefill? get currentRefill =>
       _resolvingStroke?.resolutions[_wave].refillBefore;
-  bool get _ringing {
-    final cell = deal.level.bellCell;
-    return cell >= 0 &&
-        !_falling &&
-        firing?.resolutions[_wave].targets.contains(cell) == true &&
-        (currentRefill?.board ?? deal.board)[cell] == ElementTile.bell;
-  }
+  Map<int, Set<int>> get _rings =>
+      _falling ? const {} : firing?.resolutions[_wave].echoes ?? const {};
+  bool get _ringing => _rings.isNotEmpty;
 
   Map<ElementTile, int> get _displayProgress {
     final earned = currentRefill?.progress ?? deal.progress;
@@ -528,11 +524,15 @@ class _ElementPageState extends State<ElementPage>
       return {
         ...earned,
         ElementTile.gilding: gold.length,
-        if (_ringing) ElementTile.bell: (earned[ElementTile.bell] ?? 0) + 1,
+        if (_ringing)
+          ElementTile.bell: (earned[ElementTile.bell] ?? 0) + _rings.length,
       };
     }
     if (!_ringing) return earned;
-    return {...earned, ElementTile.bell: (earned[ElementTile.bell] ?? 0) + 1};
+    return {
+      ...earned,
+      ElementTile.bell: (earned[ElementTile.bell] ?? 0) + _rings.length,
+    };
   }
 
   Duration _fallDuration(Map<int, int> falls) => deal.level.crossesHatch(falls)

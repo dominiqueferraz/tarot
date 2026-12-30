@@ -1,8 +1,8 @@
 # V · The Pope · 121–140
 
-## Playable deals · version 109
+## Playable deals · version 111
 
-On 124, start the Mercury together at B8–D8. The three Scrolls at B3–D3 leave room to choose between opening the row and containing the spill.
+On 124, Mercury starts at A8, C8 and D8. Two Scrolls cover Salt at B3 and D6. The other two sit at G2 and G4. Choose between opening the Scrolls and containing the spill.
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -10,24 +10,24 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 |---|---|---|---:|---|---:|
 | 121 | Hard | 6 × 7 | 24 | elephant, 3 shutter, 22 coin, 16 cup | 0 |
 | 122 | Normal | 7 × 6 | 24 | 10 salt, 10 sulfur, 10 tin, 3 shutter, 10 cup | 1 |
-| 123 | Normal | 7 × 7 | 31 | 8 sulfur, 30 wand, 3 iron, 17 cup | 0 |
-| 124 | Normal | 8 × 8 | 36 | 3 salt, 8 wand, 3 mercury, 3 scroll, 9 cup | 0 |
-| 125 | Normal | 8 × 8 | 33 | 4 vine, 6 salt, 13 sword, 13 cup | 0 |
-| 126 | Hard | 7 × 7 | 21 | 5 copper ore, 45 gilding, 3 stone, 12 wand, 12 sword | 0 |
-| 127 | Normal | 8 × 8 | 32 | 44 wand, 3 iron | 0 |
+| 123 | Normal | 7 × 7 | 31 | 8 sulfur, 30 wand, 4 iron, 17 cup | 0 |
+| 124 | Normal | 8 × 8 | 36 | 3 salt, 8 wand, 3 mercury, 4 scroll, 9 cup | 0 |
+| 125 | Normal | 8 × 8 | 35 | 5 vine, 6 salt, 13 sword, 13 cup | 0 |
+| 126 | Hard | 7 × 7 | 16 | 8 copper ore, 45 gilding, 4 stone, 12 wand, 12 sword | 0 |
+| 127 | Normal | 8 × 8 | 30 | 44 wand, 4 iron | 0 |
 | 128 | Normal | 8 × 7 | 30 | elephant, 12 sulfur, 10 tin, 3 shutter, 40 sword | 0 |
-| 129 | Normal | 8 × 8 | 26 | 10 copper ore, 8 sulfur, 18 coin, 3 bell, 3 mercury | 0 |
-| 130 | Normal | 8 × 8 | 29 | 6 sulfur, 25 sword, 3 vine, 25 cup, 3 bell | 0 |
+| 129 | Normal | 8 × 8 | 25 | 10 copper ore, 8 sulfur, 18 coin, 3 bell, 3 mercury | 0 |
+| 130 | Normal | 8 × 8 | 33 | 6 sulfur, 25 sword, 4 vine, 25 cup, 6 bell | 0 |
 | 131 | Normal | 8 × 8 | 30 | 13 sulfur, 3 mercury, 7 canal, 7 salt, 12 cup | 0 |
 | 132 | Extra Hard | 8 × 8 | 15 | 3 salt, 5 wand, 3 iron, 3 stone | 0 |
-| 133 | Normal | 7 × 8 | 36 | 3 copper ore, 3 stone, 54 gilding | 0 |
-| 134 | Normal | 8 × 8 | 36 | elephant, 3 salt, 14 wand, 3 shutter | 0 |
+| 133 | Normal | 7 × 8 | 24 | 11 copper ore, 5 stone, 54 gilding | 0 |
+| 134 | Normal | 8 × 8 | 36 | elephant, 3 salt, 14 wand, 4 shutter | 0 |
 | 135 | Normal | 7 × 7 | 26 | 16 sulfur, 9 tin, 3 scroll, 23 cup | 0 |
 | 136 | Normal | 8 × 8 | 36 | 5 copper ore, 21 cup, 3 stone, 18 sword, 3 mercury | 0 |
-| 137 | Normal | 7 × 7 | 28 | 3 bell, 3 iron, 57 wand | 0 |
-| 138 | Normal | 8 × 8 | 35 | 3 bell, 3 vine, 3 salt | 0 |
+| 137 | Normal | 7 × 7 | 32 | 6 bell, 4 iron, 57 wand | 0 |
+| 138 | Normal | 8 × 8 | 34 | 3 bell, 4 vine, 3 salt | 0 |
 | 139 | Normal | 7 × 8 | 33 | elephant, 4 copper ore, 3 bell, 20 wand, 13 coin | 0 |
-| 140 | Normal | 8 × 8 | 35 | 4 sulfur, 12 sword, 3 bell, 3 iron, 16 coin | 0 |
+| 140 | Normal | 8 × 8 | 33 | 4 sulfur, 12 sword, 6 bell, 4 iron, 16 coin | 0 |
 
 On 125 the Magician stays available while branches grow. The recorded Magician route closes B2–G2–G5–B5–B2 and taps E3. The alternate route and the route without a diamond were also renewed.
 

@@ -45,6 +45,12 @@ extension _ElementGravity on ElementDeal {
     facing
       ..clear()
       ..addAll(barriers);
+    final bells = turn.positions(bellMarks);
+    bellMarks
+      ..clear()
+      ..addEntries(
+        bells.entries.toList()..sort((a, b) => a.key.compareTo(b.key)),
+      );
     final strengths = turn.positions(_wallStrength);
     _wallStrength
       ..clear()
@@ -328,9 +334,15 @@ extension _ElementGravity on ElementDeal {
         held.add(i);
         continue;
       }
-      if (tile == ElementTile.bell && _owed(tile) > 1) {
-        progress.update(tile, (n) => n + 1, ifAbsent: () => 1);
-        continue;
+      if (tile == ElementTile.bell) {
+        final left = bellMarks[i]! - 1;
+        if (left == 0) {
+          bellMarks.remove(i);
+        } else {
+          bellMarks[i] = left;
+          progress.update(tile, (n) => n + 1, ifAbsent: () => 1);
+          continue;
+        }
       }
       if (tile.isIron && tile.hits > (ironHits[i] ?? 1)) {
         board[i] = ElementTile.warpedIron;
@@ -418,7 +430,7 @@ extension _ElementGravity on ElementDeal {
     if (homeCell case final home?) held.add(home);
     held.addAll(level.harnesses);
     if (secondFoal case final second?) held.add(second);
-    if (hasBell && !holes.contains(level.bellCell)) held.add(level.bellCell);
+    held.addAll(bellMarks.keys.where((i) => !holes.contains(i)));
     if (hasElastic) {
       held.addAll(
         level.elasticEnds.where((i) => _anchoredEnd(i) && !holes.contains(i)),

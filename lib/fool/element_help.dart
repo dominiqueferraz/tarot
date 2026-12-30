@@ -3,6 +3,7 @@ part of 'element_page.dart';
 class _HelpMove {
   _HelpMove(ElementDeal deal, this.stroke)
     : puzzle = deal.puzzle.oriented(deal.level, deal.masked),
+      beforeBells = Map.of(deal.bellMarks),
       beforeFacing = Map.of(deal.facing),
       before = List.of(deal.board),
       ink = _ink(deal),
@@ -20,7 +21,7 @@ class _HelpMove {
     deal.play(stroke.path);
     afterPuzzle = deal.puzzle.oriented(deal.level, deal.masked);
     afterFacing = Map.of(deal.facing);
-    bellHits = deal.progress[ElementTile.bell] ?? 0;
+    bellMarks = Map.of(deal.bellMarks);
     after = List.of(deal.board);
     afterVines = Set.of(deal.vines);
     afterInk = _ink(deal);
@@ -42,7 +43,8 @@ class _HelpMove {
   ElementDeal? beforeMarks, afterMarks;
   final Map<int, int> beforeFacing;
   late final Map<int, int> afterFacing;
-  late final int bellHits;
+  final Map<int, int> beforeBells;
+  late final Map<int, int> bellMarks;
   final PuzzleDefinition puzzle;
   late final PuzzleDefinition afterPuzzle;
   final ElementStroke stroke;
@@ -571,12 +573,11 @@ class _ElementDemo extends StatelessWidget {
                                       : 1,
                                   child: board[i] == ElementTile.bell
                                       ? _BellFace(
-                                          3 -
-                                              (landed
-                                                  ? move.bellHits
-                                                  : refill?.progress[ElementTile
-                                                            .bell] ??
-                                                        0),
+                                          (landed
+                                                  ? move.bellMarks[i]
+                                                  : (refill?.bellMarks ??
+                                                        move.beforeBells)[i]) ??
+                                              0,
                                         )
                                       : board[i] == ElementTile.stone
                                       ? _wallFace(

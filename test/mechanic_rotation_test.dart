@@ -214,6 +214,14 @@ void main() {
     expect(counts.every((count) => count <= 6), isTrue);
   });
 
+  test('every obstacle has varied authored goals across its levels', () {
+    for (final row in registry.where((r) => r[2] == 'obstacle')) {
+      final goal = ElementTile.values.byName(row.first);
+      final counts = {for (final p in puzzles) ?p.elements.goals[goal]};
+      expect(counts.length, greaterThan(1), reason: goal.name);
+    }
+  });
+
   test('the complexity ramp counts every removable obstacle once', () {
     final obstacles = registry
         .where((r) => r[2] == 'obstacle')
@@ -244,6 +252,7 @@ void main() {
         ElementTile.gilding: level.gilding
             ? p.size.cellCount - p.masked.length
             : 0,
+        ElementTile.bell: level.bellCells.length * 3,
         ElementTile.elastic: level.elasticEnds.length ~/ 2,
         for (final t in ElementTile.values.where((t) => t.directional))
           t: level.opening.where((piece) => piece == t).length,

@@ -60,6 +60,82 @@ void main() {
     for (var i = 0; i < 16; i++) draws.nextInt(1 << 32),
   ];
 
+  test('a refill cannot leave the Hermit as the only move', () {
+    final data = jsonDecode(source);
+    final row = data['puzzles'].singleWhere((r) => r['id'] == '230');
+    row['board'] = [
+      '..WSW..',
+      '.IIWIO.',
+      'WIt]WCW',
+      'CWWZ]tH',
+      '[WISWW[',
+      'S]CWC[O',
+      '.W[CW..',
+    ];
+    row['moves'] = 32;
+    row['goals']['I'] = 5;
+    const pace = RefillPace.master;
+    final puzzle = pace.targets(
+      PuzzleCatalog.parse(jsonEncode(data)).puzzles[229],
+    );
+    for (final (seed, moves) in [
+      (
+        1932171135,
+        'C4 B4 B5 B6;E1 G3 E5 C3 E1;E7 E6 F6;G6 F6 F5 G5;F5 F4 F3 E3 E2;F4 F3 E3 D3;D1 E1 E2;C1 D1;B6 B7',
+      ),
+      (
+        4161795414,
+        'E5 F5 G5;C4 B4 B5 A5;A4 A3 B3;D1 E1 E2;D1 E1 E2;E1 D1 C1 C2',
+      ),
+    ]) {
+      final before = ReplayDeal(
+        puzzle,
+        pace: pace,
+        refillSeed: seed,
+        legacyRefillChoices: true,
+      );
+      final now = ElementDeal(puzzle, pace: pace, refillSeed: seed);
+      for (final step in moves.split(';')) {
+        final path = step.split(' ').map(puzzle.size.parseCell).toList();
+        expect(before.play(path), isTrue);
+        expect(now.play(path), isTrue);
+      }
+      expect(before.options().map((m) => m.kind).toSet(), {
+        ElementMove.solitude,
+      });
+      expect(now.board, contains(ElementTile.hermit));
+      final independent = now.options().firstWhere(
+        (m) => !now.usesOptionalPower(m),
+      );
+      expect(now.play(independent.path), isTrue);
+    }
+  });
+
+  test('recovery with plain Scrolls must not rely on a Pope repeat', () {
+    final puzzle = catalog.puzzles[134];
+    for (final (seed, route) in [
+      (
+        4247712293,
+        'D2 D3 E3;G3 F3 E3;B5 C5 D5;C5;E2 E1 D1;F3 G3;A4 B4 B5;B3 B4 B5;C1 C2 B2 B3;E3;D4 D5 D6;F3 G3;E2 E3 D3;E6 E7;D2 D1 E1;C1 D1;D1 E1;F3 F4;E4 E5;D1 E1 E2;D1 E1;D5 C5;D2 D1;D3 E3;E1 D1 D2',
+      ),
+      (
+        2850266788,
+        'D2 D3 E3;G3 F3 E3;C5 B5 B4;C5;F2 E2 D2;C4 C5 D5;B4 A4 A3;E6 E7 D7;E3 D3 C3;E2 E3 D3;A3 A4;E1 E2;A4 A5;F3 F2 E2;F2 F3 G3;B2 C2',
+      ),
+    ]) {
+      final deal = ReplayDeal(puzzle, refillSeed: seed, plainScrolls: true);
+      for (final step in route.split(';')) {
+        expect(
+          deal.play(step.split(' ').map(puzzle.size.parseCell).toList()),
+          isTrue,
+        );
+      }
+      expect(deal.board, contains(ElementTile.pope));
+      final move = deal.options().firstWhere((m) => !deal.usesOptionalPower(m));
+      expect(deal.play(move.path), isTrue);
+    }
+  });
+
   test('fresh deals draw from the full range on every board', () {
     final rows = jsonDecode(source)['puzzles'] as List;
     expect(rows.where((row) => row.containsKey('refillSeeds')), isEmpty);
@@ -289,6 +365,28 @@ void main() {
         }
         for (final seed in seeds) {
           final deal = ElementDeal(adjusted, pace: pace, refillSeed: seed);
+          for (final goal in level.goals.keys.where(
+            (t) => t.fixedObstacle || t.boardMark || t.growingObstacle,
+          )) {
+            final units = switch (goal) {
+              ElementTile.scroll => deal.scrolls.length,
+              ElementTile.shutter => deal.shutters.length,
+              ElementTile.flower => deal.flowers.length,
+              ElementTile.vine => deal.vines.length,
+              ElementTile.ink => deal.stains.length,
+              ElementTile.gilding => deal.size.cellCount - deal.masked.length,
+              ElementTile.canal => level.canalTarget,
+              ElementTile.elastic =>
+                deal.board.where((t) => t == goal).length ~/ 2,
+              ElementTile.bell => deal.board.where((t) => t == goal).length * 3,
+              _ => deal.board.where((t) => t.goalKey == goal).length,
+            };
+            expect(
+              level.goals[goal],
+              units,
+              reason: '${puzzle.id} $pace $seed $goal',
+            );
+          }
           for (final goal in level.goals.keys.where(level.refills)) {
             final quota = level.goals[goal]!;
             final stock = deal.board

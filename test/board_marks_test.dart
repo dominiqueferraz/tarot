@@ -733,15 +733,167 @@ void main() {
     return d;
   }
 
-  test('adjacency and a blast landing on gold cannot start gilding', () {
-    final d = golden(2);
-    expect(d.play([0, 1]), isTrue);
-    expect(d.gilded, {2});
-    d.board[3] = ElementTile.cup2;
-    expect(d.play([3]), isTrue);
-    expect(d.gilded, {2});
-    expect(d.progress[ElementTile.gilding], 1);
+  test('a Scroll fires from beside Gilding or reaches it along a ray', () {
+    for (final start in [28, 59, 36]) {
+      final d = golden(start);
+      d.scrolls.add(27);
+      d.inscriptions[27] = ScrollSpell.fire;
+      d.halfOpenScrolls.add(27);
+      final path = [25, 26, 27];
+      final stroke = d.inspect(path)!;
+      expect(stroke.resolutions.single.spellPaths, hasLength(2));
+      expect(
+        d.gildingWave(stroke, 0),
+        start == 36 ? <int>{} : stroke.firstImpact,
+      );
+    }
   });
+
+  test(
+    'only side contact at the start or direct contact along a trace gilds',
+    () {
+      final d = golden(2);
+      expect(d.play([0, 1]), isTrue);
+      expect(d.gilded, {2});
+      final reverse = golden(2);
+      expect(reverse.play([1, 0]), isTrue);
+      expect(reverse.gilded, {0, 1, 2});
+      final diagonal = golden(9);
+      expect(diagonal.play([0, 1]), isTrue);
+      expect(diagonal.gilded, {9});
+      final outside = golden(2);
+      expect(outside.play([0, 1, 2, 3]), isTrue);
+      expect(outside.gilded, {0, 1, 2, 3});
+    },
+  );
+  test('a distant hit gilds the whole blast and its falling follow-up', () {
+    final d = golden(29);
+    d.board[27] = ElementTile.cup4;
+    d.board[19] = ElementTile.cup3;
+    final shot = d.inspect([27])!;
+    expect(shot.firstImpact, contains(29));
+    expect(shot.resolutions[1].chainedGold, isTrue);
+    expect(d.play([27]), isTrue);
+    expect(d.gilded, {...shot.firstImpact, ...shot.waveImpact(1)});
+  });
+
+  test('late contact gilds the second and third blasts only', () {
+    final d = golden(53);
+    d.board[27] = ElementTile.cup2;
+    d.board[19] = ElementTile.cup6;
+    d.board[17] = ElementTile.cup3;
+    final shot = d.inspect([27])!;
+    expect(shot.resolutions, hasLength(3));
+    expect(d.gildingWave(shot, 0), isEmpty);
+    expect(shot.resolutions[1].origin, 35);
+    expect(shot.waveImpact(1), contains(53));
+    expect(shot.resolutions[2].chainedGold, isTrue);
+    expect(d.play([27]), isTrue);
+    expect(d.gilded, {...shot.waveImpact(1), ...shot.waveImpact(2)});
+    expect(d.gilded, isNot(contains(27)));
+  });
+
+  test('historical connected gold rejects side starts and distant hits', () {
+    final d = ReplayDeal(golden(2).puzzle, contactGilding: false);
+    d.gilded
+      ..clear()
+      ..add(2);
+    expect(d.play([1, 0]), isTrue);
+    d.board[4] = ElementTile.cup4;
+    expect(d.play([4]), isTrue);
+    expect(d.gilded, {2});
+  });
+
+  test('direct powers spread from a side or through a distant target', () {
+    for (final power in [
+      ElementTile.popessRow,
+      ElementTile.popessColumn,
+      ElementTile.strength,
+      ElementTile.chariot,
+      ElementTile.hermit,
+    ]) {
+      for (final nearby in [true, false]) {
+        final d = golden(0);
+        d.board[27] = power;
+        d.board[63] = power == ElementTile.hermit
+            ? ElementTile.wand
+            : ElementTile.salt;
+        final shot = d.inspect([27])!;
+        final target = shot.firstImpact.firstWhere(
+          (i) => i != 27 && !d.size.neighbours(27).contains(i),
+        );
+        final seed = nearby ? 26 : target;
+        d.gilded
+          ..clear()
+          ..add(seed);
+        expect(d.play([27]), isTrue, reason: power.name);
+        expect(d.gilded, {seed, ...shot.firstImpact}, reason: power.name);
+      }
+    }
+  });
+
+  test('the Emperor connects all orders only from a connected crown', () {
+    for (final seed in [1, 20]) {
+      final d = golden(seed);
+      d.board[0] = ElementTile.emperor;
+      d.board[18] = ElementTile.cup4;
+      d.board[54] = ElementTile.cup2;
+      final shot = d.inspect([0])!;
+      expect(shot.resolutions, hasLength(2));
+      expect(d.play([0]), isTrue);
+      expect(d.gilded, {
+        seed,
+        ...shot.firstImpact,
+        if (seed == 1) ...shot.waveImpact(1),
+      });
+    }
+  });
+
+  test('the Pope carries contact and the Lovers fire at the heart', () {
+    final d = golden(29);
+    d.board[27] = ElementTile.cup4;
+    d.board[19] = ElementTile.pope;
+    final shot = d.inspect([27])!;
+    expect(shot.resolutions[1].echoOrigin, 27);
+    expect(shot.resolutions[1].chainedGold, isTrue);
+    expect(d.play([27]), isTrue);
+    expect(d.gilded, {...shot.firstImpact, ...shot.waveImpact(1)});
+    for (final path in [
+      [0, 27],
+      [27, 0],
+    ]) {
+      final pair = golden(29);
+      pair.board[0] = ElementTile.cup4;
+      pair.board[27] = ElementTile.lovers;
+      final move = pair.inspect(path)!;
+      expect(move.resolutions.first.origin, 27);
+      expect(pair.play(path), isTrue);
+      expect(pair.gilded, move.firstImpact);
+    }
+  });
+
+  test('shuffle, transformation, upgrades and rotation add no gold', () {
+    for (final power in [
+      ElementTile.fool,
+      ElementTile.magician,
+      ElementTile.empress,
+      ElementTile.justice,
+      ElementTile.wheel,
+    ]) {
+      final d = golden(26);
+      d.board[27] = power;
+      d.board[28] = ElementTile.cup2;
+      d.board[0] = ElementTile.sword;
+      expect(
+        d.play(power == ElementTile.wheel ? [27, 27] : [27]),
+        isTrue,
+        reason: power.name,
+      );
+      expect(d.gilded, hasLength(1));
+      expect(d.gilded.single, power == ElementTile.wheel ? isNot(26) : 26);
+    }
+  });
+
   test('gilding leaves a covered square blocked', () {
     final d = golden(1);
     d.scrolls.add(2);
@@ -867,7 +1019,32 @@ void main() {
     expect(d.play([9, 10, 11]), isTrue);
     expect(d.gilded, {0, 1, 9, 10, 11});
   });
-  test('outlines gild only the traced edge, even on a suit sweep', () {
+  test(
+    'shape removals follow connected paths and stop at surviving pieces',
+    () {
+      for (final path in [
+        [0, 3, 19, 16, 0],
+        [2, 20, 34, 16, 2],
+      ]) {
+        final d = golden(62);
+        d.board.fillRange(35, 64, ElementTile.wand);
+        d.board[63] = d.board[55] = ElementTile.cup;
+        d.board[46] = ElementTile.cup;
+        d.board[54] = ElementTile.salt;
+        d.board[61] = ElementTile.crystal;
+        expect(d.play(path), isTrue);
+        expect(d.gilded, {
+          62,
+          63,
+          55,
+          if (path.first == 2) ...[54, 46],
+        });
+        expect(d.progress[ElementTile.gilding], d.gilded.length);
+      }
+    },
+  );
+
+  test('connected outlines also gild adjacent removals on a suit sweep', () {
     for (final (path, edge) in [
       ([0, 3, 19, 16, 0], {0, 1, 2, 3, 8, 11, 16, 17, 18, 19}),
       ([2, 20, 34, 16, 2], {2, 11, 20, 27, 34, 25, 16, 9}),
@@ -875,9 +1052,54 @@ void main() {
       final d = golden(edge.last);
       d.board[10] = ElementTile.salt;
       expect(d.play(path), isTrue);
-      expect(d.gilded, edge);
+      expect(d.gilded, {
+        for (var i = 0; i < 64; i++)
+          if (i != 10 || path.first == 2) i,
+      });
     }
   });
+  test('a chain of removals reaches an outline and continues beyond it', () {
+    final d = golden(63);
+    d.board.fillRange(0, 64, ElementTile.wand);
+    const path = [0, 3, 19, 16, 0];
+    for (final cell in [...path, 62, 61, 60, 59, 51, 43, 35, 27, 9, 10, 5]) {
+      d.board[cell] = ElementTile.cup;
+    }
+    expect(d.play(path), isTrue);
+    expect(d.gilded, {
+      63,
+      62,
+      61,
+      60,
+      59,
+      51,
+      43,
+      35,
+      27,
+      19,
+      18,
+      17,
+      16,
+      8,
+      0,
+      1,
+      2,
+      3,
+      11,
+      9,
+      10,
+    });
+  });
+
+  test('Gold and nuggets are not Gilding sources', () {
+    for (final tile in [ElementTile.gold, ElementTile.nugget]) {
+      final d = golden(63);
+      d.board[2] = tile;
+      expect(d.play([1, 0]), isTrue);
+      expect(d.gilded, {63});
+    }
+  });
+
   test('gilding follows each blast after the cards fall', () {
     final d = golden(27);
     d.board[27] = ElementTile.cup2;
@@ -891,22 +1113,25 @@ void main() {
     expect(d.gilded, hits);
     expect(d.progress[ElementTile.gilding], hits.length);
   });
-  test('an unrelated falling card needs its own gilded origin', () {
-    for (final startsOnGold in [false, true]) {
+  test('a falling card can start beside gold after an unconnected blast', () {
+    for (final startsBesideGold in [false, true]) {
       final d = golden(0);
       d.board[27] = ElementTile.cup2;
       d.board[19] = ElementTile.cup3;
       final shot = d.inspect([27])!;
       final origin = shot.resolutions[1].origin!;
       expect(origin, isNot(19));
-      if (startsOnGold) {
+      if (startsBesideGold) {
         d.gilded
           ..clear()
-          ..add(origin);
+          ..add(origin + 1);
       }
       expect(d.gildingWave(shot, 0), isEmpty);
       expect(d.play([27]), isTrue);
-      expect(d.gilded, startsOnGold ? shot.waveImpact(1) : {0});
+      expect(
+        d.gilded,
+        startsBesideGold ? {origin + 1, ...shot.waveImpact(1)} : {0},
+      );
     }
   });
   test('a spark does not gild untraced members of the group', () {

@@ -34,10 +34,14 @@ class _ReplayPolicy implements ReplayPolicy {
     required this.legacyRotation,
     required this.legacyIntervals,
     required this.legacySupply,
+    required this.legacyRefillChoices,
+    required this.legacyLion,
+    required this.legacyBell,
     required this.legacyCardSupply,
     required this.legacyShapeRefill,
     required this.legacyGilding,
     required this.connectedGilding,
+    required this.contactGilding,
     required this.fixedScrolls,
     required this.plainScrolls,
     required this.legacyInteractions,
@@ -90,6 +94,12 @@ class _ReplayPolicy implements ReplayPolicy {
   @override
   final bool legacySupply;
   @override
+  final bool legacyRefillChoices;
+  @override
+  final bool legacyLion;
+  @override
+  final bool legacyBell;
+  @override
   final bool legacyCardSupply;
   @override
   final bool legacyShapeRefill;
@@ -97,6 +107,8 @@ class _ReplayPolicy implements ReplayPolicy {
   final bool legacyGilding;
   @override
   final bool connectedGilding;
+  @override
+  final bool contactGilding;
   @override
   final bool fixedScrolls;
   @override
@@ -138,10 +150,14 @@ class ReplayDeal extends ElementDeal {
     bool legacyRotation = false,
     bool legacyIntervals = false,
     bool legacySupply = false,
+    bool legacyRefillChoices = false,
+    bool legacyLion = false,
+    bool legacyBell = false,
     bool legacyCardSupply = false,
     bool legacyShapeRefill = false,
     bool legacyGilding = false,
     bool connectedGilding = true,
+    bool contactGilding = true,
     bool fixedScrolls = false,
     bool plainScrolls = false,
     bool legacyInteractions = false,
@@ -173,10 +189,14 @@ class ReplayDeal extends ElementDeal {
            legacyRotation: legacyRotation,
            legacyIntervals: legacyIntervals,
            legacySupply: legacySupply,
+           legacyRefillChoices: legacyRefillChoices,
+           legacyLion: legacyLion,
+           legacyBell: legacyBell,
            legacyCardSupply: legacyCardSupply,
            legacyShapeRefill: legacyShapeRefill,
            legacyGilding: legacyGilding,
            connectedGilding: connectedGilding,
+           contactGilding: contactGilding,
            fixedScrolls: fixedScrolls,
            plainScrolls: plainScrolls || fixedScrolls,
            legacyInteractions: legacyInteractions,

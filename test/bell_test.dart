@@ -1,7 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/campaign/cascade_audio.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
+import 'package:tarot_squared/fool/element_audio.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
@@ -83,7 +85,10 @@ void main() {
       expect(d.progress[bell], isNull);
       d.progress[ElementTile.cup] = 3;
       expect(d.won, isFalse);
-      expect(d.options().any((m) => m.path.last == d.level.bellCell), isTrue);
+      expect(
+        d.options().any((m) => m.path.last == d.level.bellCells.single),
+        isTrue,
+      );
     },
   );
 
@@ -93,7 +98,7 @@ void main() {
       final route = path(d, text);
       expect(
         d.inspect(route)!.resolutions.single.targets,
-        contains(d.level.bellCell),
+        contains(d.level.bellCells.single),
       );
       expect(d.play(route), isTrue);
       expect(d.progress[bell], 1);
@@ -101,10 +106,46 @@ void main() {
     });
   }
 
+  test('two Bells share credit but crack independently across waves', () {
+    final d = board({
+      'E4': '|',
+      'A1': 'C',
+      'B1': 'C',
+      'C1': 'C',
+      'D1': 'C',
+      'E1': 'C',
+      'F1': 'C',
+      'G1': 'C',
+    }, marks: 6);
+    final both = path(d, 'B2 F2 F6 B6 B2');
+    final cells = path(d, 'D4 E4');
+    final wave = d.inspect(both)!.resolutions.single;
+    expect(wave.echoes.keys, cells);
+    expect(wave.echoes.values, everyElement(hasLength(3)));
+    expect(wave.pulse, hasLength(6));
+    expect(d.play(both), isTrue);
+    expect(d.progress[bell], 2);
+    expect(d.bellMarks, {for (final i in cells) i: 2});
+    for (final n in [2, 1]) {
+      final hit = path(d, 'B4 C4 D4');
+      d.board[hit[0]] = d.board[hit[1]] = ElementTile.coin;
+      final next = d.inspect(hit)!.resolutions.first;
+      expect(next.echoes[cells.first], hasLength(n));
+      expect(d.play(hit), isTrue);
+      expect(d.bellMarks[cells.last], 2);
+    }
+    expect(d.bellMarks, {cells.last: 2});
+    expect(d.progress[bell], 4);
+    expect(d.won, isFalse);
+  });
+
   test('Purification leaves a distant Bell silent', () {
     final d = board({});
     final route = path(d, 'B1 C2 B3 A2 B1');
-    expect(d.inspect(route)!.firstImpact, isNot(contains(d.level.bellCell)));
+    expect(
+      d.inspect(route)!.firstImpact,
+      isNot(contains(d.level.bellCells.single)),
+    );
     expect(d.play(route), isTrue);
     expect(d.progress[bell], isNull);
   });
@@ -193,11 +234,19 @@ void main() {
         'D7': '_',
       }, goals: {});
       final route = path(d, 'B4 C4 D4');
-      final waves = d.inspect(route)!.resolutions;
+      final move = d.inspect(route)!;
+      final waves = move.resolutions;
+      final audio = CascadeSounds(129).stroke(d, move, Duration.zero);
+      expect(audio.map((wave) => wave.detail?.sound), [
+        BoardSound.bell,
+        BoardSound.crackedBell,
+        BoardSound.brokenBell,
+      ]);
       expect(waves.first.pulse.toList(), path(d, 'E4 D5'));
       expect(waves, hasLength(3));
-      expect(waves.last.disappearing, contains(d.level.bellCell));
-      expect(waves.last.pulse, hasLength(3));
+      expect(waves.last.disappearing, contains(d.level.bellCells.single));
+      expect(waves[1].pulse, hasLength(2));
+      expect(waves.last.pulse, hasLength(1));
       expect(d.play(route), isTrue);
       expect(d.moves, 1);
       expect(d.hasBell, isFalse);
@@ -227,7 +276,7 @@ void main() {
     expect(waves[1].reflections, {
       d.size.parseCell('A1'): d.size.parseCell('G1'),
     });
-    expect(waves[2].targets, contains(d.level.bellCell));
+    expect(waves[2].targets, contains(d.level.bellCells.single));
     expect(waves[2].targets, isNot(contains(d.size.parseCell('D3'))));
     expect(d.play(route), isTrue);
     expect(d.progress[ElementTile.cup], 1);
@@ -257,7 +306,9 @@ void main() {
       saved = s;
     });
     final d = active.elements;
-    final move = d.options().firstWhere((m) => m.path.last == d.level.bellCell);
+    final move = d.options().firstWhere(
+      (m) => d.bellMarks.containsKey(m.path.last),
+    );
     expect(move.resolutions.first.pulse, hasLength(3));
     expect(
       d.inspect(move.path)!.resolutions.first.pulse,
@@ -267,17 +318,19 @@ void main() {
     active.move(move.path);
     await active.pending;
     final restored = ActiveDeal.restore(saved!, catalog, 150, null)!.elements;
+    expect(restored.bellMarks, d.bellMarks);
     expect(restored.board, d.board);
     expect(restored.progress, d.progress);
     final next = d.options().first;
     expect(restored.play(next.path), isTrue);
     expect(d.play(next.path), isTrue);
+    expect(restored.bellMarks, d.bellMarks);
     expect(restored.board, d.board);
     expect(restored.progress, d.progress);
   });
 
   test('Bell practice follows the opening, refill and companion plan', () {
-    final ids = catalog.puzzles.where((p) => p.elements.bellCell >= 0);
+    final ids = catalog.puzzles.where((p) => p.elements.bellCells.isNotEmpty);
     expect(ids.first.id, '129');
     expect(ids.first.elements.guide.single.map(ids.first.size.cellLabel), [
       'D6',
@@ -308,16 +361,19 @@ void main() {
           for (final wave in m.resolutions) {
             final tiles = wave.refillBefore?.board ?? d.board;
             if (!tiles.contains(bell)) continue;
-            expect(tiles.indexOf(bell), d.level.bellCell);
-            expect(tiles.where((t) => t == bell), hasLength(1));
-            if (wave.targets.contains(d.level.bellCell)) {
+            final marks = wave.refillBefore?.bellMarks ?? d.bellMarks;
+            expect(
+              tiles.indexed.where((e) => e.$2 == bell).map((e) => e.$1),
+              unorderedEquals(marks.keys),
+            );
+            if (wave.targets.any(marks.containsKey)) {
               trumpet |= p.id == '139' && d.leadsCompanion(m);
             }
           }
           expect(d.play(cells), isTrue, reason: '${p.id} $text');
-          expect(d.hasBell, (d.progress[bell] ?? 0) < 3);
+          expect(d.hasBell, (d.progress[bell] ?? 0) < p.elements.goals[bell]!);
         }
-        expect(d.progress[bell], 3);
+        expect(d.progress[bell], p.elements.goals[bell]);
         expect(d.won, isTrue);
       }
     }

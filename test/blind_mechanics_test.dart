@@ -62,6 +62,23 @@ void main() {
     );
   });
 
+  test('visible side starts and incoming hits predict new gold', () {
+    final d = ElementDeal(puzzles[20]);
+    d.gilded
+      ..clear()
+      ..add(2);
+    d.board[0] = d.board[1] = ElementTile.cup;
+    d.board[4] = ElementTile.cup4;
+    final view = visible(d);
+    expect(gildingEstimate(view, [1, 0], {1, 0}), {1, 0});
+    expect(gildingEstimate(view, [0, 1], {0, 1}), isEmpty);
+    final shot = d.inspect([4])!;
+    expect(
+      gildingEstimate(view, [4], shot.firstImpact),
+      d.gildingWave(shot, 0).difference(d.gilded),
+    );
+  });
+
   test('the visible vocabulary agrees with the engine for every piece', () {
     final deal = ElementDeal(puzzles.last);
     final elements = File('docs/levels/mechanics.csv')
@@ -92,6 +109,7 @@ void main() {
       expect(t.rank, piece.rank, reason: piece.name);
       expect(t.hits, piece.hits, reason: piece.name);
       expect(t.goalKey, piece.goalKey.visibleTile, reason: piece.name);
+      expect(t.trump, piece.trump, reason: piece.name);
       expect(t.traceableElement, piece.traceableElement, reason: piece.name);
       for (final suit in ElementTile.values.where((p) => p.pip)) {
         expect(
@@ -206,6 +224,7 @@ void main() {
           player,
           usage: usage,
           countSuggestedMoves: false,
+          allowOptionalPowers: true,
           recordChoices: false,
         );
         if (result.stars == 0) continue;

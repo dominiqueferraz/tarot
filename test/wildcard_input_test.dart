@@ -11,7 +11,7 @@ import 'element_board_fixture.dart';
 
 class _Supply extends Fake implements Random {
   @override
-  int nextInt(int max) => 3;
+  int nextInt(int max) => 1;
 }
 
 void main({Future<void> Function(WidgetTester)? capture}) {
@@ -45,11 +45,11 @@ void main({Future<void> Function(WidgetTester)? capture}) {
         Offset(deal.size.columnOf(i) + .5, deal.size.rowOf(i) + .5) * pitch;
     await tester.tapAt(center(at('A3')));
     await tester.pumpAndSettle();
-    expect(deal.board[at('G8')], ElementTile.mercury);
-    expect(deal.board[at('G7')], ElementTile.wild);
+    expect(deal.board[at('E4')], ElementTile.mercury);
+    expect(deal.board[at('E5')], ElementTile.wild);
     final before = deal.progress[ElementTile.mercury] ?? 0;
-    final gesture = await tester.startGesture(center(at('G8')));
-    await gesture.moveTo(center(at('G7')));
+    final gesture = await tester.startGesture(center(at('E4')));
+    await gesture.moveTo(center(at('E5')));
     await tester.pumpAndSettle();
     await capture?.call(tester);
     await gesture.up();

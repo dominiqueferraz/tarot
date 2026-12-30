@@ -10,6 +10,13 @@ extension BoardMarks on ElementDeal {
 
   Set<int> gildingWave(ElementStroke action, int index) {
     if (!_marksBoard(action)) return const {};
+    if (contactGilding) {
+      final visible = {...gilded};
+      for (var i = 0; i < index; i++) {
+        visible.addAll(_contactWave(action, i, visible));
+      }
+      return _contactWave(action, index, visible);
+    }
     final trace = _tracedGold(action);
     if (connectedGilding && !trace.any(gilded.contains)) {
       if (action.resolutions.isEmpty) return const {};
@@ -23,6 +30,60 @@ extension BoardMarks on ElementDeal {
     final gold = index == 0 ? trace : <int>{};
     _addBlastGold(action, index, gold);
     return gold..removeAll(masked);
+  }
+
+  Set<int> _contactWave(ElementStroke action, int index, Set<int> visible) {
+    final gold = index == 0 ? _tracedGold(action) : <int>{};
+    _addBlastGold(action, index, gold);
+    gold.removeAll(masked);
+    bool starts(int cell) =>
+        visible.contains(cell) || size.neighbours(cell).any(visible.contains);
+    final shot = action.resolutions.isEmpty ? null : action.resolutions[index];
+    final origin = shot?.origin ?? shot?.echoOrigin;
+    final fromGesture =
+        index == 0 && action.path.isNotEmpty && starts(action.path.first);
+    final ordered =
+        action.kind == ElementMove.order &&
+        (gilded.contains(action.path.first) ||
+            size.neighbours(action.path.first).any(gilded.contains));
+    final connected =
+        fromGesture ||
+        ordered ||
+        shot?.chainedGold == true ||
+        origin != null && starts(origin) ||
+        shot != null && shot.zincArcs.any((line) => starts(line.first)) ||
+        shot != null && shot.spellPaths.any((ray) => starts(ray.$2.first)) ||
+        gold.any(visible.contains);
+    if (index != 0 || !action.isShape) return connected ? gold : const {};
+    final remaining = _shapeRemovals(action).toSet();
+    final reached = <int>{if (connected) ...gold};
+    final pending = [...visible, ...reached];
+    while (pending.isNotEmpty) {
+      for (final cell in size.neighbours(pending.removeLast())) {
+        if (!remaining.remove(cell) || !reached.add(cell)) continue;
+        pending.add(cell);
+        if (gold.contains(cell)) {
+          for (final edge in gold) {
+            if (reached.add(edge)) pending.add(edge);
+          }
+        }
+      }
+    }
+    return reached;
+  }
+
+  Iterable<int> _shapeRemovals(ElementStroke action) sync* {
+    final wave = action.resolutions.first;
+    for (final cell in wave.disappearing) {
+      if (!action.burnouts.contains(cell) && !masked.contains(cell)) yield cell;
+    }
+    for (final cell in wave.vineHits) {
+      if (halfOpenScrolls.contains(cell) ||
+          openShutters.contains(cell) ||
+          flowers.contains(cell)) {
+        yield cell;
+      }
+    }
   }
 
   Set<int> _tracedGold(ElementStroke action) {
@@ -49,7 +110,10 @@ extension BoardMarks on ElementDeal {
       if (index > 0 ||
           wave.origin != null ||
           wave.zincArcs.isNotEmpty ||
-          wave.spellPaths.isNotEmpty) {
+          wave.spellPaths.isNotEmpty ||
+          contactGilding &&
+              (action.kind == ElementMove.advance ||
+                  action.kind == ElementMove.solitude)) {
         final hits = action.waveImpact(index);
         hits.removeWhere(
           (i) =>

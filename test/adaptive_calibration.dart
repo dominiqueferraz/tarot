@@ -188,6 +188,10 @@ class TrialDeal extends ElementDeal {
         if (path == null || rejected.length >= 32) {
           throw StateError('Stalled ${puzzle.id} turn $moves');
         }
+        if (triggersOptionalRite(this, path)) {
+          rejected.add(path);
+          continue;
+        }
         prepare(view, path);
         final build = path.length >= 3 && view.board[path.last].blankCard;
         final tap = path.length == 1 && view.board[path.first].numbered;

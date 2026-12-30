@@ -44,6 +44,7 @@ Result playBlind(
   TurnObserver? onTurn,
   MechanicUsage? usage,
   bool countSuggestedMoves = true,
+  bool allowOptionalPowers = false,
   bool recordChoices = true,
   bool measureRecovery = false,
   int? refillSeed,
@@ -82,6 +83,7 @@ Result playBlind(
       final paths = onTurn != null || watch ? <List<int>>[] : null;
       final path = player.choose(
         view,
+        allowOptionalPowers: allowOptionalPowers,
         escort: visibleEscort(d),
         magpie: d.animal == Companion.magpie,
         moth: d.animal == Companion.moth,
@@ -94,6 +96,10 @@ Result playBlind(
         throw StateError(
           'Stalled at ${puzzle.id} turn ${d.moves} with $rejected',
         );
+      }
+      if (!allowOptionalPowers && triggersOptionalRite(d, path)) {
+        rejected.add(path);
+        continue;
       }
       final track =
           usage != null &&

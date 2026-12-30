@@ -151,8 +151,10 @@ void main() {
       expect(h.paceFor(hard), RefillPace.master);
       expect(h.paceFor(puzzles.first), h.pace);
       final active = ActiveDeal(hard, (_) async {}, history: h);
-      expect(active.elements.puzzle.limit, 21);
-      h.record(active.elements.puzzle, 21, won: false);
+      expect(active.elements.puzzle.limit, 16);
+      final longer = ActiveDeal(puzzles[53], null, history: h);
+      expect(longer.elements.puzzle.limit, 18);
+      h.record(active.elements.puzzle, active.elements.puzzle.limit, won: false);
       await h.pending;
       final restored = CampaignPace(saved: state);
       expect(restored.paceFor(hard), RefillPace.retry);
@@ -368,7 +370,7 @@ void main() {
 
   test('088 keeps historical budgets and caps Master at the live limit', () {
     final current = puzzles[87];
-    final puzzle = catalog.savedDealPuzzle(current, 108);
+    final puzzle = current.withTargets(15, current.elements.goals);
     final previous = catalog.savedDealPuzzle(current, 90);
     expect(RefillPace.master.targets(previous).limit, 12);
     expect(RefillPace.master.targets(puzzle).limit, 14);

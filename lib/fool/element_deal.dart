@@ -53,6 +53,7 @@ typedef ElementRefill = ({
   List<ElementTile> board,
   Map<int, int> falls,
   Map<int, int> wallStrength,
+  Map<int, int> bellMarks,
   Set<Fence> fences,
   Set<int> vines,
   Set<int> stains,
@@ -69,6 +70,7 @@ typedef ElementResolution = ({
   bool chainedGold,
   List<List<int>> zincArcs,
   Set<int> pulse,
+  Map<int, Set<int>> echoes,
   Map<int, int> reflections,
   List<List<int>> reflectedPaths,
   List<(ScrollSpell, List<int>)> spellPaths,
@@ -240,10 +242,14 @@ abstract interface class ReplayPolicy {
   bool get legacyRotation;
   bool get legacyIntervals;
   bool get legacySupply;
+  bool get legacyRefillChoices;
+  bool get legacyLion;
+  bool get legacyBell;
   bool get legacyCardSupply;
   bool get legacyShapeRefill;
   bool get legacyGilding;
   bool get connectedGilding;
+  bool get contactGilding;
   bool get fixedScrolls;
   bool get plainScrolls;
   bool get legacyInteractions;
@@ -380,9 +386,14 @@ class ElementDeal {
   bool get legacyRotation => _rules.replay?.legacyRotation ?? false;
   bool get legacyIntervals => _rules.replay?.legacyIntervals ?? false;
   bool get legacySupply => _rules.replay?.legacySupply ?? false;
+  bool get legacyRefillChoices => _rules.replay?.legacyRefillChoices ?? false;
+  bool get legacyLion => _rules.replay?.legacyLion ?? false;
+  bool get legacyBell => _rules.replay?.legacyBell ?? false;
   bool get legacyCardSupply => _rules.replay?.legacyCardSupply ?? false;
   bool get legacyShapeRefill => _rules.replay?.legacyShapeRefill ?? false;
   bool get legacyGilding => _rules.replay?.legacyGilding ?? false;
+  bool get contactGilding =>
+      connectedGilding && (_rules.replay?.contactGilding ?? true);
   bool get connectedGilding => _rules.replay?.connectedGilding ?? true;
   int _substantialRefills = 0;
   bool get legacyInteractions => _rules.replay?.legacyInteractions ?? false;
@@ -735,6 +746,19 @@ class ElementDeal {
   bool get _hasMove =>
       options(traceDepth: 2, followOptionalGuide: false).isNotEmpty;
 
+  bool usesOptionalPower(ElementStroke stroke) =>
+      (lesson == null || level.optionalGuide) &&
+      (board[stroke.lionLanding ?? stroke.path.first].trump ||
+          stroke.kind == ElementMove.attract ||
+          stroke.resolutions.any((wave) => wave.echoOrigin != null));
+
+  bool get _hasRefillMove => legacyRefillChoices
+      ? _hasMove
+      : options(
+          traceDepth: 2,
+          followOptionalGuide: false,
+        ).any((stroke) => !usesOptionalPower(stroke));
+
   void _takeOver(Set<int> cover) {
     for (var i = 0; i < board.length; i++) {
       if (_canSpread(i)) cover.add(i);
@@ -910,11 +934,11 @@ class ElementDeal {
     );
   }
 
-  bool get hasBell =>
-      level.bellCell >= 0 && board[level.bellCell] == ElementTile.bell;
+  late final bellMarks = {for (final i in level.bellCells) i: 3};
+  bool get hasBell => bellMarks.isNotEmpty;
 
   bool _blocked(ElementOutline shape) =>
-      hasBell && shape.onEdge(level.bellCell) ||
+      bellMarks.keys.any(shape.onEdge) ||
       level.elasticEnds.any((i) => _anchoredEnd(i) && shape.onEdge(i)) ||
       fences.isNotEmpty && _crossesFence(shape._perimeter, closed: true) ||
       scrolls.any(shape.onEdge) ||
@@ -1053,7 +1077,7 @@ class ElementDeal {
       return;
     }
     yield* _wallStrength.keys;
-    if (hasBell) yield level.bellCell;
+    yield* bellMarks.keys;
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
       if (legacyInteractions
@@ -1111,7 +1135,7 @@ class ElementDeal {
       path,
       {
         if (o.diamond) ..._purificationTargets,
-        if (hasBell && o.inside.contains(level.bellCell)) level.bellCell,
+        ...bellMarks.keys.where(o.inside.contains),
         for (final (i, tile) in board.indexed)
           if (mark.tracesWith(tile) ||
               tile == ElementTile.wild && o.path.contains(i))
@@ -1794,6 +1818,7 @@ class ElementDeal {
                 chainedGold: false,
                 zincArcs: const [],
                 pulse: const {},
+                echoes: const {},
                 reflections: const {},
                 reflectedPaths: const [],
                 spellPaths: const [],
@@ -1949,11 +1974,14 @@ class ElementDeal {
     }
     if (hasBell &&
         (legacyAdjacency || board[path.first].pip) &&
-        path.length >= 2 &&
-        !covered(level.bellCell) &&
-        size.neighbours(path.last).contains(level.bellCell) &&
-        !fenced(path.last, level.bellCell)) {
-      yield _trace([...path, level.bellCell]);
+        path.length >= 2) {
+      for (final cell in bellMarks.keys) {
+        if (!covered(cell) &&
+            size.neighbours(path.last).contains(cell) &&
+            !fenced(path.last, cell)) {
+          yield _trace([...path, cell]);
+        }
+      }
     }
     if (path.length >= depth) return;
     for (final i in size.neighbours(path.last)) {
@@ -2322,7 +2350,7 @@ class ElementDeal {
       _prepareLesson(incoming);
     }
     if (!finished && inkGrew && !_hasMove) _takeOver(stains);
-    if (!finished && !_guidedSupply && !_hasMove) {
+    if (!finished && !_guidedSupply && !_hasRefillMove) {
       if (stroke.kind == ElementMove.renew) {
         _restorePair(preservePieces: true);
       } else {
@@ -2331,10 +2359,23 @@ class ElementDeal {
     }
     if (!finished && vineCount > 0 && vines.length == vineCount) {
       _extendVine();
+      if (!finished &&
+          !legacyRefillChoices &&
+          !_guidedSupply &&
+          !_hasRefillMove) {
+        _restoreMove(incoming);
+      }
       if (level.hasObstacleCounter) _countObstacles();
     }
     finishShapes?.call();
     _revealScrolls();
+    if (finishShapes != null &&
+        !legacyRefillChoices &&
+        !finished &&
+        !_guidedSupply &&
+        !_hasRefillMove) {
+      _restoreMove(incoming);
+    }
     if (moves == legacySaltMoves) {
       for (var i = 0; i < board.length; i++) {
         if (board[i] == ElementTile.legacySemi) board[i] = ElementTile.semi;
@@ -2538,10 +2579,12 @@ class ElementDeal {
       }
     }
     if (best != null) {
+      final previous = {for (final i in best.path) i: board[i]};
       for (final i in best.path) {
         board[i] = suit;
       }
-      return;
+      if (legacyRefillChoices || _hasRefillMove) return;
+      previous.forEach((i, tile) => board[i] = tile);
     }
     for (var i = 0; i < board.length; i++) {
       if (!board[i].pip || covered(i)) continue;

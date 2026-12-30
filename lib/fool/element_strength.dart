@@ -106,7 +106,9 @@ extension StrengthMoves on ElementDeal {
             covered(cell) ||
             fenced(path.last, cell) ||
             cell != homeCell && board[cell] == ElementTile.water ||
-            board[cell] == ElementTile.elastic) {
+            (legacyLion
+                ? board[cell] == ElementTile.elastic
+                : board[cell].fixedObstacle)) {
           break;
         }
         path.add(cell);
@@ -245,6 +247,7 @@ extension _ZincDischarge on ElementDeal {
             chainedGold: false,
             zincArcs: const [],
             pulse: const {},
+            echoes: const {},
             reflections: const {},
             reflectedPaths: const [],
             spellPaths: const [],

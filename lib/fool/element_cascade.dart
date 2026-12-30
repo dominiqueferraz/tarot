@@ -321,6 +321,7 @@ extension ElementCascade on ElementDeal {
     board: List.of(board),
     falls: Map.of(falls),
     wallStrength: Map.of(_wallStrength),
+    bellMarks: Map.of(bellMarks),
     fences: Set.of(fences),
     vines: Set.of(vines),
     stains: Set.of(stains),
@@ -385,6 +386,7 @@ extension ElementCascade on ElementDeal {
     final ironSparks = _ironSparkHits(sparkHits);
     var pending = cards.toList();
     var goldCards = const <int>{};
+    var goldEcho = false;
     ({int origin, ElementTile card, Set<int> cells, _RayFeedback? paths})? echo;
     var active = this;
     var ageing = initialAgeing ?? <int>{};
@@ -560,7 +562,7 @@ extension ElementCascade on ElementDeal {
           : 1;
       bool disappears(int cell) =>
           (active.board[cell] != ElementTile.bell ||
-              active._owed(ElementTile.bell) == 1) &&
+              active.bellMarks[cell] == 1) &&
           active.board[cell] != ElementTile.lead &&
           (active.board[cell] == ElementTile.stone
               ? active.wallStrengthAt(cell) <= damage
@@ -618,20 +620,28 @@ extension ElementCascade on ElementDeal {
         }
       }
       pending.removeWhere(clear.contains);
-      final rings = active.hasBell && clear.contains(active.level.bellCell);
-      final pulse = rings
-          ? active._echoSelection(clear, pending, {
-              if (!legacyOpeningRules)
-                for (final cell in active.vines)
-                  if (!vineHits.contains(cell) &&
-                      !(legacyAdjacency &&
-                          active.size
-                              .neighbours(cell)
-                              .any((i) => clear.contains(i) && disappears(i))))
-                    cell,
-              if (!legacyAdjacency) ...active.stains.difference(inkHits),
-            })
-          : const <int>{};
+      final echoes = <int, Set<int>>{};
+      final pulse = <int>{};
+      for (final cell in active.bellMarks.keys.where(clear.contains)) {
+        final chosen = active._echoSelection(
+          {...clear, ...pulse},
+          pending,
+          {
+            if (!legacyOpeningRules)
+              for (final cell in active.vines)
+                if (!vineHits.contains(cell) &&
+                    !(legacyAdjacency &&
+                        active.size
+                            .neighbours(cell)
+                            .any((i) => clear.contains(i) && disappears(i))))
+                  cell,
+            if (!legacyAdjacency) ...active.stains.difference(inkHits),
+          },
+          legacyBell ? 3 : active.bellMarks[cell]!,
+        );
+        echoes[cell] = chosen;
+        pulse.addAll(chosen);
+      }
       for (final cell in pulse) {
         if (active.board[cell].pip) {
           clear.add(cell);
@@ -660,10 +670,13 @@ extension ElementCascade on ElementDeal {
       stages.add((
         chainedGold: repeat == null
             ? goldCards.contains(origin)
+            : contactGilding
+            ? goldEcho
             : stages.last.chainedGold,
         echoOrigin: repeat?.origin,
         zincArcs: arcs,
         pulse: pulse,
+        echoes: echoes,
         reflections: reflections ?? const {},
         reflectedPaths: paths?.reflections ?? const [],
         spellPaths: paths?.spells ?? const [],
@@ -734,10 +747,27 @@ extension ElementCascade on ElementDeal {
       if (!_guidedSupply) active._limitRefills(drawn);
       if (level.gilding && connectedGilding) {
         final shot = stages.last;
-        final spreads =
-            shot.chainedGold ||
-            gilded.contains(shot.origin) ||
-            gilded.contains(shot.echoOrigin);
+        final coverage = contactGilding
+            ? gildingWave(
+                ElementStroke._(
+                  kind,
+                  path,
+                  stages.first.targets,
+                  resolutions: stages,
+                ),
+                stages.length - 1,
+              )
+            : const <int>{};
+        final spreads = contactGilding
+            ? isShape &&
+                      (kind == ElementMove.rectangle ||
+                          kind == ElementMove.diamond)
+                  ? coverage.contains(path.first)
+                  : coverage.isNotEmpty
+            : shot.chainedGold ||
+                  gilded.contains(shot.origin) ||
+                  gilded.contains(shot.echoOrigin);
+        if (echo != null && origin != null) goldEcho = spreads;
         goldCards = {
           for (final cell in pending)
             if (goldCards.contains(cell) ||
@@ -835,6 +865,9 @@ extension ElementCascade on ElementDeal {
     presses
       ..clear()
       ..addAll(other.presses);
+    bellMarks
+      ..clear()
+      ..addAll(other.bellMarks);
     _wallStrength
       ..clear()
       ..addAll(other._wallStrength);

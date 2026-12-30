@@ -45,8 +45,9 @@ void main() {
         expect(old.play(old.elasticPaths.first), isTrue);
         expect(old.progress[ElementTile.elastic], 2);
         final ends = puzzle.elements.elasticEnds;
-        expect(ends, hasLength(6));
-        expect(puzzle.elements.goals[ElementTile.elastic], 3);
+        final pairs = puzzle.elements.goals[ElementTile.elastic]!;
+        expect(pairs, greaterThanOrEqualTo(3));
+        expect(ends, hasLength(2 * pairs));
         for (final start in ends) {
           final d = ElementDeal(puzzle);
           final routes = d.elasticPaths.where((path) => path.first == start);
@@ -58,7 +59,7 @@ void main() {
         String? saved;
         Future<void> save(String? value) async => saved = value;
         var active = ActiveDeal(puzzle, save, refillRandom: Random(number));
-        for (var count = 1; count <= 3; count++) {
+        for (var count = 1; count <= pairs; count++) {
           final deal = active.elements;
           final path = deal.elasticPaths.last;
           expect(deal.play(path), isTrue);
@@ -69,7 +70,7 @@ void main() {
           expect(active.elements.progress[ElementTile.elastic], count);
           expect(
             active.elements.board.where((t) => t == ElementTile.elastic),
-            hasLength(6 - 2 * count),
+            hasLength(ends.length - 2 * count),
           );
         }
       }
@@ -230,10 +231,13 @@ void main() {
             legacyGoalSupply: version < 86,
             legacyRotation: version < 88,
             legacyIntervals: version < 89,
+            legacyLion: version < 110,
+            legacyBell: version < 110,
             legacyCardSupply: version < 106,
             legacyShapeRefill: version < 100,
             legacyGilding: version <= 90,
             connectedGilding: version >= 98,
+            contactGilding: version >= 108,
             fixedScrolls: version <= 93,
             plainScrolls: version < 109,
             legacyOpeningRules: version < 74,

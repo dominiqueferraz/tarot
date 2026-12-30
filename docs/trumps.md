@@ -2,6 +2,12 @@
 
 The element campaign includes twelve board trumps, from the Fool through Strength. The element campaign uses authored opening trumps for teaching and reprises. Apart from the second Fool on 019, additional trumps come from the [Arcana reserve gauge](mechanics.md#arcana-reserve). The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
 
+## Gilding
+
+Apply the [Gilding rule](mechanics.md#water-and-obstacles) to the Popess’s sweep, Strength’s circle, the Chariot’s exposed targets and the Hermit’s isolated pips. The Lovers fire from the heart. The Pope repeats a connected blast with its connection intact. An Emperor starting on or beside Gilding connects every order. Otherwise check each ordered card where it fires, including contact with Gilding from earlier waves.
+
+The Fool, Magician, Empress and Justice rearrange or change pieces without spreading Gilding. The Wheel rotates existing Gilding with the board.
+
 ## The Fool in the redesign
 
 **New Beginnings.** Tap the jester’s cap to rearrange the pieces in play. Look for squares and diamonds. [Shuffle and turn order](mechanics.md#playable-fool-prologue)

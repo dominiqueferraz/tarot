@@ -1255,7 +1255,7 @@ Future<void> replayElementChapter(
     if (focused) {
       if (puzzle.id != opening) continue;
       if (vinesOnly) expect(puzzle.elements.vines, isNotEmpty);
-      if (bellsOnly) expect(puzzle.elements.bellCell, greaterThanOrEqualTo(0));
+      if (bellsOnly) expect(puzzle.elements.bellCells, isNotEmpty);
       if (directionalOnly) expect(puzzle.elements.facing, isNotEmpty);
     } else {
       if (startAt != null && puzzle.id.compareTo(startAt) < 0) continue;
@@ -1265,7 +1265,7 @@ Future<void> replayElementChapter(
           !const {'178', '182', '183', '201', '234'}.contains(puzzle.id)) {
         continue;
       }
-      if (bellsOnly && puzzle.elements.bellCell < 0) continue;
+      if (bellsOnly && puzzle.elements.bellCells.isEmpty) continue;
       if (vinesOnly && puzzle.elements.vines.isEmpty) continue;
       if (directionalOnly || bellsOnly || vinesOnly) await launch(puzzle.id);
     }

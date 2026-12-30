@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 109
+## Playable deals · version 111
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -21,17 +21,17 @@ On 017, C4 carries Water and F3 and F5 cover the two opening Salt grains. The pu
 | 011 | Normal | 8 × 6 | 32 | 16 salt, 18 wand | 3 |
 | 012 | Normal | 6 × 5 | 36 | 10 salt, 18 cup | 0 |
 | 013 | Normal | 6 × 6 | 36 | 5 salt, 12 wand, 3 scroll | 0 |
-| 014 | Normal | 6 × 5 | 36 | 5 salt, 3 scroll | 0 |
+| 014 | Normal | 6 × 5 | 36 | 5 salt, 4 scroll | 0 |
 | 015 | Normal | 7 × 5 | 36 | 5 salt, 3 coin, 3 scroll | 0 |
 | 016 | Normal | 7 × 7 | 33 | 12 salt, 3 scroll | 1 |
 | 017 | Hard | 7 × 6 | 24 | puppy, 4 salt, 3 scroll | 0 |
-| 018 | Normal | 8 × 8 | 32 | 10 salt, 15 coin, 3 scroll | 0 |
+| 018 | Normal | 8 × 8 | 32 | 8 salt, 15 coin, 4 scroll | 0 |
 | 019 | Normal | 8 × 6 | 36 | 10 salt, 3 scroll | 1 |
 | 020 | Normal | 8 × 8 | 36 | 6 salt, 3 scroll, 9 wand | 0 |
-| 021 | Normal | 7 × 7 | 36 | 9 salt, 48 gilding | 0 |
+| 021 | Normal | 7 × 7 | 29 | 9 salt, 48 gilding | 0 |
 | 022 | Normal | 7 × 6 | 36 | puppy, 9 salt, 3 scroll | 0 |
-| 023 | Normal | 7 × 7 | 36 | 3 salt, 43 gilding | 0 |
-| 024 | Hard | 8 × 8 | 24 | 9 salt, 3 scroll | 0 |
+| 023 | Normal | 7 × 7 | 25 | 6 salt, 43 gilding | 0 |
+| 024 | Hard | 8 × 8 | 24 | 8 salt, 4 scroll | 0 |
 
 ### 005 · The Ferryman’s Fare
 
@@ -45,7 +45,7 @@ The optional Wands trace G2–G3–G4 stops at the first grain. The suggested B3
 
 ### 013 · The Upper Basin
 
-The Wands at C3–D3–E3 reach E4. Unroll halfway to show the Water inscription, highlight its row and explain the deadline. The Swords at F3–F4 unroll it fully before the row strike. Use the piece revealed on this deal in the spoken cell label. The first missed follow-up points to the scroll at its new position and explains why it unrolled. The next trace dismisses the explanation without spending an extra move.
+The Wands at C3–D3–E3 reach E4. Unroll halfway to show the Water inscription, highlight its row and explain the deadline. The Swords at F3–F4 unroll it fully before the row strike. Use the piece revealed on this deal in the spoken cell label. The first missed follow-up points to the scroll at its new position and explains why it rolled shut. The next trace dismisses the explanation without spending an extra move.
 
 ### 016 · The Drawbridge
 
@@ -76,8 +76,8 @@ With the final opening, the two average-player cohorts cleared 196 and 203 of 25
 | 016 · The Drawbridge | Demonstrate Purification and compare actual first refills. Check whether the player can repeat the taught solution without reading the new board. |
 | 019 · Lamp and Line | Check that guidance ends with the required shuffle. Test the [second Fool](../trumps.md#the-fool-in-the-redesign) with a tap, another trace and a cancelled touch. |
 | 020 · The Mooring | With the [reserve](../mechanics.md#arcana-reserve) unlocked, show the optional charging example. Check charge on a miss, stock on an award, an alternative opening and the earned card at victory. Skip the lesson when playing ahead without the unlock. |
-| 021 · The Landing Light | Start with 47 ungilded squares. Suggest a legal stroke that spreads gold from the current seed. If none is available, point out the seed. Compare a connected move with an unrelated trace. Check the counter between waves and the settled board. |
-| 022 · Slack Water | Start with 40 ungilded squares. Check the puppy’s return, escape and landing against [Gilding](../mechanics.md#water-and-obstacles). Keep the old gauge prompt off this board. |
+| 021 · The Landing Light | Start with 47 ungilded squares. Suggest a legal stroke that spreads gold from the current seed. If none is available, point out the seed. Compare a side start, a crossing, a connected sweep and an unrelated trace. Check the counter between waves and the settled board. |
+| 022 · Slack Water | Check the puppy’s return and escape with Scrolls. Gilding practice resumes on 023. Keep the old gauge prompt off this board. |
 
 ## Earlier design and playtests
 

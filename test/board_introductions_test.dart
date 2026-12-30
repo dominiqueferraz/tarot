@@ -130,10 +130,57 @@ void main() {
       expect(deal.lesson, isNull);
     });
   }
+  testWidgets('a remote square sweep spreads Gilding beside the seed', (
+    tester,
+  ) async {
+    await open(tester, '021', 'en', 6);
+    final deal = tester
+        .widget<ElementPage>(find.byType(ElementPage))
+        .active!
+        .elements;
+    expect(deal.gilded, {deal.size.parseCell('E4')});
+    await dragStroke(tester, 'A2 D2 D5 A5 A2', size: deal.size);
+    expect(
+      deal.gilded.map(deal.size.cellLabel),
+      unorderedEquals(
+        'E4 E5 D5 A2 B2 C2 D2 D3 D4 C5 B5 A5 A4 A3 C3 E2 A1'.split(' '),
+      ),
+    );
+    for (final cell in ['E4', 'E5', 'D5', 'C3', 'A1']) {
+      expect(find.byKey(ValueKey('gilded-$cell')), findsOneWidget);
+    }
+  });
+
+  testWidgets('the guide can start alongside gold and trace away', (
+    tester,
+  ) async {
+    await open(tester, '021', 'en', 55);
+    final deal = tester
+        .widget<ElementPage>(find.byType(ElementPage))
+        .active!
+        .elements;
+    expect(deal.gilded, {deal.size.parseCell('A7')});
+    expect(deal.suggestedStroke!.path.map(deal.size.cellLabel), ['A6', 'B6']);
+    await dragStroke(tester, 'A6 B6', size: deal.size);
+    expect(
+      deal.gilded.map(deal.size.cellLabel),
+      unorderedEquals(['A7', 'A6', 'B6']),
+    );
+    expect(find.text(english.gildingHint), findsNothing);
+  });
+
   testWidgets(
     'an isolated start explains gold without suggesting a false connection',
     (tester) async {
-      await open(tester, '021', 'en', 123);
+      final source = jsonDecode(catalogSource);
+      final original = catalog;
+      addTearDown(() => catalog = original);
+      final rows = source['puzzles'][20]['board'] as List;
+      rows[4] = 'SSOSSW_';
+      rows[5] = 'CCOC>__';
+      rows[6] = 'WCOOCC_';
+      catalog = PuzzleCatalog.parse(jsonEncode(source));
+      await open(tester, '021', 'en', 5);
       final deal = tester
           .widget<ElementPage>(find.byType(ElementPage))
           .active!

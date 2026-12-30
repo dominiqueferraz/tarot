@@ -10,6 +10,112 @@ import 'blind_calibration.dart';
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final puzzles = PuzzleCatalog.parse(source).puzzles;
+  for (final puzzle in puzzles.where(
+    (p) => p.elements.companion == Companion.lion,
+  )) {
+    test('${puzzle.id} has a route to the den after each obstacle removal', () {
+      final opening = ElementDeal(puzzle);
+      final start = opening.animalCell!;
+      final den = opening.homeCell!;
+      final obstacles = [
+        ...opening.shutters,
+        for (final (i, t) in opening.board.indexed)
+          if (t.fixedObstacle) i,
+      ];
+      final graph = <int, Set<int>>{};
+      for (var mask = 0; mask < 1 << obstacles.length; mask++) {
+        final clear = {
+          for (final (j, i) in obstacles.indexed)
+            if (mask & (1 << j) != 0) i,
+        };
+        final deal = ElementDeal(puzzle);
+        deal.shutters.removeAll(clear);
+        for (final (i, t) in deal.board.indexed) {
+          if (i != den &&
+              !deal.masked.contains(i) &&
+              (!t.fixedObstacle || clear.contains(i))) {
+            deal.board[i] = ElementTile.wand;
+          }
+        }
+        graph.clear();
+        final queue = [start];
+        for (var n = 0; n < queue.length; n++) {
+          final from = queue[n];
+          if (from == den || graph.containsKey(from)) continue;
+          deal.animalCell = from;
+          deal.board[from] = ElementTile.water;
+          final targets = deal.lionLandings;
+          deal.board[from] = ElementTile.wand;
+          expect(
+            targets.intersection(obstacles.toSet().difference(clear)),
+            isEmpty,
+          );
+          graph[from] = targets;
+          queue.addAll(targets);
+        }
+        final reachable = {den};
+        while (true) {
+          final before = reachable.length;
+          reachable.addAll(
+            graph.keys.where((i) => graph[i]!.any(reachable.contains)).toList(),
+          );
+          if (before == reachable.length) break;
+        }
+        expect(
+          reachable,
+          containsAll(graph.keys),
+          reason: '${puzzle.id} cleared $clear',
+        );
+      }
+    });
+    test('${puzzle.id} can still play when no lion jump is open', () {
+      for (var seed = 0; seed < 40; seed++) {
+        final deal = ElementDeal(puzzle, refillSeed: seed);
+        for (final path in sampleMoves(puzzle, seed)) {
+          if (!deal.companionHome) {
+            for (final cell in deal.lionLandings) {
+              expect(
+                deal.board[cell].fixedObstacle || deal.covered(cell),
+                isFalse,
+              );
+            }
+            if (deal.lionLandings.isEmpty) {
+              expect(
+                deal.options(),
+                isNotEmpty,
+                reason: '${puzzle.id} $seed ${deal.moves}',
+              );
+            }
+          }
+          expect(deal.play(path), isTrue);
+        }
+        expect(deal.finished, isTrue);
+      }
+    });
+  }
+  test('other moves reopen blocked Lion jumps on 254 and 258', () {
+    for (final (level, seed, count, cell, moves) in [
+      (254, 17, 13, 'C3', 'A4 B4 C4;D5 D4 C4;D4 C4 B4;F6 F7;F7 F6;D4 C4 B4'),
+      (258, 16, 31, 'F6', 'F2 F3;F4'),
+    ]) {
+      final puzzle = puzzles[level - 1];
+      final deal = ElementDeal(puzzle, refillSeed: seed);
+      for (final path in sampleMoves(puzzle, seed).take(count)) {
+        expect(deal.play(path), isTrue);
+      }
+      expect(deal.animalCell, deal.size.parseCell(cell));
+      expect(deal.lionLandings, isEmpty);
+      for (final path in moves.split(';')) {
+        expect(
+          deal.play(path.split(' ').map(deal.size.parseCell).toList()),
+          isTrue,
+        );
+      }
+      expect(deal.lionLandings, isNotEmpty);
+      expect(deal.remaining, greaterThan(0));
+    }
+  });
+
   for (final puzzle in puzzles.where((p) => p.scene.isStrength)) {
     test('${puzzle.id} resolves Zinc arcs and Elastic pairs on live draws', () {
       final level = puzzle.elements;

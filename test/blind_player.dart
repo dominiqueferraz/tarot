@@ -151,6 +151,19 @@ class _Grid {
   }
 }
 
+void _includeSpells(View view, Set<int> affected) {
+  final size = view.size;
+  final pending = size.scrollDirections.keys.where(affected.contains).toList();
+  for (var n = 0; n < pending.length; n++) {
+    final origin = pending[n];
+    for (final cell in blastEstimate(view, origin, origin, estimate: true)) {
+      if (affected.add(cell) && size.scrollDirections.containsKey(cell)) {
+        pending.add(cell);
+      }
+    }
+  }
+}
+
 Set<int> gildingEstimate(
   View view,
   List<int> path,
@@ -168,16 +181,57 @@ Set<int> gildingEstimate(
         first == Tile.lovers ||
         first == Tile.antimony ||
         first.popess ||
-        first == Tile.strength)
+        first == Tile.strength ||
+        first == Tile.chariot ||
+        first == Tile.hermit) ...{
+      path.first,
       ...affected,
+    },
   };
-  final connected = (perimeter ?? path).any(size.gilded.contains);
+  bool starts(int cell) =>
+      size.gilded.contains(cell) ||
+      size.neighbours(cell).any(size.gilded.contains);
+  final spells = size.scrollDirections.keys.where(affected.contains);
+  if (spells.isNotEmpty) reach.addAll(affected);
+  var connected =
+      starts(path.first) ||
+      spells.any(starts) ||
+      reach.any(size.gilded.contains);
   if (!connected) reach.clear();
+  if (perimeter != null) {
+    final remaining = <int>{};
+    for (final i in affected) {
+      final tile = board[i];
+      if (tile.numbered ||
+          tile.hits > 1 ||
+          tile == Tile.lead ||
+          tile == Tile.bell && (view.goals[Tile.bell] ?? 0) != 1 ||
+          size.scrolls.contains(i) && !size.halfOpenScrolls.contains(i) ||
+          size.shutters.contains(i) && !size.openShutters.contains(i)) {
+        continue;
+      }
+      remaining.add(i);
+    }
+    final pending = [...size.gilded, ...reach];
+    while (pending.isNotEmpty) {
+      for (final cell in size.neighbours(pending.removeLast())) {
+        if (!remaining.remove(cell) || !reach.add(cell)) continue;
+        pending.add(cell);
+        if (!connected && perimeter.contains(cell)) {
+          connected = true;
+          for (final edge in perimeter) {
+            if (reach.add(edge)) pending.add(edge);
+          }
+        }
+      }
+    }
+  }
   for (final cell in affected) {
-    if ((connected || size.gilded.contains(cell)) &&
-        board[cell].numbered &&
-        cell != path.first) {
-      reach.addAll(blastEstimate(view, cell, cell, estimate: true));
+    if (board[cell].numbered && !path.contains(cell)) {
+      final blast = blastEstimate(view, cell, cell, estimate: true);
+      if (connected || starts(cell) || blast.any(size.gilded.contains)) {
+        reach.addAll(blast);
+      }
     }
   }
   return reach
@@ -416,6 +470,13 @@ final class BlindPlayer {
           if (to == start) continue;
           if (tile == Tile.water ||
               tile == Tile.elastic ||
+              tile.isIron ||
+              tile == Tile.stone ||
+              tile == Tile.shield ||
+              tile == Tile.mirror ||
+              tile == Tile.cogwheel ||
+              tile == Tile.bell ||
+              grid.shutters.contains(to) ||
               grid.stains.contains(to) ||
               grid.vines.contains(to) ||
               grid.flowers.contains(to) ||
@@ -594,6 +655,7 @@ final class BlindPlayer {
 
   List<int>? choose(
     View view, {
+    bool allowOptionalPowers = false,
     bool magpie = false,
     bool moth = false,
     bool squirrel = false,
@@ -604,11 +666,21 @@ final class BlindPlayer {
   }) {
     final p = _skill, board = view.board, size = view.size;
     _before = view.goals;
-    if (view.hint case final hint? when rejected.isEmpty && !delayedLearning) {
-      _learn(view, hint);
-    }
-    if (view.hint != null &&
+    bool usesPower(List<int> path) =>
+        !allowOptionalPowers &&
+        (board[path.first].trump ||
+            board[path.last].trump &&
+                (lion && path.first == escort?.start ||
+                    board[path.last] == Tile.lovers));
+    final suggested = view.hint;
+    final eligible =
+        suggested != null &&
         rejected.isEmpty &&
+        (!view.optional || !usesPower(suggested));
+    if (eligible && !delayedLearning) {
+      _learn(view, suggested);
+    }
+    if (eligible &&
         (!view.optional || _random.nextDouble() < .85 - .4 * p.planning)) {
       return view.hint;
     }
@@ -629,7 +701,7 @@ final class BlindPlayer {
         squirrel: squirrel,
         lion: lion,
       );
-      if (route != null) {
+      if (route != null && !usesPower(route)) {
         considered?.add(route);
         return route;
       }
@@ -707,6 +779,7 @@ final class BlindPlayer {
       bool demonstrated = false,
       int challenge = 0,
     }) {
+      if (usesPower(path)) return;
       if (rejected.any(
         (r) =>
             r.length == path.length &&
@@ -765,15 +838,17 @@ final class BlindPlayer {
           remember = ++matches == 1 || _random.nextInt(matches) == 0;
         }
       }
+      final affected = hits.toSet();
+      if (size.scrolls.isNotEmpty && size.gilding) {
+        _includeSpells(view, affected);
+      }
+      final freshGold = size.gilding && view.goals.containsKey(Tile.gilding)
+          ? gildingEstimate(view, path, affected, perimeter: perimeter).length
+          : 0;
       final pressing =
           noticed &&
           !lapse &&
-          (size.gilding &&
-                  view.goals.containsKey(Tile.gilding) &&
-                  (perimeter ?? path).any(size.gilded.contains) &&
-                  (perimeter ?? (board[path.first].numbered ? hits : path)).any(
-                    (i) => !size.gilded.contains(i) && board[i] != Tile.water,
-                  ) ||
+          (freshGold > 0 ||
               size.canalGates.any(hits.contains) ||
               size.flowers.any(hits.contains) ||
               size.stains.length >= 16 && size.stains.any(hits.contains) ||
@@ -791,24 +866,8 @@ final class BlindPlayer {
       if (!noticed && samples.isNotEmpty) return;
       var value = 0.0;
       var volume = 0;
-      final affected = hits.toSet();
       if (size.scrolls.isNotEmpty) {
-        final pending = size.scrollDirections.keys
-            .where(affected.contains)
-            .toList();
-        for (var n = 0; n < pending.length; n++) {
-          final origin = pending[n];
-          for (final cell in blastEstimate(
-            view,
-            origin,
-            origin,
-            estimate: true,
-          )) {
-            if (affected.add(cell) && size.scrollDirections.containsKey(cell)) {
-              pending.add(cell);
-            }
-          }
-        }
+        if (!size.gilding) _includeSpells(view, affected);
         value +=
             size.scrolls.where(affected.contains).length * 4 +
             size.halfOpenScrolls.where(affected.contains).length * 55;
@@ -836,16 +895,11 @@ final class BlindPlayer {
       if (size.canalGates.isNotEmpty && focus.contains(Tile.canal)) {
         value += 9 * size.canalGates.where(affected.contains).length;
       }
-      if (size.gilding && view.goals.containsKey(Tile.gilding)) {
-        final fresh = gildingEstimate(
-          view,
-          path,
-          affected,
-          perimeter: perimeter,
-        ).length;
-        value += fresh * (focus.contains(Tile.gilding) ? 1.7 : .8);
+      if (freshGold > 0) {
+        value += freshGold * (focus.contains(Tile.gilding) ? 1.7 : .8);
       }
       for (final i in affected) {
+        if (size.bellMarks[i] case final marks?) value += marks;
         if (size.facing.containsKey(i) ||
             board[i] == Tile.stone ||
             board[i].isIron) {
@@ -1156,6 +1210,7 @@ final class BlindPlayer {
         lion: lion,
         onlyMove: true,
       );
+      if (fallback != null && usesPower(fallback)) return null;
       if (fallback != null) considered?.add(fallback);
       return fallback;
     }
