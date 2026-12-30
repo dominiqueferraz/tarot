@@ -80,7 +80,7 @@ class _MechanicPagesState extends State<MechanicPages> {
         children: [
           Expanded(
             child: indexOpen
-                ? SingleChildScrollView(
+                ? _GuideScrollView(
                     child: Column(
                       children: [
                         for (final (i, lesson) in lessons.indexed)
@@ -102,7 +102,7 @@ class _MechanicPagesState extends State<MechanicPages> {
                       if (i != selected) widget.onRead?.call(i);
                       setState(() => selected = i);
                     },
-                    itemBuilder: (context, i) => SingleChildScrollView(
+                    itemBuilder: (context, i) => _GuideScrollView(
                       key: PageStorageKey(lessons[i].$1),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -174,6 +174,46 @@ class _MechanicPagesState extends State<MechanicPages> {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _GuideScrollView extends StatefulWidget {
+  const _GuideScrollView({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<_GuideScrollView> createState() => _GuideScrollViewState();
+}
+
+class _GuideScrollViewState extends State<_GuideScrollView> {
+  final controller = ScrollController();
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final chapter = ChapterTheme.of(context);
+    return RawScrollbar(
+      controller: controller,
+      thumbVisibility: true,
+      trackVisibility: true,
+      interactive: true,
+      thickness: 5,
+      radius: const Radius.circular(3),
+      trackRadius: const Radius.circular(3),
+      thumbColor: chapter.ink.withValues(alpha: .72),
+      trackColor: chapter.ink.withValues(alpha: .10),
+      child: SingleChildScrollView(
+        controller: controller,
+        padding: const EdgeInsets.symmetric(horizontal: 9),
+        child: widget.child,
       ),
     );
   }

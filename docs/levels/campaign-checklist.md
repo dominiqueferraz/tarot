@@ -2,6 +2,11 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## How to Play scrolling · December 30 · version 118
+
+- [x] On the owner’s request, checked persistent scrollbars in the index and lessons, independent scroll positions, fixed controls and horizontal paging in English, Portuguese and Spanish at 360 × 700 and 820 × 1180. Flutter analysis and all 20 guide tests passed on the branch based on `7f8d443`.
+- [x] Opened 018, selected Squares and rectangles from the index and scrolled it on the Tarot Duo Tests iOS simulator and shared Android tablet emulator. Verified the scrollbar visually on iOS. Physical devices remain unchecked.
+
 ## How to Play · December 30 · version 118
 
 - [x] Checked the [level-specific guide](../product-requirements.md#how-to-play) on the rebalanced catalog at `46b5e80`. Exercised first visits and replays across all 260 deals in English, Portuguese and Spanish. Compared the index and captions with learned topics, the active companion, level supply, usable trumps and the order of introductions.

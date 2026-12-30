@@ -16,6 +16,67 @@ import 'element_replays.dart';
 
 void main() {
   setUpElementBoard();
+  for (final language in ['en', 'pt', 'es']) {
+    for (final size in [const Size(360, 700), const Size(820, 1180)]) {
+      testWidgets('scrollable lessons and index in $language at $size', (
+        tester,
+      ) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = size;
+        addTearDown(tester.view.reset);
+        final s = lookupAppLocalizations(Locale(language));
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            catalog: catalog,
+            artwork: art,
+            initialLanguage: language,
+            unlockedPuzzle: '260',
+          ),
+        );
+        await tester.tap(find.text(s.play));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip(s.howToPlay));
+        await tester.pumpAndSettle();
+        final guide = find.byType(MechanicPages);
+        final bar = find.descendant(
+          of: guide,
+          matching: find.byType(RawScrollbar),
+        );
+        final index = find.byTooltip(s.helpIndex);
+        final header = tester.getCenter(find.text(s.howToPlay));
+        final control = tester.getCenter(index);
+        Future<void> scroll() async {
+          final widget = tester.widget<RawScrollbar>(bar);
+          expect(widget.thumbVisibility, isTrue);
+          expect(widget.trackVisibility, isTrue);
+          final position = widget.controller!.position;
+          expect(position.maxScrollExtent, greaterThan(0));
+          expect(position.pixels, 0);
+          await tester.drag(bar, const Offset(0, -140));
+          await tester.pumpAndSettle();
+          expect(position.pixels, greaterThan(0));
+          expect(tester.getCenter(find.text(s.howToPlay)), header);
+          expect(tester.getCenter(index), control);
+        }
+
+        await scroll();
+        await tester.tap(index);
+        await tester.pumpAndSettle();
+        await scroll();
+        await tester.ensureVisible(find.text(s.helpRectanglesTitle));
+        await tester.tap(find.text(s.helpRectanglesTitle));
+        await tester.pumpAndSettle();
+        await scroll();
+        await tester.drag(find.byType(PageView), Offset(-size.width * .8, 0));
+        await tester.pumpAndSettle();
+        expect(tester.widget<RawScrollbar>(bar).controller!.offset, 0);
+        await tester.tap(find.byTooltip(s.close));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
   test('saved scroll help keeps its unlock and writes the new name', () async {
     List<String>? saved;
     final help = HelpProgress(
