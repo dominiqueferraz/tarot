@@ -57,14 +57,15 @@ void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final puzzles = PuzzleCatalog.parse(source).puzzles;
 
-  test('blind players can choose direct bands and productive detours', () {
+  test('blind players find every legal straight and bent band', () {
     for (final p in puzzles.where((p) => p.elements.hasElastic)) {
       final deal = ElementDeal(p);
       final view = visible(deal);
       final ends = p.elements.elasticEnds;
-      final starts = <int>{};
-      var direct = false, detour = false;
-      for (var seed = 0; seed < 128; seed++) {
+      final seen = <String>{};
+      final expected = deal.elasticPaths.map((path) => path.join(',')).toSet();
+      var chosenBand = false;
+      for (var seed = 0; seed < 512; seed++) {
         final paths = <List<int>>[];
         final chosen = BlindPlayer(
           Persona.average,
@@ -72,21 +73,14 @@ void main() {
         ).choose(view, considered: paths)!;
         for (final path in paths.where((p) => ends.contains(p.first))) {
           expect(deal.inspect(path)?.kind, ElementMove.elastic, reason: p.id);
-          expect(path.toSet(), hasLength(path.length));
-          starts.add(path.first);
-          if (path.length == deal.distance(path.first, path.last) + 1) {
-            direct = true;
-          }
+          expect(path.length, deal.distance(path.first, path.last) + 1);
+          seen.add(path.join(','));
         }
-        if (ends.contains(chosen.first) &&
-            chosen.length > deal.distance(chosen.first, chosen.last) + 1) {
-          expect(deal.inspect(chosen)?.kind, ElementMove.elastic);
-          detour = true;
-        }
+        chosenBand |= ends.contains(chosen.first);
+        if (chosenBand && seen.containsAll(expected)) break;
       }
-      expect(starts, ends, reason: p.id);
-      expect(direct, isTrue, reason: p.id);
-      expect(detour, isTrue, reason: p.id);
+      expect(seen, expected, reason: p.id);
+      expect(chosenBand, isTrue, reason: p.id);
     }
   });
 

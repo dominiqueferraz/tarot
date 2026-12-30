@@ -157,7 +157,7 @@ void main() {
     expect(deal.progress[ElementTile.wand], 6);
   });
 
-  test('elastic ends stay fixed after hits and reject incomplete traces', () {
+  test('elastic ends survive hits and reject incomplete traces', () {
     expect(() => _deal({'B2': ':'}), throwsFormatException);
     final deal = _deal({'B2': ':', 'F2': ':', 'D2': r'$'});
     expect(deal.play(_path('D2')), isTrue);
@@ -175,7 +175,7 @@ void main() {
     expect(deal.elasticPaths, isNotEmpty);
   });
 
-  test('any two live ends score one pair and leave the others fixed', () {
+  test('each clear connection scores one pair and preserves unused ends', () {
     const ends = {
       'B2': ':',
       'D2': ':',
@@ -190,7 +190,7 @@ void main() {
     final pairs = {
       for (final route in deal.elasticPaths) (route.first, route.last),
     };
-    expect(pairs, hasLength(30));
+    expect(pairs, hasLength(14));
     final live = ends.keys.map(_i).toSet();
     for (final (i, text) in [
       'D2 D3 D4 D5',
@@ -214,32 +214,77 @@ void main() {
     }
   });
 
-  test('elastic follows exactly the traced detour, from either end', () {
-    final detour = _path('B2 B3 B4 C4 D4 E4 F4 F3 F2');
-    for (final path in [detour, detour.reversed.toList()]) {
-      final deal = _deal({
-        'B2': ':',
-        'F2': ':',
-        'D4': 'I',
-        'C4': 'O',
-        'E4': 'C',
-      });
-      final action = deal.inspect(path)!;
-      expect(action.kind, ElementMove.elastic);
-      expect(action.cells, detour.toSet());
-      expect(deal.play(path), isTrue);
-      expect(deal.hasElastic, isFalse);
-      expect(deal.progress[ElementTile.wand], 4);
-      expect(deal.board[_i('D4')], ElementTile.warpedIron);
-      expect(deal.moves, 1);
+  test('elastic follows either clear corner from either end', () {
+    for (final text in ['B2 B3 B4 C4 D4 E4 F4', 'B2 C2 D2 E2 F2 F3 F4']) {
+      final route = _path(text);
+      for (final path in [route, route.reversed.toList()]) {
+        final deal = _deal({'B2': ':', 'F4': ':', 'C4': 'O', 'E4': 'C'});
+        final action = deal.inspect(path)!;
+        expect(action.kind, ElementMove.elastic);
+        expect(action.path, path);
+        expect(action.cells, path.toSet());
+        expect(deal.play(path), isTrue);
+        expect(deal.hasElastic, isFalse);
+        expect(deal.moves, 1);
+      }
     }
   });
 
-  test('elastic arms cards and Tin beyond the two middle squares', () {
-    final deal = _deal({'B2': ':', 'E2': ':', 'D2': 't'}, ranks: {'C2': 2});
-    final action = deal.inspect(_path('B2 C2 D2 E2'))!;
-    expect(action.firstImpact, contains(_i('D7')));
-    expect(action.resolutions[1].origin, _i('C2'));
+  test('bands cannot detour or pass through elements and obstacles', () {
+    final deal = _deal({'B2': ':', 'F2': ':'});
+    expect(deal.play(_path('B2 B3 B4 C4 D4 E4 F4 F3 F2')), isFalse);
+    final path = _path('B2 C2 D2 E2 F2');
+    for (final tile in ElementTile.values.where(
+      (t) => t.coverElement || t.fixedObstacle || t == ElementTile.water,
+    )) {
+      deal.board[_i('D2')] = tile;
+      expect(deal.inspect(path), isNull, reason: tile.name);
+    }
+    for (final tile in ElementTile.values.where((t) => t.card || t.trump)) {
+      deal.board[_i('D2')] = tile;
+      expect(deal.canExtendElastic(path), isTrue, reason: tile.name);
+    }
+    deal.scrolls.add(_i('D2'));
+    expect(deal.canExtendElastic(path), isFalse);
+    expect(deal.moves, 0);
+  });
+
+  test('a blocked corner never reroutes the snap through the other corner', () {
+    final deal = _deal({'B2': ':', 'F4': ':', 'F2': 't'});
+    final blocked = _path('B2 C2 D2 E2 F2 F3 F4');
+    final open = _path('B2 B3 B4 C4 D4 E4 F4');
+    expect(deal.canExtendElastic(blocked.take(2).toList()), isFalse);
+    expect(deal.play(blocked), isFalse);
+    expect(deal.elasticPaths, unorderedEquals([open, open.reversed.toList()]));
+    expect(deal.inspect(open)!.cells, open.toSet());
+    expect(deal.play(open), isTrue);
+    expect(deal.moves, 1);
+  });
+
+  test('unused ends fall into a released pair’s lane and still score once', () {
+    final deal = _deal(
+      {'B2': ':', 'F2': ':', 'B4': ':', 'F4': ':', 'B6': ':', 'F6': ':'},
+      goals: {':': 3},
+    );
+    for (final (index, row) in [6, 5, 4].indexed) {
+      final path = _path('B$row C$row D$row E$row F$row');
+      expect(deal.elasticPaths, contains(equals(path)));
+      expect(deal.play(path), isTrue);
+      expect(deal.progress[ElementTile.elastic], index + 1);
+    }
+    expect(deal.hasElastic, isFalse);
+  });
+
+  test('falling ends connect from their new squares and arm cards', () {
+    final deal = _deal({'B2': ':', 'F2': ':'}, ranks: {'E2': 2});
+    expect(deal.play(_path('B3 C3')), isTrue);
+    expect(deal.board[_i('B3')], ElementTile.elastic);
+    expect(deal.inspect(_path('B2 C2 D2 E2 F2')), isNull);
+    final path = _path('B3 B2 C2 D2 E2 F2');
+    expect(deal.elasticPaths, contains(equals(path)));
+    expect(deal.inspect(path)!.resolutions[1].origin, _i('E2'));
+    expect(deal.play(path), isTrue);
+    expect(deal.hasElastic, isFalse);
   });
 
   test('lion jumps three or four and enters its den only on an exact jump', () {

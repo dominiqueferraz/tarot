@@ -9837,7 +9837,7 @@
         "..SWOC..",
         ".:SCC:O.",
         "CWOWCWSS",
-        "WaO_W@CO",
+        "aWO_WC@O",
         ":Ca@SSO:",
         ".OCCW:S.",
         "..C:SO.."
@@ -9869,11 +9869,11 @@
       "scene": "strength250",
       "textKey": "strength250",
       "board": [
-        "..pppO:.",
+        "..pppOW.",
         ".:WW:OO.",
-        "WWOW!O?O",
+        "::OW!O?O",
         "Wz::W✿SO",
-        ":WWC?OW:",
+        ":WWC?OWW",
         ".:O✿W✿O.",
         "..OO?W..",
         "..:WW:.."
@@ -10148,14 +10148,14 @@
       "scene": "strength257",
       "textKey": "strength257",
       "board": [
-        "..WW:S..",
-        ".O]WSqO:",
+        "..WWWS..",
+        ".O]WSqOW",
         ":WWO|Ou<",
         "O$::O]SS",
         "OuO_uO]O",
-        ".WWuW+W.",
-        ".W:SqS..",
-        ":WO.SS:."
+        ".:WuW+W.",
+        ".::SqS..",
+        ":W:.SSO."
       ],
       "goals": {
         "u": 5,
@@ -10277,14 +10277,14 @@
       "scene": "strength260",
       "textKey": "strength260",
       "board": [
-        "..:OOS..",
+        "..OOOS..",
         "OCS+OuO.",
         ">OaSS:OO",
-        "SOSWSOCW",
-        "W:OOuW+:",
-        ".OSOWOS.",
-        "..OCWO..",
-        ":SOaWO:."
+        "SOSWS:CW",
+        "WO:OuW+O",
+        ".O:OW:S.",
+        "..:CWO..",
+        "SSOaWOO."
       ],
       "goals": {
         "u": 7,

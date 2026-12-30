@@ -244,6 +244,7 @@ abstract interface class ReplayPolicy {
   bool get legacyIntervals;
   bool get legacySupply;
   bool get legacyRefillChoices;
+  bool get legacyBands;
   bool get legacyLion;
   bool get legacyBell;
   bool get legacyCardSupply;
@@ -388,6 +389,7 @@ class ElementDeal {
   bool get legacyIntervals => _rules.replay?.legacyIntervals ?? false;
   bool get legacySupply => _rules.replay?.legacySupply ?? false;
   bool get legacyRefillChoices => _rules.replay?.legacyRefillChoices ?? false;
+  bool get legacyBands => _rules.replay?.legacyBands ?? false;
   bool get legacyLion => _rules.replay?.legacyLion ?? false;
   bool get legacyBell => _rules.replay?.legacyBell ?? false;
   bool get legacyCardSupply => _rules.replay?.legacyCardSupply ?? false;
@@ -940,7 +942,7 @@ class ElementDeal {
 
   bool _blocked(ElementOutline shape) =>
       bellMarks.keys.any(shape.onEdge) ||
-      level.elasticEnds.any((i) => _anchoredEnd(i) && shape.onEdge(i)) ||
+      _liveEnds.any(shape.onEdge) ||
       fences.isNotEmpty && _crossesFence(shape._perimeter, closed: true) ||
       scrolls.any(shape.onEdge) ||
       shutters.any(shape.onEdge) ||

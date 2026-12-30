@@ -79,7 +79,7 @@ extension _BoardDrawing on _ElementPageState {
     if (_wave == 0 &&
         (action.kind == ElementMove.whirlwind && cell == action.path.first ||
             action.kind == ElementMove.elastic &&
-                tile == ElementTile.elastic)) {
+                (cell == action.path.first || cell == action.path.last))) {
       return const SizedBox.shrink();
     }
     if (action.kind == ElementMove.make && _wave == 0 && !tile.isPhosphorus) {
@@ -1219,15 +1219,21 @@ extension _BoardDrawing on _ElementPageState {
                       firing?.kind == ElementMove.elastic)
                 Positioned.fill(
                   child: IgnorePointer(
-                    child: CustomPaint(
+                    child: KeyedSubtree(
                       key: const Key('elastic-route'),
-                      painter: _ElasticRoute(
-                        (tracingBand ? path : firing!.path)
-                            .map(centerOf)
-                            .toList(),
-                        pitch,
-                        tracingBand ? null : evaporation,
-                      ),
+                      child: tracingBand
+                          ? CustomPaint(
+                              painter: _ElasticRoute(
+                                path.map(centerOf).toList(),
+                                pitch,
+                              ),
+                            )
+                          : _ElasticSnap(
+                              firing!.path.map(centerOf).toList(),
+                              pitch,
+                              evaporation,
+                              widget.artwork,
+                            ),
                     ),
                   ),
                 ),

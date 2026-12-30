@@ -1,28 +1,67 @@
 part of 'element_page.dart';
 
-class _ElasticRoute extends CustomPainter {
-  _ElasticRoute(this.points, this.pitch, this.progress)
-    : super(repaint: progress);
+class _ElasticSnap extends StatelessWidget {
+  const _ElasticSnap(this.points, this.pitch, this.progress, this.artwork);
   final List<Offset> points;
   final double pitch;
-  final Animation<double>? progress;
+  final Animation<double> progress;
+  final Artwork artwork;
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: progress,
+    child: _PieceInset(
+      pitch: pitch,
+      canal: false,
+      underScroll: false,
+      child: ElementGlyph(ElementTile.elastic, artwork),
+    ),
+    builder: (_, ring) {
+      final route = _ElasticRoute(points, pitch, t: progress.value);
+      return CustomPaint(
+        foregroundPainter: route,
+        child: Stack(
+          children: [
+            for (final center in {route.at(route.left), route.at(route.right)})
+              Positioned.fromRect(
+                rect: Rect.fromCenter(
+                  center: center,
+                  width: pitch,
+                  height: pitch,
+                ),
+                child: Opacity(opacity: route.opacity, child: ring),
+              ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+class _ElasticRoute extends CustomPainter {
+  _ElasticRoute(this.points, this.pitch, {this.t = 0, double? length})
+    : end = length ?? (points.length - 1).toDouble();
+  final List<Offset> points;
+  final double pitch, t, end;
+  double get left =>
+      const Interval(0, .85, curve: Curves.easeInQuad).transform(t) * end / 2;
+  double get right => end - left;
+  double get opacity => 1 - const Interval(.85, 1).transform(t);
+  Offset at(double i) =>
+      Offset.lerp(points[i.floor()], points[i.ceil()], i % 1)!;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final t = progress?.value ?? 0;
-    final end = points.length - 1;
-    final left =
-        const Interval(0, .85, curve: Curves.easeInQuad).transform(t) * end / 2;
-    final right = end - left;
-    Offset at(double i) =>
-        Offset.lerp(points[i.floor()], points[i.ceil()], i % 1)!;
     final from = at(left), to = at(right);
-    final line = Path()..moveTo(from.dx, from.dy);
-    for (var i = left.floor() + 1; i < right; i++) {
+    const radius = .15;
+    final inset = math.min(radius, (right - left) / 2);
+    final start = at(left + inset), finish = at(right - inset);
+    final line = Path()..moveTo(start.dx, start.dy);
+    for (var i = (left + inset).floor() + 1; i < right - inset; i++) {
       line.lineTo(points[i].dx, points[i].dy);
     }
-    line.lineTo(to.dx, to.dy);
-    final opacity = 1 - const Interval(.85, 1).transform(t);
+    line.lineTo(finish.dx, finish.dy);
+
     final paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeJoin = StrokeJoin.round
@@ -36,8 +75,9 @@ class _ElasticRoute extends CustomPainter {
         ..color = color.withValues(alpha: opacity)
         ..strokeWidth = pitch * width;
       canvas.drawPath(line, paint);
-      canvas.drawCircle(from, pitch * .17, paint);
-      canvas.drawCircle(to, pitch * .17, paint);
+      paint.strokeWidth *= .75;
+      canvas.drawCircle(from, pitch * radius, paint);
+      canvas.drawCircle(to, pitch * radius, paint);
     }
     if (t >= .85) {
       paint
@@ -50,7 +90,8 @@ class _ElasticRoute extends CustomPainter {
   @override
   bool shouldRepaint(_ElasticRoute old) =>
       pitch != old.pitch ||
-      progress != old.progress ||
+      t != old.t ||
+      end != old.end ||
       !listEquals(points, old.points);
 }
 

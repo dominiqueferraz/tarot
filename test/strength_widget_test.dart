@@ -299,6 +299,102 @@ void main() {
     });
   }
 
+  testWidgets(
+    'trace circles sit inside the rings and only the chosen pair snaps',
+    (tester) async {
+      final game = await open(tester, 249);
+      final deal = game.active.elements;
+      final rings = find.descendant(
+        of: find.byKey(const Key('element-board')),
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is Image &&
+              w.image == AssetImage(AppAssets.board(ElementTile.elastic)),
+        ),
+      );
+      final path = deal.lesson!;
+      final drag = await tester.startGesture(game.center(path.first));
+      for (final cell in path.skip(1)) {
+        await drag.moveTo(game.center(cell));
+      }
+      await tester.pump();
+      expect(rings, findsNWidgets(6));
+      List<Offset> openings() => List.generate(rings.evaluate().length, (i) {
+        final art = tester.getRect(rings.at(i));
+        return art.topLeft +
+            Offset(art.width * 110 / 224, art.height * 125 / 224);
+      });
+      final before = openings();
+      final start = game.center(path.first), end = game.center(path.last);
+      for (final center in [start, end]) {
+        expect(before.any((o) => (o - center).distance < .5), isTrue);
+      }
+      await drag.up();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 130));
+      expect(find.byKey(const Key('elastic-route')), findsOneWidget);
+      expect(rings, findsNWidgets(6));
+      final during = openings();
+      for (final o in before) {
+        if ((o - start).distance < .5 || (o - end).distance < .5) continue;
+        expect(during, contains(o));
+      }
+      final moving = during.where((o) => !before.contains(o));
+      expect(moving, hasLength(2));
+      for (final (origin, next) in [
+        (start, game.center(path[1])),
+        (end, game.center(path[path.length - 2])),
+      ]) {
+        final direction = next - origin;
+        expect(
+          moving.any((o) {
+            final delta = o - origin;
+            return delta.distance > 1 &&
+                (delta / delta.distance - direction / direction.distance)
+                        .distance <
+                    .01;
+          }),
+          isTrue,
+        );
+      }
+      await tester.pump(const Duration(milliseconds: 95));
+      final afterTurn = openings().where((o) => !before.contains(o));
+      expect(afterTurn, hasLength(2));
+      for (final center in afterTurn) {
+        expect(center.dx, closeTo(start.dx, .5));
+        expect(center.dy, inExclusiveRange(start.dy, end.dy));
+      }
+      await tester.pumpAndSettle();
+      expect(rings, findsNWidgets(4));
+    },
+  );
+
+  testWidgets('a blocked band cannot cross an element or take a second turn', (
+    tester,
+  ) async {
+    final game = await open(tester, 249);
+    final deal = game.active.elements;
+    for (final trace in [
+      'B2 B3 B4 C4 D4 E4 F4 F3 F2',
+      'F2 F3 E3 D3 C3 B3 B2',
+      'B2 C2 D2 E2 F2',
+    ]) {
+      final path = trace.split(' ').map(deal.size.parseCell).toList();
+      final drag = await tester.startGesture(game.center(path.first));
+      for (final cell in path.skip(1)) {
+        await drag.moveTo(game.center(cell));
+      }
+      await drag.up();
+      await tester.pumpAndSettle();
+      final straight = path.length == 5;
+      expect(deal.moves, straight ? 1 : 0);
+      expect(
+        game.sounds.where((s) => s == BoardSound.elastic),
+        hasLength(straight ? 1 : 0),
+      );
+    }
+  });
+
   testWidgets('a band only snaps on release at another end', (tester) async {
     final game = await open(tester, 249);
     final deal = game.active.elements;

@@ -129,6 +129,13 @@ class ElementGlyph extends StatelessWidget {
       return Padding(padding: const EdgeInsets.all(2), child: boardIcon(tile));
     }
     if (tile.directional) return wheelPiece(tile, facing: facing);
+    if (tile == ElementTile.elastic &&
+        context.dependOnInheritedWidgetOfExactType<_PieceInset>() != null) {
+      return FractionalTranslation(
+        translation: const Offset(2 / 224, -13 / 224),
+        child: boardIcon(tile),
+      );
+    }
     if (tile == ElementTile.wild || tile == ElementTile.elastic) {
       return boardIcon(tile);
     }

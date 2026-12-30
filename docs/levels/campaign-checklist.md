@@ -2,6 +2,14 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Elastic bands · December 30 · version 115
+
+- [x] Integrated the [owner correction](../mechanics.md#elastic-bands) on `0dea74f`. Preserve the 113 and 114 goal history. The only catalog edits rearrange the same pieces on 249, 250, 257 and 260. Salt blocked the lesson on 249, and several ends had no legal opening partner. Verified all 260 goal maps, move limits, seeds and supplies against 114. Each end has a legal opening connection.
+- [x] Verified 29 band replays, including four losses, last-move wins on 249 and 257 and winning uses of the triangular outlets. Checked [combined strokes](goal-review-115.csv) through the campaign route suite. The table records goal changes relative to 114 and omits the earlier difficulty figures.
+- [x] Checked the revised opening gesture, blocking, backtracking, alternate routes, timing, stationary rings and the snap through a bend. Tested the blind player, saves after each pair, historical routes and incompatible resets during and between deals. Flutter analysis and 48 Python rotation and goal checks passed. The Flutter run passed 975 tests and failed three localized errand checks on stale generated text. Regenerated localization files and passed all 328 tests in the overlapping rerun, including all three errand checks.
+- [ ] Keep the [deferred campaign review](#campaign-goal-counts--december-30--version-114) open at its existing thresholds. Discarded the earlier balance trials on the superseded catalog. Repeat difficulty, usage and shape checks after concurrent gameplay changes land.
+- [ ] The development checkout had iOS and Android gesture checks and an iOS animation check on 249. Recheck on devices with the combined artwork, shape and header changes, including physical sound and haptics.
+
 ## Campaign goal counts · December 30 · version 114
 
 The owner requested local promotion of the goal changes on December 30 and deferred rebalancing until the other gameplay changes land. Keep the outstanding difficulty, usage and shape checks open with their existing thresholds. This revision advances main from catalog 112 to 114 through the goal review’s intermediate 113. The separate Elastic and compact-header catalogs must reconcile their save versions against this history when integrated.

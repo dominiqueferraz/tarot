@@ -509,49 +509,39 @@ final class BlindPlayer {
   Iterable<List<int>> _bandRoutes(View view, int start, int end) sync* {
     final grid = view.size;
 
-    List<int>? connect(List<int> prefix, int target) {
-      final seen = {...prefix};
-      final queue = [prefix];
-      for (var i = 0; i < queue.length; i++) {
-        final path = queue[i];
-        for (final to in grid.neighbours(path.last)) {
-          if (grid.blocked(path.last, to) ||
-              grid.stains.contains(to) ||
-              grid.vines.contains(to) ||
-              view.board[to] == Tile.water ||
-              view.board[to] == Tile.elastic && to != target ||
-              !seen.add(to)) {
-            continue;
-          }
-          if (to == target) return [...path, to];
-          queue.add([...path, to]);
-        }
+    bool covered(int cell) =>
+        grid.stains.contains(cell) ||
+        grid.vines.contains(cell) ||
+        grid.flowers.contains(cell) ||
+        grid.scrolls.contains(cell) ||
+        grid.shutters.contains(cell);
+    if (covered(start)) return;
+    final dx = grid.columnOf(end) - grid.columnOf(start);
+    final dy = grid.rowOf(end) - grid.rowOf(start);
+    final across = List.filled(dx.abs(), dx.sign);
+    final down = List.filled(dy.abs(), dy.sign * grid.columns);
+    for (final steps in [
+      [...across, ...down],
+      if (dx != 0 && dy != 0) [...down, ...across],
+    ]) {
+      final path = [start];
+      for (final step in steps) {
+        path.add(path.last + step);
       }
-      return null;
-    }
-
-    final direct = connect([start], end);
-    if (direct == null) return;
-    yield direct;
-    final routes = [direct.toSet()];
-    for (final (i, tile) in view.board.indexed) {
-      if (tile == Tile.elastic ||
-          direct.contains(i) ||
-          !(tile.numbered || view.goals.containsKey(tile.goalKey))) {
-        continue;
+      if (path.skip(1).indexed.every((entry) {
+        final (i, cell) = entry;
+        final t = view.board[cell];
+        return !grid.blocked(path[i], cell) &&
+            !covered(cell) &&
+            (cell == end ||
+                t.pip ||
+                t.numbered ||
+                t.blankCard ||
+                t == Tile.wild ||
+                t.trump);
+      })) {
+        yield path;
       }
-      final prefix = connect([start], i);
-      if (prefix == null) continue;
-      final path = connect(prefix, end);
-      if (path == null ||
-          path.length > direct.length + _skill.depth ||
-          path.length == direct.length && routes.length > 1 ||
-          routes.any((r) => r.length == path.length && r.containsAll(path))) {
-        continue;
-      }
-      yield path;
-      routes.add(path.toSet());
-      if (routes.length == 3) break;
     }
   }
 

@@ -425,6 +425,7 @@ class _ElementDemo extends StatelessWidget {
         : {...wave.footprint, ...wave.absorbed.keys, ...wave.pulse};
     final origin = wave?.echoOrigin ?? wave?.origin;
     final path = action.path;
+    final band = !landed && index == 0 && action.kind == ElementMove.elastic;
     ElementTile tileAt(int cell, int drawn) {
       if (landed) return board[cell];
       if (action.kind == ElementMove.attract && index == 0 && phase > 0) {
@@ -522,7 +523,10 @@ class _ElementDemo extends StatelessWidget {
                       ),
                     for (var y = window.top; y < window.bottom; y++)
                       for (var x = window.left; x < window.right; x++)
-                        if (grid.cellAt(x, y) case final i?)
+                        if (grid.cellAt(x, y) case final i?
+                            when !(band &&
+                                phase > 0 &&
+                                (i == path.first || i == path.last)))
                           Positioned(
                             left: (x - window.left) * pitch,
                             top: (y - window.top) * pitch,
@@ -681,18 +685,22 @@ class _ElementDemo extends StatelessWidget {
                           AlwaysStoppedAnimation(phase),
                         ),
                       ),
-                    if (!landed &&
-                        phase > 0 &&
-                        index == 0 &&
-                        action.kind == ElementMove.elastic)
+                    if (band && travelled > 0)
                       Positioned.fill(
-                        child: CustomPaint(
-                          painter: _ElasticRoute(
-                            route,
-                            pitch,
-                            AlwaysStoppedAnimation(phase),
-                          ),
-                        ),
+                        child: phase > 0
+                            ? _ElasticSnap(
+                                route,
+                                pitch,
+                                AlwaysStoppedAnimation(phase),
+                                artwork,
+                              )
+                            : CustomPaint(
+                                painter: _ElasticRoute(
+                                  route,
+                                  pitch,
+                                  length: travelled,
+                                ),
+                              ),
                       ),
                     if (!landed &&
                         phase > 0 &&
@@ -714,14 +722,14 @@ class _ElementDemo extends StatelessWidget {
                       Positioned.fill(
                         child: CustomPaint(
                           painter: _HelpGesture(
-                            lines,
+                            band ? const [] : lines,
                             {
                               ...path,
                               ...action.cells,
                               ...targets,
                             }.map(at).toList(),
                             tip,
-                            time < .54,
+                            time < (band ? .46 : .54),
                             [
                               if (phase > 0 && wave != null)
                                 for (final (_, ray) in wave.spellPaths)
@@ -785,8 +793,10 @@ class _HelpGesture extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..color = traceCopper;
     if (tracing) {
-      canvas.drawPath(Path()..addPolygon(line, false), brush);
-      canvas.drawCircle(tip, pitch * .25, brush);
+      if (line.isNotEmpty) {
+        canvas.drawPath(Path()..addPolygon(line, false), brush);
+        canvas.drawCircle(tip, pitch * .25, brush);
+      }
       _paintGuideHand(canvas, size, artwork, tip, pitch, occupied);
     }
     if (!tracing) {

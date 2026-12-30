@@ -36,13 +36,27 @@ void main() {
     art = await Artwork.load();
   });
 
+  test('the previous free elastic route belongs only to historical replay', () {
+    final puzzle = catalog.puzzles[248];
+    final prior = catalog.savedDealPuzzle(puzzle, 114);
+    final path = 'B2 B3 B4 C4 D4 E4 F4 F3 F2'
+        .split(' ')
+        .map(puzzle.size.parseCell)
+        .toList();
+    expect(ReplayDeal(prior, legacyBands: true).play(path), isTrue);
+    expect(ElementDeal(puzzle).play(path), isFalse);
+  });
+
   test(
     'elastic goals count pairs on new boards and ends on older deals',
     () async {
       for (final number in [249, 250, 257, 260]) {
         final index = number - 1;
         final puzzle = catalog.puzzles[index];
-        final old = ElementDeal(catalog.savedDealPuzzle(puzzle, 90));
+        final old = ReplayDeal(
+          catalog.savedDealPuzzle(puzzle, 90),
+          legacyBands: true,
+        );
         expect(old.level.goals[ElementTile.elastic], 2);
         expect(old.play(old.elasticPaths.first), isTrue);
         expect(old.progress[ElementTile.elastic], 2);
@@ -50,20 +64,18 @@ void main() {
         final pairs = puzzle.elements.goals[ElementTile.elastic]!;
         expect(pairs, greaterThanOrEqualTo(3));
         expect(ends, hasLength(2 * pairs));
-        for (final start in ends) {
-          final d = ElementDeal(puzzle);
-          final routes = d.elasticPaths.where((path) => path.first == start);
-          expect(
-            routes.map((path) => path.last).toSet(),
-            ends.difference({start}),
-          );
+        final opening = ElementDeal(puzzle);
+        expect(opening.elasticPaths.map((p) => p.first).toSet(), ends);
+        for (final route in opening.elasticPaths) {
+          expect(opening.inspect(route)?.kind, ElementMove.elastic);
+          expect(route.length, opening.distance(route.first, route.last) + 1);
         }
         String? saved;
         Future<void> save(String? value) async => saved = value;
         var active = ActiveDeal(puzzle, save, refillRandom: Random(number));
         for (var count = 1; count <= pairs; count++) {
           final deal = active.elements;
-          final path = deal.elasticPaths.last;
+          final path = deal.lesson ?? deal.elasticPaths.first;
           expect(deal.play(path), isTrue);
           active.move(path);
           await active.pending;
@@ -306,6 +318,7 @@ void main() {
             legacyRotation: version < 88,
             legacyIntervals: version < 89,
             legacyLion: version < 110,
+            legacyBands: version < 115,
             legacyBell: version < 110,
             legacyCardSupply: version < 106,
             legacyShapeRefill: version < 100,

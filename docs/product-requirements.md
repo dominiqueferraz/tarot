@@ -89,6 +89,7 @@ On a phone, the goal, every row and the illustration must be readable during pla
 - **Targets** keep their object artwork on a lightly tinted tile with a darker outline, with the scoring suit over its upper-right corner and progress below.
 - **Trumps** use a distinct object for each power. [Appearance](trumps.md#appearance)
 - **Blank cards** have an inset gold line around an empty field. Stamped and cracked blanks share the numbered card’s proportions and gold ornaments. Center the faint required suit inside a round seal with a clear gap around the emblem. Run the branching split across a cracked blank from the left border to the right border, clear of the gold ornaments. Leave space between the suit and the border on numbered cards too. Keep the press jaws visible across the corners.
+- **Elastic bands.** By the December 30 owner correction, center the opening of the ring on the trace circle in play and in the demonstration. Keep the gold stud clear of the circle. Join the stroke to the rim and keep the center open as the ends snap together. Move the same illustrated rings and studs along the traced stroke on release, preserving its bend until an end reaches it. Leave unused rings visible during the snap.
 - **Every type** passes the thumb-size and non-colour tests and carries a localized accessible label. New types add to the current emblems and palette. They don't restyle them.
 
 ### Scoring display

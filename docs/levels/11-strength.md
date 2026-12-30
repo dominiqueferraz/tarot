@@ -1,6 +1,6 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 114
+## Playable deals · version 115
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -35,9 +35,7 @@ On 241, B4–F4 reaches the den directly. B4–E4 lands short. The Shield at B6 
 
 ## Elastic practice
 
-**Recheck 249, 250, 257 and 260.** The version 88 table counts ends. Use [completed pairs](../mechanics.md#elastic-bands) for new deals. Try two different destinations from the same start, cancel halfway, then release one pair. Check that only the chosen ends leave, the tray advances once and the remaining ends can still connect. Complete the last pair before and after the other goals.
-
-**249 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** The optional B2–B3–B4–B5–A5 band shows how to turn across different suits without firing D4. Two more pairs and all ten Coins remain.
+On 249 follow B2 down to B5 and turn left to A5, or try the straight connection from B2 to F2. Compare both clear corners between F6 and D7. Cancel halfway and check that only a completed pair counts. On 250 check that Flower seeds cannot release a band. On 250, 257 and 260 check [connections](../mechanics.md#elastic-bands) from the new positions after gravity.
 
 ## Earlier design and playtests
 

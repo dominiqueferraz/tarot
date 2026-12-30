@@ -447,10 +447,8 @@ extension _ElementGravity on ElementDeal {
     held.addAll(level.harnesses);
     if (secondFoal case final second?) held.add(second);
     held.addAll(bellMarks.keys.where((i) => !holes.contains(i)));
-    if (hasElastic) {
-      held.addAll(
-        level.elasticEnds.where((i) => _anchoredEnd(i) && !holes.contains(i)),
-      );
+    if (legacyBands && hasElastic) {
+      held.addAll(_liveEnds.where((i) => !holes.contains(i)));
     }
     held.addAll(_wallStrength.keys);
     facing.removeWhere((cell, _) => holes.contains(cell));

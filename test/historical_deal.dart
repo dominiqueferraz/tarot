@@ -72,6 +72,7 @@ class HistoricalDeal {
          legacySupply: _boardVersion < 95,
          legacyRefillChoices: _boardVersion < 110,
          legacyLion: _boardVersion < 110,
+         legacyBands: _boardVersion < 115,
          legacyBell: _boardVersion < 110,
          legacyCardSupply: _boardVersion < 106,
          legacyShapeRefill: _boardVersion < 100,
