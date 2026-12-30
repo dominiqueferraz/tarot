@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart'
@@ -165,18 +166,9 @@ void main() {
     tester,
   ) async {
     final frames = <ElementTile, Rect>{};
+    var glow = 0;
     for (final visible in [true, false]) {
-      for (final tile in ElementTile.values.where(
-        (tile) =>
-            tile.traceableElement ||
-            tile.isIron ||
-            tile == ElementTile.tin ||
-            tile == ElementTile.silver ||
-            tile == ElementTile.lead ||
-            tile == ElementTile.gold ||
-            tile == ElementTile.zinc ||
-            tile == ElementTile.antimony,
-      )) {
+      for (final tile in ElementTile.values.where((tile) => tile.material)) {
         await tester.pumpWidget(
           SettingsScope(
             open: (_) {},
@@ -187,20 +179,15 @@ void main() {
             child: Center(
               child: SizedBox.square(
                 dimension: 48,
-                child: ElementGlyph(tile, art),
+                child: RepaintBoundary(
+                  key: const Key("material"),
+                  child: ElementGlyph(tile, art),
+                ),
               ),
             ),
           ),
         );
         final glyph = find.byType(ElementGlyph);
-        if (tile.isSulfur) {
-          final red =
-              tile == ElementTile.kindled || tile == ElementTile.burning;
-          expect(
-            find.byType(ColorFiltered),
-            red ? findsOneWidget : findsNothing,
-          );
-        }
         final face = switch (tile) {
           ElementTile.settling || ElementTile.legacyFresh => ElementTile.salt,
           ElementTile.forming || ElementTile.legacySemi => ElementTile.semi,
@@ -209,17 +196,36 @@ void main() {
           ElementTile.burning => ElementTile.sulfur,
           _ => tile,
         };
-        final bent = tile == ElementTile.warpedIron;
-        final drawing = bent
+        final asset = face == ElementTile.salt ? ElementTile.sulfur : face;
+        if (asset == ElementTile.sulfur) {
+          if (tile.isSulfur) {
+            expect(find.byType(ColorFiltered), findsNWidgets(2));
+          }
+          if (!visible) {
+            final boundary = tester.renderObject<RenderRepaintBoundary>(
+              find.byKey(const Key("material")),
+            );
+            await tester.runAsync(
+              () => precacheImage(
+                AssetImage(AppAssets.board(ElementTile.sulfur)),
+                tester.element(glyph),
+              ),
+            );
+            await tester.pumpAndSettle();
+            await tester.runAsync(() => _checkPowder(boundary, tile));
+          }
+        }
+        final iron = tile.isIron;
+        final drawing = iron
             ? find.byWidgetPredicate(
                 (w) => w is CustomPaint && w.painter is IronSprite,
               )
-            : find.image(AssetImage(AppAssets.board(face)));
+            : find.image(AssetImage(AppAssets.board(asset)));
         expect(drawing, findsOneWidget, reason: tile.name);
-        final beam = bent
+        final beam = iron
             ? tester.widget<CustomPaint>(drawing).painter as IronSprite
             : null;
-        if (bent) expect(beam!.frame, 48);
+        if (iron) expect(beam!.frame, tile == ElementTile.warpedIron ? 48 : 0);
         final paint = tester.widget<CustomPaint>(
           find.descendant(of: glyph, matching: find.byType(CustomPaint)).first,
         );
@@ -232,6 +238,21 @@ void main() {
         final bounds = tester.getRect(drawing).shift(-tester.getTopLeft(glyph));
         if (visible) {
           frames[tile] = bounds;
+          if (tile.isPhosphorus) {
+            final overlay = tester
+                .widgetList<CustomPaint>(
+                  find.ancestor(
+                    of: drawing,
+                    matching: find.byType(CustomPaint),
+                  ),
+                )
+                .firstWhere((w) => w.foregroundPainter != null && w != paint);
+            final light = await tester.runAsync(
+              () => _glowLight(overlay.foregroundPainter!),
+            );
+            expect(light, greaterThan(glow), reason: tile.name);
+            glow = light!;
+          }
           await tester.runAsync(
             () => _checkSign(face, bounds, paint.foregroundPainter!, beam),
           );
@@ -466,7 +487,9 @@ Future<void> _checkSign(
   if (beam != null) {
     beam.paint(canvas, face.size);
   } else {
-    final asset = await rootBundle.load(AppAssets.board(tile));
+    final asset = await rootBundle.load(
+      AppAssets.board(tile == ElementTile.salt ? ElementTile.sulfur : tile),
+    );
     final codec = await ui.instantiateImageCodec(Uint8List.sublistView(asset));
     final image = (await codec.getNextFrame()).image;
     canvas.drawImageRect(
@@ -494,10 +517,32 @@ Future<void> _checkSign(
   }
   final wide = tile.isSulfur || tile == ElementTile.moltenCopper;
   expect(
-    silhouette!.longestSide,
-    closeTo(wide ? 76.8 : 67.2, 2),
+    tile.grain ? silhouette!.height : silhouette!.longestSide,
+    closeTo(
+      tile.grain
+          ? 53.76
+          : wide
+          ? 76.8
+          : 67.2,
+      2,
+    ),
     reason: tile.name,
   );
+  expect(
+    silhouette.shortestSide / silhouette.longestSide,
+    tile == ElementTile.salt || tile.isSulfur
+        ? closeTo(.65, .04)
+        : greaterThanOrEqualTo(.90),
+    reason: tile.name,
+  );
+  if (tile.grain) {
+    if (tile == ElementTile.semi || tile == ElementTile.crystal) {
+      expect(silhouette.width, closeTo(58.06, 1.5), reason: tile.name);
+    }
+    expect(silhouette.center.dy, closeTo(60.8, 1), reason: tile.name);
+    expect(silhouette.left, greaterThanOrEqualTo(8), reason: tile.name);
+    expect(silhouette.right, lessThanOrEqualTo(104), reason: tile.name);
+  }
   Rect? ink;
   for (var y = 0; y < 112; y++) {
     for (var x = 0; x < 112; x++) {
@@ -521,4 +566,72 @@ Future<void> _checkSign(
   expect(ink.center.dy, closeTo(17.6, 1), reason: tile.name);
   expect(ink.width, closeTo(23, 1.5), reason: tile.name);
   expect(ink.height, closeTo(23, 1.5), reason: tile.name);
+}
+
+Future<int> _glowLight(CustomPainter painter) async {
+  final recorder = ui.PictureRecorder();
+  painter.paint(Canvas(recorder), const Size.square(48));
+  final picture = recorder.endRecording();
+  final image = await picture.toImage(48, 48);
+  final data = (await image.toByteData())!;
+  image.dispose();
+  picture.dispose();
+  var light = 0;
+  for (var i = 0; i < data.lengthInBytes; i += 4) {
+    light += data.getUint8(i) + data.getUint8(i + 1) + data.getUint8(i + 2);
+  }
+  return light;
+}
+
+Future<void> _checkPowder(
+  RenderRepaintBoundary boundary,
+  ElementTile tile,
+) async {
+  final red = tile == ElementTile.kindled || tile == ElementTile.burning;
+  final image = await boundary.toImage(pixelRatio: 4);
+  final data = (await image.toByteData())!;
+  image.dispose();
+  final totals = [0, 0, 0];
+  var greenSquares = 0;
+  var brightestGreen = 0;
+  var brightestRed = 0;
+  var sumSquares = 0;
+  var count = 0;
+  for (var i = 0; i < data.lengthInBytes; i += 4) {
+    if (data.getUint8(i + 3) < 250) continue;
+    final green = data.getUint8(i + 1);
+    if (data.getUint8(i) > brightestRed) brightestRed = data.getUint8(i);
+    final channel = data.getUint8(i + (red ? 0 : 1));
+    sumSquares += channel * channel;
+    greenSquares += green * green;
+    if (green > brightestGreen) brightestGreen = green;
+    for (var c = 0; c < 3; c++) {
+      totals[c] += data.getUint8(i + c);
+    }
+    count++;
+  }
+  expect(count, greaterThan(0));
+  if (tile.grain) {
+    const ivory = [223, 201, 184];
+    for (var c = 0; c < 3; c++) {
+      expect(totals[c] / count, closeTo(ivory[c], 6), reason: tile.name);
+    }
+    return;
+  }
+  expect(brightestRed, lessThan(245));
+  expect(brightestGreen, lessThan(red ? 65 : 203));
+  final mean = totals[red ? 0 : 1] / count;
+  expect(sumSquares / count - mean * mean, greaterThan(red ? 540 : 550));
+  if (red) {
+    final greenMean = totals[1] / count;
+    expect(greenSquares / count - greenMean * greenMean, greaterThan(220));
+  }
+  final original = red ? [229, 46, 26] : [229, 176, 28];
+  for (var c = 0; c < 3; c++) {
+    expect(
+      totals[c] / count,
+      closeTo(original[c], 6),
+      reason: 'Sulfur channel $c, kindled=$red',
+    );
+  }
 }

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -153,6 +154,30 @@ void main() {
     await tester.pumpAndSettle();
     await selectHelpLesson(tester, strings, strings.elementSulfur);
     expect(find.byType(SulfurStages), findsOneWidget);
+    final flame = tester
+        .widget<CustomPaint>(
+          find
+              .descendant(
+                of: find.byType(SulfurStages),
+                matching: find.byType(CustomPaint),
+              )
+              .last,
+        )
+        .painter!;
+    await tester.runAsync(() async {
+      final recorder = ui.PictureRecorder();
+      flame.paint(Canvas(recorder), const Size.square(100));
+      final picture = recorder.endRecording();
+      final image = await picture.toImage(100, 100);
+      final data = (await image.toByteData())!;
+      image.dispose();
+      picture.dispose();
+      final colors = {
+        for (var i = 0; i < data.lengthInBytes; i += 4)
+          if (data.getUint8(i + 3) == 255) data.getUint32(i) >> 8,
+      };
+      expect(colors, containsAll([0x1779A3, 0x48C9F5, 0xD7F8FF, 0x269BCF]));
+    });
   });
 
   testWidgets('Copper, Sulfur and Salt spark together in the orchard', (

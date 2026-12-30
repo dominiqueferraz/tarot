@@ -1,23 +1,34 @@
 part of 'element_page.dart';
 
-class _PhosphorusMark extends CustomPainter {
-  const _PhosphorusMark(this.tile);
+class _PhosphorusGlow extends CustomPainter {
+  const _PhosphorusGlow(this.tile);
   final ElementTile tile;
 
   @override
   void paint(Canvas canvas, Size size) {
     final side = size.shortestSide;
-    final dark = Paint()..color = const Color(0xff532335);
-    final light = Paint()..color = const Color(0xfffff9ef);
-    for (var i = 0; i < tile.hits; i++) {
-      final point = Offset(.425 + (i % 2) * .15, .52 + (i ~/ 2) * .16) * side;
-      canvas.drawCircle(point, side * .069, dark);
-      canvas.drawCircle(point, side * .045, light);
-    }
+    final intensity = (4 - tile.hits) / 3;
+    final center = Offset(.5, .44) * side;
+    final radius = side * (.13 + .24 * intensity);
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..shader = ui.Gradient.radial(
+          center,
+          radius,
+          [
+            const Color(0xfffffce0).withValues(alpha: .34 + .66 * intensity),
+            const Color(0xffffbd46).withValues(alpha: .78 * intensity),
+            const Color(0x00ffae29),
+          ],
+          const [0, .44, 1],
+        ),
+    );
   }
 
   @override
-  bool shouldRepaint(_PhosphorusMark old) => old.tile != tile;
+  bool shouldRepaint(_PhosphorusGlow old) => old.tile != tile;
 }
 
 void _drawMoth(Canvas canvas, {bool folded = false}) {

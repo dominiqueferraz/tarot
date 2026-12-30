@@ -580,13 +580,12 @@ class _ElementPageState extends State<ElementPage>
 
   void _precacheStages() {
     final level = deal.level;
+    final hasSalt =
+        level.saltEvery > 0 || level.opening.any((tile) => tile.grain);
     final stages = [
-      if (level.saltEvery > 0 || level.opening.any((tile) => tile.grain)) ...[
-        ElementTile.salt,
-        ElementTile.semi,
-        ElementTile.crystal,
-      ],
-      if (level.sulfurEvery > 0 || level.openingHasSulfur) ElementTile.sulfur,
+      if (hasSalt) ...[ElementTile.semi, ElementTile.crystal],
+      if (hasSalt || level.sulfurEvery > 0 || level.openingHasSulfur)
+        ElementTile.sulfur,
       if (level.copperEvery > 0 ||
           level.opening.any((tile) => tile.isCopper)) ...[
         ElementTile.copperOre,

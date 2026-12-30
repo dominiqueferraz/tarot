@@ -82,16 +82,23 @@ class IronSprite extends ConnectedSprite {
     final points = <Offset>[];
     final texture = <Offset>[];
     final triangles = <int>[];
-    const rows = [1.0, 42.0, 76.0, 149.0, 180.0, 223.0];
+    const rows = [1.0, 42.0, 60.0, 149.0, 180.0, 223.0];
     const weights = [0.0, 0.0, 1.0, 1.0, .28, 0.0];
+    const slopeWeights = [0.0, 0.0, 1.0, 1.0, .60, 0.0];
     for (var col = 0; col <= 37; col++) {
       final x = 1.0 + 6 * col;
       final t = ((x - 70) / 96).clamp(0.0, 1.0);
+      final slope =
+          40 *
+          ((166.5 - x) / 120).clamp(0.0, 1.0) *
+          ((x - 1) / 44).clamp(0.0, 1.0);
       final lift = 12 * ((x - 24) / 22).clamp(0.0, 1.0) * (1 - t);
       final drop = phase * (36 * math.pow(math.sin(math.pi * t), 1.45) - lift);
       for (final (row, y) in rows.indexed) {
         final i = points.length;
-        points.add(Offset(x, y + drop * weights[row]));
+        points.add(
+          Offset(x, y + slope * slopeWeights[row] + drop * weights[row]),
+        );
         texture.add(origin + Offset(x, y));
         if (row > 0 && col > 0) {
           final j = i - rows.length;
@@ -109,7 +116,6 @@ class IronSprite extends ConnectedSprite {
 
   @override
   void _draw(Canvas canvas, Size size, int index, double opacity) {
-    if (index < 16) return super._draw(canvas, size, index, opacity);
     final shader = ui.ImageShader(
       sheet,
       TileMode.clamp,

@@ -2,6 +2,12 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Square element illustrations · December 30 · version 112
+
+- [x] Reconciled the artwork with `774d48a`, retaining Scroll bounds, Flower behavior and board version 112. Regenerated localizations. Analysis passed and 101 tests passed across 12 suites, including goal sizing and English, Portuguese and Spanish tooltips.
+- [x] Inspected the Salt stages, both Sulfur colours, both flames and the Phosphorus progression together on a temporary 028 comparison board on the iOS phone simulator. The flame and spark checks passed. No catalog changes.
+- [ ] Android and physical screens remain unverified.
+
 ## Flower correction · December 30 · version 112
 
 - [x] Inspect all eight openings at `e030675` against the [owner correction](../mechanics.md#flowers). Version 111 put a piece under each of 25 Flowers, including every Lead ingot on 217 and 240. Place the Flowers in separate cells, preserving the exposed elements. Keep the original deal seeds. Use `✿` because the initial trial symbol collided with a retired piece on 179 in version 62. Preserve the historical openings through 106.
@@ -93,6 +99,33 @@ The owner’s playtest correction and follow-up on traceable removals apply to a
 - [x] No confirmed Gilding misses. 17 in range including 216 at 80.86%. Review low 082 (74.61%) and 231 (72.85%) and high 021 (85.55%), 023 (86.91%), 026 (85.16%), 028 (88.09%), 031 (86.33%), 053 (85.94%), 115 (87.50%), 126 (55.66%), 199 (87.11%) and 203 (86.91%).
 - [ ] Campaign check failed on 194 (34.57%, no Gilding). Across 133,120 attempts on 260 boards, 191 were in range, 36 low and 33 high. Earlier runs also flagged 015, 020, 061 and 181 outside Gilding. Recheck on the combined build, including the full profile and choice audit.
 - [ ] Physical sound, haptics, Android device play and human difficulty remain unverified.
+
+## Square element illustrations · December 30 · version 107
+
+- [x] Widened both Salt crystal stages by 8%. Measured the mound at 95 × 61 pixels and both crystals at 66 × 61 pixels on the temporary iOS 028 comparison board. All 49 focused tests passed across the board, help, lessons, Fool and goal sizes. Analysis clean.
+
+- [x] Fresh Salt shares the Sulfur drawing in ivory. Checked both powders’ palettes and increased shading variation on kindled Sulfur. The yellow mound matched the previous iOS 028 comparison capture pixel for pixel. All 55 focused tests passed across six suites. Main at 774d48a includes overlapping page and goal changes. Combined and physical device checks remain open.
+
+- [x] Softened Sulfur highlights while retaining contrast and average colours. Confirmed both original comparison crystal assets by checksum and kept the Phosphorus glow. Inspected the iOS 028 comparison board. After an asset load failure during a concurrent simulator build, all 54 focused tests passed separately and analysis was clean.
+
+- [x] Matched visible Salt heights and centers while retaining the low mound. Checked both Sulfur colours for higher contrast, palette and matte highlights. All 55 focused tests passed across six suites. Inspected all stages side by side on the temporary iOS 028 board. Main has advanced to 774d48a with Flower changes. Combined checks and Android and physical device review remain open.
+
+- [x] Revised fresh Salt shading, removed Sulfur glints and removed the decorative lines and glow strokes on all four Phosphorus stages. Checked the palette, highlight limits, progressive glow and sign clearance in 54 tests across six suites. Reviewed the temporary 028 comparison board on the iOS phone simulator. No campaign edits.
+
+- [x] Checked the shared flame shape and blue layers, including the help illustration and the 026 burnout. Verified 79 board, Magician, help, lesson and move resolution tests. Inspected blue burnout and orange mixed fire together during a live trace on a temporary 028 comparison board on the iOS phone simulator. The campaign layout is unchanged.
+
+- [x] Matched the new Sulfur mounds to the original 400e03b palette. Checked the rendered mean colour of all four powder states within six units per RGB channel. Inspected the fresh, kindled and blue flame row in How to Play on the iOS phone simulator. Analyzer clean and 51 tests passed across the board, Magician, goals, help and lessons, including burnout on 026.
+
+- [x] The owner selected the original Salt proportions and shorter mound drawings in goals, superseding the taller profiles below. Confirmed the Salt file matches 400e03b, softened its rim at render time and reviewed the new two-mound Sulfur and Salt on 029 on the iOS phone simulator. Fixed vertical sign placement for the low piles. All 45 board, goal size, help and lesson tests passed with the revised proportions.
+
+- [x] Raised the rear-left Sulfur peak. Confirmed the Salt file is unchanged and all visible Sulfur pixels below the edited tip match the previous artwork. Checked 029 on the iOS simulator and passed the 45 board, goal size, help and lesson tests.
+
+- [x] The owner’s later correction supersedes the rounded piles below. Restored the flared profiles of the original Salt and Sulfur within the square. Inspected the board and goals on 029 on the iOS phone simulator. All 45 board, goal size, help and lesson tests passed.
+
+- [x] On codex/square-elements based on 400e03b, checked the [element illustrations](../product-requirements.md) across material stages, sign visibility, goal sizes and Iron connections. Flutter analysis was clean and 61 tests passed in nine suites, including help and goal explanations in English, Portuguese and Spanish.
+- [x] Played B5–C5–D5 on 113 and inspected the material stages together on a temporary 240 comparison board on the iOS phone simulator. No catalog or save changes.
+- [x] After the owner’s shape and glow review, verified the rounded Salt and Sulfur silhouettes, increasing light across all four Phosphorus stages and symbol clearance. All 48 tests passed across the board, goals, help, lessons and Hermit suites. Inspected all stages together on the iOS phone simulator using the temporary 240 comparison board.
+- [x] Repeated the affected checks after integration with version 112 above.
 
 ## Element illustrations · December 29 · version 107
 

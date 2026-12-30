@@ -272,31 +272,14 @@ class _SulfurFlame extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final strength = 1 - const Interval(.66, 1).transform(progress);
-    canvas.save();
-    canvas.scale(size.width / 100, size.height / 100);
-    final rise = 16 * math.sin(progress * math.pi);
-    final flame = Path()
-      ..moveTo(50, 86)
-      ..cubicTo(15, 83, 24, 51, 37, 40)
-      ..quadraticBezierTo(39, 54, 45, 52)
-      ..quadraticBezierTo(54, 38, 50, 17 - rise)
-      ..cubicTo(84, 43, 86, 78, 50, 86)
-      ..close();
-    canvas.drawPath(
-      flame,
-      Paint()..color = const Color(0xFF1779A3).withValues(alpha: strength),
+    _paintFlame(
+      canvas,
+      size.center(Offset.zero),
+      size.shortestSide,
+      progress,
+      0,
+      sulfur: true,
     );
-    canvas.drawPath(
-      Path()
-        ..moveTo(50, 80)
-        ..quadraticBezierTo(33, 71, 49, 47)
-        ..quadraticBezierTo(53, 62, 59, 57)
-        ..quadraticBezierTo(69, 72, 50, 80)
-        ..close(),
-      Paint()..color = const Color(0xFFBEF1FF).withValues(alpha: strength),
-    );
-    canvas.restore();
   }
 
   @override
@@ -327,9 +310,11 @@ void _paintFlame(
   Offset at,
   double side,
   double progress,
-  int cell,
-) {
-  final fade = const Interval(.68, 1).transform(progress);
+  int cell, {
+  bool sulfur = false,
+}) {
+  final fade = (sulfur ? const Interval(.66, 1) : const Interval(.68, 1))
+      .transform(progress);
   final wave = progress * 3 * math.pi + cell * 2.4;
   final curl = math.sin(wave);
   final flicker = math.cos(wave);
@@ -356,7 +341,7 @@ void _paintFlame(
       ..quadraticBezierTo(74, 40, 76 - 5 * curl, 27 - 6 * flicker)
       ..cubicTo(88, 54, 85, 88, 50, 89)
       ..close(),
-    const Color(0xFFBA3815),
+    sulfur ? const Color(0xFF1779A3) : const Color(0xFFBA3815),
   );
   fill(
     Path()
@@ -368,7 +353,7 @@ void _paintFlame(
       ..quadraticBezierTo(72, 57, 76, 47 - 5 * curl)
       ..quadraticBezierTo(80, 83, 50, 85)
       ..close(),
-    const Color(0xFFFF961F),
+    sulfur ? const Color(0xFF48C9F5) : const Color(0xFFFF961F),
   );
   fill(
     Path()
@@ -378,7 +363,7 @@ void _paintFlame(
       ..lineTo(65, 64)
       ..quadraticBezierTo(63, 82, 50, 82)
       ..close(),
-    const Color(0xFFFFF5A5),
+    sulfur ? const Color(0xFFD7F8FF) : const Color(0xFFFFF5A5),
   );
   for (final side in [-1, 1]) {
     final age = (progress + .37 * side + cell * .31) % 1;
@@ -390,7 +375,7 @@ void _paintFlame(
         ..moveTo(x, y - 2 * radius)
         ..quadraticBezierTo(x + 2 * radius, y + radius, x, y + radius)
         ..quadraticBezierTo(x - 2 * radius, y + radius, x, y - 2 * radius),
-      const Color(0xFFE85810),
+      sulfur ? const Color(0xFF269BCF) : const Color(0xFFE85810),
     );
   }
   canvas.restore();

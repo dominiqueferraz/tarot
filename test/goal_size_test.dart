@@ -189,6 +189,14 @@ void main() {
             );
             await tester.pumpAndSettle();
             final sizes = await _measure(tester, icons, extent);
+            bool pile(String name) =>
+                name == ElementTile.salt.name ||
+                name == ElementTile.sulfur.name;
+            final commonHeight = sizes.entries
+                .where((e) => !pile(e.key) && e.key != level.companion?.name)
+                .firstOrNull
+                ?.value
+                .height;
             for (final MapEntry(key: name, value: size) in sizes.entries) {
               final reason =
                   '${puzzle.id} $name $size at $width preview=$preview';
@@ -213,14 +221,29 @@ void main() {
                   );
                 }
               } else {
+                final band = tester.getSize(find.byKey(icons[name]!)).height;
                 expect(
                   size.height,
-                  closeTo(sizes.values.first.height, 1.5),
+                  closeTo(pile(name) ? band * .61 : commonHeight!, 1.5),
                   reason: reason,
                 );
                 expect(
                   size.center.dy,
                   closeTo(preview ? 17 : 13.5, 1),
+                  reason: reason,
+                );
+              }
+              if (!symbols &&
+                  level.goals.keys.any(
+                    (tile) => tile.material && tile.name == name,
+                  )) {
+                final frame = tester
+                    .getRect(find.byKey(icons[name]!))
+                    .shift(-tester.getTopLeft(find.byKey(_row)));
+                expect(frame.contains(size.topLeft), isTrue, reason: reason);
+                expect(
+                  frame.contains(size.bottomRight),
+                  isTrue,
                   reason: reason,
                 );
               }

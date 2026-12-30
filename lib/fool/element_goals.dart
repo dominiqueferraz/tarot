@@ -100,35 +100,35 @@ class _GoalTip extends StatelessWidget {
       HintBubble.tooltip(tap: true, message: message, child: child);
 }
 
-Rect _goalBounds(Enum piece) => switch (piece) {
+Rect _goalBounds(Enum piece) {
+  final art = _artBounds(piece);
+  if (piece != ElementTile.salt && piece != ElementTile.sulfur) return art;
+  return Rect.fromCenter(
+    center: art.center,
+    width: art.width,
+    height: art.width * .86,
+  );
+}
+
+Rect _artBounds(Enum piece) => switch (piece) {
+  ElementTile.salt ||
+  ElementTile.sulfur ||
+  ElementTile.kindled => const Rect.fromLTWH(.05, .21, .90, .57),
+  ElementTile.iron ||
+  ElementTile.warpedIron => const Rect.fromLTWH(.205, .30, .58, .56),
   Companion.puppy => const Rect.fromLTWH(.02, .00, .95, 1.00),
-  ElementTile.semi => const Rect.fromLTWH(.10, .20, .80, .66),
-  ElementTile.crystal => const Rect.fromLTWH(.10, .16, .78, .73),
-  ElementTile.moltenCopper => const Rect.fromLTWH(.04, .37, .91, .42),
-  ElementTile.copperIngot => const Rect.fromLTWH(.06, .18, .87, .63),
-  ElementTile.warpedIron => const Rect.fromLTWH(.205, .30, .58, .43),
-  ElementTile.gold => const Rect.fromLTWH(.04, .14, .88, .68),
-  ElementTile.phosphorusRed => const Rect.fromLTWH(.20, .02, .60, .94),
-  ElementTile.phosphorusViolet => const Rect.fromLTWH(.23, .05, .55, .86),
-  ElementTile.phosphorus ||
-  ElementTile.phosphorusBlack => const Rect.fromLTWH(.25, .05, .52, .86),
-  ElementTile.salt => const Rect.fromLTWH(.10, .33, .80, .53),
   ElementTile.scroll => const Rect.fromLTWH(.072, .332, .84, .336),
   ElementTile.gilding => const Rect.fromLTWH(.12, .10, .75, .79),
   Companion.kitten => const Rect.fromLTWH(.06, .00, .88, 1.00),
-  ElementTile.sulfur => const Rect.fromLTWH(.07, .37, .87, .41),
   ElementTile.stone => const Rect.fromLTWH(.00, .00, 1.00, 1.00),
   Companion.owlet => const Rect.fromLTWH(.06, .00, .88, 1.00),
   ElementTile.mercury => const Rect.fromLTWH(.11, .18, .75, .73),
   ElementTile.shutter => const Rect.fromLTWH(.07, .07, .85, .87),
   ElementTile.canal => const Rect.fromLTWH(.01, .10, .99, .84),
   Companion.eaglet => const Rect.fromLTWH(.07, .00, .87, 1.00),
-  ElementTile.copperOre => const Rect.fromLTWH(.03, .12, .87, .75),
   ElementTile.vine => const Rect.fromLTWH(.01, .03, .98, .93),
   Companion.ram => const Rect.fromLTWH(.02, .00, .97, 1.00),
-  ElementTile.iron => const Rect.fromLTWH(.01, .17, .95, .67),
   Companion.elephant => const Rect.fromLTWH(.00, .01, 1.00, .97),
-  ElementTile.tin => const Rect.fromLTWH(.05, .20, .90, .59),
   ElementTile.bell => const Rect.fromLTWH(.14, .08, .75, .82),
   Companion.serpents => const Rect.fromLTWH(.00, .03, 1.00, .95),
   ElementTile.silver => const Rect.fromLTWH(.09, .13, .80, .76),
@@ -137,20 +137,23 @@ Rect _goalBounds(Enum piece) => switch (piece) {
   ElementTile.lead => const Rect.fromLTWH(.08, .09, .84, .81),
   ElementTile.shield => const Rect.fromLTWH(.04, .02, .89, .95),
   Companion.magpie => const Rect.fromLTWH(.00, .12, .99, .75),
-  ElementTile.nugget => const Rect.fromLTWH(.07, .12, .86, .70),
   ElementTile.mirror => const Rect.fromLTWH(.07, .07, .87, .87),
   Companion.moth => const Rect.fromLTWH(.00, .14, 1.00, .82),
   ElementTile.flower => const Rect.fromLTWH(.02, .03, .95, .91),
   Companion.squirrel => const Rect.fromLTWH(.03, .06, .95, .86),
-  ElementTile.antimony => const Rect.fromLTWH(.13, .03, .71, .86),
   ElementTile.cogwheel => const Rect.fromLTWH(.08, .02, .85, .90),
   Companion.lion => const Rect.fromLTWH(.05, .22, .90, .66),
-  ElementTile.zinc => const Rect.fromLTWH(.09, .03, .83, .96),
   ElementTile.elastic => const Rect.fromLTWH(.06, .00, .88, .99),
   ElementTile.cup ||
   ElementTile.sword ||
   ElementTile.wand ||
   ElementTile.coin => const Rect.fromLTWH(.10, .10, .80, .80),
+  ElementTile tile when tile.material => const Rect.fromLTWH(
+    .02,
+    .02,
+    .96,
+    .96,
+  ),
   _ => const Rect.fromLTWH(0, 0, 1, 1),
 };
 

@@ -132,12 +132,17 @@ class ElementGlyph extends StatelessWidget {
     if (tile == ElementTile.wild || tile == ElementTile.elastic) {
       return boardIcon(tile);
     }
-    final bent = tile == ElementTile.warpedIron
-        ? CustomPaint(painter: IronSprite(artwork.image(Art.connectedIron), 48))
+    final beam = tile.isIron
+        ? CustomPaint(
+            painter: IronSprite(
+              artwork.image(Art.connectedIron),
+              tile == ElementTile.warpedIron ? 48 : 0,
+            ),
+          )
         : null;
     if (goalScale case final scale?) {
       final bounds = _goalBounds(tile);
-      final drawing = _fitGoal(bounds, scale, bent ?? _materialFace(tile));
+      final drawing = _fitGoal(bounds, scale, beam ?? _materialFace(tile));
       final sign = _ElementSign.forTile(context, tile, frame: scale);
       if (sign == null) return drawing;
       return Stack(
@@ -146,13 +151,18 @@ class ElementGlyph extends StatelessWidget {
         children: [
           drawing,
           FractionalTranslation(
-            translation: Offset(bounds.size.aspectRatio / 2 - .24, .07) * scale,
+            translation:
+                Offset(
+                  bounds.size.aspectRatio / 2 - .24,
+                  .07 + (1 - _artBounds(tile).height / bounds.height) / 2,
+                ) *
+                scale,
             child: CustomPaint(foregroundPainter: sign),
           ),
         ],
       );
     }
-    if (bent != null) return _MaterialGlyph(tile, face: bent);
+    if (beam != null) return _MaterialGlyph(tile, face: beam);
     if (tile.grain) return _SaltGlyph(tile.hits);
     if (tile.material) {
       return _MaterialGlyph(switch (tile) {
@@ -874,29 +884,57 @@ class _MaterialGlyph extends StatelessWidget {
   }
 }
 
-Rect _materialBounds(ElementTile tile) =>
-    _goalBounds(tile == ElementTile.kindled ? ElementTile.sulfur : tile);
-
 double _materialScale(ElementTile tile) {
+  if (tile.grain) return .56 / _artBounds(tile).height;
   final span = tile.isSulfur || tile == ElementTile.moltenCopper ? .80 : .70;
-  return span / _materialBounds(tile).longestSide;
+  return span / _artBounds(tile).longestSide;
 }
 
 Offset _materialOffset(ElementTile tile) {
   final inset = switch (tile) {
-    ElementTile.lead => .11,
+    ElementTile.salt || ElementTile.semi || ElementTile.crystal => .05,
+    ElementTile.lead ||
+    ElementTile.copperIngot ||
+    ElementTile.gold ||
+    ElementTile.tin => .11,
     ElementTile.iron ||
     ElementTile.warpedIron ||
     ElementTile.copperOre ||
     ElementTile.silver => .08,
-    _ => .035,
+    _ => .065,
   };
   return Offset(-inset, inset) +
-      (const Offset(.5, .5) - _materialBounds(tile).center) *
-          _materialScale(tile);
+      (const Offset(.5, .5) - _artBounds(tile).center) * _materialScale(tile);
 }
 
 Widget _materialFace(ElementTile tile) {
+  if (tile == ElementTile.salt) {
+    return ColorFiltered(
+      colorFilter: const ColorFilter.matrix([
+        0,
+        1.08,
+        0,
+        0,
+        70,
+        0,
+        1.23,
+        0,
+        0,
+        25,
+        0,
+        1.24,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        1,
+        0,
+      ]),
+      child: boardIcon(ElementTile.sulfur),
+    );
+  }
   if (tile.grain) {
     return ColorFiltered(
       colorFilter: const ColorFilter.matrix([
@@ -921,38 +959,86 @@ Widget _materialFace(ElementTile tile) {
         1,
         0,
       ]),
-      child: boardIcon(tile),
+      child: Transform.scale(scaleX: 1.08, child: boardIcon(tile)),
     );
   }
-  final icon = tile == ElementTile.kindled
-      ? ColorFiltered(
-          colorFilter: const ColorFilter.matrix([
-            1,
-            0,
-            0,
-            0,
-            0,
-            0,
-            .18,
-            .5,
-            0,
-            0,
-            0,
-            .07,
-            .5,
-            0,
-            0,
-            0,
-            0,
-            0,
-            1,
-            0,
-          ]),
-          child: boardIcon(ElementTile.sulfur),
-        )
-      : boardIcon(tile);
+  if (tile.isSulfur) {
+    const golden = ColorFilter.matrix([
+      .95,
+      0,
+      0,
+      0,
+      0,
+      0,
+      .78,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+    ]);
+    const kindled = ColorFilter.matrix([
+      .95,
+      0,
+      0,
+      0,
+      0,
+      0,
+      .55,
+      0,
+      0,
+      -77,
+      0,
+      .22,
+      0,
+      0,
+      -24,
+      0,
+      0,
+      0,
+      1,
+      0,
+    ]);
+    return ColorFiltered(
+      colorFilter: tile == ElementTile.kindled ? kindled : golden,
+      child: ColorFiltered(
+        colorFilter: const ColorFilter.matrix([
+          2,
+          0,
+          0,
+          0,
+          -162,
+          0,
+          1.62,
+          0,
+          0,
+          -4,
+          0,
+          0,
+          .85,
+          0,
+          24,
+          0,
+          0,
+          0,
+          1,
+          0,
+        ]),
+        child: boardIcon(ElementTile.sulfur),
+      ),
+    );
+  }
+  final icon = boardIcon(tile);
   return tile.isPhosphorus
-      ? CustomPaint(foregroundPainter: _PhosphorusMark(tile), child: icon)
+      ? CustomPaint(foregroundPainter: _PhosphorusGlow(tile), child: icon)
       : icon;
 }
 
