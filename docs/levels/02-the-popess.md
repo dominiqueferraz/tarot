@@ -1,8 +1,10 @@
 # II · The Popess · 051–075
 
-## Playable deals · version 107
+## Playable deals · version 109
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
+
+On 052 the two Sulfur Scrolls share column D above the Mercury spread. On 055 D4 and E3 lead to F2 along a diagonal while the beads stay exposed. On 060 the three sheets start over Sulfur. On 068 the third sheet sits at D6, away from both Salt grains, leaving a second route through the centre.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -15,9 +17,9 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 057 | Normal | 8 × 8 | 26 | 24 coin, 3 mercury, 3 shutter | 0 |
 | 058 | Normal | 7 × 8 | 34 | owlet, 4 salt, 5 sulfur, 3 shutter | 0 |
 | 059 | Normal | 8 × 8 | 35 | 32 cup, 3 stone, 6 salt | 0 |
-| 060 | Normal | 8 × 8 | 36 | 18 cup, 3 scroll, 26 sword, 7 sulfur | 0 |
+| 060 | Normal | 8 × 8 | 32 | 18 cup, 3 scroll, 26 sword, 7 sulfur | 0 |
 | 061 | Hard | 8 × 8 | 24 | 18 coin, 24 cup, 3 stone, 4 sulfur | 0 |
-| 062 | Normal | 7 × 7 | 36 | 4 salt, 3 sulfur, 3 scroll, 11 wand | 0 |
+| 062 | Normal | 7 × 7 | 29 | 4 salt, 3 sulfur, 3 scroll, 11 wand | 0 |
 | 063 | Normal | 6 × 7 | 36 | 3 salt, 3 stone, 9 sword | 0 |
 | 064 | Normal | 8 × 8 | 33 | owlet, 18 coin, 3 stone, 5 salt | 0 |
 | 065 | Normal | 6 × 7 | 34 | 12 sulfur, 32 cup, 39 gilding | 0 |
@@ -32,7 +34,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 074 | Normal | 8 × 8 | 34 | 4 salt, 10 sword, 3 stone | 0 |
 | 075 | Hard | 8 × 8 | 24 | 17 cup, 3 mercury, 15 sword, 3 stone | 0 |
 
-**052 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** After A1–A2 turns B6 into a bead, trace B6–C6. This collects two of three Mercury. The player decides how to contain the remaining spill.
+**052 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** With the extra beads at G7 and C8, C6 is the first source. After A1–A2 turns B6 into a bead, trace B6–C6. This collects two of three Mercury. The player decides how to contain the remaining spill.
 
 On 055, the [wildcard](../mechanics.md#wildcard-balls) regression uses supply seed 3. Tap A3 and trace G8–G7 to collect two Mercury. This is a test draw only. The 066 clear route was renewed after correcting how Transmute compares element corners.
 

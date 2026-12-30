@@ -189,29 +189,32 @@ Set<int> blastEstimate(View view, int origin, int i, {required bool estimate}) {
   final size = view.size, t = view.board[i];
   final hits = {i};
   if (!estimate) return hits;
+  final spell = size.scrollDirections[i];
   final antimony = t == Tile.antimony;
   final long = max(size.columns, size.rows);
   for (var dy = -1; dy <= 1; dy++) {
     for (var dx = -1; dx <= 1; dx++) {
       if (dx == 0 && dy == 0) continue;
       final straight = dx == 0 || dy == 0;
-      final range = switch (t) {
-        Tile.antimony => dx == 0 && dy == -1 ? long : 0,
-        Tile.popessRow => dy == 0 ? long : 0,
-        Tile.popessColumn => dx == 0 ? long : 0,
-        _ => switch (t.rank) {
-          2 => straight ? 1 : 0,
-          3 => straight ? 0 : 1,
-          4 => straight ? 2 : 0,
-          5 => 1,
-          6 => straight ? 0 : 2,
-          7 => straight ? 2 : 1,
-          8 => straight ? 3 : 0,
-          9 => straight ? 0 : 3,
-          10 => straight ? long : 0,
-          _ => 0,
-        },
-      };
+      final range = spell != null
+          ? (dx * spell.$2 == dy * spell.$1 ? long : 0)
+          : switch (t) {
+              Tile.antimony => dx == 0 && dy == -1 ? long : 0,
+              Tile.popessRow => dy == 0 ? long : 0,
+              Tile.popessColumn => dx == 0 ? long : 0,
+              _ => switch (t.rank) {
+                2 => straight ? 1 : 0,
+                3 => straight ? 0 : 1,
+                4 => straight ? 2 : 0,
+                5 => 1,
+                6 => straight ? 0 : 2,
+                7 => straight ? 2 : 1,
+                8 => straight ? 3 : 0,
+                9 => straight ? 0 : 3,
+                10 => straight ? long : 0,
+                _ => 0,
+              },
+            };
       var cell = origin, x = dx, y = dy;
       Set<(int, int, int)>? seen;
       for (var left = range; left > 0; left--) {
@@ -790,6 +793,22 @@ final class BlindPlayer {
       var volume = 0;
       final affected = hits.toSet();
       if (size.scrolls.isNotEmpty) {
+        final pending = size.scrollDirections.keys
+            .where(affected.contains)
+            .toList();
+        for (var n = 0; n < pending.length; n++) {
+          final origin = pending[n];
+          for (final cell in blastEstimate(
+            view,
+            origin,
+            origin,
+            estimate: true,
+          )) {
+            if (affected.add(cell) && size.scrollDirections.containsKey(cell)) {
+              pending.add(cell);
+            }
+          }
+        }
         value +=
             size.scrolls.where(affected.contains).length * 4 +
             size.halfOpenScrolls.where(affected.contains).length * 55;

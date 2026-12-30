@@ -1,6 +1,6 @@
 # VIII · Justice · 181–200
 
-## Playable deals · version 107
+## Playable deals · version 109
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -9,6 +9,8 @@ On 181, lead the magpie along B3–C3–D3–E4. The last step is diagonal. Cove
 On 184, check both stages of Iron during Ink growth. On 200, leave the Bell and any surviving stones visible even when Ink takes over. See [spread targets](../mechanics.md#playable-orchard).
 
 On 199 spread Gilding while collecting Cups. Both Tin and Silver can still react. On 200 Ink is the only spreader.
+
+On 181 the three Scrolls sit together at C3–E3, above the magpie’s destination. The Mercury starts near the lower right. On 190 the Scrolls leave the initial beads exposed by the canal. On 194 the Scrolls cover both copper deposits and a pip, leaving all three Lead ingots available.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -21,11 +23,11 @@ On 199 spread Gilding while collecting Cups. Both Tin and Silver can still react
 | 187 | Normal | 8 × 8 | 36 | 3 coin, 3 ink, 3 wand, 8 canal, 3 lead | 0 |
 | 188 | Hard | 8 × 8 | 24 | magpie, 10 cup, 3 shield, 19 coin, 3 mercury | 0 |
 | 189 | Normal | 8 × 8 | 31 | 4 sulfur, 18 sword, 3 stone, 3 vine, 21 cup | 0 |
-| 190 | Normal | 8 × 8 | 36 | 18 sword, 13 wand, 7 canal, 3 mercury, 3 scroll | 0 |
+| 190 | Normal | 8 × 8 | 29 | 18 sword, 13 wand, 7 canal, 3 mercury, 3 scroll | 0 |
 | 191 | Normal | 8 × 7 | 35 | 17 cup, 3 iron, 14 wand, 3 sulfur | 0 |
 | 192 | Normal | 8 × 7 | 36 | 4 cup, 3 bell, 3 mirror, 5 sword, 3 salt, 3 shutter | 0 |
 | 193 | Normal | 8 × 8 | 33 | 3 salt, 5 coin, 3 iron, 3 vine, 3 mirror, 4 sword | 0 |
-| 194 | Hard | 8 × 7 | 19 | magpie, 3 lead, 4 copper ore, 16 coin, 3 scroll | 0 |
+| 194 | Hard | 8 × 7 | 23 | magpie, 3 lead, 4 copper ore, 16 coin, 3 scroll | 0 |
 | 195 | Normal | 8 × 8 | 35 | 4 salt, 5 sulfur, 3 ink, 9 wand, 8 coin | 0 |
 | 196 | Normal | 8 × 8 | 35 | 4 sulfur, 4 nugget, 3 iron, 3 mercury, 13 coin | 0 |
 | 197 | Normal | 8 × 7 | 36 | 3 sulfur, 4 nugget, 3 mirror, 3 shield, 3 coin | 0 |

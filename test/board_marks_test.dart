@@ -277,56 +277,65 @@ void main() {
     },
   );
 
-  test(
-    'opening covers prefer available goal elements, then other elements',
-    () {
-      final puzzles = replayCatalog(
-        File(PuzzleCatalog.assetPath).readAsStringSync(),
-      ).puzzles;
-      for (final p in puzzles) {
-        final d = ElementDeal(p);
-        final reserved = <int>{};
-        final turns = <BoardTurn>[];
-        var size = p.size;
-        for (final path in p.elements.guide) {
-          for (final cell in path) {
-            reserved.add(turns.reversed.fold(cell, (i, turn) => turn.cell(i)));
-          }
-          if (BoardTurn.isChoice(path)) {
-            final turn = BoardTurn(size, clockwise: path.length == 2);
-            turns.add(BoardTurn(turn.after, clockwise: !turn.clockwise));
-            size = turn.after;
-          }
+  test('opening covers prefer available goal elements, then other elements', () {
+    final puzzles = replayCatalog(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    ).puzzles;
+    for (final p in puzzles) {
+      final d = ElementDeal(p);
+      final reserved = <int>{};
+      final turns = <BoardTurn>[];
+      var size = p.size;
+      for (final path in p.elements.guide) {
+        for (final cell in path) {
+          reserved.add(turns.reversed.fold(cell, (i, turn) => turn.cell(i)));
         }
-        int priority(int i) {
-          final t = d.board[i];
-          if (!t.coverElement) return t.pip ? 2 : 3;
-          return d.level.goals.containsKey(
-                t == ElementTile.gold ? ElementTile.nugget : t.goalKey,
-              )
-              ? 0
-              : 1;
-        }
-
-        final free = Iterable<int>.generate(d.board.length).where(
-          (i) =>
-              !reserved.contains(i) &&
-              !d.covered(i) &&
-              !d.occupied(i) &&
-              d.board[i].coverElement,
-        );
-        for (final i in Iterable<int>.generate(
-          d.board.length,
-        ).where((i) => d.covered(i) && !reserved.contains(i))) {
-          expect(
-            free.any((j) => priority(j) < priority(i)),
-            isFalse,
-            reason: '${p.id} ${d.size.cellLabel(i)}',
-          );
+        if (BoardTurn.isChoice(path)) {
+          final turn = BoardTurn(size, clockwise: path.length == 2);
+          turns.add(BoardTurn(turn.after, clockwise: !turn.clockwise));
+          size = turn.after;
         }
       }
-    },
-  );
+      for (final i in d.scrolls) {
+        expect(
+          d.level.refills(d.board[i].base),
+          isTrue,
+          reason:
+              '${p.id} cannot replace ${d.board[i]} at ${d.size.cellLabel(i)}',
+        );
+      }
+      int priority(int i) {
+        final t = d.board[i];
+        if (!t.coverElement) return t.pip ? 2 : 3;
+        return d.level.goals.containsKey(
+              t == ElementTile.gold ? ElementTile.nugget : t.goalKey,
+            )
+            ? 0
+            : 1;
+      }
+
+      final free = Iterable<int>.generate(d.board.length).where(
+        (i) =>
+            !reserved.contains(i) &&
+            !d.covered(i) &&
+            !d.occupied(i) &&
+            d.board[i].coverElement,
+      );
+      for (final i in Iterable<int>.generate(
+        d.board.length,
+      ).where((i) => d.covered(i) && !reserved.contains(i))) {
+        expect(
+          free.any(
+            (j) =>
+                (!d.scrolls.contains(i) || d.level.refills(d.board[j].base)) &&
+                priority(j) < priority(i),
+          ),
+          isFalse,
+          reason: '${p.id} ${d.size.cellLabel(i)}',
+        );
+      }
+    }
+  });
 
   test('spreading covers use unfinished elements ahead of pips', () {
     for (final mark in ['vine', 'ink', 'flower']) {
@@ -393,11 +402,12 @@ void main() {
     }
   });
 
-  test('013 teaches both hits on the covered Salt at every pace', () {
+  test('013 reveals a neighbour and casts Water at every pace', () {
     final puzzle = replayCatalog(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     ).puzzles[12];
     for (final pace in RefillPace.values) {
+      final reveals = <ElementTile>{};
       final firstDraws = <String>{};
       for (final seed in [
         null,
@@ -415,6 +425,7 @@ void main() {
         final paths = d.level.suggestions;
         expect(paths, hasLength(2));
         expect(d.board[cell], ElementTile.salt);
+        late ElementTile revealed;
         for (final (i, path) in paths.indexed) {
           final sounds = MarkSounds(d);
           expect(path.last, cell);
@@ -430,14 +441,89 @@ void main() {
           }
           expect(d.halfOpenScrolls, i == 0 ? {cell} : isEmpty);
           expect(d.covered(cell), i == 0);
-          expect(d.board[cell], ElementTile.salt);
+          if (i == 0) {
+            revealed = d.board[cell];
+            reveals.add(revealed);
+            expect(revealed.traceable, isTrue);
+            expect(
+              d.board.indexed.any(
+                (e) =>
+                    e.$1 != cell &&
+                    !d.covered(e.$1) &&
+                    (d.size.rowOf(cell) - d.size.rowOf(e.$1)).abs() <= 1 &&
+                    (d.size.columnOf(cell) - d.size.columnOf(e.$1)).abs() <=
+                        1 &&
+                    revealed.tracesWith(e.$2),
+              ),
+              isTrue,
+            );
+          } else {
+            expect(d.board[cell], revealed);
+          }
           expect(d.progress[ElementTile.scroll], i);
           expect(sounds.changes(d), contains(BoardSound.root));
         }
         expect(d.scrolls, hasLength(2));
       }
+      expect(reveals.length, greaterThan(1));
       expect(firstDraws.length, greaterThan(1), reason: pace.name);
     }
+  });
+
+  for (final spell in ScrollSpell.values) {
+    test('a released ${spell.name} scroll hits both ways for one credit', () {
+      final d = board('scroll', ['D4'], 1);
+      d.inscriptions[27] = spell;
+      d.halfOpenScrolls.add(27);
+      final path = [25, 26, 27];
+      final stroke = d.inspect(path)!;
+      final expected = <int>{
+        ...path,
+        for (var i = 0; i < 64; i++)
+          if ((i % 8 - 3) * spell.dy == (i ~/ 8 - 3) * spell.dx) i,
+      };
+      expect(stroke.firstImpact, expected);
+      expect(stroke.resolutions.single.spellPaths, hasLength(2));
+      expect(d.play(path), isTrue);
+      expect(d.progress[ElementTile.scroll], 1);
+      expect(d.inscriptions, isEmpty);
+    });
+  }
+
+  test('spells chain through ready scrolls and only open a fresh one once', () {
+    final d = board('scroll', ['C4', 'E4', 'E6'], 3);
+    d.inscriptions = {
+      26: ScrollSpell.water,
+      28: ScrollSpell.fire,
+      44: ScrollSpell.air,
+    };
+    d.halfOpenScrolls.addAll([26, 28]);
+    final path = [24, 25, 26];
+    final stroke = d.inspect(path)!;
+    expect(stroke.firstImpact, containsAll([31, 60, 44]));
+    expect(stroke.resolutions.single.spellPaths, hasLength(4));
+    expect(d.play(path), isTrue);
+    expect(d.progress[ElementTile.scroll], 2);
+    expect(d.halfOpenScrolls, d.scrolls);
+    expect(d.inscriptions.values.single, ScrollSpell.air);
+  });
+
+  test('a card firing after the fall casts from the new position', () {
+    final d = board('scroll', ['C3'], 1);
+    d.board[35] = ElementTile.cup3;
+    d.board[27] = ElementTile.cup2;
+    d.halfOpenScrolls.add(18);
+    d.inscriptions[18] = ScrollSpell.water;
+    final stroke = d.inspect([27])!;
+    expect(stroke.resolutions.first.spellPaths, isEmpty);
+    final last = stroke.resolutions.last;
+    expect(last.refillBefore!.halfOpenScrolls, {26});
+    expect(last.spellPaths.map((ray) => ray.$2.first), [26, 26]);
+    final waves = CascadeSounds(240).stroke(d, stroke, Duration.zero);
+    expect(waves.last.detail?.sound, BoardSound.sweepRow);
+    expect(reducedWave(waves).detail?.sound, BoardSound.sweepRow);
+    expect(d.play([27]), isTrue);
+    expect(d.progress[ElementTile.scroll], 1);
   });
 
   test('full and half-open scrolls move with their own piece', () {
@@ -449,10 +535,11 @@ void main() {
     expect(d.halfOpenScrolls, isEmpty);
     expect(d.play([26, 18, 10]), isTrue);
     expect(d.halfOpenScrolls, {26});
-    expect(d.board[26], ElementTile.salt);
+    final revealed = d.board[26];
+    expect(revealed.traceable, isTrue);
     expect(d.play([24, 25, 26]), isTrue);
     expect(d.scrolls, isEmpty);
-    expect(d.board[26], ElementTile.salt);
+    expect(d.board[26], revealed);
     expect(d.progress[ElementTile.scroll], 1);
   });
 
@@ -463,7 +550,7 @@ void main() {
         File(PuzzleCatalog.assetPath).readAsStringSync(),
       );
       final puzzle = catalog.savedDealPuzzle(catalog.puzzles[48], 94);
-      final d = ReplayDeal(puzzle, legacySupply: true);
+      final d = ReplayDeal(puzzle, legacySupply: true, plainScrolls: true);
       final cell = d.size.parseCell;
       List<int> path(String s) => s.split(' ').map(cell).toList();
       expect(d.play(path('A3 G3 G6 A6 A3')), isTrue);
@@ -491,7 +578,7 @@ void main() {
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles[48], 94);
-    final d = ReplayDeal(puzzle, legacySupply: true);
+    final d = ReplayDeal(puzzle, legacySupply: true, plainScrolls: true);
     final cell = d.size.parseCell;
     expect(d.play('A3 G3 G6 A6 A3'.split(' ').map(cell).toList()), isTrue);
     d.halfOpenScrolls.add(cell('C4'));
@@ -506,12 +593,16 @@ void main() {
     final d = board('scroll', ['C1'], 1);
     d.board[2] = ElementTile.salt;
     expect(d.play([18, 10, 2]), isTrue);
+    final revealed = d.board[d.halfOpenScrolls.single];
     final sounds = MarkSounds(d);
     expect(d.play([26, 27]), isTrue);
     expect(d.scrolls, {26});
     expect(d.halfOpenScrolls, isEmpty);
-    expect(d.board[26], ElementTile.salt);
+    expect(d.board[26], revealed);
     expect(sounds.changes(d), [BoardSound.block]);
+    d.board[24] = d.board[25] = ElementTile.cup;
+    expect(d.play([24, 25, 26]), isTrue);
+    expect(d.board[d.halfOpenScrolls.single], revealed);
   });
 
   test('scrolls cover cards and release only the direct hit', () {
@@ -537,7 +628,7 @@ void main() {
     d.board[0] = d.board[1] = ElementTile.cup;
     expect(d.play([0, 1, 2]), isTrue);
     expect(d.halfOpenScrolls, isEmpty);
-    expect(d.scrolls, {3});
+    expect(d.scrolls, {11});
     expect(d.covered(2), isFalse);
     expect(d.progress[ElementTile.scroll], 1);
     expect(sound.changes(d), [BoardSound.root]);
@@ -587,7 +678,12 @@ void main() {
       );
       expect(d.play([0]), isTrue);
       expect(d.covered(2), isTrue);
-      expect(d.board[2], ElementTile.burning);
+      if (mark == 'scroll') {
+        expect(d.board[2].traceable, isTrue);
+        expect(d.board[2], isNot(ElementTile.burning));
+      } else {
+        expect(d.board[2], ElementTile.burning);
+      }
       expect(mark == 'scroll' ? d.halfOpenScrolls : d.openShutters, {2});
       expect(
         d.progress[mark == 'scroll' ? ElementTile.scroll : ElementTile.shutter],
@@ -614,7 +710,11 @@ void main() {
         expect(d.play([0, 1, 2]), isTrue, reason: reason);
         if (mark == 'scroll' || mark == 'shutter') {
           expect(d.covered(2), isTrue, reason: reason);
-          expect(d.board[2], tile, reason: reason);
+          if (mark == 'scroll') {
+            expect(d.board[2].traceable, isTrue, reason: reason);
+          } else {
+            expect(d.board[2], tile, reason: reason);
+          }
           expect(d.inspect([2]), isNull, reason: reason);
           d.board[0] = d.board[1] = ElementTile.cup;
           expect(d.play([0, 1, 2]), isTrue, reason: reason);

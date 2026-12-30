@@ -1,7 +1,16 @@
 part of 'element_deal.dart';
 
 extension _ElementGravity on ElementDeal {
+  void _moveInscriptions(int Function(int) destination) {
+    if (inscriptions.isEmpty) return;
+    inscriptions = {
+      for (final entry in inscriptions.entries)
+        if (scrolls.contains(entry.key)) destination(entry.key): entry.value,
+    };
+  }
+
   void _turn(BoardTurn turn) {
+    _moveInscriptions(turn.cell);
     for (final cells in [
       presses,
       stains,
@@ -10,6 +19,7 @@ extension _ElementGravity on ElementDeal {
         scrolls,
         halfOpenScrolls,
         _struckScrolls,
+        _revealedScrolls,
         flowers,
         shutters,
         openShutters,
@@ -203,6 +213,7 @@ extension _ElementGravity on ElementDeal {
               halfOpenScrolls.intersection(_struckScrolls),
             ),
             halfOpenScrolls: halfOpenScrolls.difference(_struckScrolls),
+            inscriptions: inscriptions,
             flames: expire,
             explosions: touchesSalt ? burning : const <int>{},
             ironHits: ironHits.keys.toSet(),
@@ -545,7 +556,13 @@ extension _ElementGravity on ElementDeal {
       }
     }
     if (!fixedScrolls && scrolls.isNotEmpty) {
-      for (final group in [scrolls, halfOpenScrolls, _struckScrolls]) {
+      _moveInscriptions((cell) => destinations![cell]!);
+      for (final group in [
+        scrolls,
+        halfOpenScrolls,
+        _struckScrolls,
+        _revealedScrolls,
+      ]) {
         final landed = {for (final i in group) destinations![i]!};
         group
           ..clear()

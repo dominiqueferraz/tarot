@@ -1,10 +1,12 @@
 # III · The Empress · 076–100
 
-## Playable deals · version 107
+## Playable deals · version 109
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-On 077 the Scrolls at E2 and E5 hide Sulfur. Leave B3 blocking the Coin rectangle until the ingot falls. On 082 the four Wands still lead to either E3 or the press at D4. The remaining stones are at E2, C5 and F4.
+On 077 the Scrolls at E2 and E5 start on Sulfur and reveal nearby matches on the first hit. Leave B3 blocking the Coin rectangle until the ingot falls. On 082 the four Wands still lead to either E3 or the press at D4. The remaining stones are at E2, C5 and F4.
+
+On 087 keep the Mercury group exposed at E2, E3 and F3. The Scroll on F2 is within a column of the spill.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -19,8 +21,8 @@ On 077 the Scrolls at E2 and E5 hide Sulfur. Leave B3 blocking the Coin rectangl
 | 084 | Normal | 8 × 8 | 32 | eaglet, 9 sulfur, 3 shutter, 20 wand | 0 |
 | 085 | Normal | 8 × 8 | 36 | 10 salt, 9 canal | 0 |
 | 086 | Normal | 8 × 8 | 32 | 19 wand, 3 shutter, 17 sword, 4 copper ore | 0 |
-| 087 | Normal | 8 × 8 | 29 | 9 sulfur, 3 scroll, 18 wand, 3 mercury, 16 sword | 0 |
-| 088 | Extra Hard | 7 × 7 | 15 | 3 salt, 3 coin, 3 wand, 3 scroll | 0 |
+| 087 | Normal | 8 × 8 | 27 | 9 sulfur, 3 scroll, 18 wand, 3 mercury, 16 sword | 0 |
+| 088 | Extra Hard | 7 × 7 | 13 | 3 salt, 3 coin, 3 wand, 3 scroll | 0 |
 | 089 | Normal | 8 × 8 | 35 | eaglet, 16 wand, 3 mercury, 21 sword, 3 stone | 0 |
 | 090 | Normal | 8 × 8 | 31 | 6 salt, 20 wand, 8 canal | 0 |
 | 091 | Normal | 6 × 6 | 29 | 8 sulfur, 6 copper ore, 10 cup, 3 stone, 8 sword | 0 |

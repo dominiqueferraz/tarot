@@ -42,6 +42,7 @@ Future<void> checkScrollLesson(
   bool longTrace = false,
   bool reduced = false,
   bool haptics = true,
+  Future<void> Function()? captureScroll,
 }) async {
   tester.platformDispatcher.accessibilityFeaturesTestValue =
       FakeAccessibilityFeatures(disableAnimations: reduced);
@@ -141,6 +142,7 @@ Future<void> checkScrollLesson(
     expect(hint, findsNothing);
     return;
   }
+  late ElementTile revealed;
   for (final (i, path) in paths.indexed) {
     expect(
       find.text(i == 0 ? words.scrollOpenHint : words.scrollReleaseHint),
@@ -159,9 +161,21 @@ Future<void> checkScrollLesson(
       await _pumpToAnimationFrame(
         tester,
         () => release.evaluate().isNotEmpty,
-        'scroll rolling up at E4',
+        'scroll opening fully at E4',
+      );
+      await _pumpToAnimationFrame(
+        tester,
+        () => find
+            .descendant(
+              of: release,
+              matching: find.byKey(const Key('scroll-unfurled')),
+            )
+            .evaluate()
+            .isNotEmpty,
+        'fully unrolled spell at E4',
       );
       expect(release, findsOneWidget);
+      expect(find.byKey(const Key('scroll-spell-burst')), findsOneWidget);
     } else {
       expect(release, findsNothing);
     }
@@ -169,15 +183,28 @@ Future<void> checkScrollLesson(
     expect(release, findsNothing);
     expect(impacts, haptics ? isNotEmpty : isEmpty);
     expect(deal.moves, i + 1);
-    expect(deal.board[scroll], ElementTile.salt);
+    if (i == 0) {
+      revealed = deal.board[scroll];
+      final piece = find.descendant(
+        of: find.byWidgetPredicate((w) => w is Opacity && w.opacity == .40),
+        matching: find.byWidgetPredicate(
+          (w) => w is ElementGlyph && w.tile == revealed,
+        ),
+      );
+      expect(piece, findsOneWidget);
+      expect((tester.getCenter(piece) - at(scroll)).distance, lessThan(1));
+      await captureScroll?.call();
+    }
+    expect(revealed.traceable, isTrue);
+    expect(deal.board[scroll], revealed);
     expect(deal.halfOpenScrolls, i == 0 ? {scroll} : isEmpty);
     expect(deal.progress[ElementTile.scroll], i);
-    final salt = elementName(words, ElementTile.salt);
+    final piece = elementName(words, revealed);
     expect(
       find.bySemanticsLabel(
         words.labelWithDetail(
           'E4',
-          i == 0 ? words.labelWithDetail(salt, words.halfOpenScroll) : salt,
+          i == 0 ? words.labelWithDetail(piece, words.scrollWater) : piece,
         ),
       ),
       findsOneWidget,

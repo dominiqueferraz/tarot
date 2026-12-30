@@ -1,8 +1,8 @@
 # V · The Pope · 121–140
 
-## Playable deals · version 107
+## Playable deals · version 109
 
-On 124, uncover the Mercury at B4, E4 and G3 by completing the second hit on each Scroll before it closes.
+On 124, start the Mercury together at B8–D8. The three Scrolls at B3–D3 leave room to choose between opening the row and containing the spill.
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 

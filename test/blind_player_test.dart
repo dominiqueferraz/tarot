@@ -272,14 +272,16 @@ void main() {
     final next = visible(deal);
     expect(next.size.halfOpenScrolls, {scroll});
     expect(next.hint!.last, scroll);
-    expect(next.size.underScrolls, {scroll: Tile.salt});
+    final revealed = next.size.underScrolls[scroll]!;
+    expect(next.size.scrollDirections, {scroll: (1, 0)});
+    expect(visible(deal, null, {scroll}).size.scrollDirections, isEmpty);
     expect(next.board[scroll], Tile.water);
     expect(visible(deal, null, {scroll}).size.underScrolls, isEmpty);
     expect(visible(deal, null, const {}, false).hint, isNull);
     expect(deal.play(next.hint!), isTrue);
     expect(visible(deal).size.scrolls, hasLength(2));
     expect(visible(deal).size.underScrolls, isEmpty);
-    expect(visible(deal).board[scroll], Tile.salt);
+    expect(visible(deal).board[scroll], revealed);
     expect(visible(deal).hint, isNull);
     expect(visible(ElementDeal(puzzles[13])).hint, isNull);
   });

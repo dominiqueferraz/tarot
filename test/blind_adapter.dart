@@ -203,6 +203,13 @@ View visible(
                     !d.flowers.contains(cell))
                   cell: d.board[cell].visibleTile,
             }),
+      Map.unmodifiable({
+        for (final cell in d.halfOpenScrolls)
+          if (!covered.contains(cell) &&
+              !d.stains.contains(cell) &&
+              d.inscriptions[cell] != null)
+            cell: (d.inscriptions[cell]!.dx, d.inscriptions[cell]!.dy),
+      }),
     ),
     board: List<Tile>.unmodifiable([
       for (final (i, t) in d.board.indexed)

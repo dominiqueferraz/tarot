@@ -2057,7 +2057,12 @@ void main() {
         final diamond = d.practiceDiamond!;
         diamonds.add(diamond.path.join(','));
         expect(diamond.kind, ElementMove.diamond);
+        expect(
+          d.scrolls.map((i) => d.board[i]),
+          everyElement(ElementTile.salt),
+        );
         expect(d.play(diamond.path), isTrue);
+        expect(d.halfOpenScrolls, d.scrolls);
         expect(d.progress[ElementTile.salt], 6);
         expect(d.level.goals[ElementTile.salt], 10);
         expect(d.lesson, isNull);
@@ -2075,8 +2080,8 @@ void main() {
         expect(d.gilded, isEmpty);
         expect(d.scrolls, hasLength(3));
         expect(
-          d.scrolls.map((i) => d.board[i]),
-          everyElement(ElementTile.salt),
+          d.scrolls.map((i) => d.board[i].traceable),
+          everyElement(isTrue),
         );
         expect(
           d.scrolls.map(d.size.columnOf),

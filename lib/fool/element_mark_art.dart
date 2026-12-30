@@ -1,5 +1,21 @@
 part of 'element_page.dart';
 
+extension ScrollArt on ScrollSpell {
+  Color get ink => switch (this) {
+    ScrollSpell.fire => const Color(0xffb33a20),
+    ScrollSpell.water => const Color(0xff17638c),
+    ScrollSpell.air => const Color(0xff745193),
+    ScrollSpell.earth => const Color(0xff416736),
+  };
+
+  String label(AppLocalizations s) => switch (this) {
+    ScrollSpell.fire => s.scrollFire,
+    ScrollSpell.water => s.scrollWater,
+    ScrollSpell.air => s.scrollAir,
+    ScrollSpell.earth => s.scrollEarth,
+  };
+}
+
 class _BoardMarks extends StatelessWidget {
   const _BoardMarks(
     this.deal,
@@ -9,10 +25,12 @@ class _BoardMarks extends StatelessWidget {
     this.opened = const {},
     required this.scrolls,
     required this.halfOpenScrolls,
+    required this.inscriptions,
     this.fall,
     this.release,
     this.hits = const {},
   });
+  final Map<int, ScrollSpell> inscriptions;
   final Set<int> opened, pollinators, flowers, scrolls, halfOpenScrolls, hits;
   final Animation<double>? release;
   final Widget Function(int, Widget)? fall;
@@ -27,6 +45,7 @@ class _BoardMarks extends StatelessWidget {
           ? ValueKey('scroll-release-${deal.size.cellLabel(i)}')
           : null,
       half: half,
+      spell: half ? inscriptions[i] : null,
       release: phase,
     );
     return fall?.call(i, cover) ?? cover;
@@ -143,9 +162,17 @@ class _BoardMarks extends StatelessWidget {
   }
 }
 
+const _spellCast = Interval(.30, 1);
+
 class _ScrollCover extends StatelessWidget {
-  const _ScrollCover({required this.half, this.release, super.key});
+  const _ScrollCover({
+    required this.half,
+    required this.spell,
+    this.release,
+    super.key,
+  });
   final bool half;
+  final ScrollSpell? spell;
   final Animation<double>? release;
 
   @override
@@ -153,15 +180,22 @@ class _ScrollCover extends StatelessWidget {
     if (release case final phase?) {
       return AnimatedBuilder(
         animation: phase,
-        builder: (_, _) => CustomPaint(
-          painter: _Parchment(
-            .5 +
-                .5 *
-                    const Interval(
-                      .12,
-                      .95,
-                      curve: Curves.easeInOut,
-                    ).transform(phase.value),
+        builder: (_, _) => Opacity(
+          opacity: 1 - const Interval(.65, 1).transform(phase.value),
+          child: CustomPaint(
+            key: phase.value >= _spellCast.begin
+                ? const Key('scroll-unfurled')
+                : null,
+            painter: _Parchment(
+              .5 +
+                  .5 *
+                      Interval(
+                        0,
+                        _spellCast.begin,
+                        curve: Curves.easeOut,
+                      ).transform(phase.value),
+              spell,
+            ),
           ),
         ),
       );
@@ -172,39 +206,34 @@ class _ScrollCover extends StatelessWidget {
           : GameMotion.durationOf(context, const Duration(milliseconds: 280)),
       curve: Curves.easeInOut,
       tween: Tween(end: half ? .5 : 0),
-      builder: (_, value, _) => CustomPaint(painter: _Parchment(value)),
+      builder: (_, value, _) => CustomPaint(painter: _Parchment(value, spell)),
     );
   }
 }
 
 class _Parchment extends CustomPainter {
-  const _Parchment(this.roll);
-  final double roll;
+  const _Parchment(this.openness, [this.spell]);
+  final ScrollSpell? spell;
+  final double openness;
 
   @override
   void paint(Canvas c, Size size) {
-    if (roll >= 1) return;
-    const ink = Color(0xff88442c);
-    const gold = Color(0xffbd792c);
+    const ink = Color(0xff85402b);
+    final width = math.max(1.55, 55 / size.shortestSide);
     final pen = Paint()..strokeJoin = StrokeJoin.round;
     final line = Paint()
       ..style = PaintingStyle.stroke
       ..strokeJoin = StrokeJoin.round
       ..strokeCap = StrokeCap.round
       ..color = ink
-      ..strokeWidth = 1.65;
+      ..strokeWidth = width;
     c.save();
-    c.scale(size.width / 100, size.height / 100);
-    const top = 15.0;
-    const lip = 7.0;
-    const sheetHeight = 100 - 2 * (top + lip);
-    c.translate(0, -4 * math.min(roll * 2, 1.0));
-    final bottom = 100 - top - sheetHeight * roll;
-    if (roll > .9) {
-      final t = (roll - .9) / .1;
-      c.translate(50 * t, (top + lip) * t);
-      c.scale(1 - t);
-    }
+    c.translate(size.width / 2, size.height / 2);
+    c.scale(size.shortestSide / 100);
+    c.translate(-50, -50);
+    final tied = (1 - openness * 4).clamp(0.0, 1.0);
+    final top = 50 - 35 * openness - 3 * math.min(openness, 1 - openness);
+    final bottom = 100 - top;
 
     void paper(Path shape, List<Color> colors) {
       pen.color = const Color(0xffffffff);
@@ -218,117 +247,163 @@ class _Parchment extends CustomPainter {
       c.drawPath(shape, line);
     }
 
-    final sheet = Path()
-      ..moveTo(16, 16)
-      ..quadraticBezierTo(21, 34, 15, bottom)
-      ..lineTo(83, bottom)
-      ..quadraticBezierTo(79, 46, 85, 16)
-      ..close();
-    c.drawPath(
-      sheet.shift(const Offset(1.4, 2)),
-      pen..color = const Color(0x3388442c),
-    );
-    paper(sheet, const [
-      Color(0xffdb9c56),
-      Color(0xffffedbf),
-      Color(0xfffff5d9),
-      Color(0xffffebba),
-      Color(0xffdf9b53),
-    ]);
-    c.save();
-    c.clipRect(Rect.fromLTRB(15, 19, 85, bottom));
-    line
-      ..color = const Color(0xffda9f50)
-      ..strokeWidth = 1.1;
-    c.drawPath(
-      Path()
-        ..moveTo(24, 21)
-        ..lineTo(23, 72)
-        ..quadraticBezierTo(29, 72, 29, 78)
-        ..lineTo(70, 78)
-        ..quadraticBezierTo(70, 72, 76, 72)
-        ..lineTo(77, 21),
-      line,
-    );
-    final star = Path();
-    for (var i = 0; i < 16; i++) {
-      final angle = i * math.pi / 8;
-      final radius = i.isOdd
-          ? 5.0
-          : i % 4 == 0
-          ? 16.0
-          : 10.0;
-      final x = 50 + math.sin(angle) * radius;
-      final y = 50 - math.cos(angle) * radius;
-      if (i == 0) {
-        star.moveTo(x, y);
-      } else {
-        star.lineTo(x, y);
+    if (openness > 0) {
+      final sheet = Path()
+        ..moveTo(17, top)
+        ..quadraticBezierTo(20, 50, 17, bottom)
+        ..lineTo(83, bottom)
+        ..quadraticBezierTo(80, 50, 83, top)
+        ..close();
+      paper(sheet, const [
+        Color(0xffe0ac69),
+        Color(0xffffefca),
+        Color(0xfffff6dc),
+        Color(0xffffedc3),
+        Color(0xffdfa460),
+      ]);
+      c.save();
+      c.clipPath(sheet);
+      final trim = Paint()
+        ..color = const Color(0xffd7a05d)
+        ..strokeWidth = 1
+        ..style = PaintingStyle.stroke;
+      for (final sign in [-1, 1]) {
+        c.save();
+        c.translate(50, 50);
+        c.scale(sign.toDouble());
+        c.drawPath(
+          Path()
+            ..moveTo(-27, 24)
+            ..quadraticBezierTo(-25, 0, -27, -24)
+            ..quadraticBezierTo(-22, -24, -22, -28)
+            ..lineTo(22, -28)
+            ..quadraticBezierTo(22, -24, 27, -24),
+          trim,
+        );
+        c.restore();
       }
+      if (spell case final magic?) {
+        c.save();
+        c.translate(50, 50);
+        c.scale((openness * 1.65).clamp(0.0, 1.0));
+        final inscription = Paint()
+          ..style = PaintingStyle.stroke
+          ..blendMode = BlendMode.multiply
+          ..strokeJoin = StrokeJoin.round
+          ..strokeCap = StrokeCap.round
+          ..color = magic.ink.withValues(alpha: .92)
+          ..strokeWidth = 3;
+        c.save();
+        c.translate(-14, 0);
+        if (magic == ScrollSpell.water || magic == ScrollSpell.earth) {
+          c.scale(1, -1);
+        }
+        c.drawPath(
+          Path()
+            ..moveTo(0, -10)
+            ..lineTo(10, 8)
+            ..lineTo(-10, 8)
+            ..close(),
+          inscription,
+        );
+        if (magic == ScrollSpell.earth || magic == ScrollSpell.air) {
+          c.drawLine(const Offset(-10, 1), const Offset(10, 1), inscription);
+        }
+        c.restore();
+        c.translate(14, 0);
+        c.rotate(math.atan2(magic.dy, magic.dx));
+        c.drawLine(const Offset(-11, 0), const Offset(11, 0), inscription);
+        for (final sign in [-1.0, 1.0]) {
+          c.drawPath(
+            Path()
+              ..moveTo(5 * sign, -6)
+              ..lineTo(11 * sign, 0)
+              ..lineTo(5 * sign, 6),
+            inscription,
+          );
+        }
+        c.restore();
+      }
+      c.restore();
     }
-    star.close();
-    c.drawPath(star, pen..color = const Color(0xffe6a839));
-    c.drawPath(
-      star,
-      line
-        ..color = gold
-        ..strokeWidth = 1,
-    );
-    c.drawCircle(const Offset(50, 50), 3, pen..color = const Color(0xfffff2b4));
-    for (final x in [30.0, 70.0]) {
-      c.drawCircle(Offset(x, 50), 1.6, pen..color = gold);
-    }
-    c.restore();
-    line
-      ..color = ink
-      ..strokeWidth = 1.65;
 
     void curl(double y, bool flip) {
       c.save();
       c.translate(flip ? 100 : 0, y);
       if (flip) c.scale(-1, 1);
+      final h = 6.5 + 5.5 * tied;
+      final r = 5 + 2 * tied;
       final tube = Path()
-        ..moveTo(13, -7)
-        ..quadraticBezierTo(48, -9, 85, -7)
-        ..cubicTo(91, -6, 91, 7, 85, 7)
-        ..lineTo(13, lip)
-        ..cubicTo(6, lip, 6, -7, 13, -7)
+        ..moveTo(15, -h)
+        ..quadraticBezierTo(50, 1 - h, 85, -h)
+        ..cubicTo(92, -h, 92, h, 85, h)
+        ..quadraticBezierTo(50, h - 1, 15, h)
+        ..arcToPoint(Offset(15, -h), radius: Radius.elliptical(r, h))
         ..close();
-      c.drawPath(
-        tube.shift(const Offset(0, 2)),
-        pen..color = const Color(0x4488442c),
-      );
       paper(tube, const [
-        Color(0xffffdc8d),
-        Color(0xfffff4cb),
-        Color(0xfff6ca80),
-        Color(0xffcd8146),
+        Color(0xffffe6ae),
+        Color(0xfffff1cc),
+        Color(0xfff8d498),
+        Color(0xffdfa062),
       ]);
-      final end = Rect.fromCenter(
-        center: const Offset(13, .5),
-        width: 10,
-        height: 15,
-      );
-      c.drawOval(end, pen..color = const Color(0xffffdfa0));
-      c.drawOval(end, line);
-      c.drawPath(
-        Path()
-          ..moveTo(13, 7)
-          ..cubicTo(20, 6, 17, -4, 13, -3)
-          ..cubicTo(10, -2, 11, 3, 13, 2),
-        line..strokeWidth = 1.45,
-      );
-      line.strokeWidth = 1.65;
+      final glint = Paint()
+        ..color = const Color(0xfffffae5)
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = 1.4;
+      c.drawLine(Offset(25, -h * .55), Offset(37, -h * .55), glint);
+      c.drawLine(Offset(65, -h * .55), Offset(79, -h * .55), glint);
+      final curl = Path()
+        ..moveTo(15, -h)
+        ..arcToPoint(Offset(15, h), radius: Radius.elliptical(r, h))
+        ..cubicTo(15 - r, h, 15 - r * .76, -h * .45, 15, -h * .45)
+        ..quadraticBezierTo(15 + r * .58, -h * .45, 15, h * .22);
+      c.drawPath(curl, line..strokeWidth = width * .85);
+      line.strokeWidth = width;
       c.restore();
     }
 
     curl(top, false);
-    curl(bottom, true);
+    if (openness > 0) curl(bottom, true);
+    if (tied > 0) {
+      c.save();
+      c.translate(50, 50);
+      c.scale(tied);
+      const rim = Rect.fromLTRB(-16, -16, 16, 16);
+      pen.shader = const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xffffa676), Color(0xffd7583d), Color(0xffa73529)],
+      ).createShader(rim);
+      c.drawCircle(Offset.zero, 16, pen);
+      pen.shader = null;
+      c.drawCircle(Offset.zero, 16, line);
+      c.drawCircle(Offset.zero, 12.5, pen..color = const Color(0xffb6422b));
+      c.drawCircle(
+        Offset.zero,
+        12.5,
+        line
+          ..color = const Color(0xffffb66d)
+          ..strokeWidth = 1.1,
+      );
+      final star = Path()..moveTo(0, -10);
+      for (var i = 1; i <= 4; i++) {
+        final angle = i * math.pi / 2;
+        star.quadraticBezierTo(
+          2 * math.sin(angle - math.pi / 4),
+          -2 * math.cos(angle - math.pi / 4),
+          10 * math.sin(angle),
+          -10 * math.cos(angle),
+        );
+      }
+      c.drawPath(star..close(), pen..color = const Color(0xffffe5a1));
+      c.restore();
+    }
     c.restore();
   }
 
   @override
-  bool shouldRepaint(_Parchment old) => old.roll != roll;
+  bool shouldRepaint(_Parchment old) =>
+      old.openness != openness || old.spell != spell;
 }
 
 Widget _markGlyph(ElementTile tile) => switch (tile) {

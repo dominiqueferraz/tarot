@@ -46,7 +46,10 @@ extension BoardMarks on ElementDeal {
   void _addBlastGold(ElementStroke action, int index, Set<int> gold) {
     if (action.resolutions.isNotEmpty) {
       final wave = action.resolutions[index];
-      if (index > 0 || wave.origin != null || wave.zincArcs.isNotEmpty) {
+      if (index > 0 ||
+          wave.origin != null ||
+          wave.zincArcs.isNotEmpty ||
+          wave.spellPaths.isNotEmpty) {
         final hits = action.waveImpact(index);
         hits.removeWhere(
           (i) =>
@@ -124,6 +127,33 @@ extension BoardMarks on ElementDeal {
     return (hits: hits, gold: gold);
   }
 
+  void _revealScrolls() {
+    for (final cell in halfOpenScrolls) {
+      if (!inscriptions.containsKey(cell) || !_revealedScrolls.add(cell)) {
+        continue;
+      }
+      final random = math.Random(_seed ^ (moves << 12) ^ cell);
+      final choices = <ElementTile>{};
+      var nearest = math.max(size.columns, size.rows);
+      for (final (i, tile) in board.indexed) {
+        if (!tile.traceable || covered(i) || occupied(i)) continue;
+        final distance = math.max(
+          (size.columnOf(cell) - size.columnOf(i)).abs(),
+          (size.rowOf(cell) - size.rowOf(i)).abs(),
+        );
+        if (distance > nearest || distance == 1 && fenced(cell, i)) continue;
+        if (distance < nearest) {
+          choices.clear();
+          nearest = distance;
+        }
+        choices.add(tile.base);
+      }
+      board[cell] = choices.isEmpty
+          ? ElementTile.values[random.nextInt(4)]
+          : choices.elementAt(random.nextInt(choices.length));
+    }
+  }
+
   void _applyMarks(
     ElementStroke action,
     ({Set<int> hits, Set<int> gold}) marks,
@@ -147,6 +177,8 @@ extension BoardMarks on ElementDeal {
       scrolls.removeWhere(
         (i) => struck.contains(i) && halfOpenScrolls.contains(i),
       );
+      _revealedScrolls.retainAll(scrolls);
+      inscriptions = {for (final i in scrolls) i: ?inscriptions[i]};
       halfOpenScrolls
         ..clear()
         ..addAll(scrolls.where(struck.contains));

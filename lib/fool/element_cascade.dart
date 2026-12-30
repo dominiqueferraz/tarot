@@ -7,6 +7,7 @@ class _RayFeedback {
 
   final bool mirrors;
   final List<List<int>> reflections;
+  final spells = <(ScrollSpell, List<int>)>[];
   bool blocked;
 }
 
@@ -31,6 +32,7 @@ extension ElementCascade on ElementDeal {
     int dy, {
     int? reach,
     bool antimony = false,
+    ScrollSpell? spell,
     _RayFeedback? paths,
     int? jump,
   }) sync* {
@@ -38,6 +40,7 @@ extension ElementCascade on ElementDeal {
     var left = reach;
     final seen = <(int, int, int)>{};
     final path = <int>[origin];
+    if (spell != null) paths?.spells.add((spell, path));
     while (left == null || left > 0) {
       final previous = cell;
       final next =
@@ -55,7 +58,7 @@ extension ElementCascade on ElementDeal {
           return;
         }
         if (!seen.add((cell, dx, dy))) return;
-        if (seen.length == 1) paths?.reflections.add(path);
+        if (seen.length == 1 && spell == null) paths?.reflections.add(path);
         path.add(cell);
         yield cell;
         (dx, dy) = side.isEven ? (-dy, -dx) : (dy, dx);
@@ -193,6 +196,18 @@ extension ElementCascade on ElementDeal {
       tile == ElementTile.wild;
 
   Iterable<int> _reactionTargets(int source, _RayFeedback? paths) sync* {
+    if (inscriptions[source] case final spell?) {
+      for (final sign in [-1, 1]) {
+        yield* _beam(
+          source,
+          sign * spell.dx,
+          sign * spell.dy,
+          spell: spell,
+          paths: paths,
+        );
+      }
+      return;
+    }
     final tile = board[source];
     if (tile == ElementTile.antimony) {
       yield* _upward(source, paths);
@@ -232,13 +247,24 @@ extension ElementCascade on ElementDeal {
     int? origin,
     _RayFeedback? paths,
     void Function(int, int) reflect, {
+    Set<int> footprint = const {},
     List<Set<int>>? reactions,
   }) {
-    if (!level.hasReactions) return direct;
-    bool reacts(int i) => !covered(i) && board[i].reactsOnHit;
+    if (!level.hasReactions && halfOpenScrolls.isEmpty) return direct;
+    bool casts(int i) =>
+        halfOpenScrolls.contains(i) &&
+        inscriptions.containsKey(i) &&
+        !_struckScrolls.contains(i) &&
+        !stains.contains(i);
+    bool reacts(int i) => casts(i) || !covered(i) && board[i].reactsOnHit;
     final queue = direct.where(reacts).toList();
+    for (final i in halfOpenScrolls) {
+      if (!direct.contains(i) && footprint.contains(i) && casts(i)) {
+        queue.add(i);
+      }
+    }
     if (queue.isEmpty) return direct;
-    final reached = {...direct};
+    final reached = {...direct, ...queue};
     for (var index = 0; index < queue.length; index++) {
       final source = queue[index];
       final reaction = reactions == null ? null : <int>{};
@@ -248,11 +274,11 @@ extension ElementCascade on ElementDeal {
             paths?.mirrors != true && !_exposed(i, source, paths)) {
           continue;
         }
-        if (!_canHit(board[i])) {
+        if (!_canHit(board[i]) && !casts(i)) {
           if (covered(i)) reaction?.add(i);
           continue;
         }
-        if (board[source] == ElementTile.silver) {
+        if (!covered(source) && board[source] == ElementTile.silver) {
           reflect(source, reflectionOf(source));
         }
         reaction?.add(i);
@@ -300,6 +326,7 @@ extension ElementCascade on ElementDeal {
     stains: Set.of(stains),
     scrolls: scrolls.difference(halfOpenScrolls.intersection(_struckScrolls)),
     halfOpenScrolls: halfOpenScrolls.difference(_struckScrolls),
+    inscriptions: inscriptions,
     presses: Set.of(presses),
     armed: List.of(armed),
     progress: Map.of(progress),
@@ -378,7 +405,7 @@ extension ElementCascade on ElementDeal {
       final origin = isShape || repeat != null || arcs.isNotEmpty
           ? null
           : pending.removeAt(0);
-      final paths = active.facing.isEmpty
+      final paths = active.facing.isEmpty && active.halfOpenScrolls.isEmpty
           ? null
           : _RayFeedback(
               active._hasMirror,
@@ -498,9 +525,16 @@ extension ElementCascade on ElementDeal {
           : null;
       final resonant = legacyInteractions
           ? active._legacyResonance(direct)
-          : active._react(direct, origin, paths, (source, target) {
-              (reflections ??= {})[source] = target;
-            }, reactions: reactions);
+          : active._react(
+              direct,
+              origin,
+              paths,
+              (source, target) {
+                (reflections ??= {})[source] = target;
+              },
+              footprint: blast,
+              reactions: reactions,
+            );
       final targets = legacyConnectedSalt
           ? active._connectedSalt(resonant)
           : resonant;
@@ -632,6 +666,7 @@ extension ElementCascade on ElementDeal {
         pulse: pulse,
         reflections: reflections ?? const {},
         reflectedPaths: paths?.reflections ?? const [],
+        spellPaths: paths?.spells ?? const [],
         blocked: paths?.blocked ?? false,
         origin:
             (kind == ElementMove.sweep || kind == ElementMove.whirlwind) &&
@@ -743,6 +778,10 @@ extension ElementCascade on ElementDeal {
     _legacyClears = other._legacyClears?.toSet();
     _level = other.level;
     if (level.hasMarks) {
+      inscriptions = other.inscriptions;
+      _revealedScrolls
+        ..clear()
+        ..addAll(other._revealedScrolls);
       scrolls
         ..clear()
         ..addAll(other.scrolls);

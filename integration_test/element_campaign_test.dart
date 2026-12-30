@@ -89,7 +89,12 @@ void main() {
   );
   testWidgets(
     '013 opens the scroll in two hits',
-    (tester) => checkScrollLesson(tester),
+    (tester) => checkScrollLesson(
+      tester,
+      captureScroll: const bool.fromEnvironment('CAPTURE_SCROLL')
+          ? () => captureOpening('scroll', gestureFrame: tester)
+          : null,
+    ),
   );
   testWidgets(
     '013 keeps the hint after a longer trace',

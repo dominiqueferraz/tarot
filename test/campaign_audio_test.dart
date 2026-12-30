@@ -516,6 +516,7 @@ void main() {
       board: archive.board,
       scrolls: {},
       halfOpenScrolls: {},
+      inscriptions: {},
       falls: {},
       converted: {},
       flames: {},

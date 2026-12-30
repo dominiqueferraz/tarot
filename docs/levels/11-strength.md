@@ -1,6 +1,6 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 107
+## Playable deals · version 109
 
 On 252, the Bell at E4 takes three hits. Zinc starts at B6 and E5 in separate rows and columns, leaving the first discharge for play.
 

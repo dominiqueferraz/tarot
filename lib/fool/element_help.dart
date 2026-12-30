@@ -634,6 +634,7 @@ class _ElementDemo extends StatelessWidget {
                           const {},
                           marks.flowers,
                           scrolls: marks.scrolls,
+                          inscriptions: marks.inscriptions,
                           halfOpenScrolls: marks.halfOpenScrolls,
                           release: landed
                               ? null
@@ -721,6 +722,10 @@ class _ElementDemo extends StatelessWidget {
                             tip,
                             time < .54,
                             [
+                              if (phase > 0 && wave != null)
+                                for (final (_, ray) in wave.spellPaths)
+                                  for (var n = 1; n < ray.length; n++)
+                                    (at(ray[n - 1]), at(ray[n])),
                               if (phase > 0 &&
                                   origin != null &&
                                   action.kind != ElementMove.whirlwind)
@@ -729,7 +734,9 @@ class _ElementDemo extends StatelessWidget {
                             action.kind == ElementMove.spark && index == 0
                                 ? targets.map(at)
                                 : const <Offset>[],
-                            phase,
+                            wave != null && wave.spellPaths.isNotEmpty
+                                ? _spellCast.transform(phase)
+                                : phase,
                             pitch,
                             artwork,
                           ),

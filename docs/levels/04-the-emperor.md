@@ -1,6 +1,6 @@
 # IV · The Emperor · 101–120
 
-## Playable deals · version 107
+## Playable deals · version 109
 
 On 102, the two compulsory hits remove D4 and open the B4–F4–F6–B6 rectangle. D3 and D5 still hold Iron. On 115 the Emperor can fire on the first move. On 116 make a numbered card first. The [winning routes](../../test/bridge_deals_test.dart) use Order on move two, defer it or finish without it.
 

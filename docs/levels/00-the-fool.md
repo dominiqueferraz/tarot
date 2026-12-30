@@ -1,8 +1,10 @@
 # The Fool · 001–024
 
-## Playable deals · version 107
+## Playable deals · version 109
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
+
+On 017, C4 carries Water and F3 and F5 cover the two opening Salt grains. The puppy can move while the sheets fall. Keep a matching pair available for the second hit.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -23,7 +25,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 015 | Normal | 7 × 5 | 36 | 5 salt, 3 coin, 3 scroll | 0 |
 | 016 | Normal | 7 × 7 | 33 | 12 salt, 3 scroll | 1 |
 | 017 | Hard | 7 × 6 | 24 | puppy, 4 salt, 3 scroll | 0 |
-| 018 | Normal | 8 × 8 | 36 | 10 salt, 15 coin, 3 scroll | 0 |
+| 018 | Normal | 8 × 8 | 32 | 10 salt, 15 coin, 3 scroll | 0 |
 | 019 | Normal | 8 × 6 | 36 | 10 salt, 3 scroll | 1 |
 | 020 | Normal | 8 × 8 | 36 | 6 salt, 3 scroll, 9 wand | 0 |
 | 021 | Normal | 7 × 7 | 36 | 9 salt, 48 gilding | 0 |
@@ -43,7 +45,7 @@ The optional Wands trace G2–G3–G4 stops at the first grain. The suggested B3
 
 ### 013 · The Upper Basin
 
-The Scroll lesson explains the deadline as soon as the first hit rolls the sheet halfway up. The first missed follow-up points to the scroll at its new position and explains why it unrolled. The next trace dismisses the explanation without spending an extra move.
+The Wands at C3–D3–E3 reach E4. Unroll halfway to show the Water inscription, highlight its row and explain the deadline. The Swords at F3–F4 unroll it fully before the row strike. Use the piece revealed on this deal in the spoken cell label. The first missed follow-up points to the scroll at its new position and explains why it unrolled. The next trace dismisses the explanation without spending an extra move.
 
 ### 016 · The Drawbridge
 
@@ -51,7 +53,7 @@ The opening Cups diamond purifies four grains. Eight more Salt and three Scrolls
 
 ### 019 · Lamp and Line
 
-Keep the 8 × 6 board. The only compulsory gesture is the first Fool shuffle at A2. The player can then trace a Salt diamond or take a different action. Clear ten Salt and three Scrolls. The Scrolls at C2, D2 and E2 cover Salt along one row. The next Fool is optional. Measure each independent attempt with a fresh supply.
+Keep the 8 × 6 board. The only compulsory gesture is the first Fool shuffle at A2. The player can then trace a Salt diamond or take a different action. Clear ten Salt and three Scrolls. The Scrolls at C2, D2 and E2 start over Salt along one row. The Salt diamond opens all three and reveals their individual pieces. The next Fool is optional. Measure each independent attempt with a fresh supply.
 
 ### 020 · The Mooring
 
@@ -70,7 +72,7 @@ With the final opening, the two average-player cohorts cleared 196 and 203 of 25
 | Deal | What to verify on the live board |
 |---|---|
 | 011 · The Crossing | Compare the [Salt practice](#011--the-crossing) after required moves alone, after both suggestions and after a different opening in free play. |
-| 013 · The Upper Basin | Show two consecutive hits on the same scroll. Follow its landing for the second hit. Try a different opening and a missed follow-up. Compare a full scroll in the tray with the full, half-open, reopened and released states on the board and in the guide. |
+| 013 · The Upper Basin | Show two consecutive hits on the same scroll. Follow its landing for the second hit. Try a different opening and a missed follow-up. Compare a rolled scroll in the tray with the rolled, half-open, reclosed and fully unrolled states on the board and in the guide. |
 | 016 · The Drawbridge | Demonstrate Purification and compare actual first refills. Check whether the player can repeat the taught solution without reading the new board. |
 | 019 · Lamp and Line | Check that guidance ends with the required shuffle. Test the [second Fool](../trumps.md#the-fool-in-the-redesign) with a tap, another trace and a cancelled touch. |
 | 020 · The Mooring | With the [reserve](../mechanics.md#arcana-reserve) unlocked, show the optional charging example. Check charge on a miss, stock on an award, an alternative opening and the earned card at victory. Skip the lesson when playing ahead without the unlock. |

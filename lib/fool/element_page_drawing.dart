@@ -544,6 +544,7 @@ extension _BoardDrawing on _ElementPageState {
           deal.level.fallSource(landed, nextRefill.falls[landed] ?? 0): order,
     };
     final burst = switch (firing?.kind) {
+      _ when shot != null && shot.spellPaths.isNotEmpty => 'scroll-spell-burst',
       _ when shot != null && shot.zincArcs.isNotEmpty => null,
       ElementMove.whirlwind ||
       ElementMove.elastic => _wave == 0 ? null : 'numbered-card-burst',
@@ -677,6 +678,10 @@ extension _BoardDrawing on _ElementPageState {
     final vines = currentRefill?.vines ?? deal.vines;
     final scrolls =
         spreading?.scrolls ?? currentRefill?.scrolls ?? deal.scrolls;
+    final inscriptions =
+        spreading?.inscriptions ??
+        currentRefill?.inscriptions ??
+        deal.inscriptions;
     final halfOpenScrolls =
         spreading?.halfOpenScrolls ??
         currentRefill?.halfOpenScrolls ??
@@ -825,7 +830,10 @@ extension _BoardDrawing on _ElementPageState {
       }
       if (scrolls.contains(i)) {
         return halfOpenScrolls.contains(i)
-            ? s.labelWithDetail(label, s.halfOpenScroll)
+            ? s.labelWithDetail(
+                label,
+                inscriptions[i]?.label(s) ?? s.halfOpenScroll,
+              )
             : s.boardScroll;
       }
       if (vines.contains(i)) return s.labelWithDetail(label, s.orchardVineHeld);
@@ -1288,6 +1296,7 @@ extension _BoardDrawing on _ElementPageState {
                       opened: _opened,
                       scrolls: scrolls,
                       halfOpenScrolls: halfOpenScrolls,
+                      inscriptions: inscriptions,
                       release: _falling ? null : evaporation,
                       hits: shot?.vineHits ?? const {},
                       fall:

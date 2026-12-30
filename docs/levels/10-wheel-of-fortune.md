@@ -1,12 +1,14 @@
 # X · Wheel of Fortune · 221–240
 
-## Playable deals · version 107
+## Playable deals · version 109
 
 On 224, check the Ink over the three Lead entrances. The Eight at F1 can fire immediately. Keep the delivery lanes open when revising the Iron group.
 
 On 223, trace D2–D3 into the Bell at E3. Its pulse can reach the exposed Antimony at E6.
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
+
+On 234 spread the Scrolls across B2, D2 and F2 over Copper. Keep the three Mercury beads on the left and all three Lead ingots free to descend.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -23,7 +25,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 231 | Normal | 8 × 7 | 35 | 9 wand, 3 bell, 3 iron, 3 nugget, 47 gilding, 11 cup | 0 |
 | 232 | Normal | 8 × 8 | 36 | 3 lead, 3 sulfur, 3 sword, 3 flower, 3 iron, 3 salt | 0 |
 | 233 | Normal | 8 × 8 | 36 | 3 sulfur, 3 salt, 11 coin, 3 shield, 5 canal, 3 vine | 0 |
-| 234 | Normal | 8 × 8 | 32 | squirrel, 3 lead, 4 copper ore, 8 sword, 3 scroll, 3 mercury | 0 |
+| 234 | Normal | 8 × 8 | 36 | squirrel, 3 lead, 4 copper ore, 8 sword, 3 scroll, 3 mercury | 0 |
 | 235 | Normal | 8 × 8 | 36 | 3 salt, 3 antimony, 3 mirror, 3 ink, 13 cup | 0 |
 | 236 | Normal | 8 × 8 | 36 | 3 sulfur, 7 coin, 3 stone, 3 nugget, 7 cup, 3 vine | 0 |
 | 237 | Extra Hard | 8 × 8 | 14 | 4 antimony, 15 coin, 3 bell, 3 cogwheel, 15 sword | 0 |

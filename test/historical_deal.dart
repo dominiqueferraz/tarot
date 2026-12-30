@@ -75,6 +75,7 @@ class HistoricalDeal {
          legacyGilding: _boardVersion <= 90,
          connectedGilding: _boardVersion >= 98,
          fixedScrolls: _boardVersion <= 93,
+         plainScrolls: _boardVersion < 109,
          legacyPowerMoves: legacyPowerMoves,
          legacyShapeMoves: legacyShapeMoves,
          legacySaltMoves: legacySaltMoves,

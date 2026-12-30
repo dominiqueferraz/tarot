@@ -611,11 +611,21 @@ extension _BoardPlayback on _ElementPageState {
           _playWave(sounds[index]);
         }
         final tiles = resolution.refillBefore?.board ?? deal.board;
+        final casting = resolution.spellPaths.isNotEmpty;
         evaporation.duration =
-            resolution.targets.any((cell) => tiles[cell] == ElementTile.bell)
+            casting ||
+                resolution.targets.any(
+                  (cell) => tiles[cell] == ElementTile.bell,
+                )
             ? ringDuration
             : hitDuration;
-        await evaporation.forward(from: 0).orCancel;
+        if (casting) {
+          evaporation.value = 0;
+          await evaporation.animateTo(_spellCast.begin).orCancel;
+          await evaporation.forward().orCancel;
+        } else {
+          await evaporation.forward(from: 0).orCancel;
+        }
       }
     } on TickerCanceled {
       return false;

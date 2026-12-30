@@ -17,6 +17,16 @@ part 'element_fence.dart';
 part 'element_vine.dart';
 part 'element_marks.dart';
 
+enum ScrollSpell {
+  earth(1, 1),
+  water(1, 0),
+  air(1, -1),
+  fire(0, 1);
+
+  const ScrollSpell(this.dx, this.dy);
+  final int dx, dy;
+}
+
 enum ElementMove {
   rectangle,
   diamond,
@@ -48,6 +58,7 @@ typedef ElementRefill = ({
   Set<int> stains,
   Set<int> scrolls,
   Set<int> halfOpenScrolls,
+  Map<int, ScrollSpell> inscriptions,
   Set<int> presses,
   List<int> armed,
   Map<ElementTile, int> progress,
@@ -60,6 +71,7 @@ typedef ElementResolution = ({
   Set<int> pulse,
   Map<int, int> reflections,
   List<List<int>> reflectedPaths,
+  List<(ScrollSpell, List<int>)> spellPaths,
   bool blocked,
   Set<int> targets,
   Set<int> vineHits,
@@ -75,6 +87,7 @@ typedef MercurySpread = ({
   Set<int> converted,
   Set<int> scrolls,
   Set<int> halfOpenScrolls,
+  Map<int, ScrollSpell> inscriptions,
   Set<int> flames,
   Set<int> explosions,
   Set<int> ironHits,
@@ -121,7 +134,10 @@ class ElementStroke {
   bool get isShape =>
       kind == ElementMove.rectangle || kind == ElementMove.diamond;
   bool get hasAreaEffect => kind == ElementMove.trace
-      ? charge != null || cascades || cells.length > path.length
+      ? charge != null ||
+            cascades ||
+            cells.length > path.length ||
+            resolutions.firstOrNull?.spellPaths.isNotEmpty == true
       : kind != ElementMove.make;
   Set<int> get firstImpact => resolutions.isEmpty ? cells : waveImpact(0);
 
@@ -229,6 +245,7 @@ abstract interface class ReplayPolicy {
   bool get legacyGilding;
   bool get connectedGilding;
   bool get fixedScrolls;
+  bool get plainScrolls;
   bool get legacyInteractions;
   bool get legacySquirrel;
 }
@@ -417,6 +434,13 @@ class ElementDeal {
   final Set<Fence> fences;
   late final scrolls = {...level.scrolls};
   bool get fixedScrolls => _rules.replay?.fixedScrolls ?? false;
+  late Map<int, ScrollSpell> inscriptions = {
+    if (_rules.replay?.plainScrolls != true)
+      for (final (index, cell) in puzzle.elements.scrolls.indexed)
+        cell: ScrollSpell
+            .values[(int.parse(puzzle.id) + index) % ScrollSpell.values.length],
+  };
+  final _revealedScrolls = <int>{};
   final halfOpenScrolls = <int>{};
   int? reclosedScroll;
   final _struckScrolls = <int>{};
@@ -1726,7 +1750,8 @@ class ElementDeal {
         sparkHits: hits,
       );
     }
-    return board[path.last] == ElementTile.bell ||
+    return scrolls.contains(path.last) ||
+            board[path.last] == ElementTile.bell ||
             endsOnElement(path) ||
             level.hasPhosphorus ||
             board[path.first].element ||
@@ -1771,6 +1796,7 @@ class ElementDeal {
                 pulse: const {},
                 reflections: const {},
                 reflectedPaths: const [],
+                spellPaths: const [],
                 blocked: false,
                 targets: kind == ElementMove.renew
                     ? _shuffleCells.toSet()
@@ -2308,6 +2334,7 @@ class ElementDeal {
       if (level.hasObstacleCounter) _countObstacles();
     }
     finishShapes?.call();
+    _revealScrolls();
     if (moves == legacySaltMoves) {
       for (var i = 0; i < board.length; i++) {
         if (board[i] == ElementTile.legacySemi) board[i] = ElementTile.semi;

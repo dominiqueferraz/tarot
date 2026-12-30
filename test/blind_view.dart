@@ -28,9 +28,11 @@ final class VisibleSize {
     this.halfOpenScrolls = const {},
     this.canalGates = const {},
     this.underScrolls = const {},
+    this.scrollDirections = const {},
   ]);
   final Map<int, int> facing;
   final Map<int, Tile> underScrolls;
+  final Map<int, (int, int)> scrollDirections;
   final Set<int> canalGates;
   final Set<int> shutters, openShutters, flowers, gilded;
   final Set<int> scrolls, halfOpenScrolls;

@@ -39,6 +39,7 @@ class _ReplayPolicy implements ReplayPolicy {
     required this.legacyGilding,
     required this.connectedGilding,
     required this.fixedScrolls,
+    required this.plainScrolls,
     required this.legacyInteractions,
     required this.legacySquirrel,
   });
@@ -99,6 +100,8 @@ class _ReplayPolicy implements ReplayPolicy {
   @override
   final bool fixedScrolls;
   @override
+  final bool plainScrolls;
+  @override
   final bool legacyInteractions;
   @override
   final bool legacySquirrel;
@@ -140,6 +143,7 @@ class ReplayDeal extends ElementDeal {
     bool legacyGilding = false,
     bool connectedGilding = true,
     bool fixedScrolls = false,
+    bool plainScrolls = false,
     bool legacyInteractions = false,
     bool legacySquirrel = false,
     super.refillSeed,
@@ -174,6 +178,7 @@ class ReplayDeal extends ElementDeal {
            legacyGilding: legacyGilding,
            connectedGilding: connectedGilding,
            fixedScrolls: fixedScrolls,
+           plainScrolls: plainScrolls || fixedScrolls,
            legacyInteractions: legacyInteractions,
            legacySquirrel: legacySquirrel,
          ),

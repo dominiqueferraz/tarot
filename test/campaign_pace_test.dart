@@ -366,14 +366,21 @@ void main() {
     }
   });
 
-  test('088 keeps the earlier Master budget on the single-Scroll board', () {
-    final puzzle = puzzles[87];
-    final previous = catalog.savedDealPuzzle(puzzle, 90);
+  test('088 keeps historical budgets and caps Master at the live limit', () {
+    final current = puzzles[87];
+    final puzzle = catalog.savedDealPuzzle(current, 108);
+    final previous = catalog.savedDealPuzzle(current, 90);
     expect(RefillPace.master.targets(previous).limit, 12);
     expect(RefillPace.master.targets(puzzle).limit, 14);
     expect(RefillPace.retryClose.targets(puzzle).limit, 14);
     expect(RefillPace.retry.targets(puzzle).limit, puzzle.limit);
     expect(RefillPace.blazing.targets(puzzle).limit, 12);
+    expect(current.limit, 13);
+    expect(current.elements.tuning.masterFloor, 14);
+    expect(RefillPace.master.targets(current).limit, 13);
+    expect(RefillPace.retryClose.targets(current).limit, 13);
+    expect(RefillPace.retry.targets(current).limit, 13);
+    expect(RefillPace.blazing.targets(current).limit, 11);
   });
 
   test('refill pressure applies to the first draw on lessons', () {

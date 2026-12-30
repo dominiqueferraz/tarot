@@ -349,23 +349,30 @@ class _CardBurst extends CustomPainter {
     final t = progress.value;
     final wave = action.resolutions[index];
     final reflected = <int>{};
-    for (final ray in wave.reflectedPaths) {
+    for (final (spell, ray) in [
+      for (final ray in wave.reflectedPaths) (null, ray),
+      ...wave.spellPaths,
+    ]) {
+      if (ray.length < 2) continue;
       reflected.addAll(ray.skip(1));
       final path = Path()..addPolygon(ray.map(center).toList(), false);
       final line = path.computeMetrics().first;
-      final front = const Interval(.10, .52).transform(t) * line.length;
-      final tail = const Interval(.42, .96).transform(t) * line.length;
+      final time = spell == null ? t : _spellCast.transform(t);
+      final front = const Interval(.10, .52).transform(time) * line.length;
+      final tail = const Interval(.42, .96).transform(time) * line.length;
       final trail = line.extractPath(tail, front);
       final beam = Paint()
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round
         ..strokeWidth = pitch * .105
-        ..color = const Color(0xff176b76);
+        ..color = spell?.ink ?? const Color(0xff176b76);
       canvas.drawPath(trail, beam);
       beam
         ..strokeWidth = pitch * .041
-        ..color = const Color(0xffb9f4e5);
+        ..color = spell == null
+            ? const Color(0xffb9f4e5)
+            : const Color(0xfffff5cc);
       canvas.drawPath(trail, beam);
     }
     for (final cell in wave.disappearing) {
@@ -502,7 +509,7 @@ class _CardBurst extends CustomPainter {
         action.kind == ElementMove.grow) {
       return;
     }
-    if (source == null) {
+    if (source == null && action.kind != ElementMove.trace) {
       final outline = Path()
         ..addPolygon(action.path.map(center).toList(), true);
       canvas.drawPath(
@@ -643,14 +650,7 @@ class _PieceInset extends InheritedWidget {
     required Widget child,
   }) : super(
          child: Padding(
-           padding: underScroll
-               ? EdgeInsets.fromLTRB(
-                   pitch * .1,
-                   pitch * .18,
-                   pitch * .1,
-                   pitch * .02,
-                 )
-               : EdgeInsets.all(pitch * (canal ? .135 : .10)),
+           padding: EdgeInsets.all(pitch * (canal ? .135 : .10)),
            child: child,
          ),
        );

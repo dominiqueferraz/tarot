@@ -141,6 +141,20 @@ BoardSound? _detail(
   if (wave != null && wave.targets.any((i) => board[i] == ElementTile.bell)) {
     return BoardSound.bell;
   }
+  if (wave != null) {
+    final half = wave.refillBefore?.halfOpenScrolls ?? deal.halfOpenScrolls;
+    final spells = wave.refillBefore?.inscriptions ?? deal.inscriptions;
+    for (final i in wave.vineHits.where(half.contains)) {
+      if (spells[i] case final spell?) {
+        final sound = switch (spell) {
+          ScrollSpell.water => BoardSound.sweepRow,
+          ScrollSpell.fire => BoardSound.sweepColumn,
+          ScrollSpell.air || ScrollSpell.earth => BoardSound.spark,
+        };
+        if (lead != sound) return sound;
+      }
+    }
+  }
   if (wave?.echoOrigin != null) return BoardSound.rite;
   if (wave != null && wave.zincArcs.isNotEmpty) return BoardSound.zincArc;
   if (wave?.vineHits.any(deal.vines.contains) == true) return BoardSound.root;
@@ -210,6 +224,9 @@ BoardSound? _detail(
 
 const _accents = [
   BoardSound.bell,
+  BoardSound.sweepRow,
+  BoardSound.sweepColumn,
+  BoardSound.spark,
   BoardSound.rite,
   BoardSound.zincArc,
   BoardSound.silver,

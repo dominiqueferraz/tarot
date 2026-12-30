@@ -1,10 +1,12 @@
 # VII · The Chariot · 161–180
 
-## Playable deals · version 107
+## Playable deals · version 109
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 On 180, Vines can reach the cards beside the three Iron pieces. Check that Iron and the Fool remain free even as the branches grow. See [spread targets](../mechanics.md#playable-orchard).
+
+On 168, D3, E3 and F4 leave the harnesses free and give the foals a route past the Mercury. On 175 the opening Lead pieces remain exposed. The D3 Scroll covers Sulfur between the first two lanes.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|

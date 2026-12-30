@@ -1,8 +1,10 @@
 # I · The Magician · 025–050
 
-## Playable deals · version 107
+## Playable deals · version 109
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
+
+On 050, the Scrolls can strike a column and both diagonals during Sulfur collection. The move budget includes the time to line up the second hit.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -24,14 +26,14 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 040 | Normal | 7 × 7 | 36 | kitten, 3 sword, 3 sulfur, 3 scroll | 0 |
 | 041 | Normal | 6 × 6 | 31 | 19 salt, 3 stone | 0 |
 | 042 | Hard | 6 × 7 | 24 | 4 sulfur, 9 coin, 38 gilding | 0 |
-| 043 | Normal | 7 × 7 | 36 | 3 salt, 3 sulfur, 3 scroll | 2 |
+| 043 | Normal | 7 × 7 | 24 | 3 salt, 3 sulfur, 3 scroll | 2 |
 | 044 | Normal | 6 × 7 | 25 | 15 sulfur, 3 stone | 0 |
 | 045 | Normal | 7 × 6 | 36 | 3 salt, 3 sulfur, 3 cup, 3 scroll | 1 |
-| 046 | Normal | 7 × 7 | 33 | 27 wand, 6 sulfur, 3 scroll | 0 |
+| 046 | Normal | 7 × 7 | 29 | 27 wand, 6 sulfur, 3 scroll | 0 |
 | 047 | Normal | 6 × 7 | 25 | kitten, 10 sulfur, 14 coin, 3 stone | 0 |
 | 048 | Normal | 8 × 8 | 34 | 7 salt, 3 scroll, 13 wand, 12 coin | 0 |
 | 049 | Extra Hard | 7 × 7 | 15 | 3 salt, 5 cup, 47 gilding | 0 |
-| 050 | Normal | 8 × 8 | 36 | 19 sulfur, 34 cup, 3 scroll | 0 |
+| 050 | Normal | 8 × 8 | 34 | 19 sulfur, 34 cup, 3 scroll | 0 |
 
 On 025, check a free kitten step toward the highest exposed rank and a deliberate escort on consecutive turns. Check the hat after an escape. See [Gilding](../mechanics.md#water-and-obstacles).
 

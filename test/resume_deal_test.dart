@@ -75,6 +75,38 @@ void main() {
       }
     },
   );
+  test(
+    '013 remembers the same first reveal across two saves and a retry',
+    () async {
+      final puzzle = catalog.puzzles[12];
+      String? saved;
+      Future<void> write(String? value) async {
+        saved = value;
+      }
+
+      final active = ActiveDeal(puzzle, write, refillRandom: Random(58));
+      final d = active.elements;
+      final path = d.level.suggestions.first;
+      expect(d.play(path), isTrue);
+      active.move(path);
+      await active.pending;
+      final revealed = d.board[path.last];
+      final current = ActiveDeal.restore(saved!, catalog, 13, write)!;
+      expect(current.elements.inscriptions, d.inscriptions);
+      expect(current.elements.board, d.board);
+      current.checkpoint();
+      await current.pending;
+      final restored = ActiveDeal.restore(saved!, catalog, 13, null)!;
+      final second = d.level.suggestions.last;
+      expect(restored.elements.play(second), isTrue);
+      expect(restored.elements.board[path.last], revealed);
+      expect(restored.elements.progress[ElementTile.scroll], 1);
+      restored.restart();
+      expect(restored.elements.halfOpenScrolls, isEmpty);
+      expect(restored.elements.scrolls, puzzle.elements.scrolls);
+    },
+  );
+
   test('013 resumes a falling scroll and keeps earlier deals fixed', () async {
     final puzzle = catalog.puzzles[12];
     String? saved;
@@ -203,6 +235,7 @@ void main() {
             legacyGilding: version <= 90,
             connectedGilding: version >= 98,
             fixedScrolls: version <= 93,
+            plainScrolls: version < 109,
             legacyOpeningRules: version < 74,
             legacyAdjacency: version < 80,
             legacyObstacleHits: version < 82,

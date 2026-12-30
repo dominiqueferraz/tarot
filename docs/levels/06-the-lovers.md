@@ -1,10 +1,12 @@
 # VI · The Lovers · 141–160
 
-## Playable deals · version 107
+## Playable deals · version 109
 
 On 144, trace the exposed Mercury at C5–D5–E5. On 155, draw the Five at B2 to the heart at E4. The Silver at D3 is exposed for the reflection.
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
+
+On 154, keep the beads at C4, C5 and D5 exposed while the serpents move. B3 and C6 begin over Sulfur.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
