@@ -1027,25 +1027,35 @@ class _ElementStages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context)!;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final tile in stages)
-          Expanded(
-            child: Column(
-              children: [
-                SizedBox.square(
-                  dimension: 36,
-                  child: ElementGlyph(tile, artwork),
-                ),
-                Text(
-                  elementName(s, tile, DeckTradition.of(context)),
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
-          ),
-      ],
-    );
+    return _StageList([
+      for (final tile in stages)
+        (
+          ElementGlyph(tile, artwork),
+          elementName(s, tile, DeckTradition.of(context)),
+        ),
+    ]);
   }
+}
+
+class _StageList extends StatelessWidget {
+  const _StageList(this.entries);
+  final List<(Widget, String)> entries;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    spacing: 4,
+    children: [
+      for (final (icon, label) in entries)
+        Row(
+          spacing: 12,
+          children: [
+            SizedBox.square(
+              dimension: 40,
+              child: ExcludeSemantics(child: icon),
+            ),
+            Expanded(child: Text(label, textAlign: TextAlign.start)),
+          ],
+        ),
+    ],
+  );
 }

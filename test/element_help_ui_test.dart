@@ -72,6 +72,60 @@ void main() {
         expect(tester.widget<RawScrollbar>(bar).controller!.offset, 0);
         await tester.tap(find.byTooltip(s.close));
         await tester.pumpAndSettle();
+        showElementHelp(
+          tester.element(find.byTooltip(s.howToPlay)),
+          {
+            HelpMechanic.elementSalt,
+            HelpMechanic.elementSulfur,
+            HelpMechanic.elementCopper,
+            HelpMechanic.elementPhosphorus,
+          },
+          art,
+          catalog,
+        );
+        await tester.pumpAndSettle();
+        final lessons = tester.widget<MechanicPages>(guide).lessons;
+        for (final (title, labels) in [
+          (s.elementSalt, [s.elementFresh, s.elementHalf, s.elementCrystal]),
+          (
+            s.elementSulfur,
+            [
+              s.elementSulfurFresh,
+              s.elementSulfurKindled,
+              s.elementSulfurFlame,
+            ],
+          ),
+          (
+            s.orchardCopper,
+            [s.orchardOre, s.orchardMolten, s.orchardIngot, s.coins],
+          ),
+          (
+            s.hermitPhosphorus,
+            [
+              s.phosphorusWhite,
+              s.phosphorusRed,
+              s.phosphorusViolet,
+              s.phosphorusBlack,
+            ],
+          ),
+        ]) {
+          tester
+              .widget<PageView>(find.byType(PageView))
+              .controller!
+              .jumpToPage(lessons.indexWhere((lesson) => lesson.$1 == title));
+          await tester.pumpAndSettle();
+          await tester.ensureVisible(find.text(labels.last));
+          await tester.pumpAndSettle();
+          final first = tester.getRect(find.text(labels.first));
+          var bottom = first.bottom;
+          for (final label in labels.skip(1)) {
+            final rect = tester.getRect(find.text(label));
+            expect(rect.left, first.left, reason: label);
+            expect(rect.top, greaterThan(bottom), reason: label);
+            bottom = rect.bottom;
+          }
+          expect(bottom, lessThanOrEqualTo(control.dy), reason: title);
+        }
         expect(tester.takeException(), isNull);
       });
     }

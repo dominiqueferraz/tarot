@@ -39,6 +39,10 @@ The separate pace experiment used 24 players per profile from seed 3,600,000 wit
 
 On `codex/salt-crystals` from 3ffd353, compared the three stages side by side on a temporary 018 iPhone simulator board after each ivory adjustment. All 42 board, goal sizing and help tests passed on both palettes. The palette check now covers all stages. Android emulator review covered the earlier white study. The final tint remains unchecked on Android and physical devices.
 
+## Element stage lists · December 31 · version 120
+
+Checked Salt help on the iPhone simulator and Android emulator. Before local promotion, Flutter analysis and all 64 focused tests passed with the warm ivory artwork, including the Salt, Sulfur, Copper and Phosphorus lists at phone and tablet sizes in English, Portuguese and Spanish. Physical devices remain unchecked. The separate goal quantities worktree targets version 121 and needs its own combined checks. This presentation change leaves the catalog and saves unchanged.
+
 ## Provisional average player · December 30 · version 119
 
 The owner requested local promotion of the fitted player on `codex/player-intentions` based on `2d1f49a`. The [calibration rules](../product-requirements.md#level-validation) describe the default, fallback and comparison profiles. This tooling change leaves the app, catalog, live rules, save version, targets and all thresholds unchanged. The unrelated app version edit in the main checkout and separate preview branch were outside the promotion.

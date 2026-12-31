@@ -6,30 +6,17 @@ class SaltStages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context)!;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final tile in [
-          ElementTile.salt,
-          ElementTile.semi,
-          ElementTile.crystal,
-        ])
-          Expanded(
-            child: Column(
-              children: [
-                SizedBox.square(
-                  dimension: 36,
-                  child: BoardStyle.scaleIcon(_SaltGlyph(tile.hits)),
-                ),
-                Text(
-                  elementName(s, tile, DeckTradition.of(context)),
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
-          ),
-      ],
-    );
+    return _StageList([
+      for (final tile in [
+        ElementTile.salt,
+        ElementTile.semi,
+        ElementTile.crystal,
+      ])
+        (
+          BoardStyle.scaleIcon(_SaltGlyph(tile.hits)),
+          elementName(s, tile, DeckTradition.of(context)),
+        ),
+    ]);
   }
 }
 
@@ -40,27 +27,14 @@ class SulfurStages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context)!;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final (name, icon) in [
-          (s.elementSulfurFresh, ElementGlyph(ElementTile.sulfur, artwork)),
-          (s.elementSulfurKindled, ElementGlyph(ElementTile.kindled, artwork)),
-          (
-            s.elementSulfurFlame,
-            BoardStyle.scaleIcon(const CustomPaint(painter: _SulfurFlame(.5))),
-          ),
-        ])
-          Expanded(
-            child: Column(
-              children: [
-                SizedBox.square(dimension: 36, child: icon),
-                Text(name, textAlign: TextAlign.center),
-              ],
-            ),
-          ),
-      ],
-    );
+    return _StageList([
+      (ElementGlyph(ElementTile.sulfur, artwork), s.elementSulfurFresh),
+      (ElementGlyph(ElementTile.kindled, artwork), s.elementSulfurKindled),
+      (
+        BoardStyle.scaleIcon(const CustomPaint(painter: _SulfurFlame(.5))),
+        s.elementSulfurFlame,
+      ),
+    ]);
   }
 }
 
