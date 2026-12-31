@@ -169,11 +169,12 @@ View visible(
 ]) {
   final suggestion =
       showSuggestions &&
-          (d.facing.isNotEmpty ||
+          (d.level.practiceFool ||
+              d.facing.isNotEmpty ||
               d.puzzle.id == '011' ||
               d.puzzle.id == '021' ||
               d.teachesScroll) &&
-          d.moves < d.level.suggestions.length
+          d.moves < d.level.suggestionCount
       ? d.suggestedStroke?.path
       : d.moves == 0 &&
             d.level.suggestions.isNotEmpty &&

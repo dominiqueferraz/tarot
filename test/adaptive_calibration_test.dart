@@ -1,83 +1,19 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'adaptive_calibration.dart';
 import 'blind_calibration.dart';
 import 'blind_player.dart';
-import 'saved_puzzles.dart';
-import 'replay_deal.dart';
 import 'campaign_targets.dart';
 
 void main() {
-  final catalog = replayCatalog(
+  final catalog = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
   final puzzles = catalog.puzzles;
   const goals = {Tile.salt: 5, Tile.cup: 3};
-  test('legacy 015 withholds Salt only when ahead on the fourth move', () {
-    final puzzle = catalog.savedDealPuzzle(puzzles[14], 81);
-    final current = ReplayDeal(
-      puzzle,
-      legacyObstacleHits: true,
-      legacySupply: true,
-      refillSeed: 5015,
-    );
-    final assisted = ReplayDeal(
-      puzzle,
-      legacyObstacleHits: true,
-      legacySupply: true,
-      refillSeed: 5015,
-      legacyRefills: true,
-    );
-    final onPace = ReplayDeal(
-      puzzle,
-      legacyObstacleHits: true,
-      legacySupply: true,
-      refillSeed: 5015,
-      refillBudget: 16,
-    );
-    for (final stroke in ['C3 F3 F4 C4 C3', 'B4 A4', 'G5 G4 G3', 'B1 A1']) {
-      final path = stroke.split(' ').map(current.size.parseCell).toList();
-      for (final deal in [current, assisted, onPace]) {
-        expect(deal.board, current.board);
-      }
-      for (final deal in [current, assisted, onPace]) {
-        expect(deal.play(path), isTrue);
-      }
-    }
-    expect(current.progress, {ElementTile.coin: 9, ElementTile.salt: 5});
-    expect(current.board.take(2), [ElementTile.coin, ElementTile.sword]);
-    expect(assisted.board.take(2), [ElementTile.salt, ElementTile.salt]);
-    expect(onPace.board, assisted.board);
-  });
-
-  test('legacy 015 still offers Salt after passing up the early pair', () {
-    final deal = ReplayDeal(
-      catalog.savedDealPuzzle(puzzles[14], 81),
-      legacyObstacleHits: true,
-      legacySupply: true,
-      refillSeed: 3072637405,
-    );
-    for (final stroke in [
-      'F1 F2',
-      'E2',
-      'B3',
-      'B4 A4',
-      'C5 C4 C3 C2 C1 D1 D2 D3 D4 D5 C5',
-    ]) {
-      expect(
-        deal.play(stroke.split(' ').map(deal.size.parseCell).toList()),
-        isTrue,
-      );
-    }
-    final pair = ['F3', 'F4'].map(deal.size.parseCell).toList();
-    expect(pair.every((cell) => deal.board[cell].grain), isTrue);
-    expect(deal.play(pair), isTrue);
-  });
-
   test('all policies begin on 001, preserving its opening and guide', () {
     for (final system in System.values) {
       final h = History(system);

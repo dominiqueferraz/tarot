@@ -86,6 +86,7 @@ Result playBlind(
 
   var showSuggestions =
       (d.facing.isNotEmpty ||
+          d.level.practiceFool ||
           d.puzzle.id == '011' ||
           d.puzzle.id == '021' ||
           d.teachesScroll) &&

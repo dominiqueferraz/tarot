@@ -569,19 +569,20 @@
     },
     {
       "id": "019",
+      "crystallisedOpening": true,
       "scene": "lampAndLine",
       "textKey": "lampAndLine",
       "suggestions": ["A2"],
       "board": [
-        "S_WaCOOW",
-        "FOaaaaaC",
-        "W.CWWCSW",
+        "S_WaCOOe",
+        "FOWWaaaC",
+        "W.CaaCSW",
         "WOSaOWWW",
         "aWOWaSWO",
-        "SWSO_COC"
+        "eWSO_COC"
       ],
       "goals": {
-        "a": 10,
+        "a": 12,
         "scroll": 3
       },
       "seed": 176997,
@@ -592,14 +593,14 @@
       "lesson": [
         "A2"
       ],
-      "moves": 32,
+      "moves": 36,
       "difficulty": "normal",
       "openingValues": {},
       "saltStock": 8,
       "scrolls": [
-        "C2",
-        "D2",
-        "E2"
+        "D3",
+        "E3",
+        "D4"
       ],
       "randomIntervals": {
         "salt": 6

@@ -11,59 +11,28 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
 import 'blind_player.dart';
-import 'saved_board_support.dart';
-import 'saved_puzzles.dart';
-import 'historical_deal.dart';
 import 'companion_replays.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
-  final catalog = replayCatalog(source);
+  final catalog = PuzzleCatalog.parse(source);
   ElementDeal open(int level) => ElementDeal(catalog.puzzles[level - 1]);
   List<int> path(ElementDeal deal, String route) =>
       route.split(' ').map(deal.size.parseCell).toList();
-  test(
-    'the historical house connects an escort and keeps its gold after escape',
-    () {
-      final d = ElementDeal(
-        catalog.savedDealPuzzle(catalog.puzzles[21], 101),
-        refillSeed: 53,
-      );
-      expect(d.gilded, path(d, 'A1 A3').toSet());
-      for (final step in ['E3 E2 D2', 'D2 D1', 'D1 C1']) {
-        expect(d.play(path(d, step)), isTrue);
-        expect(d.gilded, path(d, 'A1 A3').toSet());
-      }
-      expect(d.play(path(d, 'C1 B1 A1')), isTrue);
-      expect(d.companionHome, isTrue);
-      expect(d.gilded, path(d, 'A1 A3 B1 C1').toSet());
-      for (final step in ['B1 F1 F2 B2 B1', 'B3 G3 G5 B5 B3']) {
-        expect(d.play(path(d, step)), isTrue);
-      }
-      expect(d.escapeTile, isNotNull);
-      expect(d.animalCell, d.size.parseCell('E3'));
-      expect(d.gilded, containsAll([d.homeCell, d.animalCell]));
-      expect(d.progress[ElementTile.gilding], d.gilded.length);
-      expect(visible(d).size.gilded, d.gilded);
-    },
-  );
-
-  test('a historical kitten carries gold only from a gilded square', () {
-    for (final connected in [false, true]) {
-      final d = ElementDeal(
-        catalog.savedDealPuzzle(catalog.puzzles[24], 101),
-        refillSeed: 57,
-      );
-      d.gilded
-        ..clear()
-        ..addAll(path(d, connected ? 'F3 B4' : 'F3 F7'));
-      expect(d.play(path(d, 'A4 B4 C4')), isTrue);
-      d.board[d.size.parseCell('D3')] = ElementTile.cup3;
-      expect(d.play(path(d, 'E1 E2 D2')), isTrue);
-      expect(d.wander, path(d, 'C4 D4'));
-      expect(d.gilded, path(d, connected ? 'F3 A4 B4 C4 D4' : 'F3 F7').toSet());
-      expect(d.progress[ElementTile.gilding], d.gilded.length);
+  test('a saved reunion stays intact until the next deal', () async {
+    String? save;
+    final puzzle = catalog.puzzles[140];
+    final active = ActiveDeal(puzzle, (s) async => save = s);
+    final steps = companionReplays['141']!.first.split(';').take(4);
+    for (final step in steps) {
+      final cells = path(active.elements, step);
+      expect(active.elements.play(cells), isTrue);
+      active.move(cells);
     }
+    await active.pending;
+    final current = ActiveDeal.restore(save!, catalog, 140, null)!;
+    expect(current.elements.animalCell, active.elements.animalCell);
+    expect(current.elements.homeCell, active.elements.homeCell);
   });
 
   test('each companion starts on schedule, returns three times and stays in its chapter', () {
@@ -100,7 +69,10 @@ void main() {
         (p) => p['id'] == '113',
       );
       ram['companion']['home'] = 'G2';
-      expect(() => replayCatalog(jsonEncode(data)), throwsFormatException);
+      expect(
+        () => PuzzleCatalog.parse(jsonEncode(data)),
+        throwsFormatException,
+      );
     },
   );
 
@@ -235,7 +207,7 @@ void main() {
             if (d.finished) continue;
             active.move(cells);
             await active.pending;
-            final resumed = HistoricalDeal.restore(
+            final resumed = ActiveDeal.restore(
               save!,
               catalog,
               catalog.puzzles.length - 1,
@@ -259,74 +231,7 @@ void main() {
       expect(sawEscape, animal != Companion.foals);
     });
   }
-  test('an earlier squirrel turn and move limit survive until restart', () {
-    for (final (number, route, limit) in [(228, 'B5 B6 A6', 31)]) {
-      final cells = path(open(number), route);
-      final active = HistoricalDeal.restore(
-        '[14,"$number",[[${jsonEncode(cells)},false,false]],null,55,0,0,0,0,0,"standard",0,0,0]',
-        catalog,
-        number - 1,
-        null,
-      )!;
-      expect(active.elements.animalCell, cells.last);
-      expect(active.elements.remaining, limit - 1);
-      final straight = HistoricalDeal.restore(
-        '[14,"$number",[],null,57,0,0,0,0,0,"standard",0,0,0]',
-        catalog,
-        number - 1,
-        null,
-      )!.elements;
-      expect(straight.remaining, limit + 1);
-      expect(straight.play(cells), isFalse);
-      active.restart();
-      expect(active.elements.remaining, catalog.puzzles[number - 1].limit);
-      expect(active.elements.play(cells), isFalse);
-    }
-  });
-  test('saved chapter openings keep their original deal until restart', () {
-    for (final first in [161, 181, 201]) {
-      final previousEscort = first + 1;
-      for (final (number, version) in [
-        if (first == 161) (first, 54),
-        (previousEscort, 53),
-      ]) {
-        final id = number.toString().padLeft(3, '0');
-        final saved = HistoricalDeal.restore(
-          '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
-          catalog,
-          number - 1,
-          null,
-        )!;
-        expect(saved.elements.level.hasCompanion, number == previousEscort);
-        expect(saved.elements.lesson != null, number == first);
-        saved.restart();
-        expect(saved.elements.level.hasCompanion, number == first);
-        expect(saved.elements.level, catalog.puzzles[number - 1].elements);
-      }
-    }
-  });
-  test('a saved reunion stays intact until the next deal', () async {
-    String? save;
-    final puzzle = catalog.puzzles[140];
-    final active = ActiveDeal(puzzle, (s) async => save = s);
-    final steps = companionReplays['141']!.first.split(';').take(4);
-    for (final step in steps) {
-      final cells = path(active.elements, step);
-      expect(active.elements.play(cells), isTrue);
-      active.move(cells);
-    }
-    await active.pending;
-    final current = HistoricalDeal.restore(save!, catalog, 140, null)!;
-    expect(current.elements.animalCell, active.elements.animalCell);
-    expect(current.elements.homeCell, active.elements.homeCell);
-  });
   test('each current save uses the single live deal', () {
-    for (final puzzle in catalog.puzzles) {
-      expect(
-        catalog.savedDealPuzzle(puzzle, PuzzleCatalog.boardVersion),
-        same(puzzle),
-      );
-    }
     final rows = jsonDecode(source)['puzzles'] as List;
     for (final row in rows) {
       if (row['companion'] case final Map settings) {
@@ -342,27 +247,6 @@ void main() {
       }
     }
   });
-  test('release saves keep the original deal until restart', () {
-    final original = replayCatalog(source);
-    for (final id in companionReplays.keys) {
-      final index = int.parse(id) - 1;
-      if (!supportsBoard(original, original.puzzles[index], 15)) continue;
-      final ordinary = HistoricalDeal.restore(
-        '[9,"$id",[],null,15,0,0,0,0,0]',
-        catalog,
-        index,
-        null,
-      )!;
-      expect(ordinary.elements.level.hasCompanion, isFalse);
-      final prior = original.savedDealPuzzle(original.puzzles[index], 15);
-      expect(ordinary.elements.remaining, prior.limit);
-      expect(ordinary.elements.level.goals, prior.elements.goals);
-      ordinary.restart();
-      expect(ordinary.elements.puzzle, catalog.puzzles[index]);
-      expect(ordinary.elements.level.hasCompanion, isTrue);
-    }
-  });
-
   test(
     'the puppy board offers a rectangle without repeating the gauge lesson',
     () {
@@ -377,19 +261,6 @@ void main() {
     },
   );
 
-  test('a saved serpent pair retains its earlier positions and counters', () {
-    final old = HistoricalDeal.restore(
-      '[9,"155",[],null,17,0,0,0,0,0]',
-      catalog,
-      154,
-      null,
-    )!;
-    expect(old.elements.homeCell, old.elements.size.parseCell('G2'));
-    expect(old.elements.level.goals[ElementTile.salt], 6);
-    old.restart();
-    expect(old.elements.level.hasCompanion, isFalse);
-    expect(old.elements.level.goals, catalog.puzzles[154].elements.goals);
-  });
   test('kitten takes one safe step towards a formed card', () {
     final d = open(25);
     for (final cell in path(d, 'B4 C4 D4 B3 B2')) {
@@ -416,10 +287,24 @@ void main() {
     }
     expect(walls.inspect(path(walls, 'A8 B8 C8 D8 E8')), isNull);
   });
+  ElementDeal mixedEscort() {
+    final data = jsonDecode(source);
+    final row = data['puzzles'][75];
+    row['goals']['a'] = 4;
+    row['saltEvery'] = 5;
+    final d = ElementDeal(PuzzleCatalog.parse(jsonEncode(data)).puzzles[75]);
+    final at = d.size.parseCell;
+    d.shutters.add(at('D2'));
+    d.board[at('D2')] = ElementTile.kindled;
+    d.board[at('D3')] = ElementTile.salt;
+    d.board[at('D1')] = ElementTile.cup;
+    return d;
+  }
+
   test(
     'eaglet can light a mixed element chain but cannot mix suits and elements',
     () {
-      final d = ElementDeal(catalog.savedDealPuzzle(catalog.puzzles[75], 82));
+      final d = mixedEscort();
       expect(d.inspect(path(d, 'C2 D2 D3')), isNull);
       d.shutters.remove(d.size.parseCell('D2'));
       expect(d.inspect(path(d, 'C2 B2 A2')), isNotNull);
@@ -431,7 +316,7 @@ void main() {
     },
   );
   test('the eaglet needs a final hit to land on Salt in mixed fire', () {
-    final d = ElementDeal(catalog.savedDealPuzzle(catalog.puzzles[75], 82));
+    final d = mixedEscort();
     final route = path(d, 'C2 D2 D3');
     d.shutters.remove(route[1]);
     d.board[route[1]] = ElementTile.salt;
@@ -446,7 +331,7 @@ void main() {
     expect(d.progress[ElementTile.salt], greaterThan(0));
   });
   test('a straight ram charge cracks only one wall stud', () {
-    final walls = replayCatalog(
+    final walls = PuzzleCatalog.parse(
       source.replaceFirst(
         'CCCII..',
         'CCC#3I..',

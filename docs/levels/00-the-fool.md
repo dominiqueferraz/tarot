@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 120
+## Playable deals · version 121
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -26,7 +26,7 @@ Only Salt is available on 011 and 012. Scrolls join on 013. The last suit quota 
 | 016 | Normal | 7 × 7 | 33 | 8 salt, 3 scroll | 1 |
 | 017 | Hard | 7 × 6 | 24 | puppy, 5 salt, 3 scroll | 0 |
 | 018 | Normal | 8 × 8 | 36 | 6 salt, 15 coin, 4 scroll | 0 |
-| 019 | Normal | 8 × 6 | 32 | 10 salt, 3 scroll | 1 |
+| 019 | Normal | 8 × 6 | 36 | 12 salt, 3 scroll | 1 |
 | 020 | Normal | 8 × 8 | 35 | 5 salt, 3 scroll, 9 wand | 0 |
 | 021 | Normal | 7 × 7 | 36 | 8 salt, 48 gilding | 0 |
 | 022 | Normal | 7 × 6 | 36 | puppy, 8 salt, 3 scroll | 0 |
@@ -61,7 +61,7 @@ The opening has no blanks or numbered cards. From version 119, [unlocked numbers
 
 ### 019 · Lamp and Line
 
-Keep the 8 × 6 board. The only compulsory gesture is the first Fool shuffle at A2. The player can then trace a Salt diamond or take a different action. Clear ten Salt and three Scrolls. The Scrolls at C2, D2 and E2 start over Salt along one row. The Salt diamond opens all three and reveals their individual pieces. The next Fool is optional. Measure each independent attempt with a fresh supply.
+Keep the 8 × 6 board. The only compulsory gesture is the first Fool shuffle at A2. The player can then trace a Salt diamond or take a different action. Clear twelve Salt and three Scrolls. The December 31 playtest requested a higher Salt target to give the second Fool more room to help. The Scrolls at D3, E3 and D4 start over Salt near the centre. At the owner’s request, A6 and H1 start fully crystallised. The shuffle moves them with their stages intact. The suggested diamond collects six exposed grains and leaves these two semi-crystallised. The Salt beneath each Scroll is [inert](../mechanics.md#playable-fool-prologue), so the match leaves all three Scrolls closed. At standard pace six Salt remain when the second Fool arrives. The next Fool is optional. Measure each independent attempt with a fresh supply.
 
 ### 020 · The Mooring
 
@@ -82,7 +82,7 @@ With the final opening, the two average-player cohorts cleared 196 and 203 of 25
 | 011 · The Crossing | Compare the [Salt practice](#011--the-crossing) after required moves alone, after both suggestions and after a different opening in free play. |
 | 013 · The Upper Basin | Show two consecutive hits on the same scroll. Follow its landing for the second hit. Try a different opening and a missed follow-up. Compare a rolled scroll in the tray with the rolled, half-open, reclosed and fully unrolled states on the board and in the guide. |
 | 016 · The Drawbridge | Demonstrate Purification and compare actual first refills. Check whether the player can repeat the taught solution without reading the new board. |
-| 019 · Lamp and Line | Check that guidance ends with the required shuffle. Test the [second Fool](../trumps.md#the-fool-in-the-redesign) with a tap, another trace and a cancelled touch. |
+| 019 · Lamp and Line | Follow and decline the optional diamond after the required shuffle. Test the [second Fool](../trumps.md#the-fool-in-the-redesign) with a tap, another trace and a cancelled touch. |
 | 020 · The Mooring | With the [reserve](../mechanics.md#arcana-reserve) unlocked, show the optional charging example. Check charge on a miss, stock on an award, an alternative opening and the earned card at victory. Skip the lesson when playing ahead without the unlock. |
 | 021 · The Landing Light | Start with 47 ungilded squares. Suggest a legal stroke that spreads gold from the current seed. If none is available, point out the seed. Compare a side start, a crossing, a connected sweep and an unrelated trace. Check the counter between waves and the settled board. |
 | 022 · Slack Water | Check the puppy’s return and escape with Scrolls. Gilding practice resumes on 023. Keep the old gauge prompt off this board. |
@@ -136,7 +136,7 @@ All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#
 
 ### Supply and recovery
 
-Levels 001–004 refill with the four Aces. From 005, numbered deals include blanks and suited cards. Level 018 revisits a suit-only supply alongside Salt. From 011, build more cards of the marked ranks on the board. From 011, opening Salt is fresh. The staged supply on 017 also deals older grains. At 021 the Fool is visible in the opening. Other levels draw from the pieces already introduced.
+Levels 001–004 refill with the four Aces. From 005, numbered deals include blanks and suited cards. Level 018 revisits a suit-only supply alongside Salt. From 011, build more cards of the marked ranks on the board. Opening Salt follows the [Salt rule](../mechanics.md#playable-fool-prologue). The staged supply on 017 also deals older grains. At 021 the Fool is visible in the opening. Other levels draw from the pieces already introduced.
 
 ### Replay evidence
 

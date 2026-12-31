@@ -1,3 +1,5 @@
+import 'mechanics_board.dart';
+
 import 'dart:io';
 import 'dart:math';
 
@@ -7,7 +9,6 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'saved_puzzles.dart';
 import 'blind_calibration.dart';
 
 class _HighestRoll extends Fake implements Random {
@@ -49,14 +50,7 @@ void main() {
   final mooring = catalog.puzzles.firstWhere(
     (p) => p.id == ArcanaReserve.debut,
   );
-  final slackWater = PuzzleDefinition.fromSavedBoard(
-    {
-      ...savedDealOverrides['80']['022'],
-      'goals': <String, dynamic>{'a': 9},
-    },
-    allowsDiamonds: true,
-    companions: false,
-  );
+  final slackWater = openMechanicsBoard();
   ElementStroke strongCascade() {
     final deal = ElementDeal(slackWater);
     for (final cell in ['A1', 'B1', 'C1', 'D1']) {
@@ -176,6 +170,9 @@ void main() {
     final reserve = ArcanaReserve(saved: ['0', '0', '0', '1', '0']);
     expect(reserve.place(deal, at('C1'), ElementTile.popessRow), isTrue);
     final stroke = [at('A3'), at('A4')];
+    for (final cell in stroke) {
+      deal.board[cell] = ElementTile.cup;
+    }
     expect(deal.play(stroke), isTrue);
     expect(deal.board[at('C1')], ElementTile.popessColumn);
     final sweep = deal.inspect([at('C1')])!;
@@ -592,7 +589,10 @@ void main() {
     );
     final reserve = restore();
     final simple = ElementDeal(slackWater);
-    final path = simple.level.suggestions.first;
+    final path = [0, 1];
+    for (final cell in path) {
+      simple.board[cell] = ElementTile.wand;
+    }
     expect(reserve.resolve(simple.inspect(path)!, [ElementTile.fool]), isNull);
     expect(reserve.resolve(stroke, []), isNull);
     for (var n = 1; n <= 22; n++) {

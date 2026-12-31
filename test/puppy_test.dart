@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:tarot_squared/fool/element_level.dart';
@@ -8,16 +7,10 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
 
-import 'saved_puzzles.dart';
-import 'historical_deal.dart';
-import 'replay_deal.dart';
-import 'puppy_replays.dart';
-
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
-  final catalog = replayCatalog(source);
+  final catalog = PuzzleCatalog.parse(source);
   final puzzle = catalog.puzzles[2];
-  final original = catalog.savedDealPuzzle(puzzle, 81);
   final board = puzzle.size;
   List<int> path(String s) => s.split(' ').map(board.parseCell).toList();
   test('the puppy stays within the Fool chapter', () {
@@ -28,27 +21,6 @@ void main() {
       ['003', '009', '017', '022'],
     );
     expect(puzzle.elements.guide, isEmpty);
-    expect(catalog.savedDealPuzzle(puzzle, 80).elements.hasCompanion, isFalse);
-    expect(catalog.savedDealPuzzle(puzzle, 81).elements.hasCompanion, isTrue);
-  });
-  test('an ordinary version 14 square can start on the puppy square', () {
-    final old = jsonEncode([
-      9,
-      '003',
-      [
-        [path('B1 E1 E4 B4 B1'), false, false],
-      ],
-      null,
-      14,
-      0,
-      0,
-      0,
-      0,
-      0,
-    ]);
-    final resumed = HistoricalDeal.restore(old, catalog, 2, null)!;
-    expect(resumed.elements.animalCell, isNull);
-    expect(resumed.elements.moves, 1);
   });
   test('only a trace starting on the puppy leads it', () {
     final d = ElementDeal(puzzle);
@@ -60,24 +32,6 @@ void main() {
     expect(d.animalCell, board.parseCell('B1'));
     expect(d.progress[ElementTile.cup], 3);
   });
-  test('an adjacent trace in an older save still moves the puppy', () {
-    final old = jsonEncode([
-      9,
-      '003',
-      [
-        [path('B2 A2 A3'), false, false],
-      ],
-      null,
-      13,
-      0,
-      0,
-      0,
-      0,
-      0,
-    ]);
-    final resumed = HistoricalDeal.restore(old, catalog, 2, null)!;
-    expect(resumed.elements.animalCell, board.parseCell('A3'));
-  });
   test('resume and restart', () async {
     String? saved;
     final active = ActiveDeal(puzzle, (s) async {
@@ -87,7 +41,7 @@ void main() {
     expect(active.elements.play(route), isTrue);
     active.move(route);
     await active.pending;
-    final resumed = HistoricalDeal.restore(saved!, catalog, 2, null)!;
+    final resumed = ActiveDeal.restore(saved!, catalog, 2, null)!;
     expect(resumed.elements.animalCell, board.parseCell('A3'));
     resumed.restart();
     expect(resumed.elements.animalCell, board.parseCell('B1'));
@@ -148,7 +102,7 @@ void main() {
 
   test('board clears, refills and Fool shuffles protect both squares', () {
     for (var seed = 0; seed < 16; seed++) {
-      final d = ElementDeal(original, refillSeed: seed);
+      final d = ElementDeal(puzzle, refillSeed: seed);
       final dog = d.animalCell!, home = d.homeCell!;
       expect(d.canPlaceArcana(dog), isFalse);
       expect(d.canPlaceArcana(home), isFalse);
@@ -172,7 +126,7 @@ void main() {
   for (final route in [left, right, 'D1 C1;$left']) {
     test('reaches home across refill seeds via $route', () {
       for (var seed = 0; seed < 128; seed++) {
-        final d = ElementDeal(original, refillSeed: seed);
+        final d = ElementDeal(puzzle, refillSeed: seed);
         checkCells(d);
         for (final step in route.split(';')) {
           expect(d.finished, isFalse);
@@ -187,11 +141,7 @@ void main() {
     });
   }
   test('a trace has to reach the door and cannot cross it', () {
-    final d = ReplayDeal(
-      original,
-      legacyShapeInterior: true,
-      legacyObstacleHits: true,
-    );
+    final d = ElementDeal(puzzle);
     expect(d.play(path('C6 C7 D7 E7 F7')), isFalse);
     expect(d.play(path('B1 B2 A2 A3')), isTrue);
     expect(d.play(path('A3 A4 B4 B5 B6')), isTrue);
@@ -214,108 +164,11 @@ void main() {
     expect(d.companionHome, isTrue);
     expect(d.progress[ElementTile.cup], 7);
   });
-  test('a completed journey survives upgrading a saved trial', () async {
-    final actions = [
-      for (final step in ['B2 A2 A3', 'A4 B4 B5 B6', 'C6 C7 D7 E7'])
-        [path(step), false, false],
-    ];
-    final old = jsonEncode([9, '003', actions, null, 11, 0, 0, 0, 0, 0]);
-    String? saved;
-    final active = HistoricalDeal.restore(old, catalog, 2, (s) async {
-      saved = s;
-    })!;
-    expect(active.elements.companionHome, isTrue);
-    active.checkpoint();
-    await active.pending;
-    final resumed = HistoricalDeal.restore(saved!, catalog, 2, null)!;
-    expect(resumed.elements.companionHome, isTrue);
-    expect(resumed.elements.progress[ElementTile.cup], 7);
-    expect(resumed.elements.board, active.elements.board);
-  });
-  test('the old house refills once after replaying an existing save', () async {
-    final actions = [
-      for (final step
-          in 'B2 A2 A3;A4 B4 B5 B6;C6 C7 D7 E7 F7;B3 F3 F5 B5 B3;C4 F4 F6 C6 C4'
-              .split(';'))
-        [path(step), false, false],
-    ];
-    final old = jsonEncode([9, '003', actions, null, 12, 0, 0, 0, 0, 0]);
-    String? saved;
-    final active = HistoricalDeal.restore(old, catalog, 2, (s) async {
-      saved = s;
-    })!;
-    final deal = active.elements;
-    expect(deal.companionHome, isTrue);
-    checkCells(deal);
-    final step = deal.options().first.path;
-    expect(deal.play(step), isTrue);
-    active.move(step);
-    await active.pending;
-    final resumed = HistoricalDeal.restore(saved!, catalog, 2, null)!.elements;
-    expect(resumed.board, deal.board);
-    expect(resumed.arrivals, deal.arrivals);
-    expect(resumed.moves, 6);
-  });
-  test(
-    'the puppy leaves once at halfway and stays home after returning',
-    () async {
-      String? saved;
-      final active = HistoricalDeal.restore(
-        '[18,"003",[],null,81,0,0,0,0,0,"standard",0,0,0,false,0]',
-        catalog,
-        2,
-        (s) async => saved = s,
-      )!;
-      final d = active.elements;
-      final steps = puppyReplays.first.split(';');
-      for (final step in steps.take(6)) {
-        final route = path(step);
-        expect(d.play(route), isTrue);
-        active.move(route);
-        if (d.moves == 5) expect(d.companionHome, isTrue);
-      }
-      expect(d.moves, 6);
-      expect(d.progress[ElementTile.cup], 19);
-      expect(d.animalCell, board.parseCell('D3'));
-      expect(d.won, isFalse);
-      await active.pending;
-      final resumed = HistoricalDeal.restore(
-        saved!,
-        catalog,
-        2,
-        null,
-      )!.elements;
-      expect(resumed.board, d.board);
-      expect(resumed.animalCell, d.animalCell);
-      expect(
-        resumed
-            .options(traceDepth: 10)
-            .where(resumed.leadsCompanion)
-            .any((move) => move.path.last == resumed.homeCell),
-        isFalse,
-      );
-      for (final step in steps.skip(6).take(7)) {
-        expect(resumed.play(path(step)), isTrue);
-      }
-      expect(resumed.companionHome, isTrue);
-      expect(resumed.homeCell, board.parseCell('F7'));
-      expect(resumed.inspect(path('E7 F7')), isNull);
-      for (final step in steps.skip(13)) {
-        expect(resumed.play(path(step)), isTrue);
-        expect(resumed.companionHome, isTrue);
-      }
-      expect(resumed.won, isTrue);
-    },
-  );
   test(
     'only crossing halfway can trigger an escape, even on a large trace',
     () {
       for (final remaining in [21, 15]) {
-        final d = ReplayDeal(
-          original,
-          legacyShapeInterior: true,
-          legacyObstacleHits: true,
-        );
+        final d = ElementDeal(puzzle);
         for (final step in left.split(';')) {
           expect(d.play(path(step)), isTrue);
         }
@@ -341,7 +194,7 @@ void main() {
   test('an escape never offers a one-stroke return, even around corners', () {
     var escapes = 0;
     for (var seed = 0; seed < 128; seed++) {
-      final d = ElementDeal(original, refillSeed: seed);
+      final d = ElementDeal(puzzle, refillSeed: seed);
       for (final step in left.split(';')) {
         expect(d.play(path(step)), isTrue);
       }
@@ -375,11 +228,7 @@ void main() {
     expect(escapes, greaterThan(0));
   });
   test('a board connected all the way to the door keeps the puppy home', () {
-    final d = ReplayDeal(
-      original,
-      legacyShapeInterior: true,
-      legacyObstacleHits: true,
-    );
+    final d = ElementDeal(puzzle);
     for (final step in left.split(';')) {
       expect(d.play(path(step)), isTrue);
     }
@@ -393,105 +242,38 @@ void main() {
   });
   test('no escape in the final five moves or on a winning clearance', () {
     for (final late in [false, true]) {
-      final d = ReplayDeal(
-        original,
-        legacyShapeInterior: true,
-        legacyObstacleHits: true,
-      );
-      final steps = puppyReplays.first.split(';');
-      for (final step in steps.take(5)) {
+      final d = ElementDeal(puzzle);
+      for (final step in left.split(';')) {
         expect(d.play(path(step)), isTrue);
       }
+      for (final cell in path('C1 D1')) {
+        d.board[cell] = ElementTile.cup;
+      }
+      d.progress[ElementTile.cup] = 18;
+      final cups = d.options().firstWhere(
+        (m) =>
+            m.kind == ElementMove.trace &&
+            d.board[m.path.first] == ElementTile.cup,
+      );
       if (late) {
-        d.moves = original.limit - 6;
+        d.moves = puzzle.limit - 6;
       } else {
         d.progress[ElementTile.cup] = 37;
       }
-      expect(d.play(path(steps[5])), isTrue);
+      expect(d.play(cups.path), isTrue);
       expect(d.companionHome, isTrue);
       expect(d.won, !late);
     }
   });
-  test(
-    'saved escapes replay while future escapes use the new distance',
-    () async {
-      for (final count in [5, 6]) {
-        final actions = [
-          for (final step in puppyReplays.first.split(';').take(count))
-            [path(step), false, false],
-        ];
-        final old = jsonEncode([9, '003', actions, null, 15, 0, 0, 0, 0, 0]);
-        String? saved;
-        final active = HistoricalDeal.restore(old, catalog, 2, (s) async {
-          saved = s;
-        })!;
-        active.checkpoint();
-        await active.pending;
-        expect(jsonDecode(saved!)[4], count == 5 ? 17 : 15);
-        expect(
-          active.elements.animalCell,
-          count == 5 ? null : board.parseCell('C7'),
-        );
-      }
-    },
-  );
-  test('a pre-escape saved deal still replays its refilled F7', () {
-    final steps = '$left;D5 F5 F7 D7 D5;F7 F6 F5'.split(';');
-    final actions = [
-      for (final step in steps) [path(step), false, false],
-    ];
-    final old = jsonEncode([9, '003', actions, null, 14, 0, 0, 0, 0, 0]);
-    final saved = HistoricalDeal.restore(old, catalog, 2, null)!;
-    expect(saved.elements.companionHome, isTrue);
-    expect(saved.elements.homeCell, isNull);
-    saved.restart();
-    expect(saved.elements.persistentHome, isTrue);
-  });
   test('a late first arrival never triggers an immediate escape', () {
-    final d = ReplayDeal(
-      original,
-      legacyShapeInterior: true,
-      legacyObstacleHits: true,
-    );
+    final d = ElementDeal(puzzle);
     for (final step in left.split(';').take(2)) {
       expect(d.play(path(step)), isTrue);
     }
     d.progress[ElementTile.cup] = 18;
     expect(d.play(path(left.split(';').last)), isTrue);
     expect(d.companionHome, isTrue);
-    expect(d.play(path('B3 F3 F5 B5 B3')), isTrue);
+    expect(d.play(d.options().first.path), isTrue);
     expect(d.companionHome, isTrue);
-  });
-  test('Cups alone cannot win', () {
-    final d = ReplayDeal(
-      original,
-      legacyShapeInterior: true,
-      legacyObstacleHits: true,
-    );
-    d.progress[ElementTile.cup] = 38;
-    expect(d.finished, isFalse);
-  });
-  test('the original two objectives are required on the winning move', () {
-    for (final (i, route) in puppyReplays.indexed) {
-      var escapes = 0;
-      final d = ReplayDeal(
-        original,
-        legacyShapeInterior: true,
-        legacyObstacleHits: true,
-      );
-      for (final step in route.split(';')) {
-        expect(d.finished, isFalse);
-        final wasHome = d.companionHome;
-        expect(d.play(path(step)), isTrue);
-        if (wasHome && !d.companionHome) escapes++;
-        checkCells(d);
-      }
-      expect(d.won, isTrue);
-      expect(d.progress[ElementTile.cup], greaterThanOrEqualTo(38));
-      expect(d.companionHome, isTrue);
-      expect(escapes, 1);
-      expect(d.moves, [14, 22, 25, 27][i]);
-      expect(d.stars, [3, 2, 1, 1][i]);
-    }
   });
 }

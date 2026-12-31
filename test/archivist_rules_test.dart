@@ -8,7 +8,6 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'archivist_replays.dart';
 import 'blind_calibration.dart';
-import 'saved_puzzles.dart';
 
 void main() {
   final data = jsonDecode(
@@ -284,13 +283,31 @@ void main() {
   });
 
   test('the teaching windows offer a choice of orientation and of fill', () {
-    final catalog = replayCatalog(jsonEncode(data));
-    ElementDeal open(String id) => ElementDeal(
-      catalog.savedDealPuzzle(
-        catalog.puzzles.singleWhere((p) => p.id == id),
-        112,
-      ),
-    );
+    ElementDeal open(String id) {
+      final row = Map<String, dynamic>.from(data['puzzles'][int.parse(id) - 1]);
+      row['goals'] = {...row['goals'] as Map, 'S': 15};
+      final d = ElementDeal(
+        PuzzleCatalog.parse(
+          jsonEncode({
+            ...data,
+            'diamondFrom': id,
+            'puzzles': [row],
+          }),
+        ).puzzles.single,
+      );
+      final at = d.size.parseCell;
+      if (id == '071') {
+        d.board[at('B1')] = d.board[at('A1')];
+        d.board[at('C4')] = ElementTile.sword;
+      } else {
+        for (final cell in path(d, 'H4 H3 G3 F3')) {
+          d.board[cell] = ElementTile.wand;
+        }
+        d.board[at('F4')] = ElementTile.blank;
+      }
+      return d;
+    }
+
     final now = open('071'), later = open('071');
     expect(
       now.inspect(path(now, 'D4'))!.firstImpact,
@@ -298,14 +315,15 @@ void main() {
     );
     expect(now.play(path(now, 'D4')), isTrue);
     expect(now.progress[ElementTile.sword], greaterThan(0));
-    expect(later.play(path(later, 'A1 B1')), isTrue);
+    expect(later.play(path(later, 'A1 A2')), isTrue);
     expect(later.board[later.size.parseCell('D4')], ElementTile.popessColumn);
     expect(
       later.inspect(path(later, 'D4'))!.firstImpact,
       contains(later.size.parseCell('D7')),
     );
-    for (final (s, rank) in [('H3 G3 F3 F4', 3), ('H4 H3 G3 F3 F4', 4)]) {
+    for (final (s, rank) in [('C2 B2 B3 C3', 3), ('D2 C2 B2 B3 C3', 4)]) {
       final d = open('074');
+      d.board[d.size.parseCell('C3')] = ElementTile.blank;
       expect(d.inspect(path(d, s))!.kind, ElementMove.make);
       expect(d.play(path(d, s)), isTrue);
       expect(d.board[d.formedAt!].rank, rank);

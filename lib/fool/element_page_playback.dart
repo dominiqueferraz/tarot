@@ -176,7 +176,7 @@ extension _BoardPlayback on _ElementPageState {
       _placedArcanaCell = null;
       _wheelLesson = null;
       if (_showSuggestions &&
-          (deal.moves + 1 >= deal.level.suggestions.length ||
+          (deal.moves + 1 >= deal.level.suggestionCount ||
               !guided &&
                   !deal.teachesScroll &&
                   !listEquals(route, deal.suggestedStroke?.path))) {

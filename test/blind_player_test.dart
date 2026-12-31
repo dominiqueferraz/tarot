@@ -1403,6 +1403,10 @@ void main() {
         puzzle,
         BlindPlayer(persona, 4),
         onTurn: (view, stroke, _, _) {
+          if (turns == 1) {
+            expect(view.optional, isTrue);
+            expect(view.hint, isNotNull);
+          }
           if (view.board[stroke.path.first] == Tile.fool) uses.add(turns);
           turns++;
         },

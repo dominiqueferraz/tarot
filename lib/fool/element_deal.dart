@@ -848,6 +848,7 @@ class ElementDeal {
       (legacyOpeningRules || !level.optionalGuide);
 
   ElementStroke? get suggestedStroke {
+    if (level.practiceFool && moves == 1) return practiceDiamond;
     if (moves >= level.suggestions.length) return null;
     if (teachesScroll && moves == 1) return scrollReleaseHint;
     final move = inspect(level.suggestions[moves]);
@@ -1105,6 +1106,8 @@ class ElementDeal {
     }
   }
 
+  bool _canMatchAt(int cell) => !covered(cell);
+
   ElementTile? _nearestPip(int cell) {
     final column = size.columnOf(cell);
     final row = size.rowOf(cell);
@@ -1121,7 +1124,9 @@ class ElementDeal {
       ]) {
         for (var step = 0; step < steps; step++) {
           final index = size.cellAt(x, y);
-          if (index != null && board[index].pip) return board[index];
+          if (index != null && board[index].pip && _canMatchAt(index)) {
+            return board[index];
+          }
           x += direction.dx;
           y += direction.dy;
         }
@@ -1142,7 +1147,7 @@ class ElementDeal {
     final fills = <int, ElementTile>{
       if (!legacy)
         for (final i in o.inside)
-          if (board[i].type.interior == ShapeInterior.fill)
+          if (board[i].type.interior == ShapeInterior.fill && _canMatchAt(i))
             if ((mark.pip ? mark : _nearestPip(i)) case final suit?)
               if (board[i].absorbs(suit)) i: suit.filledCard(2),
     };
@@ -1164,11 +1169,15 @@ class ElementDeal {
           for (final i in o.inside)
             if (_interiorHit(i)) i,
         for (final (i, tile) in board.indexed)
-          if (mark.tracesWith(tile) || tile.isWildcard && o.path.contains(i)) i,
+          if ((mark.tracesWith(tile) ||
+                  tile.isWildcard && o.path.contains(i)) &&
+              _canMatchAt(i))
+            i,
       },
       {
         for (final (i, tile) in board.indexed)
           if (tile.type.interior == ShapeInterior.arm &&
+              _canMatchAt(i) &&
               (tile.cardSuit == mark ||
                   !legacyShapeInterior && o.inside.contains(i)))
             i,
@@ -1227,6 +1236,11 @@ class ElementDeal {
         if (_mixes(tiles[i]) || tiles[i].isWildcard) {
           marks[i] |= _mixedMark;
         }
+      }
+    }
+    for (final layer in _layers) {
+      for (final cell in layer.cells) {
+        marks[cell] = 0;
       }
     }
     int trace(int first, int middle, int last) {

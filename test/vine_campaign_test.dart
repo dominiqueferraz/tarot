@@ -7,32 +7,19 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
-import 'saved_puzzles.dart';
 import 'mechanic_usage.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final catalog = PuzzleCatalog.parse(source);
   final deals = catalog.puzzles.where((p) => p.elements.vines.isNotEmpty);
-  test('former fence deals retain one spreading obstacle', () {
-    final history = savedDealOverrides;
-    final former = history['70'] as Map;
-    for (final id in former.keys) {
-      final replacement = history['78'][id] ?? history['80'][id];
-      expect(former[id]['fences'], isNotEmpty, reason: id);
-      expect(replacement['vines'], isNotEmpty, reason: id);
-      expect(replacement['fences'] ?? [], isEmpty, reason: id);
-    }
+  test('Vines have matching goals and fences are retired', () {
     for (final puzzle in catalog.puzzles) {
       expect(puzzle.elements.fences, isEmpty);
       expect(puzzle.elements.goals, isNot(contains(ElementTile.fence)));
     }
-    for (final p in deals.where((p) => former.containsKey(p.id))) {
-      expect(former[p.id]['fences'], isNotEmpty);
-      expect(former[p.id]['vines'] ?? [], isEmpty);
-      if (former[p.id]['goals'].containsKey('fence')) {
-        expect(p.elements.goals[ElementTile.vine], p.elements.vines.length);
-      }
+    for (final p in deals) {
+      expect(p.elements.goals[ElementTile.vine], p.elements.vines.length);
     }
   });
 

@@ -840,6 +840,7 @@ extension _ElementRecovery on ElementDeal {
               o.diamond &&
                   (purified.contains(cell) || tile.grain && !covered(cell)) ||
               (!o.diamond || moves > legacyShapeMoves) &&
+                  _canMatchAt(cell) &&
                   (mark.tracesWith(tile) ||
                       tile.numbered && tile.cardSuit == mark);
           return hit ? _refillNeed(tile, cell, gilds: legacyGilding) : 0;

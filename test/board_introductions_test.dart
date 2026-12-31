@@ -12,32 +12,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
-import 'saved_puzzles.dart';
 import 'app_test.dart' show english, openPhase, dragStroke;
-
-class _HistoricalCatalog implements PuzzleCatalog {
-  _HistoricalCatalog(this.current, PuzzleDefinition replay)
-    : puzzles = List.unmodifiable([
-        for (final p in current.puzzles) p.id == replay.id ? replay : p,
-      ]);
-
-  final PuzzleCatalog current;
-  @override
-  final List<PuzzleDefinition> puzzles;
-
-  @override
-  int unlockedIndex(String? progress) => current.unlockedIndex(progress);
-
-  @override
-  PuzzleDefinition? next(PuzzleDefinition puzzle) {
-    final i = puzzles.indexOf(puzzle);
-    return i >= 0 && i + 1 < puzzles.length ? puzzles[i + 1] : null;
-  }
-
-  @override
-  String progressAfter(PuzzleDefinition puzzle) =>
-      current.progressAfter(current.puzzles[puzzles.indexOf(puzzle)]);
-}
 
 class _DealSeed extends Fake implements Random {
   _DealSeed(this.seed);
@@ -167,12 +142,11 @@ void main() {
     expect(
       deal.gilded.map(deal.size.cellLabel),
       unorderedEquals(
-        'E4 E5 D5 A2 B2 C2 D2 D3 D4 C5 B5 A5 A4 A3 B3 C3 B4 C4 E2 A1'.split(
-          ' ',
-        ),
+        'E4 E5 D5 A2 B2 C2 D2 D3 D4 C5 B5 A5 A4 A3 B3 C3 B4 C4 E2 A1 F4 F5 G5 F6 F7 E7 G7 D7 C7 D6 B7 A7 A6'
+            .split(' '),
       ),
     );
-    for (final cell in ['E4', 'E5', 'D5', 'C3', 'A1']) {
+    for (final cell in ['E4', 'E5', 'D5', 'C3', 'A1', 'F4', 'G7']) {
       expect(find.byKey(ValueKey('gilded-$cell')), findsOneWidget);
     }
   });
@@ -180,6 +154,13 @@ void main() {
   testWidgets('the guide can start alongside gold and trace away', (
     tester,
   ) async {
+    final source = jsonDecode(catalogSource);
+    final original = catalog;
+    addTearDown(() => catalog = original);
+    final rows = source['puzzles'][20]['board'] as List;
+    rows[5] = 'CCOS>Sa';
+    rows[6] = 'O_WSSSS';
+    catalog = PuzzleCatalog.parse(jsonEncode(source));
     await open(tester, '021', 'en', 55);
     final deal = tester
         .widget<ElementPage>(find.byType(ElementPage))
@@ -218,42 +199,6 @@ void main() {
       expect(deal.moves, 1);
     },
   );
-  testWidgets(
-    'historical gilded puppy and house keep their gold after escape',
-    (tester) async {
-      final original = catalog;
-      addTearDown(() => catalog = original);
-      final history = replayCatalog(catalogSource);
-      catalog = _HistoricalCatalog(
-        history,
-        history.savedDealPuzzle(history.puzzles[21], 101),
-      );
-      await open(tester, '022', 'en', 53);
-      final deal = tester
-          .widget<ElementPage>(find.byType(ElementPage))
-          .active!
-          .elements;
-      for (final step in [
-        'E3 E2 D2',
-        'D2 D1',
-        'D1 C1',
-        'C1 B1 A1',
-        'B1 F1 F2 B2 B1',
-        'B3 G3 G5 B5 B3',
-      ]) {
-        await dragStroke(tester, step, size: deal.size);
-      }
-      expect(deal.escapeTile, isNotNull);
-      for (final cell in ['A1', 'E3']) {
-        expect(find.byKey(ValueKey('gilded-$cell')), findsOneWidget);
-      }
-      expect(
-        find.byKey(const ValueKey('puppy-E3')),
-        isNot(paints..rect(color: const Color(0xffffffff))),
-      );
-    },
-  );
-
   testWidgets(
     'a disconnected trace dismisses the hint without spreading gold',
     (tester) async {

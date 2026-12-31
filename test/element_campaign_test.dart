@@ -1,3 +1,5 @@
+import 'mechanics_board.dart';
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -12,7 +14,6 @@ import 'package:tarot_squared/fool/stroke.dart';
 import 'campaign_targets.dart';
 import 'blind_calibration.dart';
 import 'blind_player.dart';
-import 'saved_puzzles.dart';
 import 'replay_deal.dart';
 import 'mechanic_usage.dart';
 
@@ -41,15 +42,8 @@ Iterable<ElementTile> survivingCards(ElementDeal deal) => [
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
-  final catalog = replayCatalog(source);
-  final plainFixture = PuzzleDefinition.fromSavedBoard(
-    {
-      ...savedDealOverrides['80']['022'],
-      'goals': <String, dynamic>{'a': 9},
-    },
-    allowsDiamonds: true,
-    companions: false,
-  );
+  final catalog = PuzzleCatalog.parse(source);
+  final plainFixture = openMechanicsBoard();
   final playable = catalog;
   final variants = catalog.puzzles;
   final draws = Random(38);
@@ -61,45 +55,35 @@ void main() {
   ];
 
   test('a refill cannot leave the Hermit as the only move', () {
-    final data = jsonDecode(source);
-    final row = data['puzzles'].singleWhere((r) => r['id'] == '230');
-    for (var v = PuzzleCatalog.boardVersion - 1; v >= 112; v--) {
-      if (savedDealOverrides['$v']?['230'] case final Map patch) {
-        row.addAll(patch);
-      }
-    }
-    row['board'] = [
-      '..WSW..',
-      '.IIWIO.',
-      'WIt]WCW',
-      'CWWZ]tH',
-      '[WISWW[',
-      'S]CWC[O',
-      '.W[CW..',
-    ];
-    row['moves'] = 32;
-    row['goals']['I'] = 5;
-    const pace = RefillPace.master;
-    final puzzle = pace.targets(
-      PuzzleCatalog.parse(jsonEncode(data)).puzzles[229],
-    );
-    for (final (seed, moves) in [
-      (
-        1932171135,
-        'C4 B4 B5 B6;E1 G3 E5 C3 E1;D1 E1;E6 E7 D7;B6 B7;F4 F5;E6 E5',
-      ),
-      (
-        4161795414,
-        'E5 F5 G5;C4 B4 B5 A5;A4 A3 B3;D1 E1 E2;D1 E1 E2;E1 D1 C1 C2',
-      ),
-    ]) {
+    final puzzle = PuzzleDefinition.fromSavedBoard({
+      'id': '230',
+      'scene': 'wheel230',
+      'textKey': 'wheel230',
+      'board': ['WWCO', 'OSWC', 'CWOS', 'WOCZ'],
+      'goals': <String, dynamic>{'a': 30},
+      'moves': 24,
+      'lesson': <String>[],
+      'seed': 1,
+      'maxRank': 0,
+      'saltEvery': 99,
+      'foolArrival': 0,
+    }, allowsDiamonds: true);
+    for (final seed in [0, 493827156, 987654312]) {
+      const moves = 'A1 B1';
       final before = ReplayDeal(
         puzzle,
-        pace: pace,
+        adaptiveRecovery: false,
         refillSeed: seed,
         legacyRefillChoices: true,
       );
-      final now = ElementDeal(puzzle, pace: pace, refillSeed: seed);
+      final now = ElementDeal(
+        puzzle,
+        adaptiveRecovery: false,
+        refillSeed: seed,
+      );
+      for (final deal in [before, now]) {
+        deal.progress[ElementTile.salt] = 29;
+      }
       for (final step in moves.split(';')) {
         final path = step.split(' ').map(puzzle.size.parseCell).toList();
         expect(before.play(path), isTrue);
@@ -113,31 +97,6 @@ void main() {
         (m) => !now.usesOptionalPower(m),
       );
       expect(now.play(independent.path), isTrue);
-    }
-  });
-
-  test('recovery with plain Scrolls must not rely on a Pope repeat', () {
-    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[134], 112);
-    for (final (seed, route) in [
-      (
-        4247712293,
-        'D2 D3 E3;G3 F3 E3;B5 C5 D5;C5;E2 E1 D1;F3 G3;A4 B4 B5;B3 B4 B5;C1 C2 B2 B3;E3;D4 D5 D6;F3 G3;E2 E3 D3;E6 E7;D2 D1 E1;C1 D1;D1 E1;F3 F4;E4 E5;D1 E1 E2;D1 E1;D5 C5;D2 D1;D3 E3;E1 D1 D2',
-      ),
-      (
-        2850266788,
-        'D2 D3 E3;G3 F3 E3;C5 B5 B4;C5;F2 E2 D2;C4 C5 D5;B4 A4 A3;E6 E7 D7;E3 D3 C3;E2 E3 D3;A3 A4;E1 E2;A4 A5;F3 F2 E2;F2 F3 G3;B2 C2',
-      ),
-    ]) {
-      final deal = ReplayDeal(puzzle, refillSeed: seed, plainScrolls: true);
-      for (final step in route.split(';')) {
-        expect(
-          deal.play(step.split(' ').map(puzzle.size.parseCell).toList()),
-          isTrue,
-        );
-      }
-      expect(deal.board, contains(ElementTile.pope));
-      final move = deal.options().firstWhere((m) => !deal.usesOptionalPower(m));
-      expect(deal.play(move.path), isTrue);
     }
   });
 
@@ -182,7 +141,7 @@ void main() {
     }
   });
 
-  test('new intervals affect live arrivals while saved draws reproduce', () {
+  test('new intervals affect live arrivals', () {
     final rows = jsonDecode(source)['puzzles'] as List;
     final puzzle = variants.firstWhere((p) => p.id == '016');
     expect(puzzle.elements.randomIntervals, contains(ElementTile.salt));
@@ -196,15 +155,7 @@ void main() {
     for (final seed in seeds.whereType<int>()) {
       final current = ElementDeal(puzzle, refillSeed: seed);
       final baseline = ElementDeal(original, refillSeed: seed);
-      final legacy = ReplayDeal(puzzle, refillSeed: seed, legacySupply: true);
-      final saved = ReplayDeal(original, refillSeed: seed, legacySupply: true);
-      for (var i = 0; i < 6; i++) {
-        final path = saved.options().first.path;
-        expect(saved.play(path), isTrue);
-        expect(legacy.play(path), isTrue);
-        expect(legacy.board, saved.board);
-        if (saved.finished) break;
-      }
+
       for (var i = 0; i < 6; i++) {
         final path = baseline.options().first.path;
         expect(baseline.play(path), isTrue);
@@ -241,9 +192,9 @@ void main() {
           'puzzles': [board],
         });
         if (width == 5 && height == 5) {
-          expect(replayCatalog(data).puzzles.single.size.columns, 5);
+          expect(PuzzleCatalog.parse(data).puzzles.single.size.columns, 5);
         } else {
-          expect(() => replayCatalog(data), throwsFormatException);
+          expect(() => PuzzleCatalog.parse(data), throwsFormatException);
           expect(
             PuzzleDefinition.fromSavedBoard(
               board,
@@ -328,14 +279,10 @@ void main() {
   });
 
   test('seeded sulfur spacing varies and replays exactly on 028', () {
-    List<String> patterns(bool legacy) {
+    List<String> patterns() {
       final locations = <String>[];
       for (var seed = 0; seed < 24; seed++) {
-        final d = ReplayDeal(
-          catalog.puzzles[27],
-          refillSeed: seed,
-          legacyIntervals: legacy,
-        );
+        final d = ElementDeal(catalog.puzzles[27], refillSeed: seed);
         expect(
           d.play('D1 G4 D7 A4 D1'.split(' ').map(d.size.parseCell).toList()),
           isTrue,
@@ -350,10 +297,9 @@ void main() {
       return locations;
     }
 
-    expect(patterns(true).toSet(), hasLength(1));
-    final seeded = patterns(false);
+    final seeded = patterns();
     expect(seeded.toSet().length, greaterThan(1));
-    expect(patterns(false), seeded);
+    expect(patterns(), seeded);
   });
 
   test('the campaign rejects starting quantities below three', () {
@@ -451,7 +397,7 @@ void main() {
     }
   });
   test('the first puppy routes after High Water need multiple leads', () {
-    final live = replayCatalog(
+    final live = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     for (final number in [9, 17]) {
@@ -479,7 +425,7 @@ void main() {
   });
   test('Hard and Extra Hard boards have four Normal boards between them', () {
     var previous = -5;
-    final live = replayCatalog(
+    final live = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     expect(live.puzzles[16].difficulty, PuzzleDifficulty.hard);
@@ -589,51 +535,6 @@ void main() {
     }
   });
 
-  test('a fifth Coin in a column is replaced across separate clears', () {
-    final puzzle = PuzzleDefinition.fromSavedBoard(
-      {
-        ...savedDealOverrides['80']['011'],
-        'goals': <String, dynamic>{'a': 13},
-      },
-      allowsDiamonds: false,
-      companions: false,
-    );
-    final deal = ReplayDeal(
-      puzzle,
-      legacyShapeInterior: true,
-      legacyCardSupply: true,
-    );
-    for (final path in deal.level.guide) {
-      expect(deal.play(path), isTrue);
-    }
-    final arrivals = <ElementTile>[];
-    for (final step in 'C1 C2;A4 A3;E3 F3;D5 C5;G3 G2;A6 A5;A2 A3'.split(';')) {
-      final path = step.split(' ').map(deal.size.parseCell).toList();
-      expect(deal.play(path), isTrue);
-      for (final entry in deal.fallRows.entries) {
-        if (deal.size.columnOf(entry.key) == 0 &&
-            entry.value > deal.size.rowOf(entry.key)) {
-          arrivals.add(deal.board[entry.key]);
-        }
-      }
-    }
-    final run = arrivals.indexed.any(
-      (entry) =>
-          entry.$1 + 4 < arrivals.length &&
-          arrivals
-              .skip(entry.$1)
-              .take(4)
-              .every((tile) => tile == ElementTile.coin),
-    );
-    expect(run, isTrue);
-    for (var n = 4; n < arrivals.length; n++) {
-      expect(
-        arrivals.sublist(n - 4, n + 1),
-        isNot(everyElement(ElementTile.coin)),
-      );
-    }
-  });
-
   PuzzleDefinition refillFixture(
     String id,
     int moves,
@@ -642,14 +543,12 @@ void main() {
   }) {
     final data = jsonDecode(File(PuzzleCatalog.assetPath).readAsStringSync());
     final row = (data['puzzles'] as List).singleWhere((row) => row['id'] == id);
-    if (id == '022' || id == '019') {
-      row
-        ..clear()
-        ..addAll(savedDealOverrides['80'][id]);
-    }
     if (board != null) row['board'] = board;
     row['saltEvery'] = 5;
-    if (id == '022') row['seed'] = 180317;
+    row.remove('practiceFool');
+    row['lesson'] = <String>[];
+    row.remove('suggestions');
+    row['foolArrival'] = 0;
     for (final k in [
       'companion',
       'scrolls',
@@ -662,31 +561,9 @@ void main() {
     row.remove('saltStock');
     row['moves'] = moves;
     row['goals'] = goals;
-    return replayCatalog(jsonEncode(data)).puzzles
+    return PuzzleCatalog.parse(jsonEncode(data)).puzzles
         .singleWhere((p) => p.id == id);
   }
-
-  test(
-    'pre-cooldown refills cannot put Salt in the same gaps three moves running',
-    () {
-      final puzzle = refillFixture('022', 30, {'a': 18});
-      final deal = ReplayDeal(
-        puzzle,
-        elementCooldown: false,
-        legacyConnectedSalt: true,
-      );
-      final at = deal.size.parseCell;
-      for (final step in ['A2 E2 E4 A4 A2', 'G4 F4 F3', 'G1 F1 F2', 'F2 F1']) {
-        expect(deal.play(step.split(' ').map(at).toList()), isTrue);
-        if (deal.moves < 2) continue;
-        for (final cell in [at('F1'), at('F2')]) {
-          expect(deal.fallRows[cell], greaterThan(deal.size.rowOf(cell)));
-          expect(deal.board[cell].grain, deal.moves < 4);
-        }
-        if (deal.moves == 3) expect(deal.board[at('G1')].pip, isTrue);
-      }
-    },
-  );
 
   test('a matching card cascade reproduces its Salt supply on retry', () {
     final puzzle = refillFixture(
@@ -715,17 +592,21 @@ void main() {
       'id': '132',
       'scene': 'foundry132',
       'textKey': 'foundry132',
+      'board': List.filled(6, 'WWWWWWWW'),
+      'goals': <String, dynamic>{'W': 99},
+      'moves': 20,
       'lesson': <String>[],
-      ...savedDealOverrides['42']['132'],
-      ...savedDealOverrides['40']['132'],
-      'goals': <String, dynamic>{'a': 7, 'u': 10, 't': 9},
-      'maxRank': 7,
-      'sulfurEvery': 5,
-      'seed': 298565,
+      'seed': 4567,
+      'maxRank': 6,
+      'saltEvery': 0,
+      'sulfurEvery': 1,
       'foolArrival': 0,
     }, allowsDiamonds: true);
     final deal = ElementDeal(puzzle);
-    for (final step in ['E2 F2', 'F1 G1', 'A3 A4', 'C4 C5', 'A2 A3', 'A1 A2']) {
+    for (final label in ['E5', 'F5', 'G5', 'H5']) {
+      deal.board[deal.size.parseCell(label)] = ElementTile.crystal;
+    }
+    for (final step in ['E5 F5', 'G5 H5', 'E5 F5', 'G5 H5', 'A4 A5', 'A1 A2']) {
       final before = deal.arrivals;
       expect(
         deal.play(step.split(' ').map(deal.size.parseCell).toList()),
@@ -766,7 +647,7 @@ void main() {
       },
     ];
     data['diamondFrom'] = '010';
-    return replayCatalog(jsonEncode(data)).puzzles.single;
+    return PuzzleCatalog.parse(jsonEncode(data)).puzzles.single;
   }
 
   test('a sparse refill extends a pair without dealing a shape', () {
@@ -885,16 +766,12 @@ void main() {
     }
   });
 
-  test('optional guidance leaves the supply alone and earlier saves keep their guides', () {
+  test('optional guidance leaves the supply alone', () {
     final boards = jsonDecode(source)['puzzles'] as List;
 
     for (final puzzle in catalog.puzzles) {
-      final authored = ElementDeal(puzzle);
-      final varied = ReplayDeal(
-        puzzle,
-        refillSeed: 4310,
-        legacySupply: puzzle.compulsoryMoves > 0,
-      );
+      final authored = ElementDeal(puzzle, refillSeed: 4310);
+      final varied = ElementDeal(puzzle, refillSeed: 4310);
       expect(varied.board, authored.board, reason: puzzle.id);
       if (puzzle.elements.optionalGuide) {
         final free = PuzzleDefinition.fromSavedBoard({
@@ -1440,6 +1317,9 @@ void main() {
         }
         d.board[at('A1')] = ElementTile.wand;
         d.board[at('G6')] = ElementTile.wand2;
+        final protected = at('G1');
+        d.shutters.add(protected);
+        d.board[protected] = ElementTile.wand2;
         d.board[at(diamond ? 'C2' : 'C1')] = ElementTile.blank;
         d.board[at('D3')] = ElementTile.blank;
         d.board[at('D2')] = ElementTile.stampedWand;
@@ -1465,6 +1345,15 @@ void main() {
         expect(stroke.resolutions[1].refillBefore!.armed, hasLength(1));
         expect(d.play(path), isTrue);
         expect(d.moves, 1);
+        expect(d.shutters, contains(protected));
+        expect(d.openShutters, isEmpty);
+        expect(d.board[protected], ElementTile.wand2);
+        expect(
+          d.board.indexed.where(
+            (entry) => !d.covered(entry.$1) && entry.$2 == ElementTile.wand2,
+          ),
+          hasLength(2),
+        );
         expect(
           d.board.where((tile) => tile == ElementTile.wand2),
           hasLength(3),
@@ -1508,26 +1397,6 @@ void main() {
     expect(scoredGoals(d), preview);
     expect(survivingCards(d), isEmpty);
   });
-  test('018 a purified grain hardens again every two untouched moves', () {
-    final d = ReplayDeal(
-      catalog.savedDealPuzzle(catalog.puzzles[17], 42),
-      legacyShapeInterior: true,
-    );
-    final grain = d.size.parseCell('B3');
-    for (final (step, expected) in [
-      ('G7 G6 G5', ElementTile.settling),
-      ('E7 E6 E5 F5', ElementTile.semi),
-      ('D5 E6 D7 C6 D5', ElementTile.salt),
-      ('C1 D1', ElementTile.settling),
-      ('D7 D6 D5', ElementTile.semi),
-      ('H3 H2', ElementTile.forming),
-      ('F3 F2 F1', ElementTile.crystal),
-    ]) {
-      expect(d.play(step.split(' ').map(d.size.parseCell).toList()), isTrue);
-      expect(d.board[grain], expected, reason: step);
-    }
-  });
-
   test('each diamond and each card footprint removes one Salt stage', () {
     for (final form in [
       ElementTile.salt,
@@ -1641,7 +1510,7 @@ void main() {
     for (final route in ['C4 E4 E5 C5 C4', 'E1 G3 E5 C3 E1']) {
       final data = jsonDecode(File(PuzzleCatalog.assetPath).readAsStringSync());
       data['diamondFrom'] = '011';
-      final d = ElementDeal(replayCatalog(jsonEncode(data)).puzzles[10]);
+      final d = ElementDeal(PuzzleCatalog.parse(jsonEncode(data)).puzzles[10]);
       final path = route.split(' ').map(d.size.parseCell).toList();
       for (final cell in path) {
         d.board[cell] = ElementTile.salt;
@@ -1754,7 +1623,7 @@ void main() {
     () {
       for (final puzzle in variants) {
         final level = puzzle.elements;
-        final count = max(level.guide.length, level.suggestions.length);
+        final count = max(level.guide.length, level.suggestionCount);
         if (count == 0) continue;
         for (final pace in RefillPace.values) {
           final target = pace.targets(puzzle);
@@ -1795,33 +1664,9 @@ void main() {
     },
   );
 
-  test(
-    'an ordinary suit trace refills a fresh Salt pair with room in stock',
-    () {
-      final deal = ReplayDeal(
-        catalog.savedDealPuzzle(catalog.puzzles[32], 82),
-        refillSeed: 8,
-        legacySupply: true,
-      );
-      final at = deal.size.parseCell;
-      expect(deal.play(['F2', 'E2', 'D2'].map(at).toList()), isTrue);
-      final ordinary = ['C1', 'D1', 'D2'].map(at).toList();
-      expect(deal.board[ordinary.first].pip, isTrue);
-      expect(deal.play(ordinary), isTrue);
-      final freshPair = [at('C1'), at('D1')];
-      expect(
-        freshPair.map((cell) => deal.board[cell]),
-        everyElement(ElementTile.salt),
-      );
-      final collected = deal.progress[ElementTile.salt] ?? 0;
-      expect(deal.play(freshPair), isTrue);
-      expect(deal.progress[ElementTile.salt], collected + 2);
-    },
-  );
-
   group('Matching elements rest for one paid move', () {
     ElementDeal deal(Map<String, int> supply, {bool assisted = false}) {
-      final puzzle = replayCatalog(
+      final puzzle = PuzzleCatalog.parse(
         jsonEncode({
           'version': 3,
           'puzzles': [
@@ -1940,26 +1785,6 @@ void main() {
     }
   });
 
-  test('older openings deal their pre-crystallised Salt fresh', () {
-    final data = jsonDecode(
-      File('assets/puzzles/elements.json').readAsStringSync(),
-    );
-    final level = data['puzzles'][18];
-    for (
-      var version = PuzzleCatalog.boardVersion - 1;
-      version >= 90;
-      version--
-    ) {
-      if (savedDealOverrides['$version']?['019'] case final Map patch) {
-        level.addAll(patch.cast<String, dynamic>());
-      }
-    }
-    level['board'][2] = 'W.CbcdCC';
-    level['board'][3] = 'SOeOfggW';
-    final d = ElementDeal(replayCatalog(jsonEncode(data)).puzzles[18]);
-    expect(d.board.where((t) => t.grain), everyElement(ElementTile.salt));
-  });
-
   test('repeating one Salt corridor falls short on the Broken Road', () {
     final puzzle = catalog.puzzles.singleWhere((p) => p.id == '017');
     for (var left = 0; left < puzzle.size.columns - 1; left++) {
@@ -2051,18 +1876,7 @@ void main() {
   });
 
   test('ordinary refills keep supplying completed Salt and Sulfur goals', () {
-    final puzzle = PuzzleDefinition.fromSavedBoard({
-      'id': '140',
-      'scene': 'foundry140',
-      'textKey': 'foundry140',
-      'lesson': <String>[],
-      ...savedDealOverrides['42']['140'],
-      ...savedDealOverrides['40']['140'],
-      'goals': <String, dynamic>{'a': 8, 'u': 10, 't': 8},
-      'maxRank': 7,
-      'seed': 304381,
-      'foolArrival': 0,
-    }, allowsDiamonds: true);
+    final puzzle = catalog.puzzles[139];
     final deal = ElementDeal(puzzle);
     for (final goal in [ElementTile.salt, ElementTile.sulfur]) {
       deal.progress[goal] = deal.level.goals[goal]!;
@@ -2084,10 +1898,17 @@ void main() {
   test('drops use their authored Salt stages and unlocked suited cards', () {
     for (final puzzle in catalog.puzzles) {
       final opening = ElementDeal(puzzle);
-      expect(
-        opening.board.where((t) => t.grain),
-        everyElement(ElementTile.salt),
-      );
+      final crystals = puzzle.id == '019' ? {'A6', 'H1'} : <String>{};
+      for (final (cell, tile) in opening.board.indexed) {
+        final label = puzzle.size.cellLabel(cell);
+        if (crystals.contains(label) || tile.grain) {
+          expect(
+            tile,
+            crystals.contains(label) ? ElementTile.crystal : ElementTile.salt,
+            reason: '${puzzle.id} $label',
+          );
+        }
+      }
       for (final tile in opening.board.where((tile) => tile.numbered)) {
         expect(
           tile.rank,
@@ -2190,13 +2011,69 @@ void main() {
       d.board.indexed
           .where((e) => !d.covered(e.$1) && e.$2.grain)
           .map((e) => e.$2),
-      everyElement(ElementTile.settling),
+      unorderedEquals([
+        ...List.filled(6, ElementTile.settling),
+        ...List.filled(2, ElementTile.crystal),
+      ]),
     );
     expect(d.progress.values, everyElement(0));
     expect(d.lesson, isNull);
     expect(ElementTile.salt.aged.aged, ElementTile.semi);
     expect(ElementTile.semi.aged.aged, ElementTile.crystal);
   });
+  test('the Fool evaluates the same moves regardless of hidden matches', () {
+    final p = catalog.puzzles[18];
+    for (final seed in seeds) {
+      final original = ElementDeal(p, refillSeed: seed);
+      final changed = ElementDeal(p, refillSeed: seed);
+      for (final i in changed.scrolls) {
+        changed.board[i] = ElementTile.wand;
+      }
+      for (final d in [original, changed]) {
+        expect(d.play(d.lesson!), isTrue);
+      }
+      expect(changed.suggestedStroke?.path, original.suggestedStroke!.path);
+      for (final (i, tile) in original.board.indexed) {
+        if (!original.covered(i)) expect(changed.board[i], tile);
+      }
+    }
+  });
+
+  test('019 leaves both goals unfinished after the optional diamond', () {
+    final p = catalog.puzzles[18];
+    for (final pace in RefillPace.values) {
+      for (final seed in seeds.whereType<int>()) {
+        final d = ElementDeal(pace.targets(p), pace: pace, refillSeed: seed);
+        expect(d.play(d.lesson!), isTrue);
+        expect(d.progress.values, everyElement(0));
+        final diamond = d.suggestedStroke!;
+        final crystals = [
+          for (final (cell, tile) in d.board.indexed)
+            if (tile == ElementTile.crystal) cell,
+        ];
+        expect(crystals, hasLength(2));
+        expect(diamond.firstImpact, containsAll(crystals));
+        expect(diamond.firstImpact.intersection(d.scrolls), isEmpty);
+        expect(d.play(diamond.path), isTrue);
+        expect(d.progress[ElementTile.salt], 6);
+        expect([
+          for (final (cell, tile) in d.board.indexed)
+            if (tile == ElementTile.semi &&
+                crystals.contains(
+                  cell - (d.fallRows[cell] ?? 0) * d.size.columns,
+                ))
+              cell,
+        ], hasLength(2));
+        expect(d.level.goals[ElementTile.salt], greaterThan(6));
+        expect(d.halfOpenScrolls, isEmpty);
+        expect(d.practiceFoolArrived, isTrue);
+        expect(d.lesson, isNull);
+        expect(d.play([d.board.indexOf(ElementTile.fool)]), isTrue);
+        expect(d.finished, isFalse);
+      }
+    }
+  });
+
   test(
     'the Fool creates a Salt diamond and returns for independent practice',
     () {
@@ -2214,8 +2091,8 @@ void main() {
           isEmpty,
         );
         expect(d.play(d.lesson!), isTrue);
-        expect(d.suggestedStroke, isNull);
         final diamond = d.practiceDiamond!;
+        expect(d.suggestedStroke?.path, diamond.path);
         diamonds.add(diamond.path.join(','));
         expect(diamond.kind, ElementMove.diamond);
         expect(
@@ -2223,9 +2100,9 @@ void main() {
           everyElement(ElementTile.salt),
         );
         expect(d.play(diamond.path), isTrue);
-        expect(d.halfOpenScrolls, d.scrolls);
+        expect(d.halfOpenScrolls, isEmpty);
         expect(d.progress[ElementTile.salt], 6);
-        expect(d.level.goals[ElementTile.salt], 10);
+        expect(d.level.goals[ElementTile.salt], 12);
         expect(d.lesson, isNull);
         if (d.arrivals < d.level.foolArrival) {
           expect(d.practiceFoolArrived, isFalse);
@@ -2311,7 +2188,7 @@ void main() {
       var improved = 0;
       for (var seed = 1; seed <= 256; seed++) {
         level['seed'] = seed;
-        final puzzle = replayCatalog(jsonEncode(data)).puzzles.single;
+        final puzzle = PuzzleCatalog.parse(jsonEncode(data)).puzzles.single;
         final deal = ElementDeal(puzzle), base = ElementDeal(puzzle);
         final cap = deal.board.indexOf(ElementTile.fool);
         for (final (i, tile) in base.board.indexed) {

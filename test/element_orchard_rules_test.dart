@@ -9,7 +9,6 @@ import 'package:tarot_squared/game_audio.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'saved_puzzles.dart';
 import 'replay_deal.dart';
 
 import 'package:tarot_squared/fool/stroke.dart';
@@ -37,7 +36,7 @@ void main() {
       }
     }
     return ReplayDeal(
-      replayCatalog(
+      PuzzleCatalog.parse(
         jsonEncode({
           'version': 3,
           'diamondFrom': '100',
@@ -668,10 +667,10 @@ void main() {
     expect(deal.presses, {at('C3')});
   });
   test('a reserve Empress can grow up to Six on an unnumbered board', () {
-    final catalog = replayCatalog(
+    final catalog = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
-    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[2], 80);
+    final puzzle = catalog.puzzles[2];
     final deal = ElementDeal(puzzle);
     expect(deal.level.maxRank, 0);
     final center = deal.size.parseCell('C3');

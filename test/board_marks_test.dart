@@ -10,7 +10,8 @@ import 'package:tarot_squared/fool/element_audio.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 
-import 'saved_puzzles.dart';
+import 'blind_adapter.dart';
+import 'blind_player.dart';
 import 'replay_deal.dart';
 
 import 'package:tarot_squared/fool/puzzle_definition.dart';
@@ -19,11 +20,12 @@ ElementDeal board(
   String mark,
   Object cells,
   int amount, {
+  bool salt = false,
   bool sulfur = false,
   ElementTile first = ElementTile.cup,
   String? extraCover,
 }) => ElementDeal(
-  replayCatalog(
+  PuzzleCatalog.parse(
     jsonEncode({
       'version': 3,
       'diamondFrom': '240',
@@ -39,12 +41,17 @@ ElementDeal board(
           ?extraCover: ['A1'],
           'maxRank': 10,
           'seed': 41,
-          'goals': {'W': 40, if (sulfur) 'u': 8, mark: amount},
+          'goals': {
+            'W': 40,
+            if (salt) 'a': 4,
+            if (sulfur) 'u': 8,
+            mark: amount,
+          },
           if (sulfur) 'sulfurEvery': 4,
           if (sulfur) 'sulfurLines': true,
           'moves': 24,
           'foolArrival': 0,
-          'saltEvery': 0,
+          'saltEvery': salt ? 4 : 0,
           'lesson': [],
           if (mark != 'flower')
             (mark == 'gilding' || mark == 'ink') ? mark : '${mark}s': cells,
@@ -60,6 +67,36 @@ void main() {
     'B2 F2 F5 B5 B2',
     'D2 F4 D6 B4 D2',
   ]) {
+    test('$outline ignores matching pieces under remote covers', () {
+      for (final mark in ['scroll', 'shutter', 'vine', 'ink']) {
+        for (final tile in [
+          ElementTile.wand,
+          ElementTile.salt,
+          ElementTile.wand.filledCard(2),
+        ]) {
+          final d = board(mark, ['A1'], 1);
+          final path = outline.split(' ').map(d.size.parseCell).toList();
+          d.board[0] = tile;
+          for (final i in path) {
+            d.board[i] = tile.grain ? tile : ElementTile.wand;
+          }
+          final action = d.inspect(path)!;
+          final seen = shapeHits(
+            visible(d),
+            path.take(4).toList(),
+            tile.grain ? Tile.salt : Tile.wand,
+            diamond: action.kind == ElementMove.diamond,
+          );
+          expect(seen, isNot(contains(0)), reason: '$mark $tile');
+          expect(action.firstImpact, isNot(contains(0)), reason: '$mark $tile');
+          expect(d.play(path), isTrue);
+          expect(d.covered(0), isTrue, reason: '$mark $tile');
+          expect(d.halfOpenScrolls, isEmpty);
+          expect(d.openShutters, isEmpty);
+        }
+      }
+    });
+
     test('$outline hits enclosed covers without needing a matching piece', () {
       for (final mark in ['scroll', 'shutter', 'flower', 'vine', 'ink']) {
         final d = board(mark, ['D4'], 1);
@@ -136,29 +173,19 @@ void main() {
     },
   );
 
-  test('longer canal routes keep independent gates and preserve old saves', () {
-    final catalog = replayCatalog(
+  test('longer canal routes keep independent gates', () {
+    final catalog = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     final levels = catalog.puzzles.where((p) => p.elements.canals.isNotEmpty);
     expect(levels.first.id, '072');
     final counts = <int>{};
     for (final p in levels) {
-      final old = catalog.savedDealPuzzle(p, 84);
       final routes = p.elements.canals;
       counts.add(routes.length);
-      if (old.elements.canals.isNotEmpty) {
-        expect(routes, hasLength(old.elements.canals.length), reason: p.id);
-      }
       final cells = <int>{};
-      for (final (i, route) in routes.indexed) {
-        expect(
-          route.length,
-          greaterThan(
-            old.elements.canals.isEmpty ? 5 : old.elements.canals[i].length,
-          ),
-          reason: p.id,
-        );
+      for (final route in routes) {
+        expect(route.length, greaterThanOrEqualTo(3), reason: p.id);
         for (final cell in route) {
           expect(
             cells.add(cell),
@@ -173,12 +200,11 @@ void main() {
       final d = ElementDeal(p);
       expect(d.canalGates, routes.map((route) => route[2]));
       expect(cells.where(d.hasWater), hasLength(seeds));
-      expect(old.elements.canalTarget, lessThan(p.elements.canalTarget));
     }
     expect(counts, {1, 2, 3});
   });
   test('resuming 253 preserves the three independent canal gates', () async {
-    final catalog = replayCatalog(
+    final catalog = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     final puzzle = catalog.puzzles[252];
@@ -367,7 +393,7 @@ void main() {
   );
 
   test('opening covers prefer available goal elements, then other elements', () {
-    final puzzles = replayCatalog(
+    final puzzles = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     ).puzzles;
     for (final p in puzzles) {
@@ -458,7 +484,9 @@ void main() {
       };
       source['puzzles'] = [level];
       source['diamondFrom'] = '240';
-      final d = ElementDeal(replayCatalog(jsonEncode(source)).puzzles.single);
+      final d = ElementDeal(
+        PuzzleCatalog.parse(jsonEncode(source)).puzzles.single,
+      );
       if (piece != '#2') expect(d.inspect([4, 3, 2]), isNull);
       expect(d.inspect([1, 2]), isNull);
       expect(d.play([0, 1, 2]), isTrue);
@@ -469,17 +497,13 @@ void main() {
       expect(d.progress[ElementTile.read(piece[0])], 1);
     }
   });
-  test('the same animal objectives are used on start, save and restart', () {
-    final catalog = replayCatalog(
+  test('animal and home cells are clear on every opening', () {
+    final catalog = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     for (final puzzle in catalog.puzzles.where(
       (p) => p.elements.hasCompanion,
     )) {
-      expect(
-        catalog.savedDealPuzzle(puzzle, PuzzleCatalog.boardVersion),
-        same(puzzle),
-      );
       final d = ElementDeal(puzzle);
       expect(d.covered(d.animalCell!), isFalse);
       expect(d.covered(d.homeCell!), isFalse);
@@ -487,7 +511,7 @@ void main() {
   });
 
   test('013 reveals a neighbour and casts Water at every pace', () {
-    final puzzle = replayCatalog(
+    final puzzle = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     ).puzzles[12];
     for (final pace in RefillPace.values) {
@@ -624,62 +648,6 @@ void main() {
     expect(d.play([24, 25, 26]), isTrue);
     expect(d.scrolls, isEmpty);
     expect(d.board[26], revealed);
-    expect(d.progress[ElementTile.scroll], 1);
-  });
-
-  test(
-    'historical 049 tracks the same scroll across hits in separate waves',
-    () {
-      final catalog = replayCatalog(
-        File(PuzzleCatalog.assetPath).readAsStringSync(),
-      );
-      final puzzle = catalog.savedDealPuzzle(catalog.puzzles[48], 94);
-      final d = ReplayDeal(
-        puzzle,
-        legacyShapeInterior: true,
-        legacySupply: true,
-        plainScrolls: true,
-      );
-      final cell = d.size.parseCell;
-      List<int> path(String s) => s.split(' ').map(cell).toList();
-      expect(d.play(path('A3 G3 G6 A6 A3')), isTrue);
-      final before = MarkSounds(d);
-      final stroke = d.inspect(path('D4'))!;
-      expect(stroke.resolutions.first.vineHits, contains(cell('C4')));
-      final last = stroke.resolutions.last;
-      expect(last.refillBefore!.scrolls, {cell('C5')});
-      expect(last.vineHits, contains(cell('C5')));
-      expect(d.play(stroke.path), isTrue);
-      expect(d.halfOpenScrolls, {cell('C7')});
-      expect(d.board[cell('C7')], ElementTile.salt);
-      expect(d.progress[ElementTile.scroll], 0);
-      expect(before.changes(d), [BoardSound.root]);
-      final halfOpen = MarkSounds(d);
-      expect(d.play(path('B6 C6 C7')), isTrue);
-      expect(d.scrolls, isEmpty);
-      expect(halfOpen.changes(d), [BoardSound.root]);
-      expect(d.progress[ElementTile.scroll], 1);
-    },
-  );
-
-  test('historical 049 never redraws a released scroll in the next wave', () {
-    final catalog = replayCatalog(
-      File(PuzzleCatalog.assetPath).readAsStringSync(),
-    );
-    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[48], 94);
-    final d = ReplayDeal(
-      puzzle,
-      legacyShapeInterior: true,
-      legacySupply: true,
-      plainScrolls: true,
-    );
-    final cell = d.size.parseCell;
-    expect(d.play('A3 G3 G6 A6 A3'.split(' ').map(cell).toList()), isTrue);
-    d.halfOpenScrolls.add(cell('C4'));
-    final stroke = d.inspect([cell('D4')])!;
-    expect(stroke.resolutions.last.refillBefore!.scrolls, isEmpty);
-    expect(d.play(stroke.path), isTrue);
-    expect(d.scrolls, isEmpty);
     expect(d.progress[ElementTile.scroll], 1);
   });
 
@@ -1280,14 +1248,7 @@ void main() {
     expect(draws, hasLength(9));
   });
   test('two seeds take a crystal through two stages without scoring it', () {
-    final catalog = replayCatalog(
-      File(PuzzleCatalog.assetPath).readAsStringSync(),
-    );
-    final p = catalog.savedDealPuzzle(catalog.puzzles[211], 112);
-    final d = ElementDeal(p);
-    for (final (i, t) in d.board.indexed) {
-      if (t.grain) d.board[i] = ElementTile.cup;
-    }
+    final d = board('flower', ['A1'], 1, salt: true);
     d.board[17] = ElementTile.crystal;
     final hit = d
         .options(includeShapes: false, followOptionalGuide: false)

@@ -7,25 +7,26 @@ import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 
-import 'saved_puzzles.dart';
-import 'historical_deal.dart';
-
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 void main() {
-  final catalog = replayCatalog(
+  final catalog = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
   final puzzles = catalog.puzzles;
   final practice = puzzles[5];
 
+  test('088 caps Master at the live limit', () {
+    final current = puzzles[87];
+    expect(RefillPace.master.targets(current).limit, 14);
+    expect(RefillPace.retryClose.targets(current).limit, 14);
+    expect(RefillPace.retry.targets(current).limit, current.limit);
+    expect(RefillPace.blazing.targets(current).limit, 12);
+    expect(current.limit, 15);
+    expect(current.elements.tuning.masterFloor, 14);
+  });
+
   test('high pace raises suit pressure and keeps Salt recovery', () {
-    final suit = catalog.savedDealPuzzle(puzzles[12], 80);
-    final skilled = RefillPace.skilled.targets(suit);
-    final blazing = RefillPace.blazing.targets(suit);
-    expect([skilled.limit, blazing.limit], [33, 31]);
-    expect(skilled.elements.goals[ElementTile.wand], 37);
-    expect(blazing.elements.goals[ElementTile.wand], 40);
     for (final pace in [RefillPace.skilled, RefillPace.blazing]) {
       for (final p in puzzles) {
         final before = pace.targets(p, legacy: true);
@@ -88,56 +89,31 @@ void main() {
     },
   );
 
-  test(
-    'new saves retain shape practice and old saves retain earlier limits',
-    () async {
-      final p = puzzles[12];
-      final h = CampaignPace(saved: ['blazing', 'fast+', 'fast+']);
-      String? saved;
-      final a = ActiveDeal(p, (s) async => saved = s, history: h);
-      final d = a.elements;
-      for (var i = 0; i < 6; i++) {
-        final path = d.options().first.path;
-        expect(d.play(path), isTrue);
-        a.move(path);
-      }
-      await a.pending;
-      h.reset();
-      final restored = HistoricalDeal.restore(
-        saved!,
-        catalog,
-        12,
-        null,
-        history: h,
-      )!.elements;
-      expect(restored.practicedShapes, isTrue);
-      expect(restored.puzzle.limit, d.puzzle.limit);
-      expect(restored.board, d.board);
-      expect(restored.combinations, d.combinations);
-      final old = HistoricalDeal.restore(
-        '[14,"013",[],null,31,0,0,0,0,0,"blazing",0,0,0]',
-        catalog,
-        12,
-        (s) async => saved = s,
-        history: CampaignPace(saved: ['blazing']),
-      )!;
-      old.checkpoint();
-      await old.pending;
-      expect(
-        HistoricalDeal.restore(
-          saved!,
-          catalog,
-          12,
-          null,
-        )!.elements.puzzle.limit,
-        31,
-      );
-      expect(old.elements.level.goals[ElementTile.wand], 37);
-      old.restart();
-      expect(old.elements.puzzle.limit, d.puzzle.limit);
-      expect(old.elements.level.goals, d.level.goals);
-    },
-  );
+  test('new saves retain shape practice and limits', () async {
+    final p = puzzles[12];
+    final h = CampaignPace(saved: ['blazing', 'fast+', 'fast+']);
+    String? saved;
+    final a = ActiveDeal(p, (s) async => saved = s, history: h);
+    final d = a.elements;
+    for (var i = 0; i < 6; i++) {
+      final path = d.options().first.path;
+      expect(d.play(path), isTrue);
+      a.move(path);
+    }
+    await a.pending;
+    h.reset();
+    final restored = ActiveDeal.restore(
+      saved!,
+      catalog,
+      12,
+      null,
+      history: h,
+    )!.elements;
+    expect(restored.practicedShapes, isTrue);
+    expect(restored.puzzle.limit, d.puzzle.limit);
+    expect(restored.board, d.board);
+    expect(restored.combinations, d.combinations);
+  });
 
   test(
     'mastery persists across setbacks while retries ease on the failed deal',
@@ -152,11 +128,13 @@ void main() {
       expect(h.paceFor(puzzles.first), h.pace);
       final active = ActiveDeal(hard, (_) async {}, history: h);
       expect(active.elements.puzzle.limit, 21);
-      final short = catalog.savedDealPuzzle(hard, 117);
-      expect(RefillPace.master.targets(short).limit, 16);
       final longer = ActiveDeal(puzzles[53], null, history: h);
       expect(longer.elements.puzzle.limit, 18);
-      h.record(active.elements.puzzle, active.elements.puzzle.limit, won: false);
+      h.record(
+        active.elements.puzzle,
+        active.elements.puzzle.limit,
+        won: false,
+      );
       await h.pending;
       final restored = CampaignPace(saved: state);
       expect(restored.paceFor(hard), RefillPace.retry);
@@ -218,18 +196,6 @@ void main() {
           expect(h.paceFor(puzzle), RefillPace.master);
         }
       }
-    },
-  );
-
-  test(
-    'an older failed Master save stays at Standard for the remaining retries',
-    () {
-      final h = CampaignPace(saved: ['standard', 'loss', 'v2:1:035:55,52']);
-      final hard = puzzles[34];
-      expect(h.paceFor(hard), RefillPace.standard);
-      h.record(hard, hard.limit, won: false);
-      expect(h.paceFor(hard), RefillPace.standard);
-      expect(h.paceFor(puzzles[48]), RefillPace.master);
     },
   );
 
@@ -329,7 +295,7 @@ void main() {
         active.move(path);
         await active.pending;
         history.reset();
-        final resumed = HistoricalDeal.restore(
+        final resumed = ActiveDeal.restore(
           saved!,
           catalog,
           index,
@@ -368,24 +334,6 @@ void main() {
           p.difficulty == PuzzleDifficulty.hard && p.id != '035';
       expect(history.paceFor(p) == RefillPace.supported, support, reason: p.id);
     }
-  });
-
-  test('088 keeps historical budgets and caps Master at the live limit', () {
-    final current = puzzles[87];
-    final previous = catalog.savedDealPuzzle(current, 90);
-    expect(RefillPace.master.targets(previous).limit, 12);
-    expect(RefillPace.master.targets(current).limit, 14);
-    expect(RefillPace.retryClose.targets(current).limit, 14);
-    expect(RefillPace.retry.targets(current).limit, current.limit);
-    expect(RefillPace.blazing.targets(current).limit, 12);
-    expect(current.limit, 15);
-    final shorter = catalog.savedDealPuzzle(current, 117);
-    expect(shorter.limit, 13);
-    expect(current.elements.tuning.masterFloor, 14);
-    expect(RefillPace.master.targets(shorter).limit, 13);
-    expect(RefillPace.retryClose.targets(shorter).limit, 13);
-    expect(RefillPace.retry.targets(shorter).limit, 13);
-    expect(RefillPace.blazing.targets(shorter).limit, 11);
   });
 
   test('refill pressure applies to the first draw on lessons', () {
@@ -462,35 +410,6 @@ void main() {
     }
   });
 
-  test(
-    'a previous format save keeps its targets through another save',
-    () async {
-      String? saved;
-      final active = HistoricalDeal.restore(
-        '[13,"006",[],515882292,27,0,0,0,0,0,"blazing",0,0,0]',
-        catalog,
-        5,
-        (s) async => saved = s,
-        history: CampaignPace(saved: ['blazing']),
-      )!;
-      active.checkpoint();
-      await active.pending;
-      final restored = HistoricalDeal.restore(
-        saved!,
-        catalog,
-        5,
-        null,
-        history: active.history,
-      )!;
-      expect(restored.elements.level.goals, {ElementTile.wand: 35});
-      expect(restored.elements.pace, RefillPace.blazing);
-      restored.restart();
-      final fresh = RefillPace.blazing.targets(puzzles[5]);
-      expect(restored.elements.puzzle.limit, fresh.limit);
-      expect(restored.elements.level.goals, fresh.elements.goals);
-    },
-  );
-
   test('the recorded opening raises pace without disrupting lessons', () {
     final history = CampaignPace();
     for (final (i, moves) in [10, 10, 9, 7, 16].indexed) {
@@ -499,21 +418,15 @@ void main() {
       if (i == 2) expect(history.pace, RefillPace.confident);
     }
     expect(history.pace, RefillPace.blazing);
-    final practice = catalog.savedDealPuzzle(puzzles[5], 27);
-    final ordinary = ElementDeal(practice, refillSeed: 515882292);
+    final practice = puzzles[5];
     final fast = ElementDeal(
       history.pace.targets(practice),
-      refillSeed: 515882292,
       pace: history.pace,
+      refillSeed: 515882292,
     );
-    for (final stroke in ['F4', 'F3 E3 D3']) {
-      final path = stroke.split(' ').map(practice.size.parseCell).toList();
+    for (final path in practice.elements.guide) {
       expect(fast.play(path), isTrue);
-      expect(ordinary.play(path), isTrue);
     }
-    expect(fast.progress, ordinary.progress);
-    expect(fast.board[4], ElementTile.coin);
-    expect(ordinary.board[4], ElementTile.wand);
   });
 
   test(
@@ -574,7 +487,7 @@ void main() {
       }
       await active.pending;
       final afterRestart = CampaignPace(saved: ['confident']);
-      final resumed = HistoricalDeal.restore(
+      final resumed = ActiveDeal.restore(
         saved!,
         catalog,
         5,
@@ -597,7 +510,7 @@ void main() {
       resumed.restart();
       expect(resumed.elements.pace, RefillPace.standard);
       expect(resumed.elements.puzzle, practice);
-      final replay = HistoricalDeal.restore(
+      final replay = ActiveDeal.restore(
         saved!,
         catalog,
         6,

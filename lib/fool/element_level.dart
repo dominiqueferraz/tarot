@@ -536,7 +536,9 @@ class ElementLevel {
        }),
        opening = List.unmodifiable(
          tiles.map(
-           (tile) => tile.grain || (tile.isSulfur && !archiveLevel(data))
+           (tile) =>
+               (tile.grain && data['crystallisedOpening'] != true) ||
+                   (tile.isSulfur && !archiveLevel(data))
                ? tile.base
                : tile,
          ),
@@ -1115,6 +1117,7 @@ class ElementLevel {
       tinEvery > 0 || opening.any((t) => t.reaction == Reaction.cross);
   late final bool openingHasSulfur = opening.any((tile) => tile.isSulfur);
   final List<List<int>> guide, suggestions;
+  int get suggestionCount => practiceFool ? 2 : suggestions.length;
 
   int chooseRefillSeed(Random random) => random.nextInt(0x100000000);
 

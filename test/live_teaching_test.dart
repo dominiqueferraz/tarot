@@ -53,6 +53,7 @@ void main() {
       id,
       strings: lookupAppLocalizations(Locale(language)),
     );
+    if (id == '019') await continueFromFool(tester);
   }
 
   Map<String, List<String>> lessons(AppLocalizations s) => {
@@ -78,7 +79,7 @@ void main() {
     ],
     '013': [s.scrollOpenHint, s.scrollReleaseHint],
     '016': [s.elementSmallDiamondHint],
-    '019': [s.elementRenew],
+    '019': [s.elementRenew, s.foolDiamondHint],
     '020': [s.reserveSetup, s.reserveCascade],
     '021': [s.gildingHint],
     '025': [s.kittenHint],
@@ -164,7 +165,7 @@ void main() {
     final level = p.elements;
     final steps = level.optionalGuide
         ? level.guide.length
-        : level.suggestions.length;
+        : level.suggestionCount;
     for (var step = p.compulsoryMoves; step < steps; step++) {
       testWidgets('can decline ${p.id} suggestion ${step + 1}', (tester) async {
         await open(tester, p.id, 'en');
@@ -256,7 +257,6 @@ void main() {
       final id = entry.key;
       testWidgets('live lesson $id in $language', (tester) async {
         await open(tester, id, language);
-        if (id == '019') await continueFromFool(tester);
         final d = tester
             .widget<ElementPage>(find.byType(ElementPage))
             .active!

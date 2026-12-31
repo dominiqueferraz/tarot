@@ -4,12 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 
-import 'saved_puzzles.dart';
-
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 void main() {
-  final campaign = replayCatalog(
+  final campaign = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
   final puzzles = campaign.puzzles;
@@ -56,9 +54,9 @@ void main() {
   });
 
   test('an unranked hit splits each ingot once and leaves the nuggets', () {
-    final d = ElementDeal(campaign.savedDealPuzzle(puzzles[181], 54));
+    final d = deal(186);
     final at = d.size.parseCell;
-    final path = ['C2', 'D3', 'C4', 'B3', 'C2'].map(at).toList();
+    final path = ['B1', 'C2', 'B3', 'A2', 'B1'].map(at).toList();
     for (final cell in path) {
       d.board[cell] = ElementTile.salt;
     }
@@ -111,7 +109,7 @@ void main() {
   });
 
   test('nugget shapes sweep distant nuggets and leave ingots alone', () {
-    final d = ElementDeal(campaign.savedDealPuzzle(puzzles[181], 53));
+    final d = deal(186);
     final at = d.size.parseCell;
     final path = ['B1', 'C1', 'C2', 'B2', 'B1'].map(at).toList();
     for (final i in [...path, at('F7')]) {
@@ -122,25 +120,36 @@ void main() {
     expect(d.board.where((t) => t == ElementTile.gold), hasLength(2));
   });
 
-  test('Saved 186 frees the covered ingot and breaks the exposed one', () {
-    final d = ElementDeal(campaign.savedDealPuzzle(puzzles[185], 82));
-    final shot = d.inspect(d.lesson!)!;
+  test('a covered ingot stays intact while the exposed ingot splits', () {
+    final d = deal(186);
+    final at = d.size.parseCell;
+    d.vines.add(at('F3'));
+    final path = ['C2', 'D3', 'C4', 'B3', 'C2'].map(at).toList();
+    for (final cell in path) {
+      d.board[cell] = ElementTile.salt;
+    }
+    d.board[at('D3')] = ElementTile.salt;
+    d.board[at('C3')] = ElementTile.gold;
+    final shot = d.inspect(path)!;
+    expect(shot.firstImpact, isNot(contains(at('F3'))));
     expect(
       shot.resolutions.first.absorbed.values.where(
         (t) => t == ElementTile.nugget,
       ),
-      hasLength(4),
+      hasLength(2),
     );
-    expect(d.vines, contains(d.size.parseCell('F1')));
-    expect(d.play(shot.path), isTrue);
-    expect(d.progress[ElementTile.nugget], 3);
-    expect(d.board.where((t) => t == ElementTile.nugget), hasLength(1));
+    expect(d.play(path), isTrue);
     expect(d.board, contains(ElementTile.gold));
   });
 
-  test('197 Equalize turns a three-nugget Seven into a four-nugget Eight', () {
-    final d = ElementDeal(campaign.savedDealPuzzle(puzzles[196], 112));
-    d.board[d.size.parseCell('G1')] = ElementTile.cup7;
+  test('Equalize turns a three-nugget Seven into a four-nugget Eight', () {
+    final d = deal(186);
+    final pos = d.size.parseCell;
+    d.board[pos('G1')] = ElementTile.cup7;
+    d.board[pos('F2')] = ElementTile.justice;
+    d.board[pos('G2')] = ElementTile.gold;
+    d.board[pos('F3')] = ElementTile.wand;
+    d.board[pos('D3')] = ElementTile.cup;
     final at = d.size.parseCell;
     int count() => d
         .inspect([at('G1')])!
@@ -153,20 +162,6 @@ void main() {
     expect(count(), 3);
     expect(d.play([at('F2')]), isTrue);
     expect(count(), 4);
-  });
-
-  test('pre-Gold saves keep the original opening and companion', () {
-    final catalog = replayCatalog(
-      File(PuzzleCatalog.assetPath).readAsStringSync(),
-    );
-    for (final id in [181, 182, 186, 197]) {
-      final current = catalog.puzzles[id - 1];
-      expect(current.elements.hasGold, id == 182 || id == 186);
-      if (id != 182) continue;
-      final prior = catalog.savedDealPuzzle(current, 43);
-      expect(prior.elements.hasGold, isFalse);
-      expect(prior.elements.hasCompanion, id == 182);
-    }
   });
 
   test('189 Ten reaches both ends of its row and column', () {

@@ -35,8 +35,70 @@ class GuideHint extends StatelessWidget {
     HintPlacement preferred,
     HintPlacement fallback, {
     required bool centerTail,
+    Iterable<Offset> targets = const [],
   }) {
+    if (targets.isNotEmpty) {
+      final bounds = path
+          .map((point) => point & Size.zero)
+          .reduce((a, b) => a.expandToInclude(b))
+          .inflate(pitch * .35);
+      final center = bounds.center / pitch;
+      var best = fallback;
+      var fewest = targets.length + 1;
+      for (final candidate in <HintPlacement>{
+        fallback,
+        (x: bounds.left / pitch, y: center.dy, tail: HintTail.right),
+        (x: bounds.right / pitch, y: center.dy, tail: HintTail.left),
+        (x: center.dx, y: bounds.top / pitch, tail: HintTail.bottom),
+        (x: center.dx, y: bounds.bottom / pitch, tail: HintTail.top),
+      }) {
+        if (candidate.tail == HintTail.right && bounds.left < 2.6 * pitch ||
+            candidate.tail == HintTail.left &&
+                board.width - bounds.right < 2.6 * pitch) {
+          continue;
+        }
+        final bubble = _bubbleRect(
+          context,
+          board,
+          pitch,
+          text,
+          candidate,
+          false,
+        );
+        if (path.any(bubble.inflate(pitch * .15).contains)) continue;
+        final hidden = targets
+            .where(bubble.inflate(pitch * .25).contains)
+            .length;
+        if (hidden == 0) return candidate;
+        if (hidden < fewest) {
+          best = candidate;
+          fewest = hidden;
+        }
+      }
+      return best;
+    }
     if (preferred == fallback) return preferred;
+    final bubble = _bubbleRect(
+      context,
+      board,
+      pitch,
+      text,
+      preferred,
+      centerTail,
+    );
+    return path.any(bubble.inflate(pitch * .15).contains)
+        ? fallback
+        : preferred;
+  }
+
+  static Rect _bubbleRect(
+    BuildContext context,
+    Size board,
+    double pitch,
+    String text,
+    HintPlacement preferred,
+    bool centerTail,
+  ) {
     final layout = _HintPosition(
       Offset(preferred.x, preferred.y) * pitch,
       preferred.tail,
@@ -54,10 +116,7 @@ class GuideHint extends StatelessWidget {
     )..layout(maxWidth: constraints.deflate(padding).maxWidth);
     final size = constraints.constrain(padding.inflateSize(painter.size));
     painter.dispose();
-    final bubble = layout.getPositionForChild(board, size) & size;
-    return path.any(bubble.inflate(pitch * .15).contains)
-        ? fallback
-        : preferred;
+    return layout.getPositionForChild(board, size) & size;
   }
 
   @override

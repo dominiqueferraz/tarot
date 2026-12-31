@@ -6,11 +6,9 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'saved_puzzles.dart';
-
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
-  final catalog = replayCatalog(source);
+  final catalog = PuzzleCatalog.parse(source);
   final puzzles = catalog.puzzles;
   ElementDeal board(Map<String, String> layout, {int maxRank = 7}) {
     final data = jsonDecode(source);
@@ -20,7 +18,6 @@ void main() {
       final i = size.parseCell(entry.key);
       rows[size.rowOf(i)][size.columnOf(i)] = entry.value[0];
     }
-    data.remove('savedDealOverrides');
     data['diamondFrom'] = '131';
     data['puzzles'] = [
       {
@@ -45,31 +42,6 @@ void main() {
     ];
     return ElementDeal(PuzzleCatalog.parse(jsonEncode(data)).puzzles.single);
   }
-
-  test(
-    'Version 112 of 253 clears the Vine over Tin only on the final cascade hit',
-    () {
-      final deal = ElementDeal(catalog.savedDealPuzzle(puzzles[252], 112));
-      for (final e in {'C4': 6, 'G3': 9, 'E5': 7, 'H4': 10, 'F7': 10}.entries) {
-        final cell = deal.size.parseCell(e.key);
-        deal.board[cell] = deal.board[cell].filledCard(e.value);
-      }
-      final at = deal.size.parseCell;
-      final cell = at('F5');
-      expect(deal.vines, hasLength(3));
-      expect(deal.vines, contains(cell));
-      expect(deal.board[cell], ElementTile.tin);
-      final path = [at('H4')];
-      expect(deal.inspect(path)!.kind, ElementMove.tap);
-      final waves = deal.inspect(path)!.resolutions;
-      expect(waves, hasLength(3));
-      expect(waves.take(2).expand((w) => w.vineHits), isNot(contains(cell)));
-      expect(waves.last.vineHits, contains(cell));
-      expect(deal.play(path), isTrue);
-      expect(deal.vines, isNot(contains(cell)));
-      expect(deal.progress[ElementTile.vine], 3 - deal.vines.length);
-    },
-  );
 
   test('the foundry keeps its debuts separate and each shoreline distinct', () {
     final shores = <String>{};

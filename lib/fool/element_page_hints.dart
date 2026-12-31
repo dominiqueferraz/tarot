@@ -164,6 +164,8 @@ extension _BoardHints on _ElementPageState {
           : deal.level.tuning.hint == LessonHint.trace && deal.moves == 2
           ? s.elementLargeRectangle
           : s.elementSquare,
+    ElementMove.diamond when deal.level.practiceFool && deal.moves == 1 =>
+      s.foolDiamondHint,
     ElementMove.diamond
         when deal.level.tuning.hint == LessonHint.purification =>
       s.elementSmallDiamondHint,

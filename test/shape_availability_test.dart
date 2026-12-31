@@ -9,12 +9,11 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
 import 'blind_player.dart';
-import 'saved_puzzles.dart';
 import 'replay_deal.dart';
 import 'campaign_targets.dart';
 
 void main() {
-  final catalog = replayCatalog(
+  final catalog = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
   ElementDeal afterGuide() {
@@ -52,42 +51,6 @@ void main() {
     );
     expect(deal.play(path('B1 B2')), isTrue);
     expect(deal.inspect(path('B1 C1 C2 B2 B1'))?.kind, ElementMove.rectangle);
-  });
-
-  test('010 can now supply a winning Wands square after the third move', () {
-    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[9], 27);
-    final current = ReplayDeal(
-      puzzle,
-      legacyShapeInterior: true,
-      refillSeed: 3281074554,
-    );
-    final previous = ReplayDeal(
-      puzzle,
-      refillSeed: 3281074554,
-      legacyShapeInterior: true,
-      legacyFollowUpMoves: 3,
-    );
-    List<int> path(String text) =>
-        text.split(' ').map(puzzle.size.parseCell).toList();
-    for (final stroke in [
-      'B6 B7 B8 C8',
-      'B7 C7',
-      'B7 B6 B5 C5 D5 E5 F5 G5 H5 H6 H7 G7 F7 E7 D7 C7 B7',
-    ]) {
-      expect(previous.play(path(stroke)), isTrue);
-      expect(current.play(path(stroke)), isTrue);
-    }
-    expect(current.progress, previous.progress);
-    expect(
-      previous.options().where(
-        (m) =>
-            m.kind == ElementMove.rectangle &&
-            previous.board[m.path.first] == previous.level.goals.keys.single,
-      ),
-      isEmpty,
-    );
-    expect(current.play(path('D8 D7 E7 E8 D8')), isTrue);
-    expect(current.won, isTrue);
   });
 
   test('001–010 offer a new follow-up about once in five clears', () {

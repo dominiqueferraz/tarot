@@ -18,7 +18,8 @@ extension _BoardInput on _ElementPageState {
     }
     if (path.isEmpty) {
       _openingHintDismissed = true;
-      if (deal.level.tuning.hint == LessonHint.gilding) {
+      if (deal.level.tuning.hint == LessonHint.gilding ||
+          deal.level.practiceFool && deal.moves == 1) {
         _showSuggestions = false;
       }
       if (deal.practiceFoolArrived) _practiceFoolHintDismissed = true;

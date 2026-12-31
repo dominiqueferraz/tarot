@@ -197,9 +197,7 @@ void main() {
         'saltEvery': 0,
         'maxRank': 3,
       });
-    final catalog = PuzzleCatalog.parse(
-      jsonEncode({...data, 'savedDealOverrides': {}, 'puzzles': rows}),
-    );
+    final catalog = PuzzleCatalog.parse(jsonEncode({...data, 'puzzles': rows}));
     final puzzle = catalog.puzzles.last;
     final reserve = ArcanaReserve(saved: ['99', '0', '0', 'wheel=2']);
     final deal = ElementDeal(puzzle);

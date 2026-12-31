@@ -643,6 +643,10 @@ extension _BoardDrawing on _ElementPageState {
             effectPlacement!,
             _hintPlacement(guided.path, pitch),
             centerTail: sideCards.isNotEmpty,
+            targets:
+                deal.level.practiceFool && guided.kind == ElementMove.diamond
+                ? {...guided.firstImpact, ...deal.scrolls}.map(centerOf)
+                : const [],
           );
     final highlighted =
         !_falling &&

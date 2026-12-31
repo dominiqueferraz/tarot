@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/help_progress.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
@@ -21,7 +22,9 @@ void main() {
     ('016', 'pt', false),
     ('011', 'en', true),
     ('011', 'pt', false),
+    ('019', 'en', true),
     ('019', 'pt', false),
+    ('019', 'es', false),
   ]) {
     testWidgets('live refill on $id in $language with follow=$follow', (
       tester,
@@ -60,6 +63,10 @@ void main() {
       Future<void> play(List<int> path) async {
         final before = deal.moves;
         final gesture = await tester.startGesture(center(path.first));
+        if (id == '019' && before == 1) {
+          await tester.pump();
+          expect(find.text(words.foolDiamondHint), findsNothing);
+        }
         for (final cell in path.skip(1)) {
           await gesture.moveTo(center(cell));
           await tester.pump();
@@ -93,19 +100,48 @@ void main() {
         return;
       }
       if (id == '019') {
-        expect(deal.suggestedStroke, isNull);
+        final diamond = deal.suggestedStroke!;
+        expect(diamond.kind, ElementMove.diamond);
+        expect(find.text(words.foolDiamondHint), findsOneWidget);
         expect(find.text(words.practiceFoolHint), findsNothing);
-        expect(deal.practiceDiamond, isNotNull);
-        await play(
-          deal
-              .options()
-              .firstWhere(
-                (move) =>
-                    move.kind == ElementMove.trace && move.path.length == 2,
-              )
-              .path,
+        final selected = find.descendant(
+          of: find.byKey(const Key('element-board')),
+          matching: find.byWidgetPredicate(
+            (w) => w is Semantics && w.properties.selected == true,
+          ),
         );
-        expect(find.text(words.practiceFoolHint), findsNothing);
+        expect(selected, findsNWidgets(diamond.firstImpact.length));
+        expect(diamond.firstImpact.intersection(deal.scrolls), isEmpty);
+        if (language == 'es') {
+          final touch = await tester.startGesture(center(diamond.path.first));
+          await tester.pump();
+          expect(find.text(words.foolDiamondHint), findsNothing);
+          await touch.cancel();
+          await tester.pumpAndSettle();
+          expect(find.text(words.foolDiamondHint), findsNothing);
+          expect(deal.moves, 1);
+        }
+        await play(
+          follow
+              ? diamond.path
+              : deal
+                    .options()
+                    .firstWhere(
+                      (move) =>
+                          move.kind == ElementMove.trace &&
+                          move.path.length == 2,
+                    )
+                    .path,
+        );
+        expect(find.text(words.foolDiamondHint), findsNothing);
+        expect(
+          find.text(words.practiceFoolHint),
+          follow ? findsOneWidget : findsNothing,
+        );
+        if (follow) {
+          expect(deal.halfOpenScrolls, isEmpty);
+          expect(deal.progress[ElementTile.salt], 6);
+        }
         expect(deal.finished, isFalse);
         return;
       }

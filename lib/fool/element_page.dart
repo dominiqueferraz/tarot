@@ -366,7 +366,7 @@ class _ElementPageState extends State<ElementPage>
       final cap = deal.board.indexOf(ElementTile.fool);
       if (cap >= 0) return deal.inspect([cap]);
     }
-    if (!_showSuggestions || deal.moves >= deal.level.suggestions.length) {
+    if (!_showSuggestions || deal.moves >= deal.level.suggestionCount) {
       return null;
     }
     final stroke = deal.suggestedStroke;

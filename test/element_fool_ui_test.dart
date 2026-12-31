@@ -72,7 +72,8 @@ void main() {
       expect(deal.combinations, 0);
       expect(deal.lesson, isNull);
       expect(deal.level.suggestions, deal.level.guide);
-      expect(deal.suggestedStroke, isNull);
+      expect(deal.suggestedStroke?.path, deal.practiceDiamond!.path);
+      expect(find.text(s.foolDiamondHint), findsOneWidget);
       List<int> pipPair() => deal
           .options()
           .firstWhere(
@@ -92,10 +93,19 @@ void main() {
           expect(deal.arrivals, greaterThan(before));
         }
       } else {
+        final before = deal.arrivals;
         await play(deal.practiceDiamond!.path);
-        expect(deal.arrivals, deal.level.foolArrival);
+        final incoming = [
+          for (final lane in deal.level.refillLanes)
+            for (final i in lane)
+              if ((deal.fallRows[i] ?? 0) > size.rowOf(i)) deal.board[i],
+        ];
+        expect(deal.arrivals, before + incoming.length);
+        expect(deal.level.foolArrival, 7);
+        expect(incoming.indexOf(ElementTile.fool) + before + 1, 7);
       }
       expect(hint, findsOneWidget);
+      expect(find.text(s.foolDiamondHint), findsNothing);
       final arrivalMove = deal.moves;
       if (choice != 'shuffle') {
         final pair = pipPair();
