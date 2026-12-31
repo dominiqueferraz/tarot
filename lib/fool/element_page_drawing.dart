@@ -861,6 +861,155 @@ extension _BoardDrawing on _ElementPageState {
       return label;
     }
 
+    Widget boardCell(int i) {
+      final enabled = canVisit(i);
+      return Positioned(
+        left: pitch * size.columnOf(i),
+        top: pitch * size.rowOf(i),
+        width: pitch,
+        height: pitch,
+        child: Semantics(
+          container:
+              scrolls.contains(i) ||
+              tiles[i] == ElementTile.bell ||
+              tiles[i] == ElementTile.stone ||
+              tiles[i].isIron ||
+              tiles[i].directional,
+          selected:
+              orderedCards.contains(i) ||
+                  areaPreview.contains(i) ||
+                  laterWaves.containsKey(i) ||
+                  shuffle.contains(i)
+              ? true
+              : null,
+          value: held == null
+              ? null
+              : [
+                  if (areaPreview.contains(i)) s.previewFirstHit,
+                  if (laterWaves[i] case final waves?)
+                    s.previewLaterHit(waves.join(', ')),
+                  if (orderedCards.contains(i))
+                    s.previewFires('${orderedCards.indexOf(i) + 1}')
+                  else if (firingWaves[i] case final waves?)
+                    s.previewFires(waves.join(', ')),
+                  if (shuffle.contains(i)) s.previewShuffle,
+                ].join('. '),
+          button: enabled,
+          label: s.labelWithDetail(size.cellLabel(i), cellName(i)),
+          hint: openingHint?.cell == i
+              ? openingHint!.text
+              : guided?.path.first == i
+              ? guidedText
+              : scrolls.contains(i)
+              ? null
+              : landings.contains(i)
+              ? s.lionLand
+              : deal.animal == Companion.lion && deal.isAnimal(i)
+              ? s.lionHint
+              : tiles[i] == ElementTile.elastic
+              ? s.elasticHint
+              : tiles[i] == ElementTile.strength
+              ? s.whirlwindHint
+              : null,
+          onTap: enabled ? () => accessibleVisit(i) : null,
+          child: DecoratedBox(
+            position: tiles[i] == ElementTile.stone || tiles[i].isIron
+                ? DecorationPosition.foreground
+                : DecorationPosition.background,
+            decoration: BoxDecoration(
+              color: path.isEmpty && !resolving && _placedArcanaCell == i
+                  ? paleGold
+                  : highlighted.contains(i) || watchedSulfur.contains(i)
+                  ? areaPreview.contains(i) && !watchedSulfur.contains(i)
+                        ? firstHitColor
+                        : const Color(0x70F6CC61)
+                  : null,
+              border:
+                  focus.hasFocus &&
+                      FocusManager.instance.highlightMode ==
+                          FocusHighlightMode.traditional &&
+                      keyboardCell == i
+                  ? Border.all(color: rust, width: 2)
+                  : null,
+            ),
+            child: deal.occupied(i)
+                ? const SizedBox.shrink()
+                : tiles[i] == ElementTile.bell
+                ? behindCover(i, _bellCell(i, bellMarks[i]!))
+                : tiles[i] == ElementTile.stone
+                ? behindCover(i, _wallCell(i, tiles, wallStrengthAt(i)))
+                : tiles[i].isIron
+                ? behindCover(i, _ironCell(i, tiles))
+                : CustomPaint(
+                    foregroundPainter: presses.contains(i)
+                        ? const _PressJaws()
+                        : null,
+                    child: _PieceInset(
+                      pitch: pitch,
+                      underScroll: scrolls.contains(i),
+                      canal: deal.level.canalCells.contains(i),
+                      child: behindCover(
+                        i,
+                        firing != null
+                            ? _firingGlyph(i, pitch, firing!, queued[i])
+                            : traceOpacity[i] != null
+                            ? FadeTransition(
+                                key: ValueKey('escort-${size.cellLabel(i)}'),
+                                opacity: traceOpacity[i]!,
+                                child: ElementGlyph(
+                                  shapeAt(i),
+                                  widget.artwork,
+                                  facing: deal.facing[i] ?? 0,
+                                ),
+                              )
+                            : orderedCards.contains(i)
+                            ? CustomPaint(
+                                key: ValueKey(
+                                  'order-preview-${size.cellLabel(i)}',
+                                ),
+                                foregroundPainter: _CardCharge(
+                                  const AlwaysStoppedAnimation(0),
+                                  .85,
+                                  .85,
+                                  false,
+                                ),
+                                child: ElementGlyph(tiles[i], widget.artwork),
+                              )
+                            : growthAt(i) != null
+                            ? ElementGlyph(
+                                growthAt(i)!,
+                                widget.artwork,
+                                key: ValueKey(
+                                  growthAt(i) == ElementTile.nugget
+                                      ? 'nugget-preview-${size.cellLabel(i)}'
+                                      : 'grow-preview-${size.cellLabel(i)}',
+                                ),
+                              )
+                            : lift && areaPreview.contains(i)
+                            ? TweenAnimationBuilder<double>(
+                                tween: Tween(begin: 1, end: 1.12),
+                                duration: GameMotion.durationOf(
+                                  context,
+                                  const Duration(milliseconds: 220),
+                                ),
+                                curve: Curves.easeOutCubic,
+                                builder: (_, scale, child) =>
+                                    Transform.scale(scale: scale, child: child),
+                                child: ElementGlyph(
+                                  shapeAt(i),
+                                  widget.artwork,
+                                  facing: deal.facing[i] ?? 0,
+                                ),
+                              )
+                            : _settlingGlyph(i, pitch, shapeAt(i)),
+                      ),
+                    ),
+                  ),
+          ),
+        ),
+      );
+    }
+
     return _boardInput(
       pitch,
       stains,
@@ -913,171 +1062,7 @@ extension _BoardDrawing on _ElementPageState {
                           ),
                   ),
                 ),
-              for (var i = 0; i < deal.board.length; i++)
-                Positioned(
-                  left: pitch * size.columnOf(i),
-                  top: pitch * size.rowOf(i),
-                  width: pitch,
-                  height: pitch,
-                  child: Semantics(
-                    container:
-                        scrolls.contains(i) ||
-                        tiles[i] == ElementTile.bell ||
-                        tiles[i] == ElementTile.stone ||
-                        tiles[i].isIron ||
-                        tiles[i].directional,
-                    selected:
-                        orderedCards.contains(i) ||
-                            areaPreview.contains(i) ||
-                            laterWaves.containsKey(i) ||
-                            shuffle.contains(i)
-                        ? true
-                        : null,
-                    value: held == null
-                        ? null
-                        : [
-                            if (areaPreview.contains(i)) s.previewFirstHit,
-                            if (laterWaves[i] case final waves?)
-                              s.previewLaterHit(waves.join(', ')),
-                            if (orderedCards.contains(i))
-                              s.previewFires('${orderedCards.indexOf(i) + 1}')
-                            else if (firingWaves[i] case final waves?)
-                              s.previewFires(waves.join(', ')),
-                            if (shuffle.contains(i)) s.previewShuffle,
-                          ].join('. '),
-                    button: canVisit(i),
-                    label: s.labelWithDetail(size.cellLabel(i), cellName(i)),
-                    hint: openingHint?.cell == i
-                        ? openingHint!.text
-                        : guided?.path.first == i
-                        ? guidedText
-                        : scrolls.contains(i)
-                        ? null
-                        : landings.contains(i)
-                        ? s.lionLand
-                        : deal.animal == Companion.lion && deal.isAnimal(i)
-                        ? s.lionHint
-                        : tiles[i] == ElementTile.elastic
-                        ? s.elasticHint
-                        : tiles[i] == ElementTile.strength
-                        ? s.whirlwindHint
-                        : null,
-                    onTap: canVisit(i) ? () => accessibleVisit(i) : null,
-                    child: DecoratedBox(
-                      position: tiles[i] == ElementTile.stone || tiles[i].isIron
-                          ? DecorationPosition.foreground
-                          : DecorationPosition.background,
-                      decoration: BoxDecoration(
-                        color:
-                            path.isEmpty && !resolving && _placedArcanaCell == i
-                            ? paleGold
-                            : highlighted.contains(i) ||
-                                  watchedSulfur.contains(i)
-                            ? areaPreview.contains(i) &&
-                                      !watchedSulfur.contains(i)
-                                  ? firstHitColor
-                                  : const Color(0x70F6CC61)
-                            : null,
-                        border:
-                            focus.hasFocus &&
-                                FocusManager.instance.highlightMode ==
-                                    FocusHighlightMode.traditional &&
-                                keyboardCell == i
-                            ? Border.all(color: rust, width: 2)
-                            : null,
-                      ),
-                      child: deal.occupied(i)
-                          ? const SizedBox.shrink()
-                          : tiles[i] == ElementTile.bell
-                          ? behindCover(i, _bellCell(i, bellMarks[i]!))
-                          : tiles[i] == ElementTile.stone
-                          ? behindCover(
-                              i,
-                              _wallCell(i, tiles, wallStrengthAt(i)),
-                            )
-                          : tiles[i].isIron
-                          ? behindCover(i, _ironCell(i, tiles))
-                          : CustomPaint(
-                              foregroundPainter: presses.contains(i)
-                                  ? const _PressJaws()
-                                  : null,
-                              child: _PieceInset(
-                                pitch: pitch,
-                                underScroll: scrolls.contains(i),
-                                canal: deal.level.canalCells.contains(i),
-                                child: behindCover(
-                                  i,
-                                  firing != null
-                                      ? _firingGlyph(
-                                          i,
-                                          pitch,
-                                          firing!,
-                                          queued[i],
-                                        )
-                                      : traceOpacity[i] != null
-                                      ? FadeTransition(
-                                          key: ValueKey(
-                                            'escort-${size.cellLabel(i)}',
-                                          ),
-                                          opacity: traceOpacity[i]!,
-                                          child: ElementGlyph(
-                                            shapeAt(i),
-                                            widget.artwork,
-                                            facing: deal.facing[i] ?? 0,
-                                          ),
-                                        )
-                                      : orderedCards.contains(i)
-                                      ? CustomPaint(
-                                          key: ValueKey(
-                                            'order-preview-${size.cellLabel(i)}',
-                                          ),
-                                          foregroundPainter: _CardCharge(
-                                            const AlwaysStoppedAnimation(0),
-                                            .85,
-                                            .85,
-                                            false,
-                                          ),
-                                          child: ElementGlyph(
-                                            tiles[i],
-                                            widget.artwork,
-                                          ),
-                                        )
-                                      : growthAt(i) != null
-                                      ? ElementGlyph(
-                                          growthAt(i)!,
-                                          widget.artwork,
-                                          key: ValueKey(
-                                            growthAt(i) == ElementTile.nugget
-                                                ? 'nugget-preview-${size.cellLabel(i)}'
-                                                : 'grow-preview-${size.cellLabel(i)}',
-                                          ),
-                                        )
-                                      : lift && areaPreview.contains(i)
-                                      ? TweenAnimationBuilder<double>(
-                                          tween: Tween(begin: 1, end: 1.12),
-                                          duration: GameMotion.durationOf(
-                                            context,
-                                            const Duration(milliseconds: 220),
-                                          ),
-                                          curve: Curves.easeOutCubic,
-                                          builder: (_, scale, child) =>
-                                              Transform.scale(
-                                                scale: scale,
-                                                child: child,
-                                              ),
-                                          child: ElementGlyph(
-                                            shapeAt(i),
-                                            widget.artwork,
-                                            facing: deal.facing[i] ?? 0,
-                                          ),
-                                        )
-                                      : _settlingGlyph(i, pitch, shapeAt(i)),
-                                ),
-                              ),
-                            ),
-                    ),
-                  ),
-                ),
+              for (var i = 0; i < deal.board.length; i++) boardCell(i),
               for (final MapEntry(key: i, value: step) in saltSteps.entries)
                 if (tiles[i].grain)
                   Positioned(
