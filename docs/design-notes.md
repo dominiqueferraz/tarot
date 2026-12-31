@@ -2,6 +2,18 @@
 
 Observations, principles and research behind the [requirements](product-requirements.md) and [mechanics](mechanics.md). Nothing here is a rule.
 
+## Finishing goals through chains
+
+The December 30 design discussion asked whether players could finish more deals by arranging reactions. This remains a proposal. The [current goal selection rules](mechanics.md#campaign-goals) still apply.
+
+Try working backwards from a finish. For example, an Echo could activate Tin, break Iron and open a lane for Lead. Compare triggering the Bell immediately with waiting for a better target. Track which goals each reaction advances and how many independent moves remain after the last useful chain. A large early cascade can still leave a long stretch of collecting one material.
+
+The [version 118 replay sample](levels/campaign-checklist.md#documentation-and-engine-review) distinguishes a multi-wave move anywhere in a clear from one on the final turn. To test the idea, also trace effects within a single wave and compare alternative winning routes. The version 112 discussion included some single-wave reactions, so its counts cannot establish a trend against this sample.
+
+## Larger board studies
+
+The December 30 previews compared 8 × 8, 9 × 9 and 10 × 10 boards with the compact heading. The larger grids were sizing studies. The [icon size options](product-requirements.md#scoring-display) scale artwork within cells. They leave the campaign layouts and touch targets unchanged. Before proposing larger deals, compare legibility, trace accuracy and room for the illustration on the smallest supported screens as well as the preview device.
+
 ## Stochastic balancing
 
 Treat each proposed layout, budget and difficulty as one candidate. For a controlled comparison, match the supply and decision seeds across variants and vary them across attempts. The [calibration report](product-requirements.md#experimental-calibration-review) measures how often different approaches actually succeed. A replay proves one path works. It does not estimate how likely someone is to find it.

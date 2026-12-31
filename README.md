@@ -6,7 +6,7 @@ The Dart package name is `tarot_squared`. The iOS bundle ID and Android applicat
 
 Play resumes an unfinished deal or opens the path through 260 playable levels. The first 24 levels follow the Fool. Its ordinary pieces are the single pips of Wands, Cups, Swords and Coins. The opening goal counts Cups. Trace two Wands to let a Cup fall into the fourth corner of a square, then draw the square and a large Swords rectangle. Later boards introduce fixed hatched obstacles, blank cards that hold traced pips, numbered card powers, crystallising Salt and diamonds. The first ten clears award journey fragments. Tap the Fool to reshuffle the board. See the [campaign schedule](docs/campaign.md#playable-fool-schedule) for the first appearance of each rule. Earning the Fool unlocks the [Arcana reserve](docs/mechanics.md#arcana-reserve). [Rules and turn order](docs/mechanics.md#playable-fool-prologue) · [Chapter levels](docs/levels/00-the-fool.md)
 
-How to Play opens from the path or the board. The index grows as you encounter rules. Swipe through the demonstrations or choose a lesson from the index. Reduced motion shows a still example. Forty-eight levels include [companion goals](docs/campaign.md#companion-goals).
+How to Play opens from the path or the board. The [index](docs/product-requirements.md#how-to-play) shows learned rules relevant to the current stop or the deal being played. A replay uses that deal’s teaching sequence. Overflowing lessons and the index each have their own visible scrollbar. Swipe through the demonstrations or choose a lesson from the index. Reduced motion shows a still example. Forty-eight levels include [companion goals](docs/campaign.md#companion-goals).
 
 The Magician leads levels 025–050 through a winter city. Earlier rules return alongside Sulfur, stone walls, mixed-element traces, suit-stamped blanks and her Transmute power. [Magician levels and playtest evidence](docs/levels/01-the-magician.md#element-campaign)
 
@@ -36,7 +36,7 @@ The paper texture, suit shapes and ridge use the opening playtest artwork from t
 
 ## Author a puzzle
 
-Follow the [level plan](docs/levels/README.md#making-a-level) before editing the [element catalog](assets/puzzles/elements.json). Set the opening, scene, text key, [goals](docs/mechanics.md#campaign-goals), difficulty, move limit and reference seed. Follow the [live refill rules](docs/mechanics.md#refill-variety). The [loader](lib/fool/puzzle_definition.dart) derives both star thresholds from `moves`.
+Follow the [level plan](docs/levels/README.md#making-a-level) before editing the [element catalog](assets/puzzles/elements.json). Set the opening, scene, text key, [goals](docs/mechanics.md#campaign-goals), difficulty, move limit and reference seed. Follow the [live refill rules](docs/mechanics.md#refill-variety). The catalog’s top-level `version` identifies the JSON format. Use `PuzzleCatalog.boardVersion` for [save compatibility](docs/mechanics.md#moves-lives-and-progress) and replay evidence. The [loader](lib/fool/puzzle_definition.dart) derives both star thresholds from `moves`.
 
 | Board symbols | Meaning |
 |---|---|
@@ -46,23 +46,37 @@ Follow the [level plan](docs/levels/README.md#making-a-level) before editing the
 | `a u m` | Fresh Salt, fresh Sulfur and Mercury |
 | `#` followed by a strength | One stone cell |
 | `H K Y N` | Suit-stamped blanks in the suit order above |
-| `w j s o` and `A B D G` | Frozen pips and legacy root-bound pips in the same order |
 | `!` and `=` | Cracked blank and press |
 | `r l i` | Copper ore, molten Copper and ingot |
 | `I J t z p` | Fresh Iron, warped Iron, Tin, Silver and Lead |
 | `q n` | Gold ingot and nugget. Use `n` for the collection goal. |
 | `~ % x y` | White, red, violet and black Phosphorus. Use `~` for the collection goal and `phosphorusEvery` for the refill interval. |
-| `\|` | Bell. Set its required hit goal to three. |
+| `\|` | [Bell](docs/mechanics.md#the-bell). Set the shared hit goal to three times the number of Bells. |
 | `@` | Antimony. Set `antimonyEvery` for refills. |
 | `+` | Zinc. Set `zincEvery` for refills. |
-| `:` | Place six ends for three [elastic pairs](docs/mechanics.md#elastic-bands). |
+| `:` | Place two ends per [elastic pair](docs/mechanics.md#elastic-bands). The goal is half the opening end count. |
+| `✿` | [Flower](docs/mechanics.md#flowers). Use `flower` for the goal. The current catalog rejects the old `flowers` overlay. |
+| `[ ] ?` | Shield, Cogwheel and Mirror. Give each [directional obstacle](docs/mechanics.md#directional-obstacles) a cell entry in `facing` using [north, east, south, west](lib/fool/stroke.dart) in order from 0 to 3. |
+| `*` | [Wildcard ball](docs/mechanics.md#wildcard-balls). |
 | `F M P Q E R V L T U Z & $` | Fool, Magician, Popess (row or column), Empress, Emperor, Pope, Lovers, Chariot, Justice, Hermit, Wheel and Strength |
 
-Use `maxRank` for the rank limit. Use `I` for destroyed Iron segments. Rank goals belong to older saves. Supply fields include column intervals such as `silverEvery` and trump draw positions such as `loversArrival`. See the [tile and level definitions](lib/fool/element_level.dart).
+Use `maxRank` for authored numbers and blank construction. [Random drops](docs/mechanics.md#refill-variety) follow the campaign unlocks even when this value is zero. Use `I` for destroyed Iron segments. Rank goals belong to older saves. Supply fields include column intervals such as `silverEvery` and trump draw positions such as `loversArrival`. See the [tile and level definitions](lib/fool/element_level.dart).
 
 List each card held by a [vine](docs/mechanics.md#playable-orchard) once in `"vines": ["B4", "E1", "D1"]`. List stained squares in `"ink": ["B2", "C2", "F5", "F6"]`. For a [growing obstacle goal](docs/mechanics.md#playable-fool-prologue), add `"vine"` or `"ink"` to `"goals"` with the exact opening count. For example, the four stained squares above use `"ink": 4`.
 
+List Scroll and Shutter coordinates in `scrolls` and `shutters`. Use the singular goal keys `scroll` and `shutter` and count each placement once. For `canals`, give each ordered route as a space-separated string of coordinates. For `canal`, add up the lengths of the routes after skipping the first two cells of each. With `gilding` enabled, count every non-water cell for `gilding`. Check the [loader constraints](lib/fool/element_level.dart) and [campaign goal rules](docs/mechanics.md#campaign-goals) together.
+
 Use the same coordinates as the saved touch replays. Put required strokes in `lesson`. Set `optionalGuide` to true for a skippable lesson. For examples offered during free play, check the current deal’s `suggestions` and [live teaching requirements](docs/product-requirements.md#teaching). Record Revolution by repeating the Wheel cell twice for clockwise or three times for counterclockwise. Record Attraction with the heart first and the numbered card second. [Level authoring](docs/levels/README.md) · [Schedule](docs/campaign.md#schedule)
+
+### Follow a move through the code
+
+| Question | Start here |
+|---|---|
+| Which paths can the player draw or select? | [Pointer input](lib/fool/element_page_input.dart), [accessible actions](lib/fool/element_page_drawing.dart) and `ElementDeal.inspect` in the [engine](lib/fool/element_deal.dart) |
+| What happens after release? | `ElementDeal.play`, [effect waves](lib/fool/element_cascade.dart), [gravity](lib/fool/element_gravity.dart) and [playback](lib/fool/element_page_playback.dart) |
+| Where does behavior come from? | [Object policies and specialized handlers](docs/mechanics.md#object-classification). Regenerate [object types](lib/fool/object_types.dart) from the registry after an approved change. |
+| Why does a move appear in one run and disappear in another? | Compare the opening, pace, refill seed and saved state in [ActiveDeal](lib/fool/active_deal.dart). Keep [historical replay policies](test/replay_deal.dart) separate from live play. |
+| Which examples are still valid? | [Current routes](test/campaign_routes_test.dart) check outcomes and selected moves. [Guide tests](test/element_help_ui_test.dart) check what the player can see. |
 
 ### Artwork
 
@@ -78,7 +92,6 @@ Use Flutter 3.50 and Python 3. Run `bin/flutter doctor` to check the Xcode and A
 bin/flutter pub get
 bin/flutter gen-l10n
 bin/flutter analyze
-bin/test
 bin/flutter devices
 ```
 
@@ -86,6 +99,8 @@ bin/flutter devices
 - Add `--dart-define=TAROT_DEBUG_OPTIONS=true` to a playtest build to show **Play locked levels** in the **Game** tab of Settings. It starts on at each launch. Playing ahead leaves campaign and help progress intact and uses the normal lives rules. `bin/archive` disables debug options.
 - For human calibration, see [recording and exporting playthroughs](docs/playthrough-diagnostics.md).
 - On Android, run `bin/flutter run -d <device-id>`. To build a debug APK, run `bin/storage apk`. Android release signing is pending.
+
+Generate localizations before analysis in a fresh worktree. Select test files for the change using [level validation](docs/product-requirements.md#level-validation). Bare `bin/test` includes calibration. Run calibration only for changes that can affect it.
 
 Run `bin/test test/element_{board,fool,haptics,help,lessons,reserve}_ui_test.dart` for the six independent element interface suites. Select individual files for narrower changes. The board UI harness runs in `bin/test`. Run `bin/test test/board_ui_test.dart` for the [layout stress cases](docs/product-requirements.md#level-validation), rotation and folding. It checks square cells, rail and counter spacing, readout typography, suit and rank artwork, accessible target labels, and alignment after a marker moves. The harness checks that the paintings fill the gameplay viewport and that the chapter character stays clear of the plaque and the tray in both arrangements. The redesigned and archived levels use the same scene checks during device replays. Only if visual evidence is required, use `--dart-define=CAPTURE_TAROT_UI=true` to capture the archived reference levels and redesigned openings.
 

@@ -9,7 +9,7 @@
 | [Trumps](trumps.md) | Twelve playable powers, their supply and the 22-card ranked design |
 | [Campaign](campaign.md) | Playable chapter schedules and the longer ranked plan |
 | [Change review](product-requirements.md#change-review) | How approvals, corrections and verification carry across implementation work |
-| [Campaign checklist](levels/campaign-checklist.md#december-28-review) | Findings from the December 28 review and checks still due on the combined build |
+| [Campaign checklist](levels/campaign-checklist.md) | Current verification, [rule audit](levels/campaign-checklist.md#eligibility-audit), [move recovery failures](levels/campaign-checklist.md#move-recovery-investigation), performance measurements and earlier build evidence |
 | [Level notes](levels/README.md) | The entry every level uses, one file per chapter |
 | [Sound effects and haptics](levels/README.md#sound-effects-and-haptics) | How to reuse, implement and verify feedback for a level |
 | [Artwork workflow](artwork.md) | How to choose visual references, brief and export chapter paintings, Path art and engraved cards, and check them in the app |
