@@ -17,6 +17,20 @@ import 'mechanic_usage.dart';
 
 export 'blind_adapter.dart';
 
+const calibrationStyle = SearchStyle.personal;
+
+BlindPlayer calibrationPlayer(
+  Persona persona,
+  int seed, {
+  int interest = 0,
+  SearchStyle style = calibrationStyle,
+}) => BlindPlayer(
+  persona,
+  seed,
+  interest: interest,
+  style: persona == Persona.average ? style : SearchStyle.standard,
+);
+
 typedef Result = ({
   PuzzleDefinition puzzle,
   bool away,
@@ -363,6 +377,7 @@ Reports _batch(
   int interest,
   int? dealSeed,
   int offsetSeed,
+  SearchStyle style,
 ) {
   final puzzles = blindDeals(source, dealSeed);
   final reports = Reports(puzzles.length, audit: audit, profiles: count > 0);
@@ -375,7 +390,7 @@ Reports _batch(
       for (final p in profiles ? Persona.values : const [Persona.average]) {
         final history = campaign ? CampaignPace() : null;
         final persistent = campaign
-            ? BlindPlayer(p, seed, interest: interest)
+            ? calibrationPlayer(p, seed, interest: interest, style: style)
             : null;
         for (final (i, puzzle) in puzzles.indexed) {
           if (!p.appliesTo(puzzle.id)) break;
@@ -385,7 +400,8 @@ Reports _batch(
               : null;
           final result = playBlind(
             puzzle,
-            persistent ?? BlindPlayer(p, seed, interest: interest),
+            persistent ??
+                calibrationPlayer(p, seed, interest: interest, style: style),
             history: history,
             measureRecovery: audit && p == Persona.average,
             recordChoices: profiles || audit,
@@ -428,6 +444,7 @@ Future<Reports> runReports(
   int count, {
   bool audit = false,
   int offsetSeed = 0,
+  SearchStyle style = calibrationStyle,
   bool campaign = true,
   int interest = 0,
   int? dealSeed,
@@ -457,6 +474,7 @@ Future<Reports> runReports(
           interest,
           dealSeed,
           offsetSeed,
+          style,
         ),
       ),
   ]);
@@ -472,8 +490,13 @@ Future<void> main(List<String> args) async {
   final campaign = args.contains('--campaign');
   int? dealSeed;
   var interest = 0;
+  var style = calibrationStyle;
   for (final arg in args.skip(1)) {
     if (arg == '--campaign') continue;
+    if (arg.startsWith('--style=')) {
+      style = SearchStyle.values.byName(arg.substring('--style='.length));
+      continue;
+    }
     if (arg.startsWith('--deal-seed=')) {
       dealSeed = RangeError.checkValueInInterval(
         int.parse(arg.substring('--deal-seed='.length)),
@@ -495,6 +518,7 @@ Future<void> main(List<String> args) async {
   final reports = await runReports(
     source,
     count,
+    style: style,
     campaign: campaign,
     interest: interest,
     dealSeed: dealSeed,

@@ -3,7 +3,6 @@ import csv
 import json
 import subprocess
 import sys
-import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -11,17 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def sample(root, pairs, dart):
-    source = (ROOT / "test/campaign_sample.dart").read_text()
-    imports = (root / "test").as_uri()
-    for name in ("blind_calibration", "blind_player", "campaign_targets"):
-        source = source.replace(f"'{name}.dart'", f"'{imports}/{name}.dart'")
-    packages = root / ".dart_tool/package_config.json"
-    with tempfile.TemporaryDirectory() as scratch:
-        path = Path(scratch) / "sample.dart"
-        path.write_text(source)
-        output = subprocess.check_output(
-            [dart, f"--packages={packages}", path, str(pairs)], cwd=root, text=True
-        )
+    output = subprocess.check_output(
+        [dart, "test/campaign_sample.dart", str(pairs)], cwd=root, text=True
+    )
     data = json.loads(output)
     data["revision"] = subprocess.check_output(
         ["git", "describe", "--always", "--dirty"], cwd=root, text=True
@@ -99,7 +90,7 @@ def main():
     print(f"{sum(row[1] for row in rows)} matched, {sum(row[4] for row in rows)} lost, "
           f"{sum(row[5] for row in rows)} gained", file=sys.stderr)
     for run in [before, after]:
-        print(f"Board version {run['version']} at {run['revision']}", file=sys.stderr)
+        print(f"Board version {run['version']} at {run.get('revision', 'unversioned sample')}", file=sys.stderr)
         for seed, levels in run["players"].items():
             for level, outcome in levels.items():
                 if "error" in outcome:

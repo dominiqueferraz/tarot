@@ -141,7 +141,7 @@ String journey(int n, {required bool varySeeds}) {
   final seed = n.isEven ? n ~/ 2 : 10000 + n ~/ 2;
   final output = StringBuffer();
   for (final persona in Persona.values) {
-    final player = BlindPlayer(persona, seed);
+    final player = calibrationPlayer(persona, seed);
     final draws = Random(seed ^ 0x5eed);
     for (final p in catalog.puzzles) {
       if (!persona.appliesTo(p.id)) break;

@@ -12,6 +12,27 @@ import 'blind_metrics.dart';
 import 'blind_player.dart';
 
 void main() {
+  test(
+    'provisional calibration uses personal play only for the average cohort',
+    () {
+      expect(
+        calibrationPlayer(Persona.average, 42).fork().style,
+        SearchStyle.personal,
+      );
+      expect(
+        calibrationPlayer(
+          Persona.average,
+          42,
+          style: SearchStyle.standard,
+        ).style,
+        SearchStyle.standard,
+      );
+      for (final persona in Persona.values.where((p) => p != Persona.average)) {
+        expect(calibrationPlayer(persona, 42).style, SearchStyle.standard);
+      }
+    },
+  );
+
   test('the player runs with only visible data and the Dart SDK', () async {
     final scratch = Directory.systemTemp.createTempSync('blind-player-');
     addTearDown(() => scratch.deleteSync(recursive: true));
@@ -134,6 +155,152 @@ void main() {
     sparks: false,
     anchored: const <int>{},
   );
+
+  test('compact outlines compete with distant matching corners', () {
+    final view = position(
+      const VisibleSize(4, 2),
+      [
+        Tile.cup,
+        Tile.cup,
+        Tile.wand,
+        Tile.cup,
+        Tile.cup,
+        Tile.cup,
+        Tile.coin,
+        Tile.cup,
+      ],
+      goals: {Tile.cup: 6},
+    );
+    int compact(SearchStyle style) =>
+        [
+              for (var seed = 0; seed < 64; seed++)
+                BlindPlayer(Persona.average, seed, style: style).choose(view),
+            ]
+            .where(
+              (path) =>
+                  path != null &&
+                  path.first == path.last &&
+                  path.toSet().containsAll([0, 1, 4, 5]),
+            )
+            .length;
+    expect(
+      compact(SearchStyle.patterns),
+      greaterThan(compact(SearchStyle.standard)),
+    );
+  });
+
+  test(
+    'an intended card follows its visible fall and expires on a new deal',
+    () {
+      const size = VisibleSize(3, 2);
+      final before = position(size, [
+        Tile.blank,
+        Tile.coin,
+        Tile.cup2,
+        Tile.wand,
+        Tile.wand,
+        Tile.sword,
+      ]);
+      final after = position(size, [
+        Tile.cup,
+        Tile.coin,
+        Tile.cup2,
+        Tile.wand2,
+        Tile.sword,
+        Tile.sword,
+      ]);
+      int continued = 0, without = 0;
+      for (var seed = 0; seed < 64; seed++) {
+        BlindPlayer player() =>
+            BlindPlayer(Persona.average, seed, style: SearchStyle.intentions);
+        final active = player()
+          ..accepted(before, [4, 3, 0], {}, followed: false);
+        if (active.choose(after)?.join(',') == '3') continued++;
+        if (player().choose(after)?.join(',') == '3') without++;
+        active.beginDeal(seed);
+        expect(active.choose(after), player().choose(after));
+        expect(active.fork().style, SearchStyle.intentions);
+      }
+      expect(continued, greaterThan(without));
+    },
+  );
+
+  test('a visible fall can prepare a goal square before any refill', () {
+    final view = position(
+      const VisibleSize(3, 3),
+      [
+        Tile.sword,
+        Tile.coin,
+        Tile.sword,
+        Tile.cup,
+        Tile.coin,
+        Tile.coin,
+        Tile.wand,
+        Tile.wand,
+        Tile.coin,
+      ],
+      goals: {Tile.coin: 4},
+    );
+    int count(SearchStyle style) =>
+        [
+              for (var seed = 0; seed < 64; seed++)
+                BlindPlayer(Persona.average, seed, style: style).choose(view),
+            ]
+            .where(
+              (p) =>
+                  p != null && p.length == 2 && p.contains(6) && p.contains(7),
+            )
+            .length;
+    expect(
+      count(SearchStyle.intentions),
+      greaterThan(count(SearchStyle.standard)),
+    );
+  });
+
+  test('personal choices count a square once and respect rejected actions', () {
+    final view = position(
+      const VisibleSize(2, 2),
+      List.filled(4, Tile.wand),
+      goals: {Tile.wand: 4},
+    );
+    final player = BlindPlayer(
+      Persona.average,
+      41,
+      style: SearchStyle.personal,
+    );
+    final options = <String, Candidate>{};
+    final chosen = player.choose(view, candidates: options)!;
+    final scores = ChoiceProfile.probabilities(options);
+    expect(scores.values.reduce((a, b) => a + b), closeTo(1, 1e-10));
+    expect(scores.keys.where((k) => k.startsWith('box:')), hasLength(1));
+    expect(scores[ChoiceProfile.key(view, [0, 1, 3, 2, 0])], greaterThan(.5));
+    expect(ChoiceProfile.key(view, [0, 1]), ChoiceProfile.key(view, [1, 0]));
+    expect(player.choose(view, rejected: [chosen]), isNot(chosen));
+    expect(player.fork().style, SearchStyle.personal);
+  });
+
+  test('unobserved mechanics retain the intention policy', () {
+    final view = position(
+      const VisibleSize(3, 2),
+      [Tile.cup, Tile.cup, Tile.wand, Tile.coin, Tile.coin, Tile.cup10],
+      goals: {Tile.cup: 2},
+    );
+    expect(ChoiceProfile.supports(view), isFalse);
+    for (var seed = 0; seed < 16; seed++) {
+      expect(
+        BlindPlayer(
+          Persona.average,
+          seed,
+          style: SearchStyle.personal,
+        ).choose(view),
+        BlindPlayer(
+          Persona.average,
+          seed,
+          style: SearchStyle.intentions,
+        ).choose(view),
+      );
+    }
+  });
 
   test('a continuous suit can reach home beyond ordinary search depth', () {
     final deal = ElementDeal(puzzles[138]);

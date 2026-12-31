@@ -15,6 +15,10 @@ Object median(List<int> values) {
 }
 
 Future<void> main(List<String> args) async {
+  final styles = args.where((a) => a.startsWith('--style='));
+  final style = styles.isEmpty
+      ? calibrationStyle
+      : SearchStyle.values.byName(styles.single.substring('--style='.length));
   final offsets = args.where((a) => a.startsWith('--offset='));
   final offset = offsets.isEmpty ? 0 : int.parse(offsets.single.substring(9));
   if (offset < 0 ||
@@ -22,9 +26,12 @@ Future<void> main(List<String> args) async {
         (arg) =>
             arg != '--check' &&
             arg != '--choices' &&
+            !arg.startsWith('--style=') &&
             !arg.startsWith('--offset='),
       )) {
-    throw ArgumentError('Expected [--check] [--choices] [--offset=N]');
+    throw ArgumentError(
+      'Expected [--check] [--choices] [--offset=N] [--style=personal|standard|patterns|intentions]',
+    );
   }
   final choices = args.contains('--choices');
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
@@ -33,6 +40,7 @@ Future<void> main(List<String> args) async {
     source,
     choices ? profileAttempts : 0,
     audit: true,
+    style: style,
     offsetSeed: offset,
   );
   if (choices) {

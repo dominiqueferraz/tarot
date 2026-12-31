@@ -53,3 +53,20 @@ The command keeps the most complete copy of each attempt ID across overlapping e
 Compare `opening_salt` with `salt_goal` to spot deals that show the whole quota immediately. A mid-deal start leaves the opening count blank. Compare `final_moves` with the recorded `par` on wins. Keep compulsory guides in mind when interpreting short clears.
 
 The CSV identifies a companion when its position appears in any recorded state. A return home or a serpent reunion ends a scoreless run, even if no numbered goal advanced. Check `companion_away` alongside `remaining_goals` for losses. The companion columns stay blank if the recording never shows the animal, which can happen on a mid-deal resume.
+
+## Fit a personal move profile
+
+Use one installation's exports. Run the [choice study](../test/fit_choices.dart) from the project root. Pass comma-separated build numbers followed by one or more exports. It keeps the longest event list per attempt. The last build in a holdout run is reserved for evaluation.
+
+```sh
+dart test/fit_choices.dart holdout 4444,4640,5184 export.json
+dart test/fit_choices.dart cross 4444,4640,5184 export.json
+dart test/fit_choices.dart fit 4444,4640,5184 export.json
+dart test/campaign_sample.dart 2 personal
+```
+
+The first two commands emit one JSON record per decision and policy. Cross-validation withholds all attempts at the same level across builds together. Fit writes coefficients to stdout without changing the stored profile. Use `evaluate` to score the stored coefficients on new data. The campaign sampler uses the personal profile on supported visible positions and otherwise continues with the intention policy. See the [campaign calibration rules](product-requirements.md#level-validation) for the current default and comparison options.
+
+The study reads before-move snapshots directly. Its assumptions about rank unlocks, coordinates and visible pieces apply to the first twelve levels of these three builds. Verify those assumptions before using other data. Active companions, walls, presses and roots lack sufficient context for this comparison. Exclude guided moves from scoring. Optional suggestions may still influence human choices. Use the actual preceding moves to update memory, never the outcome of the action being predicted. The estimate describes single decisions, not independently played sequences or success rates.
+
+The fitted conditional logit gives equivalent gestures one option. Rectangles match by bounds, traces by cell set, fills by pip set and destination, taps by cell. The two reference policies use 64 seeded draws per turn. The personal distribution is calculated directly. Average `topAction` and `topFamily` for most likely predictions with equal credit split among ties. Average `match` and `family` for expected agreement from one random draw. Lower multiclass Brier scores indicate better probability forecasts. Sum each entry of `mix` for expected move counts.

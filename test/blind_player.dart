@@ -390,8 +390,14 @@ Set<int> gildingEstimate(
       .toSet();
 }
 
-Set<int> blastEstimate(View view, int origin, int i, {required bool estimate}) {
-  final size = view.size, t = view.board[i];
+Set<int> blastEstimate(
+  View view,
+  int origin,
+  int i, {
+  required bool estimate,
+  Tile? projected,
+}) {
+  final size = view.size, t = projected ?? view.board[i];
   final hits = {i};
   if (!estimate) return hits;
   final spell = size.scrollDirections[i];
@@ -463,17 +469,267 @@ Set<int> blastEstimate(View view, int origin, int i, {required bool estimate}) {
   return hits;
 }
 
+enum SearchStyle { standard, patterns, intentions, personal }
+
+typedef Candidate = ({List<int> path, List<double> features});
+
+final class ChoiceProfile {
+  static const weights = <double>[
+    3.7184,
+    2.2718,
+    -1.5305,
+    1.4537,
+    -0.5654,
+    2.3903,
+    -0.6363,
+    0.8793,
+    -0.8113,
+    0.1513,
+    1.6525,
+    1.4011,
+    0.353,
+    -0.278,
+    -0.4405,
+    -0.1903,
+    0.8849,
+    -0.5829,
+    0.644,
+    -0.8196,
+    0.2495,
+    -0.3525,
+    1.6129,
+    0.7866,
+    0.3079,
+    -0.5498,
+  ];
+
+  static bool supports(View v) {
+    final s = v.size;
+    return !v.diamonds &&
+        !v.sparks &&
+        v.rank <= 3 &&
+        v.anchored.isEmpty &&
+        s.fences.isEmpty &&
+        !s.gilding &&
+        s.scrolls.isEmpty &&
+        s.flowers.isEmpty &&
+        s.shutters.isEmpty &&
+        s.stains.isEmpty &&
+        s.vines.isEmpty &&
+        s.canalGates.isEmpty &&
+        v.goals.keys.every((g) => g.pip || g.grain) &&
+        v.board.every(
+          (t) =>
+              t.pip ||
+              t.grain ||
+              t == Tile.water ||
+              t == Tile.blank ||
+              t.numbered && t.rank <= 3,
+        );
+  }
+
+  static String key(View v, List<int> path) {
+    final kind = gesture(v, path);
+    if (kind == 'rectangle') {
+      final xs = path.map(v.size.columnOf);
+      final ys = path.map(v.size.rowOf);
+      return 'box:${xs.reduce(min)},${ys.reduce(min)},${xs.reduce(max)},${ys.reduce(max)}';
+    }
+    if (kind == 'fill') {
+      return 'fill:${path.last}:${(path.take(path.length - 1).toList()..sort()).join(",")}';
+    }
+    return '$kind:${(path.toList()..sort()).join(",")}';
+  }
+
+  static Map<String, double> probabilities(
+    Map<String, Candidate> choices, [
+    List<double> parameters = weights,
+  ]) {
+    final scores = <String, double>{};
+    for (final e in choices.entries) {
+      var value = 0.0;
+      for (final (i, x) in e.value.features.indexed) {
+        value += parameters[i] * x;
+      }
+      scores[e.key] = value;
+    }
+    if (scores.isEmpty) return {};
+    final peak = scores.values.reduce(max);
+    var total = 0.0;
+    for (final key in scores.keys) {
+      scores[key] = exp(scores[key]! - peak);
+      total += scores[key]!;
+    }
+    return scores.map((k, v) => MapEntry(k, v / total));
+  }
+
+  static List<double> _features(
+    View v,
+    List<int> path,
+    Iterable<int> hits,
+    List<int>? edge,
+    _Plan? plan,
+  ) {
+    final board = v.board, first = board[path.first], w = v.size.columns;
+    final box = edge != null, small = edge?.length == 4;
+    final tap = first.numbered, fill = board[path.last] == Tile.blank;
+    final trace = !box && !fill && !tap;
+    final setup = trace && first.pip ? _Plan.prepare(v, path) : null;
+    final goal = v.goals.containsKey(first.goalKey);
+    final gain = hits
+        .where((i) => v.goals.containsKey(board[i].goalKey))
+        .length;
+    final chain = hits.any((i) => i != path.first && board[i].numbered);
+    final planned =
+        plan != null &&
+        (tap &&
+                plan.card ==
+                    (
+                      cell: path.first,
+                      suit: first.cardSuit,
+                      rank: first.rank,
+                    ) ||
+            small && plan.square == (corner: path.first, suit: first));
+    final gains = <Tile, int>{};
+    for (final i in hits) {
+      final g = board[i].goalKey;
+      if (v.goals.containsKey(g)) gains[g] = (gains[g] ?? 0) + 1;
+    }
+    final completes = gains.entries.any(
+      (e) => e.value >= v.goals[e.key]! && e.key.pip,
+    );
+    final line =
+        path.every((i) => i % w == path.first % w) ||
+        path.every((i) => i ~/ w == path.first ~/ w);
+    double yes(bool x) => x ? 1 : 0;
+    return [
+      yes(small),
+      yes(box && !small),
+      box ? (edge.length - 4) / 4 : 0,
+      yes(tap),
+      yes(fill),
+      yes(first.grain),
+      yes(goal),
+      sqrt(gain),
+      yes(goal && box),
+      yes(chain),
+      yes(planned),
+      yes(setup != null),
+      yes(setup != null && v.goals.containsKey(setup.suit)),
+      yes(trace && path.length == 3),
+      yes(trace && path.length >= 4),
+      yes(trace && path.length >= 5),
+      yes(plan?.goal == first.goalKey),
+      path.map((i) => i ~/ w).reduce(max) / v.size.rows,
+      yes(tap && first.rank == 3),
+      yes(fill && path.length == 4),
+      yes(trace && path.length >= 6),
+      yes(trace && line),
+      yes(completes),
+      yes(gains.length > 1),
+      yes(small && goal),
+      yes(tap && gain > 0),
+    ];
+  }
+}
+
+typedef _Square = ({int corner, Tile suit});
+typedef _Card = ({int cell, Tile suit, int rank});
+
+final class _Plan {
+  _Square? square;
+  _Card? card;
+  Tile? goal;
+
+  void record(View view, List<int> path, Map<Tile, int> left) {
+    square = null;
+    card = null;
+    final first = view.board[path.first];
+    if (first.pip && path.length >= 3 && view.board[path.last] == Tile.blank) {
+      final end = landing(view, path);
+      if (end != null) card = (cell: end, suit: first, rank: path.length - 1);
+    } else if (first.pip &&
+        path.length > 1 &&
+        path.first != path.last &&
+        path.every((i) => view.board[i] == first)) {
+      square = prepare(view, path);
+    }
+    final gains = view.goals.keys.where(
+      (g) => left.containsKey(g) && left[g]! < view.goals[g]!,
+    );
+    goal = gains.contains(first.goalKey) ? first.goalKey : gains.firstOrNull;
+  }
+
+  static int? landing(View view, List<int> path) {
+    final w = view.size.columns;
+    final end = path.last;
+    var cell = end;
+    for (final i in path.take(path.length - 1)) {
+      if (i > end && (i - end) % w == 0) cell += w;
+    }
+    if (cell >= view.board.length) return null;
+    for (var i = end; i <= cell; i += w) {
+      if (view.anchored.contains(i) ||
+          view.board[i] == Tile.water ||
+          view.size.enclosed(i)) {
+        return null;
+      }
+    }
+    return cell;
+  }
+
+  static _Square? prepare(View view, List<int> path) {
+    if (view.moves <= 1 || view.size.fences.isNotEmpty) return null;
+    final w = view.size.columns, board = view.board;
+    final falling = <int, Tile?>{};
+    for (final col in path.map((i) => i % w).toSet()) {
+      var drop = 0;
+      for (var i = board.length - w + col; i >= 0; i -= w) {
+        if (view.anchored.contains(i) ||
+            board[i] == Tile.water ||
+            board[i] == Tile.stone) {
+          break;
+        }
+        if (path.contains(i)) {
+          drop++;
+        } else if (drop > 0) {
+          falling[i + drop * w] = board[i];
+        }
+        if (drop > 0) falling[i] = null;
+      }
+    }
+    _Square? found;
+    for (final i in falling.keys) {
+      final suit = falling[i];
+      if (suit == null || !suit.pip || suit == board[i]) continue;
+      for (final j in [i, i - 1, i - w, i - w - 1]) {
+        if (j < 0 || j + w + 1 >= board.length || j % w == w - 1) continue;
+        if ([j, j + 1, j + w, j + w + 1].every(
+          (k) => (falling.containsKey(k) ? falling[k] : board[k]) == suit,
+        )) {
+          found = (corner: j, suit: suit);
+          if (view.goals.containsKey(suit)) return found;
+        }
+      }
+    }
+    return found;
+  }
+}
+
 final class BlindPlayer {
   BlindPlayer(
     this.persona,
     int seed, {
     int interest = 0,
     this.delayedLearning = false,
+    this.style = SearchStyle.standard,
   }) : assert(interest >= 0 && interest <= 100),
        _interest = interest,
        _attentionDraw = Random(seed ^ 0xace),
        _random = Random(seed);
   final Persona persona;
+  final SearchStyle style;
+  _Plan? _plan;
   final bool delayedLearning;
   int _coordinated = 0;
   int get focusBonus => delayedLearning && _coordinated >= 3 ? 1 : 0;
@@ -487,6 +743,9 @@ final class BlindPlayer {
     Map<Tile, int> left, {
     required bool followed,
   }) {
+    if (style == SearchStyle.intentions || style == SearchStyle.personal) {
+      (_plan ??= _Plan()).record(view, path, left);
+    }
     if (!delayedLearning) return;
     if (followed) {
       _learn(view, path);
@@ -521,6 +780,7 @@ final class BlindPlayer {
           0,
           interest: _interest,
           delayedLearning: delayedLearning,
+          style: style,
         )
         .._coordinated = _coordinated
         .._practisedDeals = _practisedDeals
@@ -541,6 +801,7 @@ final class BlindPlayer {
     if (!(rust >= 0 && rust <= 1)) {
       throw RangeError('Rust must be between zero and one');
     }
+    _plan = null;
     _rust = rust;
     _unfinished = retry ? unfinished.toSet() : const {};
     if (!retry) {
@@ -801,7 +1062,9 @@ final class BlindPlayer {
     List<Escort> escorts = const [],
     List<List<int>> rejected = const [],
     List<List<int>>? considered,
+    Map<String, Candidate>? candidates,
   }) {
+    candidates?.clear();
     final p = _skill, board = view.board, size = view.size;
     _before = view.goals;
     bool usesPower(List<int> path) =>
@@ -822,6 +1085,12 @@ final class BlindPlayer {
         (!view.optional || _random.nextDouble() < .85 - .4 * p.planning)) {
       return view.hint;
     }
+    final personal =
+        style == SearchStyle.personal &&
+            escorts.isEmpty &&
+            ChoiceProfile.supports(view)
+        ? (candidates ?? <String, Candidate>{})
+        : null;
     final grid = _grids.putIfAbsent((
       size.columns,
       size.rows,
@@ -862,6 +1131,8 @@ final class BlindPlayer {
       );
     }
     final planning = p.planning * (1 - .8 * _rust);
+    final target = _plan?.goal;
+    if (target != null && goals.remove(target)) goals.insert(0, target);
     final noticed = delayedLearning
         ? goals
               .where((goal) => _attentionDraw.nextDouble() <= recognition(goal))
@@ -878,7 +1149,7 @@ final class BlindPlayer {
       1.0,
       p.attention + (_practice[goals.firstOrNull] ?? 0) * .003,
     );
-    final depth = p.depth;
+    final depth = personal == null ? p.depth : 10;
     final recall = attention * (1 - .7 * _rust);
     final seeDiamond =
         _random.nextDouble() <
@@ -948,6 +1219,22 @@ final class BlindPlayer {
       )) {
         return;
       }
+      if (personal != null) {
+        personal.putIfAbsent(
+          ChoiceProfile.key(view, path),
+          () => (
+            path: path.toList(),
+            features: ChoiceProfile._features(
+              view,
+              path,
+              hits,
+              perimeter,
+              _plan,
+            ),
+          ),
+        );
+        return;
+      }
       final shape = perimeter != null;
       final advanced =
           challenge > 0 ||
@@ -971,7 +1258,72 @@ final class BlindPlayer {
       final expires =
           size.halfOpenScrolls.isNotEmpty &&
           size.halfOpenScrolls.any(hits.contains);
+      var preference = 0.0;
+      if (style != SearchStyle.standard && !lapse) {
+        final piece = board[path.first];
+        final planned = _plan?.card;
+        if (shape && !diamond) {
+          if (perimeter.length == 4) {
+            preference = 1.65;
+            if (_plan?.square == (corner: path.first, suit: piece)) {
+              preference += 1.6;
+            }
+          } else {
+            preference = -min(1.6, (perimeter.length - 4) * .18);
+          }
+        } else if (path.length == 1 && piece.numbered) {
+          if (planned ==
+              (cell: path.first, suit: piece.cardSuit, rank: piece.rank)) {
+            preference += 2.4;
+          }
+          for (final i in hits) {
+            if (i == path.first || !board[i].numbered) continue;
+            preference += .45 + .09 * board[i].rank;
+          }
+        } else if (piece.pip && view.moves > 1 && path.length >= 2) {
+          if (board[path.last] == Tile.blank && path.length >= 3) {
+            final cell = _Plan.landing(view, path);
+            if (cell != null) {
+              final rank = path.length - 1;
+              final card = Tile.values
+                  .where(
+                    (t) => t.numbered && t.cardSuit == piece && t.rank == rank,
+                  )
+                  .firstOrNull;
+              if (card != null) {
+                final shot = blastEstimate(
+                  view,
+                  cell,
+                  cell,
+                  estimate: true,
+                  projected: card,
+                );
+                if (shot.any(
+                  (i) =>
+                      i != cell &&
+                      !path.contains(i) &&
+                      (board[i].numbered ||
+                          focus.contains(board[i].goalKey) ||
+                          size.scrolls.contains(i) ||
+                          size.shutters.contains(i)),
+                )) {
+                  preference += 1;
+                }
+              }
+            }
+          } else if (path.length <= 4 && path.every((i) => board[i] == piece)) {
+            final square = _Plan.prepare(view, path);
+            if (square != null) {
+              preference += focus.contains(square.suit) ? 2.3 : 1.55;
+            }
+          }
+        }
+        if (target != null && hits.any((i) => board[i].goalKey == target)) {
+          preference += .5;
+        }
+      }
       final noticed =
+          preference >= 1.5 ||
           travel > 0 ||
           (!diamond || seeDiamond) &&
               _random.nextDouble() <
@@ -1013,7 +1365,8 @@ final class BlindPlayer {
       final pressing =
           noticed &&
           !lapse &&
-          (travel > 0 ||
+          (preference > 0 ||
+              travel > 0 ||
               freshGold > 0 ||
               size.canalGates.any(hits.contains) ||
               size.flowers.any(hits.contains) ||
@@ -1139,7 +1492,8 @@ final class BlindPlayer {
           ? 1 +
                 (lapse
                     ? _random.nextDouble()
-                    : sqrt(value) +
+                    : preference +
+                          sqrt(value) +
                           volume * .035 +
                           setup * (view.moves > 1 ? planning : 0) +
                           (shape ? .2 : 0) +
@@ -1286,7 +1640,7 @@ final class BlindPlayer {
       final path = [i];
       var scans = 0;
       void trace() {
-        if (++scans > p.depth * 3) return;
+        if (++scans > depth * 3) return;
         for (final j in grid.near[path.last]) {
           if (path.contains(j) || size.blocked(path.last, j)) continue;
           if (size.stains.contains(j) ||
@@ -1391,6 +1745,15 @@ final class BlindPlayer {
               (urgent ? 2 : 1),
         );
       }
+    }
+    if (personal != null && personal.isNotEmpty) {
+      considered?.addAll(personal.values.map((c) => c.path));
+      var draw = _random.nextDouble();
+      for (final e in ChoiceProfile.probabilities(personal).entries) {
+        draw -= e.value;
+        if (draw <= 0) return personal[e.key]!.path;
+      }
+      return personal.values.last.path;
     }
     if (remembered != null && !samples.contains(remembered)) {
       samples.last = remembered!;

@@ -2,6 +2,40 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Provisional average player · December 30 · version 119
+
+The owner requested local promotion of the fitted player on `codex/player-intentions` based on `2d1f49a`. The [calibration rules](../product-requirements.md#level-validation) describe the default, fallback and comparison profiles. This tooling change leaves the app, catalog, live rules, save version, targets and all thresholds unchanged. The unrelated app version edit in the main checkout and separate preview branch were outside the promotion.
+
+- [x] Flutter analysis, 51 blind mechanics and player tests and six comparison tests passed. The default sampler reproduced the win and loss outcomes of the explicit personal setting on 1,040 matched starts. Both audits recorded wins on all 260 deals.
+- [ ] The ordinary campaign test failed the mechanic usage check before later assertions. For the 20-deal window ending at 211, Press use was 6.5625% against a 10% target. The complete difficulty output also showed 90 confirmed misses.
+- [ ] The independent strict check failed with 91 confirmed misses. Eighty deals missed on the same side in both reports. Each report covers two groups of 256 players per deal. Keep all misses open. These are simulated first attempts, not human clear rates.
+
+| Seed offset | First wins | Holdout wins | In band | Outside without confirmation | Confirmed low | Confirmed high |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 46,106 | 46,546 | 92 | 78 | 73 | 17 |
+| 9,200,000 | 46,470 | 46,428 | 88 | 81 | 72 | 19 |
+
+Salt, Gilding and Scrolls were the most frequent unfinished goals on confirmed low deals in both runs. Counters can overlap. On 042, Scrolls remained on 490 of 497 ordinary losses and 489 of 491 independent losses. This evidence does not isolate player behaviour from board difficulty.
+
+## Personal choice calibration · version 119
+
+The owner requested a separate experimental profile calibrated against recorded moves. The [choice study](../playthrough-diagnostics.md#fit-a-personal-move-profile) used the December 31 UTC export and kept the standard player intact. Earlier rank-goal exports were excluded.
+
+- [x] All 534 eligible actions on 001–012 were represented in the personal candidate sets. The other 983 unguided moves lacked comparable context under this study's filters. Build 5184 was excluded from the first fit, although its playing patterns had been examined previously. On its 196 scored moves the most likely action matched 38.1% and the most likely family matched 59.2%. The model expected 5.2 fills against 17 observed.
+- [x] In separate leave-one-level-out tests across all three builds, the standard, intention and personal policies respectively matched 12.6%, 26.7% and 37.5% of top actions and 53.4%, 59.3% and 67.0% of top families. Action Brier scores were 0.970, 0.971 and 0.804. One random action matched 7.0%, 21.3% and 19.9% respectively. The stored coefficients were then fitted to all 534 decisions.
+- [x] Four personal campaigns completed all 260 deals without a stall. This tests the fallback path too.
+- [ ] Validate with independent new play. High ranks, active animal routes and complex objectives remain outside the fitted sample.
+
+## Pattern and intention experiment · version 119
+
+On `codex/player-intentions` from `2d1f49a`, the owner requested a test of goal-directed patterns and short plans on the current campaign. At the time of this experiment the game and official calibration player were unchanged. Use `dart test/campaign_sample.dart 32 standard`, then repeat with `patterns` and `intentions`. Specify the style explicitly to reproduce this comparison. Each run follows 64 average players through 260 deals, matching decision seeds and refill draws across styles. Each player's outcomes affect their subsequent pace. The same seed does not guarantee the same settled boards.
+
+The pattern player favours small squares, short traces that can set them up, visible numbered chains and useful blank fills. The intention player also remembers a predicted square or constructed card and an unfinished objective advanced on the preceding turn. It rechecks the candidate on the settled board. The estimates use simple vertical falls and can miss redirected movement. Counts of taps after fills include any numbered tap on the next unguided turn. Chain counts describe visible first hits.
+
+- [x] The two blind test suites passed 48 tests. Focused Dart analysis passed. All 49,920 starts completed without a stall.
+- [x] Standard won 12,840 of 16,640, patterns 11,553 and intentions 11,591. Intentions lost 612 and 637 net wins in the two groups compared with standard. It gained 38 net wins over patterns. On 042, all 62 intention losses left Scrolls unfinished. On 084 the intention player won 59 times against 45 for standard.
+- [ ] Human predictive accuracy on the current campaign remains unverified. These are exploratory outcomes, insufficient for level changes or replacement of the official benchmark.
+
 ## Simulator fixes and local promotion · December 30 · version 119
 
 The owner requested the [simulator fixes](../product-requirements.md#blind-player-coverage), a campaign rerun and review before local promotion. The comparison starts at `567f57f` on the audit branch, based on local main `acb7cf8`. This final pass changes the blind player and its tests only. It leaves the version 119 gameplay changes below intact. No layouts, budgets, supply settings or thresholds changed during this pass. The separate local app version edit and preview branch are outside the promotion.

@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from bin.compare_campaign import baseline, compare
+from bin.compare_campaign import baseline, compare, sample
 
 
 def result(won, *left, pace="standard", supply=92):
@@ -40,6 +40,14 @@ class CampaignComparisonTest(unittest.TestCase):
         self.assertEqual([row[0] for row in rows], ["001", "002"])
         for row in rows:
             self.assertEqual(row[1:9], [0, 0, 0, 0, 0, 0, 0, 1])
+
+    @patch("bin.compare_campaign.subprocess.check_output")
+    def test_each_checkout_uses_its_own_calibration_default(self, command):
+        command.side_effect = ["{}", "revision"]
+        checkout = Path("candidate")
+        self.assertEqual(sample(checkout, 8, "dart"), {"revision": "revision"})
+        self.assertEqual(command.call_args_list[0].args[0], ["dart", "test/campaign_sample.dart", "8"])
+        self.assertEqual(command.call_args_list[0].kwargs["cwd"], checkout)
 
     @patch("bin.compare_campaign.sample")
     def test_reuses_baseline_without_replacing_it(self, sample):
