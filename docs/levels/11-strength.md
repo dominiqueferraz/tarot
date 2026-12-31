@@ -1,6 +1,6 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 118
+## Playable deals · version 119
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -41,9 +41,9 @@ On 249 follow B2 down to B5 and turn left to A5, or try the straight connection 
 
 ### Opening notes before version 113
 
-On 250 check that [Flower seeds](../mechanics.md#flowers) leave the anchored bands in place.
+On 250 check that [Flower seeds](../mechanics.md#flowers) give no credit toward the five [elastic pairs](../mechanics.md#elastic-bands). Follow the unused ends through the fall.
 
-On 244 the Scroll at F3 sits on the upper Canal beside G3. On 252, the Bell at E4 takes three hits. Zinc starts at B6 and E5 in separate rows and columns, leaving the first discharge for play.
+On 244, the Scroll at D3 covers Zinc on the upper Canal. The other Scrolls cover Salt at E4 and Sulfur at F4. On 252, the Bell at E4 takes three hits. Zinc starts at B6 and D7 in separate rows and columns, leaving the first discharge for play.
 
 
 The following chapter notes record previous board versions. Their goals, lessons and replay coordinates apply to those versions.

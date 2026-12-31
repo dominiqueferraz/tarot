@@ -1,6 +1,6 @@
 # V · The Pope · 121–140
 
-## Playable deals · version 118
+## Playable deals · version 119
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -29,7 +29,7 @@ On 138 Vines grow while the player works on Salt, Bell and Gilding. On 139 the e
 | 139 | Normal | 7 × 8 | 36 | elephant, 3 copper ore, 3 bell, 3 iron, 4 tin | 0 |
 | 140 | Normal | 8 × 8 | 32 | 8 sulfur, 3 iron, 3 mercury, 3 stone, 7 tin, 9 salt | 0 |
 
-On 125 the Magician stays available while branches grow. The recorded Magician route closes B2–G2–G5–B5–B2 and taps E3. The alternate route and the route without a diamond were also renewed.
+On 125, the clear and alternate routes both close A3–H3–H7–A7–A3. Compare F8–F7–E7 with C7–C6–D6 on the second turn as the player manages Vine growth.
 
 ## Earlier design and playtests
 

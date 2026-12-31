@@ -71,6 +71,7 @@ class HistoricalDeal {
          legacyIntervals: _boardVersion < 89,
          legacySupply: _boardVersion < 95,
          legacyRefillChoices: _boardVersion < 110,
+         legacySpreadRecovery: _boardVersion < 119,
          legacyLion: _boardVersion < 110,
          legacyBands: _boardVersion < 115,
          legacyShapeInterior: _boardVersion < 116,

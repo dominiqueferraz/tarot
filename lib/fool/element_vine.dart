@@ -25,7 +25,6 @@ extension OrchardVine on ElementDeal {
     choices.shuffle(random);
     if (!legacyObstacleHits) {
       cells.add(_coverOrder(choices).first);
-      if (!_hasMove) _takeOver(cells);
       return;
     }
     while (choices.isNotEmpty) {

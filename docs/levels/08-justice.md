@@ -1,10 +1,12 @@
 # VIII · Justice · 181–200
 
-## Playable deals · version 118
+## Playable deals · version 119
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-On 187 Ink can grow while the player gilds the board. Keep the Canal, Copper, Lead and Tin counters independent.
+On 187, contain Ink while advancing the Canal. Copper, Lead, Tin and Silver each have their own counter.
+
+On 188, the seed 101 recovery leaves D1–E1 playable with one move left. Confirm that the Magpie still needs to reach home if it has not already arrived. [Refill checks](campaign-checklist.md#refill-recovery-and-board-accessibility)
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|

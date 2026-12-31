@@ -1,10 +1,12 @@
 # IX · The Hermit · 201–220
 
-## Playable deals · version 118
+## Playable deals · version 119
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 On 220 Flowers can assist with Phosphorus, Stone, Vines and Gilding. Each Flower also advances its own counter.
+
+On 203, the seed 2 recovery starts with a Coin at F1 and a blank at G2. Diagonal neighbors cannot form a trace. Check the repaired pair after saving and reopening. [Refill checks](campaign-checklist.md#refill-recovery-and-board-accessibility)
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -29,7 +31,7 @@ On 220 Flowers can assist with Phosphorus, Stone, Vines and Gilding. Each Flower
 | 219 | Normal | 8 × 8 | 36 | 3 iron, 7 canal, 3 ink, 3 bell, 3 mirror, 3 copper ore | 0 |
 | 220 | Normal | 8 × 8 | 31 | 3 phosphorus, 3 vine, 4 flower, 4 stone, 49 gilding | 0 |
 
-On 205, check that the hat stays free during Vine growth. The revised clear opens with B8–B7–C7 and the recovery opens with E5–D5–D6.
+On 205, the Magician starts at E4 beside the Phosphorus at D4. The clear route opens with G7–F7–F8–E8–E7. The recovery route starts with B8–C8–C7.
 
 ## Earlier design and playtests
 

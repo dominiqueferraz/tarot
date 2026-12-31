@@ -184,18 +184,16 @@ extension _ElementRefillSupply on ElementDeal {
       return _refillTile(ElementTile.copperOre, x);
     }
     final suit = ElementTile.values[(_seed >> 16) % 4];
-    if (level.maxRank > 0) {
+    if (_ranksInRefill.isNotEmpty) {
       final slot = ((_seed >>> 18) * 200) >>> 14;
-      if (!legacyCardSupply && slot < 2 && _ranksInRefill.isNotEmpty) {
+      if (!legacyCardSupply && slot < 2) {
         return suit.filledCard(_rankSupply.draw(_seed & 0xffff));
       }
-      if (legacyCardSupply &&
-          arrivals % 23 == 17 &&
-          _ranksInRefill.isNotEmpty) {
+      if (legacyCardSupply && arrivals % 23 == 17) {
         final draw = _seed >> 20;
         return suit.filledCard(_ranksInRefill[draw % _ranksInRefill.length]);
       }
-      if (blanks < blankLimit) {
+      if (level.maxRank > 0 && blanks < blankLimit) {
         if (level.saltEvery == 0 || saltLane) {
           if (legacyCardSupply) {
             if (arrivals % 11 == 5) return ElementTile.blank;
@@ -407,6 +405,12 @@ extension _ElementRefillSupply on ElementDeal {
         size.neighbours(cell).any((i) => board[i].base == tile);
   }
 
+  void _returnStagedTile(ElementTile tile) {
+    if (!level.stagedRefills || !_elementSupply.containsKey(tile)) return;
+    _elementSupply.update(tile, (n) => n - 1);
+    if (tile == ElementTile.salt) _saltArrivals--;
+  }
+
   void _limitRefills(Set<int> incoming) {
     for (final cell in incoming) {
       final x = size.columnOf(cell);
@@ -425,10 +429,7 @@ extension _ElementRefillSupply on ElementDeal {
           (tile.pip || level.refillInterval(tile) != null) &&
           (repeatsSalt || tile == avoid || run.tile == tile && run.count >= 4);
       if (repeated || _pairCooldown && _joinsElement(cell)) {
-        if (level.stagedRefills && _elementSupply.containsKey(tile)) {
-          _elementSupply.update(tile, (n) => n - 1);
-          if (tile == ElementTile.salt) _saltArrivals--;
-        }
+        _returnStagedTile(tile);
         var next = (_seed + cell + moves) % 4;
         while (ElementTile.values[next] == tile ||
             ElementTile.values[next] == avoid ||

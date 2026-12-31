@@ -1,6 +1,230 @@
 part of 'element_deal.dart';
 
 extension _ElementRecovery on ElementDeal {
+  void _afterGrowth(Set<int> spread, Set<int> incoming) {
+    if (_rules.replay?.legacySpreadRecovery == true || _offeredControl) {
+      if (!_hasMove) _takeOver(spread);
+      return;
+    }
+    if (_guidedSupply || _ranksInRefill.isEmpty) return;
+    var exposed = 0;
+    for (var i = 0; i < board.length; i++) {
+      if (_canSpread(i) && ++exposed > spread.length) return;
+    }
+    _offeredControl = _offerControlCard(spread, incoming);
+  }
+
+  bool _offerControlCard(Set<int> spread, Set<int> incoming) {
+    bool reachesSpread(int cell) {
+      if (!_cardFootprint(cell).any(spread.contains)) return false;
+      final action = inspect([cell]);
+      return action != null &&
+          !usesOptionalPower(action) &&
+          action.resolutions.any(
+            (wave) => wave.inkHits.isNotEmpty || wave.vineHits.isNotEmpty,
+          );
+    }
+
+    for (final (cell, tile) in board.indexed) {
+      if (tile.numbered && !covered(cell) && reachesSpread(cell)) return true;
+    }
+    bool offer(Iterable<int> slots) {
+      final eligible = slots.toList();
+      for (final rank in _ranksInRefill) {
+        for (final cell in eligible) {
+          final original = board[cell];
+          final suit = original.pip
+              ? original
+              : ElementTile.values[(_seed + cell) % 4];
+          board[cell] = suit.filledCard(rank);
+          if (reachesSpread(cell)) {
+            _returnStagedTile(original.goalKey);
+            return true;
+          }
+          board[cell] = original;
+        }
+      }
+      return false;
+    }
+
+    final slots = incoming.where(_repairSlot);
+    if (offer(slots.where((i) => board[i].pip))) return true;
+    final surplus = <ElementTile, int>{};
+    return offer(
+      slots.where(
+        (i) => board[i].blankCard || _spareMaterial(board[i], surplus),
+      ),
+    );
+  }
+
+  bool _spareMaterial(ElementTile tile, Map<ElementTile, int> surplus) {
+    if (!tile.coverElement || !level.refills(tile.goalKey)) return false;
+    final goal = tile.goalKey;
+    return surplus.putIfAbsent(
+          goal,
+          () => board.where((t) => t.goalKey == goal).length - _owed(goal),
+        ) >
+        0;
+  }
+
+  void _ensureMove(Set<int> incoming, {bool shuffle = false}) {
+    if (finished || _guidedSupply || _hasRefillMove) return;
+    if (!shuffle && _restoreLocalMove(incoming)) return;
+    if (_restorePair(preservePieces: shuffle)) return;
+    if (_rules.replay?.legacySpreadRecovery != true &&
+        !shuffle &&
+        _restoreFromSupply(incoming)) {
+      return;
+    }
+    final growth =
+        _propagator(Propagation.pool) ?? _propagator(Propagation.branch);
+    if (growth != null) {
+      if (!_offeredControl &&
+          !shuffle &&
+          _rules.replay?.legacySpreadRecovery != true &&
+          _offerControlCard(growth.cells, incoming)) {
+        _offeredControl = true;
+        return;
+      }
+      _takeOver(growth.cells);
+      return;
+    }
+    throw StateError('No connected pair of playable cells in ${puzzle.id}');
+  }
+
+  bool _tryRepair(Map<int, ElementTile> changes) {
+    final previous = {for (final i in changes.keys) i: board[i]};
+    changes.forEach((i, tile) => board[i] = tile);
+    if (legacyRefillChoices || _hasRefillMove) return true;
+    previous.forEach((i, tile) => board[i] = tile);
+    return false;
+  }
+
+  bool _restoreLocalMove(Set<int> incoming) {
+    final candidates = outlines
+        .where(
+          (o) =>
+              !o.diamond &&
+              !_blocked(o) &&
+              o.path.take(4).every((i) => board[i].pip),
+        )
+        .toList();
+    int cost(ElementOutline o, ElementTile suit) => o.path
+        .take(4)
+        .fold(
+          0,
+          (n, i) =>
+              n +
+              (board[i] == suit
+                  ? 0
+                  : incoming.contains(i)
+                  ? 1
+                  : 10),
+        );
+    ElementOutline? best;
+    var suit = ElementTile.wand, score = 100;
+    for (final o in candidates) {
+      for (final t in ElementTile.values.take(4)) {
+        final n = cost(o, t);
+        if (n < score) {
+          score = n;
+          best = o;
+          suit = t;
+        }
+      }
+    }
+    if (best != null && _tryRepair({for (final i in best.path) i: suit})) {
+      return true;
+    }
+    for (var i = 0; i < board.length; i++) {
+      if (!board[i].pip || covered(i)) continue;
+      for (final j in size.neighbours(i)) {
+        if (!fenced(i, j) &&
+            !covered(j) &&
+            (board[j].pip || board[j] == ElementTile.blank) &&
+            _tryRepair({j: board[i]})) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  bool _repairSlot(int i) =>
+      !covered(i) &&
+      !masked.contains(i) &&
+      !occupied(i) &&
+      !board[i].fixedObstacle &&
+      !presses.contains(i) &&
+      !enclosedByFence(i);
+
+  bool _restorePair({required bool preservePieces}) {
+    for (var i = 0; i < board.length; i++) {
+      final tile = board[i];
+      if (!tile.pip && !(preservePieces && tile.traceableElement)) continue;
+      if (!_repairSlot(i)) continue;
+      for (final next in size.neighbours(i)) {
+        if (fenced(i, next) || !_repairSlot(next)) continue;
+        for (final (donor, other) in board.indexed) {
+          if (donor == i || donor == next || !_repairSlot(donor)) continue;
+          if (preservePieces ? !tile.tracesWith(other) : !other.pip) continue;
+          if (_tryRepair({
+            donor: board[next],
+            next: preservePieces ? other : tile,
+          })) {
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  bool _restoreFromSupply(Set<int> incoming) {
+    final surplus = <ElementTile, int>{};
+    final donors = <int>[];
+    final pips = <int>[];
+    for (final (i, tile) in board.indexed) {
+      if (!_repairSlot(i)) continue;
+      if (tile.pip) {
+        pips.add(i);
+      } else if (tile == ElementTile.blank ||
+          incoming.contains(i) && tile.blankCard) {
+        donors.add(i);
+      } else if (incoming.contains(i) && _spareMaterial(tile, surplus)) {
+        donors.add(i);
+      }
+    }
+    final starts = [...pips, ...donors];
+    for (final swap in [false, true]) {
+      for (final i in starts) {
+        final suit = board[i].pip
+            ? board[i]
+            : ElementTile.values[(_seed + i) % 4];
+        for (final next in size.neighbours(i)) {
+          if (fenced(i, next) || !_repairSlot(next)) continue;
+          if (!swap && !donors.contains(next)) continue;
+          for (final donor in swap ? donors : [next]) {
+            if (donor == i || swap && donor == next) continue;
+            final first = board[i].goalKey;
+            final second = board[donor].goalKey;
+            if (first == second && surplus[first] == 1) continue;
+            if (_tryRepair({
+              i: suit,
+              next: suit,
+              if (swap) donor: board[next],
+            })) {
+              _returnStagedTile(first);
+              _returnStagedTile(second);
+              return true;
+            }
+          }
+        }
+      }
+    }
+    return false;
+  }
+
   void _balanceGoalStock(Set<int> incoming) {
     if (incoming.isEmpty) return;
     final help = pace.index >= RefillPace.supported.index;

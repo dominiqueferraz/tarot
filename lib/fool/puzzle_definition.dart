@@ -617,6 +617,20 @@ class PuzzleDefinition {
 
   final ElementLevel elements;
 
+  int get dropRank => elements.maxRank > 0
+      ? elements.maxRank
+      : switch (int.parse(id)) {
+          >= 189 => 10,
+          >= 149 => 9,
+          >= 109 => 8,
+          >= 86 => 7,
+          >= 67 => 6,
+          >= 43 => 5,
+          >= 34 => 4,
+          >= 5 => 3,
+          _ => 0,
+        };
+
   PuzzleDefinition oriented(ElementLevel level, Set<int> gaps) =>
       identical(level, elements)
       ? this
@@ -877,7 +891,7 @@ PuzzleDefinition readCompanionBoard(
 class PuzzleCatalog {
   PuzzleCatalog._(this.puzzles);
 
-  static const boardVersion = 118;
+  static const boardVersion = 119;
   static const assetPath = 'assets/puzzles/elements.json';
   static const _clearedPrefix = 'cleared:';
   final List<PuzzleDefinition> puzzles;

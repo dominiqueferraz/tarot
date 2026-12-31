@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 118
+## Playable deals · version 119
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -35,7 +35,7 @@ Only Salt is available on 011 and 012. Scrolls join on 013. The last suit quota 
 
 ### 005 · The Ferryman’s Fare
 
-The seventh stroke closes the Cups square and fires its numbered cards. Free play begins with 28 standard moves. The [reference routes](../../test/element_replays.dart) take the Swords rectangle or start with F4–F3–F2. See the [version 96 checks](campaign-checklist.md#005--version-96).
+The seventh stroke closes the Cups square and fires its numbered cards. On Standard, 28 moves and 32 Cups remain. The [clear route](../../test/element_replays.dart) continues with F3–F4–E4. The recovery route closes A5–F5–F8–A8–A5. See the [version 96 checks](campaign-checklist.md#005--version-96) for the earlier layout.
 
 ### 011 · The Crossing
 
@@ -54,6 +54,10 @@ The opening Cups diamond purifies four grains. C2 takes one hit even though it i
 ### 017 · The Broken Road
 
 Lead the puppy from G1 to D3. The Scrolls at D5 and F5 cover Salt, and the one at E5 covers a Wand. The remaining three grains must arrive through refills.
+
+### 018 · Across the Channel
+
+The opening has no blanks or numbered cards. From version 119, [unlocked numbers](../mechanics.md#refill-variety) can still fall. How to Play includes Twos, Threes and chains here.
 
 ### 019 · Lamp and Line
 

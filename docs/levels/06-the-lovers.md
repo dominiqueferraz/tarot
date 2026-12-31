@@ -1,10 +1,12 @@
 # VI · The Lovers · 141–160
 
-## Playable deals · version 118
+## Playable deals · version 119
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 On 157 Silver and Tin share the board with Bell, Iron, Gilding and Vines. The Lovers remain optional.
+
+On 156, check the last available move after the seed 4 recovery. A legal trace can leave the collection goals unfinished. [Refill checks](campaign-checklist.md#refill-recovery-and-board-accessibility)
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -29,7 +31,7 @@ On 157 Silver and Tin share the board with Bell, Iron, Gilding and Vines. The Lo
 | 159 | Normal | 8 × 8 | 26 | 3 sulfur, 3 stone, 3 iron, 3 vine, 9 tin | 0 |
 | 160 | Normal | 8 × 8 | 24 | 4 stone, 3 mercury, 7 canal, 3 iron | 0 |
 
-**142 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** Tap the Two at C3. Silver at B3 reflects the hit onto Sulfur at G3. D3 is a plain Cup, so the lesson ends after that reflection. Seven Silver remain.
+**142 · Silver.** Tap the Two at C3. Silver at B3 reflects the hit onto Sulfur at G3. On Standard the lesson leaves nine Silver, five Sulfur and three Shutters.
 
 ## Earlier design and playtests
 

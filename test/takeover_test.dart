@@ -34,17 +34,41 @@ void main() {
   for (final (level, seed, remaining, route) in [
     (
       200,
-      0,
-      11,
-      'D1 C1;F8 F7 F6;E8 D8 D7;D2 D1 C1;A3 A4;F6 F7 E7;D7 D8 E8;E7 E8;F6 E6;F7 E7;G2 F2 E2;E8 F8 F7;C1 D1;D6 E6 E5;B6 B5;E6 D6 D5;F6 E6 E5;A5 B5;A5 B5 B6;D8 E8;B6;C7 C6 B6;E6 D6;E8 D8;C1 C2',
+      1,
+      1,
+      'C1 D1;C1 D1;E1 F1;B2 B3;F2 F3;C1 D1;C1 D1;D1 D2;E1 F1;F1 F2;E1 F1;E1 F1;E1 F1;B5 B6;B4 B5;B4 B5;B4 B5;B4 B5;E7 F7;E6 E7;E6 E7;E7 F7;D6 E6;D6 E6;E6 E7;D6 E6;D6 E6;D6 E6;E6 E7;E6 E7;F7 F8;F7 F8;F7 F8;F7 F8;F7 F8',
     ),
     (
       112,
-      0,
-      3,
-      'G6 G7 H7 H6;G6 H6 H7;H6 H7;D8 D7 C7;C3 B3;D2 D3;D5 C5;E5 E4;G6 H6 H7;D7 D6;G6 G7 H7;B8 A8;E2 D2 D1;D2 E2;C7 D7;D6;E2 D2 D1;E2 D2 D3;D1 D2 C2;C2 C3;B3 B2 C2;B8 C8;C2 C3 B3;C3 B3;A3 B3;C3 B3;D7 D6;D7 D8;D8 D7;D7 D8;D7 D8;D8 D7;D7 D8',
+      33,
+      5,
+      'G1 H1;G1 H1;C2 D2;D2 E2;H2 H3;H1 H2;C4 C5;C2 C3;C1 C2;C1 C2;G1 H1;C2 C3;D4 D5;D1 D2;D1 D2;C1 C2;C2 C3;C1 C2;C7 D7;D2 E2;A8 B8;B8 C8;B2 C2;C4;B2 C2;C1 D1;B4 C4;C3 D3;B3;B3 B4;B3 C3',
     ),
   ]) {
+    test('a numbered response can hit the growth on $level', () {
+      final d = ActiveDeal(
+        catalog.puzzles[level - 1],
+        null,
+        refillRandom: _Seed(seed),
+      ).elements;
+      for (final step in route.split(';').take(18)) {
+        expect(d.play(step.split(' ').map(d.size.parseCell).toList()), isTrue);
+      }
+      final cell = d.size.parseCell(level == 112 ? 'C2' : 'B5');
+      final action = d.inspect([cell])!;
+      expect(d.board[cell].numbered, isTrue);
+      expect(d.usesOptionalPower(action), isFalse);
+      expect(
+        action.resolutions.any(
+          (wave) =>
+              level == 112 ? wave.vineHits.isNotEmpty : wave.inkHits.isNotEmpty,
+        ),
+        isTrue,
+      );
+      expect(d.play([cell]), isTrue);
+      expect(d.takenOver, isFalse);
+    });
+
     test('growth takes over $level on the last playable action', () {
       final d = ActiveDeal(
         catalog.puzzles[level - 1],

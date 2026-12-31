@@ -1255,7 +1255,7 @@ void main() {
         while (deal.lesson != null) {
           expect(deal.play(deal.lesson!), isTrue);
         }
-        if (deal.level.maxRank < 2) continue;
+        if (puzzle.dropRank < 2) continue;
         deal.stains.clear();
         deal.vines.clear();
         deal.scrolls.clear();
@@ -2107,7 +2107,7 @@ void main() {
           }
           if (tile.numbered) {
             droppedCard = true;
-            expect(tile.rank, inInclusiveRange(2, opening.level.maxRank));
+            expect(tile.rank, inInclusiveRange(2, puzzle.dropRank));
             expect(tile.cardSuit?.pip, isTrue);
           }
         }
@@ -2132,7 +2132,7 @@ void main() {
             checkDrop(deal.board, deal.fallRows);
           },
         );
-        if ((droppedCard || opening.level.maxRank == 0) &&
+        if ((droppedCard || puzzle.dropRank == 0) &&
             (opening.level.saltEvery == 0 ||
                 saltStages.isNotEmpty &&
                     (!opening.level.stagedRefills ||
@@ -2154,13 +2154,7 @@ void main() {
           reason: puzzle.id,
         );
       }
-      if (droppedCard) {
-        expect(
-          opening.level.maxRank,
-          greaterThanOrEqualTo(2),
-          reason: puzzle.id,
-        );
-      }
+      expect(droppedCard, puzzle.dropRank > 0, reason: puzzle.id);
     }
   });
 

@@ -323,6 +323,7 @@ void main() {
             legacyShapeInterior: version < 116,
             legacyBell: version < 110,
             legacyCardSupply: version < 106,
+            legacySpreadRecovery: version < 119,
             legacyShapeRefill: version < 100,
             legacyGilding: version <= 90,
             connectedGilding: version >= 98,

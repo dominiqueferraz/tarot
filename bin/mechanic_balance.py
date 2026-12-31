@@ -57,7 +57,9 @@ def trajectory(plan, observations, name, rule, shares=None):
         attempts, used, won = observations[level] if observations is not None else (0, {}, {})
         placed = int(rule["kind"] in {"action", "shared_action"} or name in plan[level])
         share = used.get(name, 0) / attempts if attempts else 0
-        refill = rule["kind"] == "card_variant" and "numbered" in plan[level]
+        refill = name == "numbered" or (
+            rule["kind"] == "card_variant" and "numbered" in plan[level]
+        )
         if share and not (placed or refill):
             raise ValueError(f"Unplanned {name} use at {level}")
         boards += placed

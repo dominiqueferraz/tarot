@@ -1,10 +1,14 @@
 # VII · The Chariot · 161–180
 
-## Playable deals · version 118
+## Playable deals · version 119
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-On 163 Copper and Lead share the board with Vines and Gilding. This combination works without numbered supply.
+On 161, 168, 174 and 178, check both free foals against both available harnesses. Once one foal arrives, check only the remaining pair. On 178, verify that the other foal can take its turn even if the first has no route.
+
+On 163 Copper and Lead share the board with Vines and Gilding. Build the route without relying on a rare numbered drop. There are no blanks.
+
+On 179, taking E1–F1 repeatedly after the seed 101 recovery spends the five remaining moves. Check that the player can still choose an extended trace. [Refill checks](campaign-checklist.md#refill-recovery-and-board-accessibility)
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -29,7 +33,7 @@ On 163 Copper and Lead share the board with Vines and Gilding. This combination 
 | 179 | Normal | 8 × 7 | 36 | 9 bell, 3 salt, 3 stone, 3 tin, 3 shutter, 3 silver | 0 |
 | 180 | Normal | 8 × 8 | 36 | 3 copper ore, 3 iron, 3 vine, 3 bell, 4 silver | 0 |
 
-**162 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** Tap the Five at D4 to clear space under the Lead. D3, C4 and D5 hold Salt and C5 is a plain Cup. The first blast leaves all three deliveries to the player and a Salt trace at B2–B3 using the grain moved from C6. Normal Salt refills use an interval of six.
+**162 · Lead.** Tap the Five at D4. The lesson leaves all three deliveries and six Sulfur to collect. Ink spreads from three cells to four. The clear route continues with G2–G3–H3–H4–G4–G5–F5.
 
 The 175 lesson still opens with D4 and demonstrates exposed targets. [Advance](../mechanics.md#playable-harbour-road) also works on a return visit to a deal without elements.
 

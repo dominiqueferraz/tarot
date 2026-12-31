@@ -420,6 +420,7 @@ void main() {
       );
       final available = ranks.where((row) => int.parse(row[1]) <= i + 1);
       final cap = available.isEmpty ? 0 : int.parse(available.last.first);
+      expect(p.dropRank, cap, reason: p.id);
       expect(
         level.maxRank,
         mixes[i].contains('numbered') ? cap : 0,

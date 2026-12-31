@@ -889,6 +889,7 @@ extension ElementCascade on ElementDeal {
     _masked = other.masked;
     _quarterTurns = other.quarterTurns;
     _missedTurn = other._missedTurn;
+    _offeredControl = other._offeredControl;
     _outlinesForTurn = other._outlinesForTurn;
     facing
       ..clear()

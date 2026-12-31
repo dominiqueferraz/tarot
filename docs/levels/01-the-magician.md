@@ -1,6 +1,6 @@
 # I · The Magician · 025–050
 
-## Playable deals · version 118
+## Playable deals · version 119
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -35,7 +35,7 @@ On 046 the Magician can help reach Sulfur, Scrolls, Stone and Gilding. Check the
 | 049 | Extra Hard | 7 × 7 | 11 | 3 salt, 47 gilding, 3 sulfur, 3 scroll | 0 |
 | 050 | Normal | 8 × 8 | 36 | 3 sulfur, 3 scroll, 3 salt, 58 gilding | 0 |
 
-On 025, check a free kitten step toward the highest exposed rank and a deliberate escort on consecutive turns. Check the hat after an escape. See [Gilding](../mechanics.md#water-and-obstacles).
+On 025, compare a free kitten step toward the highest exposed rank with a deliberate escort. The three Scrolls at C1, D1 and E1 cover both opening Salt grains and a Coin.
 
 ## Earlier design and playtests
 

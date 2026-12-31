@@ -1,6 +1,6 @@
 # IV · The Emperor · 101–120
 
-## Playable deals · version 118
+## Playable deals · version 119
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -29,7 +29,7 @@ On 116 the blank at D4 can take a fill before the Emperor fires on turn two. The
 | 119 | Normal | 8 × 8 | 28 | 3 iron, 3 mercury, 10 copper ore, 6 salt | 0 |
 | 120 | Normal | 8 × 8 | 36 | 3 salt, 3 stone, 3 vine, 7 canal, 3 sulfur, 3 copper ore | 0 |
 
-The 118 Magician and companion routes now start with the hat at B2 and continue through B4–B5. Both reach the ram’s destination and meet the collection goals.
+On 118, the Magician starts at B2. The clear route opens with B4–A4 then A4–A5–A6. The alternate route starts with B4–B5 then B5–A5–A6.
 
 ## Earlier design and playtests
 

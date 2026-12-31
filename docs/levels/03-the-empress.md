@@ -1,6 +1,6 @@
 # III · The Empress · 076–100
 
-## Playable deals · version 118
+## Playable deals · version 119
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -34,7 +34,7 @@ On 089 the eaglet and a Scroll each offer an opening action. On 099 the player c
 | 099 | Normal | 8 × 8 | 30 | 54 gilding, 3 salt, 4 vine, 3 sulfur, 3 scroll | 0 |
 | 100 | Normal | 8 × 8 | 36 | eaglet, 3 salt, 9 sulfur, 3 stone, 3 copper ore | 0 |
 
-On 092, trace B6–B5–B4 to uncover the Cup, then close B4–E4–E6–B6–B4. The other two Vines start at F5 and G5 beside the teaching rectangle, within reach of the same working area. The three Scrolls stay clear of both gestures.
+On 092, trace B6–B5–B4 to uncover the Cup, then close B4–E4–E6–B6–B4. The other two Vines start at F5 and G5. The lesson clears two Vines in total. One remains alongside the Salt and Sulfur goals.
 
 ## Earlier design and playtests
 

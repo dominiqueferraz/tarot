@@ -224,7 +224,7 @@ void main() {
       for (final (rank, topic) in HelpMechanic.ranks.indexed) {
         expect(
           after.contains(topic),
-          level.maxRank >= rank + 2,
+          puzzle.dropRank >= rank + 2,
           reason: puzzle.id,
         );
       }
@@ -524,6 +524,9 @@ void main() {
         s.helpRectanglesTitle,
         s.elementWater,
         s.elementSlide,
+        s.helpTwoTitle,
+        s.helpThreeTitle,
+        s.helpCascadesTitle,
         s.helpDiamondsTitle,
         s.elementSalt,
         s.boardScroll,
@@ -543,7 +546,13 @@ void main() {
               .map((glyph) => glyph.tile);
           expect(tiles, isNotEmpty, reason: titles[page]);
           expect(
-            tiles.where((t) => !t.pip && !t.grain && t != ElementTile.water),
+            tiles.where(
+              (t) =>
+                  !t.pip &&
+                  !t.grain &&
+                  !(t.numbered && t.rank <= 3) &&
+                  t != ElementTile.water,
+            ),
             isEmpty,
             reason: titles[page],
           );
@@ -617,7 +626,7 @@ void main() {
           containsAll([s.elementSalt, s.elementSulfur, s.boardScroll]),
         );
         expect(pathTitles, isNot(contains(s.orchardVine)));
-        expect(pathTitles, isNot(contains(s.justiceTen)));
+        expect(pathTitles, contains(s.justiceTen));
         await tester.tap(find.byTooltip(s.close));
         await tester.pumpAndSettle();
         showElementHelp(

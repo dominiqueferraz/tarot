@@ -245,6 +245,7 @@ abstract interface class ReplayPolicy {
   bool get legacyIntervals;
   bool get legacySupply;
   bool get legacyRefillChoices;
+  bool get legacySpreadRecovery;
   bool get legacyLion;
   bool get legacyBands;
   bool get legacyShapeInterior;
@@ -767,6 +768,7 @@ class ElementDeal {
   bool get won =>
       (!level.hasCompanion || companionHome) &&
       level.goals.entries.every((e) => (progress[e.key] ?? 0) >= e.value);
+  bool _offeredControl = false;
   bool _takenOver = false;
   bool get takenOver => _takenOver;
   bool get finished => won || remaining == 0 || _takenOver;
@@ -2043,8 +2045,12 @@ class ElementDeal {
       level.stagedRefills && _elementSupply.containsKey(element)
       ? ElementLevel.stagedSupplyLimit - _elementSupply[element]!
       : board.length;
+  int get dropRank => _rules.replay?.legacySpreadRecovery == true
+      ? level.maxRank
+      : puzzle.dropRank;
+
   late final _ranksInRefill = [
-    for (var rank = 2; rank <= level.maxRank; rank++) rank,
+    for (var rank = 2; rank <= dropRank; rank++) rank,
   ];
 
   late final _rankSupply = RankSupply(_ranksInRefill);
@@ -2379,33 +2385,24 @@ class ElementDeal {
         moves < puzzle.compulsoryMoves) {
       _prepareLesson(incoming);
     }
-    if (!finished && poolGrew && !_hasMove) _takeOver(poolCells);
-    if (!finished && !_guidedSupply && !_hasRefillMove) {
-      if (stroke.kind == ElementMove.renew) {
-        _restorePair(preservePieces: true);
-      } else {
-        _restoreMove(incoming);
-      }
+    if (stroke.resolutions.any(
+      (wave) => wave.inkHits.isNotEmpty || wave.vineHits.isNotEmpty,
+    )) {
+      _offeredControl = false;
     }
+    if (!finished && poolGrew) _afterGrowth(poolCells, incoming);
+    _ensureMove(incoming, shuffle: stroke.kind == ElementMove.renew);
     if (!finished && branches != null && branches.length == branchCount) {
       _extendBranch(branches);
-      if (!finished &&
-          !legacyRefillChoices &&
-          !_guidedSupply &&
-          !_hasRefillMove) {
-        _restoreMove(incoming);
+      if (!finished && !legacyObstacleHits && branches.length != branchCount) {
+        _afterGrowth(branches, incoming);
       }
+      if (!legacyRefillChoices) _ensureMove(incoming);
       if (level.hasObstacleCounter) _countObstacles();
     }
     finishShapes?.call();
     _revealScrolls();
-    if (finishShapes != null &&
-        !legacyRefillChoices &&
-        !finished &&
-        !_guidedSupply &&
-        !_hasRefillMove) {
-      _restoreMove(incoming);
-    }
+    if (finishShapes != null && !legacyRefillChoices) _ensureMove(incoming);
     if (moves == legacySaltMoves) {
       for (var i = 0; i < board.length; i++) {
         if (board[i] == ElementTile.legacySemi) board[i] = ElementTile.semi;
@@ -2560,104 +2557,6 @@ class ElementDeal {
       for (final cell in best.path.where(incoming.contains)) {
         board[cell] = mark!;
       }
-    }
-  }
-
-  void _restoreMove(Set<int> incoming) {
-    final candidates = outlines
-        .where(
-          (o) =>
-              !o.diamond &&
-              !_blocked(o) &&
-              o.path.take(4).every((i) => board[i].pip),
-        )
-        .toList();
-    int cost(ElementOutline o, ElementTile suit) => o.path
-        .take(4)
-        .fold(
-          0,
-          (n, i) =>
-              n +
-              (board[i] == suit
-                  ? 0
-                  : incoming.contains(i)
-                  ? 1
-                  : 10),
-        );
-    ElementOutline? best;
-    var suit = ElementTile.wand, score = 100;
-    for (final o in candidates) {
-      for (final t in ElementTile.values.take(4)) {
-        final n = cost(o, t);
-        if (n < score) {
-          score = n;
-          best = o;
-          suit = t;
-        }
-      }
-    }
-    if (best != null) {
-      final previous = {for (final i in best.path) i: board[i]};
-      for (final i in best.path) {
-        board[i] = suit;
-      }
-      if (legacyRefillChoices || _hasRefillMove) return;
-      previous.forEach((i, tile) => board[i] = tile);
-    }
-    for (var i = 0; i < board.length; i++) {
-      if (!board[i].pip || covered(i)) continue;
-      for (final j in size.neighbours(i)) {
-        if (!fenced(i, j) &&
-            !covered(j) &&
-            (board[j].pip || board[j] == ElementTile.blank)) {
-          board[j] = board[i];
-          return;
-        }
-      }
-    }
-    _restorePair(preservePieces: false);
-  }
-
-  void _restorePair({required bool preservePieces}) {
-    for (var i = 0; i < board.length; i++) {
-      if (covered(i)) continue;
-      if (!board[i].pip && !(preservePieces && board[i].traceableElement)) {
-        continue;
-      }
-      final adjacent = size
-          .neighbours(i)
-          .where(
-            (j) =>
-                !fenced(i, j) &&
-                !covered(j) &&
-                !masked.contains(j) &&
-                j != animalCell &&
-                j != homeCell &&
-                !board[j].fixedObstacle &&
-                !presses.contains(j),
-          )
-          .firstOrNull;
-      final donor = board.indexed
-          .where(
-            (p) =>
-                p.$1 != i &&
-                !covered(p.$1) &&
-                !enclosedByFence(p.$1) &&
-                (preservePieces ? board[i].tracesWith(p.$2) : p.$2.pip),
-          )
-          .firstOrNull;
-      if (adjacent != null && donor != null) {
-        board[donor.$1] = board[adjacent];
-        board[adjacent] = preservePieces ? donor.$2 : board[i];
-        return;
-      }
-    }
-    final growth =
-        _propagator(Propagation.pool) ?? _propagator(Propagation.branch);
-    if (growth != null) {
-      _takeOver(growth.cells);
-    } else {
-      throw StateError('No connected pair of playable cells in ${puzzle.id}');
     }
   }
 

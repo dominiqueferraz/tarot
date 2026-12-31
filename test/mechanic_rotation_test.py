@@ -45,6 +45,14 @@ class MechanicRotationTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(trajectory(rows, obs, "stamp", registry()["stamp"]))
 
+    def test_numbered_drops_count_as_use_without_an_opening_slot(self):
+        rows = {i: [] for i in range(1, 19)}
+        obs = {i: (1, {"numbered": 1} if i == 18 else {}, {}) for i in rows}
+        series = list(trajectory(rows, obs, "numbered", registry()["numbered"]))
+        self.assertEqual(series[0]["level"], 5)
+        self.assertEqual(series[-1]["boards"], 0)
+        self.assertEqual(series[-1]["uses"], 1)
+
     def test_rank_use_is_observed_without_affecting_balance(self):
         plan = load_plan()
         rules = targets()

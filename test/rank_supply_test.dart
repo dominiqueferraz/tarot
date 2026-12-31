@@ -92,9 +92,10 @@ void main() {
                 !tile.blankCard && !tile.numbered) {
               continue;
             }
-            expect(deal.level.maxRank, greaterThan(0), reason: p.id);
             if (tile.numbered) {
-              expect(tile.rank, lessThanOrEqualTo(deal.level.maxRank));
+              expect(tile.rank, inInclusiveRange(2, p.dropRank), reason: p.id);
+            } else {
+              expect(deal.level.maxRank, greaterThan(0), reason: p.id);
             }
             if (tile == ElementTile.press) {
               expect(phase, greaterThanOrEqualTo(82));
