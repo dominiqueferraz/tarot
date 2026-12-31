@@ -474,6 +474,9 @@ enum SearchStyle { standard, patterns, intentions, personal }
 typedef Candidate = ({List<int> path, List<double> features});
 
 final class ChoiceProfile {
+  static const gainIndex = 7;
+  static const setupIndex = 11;
+  static const completionIndex = 22;
   static const weights = <double>[
     3.7184,
     2.2718,
@@ -544,6 +547,7 @@ final class ChoiceProfile {
   static Map<String, double> probabilities(
     Map<String, Candidate> choices, [
     List<double> parameters = weights,
+    double Function(Candidate)? adjustment,
   ]) {
     final scores = <String, double>{};
     for (final e in choices.entries) {
@@ -551,7 +555,7 @@ final class ChoiceProfile {
       for (final (i, x) in e.value.features.indexed) {
         value += parameters[i] * x;
       }
-      scores[e.key] = value;
+      scores[e.key] = value + (adjustment?.call(e.value) ?? 0);
     }
     if (scores.isEmpty) return {};
     final peak = scores.values.reduce(max);
@@ -1749,7 +1753,48 @@ final class BlindPlayer {
     if (personal != null && personal.isNotEmpty) {
       considered?.addAll(personal.values.map((c) => c.path));
       var draw = _random.nextDouble();
-      for (final e in ChoiceProfile.probabilities(personal).entries) {
+      final skillGap =
+          p.planning -
+          _Skill.learned(_practisedDeals, Persona.average).planning;
+      double adjust(Candidate option) {
+        final path = option.path;
+        final first = board[path.first];
+        final gain = option.features[ChoiceProfile.gainIndex];
+        final setup = option.features[ChoiceProfile.setupIndex];
+        final familiar = recalls(gesture(view, path));
+        final relevant =
+            _unfinished.isNotEmpty &&
+            path.any((i) => _unfinished.contains(board[i].goalKey));
+        return skillGap *
+                (gain +
+                    setup +
+                    option.features[ChoiceProfile.completionIndex]) +
+            (relevant ? .5 : 0) +
+            (interested &&
+                    (first.numbered ||
+                        board[path.last].blankCard ||
+                        path.first == path.last)
+                ? .5
+                : 0) -
+            (delayedLearning && !familiar
+                ? 1 - recognition(first.goalKey)
+                : 0) -
+            _rust *
+                (gain + setup + (first.numbered || path.length > 3 ? 1 : 0));
+      }
+
+      final modify =
+          skillGap != 0 ||
+          _rust != 0 ||
+          _unfinished.isNotEmpty ||
+          delayedLearning ||
+          interested;
+      final chances = ChoiceProfile.probabilities(
+        personal,
+        ChoiceProfile.weights,
+        modify ? adjust : null,
+      );
+      for (final e in chances.entries) {
         draw -= e.value;
         if (draw <= 0) return personal[e.key]!.path;
       }

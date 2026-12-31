@@ -6,6 +6,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'adaptive_calibration.dart';
 import 'blind_adapter.dart';
+import 'blind_calibration.dart' show calibrationPlayer;
 import 'blind_player.dart';
 import 'campaign_targets.dart';
 
@@ -96,17 +97,20 @@ Visit visit(
   ReturnWindow? window,
 ]) {
   int stars = 0, moves = 0, helpers = 0, assisted = 0, reduced = 0;
+  Iterable<Tile> unfinished = const [];
   for (var retry = 0; retry < 3; retry++) {
     player.beginDeal(
       seed * 100000 + index * 10 + retry,
       interest: index >= 99 ? 50 : 25,
       rust: rust,
       retry: retry > 0,
+      unfinished: unfinished,
     );
     final d = window == null
         ? TrialDeal(puzzle, h, retry)
         : ReturnDeal(puzzle, h, retry, window);
     d.run(player);
+    unfinished = remaining(d).keys;
     if (retry == 0) {
       stars = d.stars;
       final left = remaining(d);
@@ -151,7 +155,7 @@ List<String> simulateReturns(int seed) {
     Persona.expert,
   ]) {
     final history = History(System.adaptive);
-    final player = BlindPlayer(persona, seed);
+    final player = calibrationPlayer(persona, seed);
     for (var i = 0; i < starts.last + seed % 6; i++) {
       if (starts.contains(i + 1 - seed % 6)) {
         for (final recovery in Recovery.values) {

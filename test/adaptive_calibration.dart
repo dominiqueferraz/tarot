@@ -8,6 +8,7 @@ import 'package:tarot_squared/fool/element_level.dart'
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_adapter.dart';
+import 'blind_calibration.dart' show calibrationPlayer;
 import 'blind_player.dart';
 import 'calibration_profiles.dart';
 import 'campaign_targets.dart';
@@ -200,13 +201,10 @@ class TrialDeal extends ElementDeal {
           rejected.add(path);
           continue;
         }
-        final hint = view.hint;
-        showSuggestions =
-            showSuggestions &&
-            hint != null &&
-            hint.length == path.length &&
-            path.indexed.every((e) => hint[e.$1] == e.$2);
+        final followed = followsHint(view, path);
+        showSuggestions = showSuggestions && followed;
         final left = remaining(this);
+        player.accepted(view, path, left, followed: followed);
         player.observe(left);
         if (view.hint == null) {
           free++;
@@ -245,7 +243,7 @@ Table simulate(
           in adaptiveOnly
               ? const [System.adaptive, System.personalised]
               : System.values) {
-        final player = BlindPlayer(persona, n);
+        final player = calibrationPlayer(persona, n);
         final history = History(system);
         for (final (i, puzzle) in puzzles.indexed) {
           if (!persona.appliesTo(puzzle.id)) break;
@@ -254,13 +252,16 @@ Table simulate(
           final key =
               '$prefix${puzzle.id},${puzzle.difficulty.name},${persona.name},${system.name}';
           final r = rows.putIfAbsent(key, () => List.filled(14, 0));
+          Iterable<Tile> unfinished = const [];
           for (var retry = 0; retry < 3; retry++) {
             player.beginDeal(
               n * 100000 + i * 10 + retry,
               interest: interest,
               retry: retry > 0,
+              unfinished: unfinished,
             );
             final deal = TrialDeal(puzzle, history, retry)..run(player);
+            unfinished = remaining(deal).keys;
             if (retry == 0) {
               final old = history.changes;
               final left = remaining(deal);

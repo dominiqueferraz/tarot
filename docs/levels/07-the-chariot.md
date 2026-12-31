@@ -1,6 +1,6 @@
 # VII · The Chariot · 161–180
 
-## Playable deals · version 119
+## Playable deals · version 120
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -16,22 +16,22 @@ On 179, taking E1–F1 repeatedly after the seed 101 recovery spends the five re
 | 162 | Normal | 8 × 8 | 24 | 3 lead, 6 sulfur, 3 ink | 1 |
 | 163 | Hard | 8 × 8 | 24 | 3 copper ore, 3 lead, 3 vine, 61 gilding, 3 sulfur, 3 scroll | 0 |
 | 164 | Normal | 8 × 8 | 36 | 3 ink, 3 sulfur, 3 iron, 3 scroll, 3 bell, 4 stone | 0 |
-| 165 | Normal | 8 × 8 | 29 | 3 salt, 3 ink, 5 tin, 57 gilding | 0 |
+| 165 | Normal | 8 × 8 | 35 | 3 salt, 3 ink, 5 tin, 57 gilding | 0 |
 | 166 | Normal | 8 × 7 | 24 | 4 copper ore, 5 salt, 3 shutter, 3 stone, 50 gilding, 3 bell, 3 tin | 0 |
 | 167 | Normal | 8 × 7 | 24 | 7 canal, 10 silver, 3 bell, 3 scroll, 10 tin | 0 |
-| 168 | Hard | 8 × 8 | 18 | foals, 3 mercury, 3 copper ore, 4 canal, 3 sulfur, 3 tin | 0 |
-| 169 | Normal | 8 × 7 | 32 | 6 sulfur, 3 iron, 3 shield | 0 |
+| 168 | Hard | 8 × 8 | 20 | foals, 3 mercury, 3 copper ore, 4 canal, 3 sulfur, 3 tin | 0 |
+| 169 | Normal | 8 × 7 | 28 | 6 sulfur, 3 iron, 3 shield | 0 |
 | 170 | Normal | 8 × 7 | 36 | 3 shield, 4 tin, 3 shutter, 3 salt, 3 scroll | 0 |
-| 171 | Normal | 8 × 8 | 30 | 3 bell, 3 vine, 3 silver, 3 scroll, 4 copper ore, 4 shutter | 0 |
+| 171 | Normal | 8 × 8 | 28 | 3 bell, 3 vine, 3 silver, 3 scroll, 4 copper ore, 4 shutter | 0 |
 | 172 | Normal | 8 × 7 | 36 | 6 copper ore, 4 iron, 3 tin, 3 silver, 3 scroll | 0 |
-| 173 | Hard | 8 × 8 | 22 | 3 lead, 3 ink, 5 canal, 9 tin, 3 bell, 3 silver, 3 copper ore | 0 |
-| 174 | Normal | 8 × 8 | 24 | foals, 3 mercury, 3 iron, 3 salt, 4 sulfur | 0 |
+| 173 | Hard | 8 × 8 | 21 | 3 lead, 3 ink, 5 canal, 9 tin, 3 bell, 3 silver, 3 copper ore | 0 |
+| 174 | Normal | 8 × 8 | 31 | foals, 3 mercury, 3 iron, 3 salt, 4 sulfur | 0 |
 | 175 | Normal | 8 × 7 | 34 | 3 lead, 4 sulfur, 3 scroll | 0 |
-| 176 | Normal | 8 × 7 | 36 | 3 lead, 4 silver, 3 bell, 3 shield, 3 salt, 3 stone, 3 tin | 0 |
-| 177 | Normal | 8 × 7 | 24 | 3 shield, 3 copper ore, 3 salt, 51 gilding | 0 |
+| 176 | Normal | 8 × 7 | 31 | 3 lead, 4 silver, 3 bell, 3 shield, 3 salt, 3 stone, 3 tin | 0 |
+| 177 | Normal | 8 × 7 | 31 | 3 shield, 3 copper ore, 3 salt, 51 gilding | 0 |
 | 178 | Normal | 8 × 7 | 36 | foals, 3 lead, 4 sulfur, 3 shutter, 3 silver | 0 |
 | 179 | Normal | 8 × 7 | 36 | 9 bell, 3 salt, 3 stone, 3 tin, 3 shutter, 3 silver | 0 |
-| 180 | Normal | 8 × 8 | 36 | 3 copper ore, 3 iron, 3 vine, 3 bell, 4 silver | 0 |
+| 180 | Normal | 8 × 8 | 31 | 3 copper ore, 3 iron, 3 vine, 3 bell, 4 silver | 0 |
 
 **162 · Lead.** Tap the Five at D4. The lesson leaves all three deliveries and six Sulfur to collect. Ink spreads from three cells to four. The clear route continues with G2–G3–H3–H4–G4–G5–F5.
 

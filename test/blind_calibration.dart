@@ -23,12 +23,14 @@ BlindPlayer calibrationPlayer(
   Persona persona,
   int seed, {
   int interest = 0,
+  bool delayedLearning = false,
   SearchStyle style = calibrationStyle,
 }) => BlindPlayer(
   persona,
   seed,
   interest: interest,
-  style: persona == Persona.average ? style : SearchStyle.standard,
+  style: style,
+  delayedLearning: delayedLearning,
 );
 
 typedef Result = ({
@@ -127,10 +129,7 @@ Result playBlind(
       final passed =
           watch && paths!.length > 1 && !scores(path) && paths.any(scores);
       if (d.play(path)) {
-        final followed =
-            view.hint != null &&
-            view.hint!.length == path.length &&
-            path.indexed.every((e) => view.hint![e.$1] == e.$2);
+        final followed = followsHint(view, path);
         if (!followed) independentMoves++;
         if (showSuggestions) {
           showSuggestions =

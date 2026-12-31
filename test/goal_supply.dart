@@ -21,7 +21,7 @@ void main() {
     );
   for (final pace in RefillPace.values) {
     for (final seed in [0, 1, 10000, 10001]) {
-      final player = BlindPlayer(Persona.average, seed);
+      final player = calibrationPlayer(Persona.average, seed);
       for (final (i, p) in catalog.puzzles.indexed) {
         final q = pace.targets(p);
         final deal = ElementDeal(

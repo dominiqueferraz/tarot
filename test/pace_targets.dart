@@ -20,7 +20,7 @@ Counts sample(int start, int end, int attempts, List<Persona> players) {
   for (var seed = start; seed < end; seed++) {
     for (final persona in players) {
       final history = CampaignPace();
-      final player = BlindPlayer(persona, seed);
+      final player = calibrationPlayer(persona, seed);
       for (final (i, puzzle) in puzzles.indexed) {
         if (!persona.appliesTo(puzzle.id)) break;
         Iterable<Tile> unfinished = const [];

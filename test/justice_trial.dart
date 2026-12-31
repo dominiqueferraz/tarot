@@ -6,6 +6,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_adapter.dart';
+import 'blind_calibration.dart' show calibrationPlayer;
 import 'replay_deal.dart';
 import 'blind_player.dart';
 
@@ -158,7 +159,7 @@ void main(List<String> args) {
           final d = Trial(p, p.elements.chooseRefillSeed(Random(seed)))
             ..seedInk(count.abs(), rng);
           if (opening && d.openRoute()) opened++;
-          final player = BlindPlayer(Persona.average, seed);
+          final player = calibrationPlayer(Persona.average, seed);
           var high = count.abs();
           while (!d.finished) {
             final view = visible(d, null, d.ink);
@@ -189,7 +190,14 @@ void main(List<String> args) {
                 };
                 d.spread(hits, rng, capped: count < 0);
                 high = max(high, d.ink.length);
-                player.observe(remaining(d));
+                final left = remaining(d);
+                player.accepted(
+                  view,
+                  path,
+                  left,
+                  followed: followsHint(view, path),
+                );
+                player.observe(left);
                 moved = true;
                 break;
               }

@@ -3,6 +3,13 @@ import 'package:tarot_squared/fool/element_level.dart';
 
 import 'blind_player.dart';
 
+bool followsHint(View view, List<int> path) {
+  final hint = view.hint;
+  return hint != null &&
+      hint.length == path.length &&
+      path.indexed.every((e) => hint[e.$1] == e.$2);
+}
+
 extension VisiblePiece on ElementTile {
   Tile get visibleTile => _tiles[index];
 }

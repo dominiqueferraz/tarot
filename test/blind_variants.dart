@@ -106,7 +106,7 @@ List<String> _run(Variant variant, int draw, int count) {
   final samples = [for (final _ in puzzles) Sample()];
   for (var i = 0; i < count; i++) {
     final seed = 20000 + draw * count + i;
-    final player = BlindPlayer(Persona.average, seed);
+    final player = calibrationPlayer(Persona.average, seed);
     for (final (index, puzzle) in puzzles.indexed) {
       player.beginDeal(seed);
       samples[index].play(puzzle, player);

@@ -1,6 +1,6 @@
 # V · The Pope · 121–140
 
-## Playable deals · version 119
+## Playable deals · version 120
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,26 +8,26 @@ On 138 Vines grow while the player works on Salt, Bell and Gilding. On 139 the e
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 121 | Hard | 6 × 7 | 24 | elephant, 3 scroll, 4 copper ore | 0 |
-| 122 | Normal | 7 × 6 | 24 | 17 sulfur, 15 tin, 3 shutter | 1 |
+| 121 | Hard | 6 × 7 | 16 | elephant, 3 scroll, 4 copper ore | 0 |
+| 122 | Normal | 7 × 6 | 26 | 17 sulfur, 15 tin, 3 shutter | 1 |
 | 123 | Normal | 7 × 7 | 24 | 46 gilding, 3 tin, 3 sulfur, 3 scroll | 0 |
 | 124 | Normal | 8 × 8 | 36 | 3 mercury, 3 scroll, 3 copper ore, 3 stone, 4 tin, 3 salt, 3 sulfur | 0 |
 | 125 | Normal | 8 × 8 | 36 | 3 vine, 4 salt, 3 stone, 3 shutter, 3 scroll | 0 |
-| 126 | Hard | 7 × 7 | 24 | 4 copper ore, 4 stone, 4 canal, 3 scroll, 3 shutter, 3 sulfur | 0 |
-| 127 | Normal | 8 × 8 | 30 | 4 iron, 3 copper ore, 59 gilding, 3 vine, 3 tin | 0 |
-| 128 | Normal | 8 × 7 | 24 | elephant, 10 sulfur, 7 tin, 3 shutter, 3 iron | 0 |
-| 129 | Normal | 8 × 8 | 24 | 9 sulfur, 3 bell, 3 mercury | 0 |
+| 126 | Hard | 7 × 7 | 22 | 4 copper ore, 4 stone, 4 canal, 3 scroll, 3 shutter, 3 sulfur | 0 |
+| 127 | Normal | 8 × 8 | 34 | 4 iron, 3 copper ore, 59 gilding, 3 vine, 3 tin | 0 |
+| 128 | Normal | 8 × 7 | 28 | elephant, 10 sulfur, 7 tin, 3 shutter, 3 iron | 0 |
+| 129 | Normal | 8 × 8 | 27 | 9 sulfur, 3 bell, 3 mercury | 0 |
 | 130 | Normal | 8 × 8 | 26 | 4 vine, 6 bell, 3 iron, 3 tin, 3 scroll | 0 |
-| 131 | Normal | 8 × 8 | 30 | 6 sulfur, 3 mercury, 7 canal, 4 salt, 3 shutter, 3 copper ore | 0 |
+| 131 | Normal | 8 × 8 | 35 | 6 sulfur, 3 mercury, 7 canal, 4 salt, 3 shutter, 3 copper ore | 0 |
 | 132 | Extra Hard | 8 × 8 | 15 | 3 salt, 3 iron, 3 stone, 61 gilding, 3 vine, 3 tin, 3 shutter | 0 |
 | 133 | Normal | 7 × 8 | 36 | 3 copper ore, 5 stone, 54 gilding, 3 tin, 3 scroll | 0 |
-| 134 | Normal | 8 × 8 | 36 | elephant, 3 salt, 3 shutter, 3 bell, 4 mercury, 4 canal | 0 |
-| 135 | Normal | 7 × 7 | 35 | 16 sulfur, 6 tin, 3 scroll | 0 |
+| 134 | Normal | 8 × 8 | 36 | elephant, 3 salt, 3 shutter, 3 bell, 3 mercury, 4 canal | 0 |
+| 135 | Normal | 7 × 7 | 31 | 15 sulfur, 6 tin, 3 scroll | 0 |
 | 136 | Normal | 8 × 8 | 36 | 9 copper ore, 3 stone, 3 mercury, 3 iron, 3 shutter, 4 salt, 10 tin | 0 |
-| 137 | Normal | 7 × 7 | 24 | 6 bell, 4 iron, 6 tin, 4 copper ore, 4 salt | 0 |
-| 138 | Normal | 8 × 8 | 30 | 3 bell, 3 vine, 6 salt, 57 gilding | 0 |
-| 139 | Normal | 7 × 8 | 36 | elephant, 3 copper ore, 3 bell, 3 iron, 4 tin | 0 |
-| 140 | Normal | 8 × 8 | 32 | 8 sulfur, 3 iron, 3 mercury, 3 stone, 7 tin, 9 salt | 0 |
+| 137 | Normal | 7 × 7 | 24 | 6 bell, 4 iron, 6 tin, 4 copper ore, 6 salt | 0 |
+| 138 | Normal | 8 × 8 | 36 | 3 bell, 3 vine, 4 salt, 57 gilding | 0 |
+| 139 | Normal | 7 × 8 | 32 | elephant, 3 copper ore, 3 bell, 3 iron, 4 tin | 0 |
+| 140 | Normal | 8 × 8 | 31 | 8 sulfur, 3 iron, 3 mercury, 3 stone, 7 tin, 9 salt | 0 |
 
 On 125, the clear and alternate routes both close A3–H3–H7–A7–A3. Compare F8–F7–E7 with C7–C6–D6 on the second turn as the player manages Vine growth.
 

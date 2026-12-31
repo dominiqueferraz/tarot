@@ -1,6 +1,6 @@
 # I · The Magician · 025–050
 
-## Playable deals · version 119
+## Playable deals · version 120
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,32 +8,32 @@ On 046 the Magician can help reach Sulfur, Scrolls, Stone and Gilding. Check the
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 025 | Normal | 6 × 7 | 36 | kitten, 4 salt, 3 scroll | 0 |
-| 026 | Normal | 7 × 6 | 24 | 4 salt, 7 sulfur, 40 gilding | 4 |
-| 027 | Normal | 7 × 7 | 36 | 3 salt, 5 sulfur, 3 scroll, 13 coin | 0 |
-| 028 | Normal | 8 × 8 | 25 | 5 salt, 7 sulfur, 60 gilding, 13 sword | 0 |
-| 029 | Normal | 6 × 7 | 24 | 6 salt, 10 sulfur, 3 stone | 0 |
-| 030 | Normal | 6 × 6 | 34 | 13 salt, 13 sulfur, 4 stone, 13 wand | 0 |
-| 031 | Normal | 8 × 7 | 27 | 3 salt, 5 sulfur, 50 gilding, 13 sword | 0 |
-| 032 | Normal | 7 × 7 | 33 | 3 salt, 3 sulfur, 3 scroll, 13 cup | 0 |
+| 025 | Normal | 6 × 7 | 36 | kitten, 6 salt, 3 scroll | 0 |
+| 026 | Normal | 7 × 6 | 29 | 3 salt, 7 sulfur, 40 gilding | 4 |
+| 027 | Normal | 7 × 7 | 36 | 3 salt, 5 sulfur, 3 scroll, 11 coin | 0 |
+| 028 | Normal | 8 × 8 | 27 | 3 salt, 7 sulfur, 60 gilding, 13 sword | 0 |
+| 029 | Normal | 6 × 7 | 26 | 6 salt, 10 sulfur, 3 stone | 0 |
+| 030 | Normal | 6 × 6 | 36 | 13 salt, 13 sulfur, 4 stone, 8 wand | 0 |
+| 031 | Normal | 8 × 7 | 36 | 3 salt, 5 sulfur, 50 gilding, 13 sword | 0 |
+| 032 | Normal | 7 × 7 | 31 | 3 salt, 3 sulfur, 3 scroll, 13 cup | 0 |
 | 033 | Normal | 6 × 7 | 30 | kitten, 7 salt, 8 sulfur, 3 stone | 0 |
 | 034 | Normal | 8 × 6 | 36 | 5 salt, 3 sulfur, 3 scroll | 2 |
-| 035 | Hard | 7 × 8 | 23 | 3 sulfur, 52 gilding, 3 salt, 13 sword | 0 |
-| 036 | Normal | 7 × 6 | 32 | 10 salt, 11 sulfur, 3 stone, 13 coin | 1 |
-| 037 | Normal | 6 × 7 | 24 | 3 salt, 6 sulfur, 39 gilding, 13 sword | 0 |
-| 038 | Normal | 8 × 8 | 32 | 3 salt, 3 scroll, 3 stone, 4 sulfur | 0 |
+| 035 | Hard | 7 × 8 | 24 | 3 sulfur, 52 gilding, 3 salt, 10 sword | 0 |
+| 036 | Normal | 7 × 6 | 34 | 10 salt, 11 sulfur, 3 stone, 13 coin | 1 |
+| 037 | Normal | 6 × 7 | 29 | 3 salt, 6 sulfur, 39 gilding, 13 sword | 0 |
+| 038 | Normal | 8 × 8 | 36 | 3 salt, 3 scroll, 3 stone, 4 sulfur | 0 |
 | 039 | Normal | 7 × 6 | 31 | 3 salt, 5 sulfur, 3 scroll | 0 |
 | 040 | Normal | 7 × 7 | 36 | kitten, 4 sulfur, 3 scroll, 3 salt | 0 |
 | 041 | Normal | 6 × 6 | 36 | 3 salt, 3 scroll, 3 sulfur, 34 gilding | 0 |
-| 042 | Hard | 6 × 7 | 18 | 3 sulfur, 3 salt, 4 stone, 3 scroll | 0 |
-| 043 | Normal | 7 × 7 | 24 | 3 salt, 4 sulfur, 3 scroll | 2 |
+| 042 | Hard | 6 × 7 | 24 | 3 sulfur, 5 salt, 4 stone, 3 scroll | 0 |
+| 043 | Normal | 7 × 7 | 34 | 3 salt, 4 sulfur, 3 scroll | 2 |
 | 044 | Normal | 6 × 7 | 36 | 5 sulfur, 3 scroll, 3 salt, 3 stone | 0 |
-| 045 | Normal | 7 × 6 | 25 | 3 salt, 4 sulfur, 3 scroll | 1 |
+| 045 | Normal | 7 × 6 | 26 | 3 salt, 4 sulfur, 3 scroll | 1 |
 | 046 | Normal | 7 × 7 | 36 | 3 sulfur, 3 scroll, 3 stone, 45 gilding | 0 |
-| 047 | Normal | 6 × 7 | 36 | kitten, 4 sulfur, 3 salt, 3 scroll | 0 |
+| 047 | Normal | 6 × 7 | 24 | kitten, 4 sulfur, 3 salt, 3 scroll | 0 |
 | 048 | Normal | 8 × 8 | 36 | 8 salt, 3 scroll, 7 sulfur, 53 gilding | 0 |
-| 049 | Extra Hard | 7 × 7 | 11 | 3 salt, 47 gilding, 3 sulfur, 3 scroll | 0 |
-| 050 | Normal | 8 × 8 | 36 | 3 sulfur, 3 scroll, 3 salt, 58 gilding | 0 |
+| 049 | Extra Hard | 7 × 7 | 15 | 3 salt, 47 gilding, 3 sulfur, 3 scroll | 0 |
+| 050 | Normal | 8 × 8 | 36 | 3 sulfur, 3 scroll, 4 salt, 58 gilding | 0 |
 
 On 025, compare a free kitten step toward the highest exposed rank with a deliberate escort. The three Scrolls at C1, D1 and E1 cover both opening Salt grains and a Coin.
 

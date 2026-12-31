@@ -155,9 +155,9 @@ void main() {
     'the current arm agrees with the unmodified play loop on every board',
     () {
       for (final (i, puzzle) in puzzles.indexed) {
-        final normal = playBlind(puzzle, BlindPlayer(Persona.average, i));
+        final normal = playBlind(puzzle, calibrationPlayer(Persona.average, i));
         final trial = TrialDeal(puzzle, History(System.current), 0)
-          ..run(BlindPlayer(Persona.average, i));
+          ..run(calibrationPlayer(Persona.average, i));
         expect(trial.stars, normal.stars, reason: puzzle.id);
         expect(trial.moves, normal.moves, reason: puzzle.id);
         expect(remaining(trial), normal.left, reason: puzzle.id);

@@ -19,7 +19,7 @@ Future<void> main(List<String> args) async {
   output.writeln('level,attempt,rank,opening,arrivals,trace_fills,other_fills');
   for (var k = 0; k < attempts; k++) {
     final seed = k ~/ 2 + (k.isOdd ? 10000 : 0);
-    final player = BlindPlayer(Persona.average, seed);
+    final player = calibrationPlayer(Persona.average, seed);
     for (final (i, p) in puzzles.indexed) {
       final deal = ElementDeal(
         p,

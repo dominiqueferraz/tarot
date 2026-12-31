@@ -1,6 +1,6 @@
 # IV · The Emperor · 101–120
 
-## Playable deals · version 119
+## Playable deals · version 120
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,25 +8,25 @@ On 116 the blank at D4 can take a fill before the Emperor fires on turn two. The
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 101 | Normal | 8 × 8 | 35 | ram, 4 mercury, 3 shutter | 0 |
-| 102 | Normal | 6 × 6 | 24 | 7 salt, 10 sulfur, 3 iron | 2 |
+| 101 | Normal | 8 × 8 | 28 | ram, 4 mercury, 3 shutter | 0 |
+| 102 | Normal | 6 × 6 | 24 | 8 salt, 10 sulfur, 3 iron | 2 |
 | 103 | Hard | 8 × 8 | 24 | 3 iron, 3 copper ore, 3 stone, 57 gilding, 3 vine, 3 scroll, 3 shutter | 0 |
 | 104 | Normal | 8 × 8 | 30 | 9 canal, 4 salt, 4 mercury, 3 stone, 3 copper ore, 3 sulfur | 0 |
 | 105 | Normal | 8 × 8 | 36 | 3 copper ore, 4 mercury, 3 stone, 3 scroll, 3 shutter | 0 |
 | 106 | Normal | 7 × 7 | 36 | 3 copper ore, 39 gilding, 3 salt, 3 sulfur, 3 scroll | 0 |
 | 107 | Normal | 8 × 8 | 36 | 3 iron, 4 sulfur, 3 copper ore, 3 vine, 3 salt, 4 canal | 0 |
-| 108 | Hard | 8 × 8 | 24 | ram, 4 sulfur, 3 mercury, 3 shutter, 3 scroll | 0 |
-| 109 | Normal | 8 × 8 | 28 | 7 salt, 3 stone, 3 mercury | 0 |
-| 110 | Normal | 8 × 8 | 36 | 3 mercury, 8 canal, 3 iron, 3 scroll, 3 shutter, 3 copper ore | 0 |
+| 108 | Hard | 8 × 8 | 19 | ram, 4 sulfur, 4 mercury, 3 shutter, 3 scroll | 0 |
+| 109 | Normal | 8 × 8 | 31 | 4 salt, 3 stone, 3 mercury | 0 |
+| 110 | Normal | 8 × 8 | 35 | 3 mercury, 8 canal, 3 iron, 3 scroll, 3 shutter, 3 copper ore | 0 |
 | 111 | Normal | 8 × 8 | 36 | 3 salt, 3 sulfur, 3 shutter, 3 copper ore, 3 vine, 3 stone, 4 canal | 0 |
 | 112 | Normal | 8 × 8 | 36 | 3 stone, 3 vine, 3 scroll, 4 copper ore | 0 |
 | 113 | Hard | 7 × 7 | 24 | ram, 3 salt, 3 sulfur, 3 iron, 4 copper ore | 0 |
-| 114 | Normal | 8 × 8 | 36 | 3 vine, 3 stone, 3 copper ore, 4 canal, 3 shutter, 3 salt | 0 |
-| 115 | Normal | 7 × 6 | 24 | 9 salt, 7 sulfur, 3 iron | 0 |
+| 114 | Normal | 8 × 8 | 32 | 3 vine, 3 stone, 3 copper ore, 4 canal, 3 shutter, 3 salt | 0 |
+| 115 | Normal | 7 × 6 | 33 | 9 salt, 7 sulfur, 3 iron | 0 |
 | 116 | Normal | 8 × 8 | 36 | 3 sulfur, 3 stone, 3 shutter, 3 copper ore, 52 gilding | 0 |
 | 117 | Normal | 7 × 7 | 36 | 3 salt, 3 iron, 38 gilding, 3 copper ore, 3 sulfur | 0 |
-| 118 | Normal | 8 × 8 | 36 | ram, 3 copper ore, 3 shutter, 4 mercury, 3 salt, 3 sulfur | 0 |
-| 119 | Normal | 8 × 8 | 28 | 3 iron, 3 mercury, 10 copper ore, 6 salt | 0 |
+| 118 | Normal | 8 × 8 | 32 | ram, 3 copper ore, 3 shutter, 4 mercury, 3 salt, 3 sulfur | 0 |
+| 119 | Normal | 8 × 8 | 30 | 3 iron, 3 mercury, 10 copper ore, 6 salt | 0 |
 | 120 | Normal | 8 × 8 | 36 | 3 salt, 3 stone, 3 vine, 7 canal, 3 sulfur, 3 copper ore | 0 |
 
 On 118, the Magician starts at B2. The clear route opens with B4–A4 then A4–A5–A6. The alternate route starts with B4–B5 then B5–A5–A6.

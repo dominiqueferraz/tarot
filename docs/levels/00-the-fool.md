@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 119
+## Playable deals · version 120
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -18,19 +18,19 @@ Only Salt is available on 011 and 012. Scrolls join on 013. The last suit quota 
 | 008 | Normal | 6 × 7 | 24 | 16 coin, 20 cup | 0 |
 | 009 | Normal | 8 × 8 | 36 | puppy, 29 coin | 0 |
 | 010 | Normal | 8 × 8 | 24 | 18 wand, 9 sword, 16 coin | 0 |
-| 011 | Normal | 8 × 6 | 32 | 16 salt, 19 wand | 3 |
-| 012 | Normal | 6 × 5 | 36 | 9 salt, 18 cup | 0 |
+| 011 | Normal | 8 × 6 | 36 | 16 salt, 17 wand | 3 |
+| 012 | Normal | 6 × 5 | 36 | 7 salt, 18 cup | 0 |
 | 013 | Normal | 6 × 6 | 36 | 5 salt, 3 scroll | 0 |
 | 014 | Normal | 6 × 5 | 36 | 5 salt, 3 scroll | 0 |
-| 015 | Normal | 7 × 5 | 36 | 5 salt, 3 coin, 3 scroll | 0 |
-| 016 | Normal | 7 × 7 | 33 | 13 salt, 3 scroll | 1 |
+| 015 | Normal | 7 × 5 | 36 | 4 salt, 3 coin, 3 scroll | 0 |
+| 016 | Normal | 7 × 7 | 33 | 8 salt, 3 scroll | 1 |
 | 017 | Hard | 7 × 6 | 24 | puppy, 5 salt, 3 scroll | 0 |
-| 018 | Normal | 8 × 8 | 32 | 8 salt, 15 coin, 4 scroll | 0 |
+| 018 | Normal | 8 × 8 | 36 | 6 salt, 15 coin, 4 scroll | 0 |
 | 019 | Normal | 8 × 6 | 32 | 10 salt, 3 scroll | 1 |
-| 020 | Normal | 8 × 8 | 35 | 6 salt, 3 scroll, 9 wand | 0 |
-| 021 | Normal | 7 × 7 | 28 | 9 salt, 48 gilding | 0 |
-| 022 | Normal | 7 × 6 | 36 | puppy, 9 salt, 3 scroll | 0 |
-| 023 | Normal | 7 × 7 | 27 | 8 salt, 43 gilding | 0 |
+| 020 | Normal | 8 × 8 | 35 | 5 salt, 3 scroll, 9 wand | 0 |
+| 021 | Normal | 7 × 7 | 36 | 8 salt, 48 gilding | 0 |
+| 022 | Normal | 7 × 6 | 36 | puppy, 8 salt, 3 scroll | 0 |
+| 023 | Normal | 7 × 7 | 36 | 8 salt, 43 gilding | 0 |
 | 024 | Hard | 8 × 8 | 24 | 8 salt, 4 scroll | 0 |
 
 ### 005 · The Ferryman’s Fare

@@ -20,7 +20,7 @@ List<List<int>> _run(String source, int first, int end) {
   for (var n = first; n < end; n++) {
     final seed = 60000 + n;
     for (final mode in Learning.values) {
-      final player = BlindPlayer(
+      final player = calibrationPlayer(
         Persona.average,
         seed,
         delayedLearning: mode != Learning.benchmark,

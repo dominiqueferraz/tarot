@@ -57,7 +57,7 @@ Map<String, Object> sample(
   final puzzles = PuzzleCatalog.parse(source).puzzles;
   final players = <String, Object>{};
   for (final seed in seeds) {
-    final player = BlindPlayer(Persona.average, seed, style: style);
+    final player = calibrationPlayer(Persona.average, seed, style: style);
     final pace = CampaignPace();
     final outcomes = <String, Object>{};
     for (final (i, puzzle) in puzzles.indexed) {

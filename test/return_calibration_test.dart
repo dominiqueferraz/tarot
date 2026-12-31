@@ -119,7 +119,7 @@ void main() {
     final old = History(System.adaptive)
       ..support = -2
       ..errors.add(-.25);
-    final player = BlindPlayer(Persona.experienced, 11);
+    final player = calibrationPlayer(Persona.experienced, 11);
     final a = snapshot(old);
     a.record(.75, 0, {}, {});
     a.support++;

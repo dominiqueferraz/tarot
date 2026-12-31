@@ -12,26 +12,19 @@ import 'blind_metrics.dart';
 import 'blind_player.dart';
 
 void main() {
-  test(
-    'provisional calibration uses personal play only for the average cohort',
-    () {
-      expect(
-        calibrationPlayer(Persona.average, 42).fork().style,
-        SearchStyle.personal,
-      );
-      expect(
-        calibrationPlayer(
-          Persona.average,
-          42,
-          style: SearchStyle.standard,
-        ).style,
-        SearchStyle.standard,
-      );
-      for (final persona in Persona.values.where((p) => p != Persona.average)) {
-        expect(calibrationPlayer(persona, 42).style, SearchStyle.standard);
-      }
-    },
-  );
+  test('all calibration cohorts share personal play and retain the standard control', () {
+    expect(
+      calibrationPlayer(Persona.average, 42).fork().style,
+      SearchStyle.personal,
+    );
+    expect(
+      calibrationPlayer(Persona.average, 42, style: SearchStyle.standard).style,
+      SearchStyle.standard,
+    );
+    for (final persona in Persona.values.where((p) => p != Persona.average)) {
+      expect(calibrationPlayer(persona, 42).style, SearchStyle.personal);
+    }
+  });
 
   test('the player runs with only visible data and the Dart SDK', () async {
     final scratch = Directory.systemTemp.createTempSync('blind-player-');
@@ -300,6 +293,45 @@ void main() {
         ).choose(view),
       );
     }
+  });
+
+  test('personal choices respond to experience and return rust', () {
+    final view = position(
+      const VisibleSize(3, 2),
+      [Tile.cup, Tile.cup, Tile.coin, Tile.wand, Tile.wand, Tile.sword],
+      goals: {Tile.cup: 2},
+    );
+    int hits(Persona persona, {double rust = 0}) => [
+      for (var seed = 0; seed < 128; seed++)
+        (calibrationPlayer(
+          persona,
+          seed,
+        )..beginDeal(seed, rust: rust)).choose(view),
+    ].where((path) => path != null && path.contains(0)).length;
+    expect(hits(Persona.beginner), hits(Persona.average));
+    expect(hits(Persona.expert), greaterThan(hits(Persona.average)));
+    expect(hits(Persona.average, rust: 1), lessThan(hits(Persona.average)));
+  });
+
+  test('a targeted retry favours the unfinished suit on a fitted board', () {
+    final view = position(
+      const VisibleSize(3, 2),
+      [Tile.cup, Tile.cup, Tile.coin, Tile.wand, Tile.wand, Tile.sword],
+      goals: {Tile.cup: 3, Tile.wand: 3},
+    );
+    expect(ChoiceProfile.supports(view), isTrue);
+    int cups(List<Tile> unfinished) {
+      var count = 0;
+      for (var seed = 0; seed < 128; seed++) {
+        final player = calibrationPlayer(Persona.average, seed)
+          ..beginDeal(seed, retry: true, unfinished: unfinished);
+        if (player.choose(view)!.contains(0)) count++;
+      }
+      return count;
+    }
+
+    expect(cups([Tile.cup]), greaterThan(cups([])));
+    expect(cups([Tile.wand]), lessThan(cups([])));
   });
 
   test('a continuous suit can reach home beyond ordinary search depth', () {

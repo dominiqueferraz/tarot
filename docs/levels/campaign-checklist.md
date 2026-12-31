@@ -2,6 +2,39 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Campaign recalibration · December 31 · version 120
+
+The owner requested the [personal simulation](../product-requirements.md#level-validation) across skill groups and experiments. Keep the standard simulation for comparison. The choice fit comes from one player. Differences across skill groups are model assumptions.
+
+Reviewed all 260 deals. Changes affect 180, with overlapping adjustments to 103 move budgets, 81 piece layouts and 45 goal quantities. Some levels also move obstacles or change their facing. On 139 the elephant starts at A5 with home at B7. The Iron blocks the direct route. The tests exercise a continuous path over twelve cells and a winning Bell interaction. All tiers, board silhouettes, goal families, lessons, assistance, refill settings and seed policies are unchanged. The [119 board patches](../../test/fixtures/saved_deals.json) reproduce all previous definitions. Incompatible runs restart at 001.
+
+- [x] Flutter analysis and 576 regression tests passed. These cover the player, campaign rules, route outcomes, goal examples, save compatibility, audio and selected lesson interactions.
+- [x] Ran the adaptive, return, learning, variation, refill pace, goal supply, card arrival and Justice experiments during tuning. These were execution checks. Only the campaign reports below describe the final catalog.
+- [x] The ordinary audit passed with zero confirmed difficulty misses. The choice report covers 128 players per profile. The mechanic check uses the average profile.
+- [x] The independent difficulty check passed with zero confirmed misses.
+- [ ] Validate the forecasts against new human first attempts. Full manual playback on devices remains open.
+
+The [per-level audit](goal-review-120.csv) uses two groups of 256 average players. The second report uses a separate seed offset. Both cohorts were reused to compare the final 035 opening, so treat these as calibration results. A further 512 players at offset 29,700,000 cleared the revised 035 opening 254 times and the previous candidate 228 times on matched draws.
+
+| Seed offset | First wins | Holdout wins | In band | Outside without confirmation | Confirmed |
+|---|---:|---:|---:|---:|---:|
+| 0 | 49,348 | 49,673 | 195 | 65 | 0 |
+| 21,500,000 | 49,675 | 49,479 | 197 | 63 | 0 |
+
+Of 260 deals, 168 fell inside their bands in both runs. Another 36 fell outside on the same side in both runs. These are priorities for human playtesting. The campaign mechanic check passed. Press use over 192–211 rose from 6.56% to 8.44%, still below the 10% target for that window.
+
+Ordinary first attempts yielded 99,021 wins in 133,120 starts (74.38%). Of these wins, 30,675 earned one star, 21,907 earned two and 46,439 earned three. There were 140 wins in four or fewer moves. On 34,099 first losses, retries prioritising unfinished goals won 24,702 times and the paired control won 23,992. With the targeted retry 92.94% cleared within two attempts.
+
+The separate pace experiment used 24 players per profile from seed 3,600,000 with up to two attempts. Only first attempts appear below. Retries influence later pace in this experiment. Beginners stop at 030.
+
+| Profile | Onboarding | Normal | Hard | Extra Hard |
+|---|---:|---:|---:|---:|
+| Beginner | 98.75% | 76.85% | 37.50% | — |
+| Casual | 98.75% | 75.81% | 46.28% | 23.21% |
+| Average | 98.75% | 78.04% | 43.60% | 26.19% |
+| Experienced | 98.75% | 89.67% | 67.26% | 39.29% |
+| Expert | 100.00% | 92.69% | 72.02% | 51.79% |
+
 ## Provisional average player · December 30 · version 119
 
 The owner requested local promotion of the fitted player on `codex/player-intentions` based on `2d1f49a`. The [calibration rules](../product-requirements.md#level-validation) describe the default, fallback and comparison profiles. This tooling change leaves the app, catalog, live rules, save version, targets and all thresholds unchanged. The unrelated app version edit in the main checkout and separate preview branch were outside the promotion.

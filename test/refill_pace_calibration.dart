@@ -25,7 +25,7 @@ void main() {
       for (int i = 0; i < 32; i++) {
         final seed = i < 16 ? i : i + 9984;
         final history = policy == _Policy.persistent ? CampaignPace() : null;
-        final player = BlindPlayer(persona, seed);
+        final player = calibrationPlayer(persona, seed);
         for (final p in catalog.puzzles.take(28)) {
           player.beginDeal(seed);
           attempts++;
@@ -67,6 +67,12 @@ void main() {
                   !scores(path) &&
                   noticed.any(scores);
               if (d.play(path)) {
+                player.accepted(
+                  v,
+                  path,
+                  remaining(d),
+                  followed: followsHint(v, path),
+                );
                 missed |= passed;
                 break;
               }
