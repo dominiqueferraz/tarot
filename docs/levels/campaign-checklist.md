@@ -2,6 +2,154 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Rule audit and refill changes · December 30 · version 119
+
+Based on `acb7cf8`. The owner corrected the refill guarantee, requested adaptive numbered responses to Ink and Vines and rejected bans on random numbered drops. See [refill safety](../mechanics.md#arcana-reserve), [numbered supply](../mechanics.md#refill-variety) and [growth assistance](../mechanics.md#growth-assistance). Earlier measurements below describe their own builds.
+
+### Eligibility audit
+
+Compared the 43 entries in the [mechanic schedule](mechanics.csv), 49 entries in the [object registry](objects.csv), [rank unlocks](ranks.csv) and 260 [plans](mechanic-plan.csv) with the catalog, engine, planner, help and simulation checks. An authored pairing or a historical test alone cannot establish an owner decision.
+
+| Scope | Finding and evidence |
+|---|---|
+| Planned cards and actual drops | 227 deals plan blank construction. The other 29 after unlock used to suppress random numbers too. This affected 103, 125, 163, 164, 184, 185, 193, 223 and 235 with growth. The [usage report](../../bin/mechanic_balance.py) also rejected legitimate numbered actions on 018. Keep use and authored appearances separate. The four opening deals precede the first rank lesson. |
+| Authoring dependencies | Eleven [registry](mechanics.csv) entries require planned support. Stamp, cracked and press are blank variants. Empress, Emperor, Pope, Lovers and Justice use or create ranks. Tin, Silver and Gold can take direct hits. The [loader](../../lib/fool/element_level.dart) also requires planned numbers for Gold. The metal dependencies constrain the planner and do not establish that a blast is required to hit metal. No separate owner confirmation found for those dependencies. |
+| Reserve access | The [reserve](../../lib/fool/arcana_reserve.dart), [help](../../lib/fool/help_progress.dart) and Equalize use the authored limit. Justice therefore remains unavailable for placement on 201, 207, 211, 223, 235, 256 and 260 after unlock. The [reserve rule](../mechanics.md#arcana-reserve) explicitly requires a positive limit. Review whether the new drop limit should govern these powers too. |
+| Terrain, covers and powers | The [classification](../mechanics.md#object-classification) separates Ink, Vines and Mercury from Gilding and Canals. 54 deals pair one of each role. Flowers are aids. The [planner](../../bin/mechanic_rotation.py) and [catalog tests](../../test/mechanic_rotation_test.dart) enforce 8 × 8 for all four full-board objects. The loader checks role conflicts and companion exclusions separately. [Cover tests](../../test/board_marks_test.dart) exercise every trump and card variant for both Ink and Vines. Magician and Wheel were examples of surviving options on blocked boards. Every Arcana is protected during growth and takeover. |
+| Companions | All 48 boards avoid Ink, Vines and Gilding. The earlier request to avoid spreading mechanics predates the Canal reclassification. Current rules allow Canals on 134, 154, 168 and 238. Mercury and Flowers are explicitly eligible. Only 214, 221 and 241 combine Flowers and companions. |
+| Blind choices | The earlier [simulation](README.md#earlier-companion-checks) postponed animal moves while any Flower remained, except when no alternative was found. In the initial version 119 sample these were the only companion boards with fewer than 128 escort users. The cumulative use gap reached 2.00531 against 2 at 253. That deal has no animal. On December 30 the owner requested normal consideration of animal moves throughout play and no fixation on a single mechanic. Compare them with other moves and remove the extreme Flower and Scroll weights. Keep the usage threshold intact. |
+
+### Verification
+
+- [x] Checked all 1,778 puzzle paths and 150 animal paths with the current engine. Updated 128 stored paths after the refill change and kept previous paths for reference. The [Lion regression](../../test/strength_replays_test.dart) now reaches each blocked position through explicit input instead of relying on the simulation to repeat an old decision.
+- [x] Found an incomplete list of visible animal moves during a retry on 178. The [adapter](../../test/blind_adapter.dart) exposed only the first foal and nearest harness. Now pass both foals and every free harness to all three simulation entry points. The [player regressions](../../test/blind_player_test.dart) check a blocked first foal, Flower placement and alternative choices.
+- [x] After the animal and move comparison changes, counted landed pieces with [card arrivals](../../test/card_arrivals.dart) on 16 attempts per deal. Of 560,263 arrivals, 3,991 were numbered (0.71%). Direct traces made 3,985 and other fills made 2,272. From Two through Ten the arrival counts were 1,751, 1,044, 550, 300, 164, 93, 63, 19 and 7. Every deal from 005 saw a drop. The 29 former exclusions received 469 numbers with no opening numbers or fills. Across the 59 Ink and Vine deals, 1,032 of 147,368 arrivals were numbered (0.70%). These are landed shares after all supply rules. The draw probability concerns eligible rolls only.
+- [x] Ran 102 refill seeds on every deal, following the compulsory move, suggestion or first depth-three choice. All 26,520 runs finished in 777,661 turns. Each unfinished turn offered a move without an optional power. Four takeovers followed an unused legal numbered response since the last hit. This sample cannot guarantee all move orders.
+- [x] Reproduced 239 losing after a successful hit when the only arrivals were blanks or elements. Checked incoming replacements against remaining stock and reran the sample. [Regression coverage](../../test/refill_safety_test.dart) includes 103, 219, 239 and the earlier refill failures.
+- [x] On the background iOS 27.1 simulator, held and released the offered card after turn 18 on 112 and 200. Both gestures spent one move and left play active. Reproduced the same offers after extending the fallback to blanks and surplus materials. No Android or physical-device pass on this revision.
+
+- [x] Flutter analysis, 2,263 host tests, including the 37 blind-player checks, and 52 Python tests passed. Verified all 260 chapter table entries, internal links, three-language help, normal and reduced-motion takeover results, compatibility resets and replay outcomes. The separate campaign audit completed with the difficulty failure below.
+- [x] Repeated the host [timing procedure](#reference-clears-and-timing) on 5,052 moves per pass without concurrent tests. After warm-up the medians were 2 µs for inspection and 141–142 µs for play. The 95th percentiles were 35–36 µs and 719–724 µs. The 99th percentiles were 83–87 µs and 1,286–1,307 µs. Changed routes and background load prevent a direct speedup claim. Of 260 clears, 138 included a multi-wave move and 32 ended with one. The last 60 deals contributed 38 and 10 respectively.
+
+### Blind player after the loss review
+
+The owner requested a comparison across objectives without fixed priorities. Only the [simulation](../product-requirements.md#blind-player-coverage) changed in this pass. All deals, assistance, move limits, player profiles, cohorts, refill selection and difficulty thresholds stayed fixed. The version 119 measurements below this section describe the earlier simulation.
+
+#### Full campaign results
+
+- [x] Flutter analysis, the 40 blind-player checks and the 772 related host tests passed after the detour correction. The [campaign audit](../../test/element_play_calibration_test.dart) finished both cohorts. Mechanic usage passed, including the companion gap of 1.58344 at 253 against a limit of 2. No player-facing code changed in this pass.
+- [ ] The final difficulty assertion still fails. The [comparison for all 260 deals](simulation-review-119.csv) uses the [earlier version 119 run](goal-review-119.csv) for previous wins and confirmation. With identical thresholds, 198 deals fell inside their bands, 43 outside without confirmation and 19 outside with confirmation. Of the original 33 misses, 13 moved into band, five went unconfirmed (127, 141, 163, 168 and 201) and 15 remained confirmed. Four new misses appeared. These are simulator results. No human difficulty inference or board change follows automatically.
+
+| Confirmed result | Carried over | Newly confirmed |
+|---|---|---|
+| Low | 093, 139, 185, 198, 217, 240 | 220, 250 |
+| High | 017, 025, 047, 108, 121, 148, 187, 221, 243 | 076, 161 |
+
+The two cohorts won 50,311 and 50,514 of 66,560 first attempts each, up 2,744 wins combined. Of 32,295 retries, 23,552 cleared with previous goals in mind and 22,783 cleared in the paired control. All 260 deals recorded wins. Later deals can change even without growth or animals because campaign pace and practice carry over.
+
+* On 185 wins increased from 23 to 182 of 512. Of 330 losses, 303 left Salt and 279 left Vines. These overlap. On 093 the most common unfinished goal was Scrolls (193), on 217 and 240 it was Lead (174 and 151). On 220 and 250 only one loss each left Vines. Gilding remained in 159 losses on 220. Lead and elastic bands remained in 118 and 110 on 250.
+* On 168 wins rose from 153 to 217. Unfinished animal goals fell from 240 to 92, but Canals remained unfinished in 236 losses. On 139 and 198 the animal remained away in every loss. Review access to home separately from other objectives on mixed boards.
+
+#### Review of the 19 remaining misses
+
+The owner requested a [deal-by-deal diagnosis](diagnosis-119.md) before changing the boards. The [paired results](diagnosis-119.csv) include a second sample with a seed offset of 20000. Review simulator choices first on 093, 139, 185, 198, 217, 240 and 250. Review the budget or tier first on 025, 047, 076, 161 and 187. Evidence remains mixed on 017, 108, 121, 148, 220, 221 and 243. All 19 remain open. The diagnostic trials changed no production or simulator code in the checkout.
+
+#### Replay checks
+
+Replayed the first 32 seeds of each cohort through the campaign, retaining the original set of 33 misses for comparison. Earlier outcomes affect practice and pace later in the campaign, so these differences include that carryover.
+
+* On the 21 Ink and Vine deals, wins rose from 682 to 958 of 1,344 attempts. There were 384 new wins and 108 lost wins. No takeover occurred. In a depth-three search the simulator passed up 2,863 available hits, down from 5,963. On 185 wins rose from 2 to 23 of 64.
+* On the 12 animal deals, wins rose from 517 to 531 of 768. There were 77 new wins and 63 lost wins. Unfinished animal goals fell from 133 to 107. Results varied. On 141 wins fell from 32 to 30.
+* On 168, a first revision measuring direct distance reduced wins from 21 to 16 of 64. On seeds 0 and 10001 the earlier player took E3–E4–F4 toward H3. The first revision chose another action. The route bypasses the occupied harness and carriage on F3 and G3, yet leaves the direct distance unchanged. Accounting for detours raised wins to 25 and reduced unfinished animal goals from the original 27 to 11.
+
+#### Cost of prioritising containment
+
+For each of the 59 Ink and Vine deals, replayed the first 64 seeds per cohort with and without the new credit for preventing spread. Both arms kept the same immediate hit values, sampling, previous campaign history, practice, pace and refill seed. Only the revised simulation carried outcomes to subsequent deals. Its win counts matched the average-player choice report on all 59 deals. Later moves and draws within a deal can diverge.
+
+Across 7,552 attempts per arm, the credit raised wins from 4,972 to 5,596. It saved 1,082 losses and cost 458 wins. Wins rose on 41 deals, fell on 12 and stayed level on six. Neither arm saw a takeover. On 185 it saved 45 and cost four. On 220 it saved ten and cost 25. On 250 it saved 21 and cost 24. Inspect Gilding on 220 and Lead and elastic bands on 250 alongside containment. The benefit is uneven and does not establish how people will play.
+
+### Calibration before the loss review
+
+- [x] Both groups finished without a stall. The [baseline audit](goal-review-119.csv) records 48,912 and 49,169 wins across 133,120 first attempts. Each level had at least one win. Of 35,039 retries, 24,647 cleared with missed goals in mind and 23,303 cleared in the paired control. The unchanged [usage check](../../bin/mechanic_balance.py) passed. The companion gap at 253 fell to 1.60687 with a limit of 2.
+- [ ] The [difficulty test](../../test/element_play_calibration_test.dart) failed on 33 confirmed misses. Of 260 deals, 176 were within band and 51 more fell outside without confirmation. Keep thresholds, cohorts and production seeds unchanged. These results measure simulated choices and cannot establish human difficulty.
+
+| Result | Deals |
+|---|---|
+| Confirmed low (22) | 093, 107, 112, 114, 127, 139, 141, 147, 163, 164, 165, 168, 184, 185, 193, 198, 200, 217, 219, 235, 240, 247 |
+| Confirmed high (11) | 017, 025, 047, 108, 121, 148, 157, 187, 201, 221, 243 |
+| Unconfirmed low (35) | 022, 040, 044, 053, 059, 066, 083, 088, 106, 113, 119, 120, 128, 132, 136, 138, 150, 158, 159, 179, 181, 189, 196, 206, 220, 224, 227, 230, 233, 237, 239, 244, 250, 257, 259 |
+| Unconfirmed high (16) | 033, 054, 069, 072, 076, 086, 089, 091, 099, 100, 103, 161, 218, 229, 234, 248 |
+
+**Diagnostic sample.** Replayed the first 32 seeds from each group in order through the campaign. Inspected every confirmed miss and 239. A second engine replay checked visible moves before each choice, with traces through depth three for containment and depth two for animal routes. These counts are lower bounds on legal alternatives. They do not say what a human noticed.
+
+* The 21 confirmed misses with Ink or Vines had 682 wins in 1,344 attempts. All 662 losses exhausted moves. No takeover occurred. On 1,018 turns a numbered tap could hit growth without an optional power. On 233 of those turns the selected move left growth untouched.
+* On 185, both cohorts together won 23 of 512 attempts. Of the 489 losses, 476 left Vines and 438 left Salt. These overlap. In the smaller sample, 2 of 64 attempts won. Players hit Vines on 1,137 turns and chose another move on 485 turns with a visible hit available. Only 14 of those 485 turns offered a direct numbered response. Check the cost of postponing a cut while collecting Salt before adding supply.
+* On the 12 confirmed misses with animals, 517 of 768 attempts won. An animal remained away from home in 133 of the 251 losses. On 139, 141, 168 and 198 the unfinished animal appeared in 21, 28, 27 and 25 of 64 attempts. Review these separately from 017, 025, 047 and 108 where the animal usually arrived and win rates exceeded the intended band.
+
+#### Why the blind player lost · version 119
+
+The owner requested a diagnosis before changing boards. The [paired review of all 33 confirmed misses](choice-review-119.csv) reproduced the original average player's win count on every deal. All 1,825 losses in 4,224 baseline attempts exhausted the available moves. None ended in takeover. The difficulty check remains open. The experiments below ran in temporary copies of the simulator and left the catalog, player, assistance and thresholds unchanged.
+
+| Confirmed result | Deals | Baseline wins / attempts | First response in sample, saved / cost | First response outside sample, saved / cost | Sustained priority, saved / cost |
+|---|---:|---:|---:|---:|---:|
+| Low, Ink or Vines | 18 | 1,099 / 2,304 | 349 / 166 | 360 / 186 | 772 / 164 |
+| High, Ink or Vines | 3 | 296 / 384 | 27 / 39 | 19 / 16 | 28 / 63 |
+| Low, animal | 4 | 252 / 512 | 63 / 59 | 101 / 129 | 150 / 89 |
+| High, animal | 8 | 752 / 1,024 | 73 / 129 | 161 / 238 | 148 / 277 |
+
+**Growth.** On the 18 low deals the simulator hit growth on 17,962 turns in losing attempts. It passed up a hit on 8,783 more, including 4,767 where the recorded sample lacked that option. On 4,867 of the 8,783 turns the chosen move had positive estimated goal progress. The [player](../../test/blind_player.dart) rewards affected cells but counting hits alone misses the value of preventing the next spread. Giving hits more weight throughout the deal increased wins from 8 to 101 on 185, 26 to 101 on 164 and 24 to 100 on 193. On 243 it reduced wins from 95 to 66. The effect depends on competing goals.
+
+On 185, a single earlier cut from the sample saved four losses and cost four wins. Looking outside the sample saved eleven and cost five. For example, on seed 4 replacing F3–G3–H3 with C1–G1–G2–C2–C1 on turn 24 led to a win. On seed 10032 tapping C7 on turn 7 also worked. Repeated choices account for much more of the gap than the first passed opportunity in these trials. The separate test of other weights saved no losses on 185. It mattered on 093 (30 saved, three cost) and 217 (50 saved, six cost). Check Scroll and other competing objectives there before attributing the misses to spread.
+
+**Animals.** On 139 and 198 every loss left the animal away from home. On 141 and 168 the counts were 62 of 78 and 58 of 89. Across these four deals 2,766 of 3,020 passed opportunities were outside the recorded sample. The player generates at most one route per animal before sampling. A legal route can move sideways or leave a blocked approach. Taking the first short alternative outside the sample cost more wins than it saved. On 201 the animal arrived in every attempt, including all 43 losses. The full audit found unfinished Lead and Scrolls there.
+
+**Next simulator check.** Compare visible progress across goals each turn. Test whether a cut prevents growth and whether an animal route improves access to home while leaving useful moves for other goals. Inspect candidate retention separately from scoring. Neither automatic animal priority nor a fixed high reward for hits worked across the catalog. Keep the same cohorts and evaluate the whole campaign before drawing balance conclusions. These trials do not measure human choices.
+
+**Reading the paired review.** Replay seeds 0–63 and 10000–10063 through the campaign with the average persona. Fork before each reviewed deal with identical prior practice, pace and refill seed. Only the baseline affects later deals. Each saved count is a baseline loss turned into a win. Each cost is a baseline win turned into a loss. Trials overlap and cannot be added.
+
+* On losing attempts, `takeover` and `away` count outcomes. The next five columns count unhinted turns while growth or an animal remained. A response hits Ink or Vines in any wave or leads an animal. Record a chosen response as `taken`. Otherwise look for legal responses without optional powers in the sample reported by the accepted choice, then in engine options through trace depth three. Record the first successful search or `no_response_found`. The search is bounded. Absence from the sample can reflect generation, filtering or sampling. The overlapping `passed_with_gain` counts passed responses where the selected move had positive engine-estimated progress.
+* In independent trials on wins and losses, replace only the first passed move in each category (`in` or `outside`). Use the shortest input, breaking ties by cell labels, then resume normal decisions. Verify identical choices through the point of substitution.
+* For `priority`, raise the growth reward from 4 to 15 per affected cell and the extra Ink reward at 16 or more stains from 4 to 8. On animal deals instead try the first available non-power animal route before comparing other choices on each initial attempt. For `other_weights`, change only half-open Scrolls (4 to 55), goal Flowers (4 to 80), Shutters (8/4 to 16/8) and Canals (4 to 9) together. These are sensitivity tests. Later board states and random draws can diverge.
+
+## Refill recovery and board accessibility
+
+December 30 · branch based on `acb7cf8` · board version 118
+
+- [x] Reproduced the [reported failures](#move-recovery-investigation) with the live catalog, including the exception on 179 before the correction. Applied the owner’s [playability clarification](../mechanics.md#arcana-reserve) across the campaign. Moved the repair search into [recovery](../../lib/fool/element_recovery.dart) and retained the separate checks after the fall, growth and shape adjustments.
+- [x] The [seed 101 regression](../../test/refill_safety_test.dart) follows the tutorial, suggestion or first depth-three option through every deal. It checks for an independent action after each unfinished turn. On 179, E1–F1 remains available for the last five moves. On 188, D1–E1 is available with one move left. Taking the short pairs spends the remaining moves and loses both deals normally.
+- [x] [Board drawing](../../lib/fool/element_page_drawing.dart) now evaluates cell eligibility once per build for both the accessibility button flag and tap action. No cross-turn cache. The first 66 board, input, obstacle and guide tests passed.
+- [ ] No mobile frame measurements or physical screen reader check. See the separate host timing samples below.
+
+## Documentation and engine review
+
+December 30 · board version 118 · local `acb7cf8`
+
+- [x] Compared all 260 chapter table rows with the catalog, including IDs, tiers, parsed dimensions, move budgets, named numeric quotas, total goal counts and compulsory inputs. All matched. Corrected stale prose alongside the tables. Kept earlier playtest evidence under its original version.
+- [x] Flutter analysis and 211 host tests passed after the compact heading landed. Coverage included current routes, classification, marks, move order, input, guide, goal sizes, board footprints, saves and compatibility. No gameplay or calibration changes.
+- [x] Reproduced both [recovery failures](#move-recovery-investigation) at `54edbaa` with refill seed 101. The engine and catalog are unchanged at `acb7cf8`. Keep these paths separate from the passing recorded routes. The rectangle fallback checks `_hasRefillMove` before accepting a repair. The adjacent-pair and donor branches return without that check. Verify the resulting legal action after each repair, including a shuffle that must preserve pieces, before closing this issue.
+
+### Reference clears and timing
+
+At `54edbaa`, played the [clear route](../../test/element_replays.dart) for every deal three times in a temporary Flutter host test. Each pass used a fresh deal per route and 5,044 strokes. Counted a move as multi-wave when `inspect(path).resolutions.length > 1`. All three passes agreed.
+
+| Deals | Clears with any multi-wave move | Clears ending with one |
+|---|---:|---:|
+| 001–260 | 129 of 260 | 30 of 260 |
+| 201–260 | 36 of 60 | 9 of 60 |
+
+This measures one recorded clear per board. It misses reactions inside a single wave and cannot show whether a later wave was necessary to win. See the [chain proposal](../design-notes.md#finishing-goals-through-chains).
+
+Timed `inspect(path)` and then `play(path)` separately with a stopwatch after parsing each path. The latter includes its own inspection. Ranges span the two passes after warm-up. The route suite ran alongside the probe.
+
+| Operation | Median | 95th percentile | 99th percentile |
+|---|---:|---:|---:|
+| Inspect | 2 µs | 37–38 µs | 87–98 µs |
+| Play | 144–146 µs | 751–765 µs | 1,300–1,343 µs |
+
+- [ ] Measure frame times and allocations on phones before drawing conclusions about animation or input latency. The probe excludes widget builds, drawing and rasterization.
+- [x] Before the refactor in [board drawing](../../lib/fool/element_page_drawing.dart), `canVisit(i)` ran twice per cell for the accessibility button flag and tap action. For covered pieces, Bells and Iron it could allocate an extended path and inspect it twice. The refactor computes eligibility once per cell per build.
+- [x] Review recommendation for [the engine](../../lib/fool/element_deal.dart), isolate the repair search from committing board mutations. Preserve candidate order, random draws, historical behavior and the distinct checks after growth and shape resolution. Resolve the missing recovery rule before changing fallback behavior.
+
 ## Compact heading and gameplay icons · December 30 · version 118
 
 - [x] On the owner’s request, carried the [heading, goal spacing and artwork](../product-requirements.md#scoring-display) onto the rebalanced campaign. Superseded the six-column assumption from version 114. The combined catalog has 27 deals with seven goals. Use the same column pitch for fewer goals. The campaign, rules and save version are unchanged.
@@ -27,7 +175,7 @@ Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) aut
 
 ### Move recovery investigation
 
-- [ ] A second run with random supply reached `ElementDeal._restorePair` with no connected pair of playable cells on 179 and 188. The other 258 deals finished this check. This run used the unchanged version 118 engine, standard pace and refill seed 101. Each turn used the current tutorial step, otherwise the suggested stroke, otherwise the first option at trace depth three. The last move of each sequence throws. Gameplay changes are outside the guide review.
+- [x] Reproduced before the [recovery correction](#refill-recovery-and-board-accessibility). A second run with random supply reached `ElementDeal._restorePair` with no connected pair of playable cells on 179 and 188. The other 258 deals finished this check. This run used the unchanged version 118 engine, standard pace and refill seed 101. Each turn used the current tutorial step, otherwise the suggested stroke, otherwise the first option at trace depth three. The last move of each sequence throws. Gameplay changes are outside the guide review.
 
 Both failures were reproduced against `7f8d443`. After the final fall neither board had a legal move, even with optional powers included. The ordinary recovery in [ElementDeal](../../lib/fool/element_deal.dart) tries a rectangle with four pip corners, a pip beside another pip or ordinary blank, then a pip pair using another exposed pip as a donor. Each board had only one exposed pip and no adjacent ordinary blank. Neither had Ink or Vines. The fallback threw instead of satisfying [refill safety](../mechanics.md#arcana-reserve).
 
@@ -568,7 +716,7 @@ On December 29 the owner requested a rebase and further calibration. The first i
 The December 29 owner review requires uninterrupted checks from each debut, including lessons and the existing catalog. See [sustained use](README.md#sustained-use) for rolling targets, the chapter schedule, spreader capacity and shared mixed traces. The first pass missed Gilding and Scroll droughts because the old audit ignored the first 220 deals. The rotation planner also dropped their outstanding shortages. Both checks now carry history forward.
 
 - [x] Rebase onto connected Gilding and red Sulfur at `9477182` and integrate the uncommitted version 97 opening and shape changes in the balance worktree. Include the later changes to 052 and 141. Keep separate historical definitions for 96, 97 and 98. Run the save and restart suites with the current writer.
-- [x] Check all 260 openings and supplies against the plan. Verify every offer gap, all four animal encounters in each chapter, board and objective distributions, first appearances, teaching, board covers and refillable stock. The [current table](README.md#version-105-offers) includes all authored appearances from debut. All 21 Python rotation tests, 676 Flutter tests including the last two phone replays and Flutter analysis passed. The original absences now fail at 142 and 191 in the regression test. Checked every chapter table against the current quotas and limits. Reconstructed all 260 boards for each of 96, 97 and 98 with zero differences from the three source catalogs.
+- [x] Check all 260 openings and supplies against the plan. Verify every offer gap, all four animal encounters in each chapter, board and objective distributions, first appearances, teaching, board covers and refillable stock. The [offer audit](README.md#distribution-evidence) includes all authored appearances from debut. All 21 Python rotation tests, 676 Flutter tests including the last two phone replays and Flutter analysis passed. The original absences now fail at 142 and 191 in the regression test. Checked every chapter table against the current quotas and limits. Reconstructed all 260 boards for each of 96, 97 and 98 with zero differences from the three source catalogs.
 - [x] Run the blind player and mechanic tests before calibration. The first combined simulation found 67 confirmed difficulty misses and ten use shortfalls. That run preceded tuning and the final version 97 change to 141. Do not reuse those measurements for the revised catalog.
 - [x] Replay every current stored clear and loss in the engine. Check the slide outlets, workshop reprises, audio events, Bell and companions together. The combined tests include the [route check](../../test/campaign_routes_test.dart) and restored connected Gilding puppy routes. The earlier fixtures remain separate from the current route selection.
 - [x] Run `dart test/blind_difficulty.dart --check --choices` after the final redistribution and calibration. All 7,677 offer and use rows with targets passed. The remaining 235 rows measure mixed traces from 026. Companion use peaked at a shortfall of 1.888 deals against a limit of two, with the full chapter target retained. Two cohorts of 256 average players completed 133,120 first attempts. No level missed on the same side with confirmation in both groups. The pooled percentages put 202 in range, 29 low and 29 high. The remaining variation warrants playtesting, including 022 at 67.58%. The final changes gave 119 a more connected shoreline and moved the Ink pool on 220. Their pooled clear rates were 85.35% and 80.27% respectively.
@@ -787,7 +935,7 @@ On December 28 the player requested the changes from `codex/goal-minimum` on `co
 - [x] The version 90 overrides reproduced every earlier board. Checked current seeded checkpoints and rejection of ambiguous version 91 checkpoints for all 260 levels. The save tests used simulated preferences. They covered retained settings, a fresh start and a second launch.
 - [x] The 919 chapter tests included all 260 alternate move orders, the Strength replay, optional elastic partners, cancellation, repeated releases, reduced motion and audio events. On 249, 250, 257 and 260 any two remaining ends can pair and each release scores one. The full phone-sized reference replay passed all 260 boards before the final changes to 019 and the 088 Master budget. The two affected boards also passed separate phone-sized reference replays on the final revision. The 22 focused tests included alternative gestures, the second Fool, gauge, reward and alternate move orders for 019 and 020. The gestures ran in English, Portuguese and Spanish. These host checks do not verify physical sound or haptics.
 - [x] Applied the December 28 [free Fool correction](../trumps.md#the-fool-in-the-redesign) from `d57b2eb`. No Salt diamond prompt follows the opening shuffle on 019. The second Fool appeared on arrival seven both after independent pairs and after the diamond. The hint followed the card. A tap, another trace, lifting and cancelling all worked.
-- [x] Flutter analysis, 908 regression tests and 54 blind-player and pace tests passed. The [955 pace checks](../../test/campaign_pace_test.dart) used 937 expert attempts and 18 explicit test replays. None of these examples supplies a production draw or a move to the blind campaign simulation. The [088 Master limit](03-the-empress.md#playable-deals--version-92) preserves three-star routes at all retry stages. The one-Knot historical board retained its earlier limit.
+- [x] Flutter analysis, 908 regression tests and 54 blind-player and pace tests passed. The [955 pace checks](../../test/campaign_pace_test.dart) used 937 expert attempts and 18 explicit test replays. None of these examples supplies a production draw or a move to the blind campaign simulation. The [version 92](#combined-goals-and-refills--version-92) Master limit on 088 preserves three-star routes at all retry stages. The one-Knot historical board retained its earlier limit.
 - [ ] All 27 blind-player checks passed before the [two-group calibration](spreading-boards.md#combined-goals-and-refills--version-92). Before removing the 019 prompt, the first group reproduced the interval comparison on every level. Both groups then replayed the entire campaign with the final guidance. Of 106 misses, 42 were confirmed by both groups. The mechanic-use check flagged Stamp at 252 and Spark at 253. Preserve these findings when reviewing the remaining gaps. Do not adjust the target bands or choose production seeds to make the audit pass.
 - [ ] Local main advanced independently to `d57b2eb` during these checks. It includes Gilding, introductory hints, Silver artwork and falling scrolls through board 94. Only the free Fool correction was carried forward from those later changes. These results cover the version 92 branch only. Reconcile the overlapping layouts, hints, engine, historical overrides and save version before integration. Repeat campaign and device checks on that combination.
 ### 019 · Free Fool hint

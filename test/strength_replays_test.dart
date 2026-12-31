@@ -94,26 +94,29 @@ void main() {
     });
   }
   test('other moves reopen blocked Lion jumps on 254 and 258', () {
-    for (final (level, seed, count, cell, moves) in [
+    for (final (level, seed, opening, cell, moves) in [
       (
         254,
         0,
-        7,
+        'D5 E5 F5 F6;E7 F7 F6;F2 F3 F4 F5;F5 E5 D5 C5 B5;C4 D4 D3 E3;B5 B4 B3 B2;D2 E2 E3',
         'B2',
         'F4 F3 G3;H5 H4 G4 G3;D5 E5 E4 E3;D3 D2 E2',
       ),
       (
         258,
         0,
-        9,
+        'A3 A4 A5 B5 B4 C4;F1 E1 E2 D2 C2 C1;H4 G4 G3;E1 F1;D6 C6 B6 B5;G4 F4;F5 E5 E4;F4 G4 G5;E7 D7',
         'B2',
         'C2 E2 E5 C5 C2;E3 D3;E3 D3 C3 C2 C1;B3 C3 C2 C1',
       ),
     ]) {
       final puzzle = puzzles[level - 1];
       final deal = ElementDeal(puzzle, refillSeed: seed);
-      for (final path in sampleMoves(puzzle, seed).take(count)) {
-        expect(deal.play(path), isTrue);
+      for (final path in opening.split(';')) {
+        expect(
+          deal.play(path.split(' ').map(deal.size.parseCell).toList()),
+          isTrue,
+        );
       }
       expect(deal.animalCell, deal.size.parseCell(cell));
       expect(deal.lionLandings, isEmpty);

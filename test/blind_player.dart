@@ -52,6 +52,8 @@ Set<int> diamondHits(View view) => {
       i,
 };
 
+typedef Escort = ({int start, int home, bool flight, bool elements, bool pair});
+
 enum Persona { beginner, casual, average, experienced, expert }
 
 class _Skill {
@@ -134,6 +136,92 @@ bool _encloses(List<int> c, bool diamond, int cell, int width) {
   final center = (c.first + c[2]) ~/ 2;
   final radius = c[1] - center;
   return (x - center % width).abs() + (y - center ~/ width).abs() < radius;
+}
+
+class GrowthPressure {
+  GrowthPressure(VisibleSize size) {
+    final pending = size.stains.toSet();
+    while (pending.isNotEmpty) {
+      final pool = pending.first;
+      final cells = [pool];
+      pending.remove(pool);
+      for (var i = 0; i < cells.length; i++) {
+        final cell = cells[i];
+        _group[cell] = pool;
+        for (final next in size.neighbours(cell)) {
+          if (pending.remove(next)) cells.add(next);
+        }
+      }
+    }
+    for (final cell in size.vines) {
+      _group[cell] = -1;
+    }
+  }
+
+  final _group = <int, int>{};
+
+  int prevented(Set<int> affected) {
+    int? first;
+    Set<int>? extra;
+    for (final cell in affected) {
+      final group = _group[cell];
+      if (group == null) continue;
+      first ??= group;
+      if (group != first) (extra ??= {}).add(group);
+    }
+    return first == null ? 0 : 1 + (extra?.length ?? 0);
+  }
+}
+
+class RouteDistances {
+  RouteDistances(this.grid, this.board, {this.diagonal = false});
+  final VisibleSize grid;
+  final List<Tile> board;
+  final bool diagonal;
+  final _distances = <int, List<int>>{};
+
+  Iterable<int> neighbours(int cell) sync* {
+    yield* grid.neighbours(cell);
+    if (diagonal) {
+      for (final dx in [-1, 1]) {
+        for (final dy in [-1, 1]) {
+          final next = grid.cellAt(
+            grid.columnOf(cell) + dx,
+            grid.rowOf(cell) + dy,
+          );
+          if (next != null) yield next;
+        }
+      }
+    }
+  }
+
+  List<int> _from(int home) {
+    final steps = List.filled(grid.cellCount, -1);
+    steps[home] = 0;
+    final queue = [home];
+    for (var i = 0; i < queue.length; i++) {
+      final cell = queue[i];
+      for (final next in neighbours(cell)) {
+        if (steps[next] != -1 || grid.blocked(cell, next)) continue;
+        steps[next] = steps[cell] + 1;
+        final tile = board[next];
+        if (tile != Tile.water && tile != Tile.stone && !tile.isIron) {
+          queue.add(next);
+        }
+      }
+    }
+    return steps;
+  }
+
+  int distance(int cell, int home, {bool direct = false}) {
+    if (!direct) {
+      final steps = (_distances[home] ??= _from(home))[cell];
+      if (steps >= 0) return steps;
+    }
+    final dx = (grid.columnOf(cell) - grid.columnOf(home)).abs();
+    final dy = (grid.rowOf(cell) - grid.rowOf(home)).abs();
+    return diagonal ? max(dx, dy) : dx + dy;
+  }
 }
 
 class _Grid {
@@ -578,6 +666,7 @@ final class BlindPlayer {
 
   List<int>? _escort(
     View view,
+    RouteDistances distances,
     int start,
     int home,
     bool flight,
@@ -592,8 +681,7 @@ final class BlindPlayer {
     final grid = view.size;
     final board = view.board;
     int distance(int a, int b) =>
-        (grid.columnOf(a) - grid.columnOf(b)).abs() +
-        (grid.rowOf(a) - grid.rowOf(b)).abs();
+        distances.distance(a, b, direct: flight || lion);
     final urgent =
         onlyMove || view.goals.isEmpty || view.moves <= distance(start, home);
     if (!urgent && _random.nextDouble() > _skill.attention) return null;
@@ -602,13 +690,7 @@ final class BlindPlayer {
     var score = urgent ? double.negativeInfinity : 0.0;
     void search(List<int> path, int target, Tile? first, bool flew) {
       final last = path.last;
-      for (final next in [
-        ...grid.neighbours(last),
-        if (magpie)
-          for (final dx in [-1, 1])
-            for (final dy in [-1, 1])
-              ?grid.cellAt(grid.columnOf(last) + dx, grid.rowOf(last) + dy),
-      ]) {
+      for (final next in distances.neighbours(last)) {
         if (path.contains(next) ||
             grid.blocked(last, next) ||
             grid.scrolls.contains(next) ||
@@ -681,7 +763,7 @@ final class BlindPlayer {
     bool moth = false,
     bool squirrel = false,
     bool lion = false,
-    ({int start, int home, bool flight, bool elements, bool pair})? escort,
+    List<Escort> escorts = const [],
     List<List<int>> rejected = const [],
     List<List<int>>? considered,
   }) {
@@ -691,7 +773,7 @@ final class BlindPlayer {
         !allowOptionalPowers &&
         (board[path.first].trump ||
             board[path.last].trump &&
-                (lion && path.first == escort?.start ||
+                (lion && path.first == escorts.firstOrNull?.start ||
                     board[path.last] == Tile.lovers));
     final suggested = view.hint;
     final eligible =
@@ -705,32 +787,14 @@ final class BlindPlayer {
         (!view.optional || _random.nextDouble() < .85 - .4 * p.planning)) {
       return view.hint;
     }
-    if (escort != null &&
-        rejected.isEmpty &&
-        size.flowers.isEmpty &&
-        size.stains.isEmpty &&
-        size.vines.isEmpty) {
-      final route = _escort(
-        view,
-        escort.start,
-        escort.home,
-        escort.flight,
-        escort.elements,
-        escort.pair,
-        magpie: magpie,
-        moth: moth,
-        squirrel: squirrel,
-        lion: lion,
-      );
-      if (route != null && !usesPower(route)) {
-        considered?.add(route);
-        return route;
-      }
-    }
     final grid = _grids.putIfAbsent((
       size.columns,
       size.rows,
     ), () => _Grid(size));
+    final growth =
+        view.moves > 1 && (size.stains.isNotEmpty || size.vines.isNotEmpty)
+        ? GrowthPressure(size)
+        : null;
     final goals = view.goals.keys.toList()..shuffle(_random);
     if (_unfinished.isNotEmpty) {
       goals.sort(
@@ -810,6 +874,7 @@ final class BlindPlayer {
       bool diamond = false,
       bool demonstrated = false,
       int challenge = 0,
+      double travel = 0,
     }) {
       if (usesPower(path)) return;
       if (perimeter == null &&
@@ -846,10 +911,11 @@ final class BlindPlayer {
                 _unfinished.contains(Tile.ink) && size.stains.contains(i),
           );
       final noticed =
+          travel > 0 ||
           (!diamond || seeDiamond) &&
-          _random.nextDouble() <
-              (revisit ? 1 - pow(1 - attention, 2) : attention) *
-                  (1 - _rust * (advanced ? .70 : .20));
+              _random.nextDouble() <
+                  (revisit ? 1 - pow(1 - attention, 2) : attention) *
+                      (1 - _rust * (advanced ? .70 : .20));
       final slot = noticed
           ? (++seen <= limit ? seen - 1 : _random.nextInt(seen))
           : 0;
@@ -886,10 +952,10 @@ final class BlindPlayer {
       final pressing =
           noticed &&
           !lapse &&
-          (freshGold > 0 ||
+          (travel > 0 ||
+              freshGold > 0 ||
               size.canalGates.any(hits.contains) ||
               size.flowers.any(hits.contains) ||
-              size.stains.length >= 16 && size.stains.any(hits.contains) ||
               size.shutters.any(hits.contains) ||
               size.scrolls.any(hits.contains) ||
               size.vines.any(hits.contains) ||
@@ -902,13 +968,13 @@ final class BlindPlayer {
               ));
       if (slot >= limit && !retain && !remember && !pressing) return;
       if (!noticed && samples.isNotEmpty) return;
-      var value = 0.0;
+      var value = travel;
       var volume = 0;
       if (size.scrolls.isNotEmpty) {
         if (!size.gilding) _includeSpells(view, affected);
         value +=
             size.scrolls.where(affected.contains).length * 4 +
-            size.halfOpenScrolls.where(affected.contains).length * 55;
+            size.halfOpenScrolls.where(affected.contains).length * 4;
         for (final piece in size.underScrolls.entries) {
           if (affected.contains(piece.key) &&
               focus.contains(piece.value.goalKey)) {
@@ -931,21 +997,21 @@ final class BlindPlayer {
               size.scrolls.length +
               size.shutters.length;
           value +=
-              blossoms * (view.goals.containsKey(Tile.flower) ? 80 : 1) +
+              blossoms * (view.goals.containsKey(Tile.flower) ? 4 : 1) +
               min(3 * blossoms, useful);
         }
       }
       if (size.shutters.isNotEmpty) {
         for (final cell in size.shutters.where(affected.contains)) {
           value += size.openShutters.contains(cell)
-              ? 16
-              : focus.contains(Tile.shutter)
               ? 8
+              : focus.contains(Tile.shutter)
+              ? 4
               : 3;
         }
       }
       if (size.canalGates.isNotEmpty && focus.contains(Tile.canal)) {
-        value += 9 * size.canalGates.where(affected.contains).length;
+        value += 4 * size.canalGates.where(affected.contains).length;
       }
       if (freshGold > 0) {
         value += freshGold * (focus.contains(Tile.gilding) ? 1.7 : .8);
@@ -957,10 +1023,11 @@ final class BlindPlayer {
             board[i].isIron) {
           value += 3;
         }
-        if (size.vines.contains(i) || size.stains.contains(i)) value += 15;
+        if (size.vines.contains(i) || size.stains.contains(i)) value += 4;
       }
-      if (size.stains.length >= 16) {
-        value += size.stains.where(affected.contains).length * 8;
+      if (growth != null) {
+        final pressure = (size.vines.length + size.stains.length) / view.moves;
+        value += growth.prevented(affected) * 4 * (1 + min(1.0, pressure));
       }
       if (focus.contains(Tile.fence) ||
           focus.contains(Tile.vine) ||
@@ -1223,6 +1290,49 @@ final class BlindPlayer {
 
       trace();
     }
+    late final distances = RouteDistances(size, board, diagonal: magpie);
+    List<int>? findRoute(Escort escort, {bool onlyMove = false}) => _escort(
+      view,
+      distances,
+      escort.start,
+      escort.home,
+      escort.flight,
+      escort.elements,
+      escort.pair,
+      magpie: magpie,
+      moth: moth,
+      squirrel: squirrel,
+      lion: lion,
+      onlyMove: onlyMove,
+    );
+
+    final routes = escorts.length > 1 ? <String>{} : null;
+    for (final escort in escorts) {
+      final route = findRoute(escort);
+      if (route != null && routes != null && !routes.add(route.join(','))) {
+        continue;
+      }
+      if (route != null && !usesPower(route)) {
+        final home = route.first == escort.start ? escort.home : escort.start;
+        final direct = escort.flight || lion;
+        final distance = distances.distance(route.first, home, direct: direct);
+        final gain =
+            distance - distances.distance(route.last, home, direct: direct);
+        final urgent = view.goals.isEmpty || view.moves <= distance;
+        final arrived = route.last == home;
+        consider(
+          route,
+          route.skip(1).where((i) => i != home && board[i] != Tile.water),
+          travel:
+              (arrived
+                  ? 4.0
+                  : lion
+                  ? 2.0
+                  : (1.0 + gain).clamp(.5, 3.5)) *
+              (urgent ? 2 : 1),
+        );
+      }
+    }
     if (remembered != null && !samples.contains(remembered)) {
       samples.last = remembered!;
     }
@@ -1230,7 +1340,11 @@ final class BlindPlayer {
       samples[0] = retained!;
     }
     if (urgent != null && samples.isNotEmpty && !samples.contains(urgent)) {
-      samples.last = urgent!;
+      var weakest = 0;
+      for (var i = 1; i < samples.length; i++) {
+        if (samples[i].score < samples[weakest].score) weakest = i;
+      }
+      if (urgent!.score > samples[weakest].score) samples[weakest] = urgent!;
     }
     considered?.addAll(samples.map((sample) => sample.path));
     if (rejected.isNotEmpty) {
@@ -1247,23 +1361,21 @@ final class BlindPlayer {
         choice = sample.path;
       }
     }
-    if (choice == null && escort != null && rejected.isEmpty) {
-      final fallback = _escort(
-        view,
-        escort.start,
-        escort.home,
-        escort.flight,
-        escort.elements,
-        escort.pair,
-        magpie: magpie,
-        moth: moth,
-        squirrel: squirrel,
-        lion: lion,
-        onlyMove: true,
-      );
-      if (fallback != null && usesPower(fallback)) return null;
-      if (fallback != null) considered?.add(fallback);
-      return fallback;
+    if (choice == null) {
+      for (final escort in escorts) {
+        final fallback = findRoute(escort, onlyMove: true);
+        if (fallback == null ||
+            usesPower(fallback) ||
+            rejected.any(
+              (r) =>
+                  r.length == fallback.length &&
+                  r.indexed.every((e) => fallback[e.$1] == e.$2),
+            )) {
+          continue;
+        }
+        considered?.add(fallback);
+        return fallback;
+      }
     }
     return choice;
   }

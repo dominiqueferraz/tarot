@@ -178,7 +178,7 @@ class TrialDeal extends ElementDeal {
       while (true) {
         final path = player.choose(
           view,
-          escort: visibleEscort(this),
+          escorts: visibleEscorts(this),
           magpie: animal == Companion.magpie,
           moth: animal == Companion.moth,
           squirrel: animal == Companion.squirrel,

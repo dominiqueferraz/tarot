@@ -136,17 +136,23 @@ Map<Tile, int> remaining(ElementDeal d) => Map<Tile, int>.unmodifiable({
       g.key.visibleTile: g.value - (d.progress[g.key] ?? 0),
 });
 
-({int start, int home, bool flight, bool elements, bool pair})? visibleEscort(
-  ElementDeal d,
-) => d.animalCell == null
-    ? null
-    : (
-        start: d.animalCell!,
-        home: d.destination(d.animalCell)!,
-        flight: d.animal == Companion.owlet,
-        elements: d.animal == Companion.eaglet,
-        pair: d.animal == Companion.serpents,
-      );
+List<Escort> visibleEscorts(ElementDeal d) {
+  if (d.animalCell == null) return const [];
+  return [
+    for (final start in [d.animalCell!, ?d.secondFoal])
+      for (final home
+          in d.animal == Companion.foals
+              ? d.level.harnesses.where((i) => !d.harnessed.containsKey(i))
+              : [d.destination(start)!])
+        (
+          start: start,
+          home: home,
+          flight: d.animal == Companion.owlet,
+          elements: d.animal == Companion.eaglet,
+          pair: d.animal == Companion.serpents,
+        ),
+  ];
+}
 
 View visible(
   ElementDeal d, [

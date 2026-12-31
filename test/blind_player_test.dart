@@ -117,6 +117,79 @@ void main() {
     }
   });
 
+  test('containment counts distinct Ink pools and one shared Vine spread', () {
+    final growth = GrowthPressure(
+      const VisibleSize(4, 3, {}, {0, 1, 4, 7, 8, 11}, {2, 3}),
+    );
+    expect(growth.prevented({5, 6}), 0);
+    expect(growth.prevented({1, 8}), 1);
+    expect(growth.prevented({2, 3}), 1);
+    expect(growth.prevented({0, 7, 11}), 2);
+    expect(growth.prevented({0, 2, 3, 11}), 3);
+    expect(growth.prevented({7}), 1);
+  });
+
+  test('a future spread changes the comparison without forcing a cut', () {
+    for (final ink in [false, true]) {
+      int cuts(int moves) {
+        final View view = (
+          size: VisibleSize(
+            3,
+            2,
+            const {},
+            {if (ink) 2},
+            {if (!ink) 2},
+            const {},
+            const {},
+            const {},
+            const {},
+            const {5},
+          ),
+          board: const [
+            Tile.cup,
+            Tile.cup,
+            Tile.water,
+            Tile.coin,
+            Tile.coin,
+            Tile.water,
+          ],
+          goals: {ink ? Tile.ink : Tile.vine: 1, Tile.flower: 1},
+          moves: moves,
+          hint: null,
+          optional: false,
+          rank: 3,
+          diamonds: false,
+          sparks: false,
+          anchored: const <int>{},
+        );
+        var cuts = 0;
+        for (var seed = 0; seed < 100; seed++) {
+          final path = BlindPlayer(Persona.average, seed).choose(view)!;
+          if (path.last == 2) cuts++;
+        }
+        return cuts;
+      }
+
+      final beforeLast = cuts(2);
+      expect(beforeLast, greaterThan(cuts(1)));
+      expect(beforeLast, lessThan(100));
+    }
+  });
+
+  test('animal travel credits detours around occupied squares', () {
+    const grid = VisibleSize(4, 3);
+    final board = List.filled(12, Tile.cup);
+    for (final cell in [0, 1, 2, 3]) {
+      board[cell] = Tile.water;
+    }
+    final walk = RouteDistances(grid, board);
+    expect(walk.distance(0, 3), 5);
+    expect(walk.distance(5, 3), 3);
+    expect(walk.distance(0, 3, direct: true), 3);
+    expect(walk.distance(3, 0), 5);
+    expect(RouteDistances(grid, board, diagonal: true).distance(0, 3), 3);
+  });
+
   test('a visible companion can finish when card goals are complete', () {
     for (final width in [2, 3]) {
       final View view = (
@@ -134,17 +207,120 @@ void main() {
       expect(
         BlindPlayer(Persona.average, 7).choose(
           view,
-          escort: (
-            start: 0,
-            home: width - 1,
-            flight: false,
-            elements: false,
-            pair: false,
-          ),
+          escorts: [
+            (
+              start: 0,
+              home: width - 1,
+              flight: false,
+              elements: false,
+              pair: false,
+            ),
+          ],
         ),
         [0, if (width == 3) 1, width - 1],
       );
     }
+  });
+
+  test('Flowers only block animal routes through their own squares', () {
+    List<int>? choose(
+      int flower,
+      int moves,
+      int seed, [
+      List<List<int>>? considered,
+    ]) {
+      final View view = (
+        size: VisibleSize(
+          3,
+          2,
+          const {},
+          const {},
+          const {},
+          const {},
+          const {},
+          const {},
+          const {},
+          {flower},
+        ),
+        board: [
+          Tile.water,
+          flower == 1 ? Tile.water : Tile.cup,
+          Tile.water,
+          Tile.coin,
+          Tile.coin,
+          flower == 5 ? Tile.water : Tile.wand,
+        ],
+        goals: const {Tile.flower: 1},
+        moves: moves,
+        hint: null,
+        optional: false,
+        rank: 3,
+        diamonds: false,
+        sparks: false,
+        anchored: const <int>{},
+      );
+      return BlindPlayer(Persona.average, seed).choose(
+        view,
+        considered: considered,
+        escorts: [
+          (start: 0, home: 2, flight: false, elements: false, pair: false),
+        ],
+      );
+    }
+
+    expect(choose(5, 2, 7), [0, 1, 2]);
+    final selected = <int>{};
+    for (var seed = 0; seed < 100; seed++) {
+      final choices = <List<int>>[];
+      final path = choose(5, 20, seed, choices)!;
+      if (choices.any((p) => p.last == 2) && choices.any((p) => p.last == 5)) {
+        selected.add(path.last);
+      }
+    }
+    expect(selected, containsAll([2, 5]));
+    expect(choose(1, 2, 7), isNot([0, 1, 2]));
+  });
+
+  test('either foal can reach either free harness', () {
+    for (final puzzle in puzzles.where((p) => p.elements.secondStart != null)) {
+      final deal = ElementDeal(puzzle);
+      final routes = visibleEscorts(deal);
+      expect(
+        routes.map((e) => (e.start, e.home)),
+        unorderedEquals([
+          for (final start in [deal.animalCell!, deal.secondFoal!])
+            for (final home in deal.level.harnesses) (start, home),
+        ]),
+      );
+    }
+    final View view = (
+      size: const VisibleSize(5, 1),
+      board: const [Tile.water, Tile.stone, Tile.water, Tile.cup, Tile.water],
+      goals: const {},
+      moves: 1,
+      hint: null,
+      optional: false,
+      rank: 3,
+      diamonds: false,
+      sparks: false,
+      anchored: const <int>{},
+    );
+    expect(
+      BlindPlayer(Persona.average, 7).choose(
+        view,
+        escorts: [
+          for (final start in [0, 2])
+            (
+              start: start,
+              home: 4,
+              flight: false,
+              elements: false,
+              pair: false,
+            ),
+        ],
+      ),
+      [2, 3, 4],
+    );
   });
 
   test('a lone escort remains visible with unfinished quotas', () {
@@ -163,7 +339,9 @@ void main() {
     final player = BlindPlayer(Persona.average, 7);
     final gesture = player.choose(
       view,
-      escort: (start: 1, home: 3, flight: false, elements: false, pair: true),
+      escorts: [
+        (start: 1, home: 3, flight: false, elements: false, pair: true),
+      ],
     );
     expect(gesture, [1, 0]);
   });

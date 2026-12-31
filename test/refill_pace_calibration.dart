@@ -45,7 +45,7 @@ void main() {
               final noticed = <List<int>>[];
               final path = player.choose(
                 v,
-                escort: visibleEscort(d),
+                escorts: visibleEscorts(d),
                 magpie: d.animal == Companion.magpie,
                 moth: d.animal == Companion.moth,
                 squirrel: d.animal == Companion.squirrel,
