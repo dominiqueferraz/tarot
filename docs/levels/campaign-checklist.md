@@ -2,6 +2,38 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Simulator fixes and local promotion · December 30 · version 119
+
+The owner requested the [simulator fixes](../product-requirements.md#blind-player-coverage), a campaign rerun and review before local promotion. The comparison starts at `567f57f` on the audit branch, based on local main `acb7cf8`. This final pass changes the blind player and its tests only. It leaves the version 119 gameplay changes below intact. No layouts, budgets, supply settings or thresholds changed during this pass. The separate local app version edit and preview branch are outside the promotion.
+
+- [x] Flutter analysis, 45 blind-player checks and 772 related host checks passed. Mechanic usage passed with a companion gap of 1.66156 against a limit of 2 at 253. Both full campaigns finished without a stall and recorded wins on every deal.
+- [ ] Both difficulty checks failed. Keep all misses open. The [260-deal results](simulator-update-119.csv) show the ordinary audit and the independent strict check with seed offset 8440000. Each uses two groups of 256 players per deal. The ordinary run won 51,414 and 51,537 first attempts. The independent run won 51,486 and 51,292. Neither result establishes human difficulty.
+
+| Run | In band | Outside without confirmation | Confirmed low | Confirmed high |
+|---|---:|---:|---:|---:|
+| [Before the fixes](simulation-review-119.csv) | 198 | 43 | 8 | 11 |
+| Revised, same seeds | 178 | 65 | 2 | 15 |
+| Revised, fresh seeds | 181 | 62 | 2 | 15 |
+
+Six of the original 19 moved into band on the original seeds (185, 198, 217, 240, 243 and 250). Deal 093 stayed low without confirmation there. Five new high misses appeared (069, 162, 173, 201 and 229). On fresh seeds 240 was just below band and 250 above, both unconfirmed. Deal 185 rose from 35.55% to 79.49% with the same seeds and reached 75.98% on fresh seeds. Improved containment and animal access did not improve overall agreement with the bands.
+
+An intermediate trial kept moves on or below Lead eligible for extra consideration even when Lead was outside the player's focus. On 176 and 194 this reduced wins to 246 and 150 of 512. A paired check across all 18 Lead deals with 64 starts each showed the trade-off. On 176 restricting that extra consideration to focused turns gave 50 wins instead of 30. On 217, 240 and 250 it gave 46, 53 and 53 instead of 48, 53 and 60. The final rule applies to every Lead deal. On the original seeds 176 and 194 recovered to 74.41% and 43.75%, still slightly low. Both landed in band on fresh seeds.
+
+### Review of remaining misses
+
+A deal listed in only one run still fell outside its band in the other. Confirmation requires both groups within a run to miss on the same side. The earlier [paired diagnosis](diagnosis-119.md) describes the prior simulator. Comparisons below use visible outcomes and unfinished counters, which can overlap.
+
+| Confirmed in | Deals | Review |
+|---|---|---|
+| Both, high | 025, 047, 076, 187, 229 | Strongest budget or tier candidates. Even casual profiles won at least 120 of 128 on each. On 229 only nine original and seven fresh attempts lost, all with Lead remaining. Check independent play and actual move use before shortening. |
+| Both, high | 017, 108, 121 | Compare animal timing with Scroll completion. Salt led remaining goals on 017. Scrolls led on 108 and 121. Separate the support adjustment on 017 from basic difficulty. |
+| Both, high | 148, 221 | Winning medians were 21 and 13 against authored limits of 24 and 16. Copper and Flowers were the most frequent unfinished objectives respectively. Check pace and the attention given to companion moves before cutting turns. |
+| Both, high | 162, 201 | Wins rose from 421 to 482 and 302 to 384 on the original seeds. Recheck Lead selection alongside Ink on 162 and Scrolls on 201. Both are sensitive to the simulator change. |
+| Original only, high | 069, 161, 173 | Scrolls and the foals respectively led unfinished goals on 069 and 161. On 173 compare Canal gates with Lead delivery and Ink control. Fresh rates remained high at 88.87%, 89.26% and 59.77%. |
+| Fresh only, high | 065, 087, 234 | Check the effect of noticing expiring Scrolls on 065 and 087 with Gilding. On 234 Shields led the unfinished goals and the animal was rarely left behind. |
+| Original only, low | 139, 220 | On 139 every loss still left the elephant away from home despite the longer search. Compare early arrivals, escapes and reversals. Gilding remained on 156 of 165 losses on 220. Inspect access to the final squares. |
+| Fresh only, low | 083, 093 | On 083 Canals remained in 307 original and 299 fresh losses, often alongside Shutters or Salt. Review the interaction of quotas and turns. On 093 the rate rose from 59.77% to 68.75%, but Scrolls still remained in 144 original and 137 fresh losses. Check availability of follow-up strokes. |
+
 ## Rule audit and refill changes · December 30 · version 119
 
 Based on `acb7cf8`. The owner corrected the refill guarantee, requested adaptive numbered responses to Ink and Vines and rejected bans on random numbered drops. See [refill safety](../mechanics.md#arcana-reserve), [numbered supply](../mechanics.md#refill-variety) and [growth assistance](../mechanics.md#growth-assistance). Earlier measurements below describe their own builds.

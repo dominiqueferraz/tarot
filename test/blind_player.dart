@@ -160,6 +160,13 @@ class GrowthPressure {
 
   final _group = <int, int>{};
 
+  double credit(View view) {
+    if (view.moves <= 1) return 0;
+    final alternatives = view.board.any((t) => t.numbered || t.blankCard);
+    return (alternatives ? 4.0 : 8.0) *
+        (1 + min(1.0, _group.length / view.moves));
+  }
+
   int prevented(Set<int> affected) {
     int? first;
     Set<int>? extra;
@@ -193,6 +200,31 @@ class RouteDistances {
         }
       }
     }
+  }
+
+  List<int>? matchingPath(int start, int home) {
+    final parent = List.filled(grid.cellCount, -1);
+    parent[start] = start;
+    final queue = [start];
+    for (var j = 0; j < queue.length; j++) {
+      final cell = queue[j];
+      for (final next in neighbours(cell)) {
+        if (parent[next] != -1 || grid.blocked(cell, next)) continue;
+        if (next == home) {
+          final path = [home];
+          for (var i = cell; i != start; i = parent[i]) {
+            path.add(i);
+          }
+          return [start, ...path.reversed];
+        }
+        final tile = board[next];
+        if (!tile.pip || (diagonal && tile != Tile.coin)) continue;
+        if (cell != start && tile != board[cell]) continue;
+        parent[next] = cell;
+        queue.add(next);
+      }
+    }
+    return null;
   }
 
   List<int> _from(int home) {
@@ -753,6 +785,9 @@ final class BlindPlayer {
 
     search([start], home, null, false);
     if (pair && score != double.infinity) search([home], start, null, false);
+    if (!score.isInfinite && !squirrel && !moth) {
+      return distances.matchingPath(start, home) ?? best;
+    }
     return best;
   }
 
@@ -795,6 +830,29 @@ final class BlindPlayer {
         view.moves > 1 && (size.stains.isNotEmpty || size.vines.isNotEmpty)
         ? GrowthPressure(size)
         : null;
+    final prevention = growth == null ? 0.0 : growth.credit(view);
+    final belowLead = <int>{};
+    if (view.goals.containsKey(Tile.lead)) {
+      for (final (cell, tile) in board.indexed) {
+        if (tile != Tile.lead) continue;
+        for (var i = cell + size.columns; i < board.length; i += size.columns) {
+          belowLead.add(i);
+        }
+      }
+    }
+    late final distances = RouteDistances(size, board, diagonal: magpie);
+    final access =
+        magpie && view.goals.isEmpty && escorts.isNotEmpty && view.moves > 1
+        ? [
+            for (final cell in [escorts.first.start, escorts.first.home])
+              distances
+                  .neighbours(cell)
+                  .where(
+                    (i) => !size.blocked(cell, i) && board[i] != Tile.water,
+                  )
+                  .toSet(),
+          ]
+        : const <Set<int>>[];
     final goals = view.goals.keys.toList()..shuffle(_random);
     if (_unfinished.isNotEmpty) {
       goals.sort(
@@ -910,11 +968,14 @@ final class BlindPlayer {
                 _unfinished.contains(Tile.vine) && size.vines.contains(i) ||
                 _unfinished.contains(Tile.ink) && size.stains.contains(i),
           );
+      final expires =
+          size.halfOpenScrolls.isNotEmpty &&
+          size.halfOpenScrolls.any(hits.contains);
       final noticed =
           travel > 0 ||
           (!diamond || seeDiamond) &&
               _random.nextDouble() <
-                  (revisit ? 1 - pow(1 - attention, 2) : attention) *
+                  (revisit || expires ? 1 - pow(1 - attention, 2) : attention) *
                       (1 - _rust * (advanced ? .70 : .20));
       final slot = noticed
           ? (++seen <= limit ? seen - 1 : _random.nextInt(seen))
@@ -963,18 +1024,25 @@ final class BlindPlayer {
               hits.any(
                 (i) =>
                     size.facing.containsKey(i) ||
+                    focus.contains(Tile.lead) &&
+                        (board[i] == Tile.lead || belowLead.contains(i)) ||
                     board[i] == Tile.stone ||
                     board[i].isIron,
               ));
       if (slot >= limit && !retain && !remember && !pressing) return;
       if (!noticed && samples.isNotEmpty) return;
       var value = travel;
+      if (travel == 0 && access.isNotEmpty) {
+        for (final cells in access) {
+          if (cells.any(affected.contains)) value += 4;
+        }
+      }
       var volume = 0;
       if (size.scrolls.isNotEmpty) {
         if (!size.gilding) _includeSpells(view, affected);
         value +=
             size.scrolls.where(affected.contains).length * 4 +
-            size.halfOpenScrolls.where(affected.contains).length * 4;
+            size.halfOpenScrolls.where(affected.contains).length * 8;
         for (final piece in size.underScrolls.entries) {
           if (affected.contains(piece.key) &&
               focus.contains(piece.value.goalKey)) {
@@ -1026,8 +1094,7 @@ final class BlindPlayer {
         if (size.vines.contains(i) || size.stains.contains(i)) value += 4;
       }
       if (growth != null) {
-        final pressure = (size.vines.length + size.stains.length) / view.moves;
-        value += growth.prevented(affected) * 4 * (1 + min(1.0, pressure));
+        value += growth.prevented(affected) * prevention;
       }
       if (focus.contains(Tile.fence) ||
           focus.contains(Tile.vine) ||
@@ -1057,14 +1124,7 @@ final class BlindPlayer {
               ? 1.5
               : 1;
         }
-        if (view.goals.containsKey(Tile.lead)) {
-          for (var j = i - size.columns; j >= 0; j -= size.columns) {
-            if (board[j] == Tile.lead) {
-              value += .5;
-              break;
-            }
-          }
-        }
+        if (belowLead.contains(i)) value += .5;
         volume++;
         final key = t == Tile.wild ? board[path.first].base : t.goalKey;
         if (!focus.contains(key) || counts[key.index]++ >= view.goals[key]!) {
@@ -1290,7 +1350,6 @@ final class BlindPlayer {
 
       trace();
     }
-    late final distances = RouteDistances(size, board, diagonal: magpie);
     List<int>? findRoute(Escort escort, {bool onlyMove = false}) => _escort(
       view,
       distances,

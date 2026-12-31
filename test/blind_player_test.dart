@@ -117,6 +117,175 @@ void main() {
     }
   });
 
+  View position(
+    VisibleSize size,
+    List<Tile> board, {
+    Map<Tile, int> goals = const {},
+    int moves = 8,
+  }) => (
+    size: size,
+    board: board,
+    goals: goals,
+    moves: moves,
+    hint: null,
+    optional: false,
+    rank: 3,
+    diamonds: false,
+    sparks: false,
+    anchored: const <int>{},
+  );
+
+  test('a continuous suit can reach home beyond ordinary search depth', () {
+    final deal = ElementDeal(puzzles[138]);
+    final view = visible(deal);
+    final escort = visibleEscorts(deal).single;
+    final path = RouteDistances(
+      view.size,
+      view.board,
+    ).matchingPath(escort.start, escort.home)!;
+    expect(path.length, greaterThan(12));
+    expect(deal.canExtendEscort(path), isTrue);
+    expect(deal.inspect(path), isNotNull);
+    expect(deal.play(path), isTrue);
+    expect(deal.companionHome, isTrue);
+    final line = [Tile.water, ...List.filled(11, Tile.cup), Tile.water];
+    final straight = position(const VisibleSize(13, 1), line);
+    final route = BlindPlayer(Persona.average, 7).choose(
+      straight,
+      escorts: [
+        (start: 0, home: 12, flight: false, elements: false, pair: false),
+      ],
+    );
+    expect(route, List.generate(13, (i) => i));
+    line[5] = Tile.sword;
+    expect(RouteDistances(straight.size, line).matchingPath(0, 12), isNull);
+    line[5] = Tile.cup;
+    expect(
+      RouteDistances(
+        const VisibleSize(13, 1, {(4, 5)}),
+        line,
+      ).matchingPath(0, 12),
+      isNull,
+    );
+    expect(
+      RouteDistances(straight.size, line, diagonal: true).matchingPath(0, 12),
+      isNull,
+    );
+  });
+
+  test('a blocked magpie can prepare access without a visible Coin', () {
+    final view = position(const VisibleSize(8, 1), const [
+      Tile.water,
+      Tile.cup,
+      Tile.cup,
+      Tile.water,
+      Tile.sword,
+      Tile.sword,
+      Tile.water,
+      Tile.water,
+    ]);
+    int near(int moves) {
+      var count = 0;
+      for (var seed = 0; seed < 100; seed++) {
+        final path = BlindPlayer(Persona.average, seed).choose(
+          position(view.size, view.board, moves: moves),
+          magpie: true,
+          escorts: [
+            (start: 0, home: 7, flight: false, elements: false, pair: false),
+          ],
+        );
+        if (path!.contains(1)) count++;
+      }
+      return count;
+    }
+
+    expect(near(8), greaterThan(near(1)));
+  });
+
+  test('an expiring Scroll competes more often than a closed one', () {
+    int attempts(bool opened) {
+      final view = position(
+        VisibleSize(
+          6,
+          1,
+          const {},
+          const {},
+          const {},
+          const {},
+          const {2, 5},
+          const {},
+          const {},
+          const {},
+          const {},
+          false,
+          {if (opened) 2},
+        ),
+        const [
+          Tile.cup,
+          Tile.cup,
+          Tile.water,
+          Tile.coin,
+          Tile.coin,
+          Tile.water,
+        ],
+        goals: const {Tile.scroll: 2},
+      );
+      return [
+        for (var seed = 0; seed < 100; seed++)
+          if (BlindPlayer(Persona.average, seed).choose(view)!.last == 2) seed,
+      ].length;
+    }
+
+    expect(attempts(true), greaterThan(attempts(false)));
+  });
+
+  test(
+    'Lead keeps delivery moves in a crowded sample without forcing them',
+    () {
+      final board = [
+        Tile.lead,
+        ...List.filled(7, Tile.water),
+        ...List.filled(8, Tile.cup),
+        ...List.filled(8, Tile.sword),
+      ];
+      bool helps(List<int> path) => path.any((i) => i % 8 == 0);
+      int retained(Set<Tile> goals) {
+        final view = position(
+          const VisibleSize(8, 3),
+          board,
+          goals: {for (final goal in goals) goal: 1},
+        );
+        var seen = 0, selected = 0;
+        for (var seed = 0; seed < 100; seed++) {
+          final candidates = <List<int>>[];
+          final path = BlindPlayer(
+            Persona.average,
+            seed,
+          ).choose(view, considered: candidates);
+          if (candidates.any(helps)) seen++;
+          if (helps(path!)) selected++;
+        }
+        expect(selected, lessThan(seen));
+        return seen;
+      }
+
+      final shared = retained({Tile.lead, Tile.salt, Tile.sulfur, Tile.tin});
+      expect(shared, greaterThan(retained({Tile.salt})));
+      expect(shared, lessThan(retained({Tile.lead})));
+    },
+  );
+
+  test('containment urgency accounts for visible card alternatives', () {
+    const size = VisibleSize(3, 1, {}, {}, {0});
+    final pressure = GrowthPressure(size);
+    double credit(Tile tile, {int moves = 5}) => pressure.credit(
+      position(size, [Tile.water, Tile.cup, tile], moves: moves),
+    );
+    expect(credit(Tile.cup), greaterThan(credit(Tile.cup2)));
+    expect(credit(Tile.blank), credit(Tile.cup2));
+    expect(credit(Tile.cup, moves: 1), 0);
+  });
+
   test('containment counts distinct Ink pools and one shared Vine spread', () {
     final growth = GrowthPressure(
       const VisibleSize(4, 3, {}, {0, 1, 4, 7, 8, 11}, {2, 3}),

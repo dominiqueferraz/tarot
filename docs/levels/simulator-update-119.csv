@@ -1,0 +1,261 @@
+level,lower_pct,upper_pct,prior_wins,prior_confirmed,first_wins,holdout_wins,clear_pct,status,confirmed,median_win_moves,unfinished_on_losses,fresh_first_wins,fresh_holdout_wins,fresh_clear_pct,fresh_status,fresh_confirmed,fresh_median_win_moves,fresh_unfinished_on_losses
+001,75,100,507,false,254,253,99.02,in range,false,19.0,cup=5,256,255,99.80,in range,false,18.0,cup=1
+002,75,100,501,false,251,250,97.85,in range,false,18.0,sword=11,251,251,98.05,in range,false,18.0,sword=10
+003,75,100,509,false,255,254,99.41,in range,false,21.0,cup=3,256,255,99.80,in range,false,21.0,cup=1
+004,75,100,510,false,255,255,99.61,in range,false,19.0,wand=2,256,256,100.00,in range,false,19.0,
+005,75,100,459,false,232,227,89.65,in range,false,29.0,cup=53,229,230,89.65,in range,false,29.0,cup=53
+006,75,100,507,false,252,255,99.02,in range,false,23.0,cup=4 wand=1,253,251,98.44,in range,false,23.0,wand=5 cup=3
+007,75,100,508,false,254,254,99.22,in range,false,26.0,sword=4,249,251,97.66,in range,false,26.0,sword=12
+008,75,100,505,false,253,252,98.63,in range,false,16.0,cup=5 coin=2,253,248,97.85,in range,false,16.0,coin=6 cup=5
+009,75,100,510,false,256,254,99.61,in range,false,22.0,animal=2,256,256,100.00,in range,false,21.0,
+010,75,100,474,false,236,238,92.58,in range,false,19.0,coin=22 wand=17 sword=4,241,235,92.97,in range,false,19.0,coin=20 wand=14 sword=4
+011,75,85,416,false,214,202,81.25,in range,false,27.0,wand=93 salt=3,201,204,79.10,in range,false,27.0,wand=105 salt=7
+012,75,85,404,false,199,205,78.91,in range,false,26.0,salt=108,191,209,78.13,in range,false,26.5,salt=112
+013,75,85,404,false,226,206,84.38,in range,false,15.0,scroll=78 salt=2,221,223,86.72,high,false,14.0,scroll=68
+014,75,85,388,false,222,223,86.91,high,false,15.0,scroll=64 salt=4,216,217,84.57,in range,false,15.0,scroll=76 salt=7
+015,75,85,415,false,218,212,83.98,in range,false,16.0,scroll=78 salt=6,213,206,81.84,in range,false,16.0,scroll=87 salt=7
+016,75,85,405,false,217,220,85.35,high,false,20.0,scroll=68 salt=10,219,215,84.77,in range,false,20.0,scroll=68 salt=11
+017,45,55,369,true,191,192,74.80,high,true,14.0,animal=9 salt=99 scroll=49,190,193,74.80,high,true,15.0,animal=12 salt=91 scroll=58
+018,75,85,407,false,204,199,78.71,in range,false,22.0,salt=99 scroll=15,207,206,80.66,in range,false,23.0,salt=85 scroll=24
+019,75,85,430,false,226,232,89.45,high,false,18.0,scroll=49 salt=5,226,227,88.48,high,false,18.0,scroll=58 salt=2
+020,75,85,408,false,212,214,83.20,in range,false,17.0,scroll=85 salt=1,211,219,83.98,in range,false,17.0,scroll=81 salt=1
+021,75,85,413,false,206,198,78.91,in range,false,18.0,salt=100 gilding=17,196,195,76.37,in range,false,19.0,salt=105 gilding=22
+022,75,85,382,false,199,193,76.56,in range,false,24.0,animal=41 salt=67 scroll=25,200,197,77.54,in range,false,25.0,animal=43 salt=61 scroll=24
+023,75,85,402,false,196,199,77.15,in range,false,20.0,gilding=66 salt=60,190,190,74.22,low,false,19.0,salt=73 gilding=71
+024,45,55,246,false,155,145,58.59,high,false,18.0,scroll=171 salt=78,141,138,54.49,in range,false,18.0,scroll=190 salt=76
+025,75,85,463,true,242,248,95.70,high,true,16.0,animal=4 scroll=17 salt=2,242,248,95.70,high,true,16.0,animal=9 scroll=13 salt=2
+026,75,85,422,false,216,210,83.20,in range,false,18.0,gilding=80 salt=10,200,191,76.37,in range,false,18.0,gilding=103 salt=26 sulfur=1
+027,75,85,419,false,215,225,85.94,high,false,18.0,scroll=72,213,226,85.74,high,false,18.0,scroll=73
+028,75,85,430,false,223,215,85.55,high,false,15.0,salt=67 gilding=9 sulfur=1,212,217,83.79,in range,false,15.0,salt=73 gilding=11 sulfur=1
+029,75,85,427,false,215,204,81.84,in range,false,18.0,salt=91 sulfur=2,212,220,84.38,in range,false,18.0,salt=79 stone=1
+030,75,85,415,false,207,202,79.88,in range,false,30.0,salt=59 wand=36 stone=23 sulfur=8,199,192,76.37,in range,false,29.0,salt=75 stone=34 wand=31 sulfur=10
+031,75,85,420,false,210,210,82.03,in range,false,20.0,gilding=62 salt=41 sword=5,216,188,78.91,in range,false,20.5,gilding=76 salt=39 sword=7
+032,75,85,435,false,233,203,85.16,high,false,17.0,scroll=76 cup=1,212,220,84.38,in range,false,18.0,scroll=80
+033,75,85,457,false,234,222,89.06,high,false,21.0,animal=23 salt=33 stone=4 sulfur=1,238,222,89.84,high,false,21.0,animal=19 salt=32 stone=3
+034,75,85,411,false,215,206,82.23,in range,false,15.0,scroll=91,218,209,83.40,in range,false,15.0,scroll=85
+035,45,55,276,false,142,130,53.13,in range,false,13.0,gilding=239 salt=7 sword=3,153,139,57.03,high,false,14.0,gilding=219 salt=5 sword=2
+036,75,85,417,false,214,203,81.45,in range,false,27.0,salt=66 coin=36 sulfur=6,214,219,84.57,in range,false,27.0,salt=52 coin=27 sulfur=6
+037,75,85,429,false,211,219,83.98,in range,false,16.0,salt=72 gilding=7 sulfur=4,220,208,83.59,in range,false,16.0,salt=81 gilding=6 sulfur=1
+038,75,85,417,false,214,217,84.18,in range,false,19.0,scroll=73 salt=12 stone=1,213,217,83.98,in range,false,19.0,scroll=66 salt=20
+039,75,85,417,false,225,223,87.50,high,false,16.0,scroll=63 salt=1,216,211,83.40,in range,false,16.0,scroll=85 sulfur=1
+040,75,85,390,false,198,203,78.32,in range,false,18.0,animal=85 scroll=29 salt=5,191,192,74.80,low,false,19.0,animal=104 scroll=37 salt=5
+041,75,85,393,false,207,212,81.84,in range,false,21.0,scroll=81 gilding=18 salt=5,201,193,76.95,in range,false,21.0,scroll=106 gilding=20 salt=5
+042,45,55,253,false,134,149,55.27,high,false,12.0,scroll=219 stone=36 salt=17,144,133,54.10,in range,false,11.0,scroll=222 stone=29 salt=13 sulfur=1
+043,75,85,417,false,222,214,85.16,high,false,13.0,scroll=75 salt=2,226,212,85.55,high,false,13.0,scroll=74 salt=1 sulfur=1
+044,75,85,382,false,208,196,78.91,in range,false,18.0,scroll=107 sulfur=2 stone=1,209,203,80.47,in range,false,19.0,scroll=100 stone=1
+045,75,85,423,false,208,219,83.40,in range,false,13.0,scroll=79 salt=7,213,216,83.79,in range,false,13.0,scroll=79 salt=7
+046,75,85,416,false,222,213,84.96,in range,false,21.0,gilding=59 scroll=24,223,205,83.59,in range,false,21.0,gilding=68 scroll=26
+047,75,85,488,true,247,244,95.90,high,true,10.0,animal=5 scroll=17,252,248,97.66,high,true,10.0,animal=3 scroll=9
+048,75,85,383,false,198,204,78.52,in range,false,25.0,scroll=69 salt=54 gilding=8 sulfur=1,205,211,81.25,in range,false,25.0,scroll=62 salt=45 gilding=10 sulfur=1
+049,20,30,112,false,58,53,21.68,in range,false,9.0,gilding=367 scroll=198 salt=100 sulfur=16,52,54,20.70,in range,false,9.0,gilding=376 scroll=209 salt=106 sulfur=17
+050,75,85,426,false,224,222,87.11,high,false,20.0,scroll=57 salt=8 gilding=7,209,224,84.57,in range,false,20.0,scroll=74 gilding=14 salt=6
+051,75,85,392,false,204,210,80.86,in range,false,17.0,animal=3 scroll=96,200,204,78.91,in range,false,17.0,animal=6 scroll=104
+052,75,85,432,false,222,225,87.30,high,false,16.0,scroll=62 sulfur=6,224,221,86.91,high,false,16.0,scroll=62 sulfur=8
+053,75,85,361,false,191,202,76.76,in range,false,17.0,gilding=70 scroll=67 salt=3,203,204,79.49,in range,false,17.0,gilding=58 scroll=53 salt=4
+054,45,55,280,false,123,140,51.37,in range,false,16.0,gilding=186 salt=141 sulfur=43 stone=3,144,122,51.95,in range,false,16.0,gilding=185 salt=130 sulfur=47 stone=2
+055,75,85,411,false,206,214,82.03,in range,false,9.0,scroll=87 gilding=19 salt=8,207,207,80.86,in range,false,9.0,scroll=91 gilding=15 salt=10
+056,75,85,409,false,216,218,84.77,in range,false,10.0,scroll=75 gilding=9 stone=1,214,213,83.40,in range,false,11.0,scroll=85 gilding=5 stone=1
+057,75,85,388,false,219,208,83.40,in range,false,17.0,scroll=81 sulfur=5 shutter=1,219,224,86.52,high,false,17.0,scroll=62 sulfur=9
+058,75,85,417,false,204,208,80.47,in range,false,26.0,animal=32 salt=66 scroll=17 shutter=2,210,216,83.20,in range,false,26.0,animal=22 salt=58 scroll=11
+059,75,85,382,false,197,213,80.08,in range,false,26.0,scroll=57 gilding=36 salt=32,203,201,78.91,in range,false,26.0,scroll=60 salt=42 gilding=34
+060,75,85,430,false,205,212,81.45,in range,false,23.0,gilding=95 stone=7 salt=1,207,209,81.25,in range,false,23.0,gilding=96 stone=8 salt=1
+061,45,55,257,false,124,135,50.59,in range,false,17.0,gilding=241 salt=63 scroll=43 stone=6 sulfur=4,135,124,50.59,in range,false,17.0,gilding=222 salt=67 scroll=55 stone=7 sulfur=2
+062,75,85,438,false,233,225,89.45,high,false,13.0,salt=43 scroll=16,215,221,85.16,high,false,12.0,salt=57 scroll=23
+063,75,85,390,false,186,205,76.37,in range,false,18.0,gilding=114 scroll=24 salt=3,198,187,75.20,in range,false,18.0,gilding=123 scroll=32 salt=3
+064,75,85,391,false,206,213,81.84,in range,false,21.0,animal=22 scroll=69 stone=21,216,208,82.81,in range,false,21.0,animal=23 scroll=59 stone=24
+065,75,85,400,false,232,227,89.65,high,false,17.0,scroll=51 gilding=10 salt=1,230,231,90.04,high,true,16.0,scroll=47 gilding=12 salt=2 shutter=1
+066,20,30,103,false,34,41,14.65,low,false,13.0,gilding=433 salt=112 sulfur=31 stone=25,46,42,17.19,low,false,12.0,gilding=415 salt=112 sulfur=25 stone=14
+067,75,85,427,false,214,210,82.81,in range,false,23.0,salt=87 shutter=1,217,207,82.81,in range,false,24.0,salt=86 shutter=2 sulfur=1
+068,75,85,396,false,192,208,78.13,in range,false,15.0,scroll=110 gilding=5,206,197,78.71,in range,false,15.0,scroll=107 gilding=7
+069,75,85,449,false,229,238,91.21,high,true,18.0,animal=18 scroll=30,226,229,88.87,high,false,19.0,animal=26 scroll=30 salt=1
+070,75,85,424,false,230,225,88.87,high,false,12.0,scroll=44 salt=17,225,221,87.11,high,false,12.0,scroll=58 salt=11
+071,75,85,407,false,209,220,83.79,in range,false,21.0,scroll=57 gilding=39 shutter=8 sulfur=1,208,214,82.42,in range,false,21.0,gilding=55 scroll=54 shutter=7 sulfur=1
+072,75,85,442,false,217,220,85.35,high,false,14.0,salt=68 canal=8,223,221,86.72,high,false,13.0,salt=55 canal=15
+073,75,85,399,false,204,202,79.30,in range,false,19.0,salt=79 scroll=47 canal=6 shutter=6 mercury=1,191,196,75.59,in range,false,19.0,salt=101 scroll=47 shutter=12 canal=2 stone=1
+074,75,85,427,false,224,215,85.74,high,false,14.0,scroll=60 salt=19 shutter=9 canal=2 stone=1,211,210,82.23,in range,false,14.0,scroll=66 salt=31 shutter=27 canal=3 stone=3 mercury=1
+075,45,55,270,false,127,124,49.02,in range,false,17.0,gilding=182 shutter=146 salt=99 mercury=31 stone=16 sulfur=5,130,120,48.83,in range,false,17.0,gilding=174 shutter=149 salt=93 stone=17 mercury=16 sulfur=6
+076,75,85,470,true,241,238,93.55,high,true,16.0,animal=11 scroll=23,244,238,94.14,high,true,16.0,animal=5 scroll=27
+077,75,85,423,false,229,228,89.26,high,false,15.0,scroll=55,224,226,87.89,high,false,15.0,scroll=62
+078,75,85,389,false,202,204,79.30,in range,false,18.0,scroll=93 canal=30,203,219,82.42,in range,false,18.0,scroll=64 canal=37 salt=1
+079,75,85,390,false,193,206,77.93,in range,false,18.0,scroll=80 gilding=71 salt=7 copperOre=1,191,197,75.78,in range,false,18.0,scroll=81 gilding=78 salt=9
+080,75,85,402,false,194,197,76.37,in range,false,21.0,copperOre=66 salt=58 sulfur=20 stone=3,196,196,76.56,in range,false,21.0,copperOre=74 salt=59 sulfur=16 stone=3
+081,75,85,399,false,206,203,79.88,in range,false,25.0,scroll=73 gilding=44 copperOre=5,211,206,81.45,in range,false,24.0,scroll=60 gilding=47 copperOre=5
+082,75,85,401,false,195,191,75.39,in range,false,21.0,salt=93 copperOre=31 stone=13,198,187,75.20,in range,false,21.0,salt=112 copperOre=32 stone=11
+083,20,30,83,false,32,39,13.87,low,false,12.0,canal=307 shutter=223 salt=183 copperOre=175 sulfur=150,33,31,12.50,low,true,12.0,canal=299 shutter=217 salt=193 copperOre=166 sulfur=139
+084,75,85,384,false,187,178,71.29,low,false,20.0,animal=17 shutter=78 stone=75 copperOre=3,170,179,68.16,low,false,20.0,animal=19 stone=82 shutter=80 copperOre=2
+085,75,85,413,false,190,202,76.56,in range,false,26.0,canal=94 salt=29 shutter=3 stone=1,203,198,78.32,in range,false,27.0,canal=89 salt=25 shutter=4
+086,75,85,451,false,218,224,86.33,high,false,18.0,gilding=67 copperOre=4,208,217,83.01,in range,false,18.0,gilding=85 copperOre=3
+087,75,85,429,false,228,231,89.65,high,false,13.0,scroll=45 gilding=25 shutter=3 copperOre=1 mercury=1 sulfur=1,231,232,90.43,high,true,13.0,scroll=42 gilding=12 shutter=3 mercury=1
+088,20,30,99,false,53,44,18.95,low,false,12.0,gilding=401 salt=71 copperOre=10 sulfur=4,53,59,21.88,in range,false,11.5,gilding=389 salt=72 copperOre=8 sulfur=1
+089,75,85,446,false,224,234,89.45,high,false,10.0,animal=30 scroll=43 shutter=16 stone=10 salt=9,228,226,88.67,high,false,11.0,animal=28 scroll=54 shutter=29 stone=14 salt=12
+090,75,85,398,false,205,198,78.71,in range,false,26.0,canal=100 salt=11 shutter=1,210,194,78.91,in range,false,26.0,canal=98 salt=14 stone=1
+091,75,85,457,false,224,231,88.87,high,false,22.0,sulfur=41 gilding=14 copperOre=4 stone=3 shutter=1,221,219,85.94,high,false,23.0,sulfur=52 gilding=18 copperOre=5 stone=1
+092,75,85,422,false,215,206,82.23,in range,false,17.0,salt=91 vine=7 sulfur=2,214,208,82.42,in range,false,17.0,salt=86 vine=16 sulfur=7
+093,75,85,306,true,180,172,68.75,low,false,22.0,scroll=144 salt=48 vine=29 shutter=19 copperOre=4,178,178,69.53,low,true,22.0,scroll=137 salt=41 vine=23 shutter=14 copperOre=1 sulfur=1
+094,75,85,388,false,203,214,81.45,in range,false,22.0,scroll=65 gilding=39 salt=6,221,206,83.40,in range,false,22.0,scroll=56 gilding=41 salt=12
+095,75,85,393,false,190,189,74.02,low,false,23.0,copperOre=67 stone=50 sulfur=38,181,194,73.24,low,false,23.0,copperOre=74 sulfur=40 stone=37
+096,75,85,403,false,207,217,82.81,in range,false,19.0,scroll=73 gilding=34 shutter=12 salt=6,210,201,80.27,in range,false,20.0,scroll=77 gilding=36 salt=7 shutter=7
+097,20,30,125,false,66,51,22.85,in range,false,9.0,salt=209 copperOre=204 shutter=203 mercury=16,64,63,24.80,in range,false,10.0,shutter=212 copperOre=201 salt=193 mercury=13
+098,75,85,408,false,200,198,77.73,in range,false,27.0,gilding=112 copperOre=4,210,205,81.05,in range,false,27.0,gilding=95 copperOre=4
+099,75,85,434,false,222,227,87.70,high,false,11.0,scroll=55 gilding=19 salt=1,213,216,83.79,in range,false,12.0,scroll=68 gilding=20 salt=1 vine=1
+100,75,85,436,false,222,216,85.55,high,false,29.0,animal=51 sulfur=31 stone=1,217,230,87.30,high,false,29.0,animal=41 sulfur=30 salt=2 stone=2 copperOre=1
+101,75,85,392,false,199,190,75.98,in range,false,22.0,animal=29 shutter=95 mercury=1,218,195,80.66,in range,false,22.0,animal=33 shutter=69 mercury=2
+102,75,85,412,false,200,213,80.66,in range,false,19.0,salt=94 iron=6 sulfur=1,207,221,83.59,in range,false,19.0,salt=84 sulfur=1
+103,45,55,302,false,154,167,62.70,high,false,21.0,iron=112 gilding=108 copperOre=89 scroll=41 shutter=14 vine=4 stone=3,159,150,60.35,high,false,21.0,gilding=114 iron=102 copperOre=87 scroll=46 shutter=12 vine=4 stone=2
+104,75,85,397,false,195,190,75.20,in range,false,18.0,canal=119 salt=8,201,202,78.71,in range,false,19.0,canal=103 salt=7
+105,75,85,385,false,202,201,78.71,in range,false,12.0,scroll=109 stone=4 shutter=1,200,177,73.63,low,false,12.0,scroll=135 stone=7 shutter=1
+106,75,85,375,false,187,208,77.15,in range,false,22.0,scroll=71 gilding=69 salt=3,209,206,81.05,in range,false,22.0,scroll=61 gilding=54 salt=2
+107,75,85,406,false,200,207,79.49,in range,false,25.0,iron=63 vine=49 canal=48 salt=22 copperOre=2 sulfur=1,210,209,81.84,in range,false,26.0,iron=69 vine=50 canal=41 salt=30 sulfur=2 copperOre=1
+108,45,55,378,true,186,191,73.63,high,true,16.0,animal=12 scroll=126 sulfur=7 shutter=1,205,187,76.56,high,true,16.0,animal=8 scroll=111 sulfur=7 shutter=2
+109,75,85,411,false,199,199,77.73,in range,false,16.0,salt=110 stone=5,212,206,81.64,in range,false,16.0,salt=90 stone=4
+110,75,85,397,false,203,201,78.91,in range,false,27.0,canal=65 scroll=54 shutter=9 copperOre=3,204,196,78.13,in range,false,27.0,canal=69 scroll=50 shutter=10 copperOre=9 iron=3
+111,75,85,397,false,198,207,79.10,in range,false,15.0,canal=73 salt=71 vine=52 shutter=42 stone=26 sulfur=11 copperOre=4,196,197,76.76,in range,false,15.0,salt=83 canal=80 vine=58 shutter=41 stone=30 sulfur=11 copperOre=3
+112,75,85,402,false,205,208,80.66,in range,false,17.0,vine=61 scroll=43 stone=32 copperOre=2,204,210,80.86,in range,false,16.0,scroll=57 vine=54 stone=20 copperOre=8
+113,45,55,285,false,134,142,53.91,in range,false,22.0,animal=174 salt=84 copperOre=40 iron=19,138,141,54.49,in range,false,22.0,animal=183 salt=79 copperOre=28 iron=12
+114,75,85,414,false,207,206,80.66,in range,false,25.0,shutter=64 stone=31 vine=31 salt=24 canal=17 copperOre=2,218,215,84.57,in range,false,25.0,shutter=51 stone=34 vine=18 salt=15 canal=11 copperOre=1
+115,75,85,436,false,214,209,82.62,in range,false,21.0,salt=66 sulfur=16 iron=15,219,210,83.79,in range,false,21.0,salt=67 iron=13 sulfur=9
+116,75,85,408,false,202,203,79.10,in range,false,24.0,gilding=106 copperOre=2 stone=1,195,189,75.00,in range,false,23.0,gilding=127 shutter=8 stone=2
+117,75,85,407,false,195,207,78.52,in range,false,21.0,iron=67 gilding=59 salt=24,209,214,82.62,in range,false,21.0,iron=47 gilding=41 salt=19
+118,75,85,414,false,208,212,82.03,in range,false,25.0,animal=75 shutter=21 salt=4,208,197,79.10,in range,false,25.0,animal=91 shutter=24 mercury=1 salt=1
+119,75,85,382,false,183,184,71.68,low,false,24.0,copperOre=86 iron=53 salt=22,179,184,70.90,low,false,23.0,copperOre=104 iron=44 salt=17
+120,75,85,409,false,201,204,79.10,in range,false,22.0,canal=86 salt=40 vine=33 stone=19 sulfur=1,198,200,77.73,in range,false,22.0,canal=97 salt=44 vine=30 stone=24 sulfur=1
+121,45,55,363,true,198,209,79.49,high,true,13.0,animal=54 scroll=89 copperOre=6,197,213,80.08,high,true,13.0,animal=51 scroll=86 copperOre=2
+122,75,85,433,false,202,230,84.38,in range,false,22.0,sulfur=38 tin=35 shutter=21,214,219,84.57,in range,false,22.0,sulfur=46 tin=36 shutter=21
+123,75,85,427,false,215,231,87.11,high,false,17.0,gilding=47 scroll=29 tin=1,223,226,87.70,high,false,17.0,gilding=50 scroll=27
+124,75,85,394,false,209,216,83.01,in range,false,16.0,scroll=87 salt=1,211,207,81.64,in range,false,16.0,scroll=94 salt=1
+125,75,85,409,false,196,215,80.27,in range,false,13.0,scroll=94 salt=19 vine=1,214,207,82.23,in range,false,13.0,scroll=86 salt=20
+126,45,55,243,false,142,154,57.81,high,false,22.0,scroll=142 copperOre=57 canal=46 shutter=43 sulfur=19 stone=11,150,135,55.66,high,false,21.0,scroll=151 copperOre=54 shutter=48 canal=47 sulfur=17 stone=13
+127,75,85,382,false,188,193,74.41,low,false,23.0,gilding=128 vine=23 iron=11 copperOre=2,187,193,74.22,low,false,22.0,gilding=129 vine=21 iron=12 copperOre=2 tin=1
+128,75,85,372,false,190,181,72.46,low,false,20.0,animal=123 sulfur=37 iron=4 tin=1,191,177,71.88,low,false,20.0,animal=129 sulfur=30 iron=3 shutter=1 tin=1
+129,75,85,411,false,201,203,78.91,in range,false,18.0,sulfur=66 bell=48,193,199,76.56,in range,false,18.0,sulfur=80 bell=42
+130,75,85,383,false,203,209,80.47,in range,false,17.0,scroll=98 vine=4 bell=1 iron=1,212,205,81.45,in range,false,17.0,scroll=94 vine=8 bell=1 iron=1
+131,75,85,406,false,201,207,79.69,in range,false,19.0,canal=91 salt=22 shutter=1,205,209,80.86,in range,false,20.0,canal=85 salt=19
+132,20,30,110,false,54,57,21.68,in range,false,12.0,gilding=389 salt=178 iron=154 shutter=134 tin=101 stone=92 vine=14,64,71,26.37,in range,false,12.0,gilding=374 salt=147 iron=127 shutter=101 tin=71 stone=65 vine=7
+133,75,85,395,false,194,209,78.71,in range,false,18.0,gilding=105 scroll=8,201,210,80.27,in range,false,19.0,gilding=95 scroll=9
+134,75,85,420,false,201,223,82.81,in range,false,23.0,animal=55 canal=24 salt=16 bell=5,204,223,83.40,in range,false,23.0,animal=67 salt=16 canal=6 bell=3
+135,75,85,396,false,216,204,82.03,in range,false,29.0,scroll=46 sulfur=40 tin=18,206,205,80.27,in range,false,29.0,scroll=59 sulfur=37 tin=21
+136,75,85,382,false,180,195,73.24,low,false,30.0,copperOre=76 salt=57 tin=42 shutter=22 iron=12 mercury=1 stone=1,199,192,76.37,in range,false,31.0,copperOre=57 salt=53 tin=24 shutter=21 iron=6 mercury=1
+137,75,85,422,false,215,208,82.62,in range,false,14.0,bell=86 iron=16 tin=7 salt=2,209,214,82.62,in range,false,14.0,bell=84 iron=13 tin=6 salt=1
+138,75,85,395,false,204,180,75.00,in range,false,18.0,gilding=80 salt=70 bell=13 vine=5,201,195,77.34,in range,false,18.5,gilding=81 salt=59 bell=11 vine=3
+139,75,85,346,true,173,172,67.38,low,true,15.0,animal=167,189,169,69.92,low,false,15.0,animal=154
+140,75,85,433,false,218,210,83.59,in range,false,23.0,salt=82 tin=3,213,213,83.20,in range,false,23.0,salt=84 iron=2 sulfur=2 tin=2
+141,45,55,198,false,101,98,38.87,low,false,19.0,animal=253 scroll=184 sulfur=14,92,108,39.06,low,false,18.0,animal=250 scroll=186 sulfur=12
+142,75,85,405,false,209,195,78.91,in range,false,21.0,sulfur=87 shutter=52 silver=1,200,206,79.30,in range,false,22.0,sulfur=91 shutter=50
+143,75,85,429,false,214,212,83.20,in range,false,19.0,vine=77 sulfur=13 silver=11 tin=5,202,206,79.69,in range,false,18.0,vine=88 silver=25 sulfur=15 tin=5
+144,75,85,423,false,202,203,79.10,in range,false,20.0,canal=90 scroll=27 silver=1,208,206,80.86,in range,false,19.0,canal=79 scroll=27
+145,75,85,394,false,205,209,80.86,in range,false,16.0,scroll=94 gilding=6 salt=3 vine=3,198,198,77.34,in range,false,15.0,scroll=111 gilding=8 vine=1
+146,75,85,434,false,225,211,85.16,high,false,22.0,salt=40 silver=39 scroll=24 vine=18,223,216,85.74,high,false,23.0,salt=37 silver=33 scroll=30 vine=17
+147,75,85,399,false,188,206,76.95,in range,false,19.0,iron=73 vine=65 shutter=54 stone=19 tin=16 copperOre=9,203,199,78.52,in range,false,19.0,iron=66 vine=65 shutter=52 stone=29 tin=21 copperOre=11
+148,45,55,344,true,173,169,66.80,high,true,21.0,animal=47 copperOre=118 silver=46 shutter=28,189,184,72.85,high,true,21.0,animal=39 copperOre=90 silver=38 shutter=21 mercury=1
+149,75,85,405,false,201,199,78.13,in range,false,24.0,sulfur=107 iron=5,201,197,77.73,in range,false,24.0,sulfur=105 iron=9
+150,75,85,370,false,203,205,79.69,in range,false,20.0,scroll=100 gilding=11 tin=1,212,204,81.25,in range,false,19.0,scroll=86 gilding=13 shutter=1
+151,75,85,413,false,208,209,81.45,in range,false,24.0,canal=54 salt=28 bell=15 copperOre=11 stone=2,207,202,79.88,in range,false,23.0,canal=50 salt=39 bell=16 copperOre=8 stone=2
+152,75,85,408,false,207,196,78.71,in range,false,17.0,salt=106 ink=14 silver=14,208,206,80.86,in range,false,17.0,salt=96 ink=9 silver=5
+153,75,85,426,false,218,207,83.01,in range,false,20.0,silver=77 ink=23 copperOre=11 tin=6 sulfur=1,217,204,82.23,in range,false,19.0,silver=79 ink=17 copperOre=12 tin=4
+154,75,85,406,false,195,206,78.32,in range,false,15.0,animal=58 canal=53,206,210,81.25,in range,false,15.0,animal=49 canal=47
+155,75,85,391,false,210,206,81.25,in range,false,18.0,scroll=96 salt=1,211,217,83.59,in range,false,17.5,scroll=82 salt=3
+156,75,85,412,false,202,208,80.08,in range,false,30.0,iron=80 silver=39 salt=14 sulfur=7 stone=6,198,204,78.52,in range,false,29.0,iron=78 silver=44 salt=15 stone=4 sulfur=2
+157,45,55,274,false,137,138,53.71,in range,false,12.0,gilding=221 bell=52 iron=29 tin=13 vine=13 silver=7,139,128,52.15,in range,false,12.0,gilding=222 bell=54 iron=24 vine=14 tin=8 silver=5
+158,75,85,361,false,186,173,70.12,low,false,27.0,animal=8 shutter=144 salt=9 tin=1,186,185,72.46,low,false,27.0,animal=14 shutter=127 salt=8
+159,75,85,411,false,198,209,79.49,in range,false,17.0,vine=54 tin=52 stone=38 sulfur=30 iron=17,211,203,80.86,in range,false,17.0,vine=51 tin=41 stone=40 sulfur=27 iron=22
+160,75,85,427,false,218,214,84.38,in range,false,20.0,canal=78 stone=2,206,219,83.01,in range,false,20.0,canal=82 stone=3 iron=2
+161,75,85,467,true,235,232,91.21,high,true,13.0,animal=37 bell=10,226,231,89.26,high,false,13.0,animal=44 bell=13
+162,75,85,421,false,239,243,94.14,high,true,14.0,lead=21 ink=20 sulfur=18,241,242,94.34,high,true,13.0,lead=21 ink=19 sulfur=19
+163,45,55,217,false,126,121,48.24,in range,false,21.0,gilding=221 scroll=119 vine=105 lead=68 copperOre=32 sulfur=21,136,134,52.73,in range,false,20.0,gilding=209 vine=121 scroll=107 lead=88 copperOre=35 sulfur=25
+164,75,85,409,false,197,207,78.91,in range,false,26.0,bell=96 scroll=27 ink=20 sulfur=18 iron=17 stone=12,204,199,78.71,in range,false,27.0,bell=91 scroll=33 iron=19 sulfur=13 ink=12 stone=9
+165,75,85,394,false,184,197,74.41,low,false,19.0,gilding=120 ink=27 salt=23 tin=3,175,191,71.48,low,false,19.0,gilding=138 ink=29 salt=29 tin=7
+166,75,85,396,false,205,200,79.10,in range,false,16.0,gilding=99 salt=16 copperOre=1,187,202,75.98,in range,false,16.0,gilding=115 salt=14 bell=1
+167,75,85,411,false,193,196,75.98,in range,false,20.0,canal=85 tin=27 scroll=16 bell=2,215,200,81.05,in range,false,20.0,canal=68 tin=24 scroll=17 bell=2
+168,45,55,217,false,108,107,41.99,low,false,15.0,animal=92 canal=242 tin=34 copperOre=13 sulfur=4,105,88,37.70,low,false,16.0,animal=90 canal=273 tin=18 copperOre=10 sulfur=2
+169,75,85,432,false,215,208,82.62,in range,false,21.0,shield=46 iron=45,210,219,83.79,in range,false,21.0,shield=51 iron=36
+170,75,85,415,false,213,220,84.57,in range,false,25.0,shield=51 scroll=30 shutter=14 salt=1,204,210,80.86,in range,false,25.0,shield=66 scroll=41 shutter=12 salt=6
+171,75,85,421,false,216,231,87.30,high,false,18.0,scroll=42 bell=30 shutter=23 copperOre=18 vine=11 silver=1,218,214,84.38,in range,false,18.0,scroll=55 bell=38 shutter=25 copperOre=13 vine=9 silver=2
+172,75,85,410,false,210,221,84.18,in range,false,23.0,scroll=77 copperOre=5 iron=5,217,224,86.13,high,false,23.0,scroll=69 iron=4 copperOre=2 tin=1
+173,45,55,264,false,159,160,62.30,high,true,17.0,canal=108 lead=96 ink=76 tin=50 bell=43 copperOre=3,156,150,59.77,high,false,17.0,canal=119 lead=96 ink=95 tin=65 bell=30 copperOre=3 silver=1
+174,75,85,415,false,201,211,80.47,in range,false,20.0,animal=17 salt=85 sulfur=4 iron=2,201,197,77.73,in range,false,20.0,animal=15 salt=105 sulfur=4 iron=1
+175,75,85,419,false,219,218,85.35,high,false,16.0,scroll=75,231,213,86.72,high,false,17.0,scroll=68 lead=1
+176,75,85,422,false,199,182,74.41,low,false,15.0,shield=127 lead=74,195,191,75.39,in range,false,14.0,shield=121 lead=65 bell=1
+177,75,85,386,false,194,188,74.61,low,false,18.0,gilding=122 shield=75 salt=15,189,196,75.20,in range,false,17.0,gilding=117 shield=63 salt=11 copperOre=5
+178,75,85,400,false,223,222,86.91,high,false,22.0,animal=16 lead=42 shutter=26,226,217,86.52,high,false,23.0,animal=22 lead=40 shutter=21 silver=1
+179,75,85,385,false,188,197,75.20,in range,false,21.0,bell=126 shutter=2 stone=1,185,203,75.78,in range,false,20.0,bell=124 salt=1 stone=1
+180,75,85,423,false,212,213,83.01,in range,false,21.0,bell=76 vine=42 copperOre=4 iron=2,222,213,84.96,in range,false,22.0,bell=62 vine=37 iron=7 copperOre=2
+181,45,55,236,false,160,152,60.94,high,false,11.0,animal=163 scroll=71,147,152,58.40,high,false,11.0,animal=182 scroll=76
+182,75,85,416,false,209,200,79.88,in range,false,18.0,shield=102 nugget=1,205,210,81.05,in range,false,17.0,shield=96 nugget=1
+183,75,85,385,false,202,183,75.20,in range,false,21.0,gilding=126 shield=20 nugget=1,189,189,73.83,low,false,21.0,gilding=134 shield=21
+184,75,85,424,false,208,210,81.64,in range,false,23.0,canal=86 ink=19 sulfur=16 iron=7 copperOre=5,225,210,84.96,in range,false,22.0,canal=67 ink=23 sulfur=17 copperOre=6 iron=3
+185,75,85,182,true,196,211,79.49,in range,false,25.0,salt=72 shutter=35 vine=28 iron=3 stone=1,193,196,75.98,in range,false,25.0,salt=94 shutter=44 vine=36 stone=3 iron=2
+186,75,85,391,false,182,200,74.61,low,false,21.0,gilding=74 nugget=71 salt=23,202,195,77.54,in range,false,21.0,gilding=73 nugget=57 salt=16 stone=3
+187,75,85,485,true,233,242,92.77,high,true,17.0,lead=26 ink=22 canal=14 copperOre=1 tin=1,234,236,91.80,high,true,17.0,lead=37 ink=22 canal=7 copperOre=1 tin=1
+188,45,55,242,false,137,141,54.30,in range,false,18.0,animal=109 scroll=175 shield=27 nugget=14 tin=1,108,132,46.88,in range,false,18.0,animal=142 scroll=189 shield=23 nugget=14 tin=5 silver=1
+189,75,85,428,false,215,210,83.01,in range,false,13.0,vine=85 sulfur=11 stone=4,210,205,81.05,in range,false,13.0,vine=92 stone=8 sulfur=6
+190,75,85,428,false,202,221,82.62,in range,false,19.0,nugget=53 canal=39 shutter=2 tin=1,220,214,84.77,in range,false,19.0,canal=44 nugget=35 shutter=1
+191,75,85,403,false,204,195,77.93,in range,false,18.0,salt=61 iron=49 bell=19 nugget=1,215,197,80.47,in range,false,18.0,salt=65 iron=34 bell=19 nugget=5
+192,75,85,398,false,200,203,78.71,in range,false,17.0,nugget=98 bell=18,198,196,76.95,in range,false,17.0,nugget=106 bell=18
+193,75,85,385,false,193,193,75.39,in range,false,25.0,salt=126 iron=9 vine=7 mirror=4,191,190,74.41,low,false,25.0,salt=130 vine=10 iron=8 mirror=1
+194,45,55,256,false,119,105,43.75,low,false,18.0,animal=153 shutter=188 lead=80 salt=72 copperOre=4,117,118,45.90,in range,false,18.0,animal=150 shutter=184 lead=86 salt=63 copperOre=1
+195,75,85,422,false,211,211,82.42,in range,false,14.5,salt=90,204,212,81.25,in range,false,15.0,salt=96
+196,75,85,398,false,198,197,77.15,in range,false,18.0,nugget=66 vine=61 bell=46 shield=21 iron=20 silver=10 tin=3,197,200,77.54,in range,false,18.0,nugget=72 vine=54 bell=40 iron=21 shield=18 silver=11 tin=3
+197,75,85,385,false,190,197,75.59,in range,false,28.0,shield=84 bell=34 mirror=17 salt=12 shutter=4,185,184,72.07,low,false,28.0,shield=91 bell=33 salt=24 mirror=22 shutter=9 sulfur=3
+198,75,85,324,true,198,190,75.78,in range,false,20.0,animal=124,204,204,79.69,in range,false,20.0,animal=104 mirror=2
+199,75,85,409,false,200,199,77.93,in range,false,16.0,gilding=113,209,214,82.62,in range,false,17.0,gilding=89
+200,75,85,418,false,215,209,82.81,in range,false,26.0,bell=69 ink=47 copperOre=35 stone=9 mirror=8,201,191,76.56,in range,false,26.0,bell=95 ink=77 copperOre=42 stone=14 mirror=6
+201,45,55,302,false,191,193,75.00,high,true,12.0,lead=119 scroll=108,176,190,71.48,high,true,12.0,lead=139 scroll=124
+202,75,85,395,false,205,188,76.76,in range,false,27.0,shield=97 phosphorus=19 stone=12,187,199,75.39,in range,false,26.5,shield=111 phosphorus=21 stone=17
+203,75,85,407,false,201,205,79.30,in range,false,25.0,shield=86 iron=24 tin=14 phosphorus=6 sulfur=2,197,198,77.15,in range,false,25.0,shield=97 iron=21 tin=15 phosphorus=6 sulfur=1
+204,75,85,409,false,197,210,79.49,in range,false,20.0,canal=103 tin=3 phosphorus=1,207,206,80.66,in range,false,20.0,canal=96 tin=5
+205,75,85,428,false,210,213,82.62,in range,false,22.0,canal=85 vine=9 phosphorus=8 shutter=7 salt=2 tin=2,204,194,77.73,in range,false,23.0,canal=110 phosphorus=8 vine=8 shutter=7 tin=4 salt=2 sulfur=2
+206,75,85,402,false,200,198,77.73,in range,false,24.0,nugget=98 ink=38 iron=37 phosphorus=21 silver=10,202,198,78.13,in range,false,24.0,nugget=99 iron=42 ink=38 phosphorus=17 silver=13
+207,45,55,248,false,117,125,47.27,in range,false,17.0,phosphorus=247 gilding=60 copperOre=3 mirror=2 sulfur=1,138,149,56.05,high,false,17.0,phosphorus=206 gilding=46 copperOre=2
+208,75,85,408,false,216,213,83.79,in range,false,22.0,animal=6 scroll=80,213,213,83.20,in range,false,22.0,animal=7 scroll=79 phosphorus=6
+209,75,85,381,false,185,196,74.41,low,false,21.0,bell=117 ink=114 stone=59 silver=58 phosphorus=26 copperOre=22 salt=8,192,183,73.24,low,false,21.0,bell=122 ink=122 stone=67 silver=53 phosphorus=24 copperOre=20 salt=3
+210,75,85,390,false,198,188,75.39,in range,false,16.0,canal=111 nugget=17 lead=2 mirror=1 tin=1,197,189,75.39,in range,false,16.0,canal=105 nugget=26 tin=1
+211,75,85,399,false,195,200,77.15,in range,false,25.0,phosphorus=104 gilding=11 bell=7 iron=7,193,202,77.15,in range,false,24.0,phosphorus=96 gilding=19 iron=8 bell=5
+212,75,85,431,false,213,210,82.62,in range,false,15.0,flower=89 nugget=2,206,211,81.45,in range,false,15.0,flower=93 nugget=2
+213,45,55,223,false,121,101,43.36,low,false,13.0,salt=282 tin=46 silver=20 flower=4 bell=1 vine=1,115,118,45.51,in range,false,14.0,salt=267 tin=43 silver=22 flower=5 vine=1
+214,75,85,439,false,218,224,86.33,high,false,20.0,animal=17 scroll=50 flower=27 stone=5 copperOre=1,223,220,86.52,high,false,21.0,animal=13 scroll=58 flower=21 stone=2
+215,75,85,415,false,208,203,80.27,in range,false,20.0,shield=100 sulfur=1,204,203,79.49,in range,false,21.0,shield=104 sulfur=1
+216,75,85,412,false,196,181,73.63,low,false,22.0,shield=93 nugget=59 lead=29 iron=8 shutter=4 tin=4 salt=2,189,193,74.61,low,false,22.0,shield=95 nugget=47 lead=36 shutter=8 iron=6 tin=4 salt=1
+217,75,85,318,true,199,186,75.20,in range,false,17.0,lead=94 sulfur=91 ink=54 bell=39 mirror=33 flower=29,215,200,81.05,in range,false,18.0,lead=82 sulfur=68 ink=58 flower=32 bell=30 mirror=27
+218,75,85,450,false,229,222,88.09,high,false,19.0,animal=27 scroll=36,226,223,87.70,high,false,20.0,animal=27 scroll=38
+219,75,85,390,false,195,196,76.37,in range,false,24.0,bell=104 ink=75 iron=41 copperOre=36 mirror=32 canal=28,186,190,73.44,low,false,25.0,bell=117 ink=77 iron=43 copperOre=37 mirror=34 canal=30
+220,75,85,342,true,174,173,67.77,low,true,22.0,gilding=156 phosphorus=20 flower=2 vine=1,175,186,70.51,low,false,22.0,gilding=146 phosphorus=9 flower=2 vine=1
+221,45,55,357,true,175,178,68.95,high,true,13.0,animal=35 flower=138 nugget=31,174,169,66.99,high,true,13.0,animal=31 flower=149 nugget=30
+222,75,85,409,false,198,212,80.08,in range,false,22.0,shield=55 silver=36 antimony=15,202,209,80.27,in range,false,22.0,shield=57 silver=34 antimony=16
+223,75,85,426,false,210,207,81.45,in range,false,21.0,salt=86 stone=13 shield=8 vine=4 antimony=1 sulfur=1,209,202,80.27,in range,false,22.0,salt=89 stone=9 shield=8 vine=5
+224,75,85,399,false,222,221,86.52,high,false,15.0,salt=50 copperOre=17 lead=13 ink=12 canal=5,228,220,87.50,high,false,16.0,salt=46 lead=22 copperOre=12 ink=12 canal=8
+225,75,85,389,false,191,192,74.80,low,false,21.0,gilding=98 sulfur=58 flower=1,185,196,74.41,low,false,21.0,gilding=96 sulfur=55 tin=1
+226,45,55,216,false,101,118,42.77,low,false,21.0,phosphorus=210 gilding=145 iron=15 silver=5,115,100,41.99,low,false,21.0,phosphorus=216 gilding=144 iron=9 silver=4 antimony=1
+227,75,85,393,false,203,185,75.78,in range,false,24.0,mirror=106 phosphorus=22 ink=12 tin=4 silver=1,193,192,75.20,in range,false,25.0,mirror=106 phosphorus=23 ink=20 tin=4 silver=2
+228,75,85,398,false,218,210,83.59,in range,false,12.0,animal=9 scroll=60 nugget=35,204,208,80.47,in range,false,12.0,animal=19 scroll=72 nugget=46
+229,75,85,439,false,252,251,98.24,high,true,22.0,lead=9,254,251,98.63,high,true,22.0,lead=7
+230,75,85,375,false,187,186,72.85,low,false,22.0,bell=91 antimony=65 cogwheel=4,176,194,72.27,low,false,22.0,bell=96 antimony=64 cogwheel=7
+231,75,85,410,false,204,203,79.49,in range,false,26.0,nugget=60 gilding=48 iron=12 bell=6 cogwheel=3,189,204,76.76,in range,false,26.0,gilding=69 nugget=54 iron=19 bell=4 cogwheel=2
+232,75,85,415,false,223,227,87.89,high,false,19.0,lead=31 cogwheel=23 phosphorus=18 flower=4,229,223,88.28,high,false,19.0,lead=29 cogwheel=22 phosphorus=20 flower=4
+233,75,85,396,false,198,203,78.32,in range,false,24.0,shield=53 canal=43 salt=35 vine=12,197,190,75.59,in range,false,23.0,canal=56 shield=56 salt=42 vine=19 sulfur=4
+234,75,85,457,false,228,240,91.41,high,false,24.0,animal=12 shield=23 scroll=13,233,232,90.82,high,true,23.0,animal=4 shield=35 scroll=12
+235,75,85,400,false,204,196,78.13,in range,false,20.0,ink=87 antimony=70,202,214,81.25,in range,false,19.0,ink=70 antimony=59
+236,75,85,411,false,203,208,80.27,in range,false,26.0,nugget=97 iron=11 stone=2,201,209,80.08,in range,false,26.0,nugget=100 iron=12 stone=2 shutter=1
+237,20,30,97,false,62,46,21.09,in range,false,13.0,scroll=314 cogwheel=212 tin=74 antimony=30,64,48,21.88,in range,false,13.0,scroll=321 cogwheel=190 tin=73 antimony=30
+238,75,85,406,false,203,199,78.52,in range,false,20.0,animal=64 canal=24 cogwheel=14 copperOre=12 tin=8 silver=4,193,208,78.32,in range,false,20.0,animal=71 canal=26 copperOre=13 tin=12 cogwheel=9 silver=1
+239,75,85,395,false,200,198,77.73,in range,false,20.0,mirror=79 ink=68 bell=26 phosphorus=5 tin=1,187,181,71.88,low,false,19.5,mirror=105 ink=82 bell=25 phosphorus=6 sulfur=1 tin=1
+240,75,85,310,true,201,194,77.15,in range,false,20.0,silver=68 gilding=54 lead=50 flower=6 vine=6,198,185,74.80,low,false,20.0,silver=74 gilding=72 lead=60 vine=8 flower=5
+241,75,85,430,false,220,210,83.98,in range,false,12.0,flower=82,214,214,83.59,in range,false,11.0,animal=1 flower=83
+242,75,85,420,false,208,212,82.03,in range,false,21.0,nugget=83 shutter=8 zinc=5,207,211,81.64,in range,false,21.0,nugget=90 shutter=7 zinc=4
+243,45,55,351,true,145,136,54.88,in range,false,12.0,salt=186 ink=131 shutter=85 stone=67,134,139,53.32,in range,false,11.0,salt=188 ink=143 shutter=78 stone=53
+244,75,85,366,false,193,189,74.61,low,false,16.0,canal=104 scroll=63 flower=6,197,185,74.61,low,false,17.0,canal=117 scroll=58 flower=12
+245,75,85,421,false,207,210,81.45,in range,false,19.0,shield=89 tin=9 flower=1,208,214,82.42,in range,false,19.0,shield=83 tin=11
+246,75,85,420,false,205,215,82.03,in range,false,23.0,gilding=88 tin=5 phosphorus=2 silver=1,213,199,80.47,in range,false,23.0,gilding=96 silver=4 tin=3 phosphorus=2
+247,75,85,400,false,203,197,78.13,in range,false,25.0,bell=68 phosphorus=66 ink=62,193,201,76.95,in range,false,25.0,bell=75 phosphorus=56 ink=47
+248,75,85,453,false,228,219,87.30,high,false,22.0,animal=23 nugget=49,225,223,87.50,high,false,23.0,animal=25 nugget=46 tin=1
+249,75,85,418,false,203,209,80.47,in range,false,21.0,salt=88 antimony=16 elastic=3,199,210,79.88,in range,false,21.0,salt=87 antimony=14 elastic=4
+250,75,85,349,true,213,211,82.81,in range,false,17.0,elastic=73 lead=37 flower=16 mirror=5 vine=2,222,227,87.70,high,false,16.0,elastic=53 lead=31 flower=13 mirror=9 silver=1 vine=1
+251,45,55,244,false,119,127,48.05,in range,false,20.0,gilding=262 shield=57 nugget=33 iron=4,131,130,50.98,in range,false,19.0,gilding=246 shield=68 nugget=53 tin=2
+252,75,85,426,false,219,206,83.01,in range,false,15.0,vine=73 cogwheel=21 bell=12 tin=10 antimony=1,213,215,83.59,in range,false,16.0,vine=67 cogwheel=35 tin=17 bell=8 antimony=1
+253,75,85,393,false,216,206,82.42,in range,false,22.0,scroll=76 canal=17 mirror=3,202,202,78.91,in range,false,21.0,scroll=92 canal=23 mirror=1
+254,75,85,409,false,206,199,79.10,in range,false,21.0,animal=62 shield=48 shutter=6,204,214,81.64,in range,false,21.0,animal=66 shield=37 shutter=5
+255,75,85,403,false,200,203,78.71,in range,false,21.0,iron=61 salt=31 sulfur=25,205,213,81.64,in range,false,21.0,iron=51 salt=30 sulfur=21
+256,75,85,429,false,216,216,84.38,in range,false,19.0,antimony=60 stone=24 copperOre=1 zinc=1,217,220,85.35,high,false,18.0,antimony=61 stone=18
+257,75,85,377,false,189,189,73.83,low,false,19.0,elastic=132 ink=2 nugget=2 sulfur=1,181,184,71.29,low,false,19.0,elastic=145 nugget=5 ink=4 cogwheel=3 tin=1
+258,75,85,387,false,187,202,75.98,in range,false,23.0,animal=108 cogwheel=6 tin=4 phosphorus=3 silver=3 copperOre=1,203,195,77.73,in range,false,22.0,animal=103 cogwheel=8 tin=6 silver=3
+259,75,85,366,false,205,205,80.08,in range,false,18.0,lead=84 mirror=73 flower=60 bell=42 ink=31 silver=2,182,213,77.15,in range,false,18.0,lead=104 mirror=81 flower=70 bell=43 ink=39 silver=3
+260,75,85,388,false,202,212,80.86,in range,false,22.0,elastic=58 scroll=52 salt=29,207,195,78.52,in range,false,22.0,elastic=67 scroll=59 salt=36
