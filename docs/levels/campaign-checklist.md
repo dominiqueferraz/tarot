@@ -35,6 +35,10 @@ The separate pace experiment used 24 players per profile from seed 3,600,000 wit
 | Experienced | 98.75% | 89.67% | 67.26% | 39.29% |
 | Expert | 100.00% | 92.69% | 72.02% | 51.79% |
 
+## Salt illustrations · December 31 · version 120
+
+On `codex/salt-crystals` from 3ffd353, compared the three stages side by side on a temporary 018 iPhone simulator board after each ivory adjustment. All 42 board, goal sizing and help tests passed on both palettes. The palette check now covers all stages. Android emulator review covered the earlier white study. The final tint remains unchecked on Android and physical devices.
+
 ## Provisional average player · December 30 · version 119
 
 The owner requested local promotion of the fitted player on `codex/player-intentions` based on `2d1f49a`. The [calibration rules](../product-requirements.md#level-validation) describe the default, fallback and comparison profiles. This tooling change leaves the app, catalog, live rules, save version, targets and all thresholds unchanged. The unrelated app version edit in the main checkout and separate preview branch were outside the promotion.

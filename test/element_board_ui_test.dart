@@ -251,7 +251,7 @@ void main() {
           ElementTile.burning => ElementTile.kindled,
           _ => tile,
         };
-        if (face == ElementTile.salt || face.isSulfur) {
+        if (face.grain || face.isSulfur) {
           expect(find.byType(ColorFiltered), findsNothing);
           if (!visible) {
             final boundary = tester.renderObject<RenderRepaintBoundary>(
@@ -669,9 +669,9 @@ Future<void> _checkPowder(
   }
   expect(count, greaterThan(0));
   if (tile.grain) {
-    const ivory = [223, 201, 184];
+    const saltWhite = [226, 219, 209];
     for (var c = 0; c < 3; c++) {
-      expect(totals[c] / count, closeTo(ivory[c], 6), reason: tile.name);
+      expect(totals[c] / count, closeTo(saltWhite[c], 4), reason: tile.name);
     }
     return;
   }
