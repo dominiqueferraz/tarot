@@ -10,9 +10,6 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'saved_board_support.dart';
-import 'saved_puzzles.dart';
-import 'historical_deal.dart';
 import 'replay_deal.dart';
 import '../bin/playthrough_analysis.dart' as analysis;
 
@@ -25,7 +22,7 @@ PuzzleCatalog _catalog(
   bool squirrel = false,
   bool optional = false,
   int antimonyEvery = 0,
-}) => replayCatalog(
+}) => PuzzleCatalog.parse(
   jsonEncode({
     'version': 3,
     'diamondFrom': '240',
@@ -56,7 +53,6 @@ PuzzleCatalog _catalog(
       },
     ],
   }),
-  overrides: const {},
 );
 
 void main() {
@@ -595,7 +591,7 @@ void main() {
   );
 
   test('an unsupported historical board leaves the log readable', () {
-    final catalog = replayCatalog(
+    final catalog = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     );
     final result = analysis.replay(
@@ -604,43 +600,32 @@ void main() {
         'initial': {'moves': 0},
         'level': <String, dynamic>{
           'id': '022',
-          'boardVersion': 80,
+          'boardVersion': PuzzleCatalog.boardVersion - 1,
           'refillPace': 'standard',
         },
       },
       catalog,
       'test',
     );
-    expect(result['status'], 'missingRules');
+    expect(result['status'], 'recordedOnly');
   });
 
-  test('reserve turns preserve refill lanes on earlier and saved hatch layouts', () async {
-    final catalog = replayCatalog(
-      File(PuzzleCatalog.assetPath).readAsStringSync(),
-    );
-    var rectangular = 0, sloped = 0, historical = 0;
-    for (final (index, puzzle) in catalog.puzzles.indexed) {
-      if (puzzle.scene.isWheel || puzzle.elements.triangles.isEmpty) continue;
-      for (final version in [null, 31, 54]) {
-        if (version != null &&
-            (!supportsBoard(catalog, puzzle, version) ||
-                identical(catalog.savedDealPuzzle(puzzle, version), puzzle))) {
-          continue;
-        }
+  test(
+    'reserve turns preserve refill lanes on current hatch layouts',
+    () async {
+      final catalog = PuzzleCatalog.parse(
+        File(PuzzleCatalog.assetPath).readAsStringSync(),
+      );
+      var rectangular = 0, sloped = 0;
+      for (final (index, puzzle) in catalog.puzzles.indexed) {
+        if (puzzle.scene.isWheel || puzzle.elements.triangles.isEmpty) continue;
         for (final count in [2, 3]) {
           String? saved;
           Future<void> save(String? value) async {
             saved = value;
           }
 
-          final active = version == null
-              ? ActiveDeal(puzzle, save)
-              : HistoricalDeal.restore(
-                  '[14,"${puzzle.id}",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
-                  catalog,
-                  index,
-                  save,
-                )!;
+          final active = ActiveDeal(puzzle, save);
           final d = active.elements;
           if (d.lesson != null) continue;
           final reserve = ArcanaReserve(
@@ -648,7 +633,7 @@ void main() {
           );
           final cell = d.board.asMap().keys.firstWhere(d.canPlaceArcana);
           final before = d.size;
-          final reason = '${puzzle.id} $version $count';
+          final reason = '${puzzle.id} $count';
           expect(
             reserve.place(d, cell, ElementTile.wheel),
             isTrue,
@@ -663,13 +648,8 @@ void main() {
             (before.rows, before.columns),
             reason: reason,
           );
-          if (version == null) {
-            final turn = BoardTurn(before, clockwise: count == 2);
-            expect(
-              d.level.triangles,
-              turn.positions(puzzle.elements.triangles),
-            );
-          }
+          final turn = BoardTurn(before, clockwise: count == 2);
+          expect(d.level.triangles, turn.positions(puzzle.elements.triangles));
           final lanes = d.level.refillLanes.expand((lane) => lane);
           expect(
             lanes,
@@ -690,7 +670,7 @@ void main() {
           active.move(next.path, kind: next.kind.name);
           await active.pending;
           expect(saved, isNotNull, reason: reason);
-          final copy = HistoricalDeal.restore(
+          final copy = ActiveDeal.restore(
             saved!,
             catalog,
             index,
@@ -701,32 +681,12 @@ void main() {
           expect(copy.fallRows, d.fallRows, reason: reason);
           if (before.columns != before.rows) rectangular++;
           if (d.level.outlets.isNotEmpty) sloped++;
-          if (version != null) historical++;
         }
       }
-    }
-    expect(rectangular, isPositive);
-    expect(sloped, isPositive);
-    expect(historical, isPositive);
-  });
-
-  test('a saved pre-88 turn keeps the original Shield orientation rule', () {
-    final catalog = _catalog(
-      ['&CWO.', 'WCWCO', 'C[@OW', 'SWCO]', 'CCSOW', 'WCWCC'],
-      facing: {'B3': 1, 'E4': 0},
-    );
-    final restored = HistoricalDeal.restore(
-      '[14,"240",[],null,87,0,0,0,0,0,"standard",0,0,0]',
-      catalog,
-      0,
-      null,
-    )!;
-    expect(restored.elements.play([0, 0]), isTrue);
-    expect(restored.elements.facing, {9: 2, 26: 2});
-    restored.restart();
-    expect(restored.elements.play([0, 0]), isTrue);
-    expect(restored.elements.facing, {9: 1, 26: 2});
-  });
+      expect(rectangular, isPositive);
+      expect(sloped, isPositive);
+    },
+  );
 
   test('resume replays both rotations, falls, facing and supply', () async {
     final catalog = _catalog(
@@ -744,7 +704,7 @@ void main() {
       expect(d.play(path), isTrue);
       active.move(path, kind: ElementMove.revolution.name);
       await active.pending;
-      final copy = HistoricalDeal.restore(saved!, catalog, 0, null)!.elements;
+      final copy = ActiveDeal.restore(saved!, catalog, 0, null)!.elements;
       expect(copy.board, d.board);
       expect(copy.facing, d.facing);
       expect(copy.masked, d.masked);

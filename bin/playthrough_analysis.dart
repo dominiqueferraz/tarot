@@ -8,9 +8,6 @@ import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 
-import '../test/saved_puzzles.dart';
-import '../test/replay_deal.dart';
-
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 typedef Json = Map<String, dynamic>;
@@ -164,34 +161,24 @@ Json replay(Json attempt, PuzzleCatalog catalog, String hash) {
   if (level['boardVersion'] == null || level['refillPace'] == null) {
     return {'status': 'missingRules'};
   }
+  if (level['boardVersion'] != PuzzleCatalog.boardVersion ||
+      level['legacyPace'] == true) {
+    return {'status': 'recordedOnly'};
+  }
   final puzzle = catalog.puzzles.firstWhere((p) => p.id == level['id']);
   final pace = RefillPace.values.byName(level['refillPace']);
-  final legacyPace = level['legacyPace'] as bool? ?? true;
-  final PuzzleDefinition saved;
-  try {
-    saved = catalog.savedDealPuzzle(puzzle, level['boardVersion']);
-  } on FormatException {
-    return {'status': 'missingRules'};
-  }
-  final board = pace.targets(saved, legacy: legacyPace);
+  final board = pace.targets(puzzle);
   if (board.limit != level['moveLimit'] ||
       board.elements.goals.entries.any(
         (g) => _recordedGoal(level['goals'], g.key) != g.value,
       )) {
     return {'status': 'targetMismatch'};
   }
-  final deal = ReplayDeal(
+  final deal = ElementDeal(
     board,
     pace: pace,
     refillSeed: level['refillSeed'],
-    legacyPace: legacyPace,
     practicedShapes: level['practicedShapes'] as bool? ?? false,
-    adaptiveRecovery: level['boardVersion'] > 29,
-    legacyRotation: level['boardVersion'] < 88,
-    legacyIntervals: level['boardVersion'] < 89,
-    legacySupply: level['boardVersion'] < 95,
-    legacyGilding: level['boardVersion'] <= 90,
-    fixedScrolls: level['boardVersion'] <= 93,
   );
   if (!matches(deal, attempt['initial'])) return {'status': 'openingMismatch'};
   final rows = <Json>[];
@@ -485,13 +472,7 @@ void main(List<String> args) {
   final source = File.fromUri(
     Platform.script.resolve('../${PuzzleCatalog.assetPath}'),
   ).readAsBytesSync();
-  final catalog = replayCatalog(
-    utf8.decode(source),
-    overrides: jsonDecode(
-      File.fromUri(Platform.script.resolve('../test/fixtures/saved_deals.json'))
-          .readAsStringSync(),
-    ),
-  );
+  final catalog = PuzzleCatalog.parse(utf8.decode(source));
   final hash = sha256.convert(source).toString();
   final attempts = <String, Json>{};
   for (final name in args) {

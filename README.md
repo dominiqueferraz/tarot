@@ -75,7 +75,7 @@ Use the same coordinates as the saved touch replays. Put required strokes in `le
 | Which paths can the player draw or select? | [Pointer input](lib/fool/element_page_input.dart), [accessible actions](lib/fool/element_page_drawing.dart) and `ElementDeal.inspect` in the [engine](lib/fool/element_deal.dart) |
 | What happens after release? | `ElementDeal.play`, [effect waves](lib/fool/element_cascade.dart), [gravity](lib/fool/element_gravity.dart) and [playback](lib/fool/element_page_playback.dart) |
 | Where does behavior come from? | [Object policies and specialized handlers](docs/mechanics.md#object-classification). Regenerate [object types](lib/fool/object_types.dart) from the registry after an approved change. |
-| Why does a move appear in one run and disappear in another? | Compare the opening, pace, refill seed and saved state in [ActiveDeal](lib/fool/active_deal.dart). Keep [historical replay policies](test/replay_deal.dart) separate from live play. |
+| Why does a move appear in one run and disappear in another? | Compare the opening, pace, refill seed and saved state in [ActiveDeal](lib/fool/active_deal.dart). For earlier builds use recorded behaviour only. |
 | Which examples are still valid? | [Current routes](test/campaign_routes_test.dart) check outcomes and selected moves. [Guide tests](test/element_help_ui_test.dart) check what the player can see. |
 
 ### Artwork
