@@ -10,30 +10,19 @@ extension BoardMarks on ElementDeal {
 
   Set<int> gildingWave(ElementStroke action, int index) {
     if (!_marksBoard(action)) return const {};
-    if (contactGilding) {
-      final visible = {...gilded};
-      for (var i = 0; i < index; i++) {
-        visible.addAll(_contactWave(action, i, visible));
-      }
-      return _contactWave(action, index, visible);
+    final visible = {...gilded};
+    for (var i = 0; i < index; i++) {
+      visible.addAll(_contactWave(action, i, visible));
     }
-    final trace = _tracedGold(action);
-    if (connectedGilding && !trace.any(gilded.contains)) {
-      if (action.resolutions.isEmpty) return const {};
-      final shot = action.resolutions[index];
-      if (!shot.chainedGold &&
-          !gilded.contains(shot.origin) &&
-          !gilded.contains(shot.echoOrigin)) {
-        return const {};
-      }
-    }
-    final gold = index == 0 ? trace : <int>{};
-    _addBlastGold(action, index, gold);
-    return gold..removeAll(masked);
+    return _contactWave(action, index, visible);
   }
 
   Set<int> _contactWave(ElementStroke action, int index, Set<int> visible) {
     final gold = index == 0 ? _tracedGold(action) : <int>{};
+    final traceContact = gold.any(
+      (cell) =>
+          !masked.contains(cell) && size.neighbours(cell).any(visible.contains),
+    );
     _addBlastGold(action, index, gold);
     gold.removeAll(masked);
     bool starts(int cell) =>
@@ -47,6 +36,7 @@ extension BoardMarks on ElementDeal {
         (gilded.contains(action.path.first) ||
             size.neighbours(action.path.first).any(gilded.contains));
     final connected =
+        traceContact ||
         fromGesture ||
         ordered ||
         shot?.chainedGold == true ||
@@ -112,9 +102,8 @@ extension BoardMarks on ElementDeal {
           wave.origin != null ||
           wave.zincArcs.isNotEmpty ||
           wave.spellPaths.isNotEmpty ||
-          contactGilding &&
-              (action.kind == ElementMove.advance ||
-                  action.kind == ElementMove.solitude)) {
+          action.kind == ElementMove.advance ||
+          action.kind == ElementMove.solitude) {
         final hits = action.waveImpact(index);
         hits.removeWhere(
           (i) =>
@@ -127,10 +116,9 @@ extension BoardMarks on ElementDeal {
   }
 
   ({Set<int> hits, Set<int> gold}) _markHits(ElementStroke action) {
-    final gold = <int>{};
     final path = action.path;
     if (!_marksBoard(action)) {
-      return (hits: <int>{}, gold: gold);
+      return (hits: <int>{}, gold: <int>{});
     }
     final hits = <int>{
       ...action.firstImpact,
@@ -152,45 +140,11 @@ extension BoardMarks on ElementDeal {
             _elementTarget(board[i]),
       );
     }
-    if (level.spreadsByContact && !legacyGilding) {
-      return (
-        hits: hits,
-        gold: {
-          ...gildingWave(action, 0),
-          for (var i = 1; i < action.resolutions.length; i++)
-            ...gildingWave(action, i),
-        },
-      );
-    }
-    if (level.spreadsByContact &&
-        (action.kind == ElementMove.trace ||
-            action.kind == ElementMove.make ||
-            action.kind == ElementMove.crackFire ||
-            action.kind == ElementMove.spark)) {
-      for (var i = 1; i < path.length; i++) {
-        final a = path[i - 1], b = path[i];
-        for (var j = 0; j < board.length; j++) {
-          if (!masked.contains(j) &&
-              (size.rowOf(a) == size.rowOf(b) &&
-                      size.rowOf(a) == size.rowOf(j) ||
-                  size.columnOf(a) == size.columnOf(b) &&
-                      size.columnOf(a) == size.columnOf(j))) {
-            gold.add(j);
-          }
-        }
-      }
-    }
-    if (level.spreadsByContact && action.isShape) {
-      final corners = action.kind == ElementMove.diamond
-          ? size.diamondCorners(path)
-          : size.rectangleCorners(path);
-      if (corners != null) {
-        gold.addAll(
-          _outline(
-            corners,
-            action.kind == ElementMove.diamond,
-          )!.area.where((i) => !masked.contains(i)),
-        );
+    final gold = <int>{};
+    if (level.spreadsByContact) {
+      gold.addAll(gildingWave(action, 0));
+      for (var i = 1; i < action.resolutions.length; i++) {
+        gold.addAll(gildingWave(action, i));
       }
     }
     return (hits: hits, gold: gold);
@@ -234,9 +188,6 @@ extension BoardMarks on ElementDeal {
       filledCanalCells.addAll(canalGates.where(hits.contains).toList());
     }
     gilded.addAll(marks.gold);
-    if (level.spreadsByContact && legacyGilding) {
-      gilded.addAll(hits.where((i) => !masked.contains(i)));
-    }
     final touched = {for (final wave in action.resolutions) ...wave.vineHits};
     _finishLayers(touched);
     for (final goal in level.goals.keys) {

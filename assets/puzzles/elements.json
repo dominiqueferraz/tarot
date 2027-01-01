@@ -650,7 +650,7 @@
     },
     {
       "id": "021",
-      "tuning": {"hint": "gilding"},
+      "tuning": {"hint": "gilding", "gildedCell": "E4"},
       "scene": "landingLight",
       "textKey": "landingLight",
       "gilding": true,
@@ -677,7 +677,7 @@
       "difficulty": "normal",
       "openingValues": {},
       "saltStock": 5,
-      "suggestions": ["E2 D2 D3"]
+      "suggestions": ["D2 D3 D4"]
     },
     {
       "id": "022",

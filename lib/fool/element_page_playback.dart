@@ -285,7 +285,7 @@ extension _BoardPlayback on _ElementPageState {
         ..._opened,
         ...panels.difference(deal.openShutters),
         ..._turned,
-        if (!animate || action!.resolutions.isEmpty || deal.legacyGilding)
+        if (!animate || action!.resolutions.isEmpty)
           ...deal.gilded.difference(gold),
         if (!animate)
           if (deal.lastSpread case final spread?) ...{
@@ -296,7 +296,7 @@ extension _BoardPlayback on _ElementPageState {
       };
       _newVines = animate ? deal.vines.difference(branches) : const {};
       _newWater = animate ? deal.filledCanalCells.difference(canals) : const {};
-      _newGold = animate && (action!.resolutions.isEmpty || deal.legacyGilding)
+      _newGold = animate && action!.resolutions.isEmpty
           ? deal.gilded.difference(gold).toList()
           : const [];
     }

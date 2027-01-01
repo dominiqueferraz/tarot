@@ -513,10 +513,7 @@ class _ElementPageState extends State<ElementPage>
   Map<ElementTile, int> get _displayProgress {
     final earned = currentRefill?.progress ?? deal.progress;
     final action = _resolvingStroke;
-    if (action != null &&
-        deal.level.gilding &&
-        deal.connectedGilding &&
-        !deal.finished) {
+    if (action != null && deal.level.gilding && !deal.finished) {
       final gold = {
         ...deal.gilded,
         for (var i = 0; i < _wave; i++) ...deal.gildingWave(action, i),

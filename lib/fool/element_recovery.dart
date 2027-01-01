@@ -529,7 +529,7 @@ extension _ElementRecovery on ElementDeal {
       _ranksInRefill.isNotEmpty && (goal.hasStuds || goal == ElementTile.iron);
 
   bool _connectedToGold(Iterable<int> cells) =>
-      !level.gilding || !connectedGilding || cells.any(gilded.contains);
+      !level.gilding || cells.any(gilded.contains);
 
   bool _offerBlank(Set<int> slots, {Set<int>? targets}) {
     if (level.maxRank < 2 ||
@@ -800,7 +800,7 @@ extension _ElementRecovery on ElementDeal {
       if (o.diamond && !allowDiamond) continue;
       final corners = o.path.take(4).toList();
       if (_blocked(o) ||
-          level.gilding && connectedGilding && !gilded.any(o.onEdge) ||
+          level.gilding && !gilded.any(o.onEdge) ||
           !corners.any(slots.contains) ||
           previousCorners != null && corners.every(previousCorners.contains)) {
         continue;
@@ -827,7 +827,6 @@ extension _ElementRecovery on ElementDeal {
               ? mark
               : board[cell];
           if (level.gilding &&
-              !legacyGilding &&
               o.onEdge(cell) &&
               !masked.contains(cell) &&
               !gilded.contains(cell)) {
@@ -843,7 +842,7 @@ extension _ElementRecovery on ElementDeal {
                   _canMatchAt(cell) &&
                   (mark.tracesWith(tile) ||
                       tile.numbered && tile.cardSuit == mark);
-          return hit ? _refillNeed(tile, cell, gilds: legacyGilding) : 0;
+          return hit ? _refillNeed(tile, cell, gilds: false) : 0;
         }
 
         for (var cell = 0; cell < board.length; cell++) {

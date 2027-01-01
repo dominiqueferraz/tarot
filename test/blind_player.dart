@@ -323,11 +323,14 @@ Set<int> gildingEstimate(
 }) {
   final board = view.board, size = view.size;
   final first = board[path.first];
+  final trace =
+      perimeter ??
+      (first.pip || first.traceableElement || first == Tile.elastic
+          ? path
+          : const <int>[]);
   final reach = <int>{
-    if (perimeter != null)
-      ...perimeter
-    else if (first.pip || first.traceableElement || first == Tile.elastic)
-      ...path
+    if (trace.isNotEmpty)
+      ...trace
     else if (first.numbered ||
         first == Tile.lovers ||
         first == Tile.antimony ||
@@ -346,6 +349,7 @@ Set<int> gildingEstimate(
   if (spells.isNotEmpty) reach.addAll(affected);
   var connected =
       starts(path.first) ||
+      trace.any((i) => board[i] != Tile.water && starts(i)) ||
       spells.any(starts) ||
       reach.any(size.gilded.contains);
   if (!connected) reach.clear();

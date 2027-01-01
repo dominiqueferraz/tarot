@@ -445,6 +445,7 @@ enum LessonHint {
 final class LevelTuning {
   LevelTuning(Map<String, dynamic> data)
     : followUpChances = data['followUpChances'] as int? ?? 1,
+      gildedCell = data['gildedCell'] as String?,
       scrollRelease = data['scrollRelease'] as bool? ?? false,
       supportedMargin = data['supportedMargin'] as double? ?? .05,
       lessonCard = switch (data['lessonCard']) {
@@ -483,6 +484,7 @@ final class LevelTuning {
 
   final LessonHint? hint;
   final int followUpChances;
+  final String? gildedCell;
   final bool scrollRelease;
   final double supportedMargin;
   final ({int move, int arrival, ElementTile piece})? lessonCard;
@@ -657,6 +659,11 @@ class ElementLevel {
         (goals[ElementTile.scroll] ?? 0) != scrolls.length ||
         (goals[ElementTile.shutter] ?? shutters.length) != shutters.length ||
         (goals[ElementTile.flower] ?? flowers.length) != flowers.length ||
+        (tuning.gildedCell != null) != (tuning.hint == LessonHint.gilding) ||
+        tuning.gildedCell != null &&
+            (!gilding ||
+                tiles[size.parseCell(tuning.gildedCell!)] ==
+                    ElementTile.water) ||
         (goals[ElementTile.gilding] ?? 0) > 0 &&
             (!gilding ||
                 goals[ElementTile.gilding] !=

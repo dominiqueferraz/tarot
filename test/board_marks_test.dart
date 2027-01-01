@@ -12,7 +12,6 @@ import 'package:tarot_squared/fool/element_level.dart';
 
 import 'blind_adapter.dart';
 import 'blind_player.dart';
-import 'replay_deal.dart';
 
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
@@ -812,23 +811,24 @@ void main() {
     }
   });
 
-  test(
-    'only side contact at the start or direct contact along a trace gilds',
-    () {
-      final d = golden(2);
-      expect(d.play([0, 1]), isTrue);
-      expect(d.gilded, {2});
-      final reverse = golden(2);
-      expect(reverse.play([1, 0]), isTrue);
-      expect(reverse.gilded, {0, 1, 2});
-      final diagonal = golden(9);
-      expect(diagonal.play([0, 1]), isTrue);
-      expect(diagonal.gilded, {9});
-      final outside = golden(2);
-      expect(outside.play([0, 1, 2, 3]), isTrue);
-      expect(outside.gilded, {0, 1, 2, 3});
-    },
-  );
+  test('side contact anywhere gilds the whole trace in either direction', () {
+    final d = golden(2);
+    expect(d.play([0, 1]), isTrue);
+    expect(d.gilded, {0, 1, 2});
+    final middle = golden(9);
+    expect(middle.play([0, 1, 2]), isTrue);
+    expect(middle.gilded, {0, 1, 2, 9});
+    expect(middle.progress[ElementTile.gilding], 4);
+    final reverse = golden(2);
+    expect(reverse.play([1, 0]), isTrue);
+    expect(reverse.gilded, {0, 1, 2});
+    final diagonal = golden(10);
+    expect(diagonal.play([0, 1]), isTrue);
+    expect(diagonal.gilded, {10});
+    final outside = golden(2);
+    expect(outside.play([0, 1, 2, 3]), isTrue);
+    expect(outside.gilded, {0, 1, 2, 3});
+  });
   test('a distant hit gilds the whole blast and its falling follow-up', () {
     final d = golden(29);
     d.board[27] = ElementTile.cup4;
@@ -856,15 +856,14 @@ void main() {
     expect(d.gilded, isNot(contains(27)));
   });
 
-  test('historical connected gold rejects side starts and distant hits', () {
-    final d = ReplayDeal(golden(2).puzzle, contactGilding: false);
-    d.gilded
-      ..clear()
-      ..add(2);
-    expect(d.play([1, 0]), isTrue);
-    d.board[4] = ElementTile.cup4;
-    expect(d.play([4]), isTrue);
-    expect(d.gilded, {2});
+  test('passing beside Gilding with a blast does not connect it', () {
+    final d = golden(21);
+    d.board[27] = ElementTile.cup4;
+    final shot = d.inspect([27])!;
+    expect(shot.firstImpact, contains(29));
+    expect(shot.firstImpact, isNot(contains(21)));
+    expect(d.play([27]), isTrue);
+    expect(d.gilded, {21});
   });
 
   test('direct powers spread from a side or through a distant target', () {

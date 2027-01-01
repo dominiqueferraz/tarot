@@ -23,11 +23,6 @@ extension _BoardHints on _ElementPageState {
     }
     if (deal.moves != 0) return null;
     final (cell, text) = switch (deal.level.tuning.hint) {
-      LessonHint.gilding
-          when deal.gilded.isNotEmpty &&
-              _showSuggestions &&
-              _suggestion == null =>
-        (deal.gilded.first, s.gildingHint),
       LessonHint.stone => (
         deal.board.indexOf(ElementTile.stone),
         s.stoneHitHint,

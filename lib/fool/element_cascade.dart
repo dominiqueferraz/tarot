@@ -733,11 +733,7 @@ extension ElementCascade on ElementDeal {
         );
       }
       stages.add((
-        chainedGold: repeat == null
-            ? goldCards.contains(origin)
-            : contactGilding
-            ? goldEcho
-            : stages.last.chainedGold,
+        chainedGold: repeat == null ? goldCards.contains(origin) : goldEcho,
         echoOrigin: repeat?.origin,
         zincArcs: arcs,
         pulse: pulse,
@@ -812,28 +808,21 @@ extension ElementCascade on ElementDeal {
         destinations: destinations,
       );
       if (!_guidedSupply) active._limitRefills(drawn);
-      if (level.gilding && connectedGilding) {
-        final shot = stages.last;
-        final coverage = contactGilding
-            ? gildingWave(
-                ElementStroke._(
-                  kind,
-                  path,
-                  stages.first.targets,
-                  resolutions: stages,
-                ),
-                stages.length - 1,
-              )
-            : const <int>{};
-        final spreads = contactGilding
-            ? isShape &&
-                      (kind == ElementMove.rectangle ||
-                          kind == ElementMove.diamond)
-                  ? coverage.contains(path.first)
-                  : coverage.isNotEmpty
-            : shot.chainedGold ||
-                  gilded.contains(shot.origin) ||
-                  gilded.contains(shot.echoOrigin);
+      if (level.gilding) {
+        final coverage = gildingWave(
+          ElementStroke._(
+            kind,
+            path,
+            stages.first.targets,
+            resolutions: stages,
+          ),
+          stages.length - 1,
+        );
+        final spreads =
+            isShape &&
+                (kind == ElementMove.rectangle || kind == ElementMove.diamond)
+            ? coverage.contains(path.first)
+            : coverage.isNotEmpty;
         if (echo != null && origin != null) goldEcho = spreads;
         goldCards = {
           for (final cell in pending)

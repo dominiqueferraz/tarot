@@ -1039,9 +1039,7 @@ extension _BoardDrawing on _ElementPageState {
                       deal,
                       pitch,
                       newGold: _newGold,
-                      firing: deal.finished || deal.legacyGilding
-                          ? null
-                          : _resolvingStroke,
+                      firing: deal.finished ? null : _resolvingStroke,
                       wave: _wave,
                       falling: _falling,
                       motion: evaporation,

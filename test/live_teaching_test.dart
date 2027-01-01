@@ -206,15 +206,16 @@ void main() {
   }
   for (final language in ['en', 'pt', 'es']) {
     final s = lookupAppLocalizations(Locale(language));
-    test('all hint messages use one sentence in $language', () {
+    test('hint sentence counts in $language', () {
       final messages = jsonDecode(
         File('lib/l10n/app_$language.arb').readAsStringSync(),
       ) as Map<String, dynamic>;
+      expect(s.gildingHint, matches(RegExp(r'^[^.!?—]+\. [^.!?—]+\.$')));
       for (final entry in messages.entries) {
         if (entry.key.endsWith('Hint') && entry.value is String) {
           expect(
             RegExp(r'[.!?]').allMatches(entry.value as String),
-            hasLength(1),
+            hasLength(entry.key == 'gildingHint' ? 2 : 1),
             reason: entry.key,
           );
         }
@@ -271,7 +272,7 @@ void main() {
           );
           expect(
             RegExp(r'[.!?]').allMatches(words),
-            hasLength(1),
+            hasLength(words == s.gildingHint ? 2 : 1),
             reason: words,
           );
           final route = d.tutorialStep ?? d.suggestedStroke?.path;

@@ -252,9 +252,6 @@ abstract interface class ReplayPolicy {
   bool get legacyBell;
   bool get legacyCardSupply;
   bool get legacyShapeRefill;
-  bool get legacyGilding;
-  bool get connectedGilding;
-  bool get contactGilding;
   bool get fixedScrolls;
   bool get plainScrolls;
   bool get legacyInteractions;
@@ -330,13 +327,16 @@ class ElementDeal {
                ? _rules.refillSeed
                : null) ??
            puzzle.elements.seed {
-    if (level.spreadsByContact && connectedGilding && !legacyGilding) {
+    if (level.spreadsByContact) {
       if (homeCell case final home?) gilded.add(home);
       final cells = [
         for (var i = 0; i < board.length; i++)
           if (!masked.contains(i) && !gilded.contains(i)) i,
       ];
-      gilded.add(cells[math.Random(_seed).nextInt(cells.length)]);
+      gilded.add(switch (level.tuning.gildedCell) {
+        final label? => size.parseCell(label),
+        null => cells[math.Random(_seed).nextInt(cells.length)],
+      });
       progress[ElementTile.gilding] = gilded.length;
     }
     if (animalCell case final dog?) {
@@ -397,10 +397,6 @@ class ElementDeal {
   bool get legacyBell => _rules.replay?.legacyBell ?? false;
   bool get legacyCardSupply => _rules.replay?.legacyCardSupply ?? false;
   bool get legacyShapeRefill => _rules.replay?.legacyShapeRefill ?? false;
-  bool get legacyGilding => _rules.replay?.legacyGilding ?? false;
-  bool get contactGilding =>
-      connectedGilding && (_rules.replay?.contactGilding ?? true);
-  bool get connectedGilding => _rules.replay?.connectedGilding ?? true;
   int _substantialRefills = 0;
   bool get legacyInteractions => _rules.replay?.legacyInteractions ?? false;
   bool get legacySquirrel => _rules.replay?.legacySquirrel ?? false;
@@ -852,17 +848,6 @@ class ElementDeal {
     if (moves >= level.suggestions.length) return null;
     if (teachesScroll && moves == 1) return scrollReleaseHint;
     final move = inspect(level.suggestions[moves]);
-    if (level.spreadsByContact &&
-        connectedGilding &&
-        level.tuning.hint == LessonHint.gilding) {
-      bool spreads(ElementStroke stroke) =>
-          gildingWave(stroke, 0).difference(gilded).isNotEmpty;
-      if (move != null && spreads(move)) return move;
-      return options(
-        traceDepth: 4,
-        followOptionalGuide: false,
-      ).where(spreads).firstOrNull;
-    }
     if (level.tuning.hint != LessonHint.salt ||
         moves < puzzle.compulsoryMoves) {
       return move;
@@ -2383,7 +2368,6 @@ class ElementDeal {
       _followHighestCard();
     }
     if (level.spreadsByContact &&
-        connectedGilding &&
         wander != null &&
         gilded.contains(wander!.first)) {
       gilded.add(wander!.last);

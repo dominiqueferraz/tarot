@@ -36,22 +36,27 @@ void main() {
   };
 
   test('gilding suggestions and estimates follow the visible gold', () {
+    final d = ElementDeal(puzzles[20]);
+    final view = visible(d);
+    expect(view.size.gilded, {d.size.parseCell('E4')});
+    final move = d.suggestedStroke!;
+    expect(view.hint, move.path);
+    expect(view.optional, isTrue);
+    expect(move.path.map(d.size.cellLabel), ['D2', 'D3', 'D4']);
+    expect(d.play(move.path), isTrue);
+    expect(d.gilded, {...move.path, d.size.parseCell('E4')});
+    expect(visible(d).size.gilded, d.gilded);
+  });
+
+  test('023 varies the gilded square across its playable area', () {
     final seen = <int>{};
-    for (var seed = 0; seed < 1000; seed++) {
-      final d = ElementDeal(puzzles[20], refillSeed: seed);
-      if (!seen.add(d.gilded.single)) continue;
-      final view = visible(d);
-      expect(view.size.gilded, d.gilded);
-      final move = d.suggestedStroke;
-      expect(view.hint, move?.path);
-      if (move == null) continue;
-      expect(view.optional, isTrue);
-      final before = {...d.gilded};
-      expect(d.play(move.path), isTrue);
-      expect(d.gilded.difference(before), isNotEmpty);
-      expect(visible(d).size.gilded, d.gilded);
+    for (var seed = 0; seed < 1000 && seen.length < 43; seed++) {
+      seen.add(ElementDeal(puzzles[22], refillSeed: seed).gilded.single);
     }
-    expect(seen, hasLength(48));
+    expect(seen, hasLength(43));
+  });
+
+  test('gilding estimates include the whole outline', () {
     final d = ElementDeal(puzzles[20]);
     final view = visible(d);
     expect(gildingEstimate(view, [0, 7], {0, 7}), isEmpty);
@@ -62,7 +67,7 @@ void main() {
     );
   });
 
-  test('visible side starts and incoming hits predict new gold', () {
+  test('visible side contacts and incoming hits predict new gold', () {
     final d = ElementDeal(puzzles[20]);
     d.gilded
       ..clear()
@@ -71,7 +76,7 @@ void main() {
     d.board[4] = ElementTile.cup4;
     final view = visible(d);
     expect(gildingEstimate(view, [1, 0], {1, 0}), {1, 0});
-    expect(gildingEstimate(view, [0, 1], {0, 1}), isEmpty);
+    expect(gildingEstimate(view, [0, 1], {0, 1}), {0, 1});
     final shot = d.inspect([4])!;
     expect(
       gildingEstimate(view, [4], shot.firstImpact),

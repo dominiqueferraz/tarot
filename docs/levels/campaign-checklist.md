@@ -2,6 +2,22 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Gilding contact and introduction · January 1 · version 122
+
+The owner requested [side contact throughout a trace](../mechanics.md#water-and-obstacles) on every Gilding deal and a [fixed optional introduction](00-the-fool.md) on 021. The change can alter progress and later refills. Version 122 resets incompatible campaigns. The target recovery and goal quantity branches also edit deal data, balance evidence and versions. Reconcile those before promotion.
+
+- [x] On January 1 the owner changed the dash to a period in the 021 hint. All six sentence and live lesson checks passed across English, Portuguese and Spanish. Flutter analysis passed.
+- [x] Verify the fixed trace on a new deal and retry. Play the suggestion and a different legal opening. Check English, Portuguese and Spanish hints, first contact at either end and in the middle, direct crossings, diagonal misses, closed shapes, blasts and later waves with and without motion. Check the random opening on 023 separately.
+- [x] Run Flutter analysis, blind player and mechanic coverage, quota and first refill checks, current save and reset checks and all campaign routes. The [review](goal-review-122.csv) uses current winning examples across 260 deals, including new routes for all 63 Gilding boards. After removing obsolete Gilding branches, 39 focused tests passed. After consolidating fixed opening checks, Flutter analysis passed and the eight affected test files returned 563 passes and the two failures below.
+- [ ] Recheck opening cover priority on 015 D4. On 199 the sampled metals test requires Tin and Silver to be absent together. Both scored on all 16 sampled runs but refills always left at least one present. Keep the check open.
+- [ ] The owner requested local promotion while another chat handles the full rebalance. The duplicate campaign audit was stopped. Leave the calibration columns blank until the reconciled boards are checked. Verify physical device playback, sound and haptics. The running Flutter app and automated gesture checks covered the interface.
+
+### Review of repeated checks
+
+The owner ruled out repeated tests of fixed openings. Apply the [validation rule](../product-requirements.md#level-validation) across the campaign. The opening stock was identical across 19 draws for each of 260 deals at ten paces. The quota test now constructs 260 opening boards instead of 49,400 and compares each with all ten target sets. Each of the 48 companion deals has one opening move check instead of 32. The companion runs that test escapes and restores still vary. On 021 check the fixed suggestion once in the blind view. On 023 stop as soon as every possible opening location has appeared.
+
+On 59 Ink and Vine boards, the sound and counter assertions now share six simulations per board. This avoids generating 354 duplicate runs. Keep checks after random refills, shuffles, reveals and placements separate from their fixed prerequisites.
+
 ## Inert covered pieces and the Fool · December 31 · version 121
 
 The owner corrected [covered pieces](../mechanics.md#playable-fool-prologue) and requested the [optional diamond on 019](00-the-fool.md#019--lamp-and-line). The owner then shortened the message to the diamond’s existence. The owner then prohibited saving historical deals in tests. Remove the archive and the historical restore path. Use recorded behaviour only for older playthroughs. Check the current deal and between-deal reset separately.

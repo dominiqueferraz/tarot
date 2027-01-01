@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 121
+## Playable deals · version 122
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -84,7 +84,7 @@ With the final opening, the two average-player cohorts cleared 196 and 203 of 25
 | 016 · The Drawbridge | Demonstrate Purification and compare actual first refills. Check whether the player can repeat the taught solution without reading the new board. |
 | 019 · Lamp and Line | Follow and decline the optional diamond after the required shuffle. Test the [second Fool](../trumps.md#the-fool-in-the-redesign) with a tap, another trace and a cancelled touch. |
 | 020 · The Mooring | With the [reserve](../mechanics.md#arcana-reserve) unlocked, show the optional charging example. Check charge on a miss, stock on an award, an alternative opening and the earned card at victory. Skip the lesson when playing ahead without the unlock. |
-| 021 · The Landing Light | Start with 47 ungilded squares. Suggest a legal stroke that spreads gold from the current seed. If none is available, point out the seed. Compare a side start, a crossing, a connected sweep and an unrelated trace. Check the counter between waves and the settled board. |
+| 021 · The Landing Light | Start with 47 ungilded squares. Gild E4 and always suggest D2–D3–D4. Follow the [hint length rule](../product-requirements.md#teaching) for tracing beside gold and using squares and diamonds. Leave details to How to Play. Compare side contact at the start, middle and end, a crossing, a connected sweep and an unrelated trace. Check the counter between waves and the settled board. |
 | 022 · Slack Water | Check the puppy’s return and escape with Scrolls. Gilding practice resumes on 023. Keep the old gauge prompt off this board. |
 
 ## Earlier design and playtests
@@ -126,7 +126,7 @@ All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#
 | 018 · Across the Channel | Combination | Salt, Coins | Sweep Coins before Salt hardens or soften the grains first. The supply has no numbered cards. Clear C6 to draw a card from B5. |
 | 019 · Lamp and Line | Reprise | Salt, Threes | Clear F6 to slide a Sword from E5 into place, or start with the Salt rectangle from B3 to G4. |
 | 020 · The Mooring | Rest | Salt, Threes | Collect the seven opening grains and at least four more from refills. Save a Three for a later wave. |
-| 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Four of the six isolated grains now form a diamond at F4 G5 F6 E5. Close it to collect six Salt. The refill leaves no matching outlines or connected Salt. Tap the second Fool at G1 for a scoring diamond and a way to build a Two, or save him and play on. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
+| 021 · The Landing Light | Debut | Salt, Gilding | Follow the three Swords beside the gilded square or start with a square. Use closed shapes to reach more of the floor while collecting Salt. |
 | 022 · Slack Water | Reserve practice | Puppy, Salt, Threes | Fill the blank at E1 from F2 via F1. Close A2–D2–D3–A3–A2 to charge the reserve with a cascade, or lead the puppy first. |
 | 023 · The Landing Table | Rank increase | Salt, Fours | Make the Four at E5. Its cross reaches just one grain at E3. The Three at D5 fires without hitting any more Salt. Eight grains remain to collect. |
 | 024 · Far Bank | Encounter | Salt, Fours | Keep a Salt cluster on one bank. Keep a Two for the near bank or use a Four to reach deeper into it. |

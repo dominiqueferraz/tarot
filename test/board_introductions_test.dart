@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:math' show Random;
 
 import 'package:flutter/services.dart';
@@ -25,10 +24,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Artwork art;
   late PuzzleCatalog catalog;
-  late String catalogSource;
   setUpAll(() async {
     art = await Artwork.load();
-    catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
+    final catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
     catalog = PuzzleCatalog.parse(catalogSource);
   });
   Future<void> open(
@@ -86,7 +84,7 @@ void main() {
             ),
             isTrue,
           );
-          if (language == 'en' && id != '021') {
+          if (language == 'en') {
             final deal = tester
                 .widget<ElementPage>(find.byType(ElementPage))
                 .active!
@@ -151,54 +149,20 @@ void main() {
     }
   });
 
-  testWidgets('the guide can start alongside gold and trace away', (
-    tester,
-  ) async {
-    final source = jsonDecode(catalogSource);
-    final original = catalog;
-    addTearDown(() => catalog = original);
-    final rows = source['puzzles'][20]['board'] as List;
-    rows[5] = 'CCOS>Sa';
-    rows[6] = 'O_WSSSS';
-    catalog = PuzzleCatalog.parse(jsonEncode(source));
-    await open(tester, '021', 'en', 55);
-    final deal = tester
+  testWidgets('tracing away from Gilding connects in reverse', (tester) async {
+    await open(tester, '021');
+    final d = tester
         .widget<ElementPage>(find.byType(ElementPage))
         .active!
         .elements;
-    expect(deal.gilded, {deal.size.parseCell('A7')});
-    expect(deal.suggestedStroke!.path.map(deal.size.cellLabel), ['A6', 'B6']);
-    await dragStroke(tester, 'A6 B6', size: deal.size);
+    await dragStroke(tester, 'D4 D3 D2', size: d.size);
     expect(
-      deal.gilded.map(deal.size.cellLabel),
-      unorderedEquals(['A7', 'A6', 'B6']),
+      d.gilded.map(d.size.cellLabel),
+      unorderedEquals(['E4', 'D2', 'D3', 'D4']),
     );
     expect(find.text(english.gildingHint), findsNothing);
   });
 
-  testWidgets(
-    'an isolated start explains gold without suggesting a false connection',
-    (tester) async {
-      final source = jsonDecode(catalogSource);
-      final original = catalog;
-      addTearDown(() => catalog = original);
-      final rows = source['puzzles'][20]['board'] as List;
-      rows[4] = 'SSOSSW_';
-      rows[5] = 'CCOC>__';
-      rows[6] = 'WCOOCC_';
-      catalog = PuzzleCatalog.parse(jsonEncode(source));
-      await open(tester, '021', 'en', 5);
-      final deal = tester
-          .widget<ElementPage>(find.byType(ElementPage))
-          .active!
-          .elements;
-      expect(deal.suggestedStroke, isNull);
-      expect(find.text(english.gildingHint), findsOneWidget);
-      await dragStroke(tester, 'A1 A2', size: deal.size);
-      expect(find.text(english.gildingHint), findsNothing);
-      expect(deal.moves, 1);
-    },
-  );
   testWidgets(
     'a disconnected trace dismisses the hint without spreading gold',
     (tester) async {
@@ -209,7 +173,7 @@ void main() {
           .elements;
       await dragStroke(tester, 'A1 A2', size: d.size);
       expect(d.moves, 1);
-      expect(d.gilded, {d.size.parseCell('F3')});
+      expect(d.gilded, {d.size.parseCell('E4')});
       expect(find.text(english.gildingHint), findsNothing);
       expect(find.byKey(const ValueKey('gilded-E2')), findsNothing);
     },
@@ -340,6 +304,8 @@ void main() {
     final action = d.suggestedStroke!;
     final start = action.path.first;
     final seed = d.gilded.single;
+    expect(size.cellLabel(seed), 'E4');
+    expect(action.path.map(size.cellLabel), ['D2', 'D3', 'D4']);
     Finder gold(int i) => find.byKey(ValueKey('gilded-${size.cellLabel(i)}'));
     expect(gold(seed), findsOneWidget);
     final gesture = await tester.startGesture(
@@ -357,7 +323,7 @@ void main() {
       action.path.map(size.cellLabel).join(' '),
       size: size,
     );
-    expect(d.gilded.length, greaterThan(1));
+    expect(d.gilded, {seed, ...action.path});
     for (final i in d.gilded) {
       expect(gold(i), findsOneWidget);
       expect(tester.getSize(gold(i)).width, closeTo(pitch, .1));
