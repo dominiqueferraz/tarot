@@ -1193,7 +1193,9 @@ void main() {
       final area = deal.inspect(corners)!;
       expect(area.kind, ElementMove.rectangle);
       expect(area.cells, {
-        ...(route.startsWith('A') ? 'B2 C2 D2' : 'C2 C3 C4 C5')
+        ...(route.startsWith('A')
+                ? 'A1 B1 C1 D1 E1 A2 B2 C2 D2 E2 A3 B3 C3 D3 E3'
+                : 'B1 C1 D1 B2 C2 D2 B3 C3 D3 B4 C4 D4 B5 C5 D5 B6 C6 D6')
             .split(' ')
             .map(cell),
         for (var i = 0; i < deal.board.length; i++)
@@ -1211,6 +1213,7 @@ void main() {
       deal.board[i] = ElementTile.sword;
     }
     expect(deal.inspect(perimeter)?.cells, {
+      ...perimeter,
       ...'B2 C2 D2'.split(' ').map(cell),
       for (final (i, t) in deal.board.indexed)
         if (t == ElementTile.sword) i,
@@ -1424,11 +1427,14 @@ void main() {
     d.board[at('G6')] = ElementTile.coin2;
     d.board[at('F6')] = ElementTile.coin;
     final stroke = d.inspect(path)!;
-    expect(stroke.cells, {...path, ...'A1 C3 C4 D4 G6 F6'.split(' ').map(at)});
+    expect(stroke.cells, {
+      ...path,
+      ...'A1 C2 D2 B3 C3 E3 B4 C4 D4 E4 C5 D5 G6 F6'.split(' ').map(at),
+    });
     expect(stroke.resolutions.first.absorbed, {at('D3'): ElementTile.coin2});
     expect(
       stroke.resolutions[1].refillBefore!.armed,
-      'A1 C4 D4 G6'.split(' ').map(at).toList(),
+      'A1 C5 D5 G6'.split(' ').map(at).toList(),
     );
     final preview = d.gains(stroke);
     expect(d.play(path), isTrue);
@@ -1438,7 +1444,7 @@ void main() {
 
   for (final diamond in [false, true]) {
     test(
-      'a ${diamond ? "diamond" : "square"} fills only eligible interior blanks and arms existing cards',
+      'a ${diamond ? "diamond" : "square"} fills eligible edge and interior blanks and arms existing cards',
       () {
         final d = ElementDeal(plainFixture), at = d.size.parseCell;
         d.board.fillRange(0, d.board.length, ElementTile.sword);
@@ -1463,9 +1469,14 @@ void main() {
           ...path,
           at('A1'),
           at('G6'),
-          ...(diamond ? 'C3 E3' : 'C2 E2 C3 E3 C4 E4').split(' ').map(at),
+          ...(diamond
+                  ? 'E2 C3 E3 C4 E4'
+                  : 'D1 E1 B2 C2 E2 F2 B3 C3 E3 F3 B4 C4 E4 F4 C5 D5 E5')
+              .split(' ')
+              .map(at),
         });
         expect(stroke.resolutions.first.absorbed, {
+          at(diamond ? 'C2' : 'C1'): ElementTile.wand2,
           at('D3'): ElementTile.wand2,
           at('D2'): ElementTile.wand2,
         });
@@ -1486,11 +1497,11 @@ void main() {
           d.board.indexed.where(
             (entry) => !d.covered(entry.$1) && entry.$2 == ElementTile.wand2,
           ),
-          hasLength(2),
+          hasLength(3),
         );
         expect(
           d.board.where((tile) => tile == ElementTile.wand2),
-          hasLength(3),
+          hasLength(4),
         );
       },
     );
@@ -1691,20 +1702,20 @@ void main() {
     expect(d.board[at('D5')], ElementTile.crystal);
   });
 
-  test(
-    'a suit rectangle hits enclosed Salt but skips Salt on and beyond the edge',
-    () {
-      final d = ElementDeal(plainFixture), at = d.size.parseCell;
-      d.board.fillRange(0, d.board.length, ElementTile.wand);
-      for (final cell in ['C3', 'D3', 'E3', 'F3', 'G3']) {
-        d.board[at(cell)] = ElementTile.crystal;
-      }
-      final stroke = d.inspect('B2 D2 D4 B4 B2'.split(' ').map(at).toList())!;
-      expect(stroke.firstImpact.where((i) => d.board[i].grain), [at('C3')]);
-      expect(d.play(stroke.path), isTrue);
-      expect(d.board.where((t) => t == ElementTile.crystal), hasLength(4));
-    },
-  );
+  test('a suit rectangle hits Salt on and inside the edge but skips Salt beyond it', () {
+    final d = ElementDeal(plainFixture), at = d.size.parseCell;
+    d.board.fillRange(0, d.board.length, ElementTile.wand);
+    for (final cell in ['C3', 'D3', 'E3', 'F3', 'G3']) {
+      d.board[at(cell)] = ElementTile.crystal;
+    }
+    final stroke = d.inspect('B2 D2 D4 B4 B2'.split(' ').map(at).toList())!;
+    expect(stroke.firstImpact.where((i) => d.board[i].grain), [
+      at('C3'),
+      at('D3'),
+    ]);
+    expect(d.play(stroke.path), isTrue);
+    expect(d.board.where((t) => t == ElementTile.crystal), hasLength(3));
+  });
 
   test(
     '011 leaves the first crystal for free play without handing out Twos',

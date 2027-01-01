@@ -103,6 +103,8 @@ void main() {
           d.board[i] = ElementTile.cup;
         }
         d.board[at('C4')] = ElementTile.wand2;
+        d.board[at('C5')] = ElementTile.cracked;
+        d.board[at('B5')] = ElementTile.cracked;
         final [shape, blast] = d.inspect(path)!.resolutions;
         expect(shape.targets, isNot(contains(shield)));
         expect(blast.targets.contains(shield), side == 1);
@@ -252,8 +254,6 @@ void main() {
             for (final cell in [...path, at('C4')]) {
               deal.board[cell] = mark;
             }
-            deal.board[at('B1')] = ElementTile.wand;
-            deal.board[at('B3')] = ElementTile.blank;
           }
           final stroke = deal.inspect(path)!;
           expect(
@@ -344,7 +344,7 @@ void main() {
   ]) {
     for (final suit in [ElementTile.cup, ElementTile.salt]) {
       test(
-        '$name with ${suit.name} corners fills only the enclosed ordinary blank',
+        '$name with ${suit.name} corners fills ordinary blanks on and inside the outline',
         () {
           final d = ElementDeal(puzzle);
           final corners = path.split(' ').map(at).toList();
@@ -362,16 +362,14 @@ void main() {
           final wave = action.resolutions.single;
           expect(wave.absorbed, {
             inside: suit.pip ? ElementTile.cup2 : ElementTile.coin2,
+            at(edge): suit.pip ? ElementTile.cup2 : ElementTile.sword2,
           });
           expect(
             wave.targets.intersection({inside, at(edge), outside, cracked}),
             isEmpty,
           );
           expect(d.play(corners), isTrue);
-          expect(
-            d.board.where((tile) => tile == ElementTile.blank).length,
-            greaterThanOrEqualTo(2),
-          );
+          expect(d.board[outside], ElementTile.blank);
           expect(d.board, contains(ElementTile.cracked));
         },
       );

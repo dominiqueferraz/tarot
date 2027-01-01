@@ -72,6 +72,72 @@ void main() {
       }
     });
 
+    test(
+      '$name hits off-suit pieces and fills eligible blanks on its sides',
+      () {
+        for (final tile in [
+          ElementTile.sword,
+          ElementTile.sword2,
+          ElementTile.blank,
+          ElementTile.stampedCup,
+          ElementTile.stampedSword,
+          ElementTile.press,
+          ElementTile.cracked,
+          ElementTile.fool,
+          ElementTile.crystal,
+        ]) {
+          final d = _deal();
+          d.board[edge] = tile;
+          final move = d.inspect(path)!;
+          final fill =
+              tile == ElementTile.blank || tile == ElementTile.stampedCup;
+          final hit =
+              fill || tile == ElementTile.sword || tile.numbered || tile.grain;
+          expect(
+            move.resolutions.first.absorbed[edge],
+            fill ? ElementTile.cup2 : null,
+            reason: tile.name,
+          );
+          expect(move.firstImpact.contains(edge), hit, reason: tile.name);
+          expect(move.cascades, tile.numbered, reason: tile.name);
+          expect(
+            shapeHits(
+              visible(d),
+              path.take(4).toList(),
+              Tile.cup,
+              diamond: name == 'diamond',
+            ).contains(edge),
+            hit,
+            reason: tile.name,
+          );
+        }
+      },
+    );
+
+    test('$name uses visible pips for blanks on element sides', () {
+      final d = _deal();
+      for (final cell in path) {
+        d.board[cell] = ElementTile.salt;
+      }
+      d.board[edge] = ElementTile.stampedCup;
+      for (final available in [true, false]) {
+        if (!available) {
+          for (final (i, tile) in d.board.indexed) {
+            if (tile.pip) d.board[i] = ElementTile.sword;
+          }
+        }
+        final hit = d.inspect(path)!.resolutions.first.absorbed[edge];
+        expect(hit, available ? ElementTile.cup2 : null);
+        final seen = shapeHits(
+          visible(d),
+          path.take(4).toList(),
+          Tile.salt,
+          diamond: name == 'diamond',
+        );
+        expect(seen.contains(edge), available);
+      }
+    });
+
     test('$name treats the interior independently of the border', () {
       for (final tile in [
         ElementTile.sword,

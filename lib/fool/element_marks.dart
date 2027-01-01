@@ -135,12 +135,12 @@ extension BoardMarks on ElementDeal {
     };
     if (action.kind == ElementMove.diamond) {
       final match = inheritedTile(path, path.first);
-      final interior = !legacyShapeInterior && level.canals.isNotEmpty
-          ? _outline(size.diamondCorners(path)!, true)!.inside
+      final area = !legacyShapeInterior && level.canals.isNotEmpty
+          ? _outline(size.diamondCorners(path)!, true)!.area
           : const <int>{};
       hits.removeWhere(
         (i) =>
-            !interior.contains(i) &&
+            !area.contains(i) &&
             !match.tracesWith(board[i]) &&
             !action.resolutions
                 .skip(1)

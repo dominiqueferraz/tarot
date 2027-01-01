@@ -1546,7 +1546,7 @@ extension _BoardDrawing on _ElementPageState {
               if (_cancelOnRelease)
                 Positioned.fromRect(
                   rect: Rect.fromCenter(
-                    center: centerOf(path.last),
+                    center: previousSample!,
                     width: pitch * .52,
                     height: pitch * .52,
                   ),

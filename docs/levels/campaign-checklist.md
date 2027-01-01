@@ -2,6 +2,18 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Shape borders and cancellation · version 141
+
+January 1 on `codex/shape-border` over `ab52d03`. The owner extended [shape hits](../mechanics.md#interior-hits) to the perimeter and moved the cancellation × to the pointer. Recheck all 260 deals. The [017 adjustment](00-the-fool.md#017--the-broken-road) keeps its targets and move limit.
+
+- [x] On 001 the running board shows the × at C3 after tracing A4–B4, follows a further diagonal movement, spends nothing on release and resumes on returning to B4. The closed Cups square previews B2, a Coin. Passed on the Tarot Duo Tests iOS 27.1 simulator in fast mode and the API 37 Android phone emulator in fast, slow and reduced motion. Captures and device checks preceded the save number and English caption refinements.
+- [x] The catalog goal check and 24-player Normal shape availability check passed. Verified the opening and follow-up on 016, the narrow-corridor regression on 017 and directionless shape hits. The interior score still excludes the perimeter.
+- [x] Analysis passed. On 141 all 386 focused score, save, resume, gesture, shape and card checks passed, including reset between deals. The blind and shape suites passed 90 checks after correcting visible suit selection for blank fills on element outlines. These counts overlap. The broader run before the final save number change passed 868 checks, including live teaching and help in English, Portuguese and Spanish, with one failure on 026.
+- [x] On 141 the personal smoke sample (0–3 and 10000–10003) completed all 2,080 visits to 260 levels. Of 1,210 wins, 370 earned one star, 227 two and 613 three. Median winning length was 22 moves. Losses included outstanding Salt on 334 visits, Scrolls on 194 and Gilding on 135. On 017 two players won and all six losses lacked Salt. Eight players cannot establish difficulty.
+- [ ] The full campaign audit started before the blind blank correction and timed out at 15 minutes without results. Run both 256-player cohorts on the combined rules before drawing balance conclusions, including recovery and retry comparisons.
+- [ ] The existing 026 G2 opening-cover conflict remains. The specified teaching Scroll and general opening priority conflict, so neither requirement was changed. Physical audio and haptics, complete balancing and the missing current goal-review report remain open.
+- [ ] Reconcile concurrent work before promotion. The finished-elements and local-deadlocks branches selected 139 and 140. Both touch refill or recovery, saves, localized text and tests. Use a fresh combined version and rerun the affected checks after integration.
+
 ## Completed goals · version 139
 
 January 1 on `codex/finished-elements` over `ab52d03`. The owner requested the [completed-goal cutoff](../mechanics.md#shared-refill), then exempted pips. This keeps 010 playable with its four-blank cap and refill streak limits. The changed draw sequence advances the save version. No changes to production seeds, opening boards, quotas, budgets or the personal profile.

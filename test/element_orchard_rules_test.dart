@@ -343,7 +343,7 @@ void main() {
     ('rectangle', 'A1 E1 E4 A4 A1', 'C1'),
     ('diamond', 'C1 E3 C5 A3 C1', 'D2'),
   ]) {
-    test('a $name hits its interior, matches and any Purification targets', () {
+    test('a $name hits its border, interior, matches and any Purification targets', () {
       final path = route(outline);
       for (final corner in [
         ElementTile.wand,
@@ -373,10 +373,10 @@ void main() {
         final expected = {
           for (final (i, tile) in deal.board.indexed)
             if ((switch (name) {
-                  'square' => 'B2 C2 D2 B3 C3 D3 B4 C4 D4',
-                  'rectangle' => 'B2 C2 D2 B3 C3 D3',
-                  _ => 'C2 B3 C3 D3 C4',
-                }).split(' ').map(at).contains(i) ||
+                  'square' => i % 6 <= 4 && i ~/ 6 <= 4,
+                  'rectangle' => i % 6 <= 4 && i ~/ 6 <= 3,
+                  _ => (i % 6 - 2).abs() + (i ~/ 6 - 2).abs() <= 2,
+                }) ||
                 corner.tracesWith(tile) ||
                 name == 'diamond' && tile.traceableElement)
               i,
@@ -397,12 +397,12 @@ void main() {
 
   test('only the matching card blast hits an unrelated grain', () {
     final deal = fixture({'B5': 'C2'}, saltEvery: 7, goals: {'a': 10});
-    final path = route('A1 E1 E5 A5 A1');
+    final path = route('A3 C3 C5 A5 A3');
     for (final i in path) {
       deal.board[i] = ElementTile.wand;
     }
     deal.board[at('B5')] = ElementTile.wand2;
-    final grain = at('C5');
+    final grain = at('B6');
     deal.board[grain] = ElementTile.semi;
     final [square, blast] = deal.inspect(path)!.resolutions;
     expect(square.targets, isNot(contains(grain)));

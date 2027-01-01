@@ -318,7 +318,7 @@ extension _BoardInput on _ElementPageState {
       );
       if (changed && path.length == 1) _strokeStart = tip;
       final cancel = path.length > 1 && !nearEndpoint();
-      if (changed || cancel != _cancelOnRelease) {
+      if (changed || cancel || _cancelOnRelease) {
         _updateBoard(() => _cancelOnRelease = cancel);
       }
     }

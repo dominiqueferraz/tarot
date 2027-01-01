@@ -1172,7 +1172,7 @@ class ElementDeal {
     final legacy = moves < legacyShapeMoves || _legacyPowerRules;
     final fills = <int, ElementTile>{
       if (!legacy)
-        for (final i in o.inside)
+        for (final i in o.area)
           if (board[i].type.interior == ShapeInterior.fill && _canMatchAt(i))
             if ((mark.pip ? mark : _nearestPip(i)) case final suit?)
               if (board[i].absorbs(suit)) i: suit.filledCard(2),
@@ -1192,7 +1192,7 @@ class ElementDeal {
         if (legacyShapeInterior)
           ...bellMarks.keys.where(o.inside.contains)
         else
-          for (final i in o.inside)
+          for (final i in o.area)
             if (_interiorHit(i)) i,
         for (final (i, tile) in board.indexed)
           if ((mark.tracesWith(tile) ||
@@ -1205,7 +1205,7 @@ class ElementDeal {
           if (tile.type.interior == ShapeInterior.arm &&
               _canMatchAt(i) &&
               (tile.cardSuit == mark ||
-                  !legacyShapeInterior && o.inside.contains(i)))
+                  !legacyShapeInterior && o.area.contains(i)))
             i,
       },
       shapeAbsorption: fills,

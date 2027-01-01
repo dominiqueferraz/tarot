@@ -12,8 +12,6 @@ import 'package:tarot_squared/fool/trace_halo.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/lives.dart';
 
-import 'element_replays.dart';
-
 void main() => checkMoveResolution();
 
 void checkMoveResolution({
@@ -38,8 +36,8 @@ void checkMoveResolution({
     ('053', 'impact', 1),
     ('072', 'impact', 1),
     ('094', 'impact', 1),
-    ('092', 'longFill', 7),
-    ('153', 'ink', 5),
+    ('092', 'vine', 3),
+    ('153', 'ink', 1),
     ('240', 'loss', 1),
     ('068', 'spread', 1),
   ]) {
@@ -64,31 +62,38 @@ void checkMoveResolution({
           } else if (id == '072') {
             deal.board[at('D5')] = ElementTile.cup2;
             deal.board[at('C5')] = ElementTile.wand2;
-          } else if (id == '053' || id == '068') {
+          } else if (id == '053' || id == '068' || id == '153') {
             deal.board[at('A1')] = ElementTile.cup2;
             deal.board[at('B1')] = ElementTile.wand2;
           }
           final steps = switch (id) {
-            '053' || '068' => ['A1'],
+            '001' => [deal.lesson!.map(deal.size.cellLabel).join(' ')],
+            '240' => ['B6 B7 B8'],
+            '053' || '068' || '153' => ['A1'],
             '072' => ['D5'],
             '057' => ['G2'],
             '094' => ['D5'],
-            '153' => [
-              'D6 D5 C5',
-              'B8 C8 D8',
-              'E2 E1 D1 D2',
-              'G3 G4 G5 H5',
-              'G7',
-              'E1 F1',
+            '092' => [
+              for (final step in deal.level.guide)
+                step.map(deal.size.cellLabel).join(' '),
+              'D1',
             ],
             '192' => ['A4 A5', 'D1 D2 D3'],
             '229' => ['B2 C2', 'E4'],
-            _ => elementReplays[id]![route]!.split(';'),
+            '005' => [
+              for (final step in deal.level.guide)
+                step.map(deal.size.cellLabel).join(' '),
+            ],
+            _ => throw StateError(id),
           };
           List<int> cells(String step) =>
               step.split(' ').map(deal.size.parseCell).toList();
           for (final step in steps.take(number - 1)) {
             expect(deal.play(cells(step)), isTrue);
+          }
+          if (id == '092') {
+            deal.board[at('D1')] = ElementTile.cup2;
+            deal.board[at('E1')] = ElementTile.wand2;
           }
           final lives = LifePool();
           addTearDown(lives.dispose);
@@ -145,6 +150,14 @@ void checkMoveResolution({
             await attempt.moveTo(center(at('C3')));
             await tester.pump();
             expect(cancel, findsOneWidget);
+            expect(
+              tester.getCenter(cancel),
+              offsetMoreOrLessEquals(center(at('C3'))),
+            );
+            final tip = center(at('C3')) + Offset(.12, -.12) * pitch;
+            await attempt.moveTo(tip);
+            await tester.pump();
+            expect(tester.getCenter(cancel), offsetMoreOrLessEquals(tip));
             if (fast && !reduced) await capture?.call(tester, 'trace-cancel');
             await attempt.up();
             await tester.pumpAndSettle();
@@ -331,10 +344,10 @@ void checkMoveResolution({
             expect(deal.filledCanalCells, contains(at('D4')));
           }
           if (id == '153') {
-            expect(deal.stains, contains(deal.size.parseCell('D1')));
+            expect(deal.stains, containsAll(['B5', 'B4', 'E3'].map(at)));
           }
           if (id == '092') {
-            expect(deal.vines, contains(deal.size.parseCell('G3')));
+            expect(deal.vines, contains(at('G4')));
           }
           if (id == '240') {
             expect(deal.flowers, isNot(contains(deal.size.parseCell('B8'))));
@@ -358,6 +371,29 @@ void checkMoveResolution({
           await tester.pumpAndSettle();
           await attempt(next, blocked: false);
           expect(deal.moves, number);
+          if (ordinary) {
+            final square = deal.lesson!;
+            final edge = at('B2');
+            expect(deal.board[edge], isNot(deal.board[square.first]));
+            final close = await tester.startGesture(center(square.first));
+            for (final cell in square.skip(1)) {
+              await close.moveTo(center(cell));
+              await tester.pump();
+            }
+            await tester.pump(const Duration(milliseconds: 300));
+            expect(
+              selected.evaluate().any(
+                (element) => tester
+                    .getRect(find.byWidget(element.widget))
+                    .contains(center(edge)),
+              ),
+              isTrue,
+            );
+            if (fast && !reduced) await capture?.call(tester, 'border-hit');
+            await close.up();
+            await tester.pumpAndSettle();
+            expect(deal.moves, 2);
+          }
         },
       );
     }

@@ -147,15 +147,17 @@ void main() {
   }
 
   test(
-    'a diamond hits the gate under an enclosed element but not a remote one',
+    'a diamond advances border and interior gates but skips a remote purified grain',
     () {
-      final d = board('canal', ['B4 C4 D4 E4', 'B7 C7 D7 E7'], 4);
+      final d = board('canal', ['B4 C4 D4 E4', 'B7 C7 D7 E7', 'C3 D3 E3 F3'], 6);
       final at = d.size.parseCell;
-      d.board[at('D4')] = d.board[at('D7')] = ElementTile.crystal;
+      for (final cell in ['D4', 'D7', 'E3']) {
+        d.board[at(cell)] = ElementTile.crystal;
+      }
       final path = 'D2 F4 D6 B4 D2'.split(' ').map(at).toList();
-      expect(d.inspect(path)!.firstImpact, containsAll([at('D4'), at('D7')]));
+      expect(d.inspect(path)!.firstImpact, containsAll([at('D4'), at('D7'), at('E3')]));
       expect(d.play(path), isTrue);
-      expect(d.filledCanalCells, {at('D4')});
+      expect(d.filledCanalCells, {at('D4'), at('E3')});
     },
   );
 
@@ -169,12 +171,14 @@ void main() {
         d.board[i] = ElementTile.wand;
       }
       expect(d.play(path), isTrue);
-      expect(d.halfOpenScrolls, {at('D5')});
-      for (final i in path) {
+      expect(d.halfOpenScrolls, {at('D6')});
+      expect(d.inspect(path), isNull);
+      final follow = 'B2 F2 F7 B7 B2'.split(' ').map(at).toList();
+      for (final i in follow) {
         d.board[i] = ElementTile.wand;
       }
-      expect(d.inspect(path)!.resolutions.first.spellPaths, isNotEmpty);
-      expect(d.play(path), isTrue);
+      expect(d.inspect(follow)!.resolutions.first.spellPaths, isNotEmpty);
+      expect(d.play(follow), isTrue);
       expect(d.progress[ElementTile.scroll], 1);
     },
   );

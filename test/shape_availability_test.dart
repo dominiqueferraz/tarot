@@ -144,7 +144,7 @@ void main() {
     final corners = prepared.map((i) => deal.board[i]).toList();
     expect(deal.inspect(prepared)?.kind, ElementMove.rectangle);
     expect(
-      deal.play('A2 F2 F5 A5 A2'.split(' ').map(deal.size.parseCell).toList()),
+      deal.play('C2 E2 E3 C3 C2'.split(' ').map(deal.size.parseCell).toList()),
       isTrue,
     );
     expect(prepared.map((i) => deal.board[i]), corners);

@@ -483,7 +483,7 @@
     },
     {
       "id": "017",
-      "tuning": {"masterFloor": 20, "supportEffort": 73, "supportSalt": -1, "supportedMargin": 0.1, "reserve": {"scroll": {"F5": "", "E5": ""}}},
+      "tuning": {"masterFloor": 20, "supportEffort": 73, "supportSalt": -1, "supportedMargin": 0.1, "reserve": {"scroll": {"B5": "", "E5": ""}}},
       "companion": {
         "animal": "puppy",
         "start": "G1",
@@ -493,7 +493,7 @@
       "textKey": "brokenRoad",
       "scrolls": [
         "D5",
-        "F5",
+        "B5",
         "E5"
       ],
       "board": [
@@ -501,7 +501,7 @@
         "WSCCWOW",
         "WWSWOOO",
         "SSCSCCO",
-        "OSCaOaC",
+        "OaCaOSC",
         "WCCOOSS"
       ],
       "goals": {

@@ -107,14 +107,17 @@ Set<int> shapeHits(
           size.scrolls.contains(i) ||
           size.flowers.contains(i);
     }
-    if (tile.blankCard) return mark.pip && tile.absorbs(mark);
+    if (tile.blankCard) {
+      final suit = mark.pip ? mark : _nearestVisiblePip(view, i);
+      return suit != null && tile.absorbs(suit);
+    }
     return tile != Tile.elastic && !size.facing.containsKey(i) && !tile.trump;
   }
 
   return {
     if (diamond) ...diamondHits(view),
     for (final (i, tile) in view.board.indexed)
-      if (_encloses(corners, diamond, i, size.columns) && acceptsHit(i, tile) ||
+      if (_coversCell(corners, diamond, i, size.columns) && acceptsHit(i, tile) ||
           mark.tracesWith(tile) ||
           tile.numbered && tile.cardSuit == mark ||
           tile == Tile.wild && corners.contains(i))
@@ -122,18 +125,41 @@ Set<int> shapeHits(
   };
 }
 
-bool _encloses(List<int> c, bool diamond, int cell, int width) {
+Tile? _nearestVisiblePip(View view, int cell) {
+  final size = view.size;
+  for (var r = 1; r < max(size.columns, size.rows); r++) {
+    var x = size.columnOf(cell);
+    var y = size.rowOf(cell) - r;
+    for (final (dx, dy, steps) in [
+      (1, 0, r),
+      (0, 1, 2 * r),
+      (-1, 0, 2 * r),
+      (0, -1, 2 * r),
+      (1, 0, r),
+    ]) {
+      for (var step = 0; step < steps; step++) {
+        final i = size.cellAt(x, y);
+        if (i != null && view.board[i].pip) return view.board[i];
+        x += dx;
+        y += dy;
+      }
+    }
+  }
+  return null;
+}
+
+bool _coversCell(List<int> c, bool diamond, int cell, int width) {
   final x = cell % width;
   final y = cell ~/ width;
   if (!diamond) {
-    return x > c.first % width &&
-        x < c[2] % width &&
-        y > c.first ~/ width &&
-        y < c[2] ~/ width;
+    return x >= c.first % width &&
+        x <= c[2] % width &&
+        y >= c.first ~/ width &&
+        y <= c[2] ~/ width;
   }
   final center = (c.first + c[2]) ~/ 2;
   final radius = c[1] - center;
-  return (x - center % width).abs() + (y - center ~/ width).abs() < radius;
+  return (x - center % width).abs() + (y - center ~/ width).abs() <= radius;
 }
 
 Set<int> mercurySources(View view) => {

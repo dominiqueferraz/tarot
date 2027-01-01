@@ -274,6 +274,15 @@ void main() {
       await drag.moveTo(end - Offset(pitch, 0));
       await tester.pump();
       expect(find.text(words.elementStopHint), findsNothing);
+      final cancel = find.byKey(const Key('trace-cancel'));
+      expect(
+        tester.getCenter(cancel),
+        offsetMoreOrLessEquals(end - Offset(pitch, 0)),
+      );
+      expect(salt, findsNothing);
+      await drag.moveTo(end);
+      await tester.pump();
+      expect(cancel, findsNothing);
       expect(salt, findsOneWidget);
       expect(find.byKey(const ValueKey('salt-ripple-F4')), findsNothing);
       await drag.up();

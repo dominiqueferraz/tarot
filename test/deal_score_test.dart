@@ -4,10 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
 import 'package:tarot_squared/fool/deal_score.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/fool/stroke.dart';
 
-import 'element_replays.dart';
+import 'blind_calibration.dart';
+import 'blind_player.dart';
 
 void main() {
   test('stars scale the entire score before rounding once', () {
@@ -52,17 +54,19 @@ void main() {
       File('assets/puzzles/elements.json').readAsStringSync(),
     );
     final deal = ElementDeal(catalog.puzzles[5]);
-    var waves = 0;
-    for (final route in elementReplays['006']!['lastMove']!.split(';')) {
-      final path = route.split(' ').map(deal.size.parseCell).toList();
-      final count = deal.inspect(path)!.resolutions.length;
-      if (count > waves) waves = count;
-      expect(deal.play(path), isTrue);
+    final at = deal.size.parseCell;
+    deal.board[at('A1')] = ElementTile.wand2;
+    deal.board[at('B1')] = ElementTile.cup2;
+    expect(deal.inspect([at('A1')])!.resolutions, hasLength(2));
+    expect(deal.play([at('A1')]), isTrue);
+    deal.progress.addAll(deal.level.goals);
+    deal.moves = deal.puzzle.limit;
+    for (final label in ['A1', 'C1', 'F2', 'G5']) {
+      deal.board[at(label)] = ElementTile.cup2;
     }
-    expect(waves, 2);
-    expect(deal.points, 578);
+    expect(deal.points, 548);
     expect(deal.finishCascade()!.resolutions, hasLength(4));
-    expect(deal.points, 578);
+    expect(deal.points, 548);
   });
 
   test(
@@ -76,30 +80,39 @@ void main() {
       final active = ActiveDeal(puzzle, (value) async {
         saved = value;
       });
-      final moves = elementReplays['002']!['clear']!
-          .split(';')
-          .map((r) => r.split(' ').map(puzzle.size.parseCell).toList())
-          .toList();
-      for (final path in moves.take(8)) {
+      final wins = <({List<List<int>> moves, int points})>[];
+      for (var seed = 0; seed < 32 && wins.length < 2; seed++) {
+        final deal = ElementDeal(puzzle);
+        final moves = <List<int>>[];
+        playBlind(
+          puzzle,
+          BlindPlayer(Persona.average, seed),
+          startingDeal: deal,
+          recordChoices: false,
+          onTurn: (_, stroke, _, _) => moves.add(stroke.path),
+        );
+        if (deal.won &&
+            moves.length > 8 &&
+            wins.every((win) => win.points != deal.points)) {
+          wins.add((moves: moves, points: deal.points));
+        }
+      }
+      expect(wins, hasLength(2));
+      for (final path in wins.first.moves.take(8)) {
         expect(active.elements.play(path), isTrue);
         active.move(path);
       }
       await active.pending;
       final resumed = ActiveDeal.restore(saved!, catalog, 1, null)!;
-      for (final path in moves.skip(8)) {
+      for (final path in wins.first.moves.skip(8)) {
         expect(resumed.elements.play(path), isTrue);
       }
-      expect(resumed.elements.points, 3150);
+      expect(resumed.elements.points, wins.first.points);
       resumed.restart();
-      for (final route in elementReplays['002']!['alternate']!.split(';')) {
-        expect(
-          resumed.elements.play(
-            route.split(' ').map(puzzle.size.parseCell).toList(),
-          ),
-          isTrue,
-        );
+      for (final path in wins.last.moves) {
+        expect(resumed.elements.play(path), isTrue);
       }
-      expect(resumed.elements.points, 2900);
+      expect(resumed.elements.points, wins.last.points);
     },
   );
 }

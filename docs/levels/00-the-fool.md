@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 139
+## Playable deals · version 142
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -33,9 +33,17 @@ Only Salt is available on 011 and 012. Scrolls join on 013. The last suit quota 
 | 023 | Normal | 7 × 7 | 36 | 10 salt, 43 gilding | 0 |
 | 024 | Hard | 8 × 8 | 20 | 8 salt, 4 scroll | 0 |
 
+### 001 · The Fool’s Step
+
+The first trace sets up the Cups square. Its preview includes the Coin at B2 and the Wands at C3 and B4 on its sides, plus B3 inside. The next Swords rectangle applies the same [border and interior rule](../mechanics.md#interior-hits).
+
+### 002 · Lamplighter
+
+Close the Swords square around the fixed hatch. The four side pieces clear with the Swords. The hatch stays in place.
+
 ### 005 · The Ferryman’s Fare
 
-The seventh stroke closes the Cups square and fires its numbered cards. On Standard, 28 moves and 32 Cups remain. The [clear route](../../test/element_replays.dart) continues with F3–F4–E4. The recovery route closes A5–F5–F8–A8–A5. See the [version 96 checks](campaign-checklist.md#005--version-96) for the earlier layout.
+The seventh stroke closes the Cups square. Check the first impact and both subsequent firings. On the standard catalog draw, 28 moves and 33 Cups remain.
 
 ### 011 · The Crossing
 
@@ -49,11 +57,11 @@ Following the January 1 owner request, the release hint introduces [Scroll charg
 
 ### 016 · The Drawbridge
 
-The opening Cups diamond purifies four grains. C2 takes one hit even though it is also enclosed. Nine more Salt and three Scrolls remain on Standard. The 33 moves include the diamond. The Wand from A4 falls to A5, completing B4–C5–B6–A5–B4. Players can use it immediately or choose another move. No refill placement or hint is required. Check that the player can finish a half-open Scroll before it closes.
+The opening Cups diamond purifies four grains. C2 takes one hit even though it is also enclosed. Four more Salt and three Scrolls remain on Standard. The 28 moves include the diamond. The Wand from A4 falls to A5, completing B4–C5–B6–A5–B4. Players can use it immediately or choose another move. No refill placement or hint is required. Check that the player can finish a half-open Scroll before it closes.
 
 ### 017 · The Broken Road
 
-Lead the puppy from G1 to D3. The Scrolls at D5 and F5 cover Salt, and the one at E5 covers a Wand. The remaining three grains must arrive through refills.
+Lead the puppy from G1 to D3. The Scrolls at B5 and D5 cover Salt, and the one at E5 covers a Coin. Version 142 moves the covered grain from F5 to B5 so clearing one narrow corridor cannot supply the whole Salt goal. The remaining three grains must arrive through refills.
 
 ### 018 · Across the Channel
 
