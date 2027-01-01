@@ -197,6 +197,10 @@ void main() {
     (tester) => checkCardTaps(tester, loadedArt: art, loadedCatalog: catalog),
   );
   testWidgets(
+    'angled swipes preview the release and can continue into diamonds',
+    (tester) => checkAngledSwipes(tester, loadedArt: art, loadedCatalog: catalog),
+  );
+  testWidgets(
     'quick traces survive sparse events and refill',
     (tester) =>
         checkQuickTraces(tester, loadedArt: art, loadedCatalog: catalog),

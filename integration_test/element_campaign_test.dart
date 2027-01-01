@@ -123,6 +123,15 @@ void main() {
     checkCardTaps,
   );
   testWidgets(
+    'angled swipes preview the release and can continue into diamonds',
+    (tester) => checkAngledSwipes(
+      tester,
+      capture: const bool.fromEnvironment('CAPTURE_ANGLED_SWIPE')
+          ? () => captureOpening('angled-swipe', gestureFrame: tester)
+          : null,
+    ),
+  );
+  testWidgets(
     'quick traces survive sparse events and refill',
     checkQuickTraces,
   );

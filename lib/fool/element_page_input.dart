@@ -202,6 +202,7 @@ extension _BoardInput on _ElementPageState {
         path = [];
         previousSample = start;
         _strokeStart = start / pitch;
+        _pendingNeighbor = null;
         withinTapSlop = true;
         _visit(cell);
       });
@@ -243,6 +244,32 @@ extension _BoardInput on _ElementPageState {
             )
             ..multiple = pointer != null
             ..add(event.timeStamp, event.localPosition);
+    }
+
+    int? pendingNeighbor(Offset tip) {
+      if (path.length != 1 || withinTapSlop) return null;
+      final x = tip.dx.floor(), y = tip.dy.floor();
+      final cell = size.cellAt(x, y);
+      final first = path.first;
+      if (cell == null ||
+          !(deal.isAnimal(first) ? deal.flightSteps(first) : size.neighbours(first))
+              .contains(cell)) {
+        return null;
+      }
+      final inset = tip - Offset(x + .5, y + .5);
+      if (inset.dx.abs() > .4 || inset.dy.abs() > .4) {
+        if (!deal.board[first].traceable || deal.isAnimal(first)) return null;
+        final direction = tip - _strokeStart!;
+        final dx = x - size.columnOf(first);
+        final dy = y - size.rowOf(first);
+        final forward = direction.dx * dx + direction.dy * dy;
+        final across = (direction.dx * dy - direction.dy * dx).abs();
+        if (forward <= across || inset.dx * dx + inset.dy * dy < -.42) {
+          return null;
+        }
+      }
+      final stroke = deal.inspect([first, cell]);
+      return stroke != null && deal.followsLesson(stroke) ? cell : null;
     }
 
     void sampleTo(PointerEvent event) {
@@ -318,8 +345,12 @@ extension _BoardInput on _ElementPageState {
       );
       if (changed && path.length == 1) _strokeStart = tip;
       final cancel = path.length > 1 && !nearEndpoint();
-      if (changed || cancel || _cancelOnRelease) {
-        _updateBoard(() => _cancelOnRelease = cancel);
+      final neighbor = pendingNeighbor(tip);
+      if (changed || cancel || _cancelOnRelease || neighbor != _pendingNeighbor) {
+        _updateBoard(() {
+          _cancelOnRelease = cancel;
+          _pendingNeighbor = neighbor;
+        });
       }
     }
 
@@ -381,7 +412,7 @@ extension _BoardInput on _ElementPageState {
       onPointerUp: (e) {
         final elapsed = _metrics == null ? null : (Stopwatch()..start());
         final before = _touches.containsKey(e.pointer) && pointer == e.pointer
-            ? [...path]
+            ? [..._previewPath]
             : null;
         sampleTo(e);
         final trace = _touches.remove(e.pointer);
@@ -389,19 +420,8 @@ extension _BoardInput on _ElementPageState {
         if (e.pointer == _otherTouch?.pointer) _otherTouch = null;
         if (e.pointer != pointer) return;
         final touch = trace?.encode();
-        if (!withinTapSlop && path.length == 1) {
-          final at = e.localPosition / pitch;
-          final x = at.dx.floor(), y = at.dy.floor();
-          final cell = size.cellAt(x, y);
-          if (cell != null &&
-              (deal.isAnimal(path.first)
-                      ? deal.flightSteps(path.first)
-                      : size.neighbours(path.first))
-                  .contains(cell) &&
-              (at.dx - x - .5).abs() <= .4 &&
-              (at.dy - y - .5).abs() <= .4) {
-            _visit(cell, sampledAt: e.timeStamp);
-          }
+        if (_pendingNeighbor case final cell?) {
+          _visit(cell, sampledAt: e.timeStamp);
         }
         if (touch != null && before != null && !listEquals(before, path)) {
           touch['beforeUp'] = before.map(size.cellLabel).toList();

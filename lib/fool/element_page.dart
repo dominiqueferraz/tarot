@@ -311,12 +311,15 @@ class _ElementPageState extends State<ElementPage>
 
   Offset? previousSample;
   Offset? _strokeStart;
+  int? _pendingNeighbor;
   bool _cancelOnRelease = false;
   final _touches = <int, TouchTrace>{};
   final _restingTouches = <int, Offset>{};
   bool withinTapSlop = false;
   late var deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
   List<int> path = [];
+  List<int> get _previewPath =>
+      _pendingNeighbor == null ? path : [...path, _pendingNeighbor!];
   bool _openingHintDismissed = false;
   bool _explainedScrollReturn = false;
   bool _practiceFoolHintDismissed = false;
@@ -456,6 +459,7 @@ class _ElementPageState extends State<ElementPage>
     pointer = null;
     previousSample = null;
     _strokeStart = null;
+    _pendingNeighbor = null;
     _cancelOnRelease = false;
     _touches.clear();
     _restingTouches.clear();
@@ -467,7 +471,7 @@ class _ElementPageState extends State<ElementPage>
       _closeWheel();
     } else if (pointer != null) {
       if (_touches[pointer] case final trace?) {
-        widget.active?.cancelTouch(path, reason, trace.encode());
+        widget.active?.cancelTouch(_previewPath, reason, trace.encode());
       }
       _feedback.update(null);
       setState(() {

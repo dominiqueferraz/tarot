@@ -17,6 +17,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/fool_fragments.dart';
 import 'package:tarot_squared/fool/hatch_slide.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
+import 'package:tarot_squared/fool/trace_halo.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
@@ -328,6 +329,94 @@ Future<void> checkLongElementTrace(
   await gesture.up();
   await tester.pumpAndSettle();
   BoardUiHarness.verifyCountdown(tester, deal, find.byType(ElementGoals));
+}
+
+Future<void> checkAngledSwipes(
+  WidgetTester tester, {
+  Artwork? loadedArt,
+  PuzzleCatalog? loadedCatalog,
+  Future<void> Function()? capture,
+}) async {
+  final catalog =
+      loadedCatalog ??
+      PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
+  final artwork = loadedArt ?? await Artwork.load();
+  for (final id in ['017', '021']) {
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        key: ValueKey(id),
+        catalog: catalog,
+        artwork: artwork,
+        initialLanguage: 'en',
+        initialCardEdition: CardEdition.engraved,
+        unlockedPuzzle: id,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await openPhase(tester, id);
+    final deal = tester
+        .widget<ElementPage>(find.byType(ElementPage))
+        .active!
+        .elements;
+    final board = tester.getRect(find.byKey(const Key('element-board')));
+    final pitch = board.width / deal.size.columns;
+    final at = deal.size.parseCell;
+    final diamond = id == '021';
+    final first = at(diamond ? 'D4' : 'E1');
+    final side = first + 1;
+    final origin =
+        board.topLeft +
+        Offset(
+              deal.size.columnOf(first).toDouble(),
+              deal.size.rowOf(first).toDouble(),
+            ) *
+            pitch;
+    List<int> preview() =>
+        tester.widget<TraceHalo>(find.byType(TraceHalo)).path;
+    for (final inset in [.14, .11, .08]) {
+      final drag = await tester.startGesture(
+        origin + Offset(.8, diamond ? .64 - inset : .36 + inset) * pitch,
+      );
+      await drag.moveTo(
+        origin + Offset(1.2, diamond ? 1 - inset : inset) * pitch,
+      );
+      await tester.pump();
+      expect(preview(), [first, side]);
+      if (inset != .08) {
+        await drag.cancel();
+        await tester.pumpAndSettle();
+        expect(deal.moves, 0);
+        continue;
+      }
+      final route = diamond
+          ? [first, at('E5'), at('D6'), at('C5'), first]
+          : [first, side];
+      if (diamond) {
+        for (final cell in route.skip(1)) {
+          await drag.moveTo(
+            board.topLeft +
+                Offset(
+                      deal.size.columnOf(cell) + .5,
+                      deal.size.rowOf(cell) + .5,
+                    ) *
+                    pitch,
+          );
+          await tester.pump();
+        }
+      } else {
+        await tester.pump(const Duration(milliseconds: 250));
+        await capture?.call();
+      }
+      expect(preview(), route);
+      final expected = ElementDeal(deal.puzzle, refillSeed: deal.refillSeed);
+      expect(expected.play(route), isTrue);
+      await drag.up();
+      await tester.pumpAndSettle();
+      expect(deal.moves, 1);
+      expect(deal.board, expected.board);
+      expect(deal.gilded, expected.gilded);
+    }
+  }
 }
 
 Future<void> checkQuickTraces(

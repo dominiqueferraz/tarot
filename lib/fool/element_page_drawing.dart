@@ -383,6 +383,7 @@ extension _BoardDrawing on _ElementPageState {
   }
 
   Widget _board(double pitch, AppLocalizations s) {
+    final path = _previewPath;
     final size = deal.size;
     final tiles = spreading?.board ?? currentRefill?.board ?? deal.board;
     final bellMarks = currentRefill?.bellMarks ?? deal.bellMarks;
