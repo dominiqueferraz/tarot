@@ -134,17 +134,10 @@ extension _ElementRefillSupply on ElementDeal {
         moves == lessonCard.move) {
       return lessonCard.piece;
     }
-    if (arrivals == level.foolArrival &&
-        (_legacyPowerRules || puzzle.awardsFool && level.practiceFool)) {
+    if (puzzle.awardsFool &&
+        level.practiceFool &&
+        arrivals == level.foolArrival) {
       return ElementTile.fool;
-    }
-    if (_legacyPowerRules) {
-      if (arrivals == level.popessArrival) return ElementTile.popessRow;
-      if (arrivals == level.loversArrival) return ElementTile.lovers;
-      if (arrivals == level.popeArrival) return ElementTile.pope;
-      if (arrivals == level.emperorArrival) return ElementTile.emperor;
-      if (arrivals == level.empressArrival) return ElementTile.empress;
-      if (arrivals == level.magicianArrival) return ElementTile.magician;
     }
     final sulfurEvery = level.sulfurEvery;
     final sulfurStock = _sulfurStock;

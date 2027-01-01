@@ -459,7 +459,10 @@ def availability(rows, level, fixed, unavailable, rules):
     for m in sorted(unlocked):
         start = debuts[m]
         age = level - start
-        if rules[m]["kind"] in {"layout", "arcana"} and age != 0 and not (rules[m]["kind"] == "arcana" and age == 1):
+        if rules[m]["kind"] == "arcana" and age != 0:
+            unlocked.remove(m)
+            continue
+        if rules[m]["kind"] == "layout" and age != 0:
             if m in fixed or m in rows.get(level, ()) and m not in unavailable:
                 required.add(m)
             else:

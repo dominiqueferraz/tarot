@@ -236,7 +236,7 @@ class MechanicRotationTest(unittest.TestCase):
                 self.assertEqual(goal_count(rows[level], rules), 3, level)
         with self.assertRaisesRegex(ValueError, "three goals"):
             rotation(rows, 261, 4, [], set(), random.Random(1))
-        fixed, chosen = rotation(rows, 260, 7, ["numbered", "fool"], set(), random.Random(1))
+        fixed, chosen = rotation(rows, 260, 7, ["numbered"], set(), random.Random(1))
         self.assertEqual(goal_count(fixed + chosen, rules), 7)
 
     def test_redraw_every_existing_goal_count_and_respect_practice_limits(self):
@@ -379,8 +379,8 @@ class MechanicRotationTest(unittest.TestCase):
             debuts = {name for name in arcana if int(rules[name]["debut"]) == n}
             self.assertEqual(arcana.intersection(fixed), debuts)
             self.assertTrue(arcana.isdisjoint(drawn))
-        fixed, _ = rotation(rows, start + 30, None, ["justice"], set(), random.Random(1), rules)
-        self.assertTrue({"justice", "numbered"}.issubset(fixed))
+        with self.assertRaisesRegex(ValueError, "justice"):
+            rotation(rows, start + 30, None, ["justice"], set(), random.Random(1), rules)
 
     def test_authored_trumps_leave_all_core_slots_available(self):
         rules = schedule(numbered=1, salt=1, bell=1, justice=2)

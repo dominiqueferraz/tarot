@@ -5,7 +5,10 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
+import 'blind_calibration.dart';
+import 'blind_player.dart';
 import 'element_replays.dart';
+import 'reserve_stock.dart';
 
 void main() {
   final levels = PuzzleCatalog.parse(
@@ -83,12 +86,35 @@ void main() {
     }
 
     expect(firings('115', 'immediateOrder').first, 1);
-    final opening = ElementDeal(levels[115]);
-    final crown = opening.board.indexOf(ElementTile.emperor);
-    expect(crown, greaterThanOrEqualTo(0));
-    expect(opening.inspect([crown]), isNull);
-    expect(firings('116', 'firstOrder'), [2]);
-    expect(firings('116', 'delayedOrder').first, greaterThan(2));
-    expect(firings('116', 'withoutEmperor'), isEmpty);
+    expect(firings('116', 'clear'), isEmpty);
+    final turns = <int>{};
+    for (var seed = 0; seed < 80; seed++) {
+      final deal = ElementDeal(levels[115]);
+      final reserve = stockedReserve(ElementTile.emperor, seed);
+      expect(reserve.placeRandomly(deal, ElementTile.emperor), isNotNull);
+      int? fired;
+      if (seed.isEven) {
+        final fill = deal.options().where((s) => s.kind == ElementMove.make).firstOrNull;
+        if (fill == null) continue;
+        expect(deal.play(fill.path), isTrue);
+        final order = deal.options().where((s) => s.kind == ElementMove.order).firstOrNull;
+        if (order == null) continue;
+        expect(deal.play(order.path), isTrue);
+        fired = deal.moves;
+      }
+      playBlind(
+        deal.puzzle,
+        BlindPlayer(Persona.expert, seed),
+        startingDeal: deal,
+        allowOptionalPowers: true,
+        onTurn: (_, stroke, _, _) {
+          if (stroke.kind == ElementMove.order) fired = deal.moves;
+        },
+      );
+      if (deal.won && fired != null) turns.add(fired!);
+      if (turns.contains(2) && turns.any((t) => t > 2)) break;
+    }
+    expect(turns, contains(2));
+    expect(turns.any((t) => t > 2), isTrue);
   });
 }

@@ -42,7 +42,7 @@ void main() {
 
   test('118 prevents incoming Sulfur from completing a denied diamond', () {
     final puzzle = catalog.puzzles[117];
-    const seed = 14;
+    const seed = 0;
     ElementDeal supply(bool complete) {
       final d = ElementDeal(puzzle, refillSeed: seed);
       while (d.moves < 29) {

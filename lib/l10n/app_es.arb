@@ -490,7 +490,7 @@
   "reserveMagicianAward": "La Maga ya puede entrar en tu reserva. Todos los triunfos desbloqueados tienen la misma probabilidad.",
   "reservePlacementRule": "Toca el medidor y desliza el dedo por los símbolos para ver los poderes. Suelta sobre un triunfo disponible para sustituir un símbolo normal al azar sin gastar un movimiento. Toca fuera para cancelar. Los candados indican triunfos que aún no has ganado.",
   "reservePlacementTitle": "Cómo colocar un Arcano",
-  "reserveDrawRule": "Puedes ganar copias extra de los triunfos desbloqueados. Si pierdes o sales, el medidor y la reserva vuelven a sus valores iniciales.",
+  "reserveDrawRule": "Después de la presentación de cada triunfo, solo la reserva puede colocarlo en el tablero. Puedes ganar copias extra. Si pierdes o sales, el medidor y la reserva vuelven a sus valores iniciales.",
   "reserveEarned": "{card} se añadió a la reserva",
   "reserveLanded": "{card} cayó en {cell}",
   "reserveReady": "Triunfo disponible",

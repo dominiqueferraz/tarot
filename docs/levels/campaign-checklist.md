@@ -2,6 +2,17 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Reserve-only trumps · version 134
+
+The January 1 owner decision on [trump supply](../mechanics.md#arcana-reserve) removes 98 repeat placements on 82 boards. The catalog on `codex/reserve-only` starts from `aebdbbb` and has SHA-256 `476b67b5c7c36f986dd2a28e740a555caed86ae9e93f6fe5a22bb5084a718d1c`. Each vacated cell holds a suit pip. Only 019 has a second trump in its lesson. The new save version resets incompatible runs to 001, retaining settings and playthrough logs.
+
+- [x] Flutter analysis passed. The combined 13 suites passed 465 tests, including both blind suites, save reset, reserve UI and localized help. All 46 planner tests passed. The Normal follow-up shape ceiling passed and the corrected 118 Sulfur regression passed separately. Inspected 031 in the Flutter widget harness.
+- [x] Verified the opening and supply plan across all 260 deals, with one trump at each of the twelve introductions. Checked 249 current wins and 64 losses across the 82 revised boards without reserve stock. Every revised board has multiple wins and a winning move advancing at least two goals. These checks use the engine and do not establish clear rates.
+- [x] On 049 a Cup stamp at E2 distinguishes the mix from 050. At 15 moves there were no clears in 64 isolated random-refill attempts by the average player. At 34 there were 16. This was the only move adjustment. Quotas, tiers, production seeds and reserve probabilities are unchanged.
+- [x] The [32-player pilot](reserve-134-pilot.csv) covers the revised boards in campaign order. Two groups of 16 average players used personal play, decision seeds 0–15 and 10000–10015, random adaptive supply, persistent learning and campaign pace. Each player made one attempt per level. The intervals are 95% Wilson intervals over 32 attempts. Medians cover wins only. On 031, 26 cleared. On 049, 14 cleared.
+- [ ] Full difficulty validation and rebalancing remain open. On 197 no pilot player cleared. In a separate 48-attempt diagnostic, 44 attempts left Shields and 45 left Bells. Even a trial budget of 54 moves yielded only five wins. Keep the catalog at 36 pending further board work. Review each level independently before promotion.
+- [ ] The campaign-wide route report, mobile hardware, audio and haptics remain unverified. At promotion main still matched the starting commit. Its local app version edit was separate. Flutter analysis and 292 opening, reserve and compatibility checks passed. The owner requested promotion without rerunning calibration.
+
 ## Refill playtest · version 133
 
 On January 1 the owner requested local promotion for playtesting and deferred rebalancing. This combines the [refill changes](../mechanics.md#independent-shape-rolls) and [immediate trump policy for difficulty runs](../mechanics.md#arcana-reserve) with main at `d0be386`, including Scroll charges, Gilding, spread, input and the revised introductions. The 260-level catalog SHA-256 remains `3ac6026a75a0b67efcc415d65316f75f61085b26955e9a42411e46b46323ea56`. No layout, quota, tier or move limit changed during integration. Incompatible runs reset to 001 with settings and playthrough logs preserved.

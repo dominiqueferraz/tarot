@@ -2099,12 +2099,10 @@ Future<void> replayElementChapter(
           when directionalOnly &&
               elementReplays[puzzle.id]!.containsKey('directional') =>
         'directional',
-      '239' when directionalOnly => 'clockwise',
       '012' || '018' || '024' || '143' => 'alternate',
       '249' => 'guidedA',
       '109' => 'goalOrder',
-      '044' || '046' => 'lastMove',
-      '071' => 'longFill',
+      '044' => 'lastMove',
       '079' => 'recovery',
       _ => 'clear',
     });

@@ -1,10 +1,10 @@
 # IV · The Emperor · 101–120
 
-## Playable deals · version 133
+## Playable deals · version 134
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-On 116 the blank at D4 can take a fill before the Emperor fires on turn two. The same board permits a later use or a win without the Emperor.
+On 116 compare a clear without the Emperor with spending a reserve copy after a fill or later in play.
 
 On 101, collect Copper alongside the ram escort and Shutters. On 109 the Eight at D4 reaches the Shutter at D3. A second hit on a later move removes it.
 
@@ -31,7 +31,7 @@ On 101, collect Copper alongside the ram escort and Shutters. On 109 the Eight a
 | 119 | Normal | 8 × 8 | 33 | 3 iron, 3 mercury, 10 copper ore, 6 salt | 0 |
 | 120 | Normal | 8 × 8 | 36 | 3 salt, 4 stone, 3 vine, 7 canal, 5 sulfur, 4 copper ore | 0 |
 
-On 118, the Magician starts at B2. The clear opens with D4–G4–G7–D7–D4. The alternate opens with C4–G4–G7–C7–C4.
+On 118 check the [Sulfur and diamond interaction](../../test/shape_availability_test.dart) without the Magician.
 
 ## Earlier design and playtests
 

@@ -429,9 +429,7 @@ void main() {
     }
     expect(trumpet, isTrue);
     final rite = ElementDeal(catalog.puzzles[137]);
-    final pope = rite.board.indexOf(ElementTile.pope);
     final besideBell = rite.size.parseCell('D5');
-    rite.board[pope] = rite.board[besideBell];
     rite.board[besideBell] = ElementTile.pope;
     final origin = rite.size.parseCell('D6');
     rite.board[origin] = ElementTile.wand2;

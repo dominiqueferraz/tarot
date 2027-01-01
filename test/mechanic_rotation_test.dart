@@ -312,11 +312,10 @@ void main() {
     }
   });
 
-  test('tutorials use trumps only on their own debut', () {
+  test('only introductions deal their own trump', () {
     for (final puzzle in puzzles) {
       final level = puzzle.elements;
       final steps = level.guide.isEmpty ? level.suggestions : level.guide;
-      if (steps.isEmpty) continue;
       final allowed = {
         for (final row in registry)
           if (row[2] == 'arcana' && row[1] == puzzle.id) row.first,
@@ -328,7 +327,27 @@ void main() {
         }
       }
 
-      level.opening.forEach(check);
+      expect(
+        level.opening.where((t) => t.trump).map((t) => t.popess ? 'popess' : t.name),
+        unorderedEquals(allowed),
+        reason: puzzle.id,
+      );
+      expect(level.foolArrival, puzzle.awardsFool ? 7 : 0, reason: puzzle.id);
+      expect(level.practiceFool, puzzle.awardsFool, reason: puzzle.id);
+      expect([
+        level.magicianArrival,
+        level.popessArrival,
+        level.empressArrival,
+        level.emperorArrival,
+        level.popeArrival,
+        level.loversArrival,
+      ], everyElement(0), reason: puzzle.id);
+      final tuning = level.tuning;
+      expect([
+        ?tuning.lessonCard?.piece,
+        for (final supply in tuning.lessonSupply.values) ...supply.values,
+        ...tuning.reserve.keys,
+      ].where((tile) => tile.trump), isEmpty, reason: puzzle.id);
       final deal = ElementDeal(puzzle);
       for (final step in steps) {
         for (final cell in step) {
@@ -574,7 +593,7 @@ void main() {
     },
   );
 
-  test('all debuts use their authored slots and practise trumps outside other lessons', () {
+  test('all debuts use scheduled slots and later trumps require the reserve', () {
     const starts = {
       'slide': 4,
       'numbered': 5,
@@ -639,15 +658,10 @@ void main() {
         final practice = ElementDeal(puzzles[entry.value - 1]);
         expect(practice.level.practiceFool, isTrue);
         expect(practice.level.foolArrival, 7);
+      } else if (arcana.contains(entry.key)) {
+        expect(mixes[entry.value], isNot(contains(entry.key)));
       } else {
-        final otherLesson =
-            next.id != ArcanaReserve.debut &&
-            (level.guide.isNotEmpty || level.suggestions.isNotEmpty);
-        final practice =
-            entry.value +
-            (entry.key == 'gilding' || arcana.contains(entry.key) && otherLesson
-                ? 1
-                : 0);
+        final practice = entry.value + (entry.key == 'gilding' ? 1 : 0);
         expect(mixes[practice], contains(entry.key), reason: entry.key);
       }
     }
@@ -672,7 +686,7 @@ void main() {
     expect(puzzles.indexWhere((p) => p.allowsDiamonds) + 1, 16);
     for (int start = 101; start <= 241; start += 20) {
       expect(core[start - 1], contains('companion'));
-      expect(mixes[start + 13].intersection(arcana), isNotEmpty);
+      expect(mixes[start + 13].intersection(arcana), hasLength(1));
     }
   });
 

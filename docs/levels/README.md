@@ -10,7 +10,7 @@ The [scheduled levels](../campaign.md#companion-goals) use the companion setting
 
 ### Earlier companion checks
 
-These companion replays show both spending and saving an opening trump. The counts give the moves to win.
+These historical results predate reserve-only placement. They show both spending and saving an opening trump. The counts give the moves to win.
 
 | Deal | Opening trump | Used | Saved | First use |
 |---|---|---:|---:|---|
@@ -163,7 +163,7 @@ Run `bin/test test/element_play_calibration_test.dart` or `dart test/blind_diffi
 * A surplus cannot excuse a later drought. For each measure the gap is the previous gap plus this level’s target minus actual, floored at zero. Review a gap exceeding the smaller of two deals and three quarters of the 20-level target. `offer more` points to the plan. `improve use` points to the board. Check the supporting and winning routes before increasing a quota.
 * On December 29 the owner rejected the 001–220 exemption. Fail the campaign audit at the first excess appearance or use gap for each entity from debut, even if later deals catch up. Carry the shortfall through every chapter and catalog revision. The [20-level return rule](../product-requirements.md#practice-and-rotation) also applies continuously.
 * The planner measures each appearance shortfall from debut. A mechanic takes priority if another missed opportunity would exceed its permitted gap. For a shared slot, also reserve time for the other competing mechanics, using the larger group for members of both. Rank urgent requests by the fraction of their permitted gap already due. Otherwise the planner caps accrued demand at 1.5 appearances and scales it by the target frequency. Before a return becomes urgent, subtract 0.25 per excess appearance or add 0.25 per missing appearance across the previous 19 deals, up to one point either way. Subtract 0.5 for an immediate repeat or add 0.25 for a mechanic absent from the last four deals. Break close calls with less than 0.1 of seeded variation. Required lessons take precedence. The current core rates reserve 85 of the nominal 100 slots per 20 levels before Strength, 88 with Zinc and 91 with elastic bands. Variants and ranks do not each consume another core slot.
-* Arcana have no appearance or use targets. Existing authored cards remain visible in the catalog and the raw observations. The [reserve tests](../../test/arcana_reserve_test.dart) verify acquisition for all pool sizes through 22 using synthetic slots beyond the implemented cards. Spending frequency has no bearing on the [award probability](../mechanics.md#arcana-reserve).
+* Arcana have no appearance or use targets. Count only each introduction in the plan. Subsequent use depends on the [reserve](../mechanics.md#arcana-reserve). The [reserve tests](../../test/arcana_reserve_test.dart) verify acquisition for all pool sizes through 22 using synthetic slots beyond the implemented cards. Spending frequency has no bearing on the [award probability](../mechanics.md#arcana-reserve).
 
 ### Spreader eligibility review · version 107
 
@@ -177,7 +177,7 @@ On December 29 the owner authorized reviewing each changed bound after making sp
 
 | Core mechanics and variants, all windows since debut | Minimum | Maximum | Mean absolute |
 |---|---:|---:|---:|
-| Rolling deviations (minimum, maximum, mean absolute) | -5.1380 | 5.9544 | 1.2530 |
+| Rolling deviations (minimum, maximum, mean absolute) | -5.1380 | 5.9453 | 1.2554 |
 
 These figures measure appearances, including partial windows. Across the 241 full windows of 20 deals, players encounter an average of 17.48 distinct core combinations. The mix changes on 236 of 259 transitions, counting elements, obstacles and floor goals separately from cards, companions, trumps and variants. The regression test recomputes all three from the plan. Review any change to the distribution alongside the separately scheduled companions, ranks and use checks.
 
@@ -198,7 +198,7 @@ The table tracks returning mechanics and the largest remaining differences. Each
 | numbered | 192–211 | 14 | 17.66 | 15 | 19.01 |
 | mercury | 196–215 | 5 | 1.69 | 3 | 2.33 |
 
-### Version 130 offers
+### Version 134 offers
 
 From 025 the 54 introductions have three goals each. The remaining 182 deals have 36 trays of four, 64 of five, 55 of six and 27 of seven. The planner fills the largest cumulative deficit against the [target mix](../product-requirements.md#practice-and-rotation) across chapter boundaries. Companion arrivals count once. Numbered cards and authored trumps carry no goal.
 
@@ -211,44 +211,44 @@ On 027, 028, 030–032 and 035–037 the fourth goal is a suit. Adding another o
 | Numbered cards | 005 | 228 | 89.1% | 138 | 2 |
 | Salt | 011 | 130 | 52.0% | 56 | 10 |
 | Scroll | 013 | 99 | 39.9% | 40 | 12 |
-| Fool | 019 | 19 | 7.9% | 7 | 42 |
+| Fool | 019 | 1 | 0.4% | 0 | 241 |
 | Gilding | 021 | 59 | 24.6% | 26 | 12 |
 | Sulfur | 026 | 125 | 53.2% | 62 | 10 |
 | Stone | 029 | 73 | 31.5% | 36 | 12 |
-| Stamped blanks | 039 | 48 | 21.6% | 32 | 12 |
-| Magician | 045 | 24 | 11.1% | 10 | 41 |
+| Stamped blanks | 039 | 49 | 22.1% | 32 | 12 |
+| Magician | 045 | 1 | 0.5% | 0 | 215 |
 | Mercury | 052 | 59 | 28.2% | 34 | 11 |
 | Shutter | 057 | 63 | 30.9% | 44 | 10 |
 | Cracked blanks | 062 | 48 | 24.1% | 38 | 12 |
-| Popess | 070 | 18 | 9.4% | 10 | 49 |
+| Popess | 070 | 1 | 0.5% | 0 | 190 |
 | Canal | 072 | 34 | 18.0% | 28 | 13 |
 | Copper | 077 | 87 | 47.3% | 67 | 6 |
 | Press blanks | 082 | 45 | 25.1% | 39 | 11 |
 | Vines | 092 | 34 | 20.1% | 31 | 9 |
-| Empress | 095 | 8 | 4.8% | 4 | 63 |
+| Empress | 095 | 1 | 0.6% | 0 | 165 |
 | Iron | 102 | 44 | 27.7% | 44 | 9 |
-| Emperor | 115 | 6 | 4.1% | 6 | 55 |
+| Emperor | 115 | 1 | 0.7% | 1 | 145 |
 | Tin | 122 | 67 | 48.2% | 67 | 6 |
 | Bell | 129 | 35 | 26.5% | 35 | 11 |
-| Pope | 135 | 8 | 6.3% | 8 | 43 |
+| Pope | 135 | 1 | 0.8% | 1 | 125 |
 | Silver | 142 | 44 | 37.0% | 44 | 10 |
 | Ink | 152 | 21 | 19.3% | 21 | 11 |
-| Lovers | 155 | 5 | 4.7% | 5 | 69 |
+| Lovers | 155 | 1 | 0.9% | 1 | 105 |
 | Lead | 162 | 18 | 18.2% | 18 | 9 |
 | Shield | 169 | 20 | 21.7% | 20 | 11 |
-| Chariot | 175 | 6 | 7.0% | 6 | 59 |
+| Chariot | 175 | 1 | 1.2% | 1 | 85 |
 | Gold | 182 | 20 | 25.3% | 20 | 9 |
 | Mirror | 192 | 16 | 23.2% | 16 | 10 |
-| Justice | 195 | 4 | 6.1% | 4 | 42 |
+| Justice | 195 | 1 | 1.5% | 1 | 65 |
 | Phosphorus | 202 | 20 | 33.9% | 20 | 8 |
 | Flower | 212 | 14 | 28.6% | 14 | 8 |
-| Hermit | 215 | 4 | 8.7% | 4 | 30 |
+| Hermit | 215 | 1 | 2.2% | 1 | 45 |
 | Antimony | 222 | 14 | 35.9% | 14 | 7 |
 | Cogwheel | 229 | 9 | 28.1% | 9 | 13 |
-| Wheel of Fortune | 235 | 4 | 15.4% | 4 | 21 |
+| Wheel of Fortune | 235 | 1 | 3.8% | 1 | 25 |
 | Zinc | 242 | 10 | 52.6% | 10 | 3 |
 | Elastic | 249 | 4 | 33.3% | 4 | 6 |
-| Strength | 255 | 4 | 66.7% | 4 | 1 |
+| Strength | 255 | 1 | 16.7% | 1 | 5 |
 
 ### Keeping elements in play
 

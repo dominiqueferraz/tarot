@@ -1,11 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
+import 'reserve_stock.dart';
 import 'blind_player.dart';
 import 'mechanic_usage.dart';
 
@@ -467,17 +469,24 @@ void main() {
       final player = BlindPlayer(Persona.expert, seed);
       for (final puzzle in puzzles) {
         final usage = _Coverage();
+        final deal = ElementDeal(puzzle);
+        final level = int.parse(puzzle.id);
+        for (final card in ArcanaReserve.cards) {
+          final name = card.popess ? 'popess' : card.name;
+          if (level <= registry[name]! || !missing.contains(name)) continue;
+          if (stockedReserve(card, seed).placeRandomly(deal, card) != null) break;
+        }
         player.beginDeal(seed);
         final result = playBlind(
           puzzle,
           player,
           usage: usage,
+          startingDeal: deal,
           countSuggestedMoves: false,
           allowOptionalPowers: true,
           recordChoices: false,
         );
         if (result.stars == 0) continue;
-        final level = int.parse(puzzle.id);
         missing.removeWhere(
           (name) => level >= registry[name]! && usage.used.contains(name),
         );

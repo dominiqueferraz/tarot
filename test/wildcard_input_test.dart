@@ -8,6 +8,7 @@ import 'package:tarot_squared/main.dart';
 
 import 'app_test.dart' show dragStroke, openPhase;
 import 'element_board_fixture.dart';
+import 'reserve_stock.dart';
 
 class _Supply extends Fake implements Random {
   @override
@@ -67,7 +68,9 @@ void main({Future<void> Function(WidgetTester)? capture}) {
     Offset center(int i) =>
         board.topLeft +
         Offset(deal.size.columnOf(i) + .5, deal.size.rowOf(i) + .5) * pitch;
-    await tester.tapAt(center(at('A3')));
+    final reserve = stockedReserve(ElementTile.magician, 3);
+    expect(reserve.place(deal, at('B1'), ElementTile.magician), isTrue);
+    await tester.tapAt(center(at('B1')));
     await tester.pumpAndSettle();
     expect(deal.board[at('A4')], ElementTile.mercury);
     expect(deal.board[at('B4')], ElementTile.wild);

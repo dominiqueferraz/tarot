@@ -29,196 +29,196 @@ level,mechanics
 028,gilding numbered salt sulfur
 029,numbered salt slide stone sulfur
 030,numbered salt stone sulfur
-031,fool gilding numbered salt slide sulfur
+031,gilding numbered salt slide sulfur
 032,numbered salt scroll sulfur
 033,companion numbered salt stone sulfur
 034,numbered salt scroll sulfur
-035,fool gilding numbered salt sulfur
+035,gilding numbered salt sulfur
 036,numbered salt stone sulfur
 037,gilding numbered salt sulfur
-038,fool salt scroll slide stone sulfur
+038,salt scroll slide stone sulfur
 039,numbered salt scroll stamp sulfur
 040,companion numbered salt scroll stamp sulfur
 041,gilding numbered salt scroll sulfur
-042,fool numbered salt scroll slide stamp stone sulfur
+042,numbered salt scroll slide stamp stone sulfur
 043,numbered salt scroll sulfur
 044,numbered salt scroll stone sulfur
 045,magician numbered salt scroll sulfur
-046,fool gilding magician numbered scroll slide stamp stone sulfur
+046,gilding numbered scroll slide stamp stone sulfur
 047,companion numbered salt scroll sulfur
 048,gilding salt scroll slide sulfur
-049,gilding magician numbered salt scroll sulfur
+049,gilding numbered salt scroll stamp sulfur
 050,gilding numbered salt scroll sulfur
 051,companion numbered scroll sulfur
 052,mercury numbered scroll sulfur
 053,gilding mercury numbered salt scroll slide stamp sulfur
-054,gilding magician mercury numbered salt stamp stone sulfur
-055,gilding magician mercury numbered salt scroll slide stone sulfur
+054,gilding mercury numbered salt stamp stone sulfur
+055,gilding mercury numbered salt scroll slide stone sulfur
 056,gilding numbered salt scroll stone sulfur
 057,numbered scroll shutter stamp sulfur
 058,companion numbered salt scroll shutter stone
 059,gilding mercury salt scroll stone
-060,fool gilding mercury numbered scroll slide stone sulfur
-061,fool gilding magician mercury numbered salt scroll stamp stone sulfur
+060,gilding mercury numbered scroll slide stone sulfur
+061,gilding mercury numbered salt scroll stamp stone sulfur
 062,cracked numbered scroll stone sulfur
-063,cracked gilding magician numbered salt scroll stone sulfur
+063,cracked gilding numbered salt scroll stone sulfur
 064,companion mercury numbered scroll stone sulfur
 065,gilding numbered salt scroll shutter stone
-066,magician mercury numbered salt scroll slide stone sulfur
+066,mercury numbered salt scroll slide stone sulfur
 067,cracked numbered salt shutter sulfur
-068,gilding magician mercury numbered scroll stone sulfur
+068,gilding mercury numbered scroll stone sulfur
 069,companion numbered salt scroll stamp stone
 070,numbered popess salt scroll sulfur
-071,gilding mercury numbered popess scroll shutter slide stamp stone sulfur
+071,gilding mercury numbered scroll shutter slide stamp stone sulfur
 072,canal cracked numbered salt sulfur
 073,canal mercury numbered salt scroll shutter slide stone sulfur
-074,fool gilding mercury numbered popess salt scroll shutter slide stone sulfur
+074,gilding mercury numbered salt scroll shutter slide stone sulfur
 075,gilding mercury salt shutter stone sulfur
 076,companion numbered salt sulfur
 077,copper numbered scroll sulfur
-078,canal copper cracked magician numbered salt scroll stamp sulfur
+078,canal copper cracked numbered salt scroll stamp sulfur
 079,copper cracked gilding numbered salt scroll slide stone
-080,copper fool magician mercury numbered salt stamp stone sulfur
+080,copper mercury numbered salt stamp stone sulfur
 081,copper gilding mercury numbered scroll
 082,copper numbered press salt stone
-083,canal copper mercury numbered popess press salt shutter sulfur
-084,companion copper cracked mercury numbered popess shutter stone
+083,canal copper mercury numbered press salt shutter sulfur
+084,companion copper cracked mercury numbered shutter stone
 085,canal copper mercury numbered salt shutter slide stone sulfur
-086,copper fool magician numbered salt shutter
-087,copper cracked gilding mercury numbered popess scroll shutter stamp sulfur
-088,copper gilding popess salt sulfur
-089,companion magician mercury numbered salt scroll shutter slide stamp stone
+086,copper numbered salt shutter
+087,copper cracked gilding mercury numbered scroll shutter stamp sulfur
+088,copper gilding salt sulfur
+089,companion mercury numbered salt scroll shutter slide stamp stone
 090,canal copper mercury numbered salt scroll shutter slide stamp stone
 091,copper gilding numbered press shutter stone sulfur
 092,numbered salt sulfur vine
-093,copper fool numbered popess salt scroll shutter slide sulfur vine
+093,copper numbered salt scroll shutter slide sulfur vine
 094,copper cracked numbered press salt scroll stamp stone sulfur
 095,copper empress numbered stone sulfur
-096,cracked empress gilding mercury numbered salt scroll shutter sulfur
-097,copper empress mercury numbered press salt shutter
-098,copper gilding magician mercury numbered slide sulfur
-099,empress gilding numbered salt scroll sulfur vine
+096,cracked gilding mercury numbered salt scroll shutter sulfur
+097,copper mercury numbered press salt shutter
+098,copper gilding mercury numbered slide sulfur
+099,gilding numbered salt scroll sulfur vine
 100,companion copper numbered press salt stone sulfur
 101,companion copper numbered shutter
 102,iron numbered salt sulfur
 103,copper iron numbered salt scroll shutter slide sulfur vine
 104,canal copper mercury salt stone sulfur
-105,copper fool mercury numbered scroll shutter slide stone
+105,copper mercury numbered scroll shutter slide stone
 106,copper gilding numbered salt scroll sulfur
-107,canal copper cracked empress iron magician numbered press salt slide stamp sulfur vine
+107,canal copper cracked iron numbered press salt slide stamp sulfur vine
 108,companion mercury scroll shutter sulfur
 109,numbered salt shutter stone
-110,canal copper cracked empress iron mercury numbered press scroll shutter
-111,canal copper cracked numbered popess salt shutter stone sulfur vine
+110,canal copper cracked iron mercury numbered press scroll shutter
+111,canal copper cracked numbered salt shutter stone sulfur vine
 112,copper cracked numbered scroll stamp stone vine
 113,companion copper iron salt sulfur
 114,canal copper numbered salt shutter slide stamp stone vine
 115,copper emperor iron numbered sulfur
-116,copper emperor numbered scroll shutter slide stone sulfur
+116,copper numbered scroll shutter slide stone sulfur
 117,copper gilding iron salt sulfur
-118,companion copper magician mercury numbered press salt shutter sulfur
+118,companion copper mercury numbered press salt shutter sulfur
 119,copper cracked iron mercury numbered press salt slide
-120,canal copper numbered popess salt stone sulfur vine
+120,canal copper numbered salt stone sulfur vine
 121,companion copper numbered scroll
 122,numbered shutter sulfur tin
 123,cracked gilding numbered press scroll sulfur tin
 124,copper mercury numbered press salt scroll stamp stone sulfur tin
-125,magician popess salt scroll shutter stone vine
+125,salt scroll shutter stone vine
 126,canal copper numbered scroll shutter slide stone sulfur
 127,copper gilding iron numbered slide stamp tin vine
 128,companion iron numbered shutter sulfur tin
 129,bell numbered sulfur tin
 130,bell cracked iron numbered press scroll slide tin vine
 131,canal copper mercury numbered salt scroll shutter
-132,copper cracked fool gilding iron magician mercury numbered press salt sulfur tin
+132,copper cracked gilding iron mercury numbered press salt sulfur tin
 133,copper gilding numbered scroll stamp stone tin
 134,bell canal companion mercury numbered salt shutter
 135,numbered pope scroll sulfur tin
-136,copper iron mercury numbered pope salt shutter slide stone tin
-137,bell copper cracked iron numbered pope press salt slide tin
-138,bell cracked gilding numbered pope salt stamp vine
+136,copper iron mercury numbered salt shutter slide stone tin
+137,bell copper cracked iron numbered press salt slide tin
+138,bell cracked gilding numbered salt stamp vine
 139,bell companion copper iron numbered tin
-140,empress iron mercury numbered salt stone sulfur tin
+140,iron mercury numbered salt stone sulfur tin
 141,companion iron numbered sulfur
 142,numbered shutter silver sulfur
 143,numbered silver slide sulfur tin vine
 144,canal copper mercury numbered scroll silver sulfur
-145,gilding numbered pope press salt scroll silver slide stamp tin vine
+145,gilding numbered press salt scroll silver slide stamp tin vine
 146,numbered press salt scroll silver stamp vine
-147,copper iron numbered popess shutter slide stone sulfur tin vine
+147,copper iron numbered shutter slide stone sulfur tin vine
 148,companion copper mercury numbered press shutter silver
 149,iron numbered stone sulfur
 150,cracked gilding numbered scroll shutter silver slide stamp tin
-151,bell canal copper popess salt stone
+151,bell canal copper salt stone
 152,ink numbered salt silver
-153,copper cracked emperor ink numbered pope press silver slide sulfur tin
-154,canal companion copper magician mercury numbered press shutter tin
+153,copper cracked ink numbered press silver slide sulfur tin
+154,canal companion copper mercury numbered press shutter tin
 155,lovers numbered salt scroll silver
-156,cracked ink iron lovers numbered press salt silver stone sulfur tin
-157,bell cracked gilding iron lovers numbered silver stamp tin vine
+156,cracked ink iron numbered press salt silver stone sulfur tin
+157,bell cracked gilding iron numbered silver stamp tin vine
 158,companion copper numbered salt shutter tin
 159,iron numbered stone sulfur tin vine
-160,canal iron mercury popess slide stone
+160,canal iron mercury slide stone
 161,bell companion numbered silver
 162,lead numbered shutter sulfur
-163,copper fool gilding lead scroll slide sulfur vine
-164,bell copper ink iron popess salt slide sulfur
+163,copper gilding lead scroll slide sulfur vine
+164,bell copper ink iron salt slide sulfur
 165,gilding ink numbered salt tin
 166,bell copper gilding numbered salt shutter slide stone tin
 167,bell canal numbered scroll silver slide stamp tin
-168,canal companion copper cracked fool mercury numbered press sulfur tin
+168,canal companion copper cracked mercury numbered press sulfur tin
 169,cracked iron numbered press shield sulfur
-170,lovers numbered salt scroll shield shutter slide tin
+170,numbered salt scroll shield shutter slide tin
 171,bell copper numbered scroll shutter silver vine
-172,copper emperor iron numbered scroll silver stamp tin
+172,copper iron numbered scroll silver stamp tin
 173,bell canal copper cracked ink lead numbered silver slide tin
 174,companion iron mercury salt sulfur
 175,chariot lead numbered press scroll sulfur
-176,bell chariot lead numbered salt shield silver stone tin
-177,chariot copper gilding salt shield
+176,bell lead numbered salt shield silver stone tin
+177,copper gilding salt shield
 178,companion lead numbered shutter silver sulfur
 179,bell cracked numbered press salt shutter silver stamp stone tin
-180,bell copper fool iron numbered silver slide vine
+180,bell copper iron numbered silver slide vine
 181,companion numbered scroll tin
 182,gold numbered shield sulfur
 183,bell copper cracked gilding gold numbered shield silver stamp tin
-184,canal copper fool ink iron magician slide sulfur
+184,canal copper ink iron slide sulfur
 185,iron salt shutter stone vine
 186,cracked gilding gold mercury numbered press salt silver stone
 187,canal copper ink lead numbered silver slide stamp tin
 188,companion gold mercury numbered scroll shield silver
 189,numbered slide stone sulfur tin
 190,canal copper gold mercury numbered shutter stamp tin
-191,bell cracked gold iron lovers numbered pope press salt slide tin
-192,bell cracked gold mirror numbered popess
-193,chariot iron mirror salt slide vine
-194,chariot companion copper lead magician salt shutter sulfur
+191,bell cracked gold iron numbered press salt slide tin
+192,bell cracked gold mirror numbered
+193,iron mirror salt slide vine
+194,companion copper lead salt shutter sulfur
 195,justice numbered salt sulfur tin
-196,bell gold iron justice numbered shield silver tin vine
-197,bell ink justice mirror numbered press shield shutter sulfur
-198,companion mercury mirror numbered popess salt silver sulfur tin
-199,copper emperor gilding magician numbered silver sulfur tin
+196,bell gold iron numbered shield silver tin vine
+197,bell ink mirror numbered press shield shutter sulfur
+198,companion mercury mirror numbered salt silver sulfur tin
+199,copper gilding numbered silver sulfur tin
 200,bell copper cracked ink mirror numbered slide stone
-201,chariot companion lead scroll slide
+201,companion lead scroll slide
 202,numbered phosphorus shield stamp stone
 203,iron numbered phosphorus press shield silver sulfur tin
-204,canal copper empress numbered phosphorus press salt slide stamp tin
-205,canal cracked emperor magician numbered phosphorus salt shutter sulfur tin vine
+204,canal copper numbered phosphorus press salt slide stamp tin
+205,canal cracked numbered phosphorus salt shutter sulfur tin vine
 206,cracked gold ink iron numbered phosphorus silver slide
 207,copper gilding mirror phosphorus sulfur
 208,companion mercury numbered phosphorus scroll
 209,bell copper ink numbered phosphorus press salt silver stone
 210,canal gold lead mirror numbered stamp tin
-211,bell copper gilding iron phosphorus popess slide
+211,bell copper gilding iron phosphorus slide
 212,flower gold numbered press scroll slide stamp
 213,bell flower numbered salt silver tin vine
 214,companion copper flower mercury numbered scroll stone
 215,hermit numbered shield silver sulfur
-216,gold hermit iron lead numbered salt shield shutter tin
-217,bell flower ink lead mirror numbered pope press slide sulfur
-218,bell companion fool justice mercury numbered scroll shutter sulfur tin
-219,bell canal copper cracked ink iron magician mirror numbered press
-220,flower gilding hermit numbered phosphorus stone vine
+216,gold iron lead numbered salt shield shutter tin
+217,bell flower ink lead mirror numbered press slide sulfur
+218,bell companion mercury numbered scroll shutter sulfur tin
+219,bell canal copper cracked ink iron mirror numbered press
+220,flower gilding numbered phosphorus stone vine
 221,companion cracked flower gold numbered
 222,antimony numbered shield silver stamp
 223,antimony salt shield slide stone sulfur vine
@@ -228,16 +228,16 @@ level,mechanics
 227,antimony copper ink mirror numbered phosphorus silver stamp tin
 228,antimony companion gold mercury numbered scroll slide
 229,cogwheel lead numbered shutter
-230,antimony bell cogwheel hermit mirror numbered stamp tin
+230,antimony bell cogwheel mirror numbered stamp tin
 231,bell cogwheel cracked gilding gold iron numbered press
 232,cogwheel cracked flower lead numbered phosphorus press tin vine
 233,canal numbered salt shield slide sulfur vine
 234,companion copper mercury numbered scroll shield tin
 235,antimony mirror shutter wheel
-236,cracked gold iron mercury numbered shutter stone sulfur wheel
-237,antimony cogwheel mercury numbered scroll stamp tin wheel
+236,cracked gold iron mercury numbered shutter stone sulfur
+237,antimony cogwheel mercury numbered scroll stamp tin
 238,canal cogwheel companion copper numbered press silver tin
-239,bell ink mirror numbered phosphorus press sulfur tin wheel
+239,bell ink mirror numbered phosphorus press sulfur tin
 240,cracked flower gilding lead numbered silver slide stone vine
 241,antimony companion flower numbered press slide
 242,gold numbered shutter stamp zinc
@@ -254,8 +254,8 @@ level,mechanics
 253,canal mercury mirror numbered phosphorus press scroll slide stamp tin
 254,companion copper cracked numbered phosphorus shield shutter stamp zinc
 255,iron numbered strength sulfur tin
-256,antimony copper mercury stone strength zinc
-257,cogwheel elastic gold ink numbered slide strength sulfur tin zinc
+256,antimony copper mercury stone zinc
+257,cogwheel elastic gold ink numbered slide sulfur tin zinc
 258,cogwheel companion copper cracked numbered phosphorus silver stamp tin
-259,bell flower ink lead mirror numbered press silver strength
+259,bell flower ink lead mirror numbered press silver
 260,elastic salt scroll slide sulfur zinc

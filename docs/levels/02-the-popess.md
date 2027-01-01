@@ -1,6 +1,6 @@
 # II · The Popess · 051–075
 
-## Playable deals · version 133
+## Playable deals · version 134
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -40,7 +40,7 @@ On 070, use Sulfur with Salt and Scrolls during the Popess lesson. On 072, advan
 
 **052 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** C6 is the first source. Two more beads are queued. After A1–A2 turns B6 into a bead, trace B6–C6. This collects two of three Mercury. The first hint explains spread and mentions slow evaporation. The second teaches tracing two beads together and offers ending a suit trace on a bead as another way to collect it. Neither guided stroke demonstrates it. The player decides how to contain the remaining spill under the [Mercury rule](../mechanics.md#playable-city-archive).
 
-On 055, the [wildcard](../mechanics.md#wildcard-balls) regression uses supply seed 3. Tap A3 and trace A4–B4 to collect two Mercury. This is a test draw only. The 066 clear route was renewed after correcting how Transmute compares element corners.
+On 055 the [wildcard test](../../test/wildcard_input_test.dart) places a reserve Magician at B1 and traces A4–B4 to collect Mercury.
 
 ## Earlier design and playtests
 

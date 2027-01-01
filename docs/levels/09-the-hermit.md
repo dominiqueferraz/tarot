@@ -1,6 +1,6 @@
 # IX · The Hermit · 201–220
 
-## Playable deals · version 133
+## Playable deals · version 134
 
 On 213 and 217 check the [combined Echoes](../mechanics.md#the-bell) from a Flower hitting a Bell twice, including the ordinary pip fallback.
 
@@ -35,7 +35,7 @@ On 212, the first Flowers can send seeds to Scrolls. On 215, collect Silver whil
 | 219 | Normal | 8 × 8 | 36 | 5 iron, 7 canal, 4 ink, 3 bell, 3 mirror, 4 copper ore | 0 |
 | 220 | Normal | 8 × 8 | 36 | 6 phosphorus, 4 vine, 6 flower, 4 stone, 56 gilding | 0 |
 
-On 205, the Magician starts at E4 beside Salt at D4. The clear opens with A1–H1–H8–A8–A1. The recovery route starts with B1–F1–F7–B7–B1.
+On 205 compare the available traces without a starting power.
 
 ## Earlier design and playtests
 

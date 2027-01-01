@@ -1,6 +1,6 @@
 # V · The Pope · 121–140
 
-## Playable deals · version 133
+## Playable deals · version 134
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -31,7 +31,7 @@ On 129, combine the first Bell with Tin and Sulfur. Check the Bell counter indep
 | 139 | Normal | 7 × 8 | 31 | elephant, 6 copper ore, 3 bell, 3 iron, 5 tin | 0 |
 | 140 | Normal | 8 × 8 | 36 | 6 sulfur, 4 iron, 5 mercury, 4 stone, 6 tin, 5 salt | 0 |
 
-On 125, compare the clear’s opening diamond F2–H4–F6–D4–F2 with the recovery route’s D3–G3–G5–D5–D3 rectangle while managing Vine growth.
+On 125 manage Vine growth without relying on a reserve power.
 
 ## Earlier design and playtests
 

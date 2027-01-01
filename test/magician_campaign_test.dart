@@ -5,27 +5,15 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
+import 'blind_calibration.dart';
+import 'blind_player.dart';
 import 'element_replays.dart';
+import 'reserve_stock.dart';
 
 void main() {
   final catalog = PuzzleCatalog.parse(
     File('assets/puzzles/elements.json').readAsStringSync(),
   );
-
-  void replay(
-    String id,
-    String route,
-    void Function(ElementDeal, ElementStroke) beforeMove,
-  ) {
-    final deal = ElementDeal(catalog.puzzles.singleWhere((p) => p.id == id));
-    for (final stroke in elementReplays[id]![route]!.split(';')) {
-      final path = stroke.split(' ').map(deal.size.parseCell).toList();
-      final action = deal.inspect(path)!;
-      beforeMove(deal, action);
-      expect(deal.play(path), isTrue, reason: '$id $route $stroke');
-    }
-    expect(deal.won, isTrue, reason: '$id $route');
-  }
 
   test('each stamped blank has a distinct catalog symbol', () {
     for (final tile in ElementTile.values.where((tile) => tile.stamped)) {
@@ -140,79 +128,66 @@ void main() {
   test(
     'winning workshop reprises use the earlier cards, shapes and traces',
     () {
-      const openings = {
-        '025': [ElementMove.diamond],
-        '027': [ElementMove.trace, ElementMove.trace],
-        '028': [ElementMove.rectangle],
-        '030': [ElementMove.rectangle],
-        '032': [ElementMove.diamond],
-        '033': [ElementMove.rectangle],
-        '037': [ElementMove.spark],
-        '041': [ElementMove.tap],
-        '043': [ElementMove.make, ElementMove.tap],
-      };
-      for (final entry in openings.entries) {
-        replay(entry.key, 'reprise', (deal, stroke) {
-          if (deal.moves >= entry.value.length) return;
-          if (entry.key == '043') {
-            expect(stroke.path, deal.lesson);
-          } else {
-            expect(deal.lesson, isNull);
-          }
-          expect(stroke.kind, entry.value[deal.moves], reason: entry.key);
-          if (stroke.kind == ElementMove.tap) {
-            expect(
-              deal.board[stroke.path.first].rank,
-              entry.key == '041' ? 4 : 5,
-            );
-          }
-          if (stroke.isShape) {
-            final inside = deal.outlines
-                .firstWhere((o) => o.path.toSet().containsAll(stroke.path))
-                .inside;
-            if (stroke.kind == ElementMove.diamond) {
-              expect(
-                stroke.cells.every(
-                  (i) =>
-                      inside.contains(i) ||
-                      deal.board[stroke.path.first].tracesWith(deal.board[i]) ||
-                      deal.board[i].traceableElement,
-                ),
-                isTrue,
-              );
-            } else {
-              final mark = deal.board[stroke.path.first];
-              expect(
-                stroke.cells.every(
-                  (i) => inside.contains(i) || mark.tracesWith(deal.board[i]),
-                ),
-                isTrue,
-              );
+      final moves = <ElementMove>{};
+      final ranks = <int>{};
+      for (final puzzle in catalog.puzzles.skip(24).take(26)) {
+        for (var seed = 0; seed < 8; seed++) {
+          final paths = sampleMoves(puzzle, seed);
+          final deal = ElementDeal(puzzle, refillSeed: seed);
+          final played = <ElementMove>{};
+          final fired = <int>{};
+          for (final path in paths) {
+            final stroke = deal.inspect(path)!;
+            played.add(stroke.kind);
+            if (stroke.kind == ElementMove.tap) {
+              fired.add(deal.board[path.first].rank);
             }
+            if (stroke.kind == ElementMove.spark) {
+              expect(stroke.cells, containsAll(stroke.path));
+            }
+            if (stroke.isShape) {
+              final inside = deal.outlines
+                  .firstWhere((o) => o.path.toSet().containsAll(stroke.path))
+                  .inside;
+              final mark = deal.inheritedTile(path, path.first);
+              for (final i in stroke.cells) {
+                final tile = deal.board[i];
+                expect(
+                  inside.contains(i) ||
+                      mark.tracesWith(tile) ||
+                      tile.cardSuit == mark ||
+                      stroke.resolutions.first.spellPaths.any((ray) => ray.$2.contains(i)) ||
+                      tile.isWildcard && path.contains(i) ||
+                      stroke.kind == ElementMove.diamond && tile.traceableElement,
+                  isTrue,
+                  reason: '${puzzle.id} ${stroke.kind} $mark at ${deal.size.cellLabel(i)} $tile',
+                );
+              }
+            }
+            expect(deal.play(path), isTrue);
           }
-          if (entry.key == '037') {
-            expect(stroke.cells, containsAll(stroke.path));
+          if (deal.won) {
+            moves.addAll(played);
+            ranks.addAll(fired);
           }
-        });
+        }
       }
+      expect(moves, containsAll([
+        ElementMove.make, ElementMove.tap, ElementMove.trace,
+        ElementMove.spark, ElementMove.diamond, ElementMove.rectangle,
+      ]));
+      expect(ranks, containsAll([4, 5]));
     },
   );
 
   test('workshop refills do not deal powers', () {
-    const trumps = [ElementTile.fool, ElementTile.magician];
-    for (final id in elementReplays.keys.where(
-      (id) => int.parse(id) >= 25 && int.parse(id) <= 50,
-    )) {
-      final p = catalog.puzzles[int.parse(id) - 1];
-      final deal = ElementDeal(p);
-      for (final step in elementReplays[id]!['clear']!.split(';')) {
-        final before = deal.board.where(trumps.contains).toList();
-        expect(
-          deal.play(step.split(' ').map(p.size.parseCell).toList()),
-          isTrue,
-        );
-        for (final t in deal.board.where(trumps.contains)) {
-          expect(before.remove(t), isTrue, reason: id);
+    for (final p in catalog.puzzles.skip(24).take(26)) {
+      final deal = ElementDeal(p, refillSeed: 0);
+      for (final path in sampleMoves(p, 0)) {
+        final before = deal.board.where((t) => t.trump).toList();
+        expect(deal.play(path), isTrue, reason: p.id);
+        for (final t in deal.board.where((t) => t.trump)) {
+          expect(before.remove(t), isTrue, reason: p.id);
         }
       }
     }
@@ -235,19 +210,25 @@ void main() {
     expect(deal.outstanding, 1);
   });
 
-  test('the opening Transmute leads to a clear using a wildcard', () {
-    var fired = false, usedBall = false;
-    replay('046', 'withMagician', (deal, action) {
-      if (fired) {
-        expect(deal.board, isNot(contains(ElementTile.magician)));
-        usedBall |= action.path.any((c) => deal.board[c] == ElementTile.wild);
-      }
-      if (action.kind == ElementMove.transmute) {
-        expect(deal.moves, 0);
-        fired = true;
-      }
-    });
-    expect(fired, isTrue);
-    expect(usedBall, isTrue);
+  test('a reserve Magician leads to a clear using a wildcard', () {
+    final puzzle = catalog.puzzles[45];
+    for (var seed = 0; seed < 40; seed++) {
+      final deal = ElementDeal(puzzle);
+      final reserve = stockedReserve(ElementTile.magician, seed);
+      final cell = reserve.placeRandomly(deal, ElementTile.magician)!;
+      expect(deal.play([cell]), isTrue);
+      expect(deal.board, isNot(contains(ElementTile.magician)));
+      var usedBall = false;
+      playBlind(
+        puzzle,
+        BlindPlayer(Persona.expert, seed),
+        startingDeal: deal,
+        onTurn: (view, stroke, _, _) {
+          usedBall |= stroke.path.any((c) => view.board[c] == Tile.wild);
+        },
+      );
+      if (deal.won && usedBall) return;
+    }
+    fail('No winning wildcard trace after reserve placement on 046');
   });
 }

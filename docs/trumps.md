@@ -1,6 +1,6 @@
 # Trumps
 
-The element campaign includes twelve board trumps, from the Fool through Strength. The element campaign uses authored opening trumps for teaching and reprises. Apart from the second Fool on 019, additional trumps come from the [Arcana reserve gauge](mechanics.md#arcana-reserve). The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
+The element campaign includes twelve board trumps, from the Fool through Strength. Each appears on its introductory board. See [trump supply](mechanics.md#arcana-reserve) for the second Fool and all later placements. The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
 
 ## Gilding
 

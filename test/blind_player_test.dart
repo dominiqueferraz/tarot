@@ -9,6 +9,7 @@ import 'package:tarot_squared/fool/element_level.dart' show ElementTile;
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
+import 'reserve_stock.dart';
 import 'blind_journey.dart' show JourneyDeal;
 import 'blind_metrics.dart';
 import 'blind_player.dart';
@@ -1558,8 +1559,10 @@ void main() {
   test('difficulty players and retries use every available trump first', () {
     for (final trump in ElementTile.values.where((t) => t.trump)) {
       final deal = ElementDeal(puzzles[190]);
-      final cross = deal.board.indexOf(ElementTile.pope);
-      final card = deal.size.parseCell('G3');
+      final cross = deal.board.asMap().keys.firstWhere(
+        (i) => deal.canPlaceArcana(i) && deal.size.neighbours(i).where(deal.canPlaceArcana).length >= 3,
+      );
+      final card = deal.size.neighbours(cross).firstWhere(deal.canPlaceArcana);
       deal.board[cross] = trump;
       deal.board[card] = ElementTile.coin2;
       final player = calibrationPlayer(Persona.average, 7);
@@ -1665,6 +1668,7 @@ void main() {
       (137, 30, true),
       (191, 46, true),
       (191, 453, false),
+      (191, 78, false),
     ]) {
       final history = CampaignPace();
       final player = BlindPlayer(Persona.average, seed, style: calibrationStyle);
@@ -1676,6 +1680,10 @@ void main() {
             ? puzzle.elements.chooseRefillSeed(Random(seed ^ (i * 0x9e3779b9)))
             : seed;
         final deal = CampaignLaunch(puzzle, history).start(refillSeed: refill);
+        if (i + 1 == deals.length) {
+          final reserve = stockedReserve(ElementTile.pope, seed);
+          expect(reserve.placeRandomly(deal, ElementTile.pope), isNotNull);
+        }
         playBlind(
           puzzle,
           player,

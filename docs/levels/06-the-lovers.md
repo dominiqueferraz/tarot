@@ -1,12 +1,12 @@
 # VI · The Lovers · 141–160
 
-## Playable deals · version 133
+## Playable deals · version 134
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 On 150, 153, 156 and 157, check traces into the cracked blanks. On 156 the top pair at D1 and E1 has adjacent Swords on either side.
 
-On 157 Silver and Tin share the board with Bell, Iron, Gilding and Vines. The Lovers remain optional.
+On 157 Silver and Tin share the board with Bell, Iron, Gilding and Vines. The Lovers are available only from the reserve.
 
 On 156, use seed and move offset 50 to check the G2–H2 recovery after move 26. A legal final trace can leave collection goals unfinished. [Refill checks](../../test/refill_safety_test.dart)
 
