@@ -2,6 +2,15 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Combined shapes, tracing and completed goals · version 142
+
+January 1 local promotion over `985b525`. Main advanced to 139 during validation. The combined catalog uses 142 to distinguish it from the separate recovery branch at 140 and the shape worktree at 141. Keep the 020 gauge lesson, the completed-goal cutoff and the 017 Scroll adjustment together. Earlier device results and player samples below describe their respective builds.
+
+- [x] Regenerated English, Portuguese and Spanish. Analysis and six focused checks for denied, retained and newly supplied shapes passed.
+- [x] The combined run passed 1,000 checks and identified two failures. At the same seed on 239, always taking the first option now ends after 36 moves without a takeover or a growth response. Rotating the choice by move number reaches the numbered response on move 27. All ten refill safety tests passed on rerun, with every response assertion retained. Analysis passed again.
+- [ ] The other failure is the existing 026 G2 conflict between the teaching Scroll and the opening cover check. Neither changed.
+- [ ] The owner explicitly skipped the difficulty audit for promotion. No combined difficulty conclusion. Physical gesture feel and a fresh mobile run after the refill merge remain open.
+
 ## Short swipe previews · version 141
 
 January 1 on `codex/shape-border` over `ab52d03`. The owner asked for more forgiving [pointer tracking](../mechanics.md#pointer-tracking), agreement between preview and release and continued diagonal tracing. Input only. No change to the catalog, move rules or save version.
@@ -21,7 +30,7 @@ January 1 on `codex/shape-border` over `ab52d03`. The owner extended [shape hits
 - [x] On 141 the personal smoke sample (0–3 and 10000–10003) completed all 2,080 visits to 260 levels. Of 1,210 wins, 370 earned one star, 227 two and 613 three. Median winning length was 22 moves. Losses included outstanding Salt on 334 visits, Scrolls on 194 and Gilding on 135. On 017 two players won and all six losses lacked Salt. Eight players cannot establish difficulty.
 - [ ] The full campaign audit started before the blind blank correction and timed out at 15 minutes without results. Run both 256-player cohorts on the combined rules before drawing balance conclusions, including recovery and retry comparisons.
 - [ ] The existing 026 G2 opening-cover conflict remains. The specified teaching Scroll and general opening priority conflict, so neither requirement was changed. Physical audio and haptics, complete balancing and the missing current goal-review report remain open.
-- [x] Checked overlapping branches at promotion. Main used 138. The separate finished-elements and local-deadlocks branches selected 139 and 140. Version 141 is distinct. Compact signs, finished elements and local deadlocks remain separate. Reconcile saves, refill, board rendering, translated text and tests when those branches integrate.
+- [x] Before the completed-goal merge, the shape branch used 141 over main at 138. Compact signs and local deadlocks remain separate. Reconcile their overlapping rendering, recovery, save and test changes when integrating them.
 
 ## Completed goals · version 139
 

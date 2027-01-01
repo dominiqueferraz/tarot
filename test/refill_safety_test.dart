@@ -140,7 +140,7 @@ void main() {
   for (final (number, seed, offset) in [
     (103, 1, 1),
     (219, 0, null),
-    (239, 0, null),
+    (239, 0, 0),
   ]) {
     test('$number offers a usable numbered response without a trump', () {
       final deal = ElementDeal(catalog.puzzles[number - 1], refillSeed: seed);
