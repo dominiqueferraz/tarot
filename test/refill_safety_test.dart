@@ -166,10 +166,10 @@ void main() {
   }
 
   for (final (number, seed, offset) in [
-    (156, 1633, 1633),
-    (179, 196, null),
-    (188, 60, 60),
-    (203, 90, null),
+    (156, 4, 4),
+    (179, 929, 929),
+    (188, 3796, 3796),
+    (203, 4694, 4694),
   ]) {
     test('$number can resume and lose after last-resort recovery', () async {
       String? saved;

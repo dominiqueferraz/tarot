@@ -1,6 +1,62 @@
 part of 'element_deal.dart';
 
+int refillTarget(ElementTile goal, int quantity) {
+  final units = goal.rings ? (quantity + 2) ~/ 3 : quantity;
+  final minimum = goal.pip
+      ? 4
+      : goal.traceableElement
+      ? 2
+      : 1;
+  final pieces = math.max(minimum, (units * 3 + 5) ~/ 10);
+  return goal.paired ? 2 * pieces : pieces;
+}
+
+int hitParcel(int totalHits, int liveHits, Iterable<int> nextHits) {
+  var deficit = totalHits * 3 - liveHits * 10;
+  var count = 0;
+  for (final hits in nextHits) {
+    if (deficit <= 0 || (liveHits > 0 || count > 0) && deficit < hits * 5) {
+      break;
+    }
+    deficit -= hits * 10;
+    count++;
+  }
+  return count;
+}
+
 extension _Batches on ElementDeal {
+  int _batchRoom(
+    ElementTile goal,
+    int quantity,
+    Set<int> live,
+    List<int> queue,
+    bool due,
+  ) {
+    final cost = switch (goal.type.stages) {
+      Stages.consecutive || Stages.separate => 2,
+      Stages.rings => 3,
+      _ => 1,
+    };
+    if (cost == 1 && !goal.hasStuds) {
+      return refillTarget(goal, quantity) - (due ? 0 : live.length);
+    }
+    final total = goal.hasStuds
+        ? puzzle.elements.stones.values.fold<int>(0, (a, b) => a + b)
+        : goal.rings
+        ? quantity
+        : quantity * cost;
+    final current = due
+        ? 0
+        : live.fold<int>(0, (sum, i) => sum + hitsRemaining(i));
+    return hitParcel(
+      total,
+      current,
+      queue.reversed.map(
+        (i) => goal.hasStuds ? puzzle.elements.stones[i]! : cost,
+      ),
+    );
+  }
+
   void _prepareBatches() {
     for (final entry in level.tuning.reserve.entries) {
       final goal = entry.key;
@@ -179,6 +235,7 @@ extension _Batches on ElementDeal {
             !masked.contains(i))
           i,
     };
+    final protectPairs = _randomSupply && needsConnectedSupply;
     final entries = _pending.entries.toList();
     final firstLead = entries.indexWhere(
       (e) =>
@@ -231,22 +288,24 @@ extension _Batches on ElementDeal {
         if (boundary == null) queue.clear();
         continue;
       }
+      final step = goal.paired ? 2 : 1;
+      final quantity = goal == ElementTile.gold
+          ? puzzle.elements.opening.where((t) => t == goal).length
+          : level.goals[goal] ?? queue.length;
       final needed = goal.delivery
           ? size.rows * owed + lateWindow
           : goal.rings
           ? _owed(goal)
           : _owed(goal) * math.max(2, goal.hits);
-      if (live.isNotEmpty && !short && remaining > needed) continue;
-      final step = goal.paired ? 2 : 1;
-      final target = goal == ElementTile.gold
-          ? puzzle.elements.opening.where((t) => t == goal).length
-          : level.goals[goal] ?? queue.length;
-      final count = urgent
-          ? queue.length
-          : math.min(
-              queue.length,
-              step * (((goal.rings ? target ~/ 3 : target) + 2) ~/ 3),
-            );
+      final room = _batchRoom(
+        goal,
+        quantity,
+        live,
+        queue,
+        short || remaining <= needed,
+      );
+      final count = math.min(queue.length, room);
+      if (count < step) continue;
       if (candidates.length < step) continue;
       final rolls = goal.converts && _modernSupply
           ? ShapeRefillRoll(puzzle, refillSeed!, moves)
@@ -267,6 +326,7 @@ extension _Batches on ElementDeal {
         final row = size.rowOf(cell);
         var rank =
             (board[cell].pip ? 0 : -200) + row * 8 + ((_seed + cell * 17) % 7);
+        if (protectPairs && _connectedPip(cell)) rank -= 100;
         if (goal.delivery) {
           final lane = level.refillLanes.firstWhere(
             (lane) => lane.last == cell,
@@ -381,33 +441,143 @@ extension _Batches on ElementDeal {
   }
 }
 
-extension _FreeSupply on ElementDeal {
-  void _parcelCollectibles(Set<int> incoming) {
-    if (remaining <= (pace.index >= RefillPace.supported.index ? 8 : 6)) return;
+extension RefillDemand on ElementDeal {
+  bool _connectedPip(int i) =>
+      board[i].pip &&
+      _repairSlot(i) &&
+      size
+          .neighbours(i)
+          .any((j) => board[j] == board[i] && _repairSlot(j) && !fenced(i, j));
+
+  bool get needsConnectedSupply {
+    var work = 0;
     for (final entry in level.goals.entries) {
       final goal = entry.key;
-      if (goal.type.supply != SupplyKind.collectible || !level.refills(goal)) {
-        continue;
-      }
-      final slots = incoming.where((i) => board[i].goalKey == goal).toList();
-      if (slots.isEmpty) continue;
       final left = _owed(goal);
       if (left <= 0) continue;
-      final stock = board.indexed
+      work += switch (goal) {
+        ElementTile.scroll => 2 * left - halfOpenScrolls.length,
+        ElementTile.shutter => 2 * left - openShutters.length,
+        ElementTile.stone =>
+          _wallStrength.values.fold<int>(0, (n, h) => n + h) +
+              (_pending[goal] ?? const <int>[]).fold<int>(
+                0,
+                (n, i) => n + puzzle.elements.stones[i]!,
+              ),
+        _ => left * goal.hits,
+      };
+    }
+    if (work <= 0) return false;
+    final target = math.max(4, (work * 3 + 5) ~/ 10);
+    var connected = 0;
+    var reachesGold = _owed(ElementTile.gilding) <= 0;
+    for (var i = 0; i < board.length; i++) {
+      if (!_connectedPip(i)) continue;
+      connected++;
+      if (!reachesGold && !gilded.contains(i) && _touchesGold(i, gilded)) {
+        reachesGold = true;
+      }
+      if (connected >= target && reachesGold) return false;
+    }
+    return true;
+  }
+}
+
+extension _FreeSupply on ElementDeal {
+  int _availableStock(
+    ElementTile goal,
+    Set<int> incoming, {
+    bool countSpaces = false,
+  }) {
+    var twelfths = 0;
+    for (final (i, tile) in board.indexed) {
+      if (tile.goalKey != goal ||
+          incoming.contains(i) ||
+          covered(i) ||
+          occupied(i)) {
+        continue;
+      }
+      if (countSpaces) {
+        twelfths += 12;
+        continue;
+      }
+      final isolated =
+          tile.pip &&
+          !size
+              .neighbours(i)
+              .any(
+                (j) =>
+                    !incoming.contains(j) &&
+                    !fenced(i, j) &&
+                    !covered(j) &&
+                    board[j] == tile,
+              );
+      twelfths += isolated
+          ? 6
+          : tile.grain
+          ? 12 ~/ tile.hits
+          : 12 * tile.hits ~/ goal.hits;
+    }
+    return twelfths ~/ 12;
+  }
+
+  void _parcelGoals(Set<int> incoming) {
+    if (incoming.isEmpty || finished) return;
+    final alternatives = ElementTile.values
+        .take(4)
+        .where((t) => _owed(t) <= 0)
+        .toList();
+    final reservePips = needsConnectedSupply;
+    for (final entry in level.goals.entries) {
+      final goal = entry.key;
+      if (!level.refills(goal) || goal.pip && alternatives.isEmpty) continue;
+      final left = _owed(goal);
+      if (left <= 0 && (!reservePips || goal.pip)) continue;
+      final slots = incoming
           .where(
-            (e) =>
-                e.$2.goalKey == goal &&
-                !slots.contains(e.$1) &&
-                !covered(e.$1) &&
-                !occupied(e.$1),
+            (i) =>
+                board[i].goalKey == goal &&
+                !covered(i) &&
+                !occupied(i) &&
+                !presses.contains(i),
           )
-          .length;
-      final needed = math.max(1, goal.hits) * left;
-      if (remaining <= needed) continue;
-      final batch = math.max(0, math.min(left, (entry.value + 2) ~/ 3) - stock);
-      for (final i in slots.skip(batch)) {
+          .toList();
+      if (slots.isEmpty) continue;
+      final stock = _availableStock(
+        goal,
+        incoming,
+        countSpaces:
+            reservePips &&
+            !goal.pip &&
+            _completion(goal, entry.value) >= _goalCompletion,
+      );
+      final target = left <= 0 ? 0 : refillTarget(goal, entry.value);
+      final room = math.max(0, target - stock);
+      if (slots.length <= room) continue;
+      if ((goal.pip || goal.traceableElement) && room > 0) {
+        final near = slots
+            .where(
+              (i) => size
+                  .neighbours(i)
+                  .any(
+                    (j) =>
+                        !incoming.contains(j) &&
+                        board[j].base == goal &&
+                        !covered(j) &&
+                        !fenced(i, j),
+                  ),
+            )
+            .toSet();
+        if (near.isNotEmpty) {
+          final rest = slots.where((i) => !near.contains(i)).toList();
+          slots.setAll(0, [...near, ...rest]);
+        }
+      }
+      for (final i in slots.skip(room)) {
         _returnStagedTile(goal);
-        board[i] = ElementTile.values[(_seed + i) % 4];
+        board[i] = alternatives.isEmpty
+            ? ElementTile.values[(_seed + i) % 4]
+            : alternatives[(_seed + i) % alternatives.length];
       }
     }
   }

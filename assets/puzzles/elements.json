@@ -1561,46 +1561,45 @@
     },
     {
       "id": "049",
-      "tuning": {"gildedCell": "A7", "masterFloor": 14, "reserve": {"scroll": {"B5": "", "A7": "", "B6": ""}}},
+      "tuning": {"gildedCell": "B2", "masterFloor": 12, "reserve": {"scroll": {"E4": ""}}},
       "scene": "winter049",
       "textKey": "printersError",
       "board": [
-        ".SSCCWW",
-        "OCSCKWS",
-        "OOSWWSO",
-        "COOOWW_",
-        "CO_S_SW",
-        "CCOOWSO",
-        "SCCCSW."
+        ".CSOWWC",
+        "CWO_KWO",
+        "SCuu_OW",
+        "WSOOWOS",
+        "SaaauaS",
+        "CCSSSOC",
+        "WCOWWC."
       ],
       "openingValues": {},
       "goals": {
-        "a": 5,
+        "a": 6,
         "gilding": 47,
         "u": 4,
-        "scroll": 5
+        "scroll": 4
       },
       "seed": 739560,
       "maxRank": 5,
       "saltEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 34,
+      "moves": 13,
       "difficulty": "superHard",
       "sulfurLines": true,
       "magicianArrival": 0,
       "saltStock": 7,
       "randomIntervals": {
-        "salt": 5,
-        "sulfur": 5
+        "salt": 4,
+        "sulfur": 4
       },
       "gilding": true,
       "scrolls": [
-        "B7",
-        "B6",
-        "B5",
-        "C6",
-        "A7"
+        "F5",
+        "C5",
+        "D3",
+        "E4"
       ],
       "sulfurEvery": 5
     },

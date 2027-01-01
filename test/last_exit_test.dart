@@ -8,8 +8,11 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 class _Seed extends Fake implements Random {
+  _Seed(this.value);
+  final int value;
+
   @override
-  int nextInt(int max) => 95;
+  int nextInt(int max) => value;
 }
 
 void main() {
@@ -118,7 +121,7 @@ void main() {
   }
   for (final (number, seed, turn, arrivals) in [
     (147, 1, 21, 1),
-    (239, 6, 14, 2),
+    (239, 490, 20, 2),
   ]) {
     test('$number leaves a tappable response after growth and batches', () {
       final deal = ElementDeal(catalog.puzzles[number - 1], refillSeed: seed);
@@ -175,6 +178,7 @@ void main() {
         ),
         isTrue,
       );
+      var noArrival = false;
       while (!deal.finished) {
         final previous = deal.arrivals;
         final inkBefore = deal.stains.length;
@@ -199,6 +203,7 @@ void main() {
           ]);
         }
         if (number == 239 && deal.moves == 32) {
+          noArrival = true;
           expect(deal.arrivals, previous);
           expect(deal.stains.length, inkBefore + 1);
           expect(deal.suppliedCells, isEmpty);
@@ -211,20 +216,13 @@ void main() {
         }
       }
       expect(deal.pendingUnits(ElementTile.shutter), 0);
+      if (number == 239) expect(noArrival, isTrue);
     });
   }
   test(
     '173 restores the debt for emergency cards and returns both units',
     () async {
       final puzzle = catalog.puzzles[172];
-      String? saved;
-      Future<void> save(String? value) async => saved = value;
-      final active = ActiveDeal(puzzle, save, refillRandom: _Seed());
-      final deal = active.elements;
-      List<int> nextMove() =>
-          deal.tutorialStep ??
-          deal.suggestedStroke?.path ??
-          deal.options(traceDepth: 3).first.path;
       const goals = [ElementTile.silver, ElementTile.tin];
       final isolated = ElementDeal(puzzle, refillSeed: 0);
       isolated.board.fillRange(0, isolated.board.length, ElementTile.water);
@@ -238,58 +236,76 @@ void main() {
       for (final goal in goals) {
         expect(isolated.pendingUnits(goal), 1);
       }
-      final checked = <ElementTile>{};
-      ElementDeal? restored;
-      while (!deal.finished) {
-        final path = nextMove();
-        final waiting = {for (final g in goals) g: deal.pendingUnits(g)};
-        expect(deal.play(path), isTrue);
-        active.move(path);
-        if (restored != null) {
-          expect(restored.play(path), isTrue);
-          expect(restored.board, deal.board);
-          expect(restored.progress, deal.progress);
-        }
-        for (final goal in goals) {
-          if (deal.pendingUnits(goal) > waiting[goal]!) {
-            expect(deal.emergencyCard, isNotNull);
-            expect(deal.inspect([deal.emergencyCard!]), isNotNull);
-            await active.pending;
-            restored = ActiveDeal.restore(saved!, catalog, 172, null)!.elements;
-            expect(restored.board, deal.board);
-            expect(restored.pendingUnits(goal), 1);
-            checked.add(goal);
-          }
+      for (final (seed, deferred) in [
+        (1567, ElementTile.silver),
+        (1096, ElementTile.tin),
+      ]) {
+        String? saved;
+        Future<void> save(String? value) async => saved = value;
+        final active = ActiveDeal(puzzle, save, refillRandom: _Seed(seed));
+        final deal = active.elements;
+        List<int> nextMove() =>
+            deal.tutorialStep ??
+            deal.suggestedStroke?.path ??
+            deal.options(traceDepth: 3).first.path;
+        final checked = <ElementTile>{};
+        ElementDeal? restored;
+        while (!deal.finished) {
+          final path = nextMove();
+          final waiting = {for (final g in goals) g: deal.pendingUnits(g)};
+          expect(deal.play(path), isTrue);
+          active.move(path);
           if (restored != null) {
-            expect(restored.pendingUnits(goal), deal.pendingUnits(goal));
+            expect(restored.play(path), isTrue);
+            expect(restored.board, deal.board);
+            expect(restored.progress, deal.progress);
           }
-          if (deal.pendingUnits(goal) < waiting[goal]!) {
+          for (final goal in goals) {
+            if (deal.pendingUnits(goal) > waiting[goal]!) {
+              expect(deal.emergencyCard, isNotNull);
+              expect(deal.inspect([deal.emergencyCard!]), isNotNull);
+              await active.pending;
+              restored = ActiveDeal.restore(
+                saved!,
+                catalog,
+                172,
+                null,
+              )!.elements;
+              expect(restored.board, deal.board);
+              expect(restored.pendingUnits(goal), waiting[goal]! + 1);
+              checked.add(goal);
+            }
+            if (restored != null) {
+              expect(restored.pendingUnits(goal), deal.pendingUnits(goal));
+            }
+            if (deal.pendingUnits(goal) < waiting[goal]!) {
+              expect(
+                deal.suppliedCells.map((i) => deal.board[i]),
+                contains(goal),
+              );
+            }
+          }
+          if (deal.moves == 22) {
+            final traces = deal
+                .options(traceDepth: 2, followOptionalGuide: false)
+                .where(
+                  (a) =>
+                      a.kind == ElementMove.trace && !deal.usesOptionalPower(a),
+                );
             expect(
-              deal.suppliedCells.map((i) => deal.board[i]),
-              contains(goal),
+              traces
+                  .map((a) => (a.cells.toList()..sort()).join(','))
+                  .toSet()
+                  .length,
+              greaterThanOrEqualTo(2),
             );
           }
         }
-        if (deal.moves == 22) {
-          final traces = deal
-              .options(traceDepth: 2, followOptionalGuide: false)
-              .where(
-                (a) =>
-                    a.kind == ElementMove.trace && !deal.usesOptionalPower(a),
-              );
-          expect(
-            traces
-                .map((a) => (a.cells.toList()..sort()).join(','))
-                .toSet()
-                .length,
-            greaterThanOrEqualTo(2),
-          );
+        await active.pending;
+        expect(checked, contains(deferred));
+        for (final goal in goals) {
+          expect(deal.pendingUnits(goal), 0);
         }
-      }
-      await active.pending;
-      expect(checked, unorderedEquals(goals));
-      for (final goal in goals) {
-        expect(deal.pendingUnits(goal), 0);
       }
     },
   );

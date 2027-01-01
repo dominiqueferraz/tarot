@@ -15,6 +15,8 @@ import 'campaign_targets.dart';
 import 'blind_calibration.dart';
 import 'blind_player.dart';
 import 'mechanic_usage.dart';
+import 'live_routes.dart';
+import 'campaign_audio_checks.dart';
 
 class _FirstFall extends ElementDeal {
   _FirstFall(super.puzzle, {required super.refillSeed});
@@ -52,6 +54,150 @@ void main() {
     0xffffffff,
     for (var i = 0; i < 16; i++) draws.nextInt(1 << 32),
   ];
+
+  test('refills weigh all unfinished goals and require contact with gold', () {
+    final deal = ElementDeal(catalog.puzzles[26], refillSeed: 0);
+    deal.board.fillRange(0, deal.board.length, ElementTile.water);
+    for (final column in 'BCDE'.split('')) {
+      for (var row = 2; row <= 5; row++) {
+        deal.board[deal.size.parseCell('$column$row')] = ElementTile.cup;
+      }
+    }
+    expect(deal.needsConnectedSupply, isTrue);
+    deal.progress[ElementTile.coin] = deal.level.goals[ElementTile.coin]!;
+    expect(deal.needsConnectedSupply, isFalse);
+    deal.gilded
+      ..clear()
+      ..add(deal.size.parseCell('G6'));
+    expect(deal.needsConnectedSupply, isTrue);
+    deal.gilded.addAll(deal.board.asMap().keys.where((i) => !deal.masked.contains(i)));
+    deal.progress[ElementTile.gilding] = deal.gilded.length;
+    expect(deal.needsConnectedSupply, isFalse);
+  });
+
+  test('goal parcels use whole playable units across the catalog', () {
+    for (final puzzle in catalog.puzzles) {
+      final level = puzzle.elements;
+      expect(level.goals.keys.where((g) => g.pip).length, lessThan(4));
+      for (final entry in level.goals.entries) {
+        final goal = entry.key;
+        if (!level.refills(goal) && !goal.type.supply.queued) continue;
+        final amount = refillTarget(goal, entry.value);
+        expect(amount, greaterThan(0), reason: puzzle.id);
+        if (goal.paired) expect(amount.isEven, isTrue);
+      }
+    }
+    expect(refillTarget(ElementTile.wand, 40), 12);
+    expect(refillTarget(ElementTile.sulfur, 15), 5);
+    expect(refillTarget(ElementTile.salt, 3), 2);
+    expect(refillTarget(ElementTile.mercury, 3), 2);
+    expect(refillTarget(ElementTile.scroll, 4), 1);
+    expect(refillTarget(ElementTile.stone, 10), 3);
+    expect(refillTarget(ElementTile.bell, 18), 2);
+    expect(refillTarget(ElementTile.elastic, 6), 4);
+    expect(hitParcel(12, 4, [2, 2]), 0);
+    expect(hitParcel(12, 2, [2, 2]), 1);
+    expect(hitParcel(12, 0, [3, 1, 2]), 2);
+    expect(hitParcel(9, 1, [3, 3]), 1);
+    expect(hitParcel(9, 2, [3, 3]), 0);
+  });
+
+  test('two fresh Salt pieces pause a small goal but two crystals do not', () {
+    const salt = ElementTile.salt;
+    for (final stage in [salt, ElementTile.semi, ElementTile.crystal]) {
+      final deal = ElementDeal(catalog.puzzles[26], refillSeed: 0);
+      deal.board.fillRange(0, deal.board.length, ElementTile.cup);
+      deal.board[0] = salt;
+      deal.board[1] = deal.board[2] = stage;
+      deal.paceGoalSupply({0}, {salt: 3});
+      expect(deal.board[0] == salt, stage != salt);
+    }
+  });
+
+  test('partial Phosphorus damage makes room for a fresh crystal', () {
+    const crystal = ElementTile.phosphorus;
+    for (final stage in [crystal, ElementTile.phosphorusViolet]) {
+      final deal = ElementDeal(catalog.puzzles[201], refillSeed: 0);
+      deal.board.fillRange(0, deal.board.length, ElementTile.cup);
+      final slots = deal.board.asMap().keys.where(
+        (i) => !deal.occupied(i) && !deal.covered(i) && !deal.masked.contains(i),
+      ).take(3).toList();
+      deal.board[slots.first] = crystal;
+      deal.board[slots[1]] = deal.board[slots[2]] = stage;
+      deal.paceGoalSupply({slots.first}, {crystal: 7});
+      expect(deal.board[slots.first] == crystal, stage != crystal);
+    }
+  });
+
+  test('049 opens a gold route and finishes inside the Extra Hard cap', () {
+    final puzzle = catalog.puzzles[48];
+    expect(puzzle.id, '049');
+    expect(puzzle.limit, lessThanOrEqualTo(15));
+    final opening = ElementDeal(puzzle);
+    final at = opening.size.parseCell;
+    expect(opening.gilded, {at('B2')});
+    expect(opening.scrolls, hasLength(3));
+    final rectangle = opening.options().firstWhere(
+      (move) => move.isShape && move.path.first == at('B1'),
+    );
+    expect(opening.play(rectangle.path), isTrue);
+    expect(opening.gilded.length, greaterThan(1));
+    final starts = <int>{};
+    var wins = 0, losses = 0;
+    for (var seed = 0; seed < 128; seed++) {
+      final player = calibrationPlayer(Persona.average, seed)..beginDeal(seed);
+      final deal = ElementDeal(
+        puzzle,
+        refillSeed: puzzle.elements.chooseRefillSeed(Random(seed)),
+      );
+      int? start;
+      playBlind(
+        puzzle,
+        player,
+        startingDeal: deal,
+        recordChoices: false,
+        onTurn: (_, stroke, _, _) {
+          start ??= stroke.path.first;
+        },
+      );
+      expect(deal.finished, isTrue);
+      expect(deal.moves, lessThanOrEqualTo(puzzle.limit));
+      if (deal.won) {
+        starts.add(start!);
+        wins++;
+      } else {
+        losses++;
+      }
+    }
+    expect(wins, greaterThanOrEqualTo(3));
+    expect(starts.length, greaterThan(1));
+    expect(losses, isPositive);
+  });
+
+  test('live routes cover wins, losses and multi-goal moves with sound', () {
+    for (final id in liveRouteIds) {
+      final puzzle = catalog.puzzles.singleWhere((p) => p.id == id);
+      final audio = CampaignAudioCoverage();
+      var combined = false;
+      for (final route in routesFor(puzzle).entries) {
+        final deal = ElementDeal(puzzle);
+        final play = audio.forDeal(deal);
+        for (final step in route.value.split(';')) {
+          final before = {...deal.progress};
+          play(step.split(' ').map(deal.size.parseCell).toList());
+          final advanced = puzzle.elements.goals.entries.where(
+            (e) =>
+                (before[e.key] ?? 0) < e.value &&
+                (deal.progress[e.key] ?? 0) > (before[e.key] ?? 0),
+          );
+          if (route.key != 'loss' && advanced.length >= 2) combined = true;
+        }
+        expect(deal.finished, isTrue);
+        expect(deal.won, route.key != 'loss');
+      }
+      expect(combined, isTrue);
+    }
+  });
 
   test('a refill cannot leave the Hermit as the only move', () {
     final puzzle = PuzzleDefinition.fromSavedBoard({
@@ -2132,8 +2278,46 @@ void main() {
     },
   );
 
+  test('a free Fool improves playable Gilding outlines across openings', () {
+    int bestSpread(ElementDeal deal) {
+      var best = 0;
+      for (final move in deal.options(traceDepth: 2).where((m) => m.isShape)) {
+        final gold = <int>{
+          for (var i = 0; i < max(1, move.resolutions.length); i++)
+            ...deal.gildingWave(move, i),
+        };
+        best = max(best, gold.difference(deal.gilded).length);
+      }
+      return best;
+    }
+
+    var improved = 0, trials = 0;
+    for (final puzzle
+        in catalog.puzzles.take(35).where((p) => p.elements.spreadsByContact)) {
+      for (var seed = 0; seed < 64; seed++) {
+        final deal = ElementDeal(
+          puzzle,
+          refillSeed: puzzle.elements.chooseRefillSeed(Random(seed)),
+        );
+        final cells = deal.board
+            .asMap()
+            .keys
+            .where(deal.canPlaceArcana)
+            .toList();
+        final cell = cells[Random(seed).nextInt(cells.length)];
+        final before = bestSpread(deal);
+        deal.board[cell] = ElementTile.fool;
+        expect(deal.play([cell]), isTrue, reason: puzzle.id);
+        if (bestSpread(deal) > before) improved++;
+        trials++;
+      }
+    }
+    expect(trials, greaterThanOrEqualTo(384));
+    expect(improved, greaterThan(trials * .75));
+  });
+
   test(
-    'the free Fool rearranges the same stock and helps about half the time',
+    'the free Fool rearranges the same stock and seeks extra compact shapes',
     () {
       final data =
           jsonDecode(File(PuzzleCatalog.assetPath).readAsStringSync()) as Map;
@@ -2180,6 +2364,10 @@ void main() {
         expect(deal.arrivals, 1);
         expect(deal.board, unorderedEquals(base.board), reason: 'seed $seed');
         expect(deal.board, isNot(base.board));
+        expect(
+          deal.solitudeTargets.length,
+          lessThanOrEqualTo(base.solitudeTargets.length),
+        );
         final before = opportunities(base), after = opportunities(deal);
         for (var i = 0; i < before.length; i++) {
           expect(
@@ -2190,7 +2378,7 @@ void main() {
         }
         if (after[0] + after[1] > before[0] + before[1]) improved++;
       }
-      expect(improved, inInclusiveRange(110, 146));
+      expect(improved, greaterThan(192));
     },
   );
 }

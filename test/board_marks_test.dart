@@ -371,8 +371,8 @@ void main() {
         RefillPace.retryAgain,
       ]) {
         final d = ElementDeal(puzzle, pace: pace);
-        d.board.fillRange(2, 10, wand);
-        d.board.fillRange(10, 14, sulfur);
+        d.board.fillRange(2, 14, wand);
+        d.board.fillRange(14, 18, sulfur);
         d.board[0] = wand;
         d.board[1] = sulfur;
         d.progress[wand] = 4;
@@ -384,10 +384,10 @@ void main() {
         d.paceGoalSupply(incoming, {wand: 36, sulfur: 8});
         expect(d.board[0] == wand, pace == RefillPace.retryAgain);
         expect(d.board[1], sulfur);
-        d.board.fillRange(10, 14, ElementTile.cup);
+        d.board.fillRange(14, 18, ElementTile.cup);
         d.paceGoalSupply(incoming, {sulfur: 7});
         expect(d.board[1], sulfur);
-        d.board.fillRange(10, 14, sulfur);
+        d.board.fillRange(14, 18, sulfur);
         d.moves = puzzle.limit - 4;
         d.paceGoalSupply(incoming, {sulfur: 7});
         expect(d.board[1], sulfur);

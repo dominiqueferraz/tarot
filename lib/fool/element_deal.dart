@@ -1411,7 +1411,7 @@ class ElementDeal {
     final cells = _shuffleCells;
     final random = math.Random(_seed ^ moves);
     final teaching = puzzle.awardsFool && lesson != null;
-    final improve = random.nextBool() || teaching;
+    if (teaching) random.nextBool();
     final shapes = outlines.where((o) => !_blocked(o)).toList();
     final preview = _previewDeal();
     final sources = List.generate(board.length, (i) => i);
@@ -1438,19 +1438,29 @@ class ElementDeal {
       return _opportunities(preview.board, shapes);
     }
 
-    int bestGain() {
-      var gain = 0;
+    (int, int) bestGain() {
+      var gain = 0, gold = 0;
       for (final shape in shapes) {
         if (preview._matching(shape)) {
           final move = preview._shape(shape, preview._shapePath(shape));
           gain = math.max(gain, preview.gains(move));
+          if (level.spreadsByContact) {
+            gold = math.max(
+              gold,
+              preview._strokeGold(move).difference(preview.gilded).length,
+            );
+          }
         }
       }
-      return gain;
+      return (gain, gold);
     }
+
+    int isolated() => preview.solitudeTargets.length;
 
     final base = evaluate();
     final initialGain = bestGain();
+    final initialIsolation = isolated();
+    var bestScore = -1, bestGold = initialGain.$2;
     final compact = [
       for (final shape in shapes)
         if ((shape.area.length == 4 ||
@@ -1497,11 +1507,20 @@ class ElementDeal {
       final extra =
           result.smallSquares > base.smallSquares ||
           result.smallDiamonds > base.smallDiamonds;
-      if (!improve && extra || bestGain() < initialGain) return false;
+      final disconnected = isolated();
+      if (!teaching && disconnected > initialIsolation) return false;
+      final (gain, gold) = bestGain();
+      if (gain < initialGain.$1 || gold < bestGold) return false;
+      final score =
+          result.score +
+          4 * (initialIsolation - disconnected) +
+          4 * gain +
+          (extra ? 12 : 0);
+      if (!teaching && gold == bestGold && score <= bestScore) return false;
+      bestGold = gold;
+      bestScore = score;
       best = List.of(sources);
-      return teaching
-          ? result.smallSquares > 0 && result.smallDiamonds > 0
-          : !improve || extra;
+      return teaching && result.smallSquares > 0 && result.smallDiamonds > 0;
     }
 
     for (var sample = 0; sample < 64; sample++) {
@@ -1518,7 +1537,7 @@ class ElementDeal {
       if (teaching) {
         complete(squares);
         complete(diamonds);
-      } else if (improve) {
+      } else if (sample < 48) {
         complete(compact);
       }
       if (consider()) break;
@@ -2077,10 +2096,22 @@ class ElementDeal {
   bool get _mixedRefill => level.stagedRefills && !_guidedSupply;
   int get _saltStock {
     if (_guidedSupply) return (board.length - masked.length) ~/ 3;
-    return level.saltStock ?? (_mixedRefill ? 4 : 6);
+    return _goalCapacity(
+      ElementTile.salt,
+      level.saltStock ?? (_mixedRefill ? 4 : 6),
+    );
   }
 
-  int? get _sulfurStock => level.sulfurStock ?? (_mixedRefill ? 3 : null);
+  int _goalCapacity(ElementTile goal, int capacity) {
+    if (!_randomSupply || _owed(goal) <= 0) return capacity;
+    return math.max(capacity, refillTarget(goal, level.goals[goal]!));
+  }
+
+  int? get _sulfurStock {
+    final stock = level.sulfurStock ?? (_mixedRefill ? 3 : null);
+    return stock == null ? null : _goalCapacity(ElementTile.sulfur, stock);
+  }
+
   int _remainingElementSupply(ElementTile element) =>
       level.stagedRefills && _elementSupply.containsKey(element)
       ? ElementLevel.stagedSupplyLimit - _elementSupply[element]!
@@ -2533,6 +2564,7 @@ class ElementDeal {
         stroke.kind != ElementMove.transmute &&
         moves >= puzzle.compulsoryMoves &&
         !legacyRefillChoices) {
+      if (_randomSupply) _connectArrival(arrivalsForRepair, edit);
       _offerSecondChoice(arrivalsForRepair, edit);
     }
     _ensureMove(

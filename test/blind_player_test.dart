@@ -1663,12 +1663,29 @@ void main() {
     expect(batch.suppliedCells.any((i) => batch.board[i].rings), isTrue);
     expect(batch.usesOptionalPower(batch.inspect([at('G7')])!), isFalse);
 
-    var repairedWithSaltPending = false;
+    final isolated = ElementDeal(puzzles[190], refillSeed: 0);
+    isolated.board.fillRange(0, isolated.board.length, ElementTile.water);
+    isolated.board[isolated.size.parseCell('F1')] = ElementTile.cup2;
+    isolated.board[isolated.size.parseCell('H7')] = ElementTile.pope;
+    while (!isolated.finished && isolated.pendingUnits(ElementTile.salt) == 0) {
+      final stroke = isolated.options().firstWhere((a) => !isolated.usesOptionalPower(a));
+      expect(isolated.play(stroke.path), isTrue);
+      expect(stroke.resolutions.any((w) => w.echoOrigin != null), isFalse);
+    }
+    expect(isolated.repairedMove, isTrue);
+    expect(isolated.pendingUnits(ElementTile.salt), 1);
+    expect(isolated.board, contains(ElementTile.pope));
+    expect(isolated.options().any((a) => !isolated.usesOptionalPower(a)), isTrue);
+
     for (final (level, seed, campaign) in [
       (137, 30, true),
       (191, 46, true),
       (191, 453, false),
+      (191, 615, false),
+      (191, 947, false),
       (191, 78, false),
+      (191, 1249, false),
+      (191, 1774, false),
     ]) {
       final history = CampaignPace();
       final player = BlindPlayer(Persona.average, seed, style: calibrationStyle);
@@ -1696,16 +1713,11 @@ void main() {
             final options = deal.options(followOptionalGuide: false);
             expect(options.any((a) => !deal.usesOptionalPower(a)), isTrue);
             observed |= deal.board.contains(ElementTile.pope);
-            if (level == 191) {
-              repairedWithSaltPending |= deal.repairedMove &&
-                  deal.pendingUnits(ElementTile.salt) > 0;
-            }
           },
         );
       }
       expect(observed, isTrue, reason: 'Pope missing on $level');
     }
-    expect(repairedWithSaltPending, isTrue);
   });
 
   test('every persona can finish every deal and replay deterministically', () {

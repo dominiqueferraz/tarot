@@ -7,6 +7,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'campaign_audio_checks.dart';
 import 'companion_replays.dart';
 import 'element_replays.dart';
+import 'live_routes.dart';
 
 void main() {
   final puzzles = PuzzleCatalog.parse(
@@ -18,7 +19,10 @@ void main() {
       'docs/levels/goal-review-${PuzzleCatalog.boardVersion}.csv',
     ).readAsLinesSync().skip(1).map((line) => line.split(',')).toList();
     expect(examples.map((row) => row.first), puzzles.map((p) => p.id));
-    expect(elementReplays.keys, unorderedEquals(puzzles.map((p) => p.id)));
+    expect([
+      ...elementReplays.keys,
+      ...liveRouteIds,
+    ], unorderedEquals(puzzles.map((p) => p.id)));
     expect(
       companionReplays.keys,
       unorderedEquals(
@@ -34,7 +38,7 @@ void main() {
         reason: puzzle.id,
       );
       var verified = false;
-      final routes = elementReplays[puzzle.id]!;
+      final routes = routesFor(puzzle);
       expect(routes, contains('clear'), reason: puzzle.id);
       final escorts = companionReplays[puzzle.id] ?? const <String>[];
       if (puzzle.elements.hasCompanion) {

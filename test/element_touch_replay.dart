@@ -23,7 +23,7 @@ import 'package:tarot_squared/main.dart';
 import 'hint_checks.dart';
 import 'app_test.dart' show openPhase, selectHelpLesson;
 import 'companion_replays.dart';
-import 'element_replays.dart';
+import 'live_routes.dart';
 import 'board_ui_harness.dart';
 
 Finder cardAwardDialog(FragmentSeries series) {
@@ -1448,7 +1448,7 @@ Future<void> replayElementChapter(
       final steps =
           referenceRoutes[puzzle.id] ??
           companionReplays[puzzle.id]?.first ??
-          elementReplays[puzzle.id]![route]!;
+          routesFor(puzzle)[route]!;
       final routeSteps = steps.split(';');
       for (final move in focused ? routeSteps.take(1) : routeSteps) {
         gridSize = deal.size;
@@ -2132,7 +2132,7 @@ Future<void> replayElementChapter(
     final deal = await replay(switch (puzzle.id) {
       _
           when directionalOnly &&
-              elementReplays[puzzle.id]!.containsKey('directional') =>
+              routesFor(puzzle).containsKey('directional') =>
         'directional',
       '012' || '018' || '024' || '143' => 'alternate',
       '249' => 'guidedA',

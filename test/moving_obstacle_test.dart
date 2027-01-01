@@ -193,6 +193,7 @@ void main() {
             for (final cell in spread.converted) {
               final landing = d.board.asMap().keys.singleWhere(
                 (i) =>
+                    !d.masked.contains(i) &&
                     d.size.columnOf(i) == d.size.columnOf(cell) &&
                     d.size.rowOf(i) - (d.fallRows[i] ?? 0) ==
                         d.size.rowOf(cell),

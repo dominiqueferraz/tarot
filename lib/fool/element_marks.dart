@@ -167,6 +167,9 @@ extension BoardMarks on ElementDeal {
       var nearest = math.max(size.columns, size.rows);
       for (final (i, tile) in board.indexed) {
         if (!tile.traceable || covered(i) || occupied(i)) continue;
+        if (board[cell].goalKey != tile.goalKey && _stockFull(tile.goalKey)) {
+          continue;
+        }
         final distance = math.max(
           (size.columnOf(cell) - size.columnOf(i)).abs(),
           (size.rowOf(cell) - size.rowOf(i)).abs(),

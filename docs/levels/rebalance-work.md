@@ -8,7 +8,19 @@ Use this list for the combined campaign on local main. The [mechanics reference]
 
 <a id="resume-here--human-playtesting--version-130"></a>
 
-## Resume here · human playtesting · version 133
+## Shared refill demand · version 138
+
+See the [personal comparison](campaign-checklist.md#shared-refill-demand--version-138). Check 023 and 048 in particular for Salt availability while extending Gilding. Keep the two 7.5% roll checks separate from shape use.
+
+## Goal parcels · version 137
+
+Check the [hit and stock study](campaign-checklist.md#goal-parcels--version-137) before comparing new playthroughs. Separate Salt shortages, hardened pieces, risks to Gilding and late arrivals. Level 049 now gives 13 moves.
+
+## Connected refills · version 136
+
+See the [January 1 branch checks](campaign-checklist.md#connected-refills--version-136) for 049 and the separate Salt and Gilding outcomes. The earlier pilot below predates the refill changes.
+
+## Human playtesting · version 133
 
 On January 1 the owner requested promotion of the combined refill changes for playtesting and deferred rebalancing. Use local main with board version 133. The [playtest baseline](campaign-checklist.md#refill-playtest--version-133) identifies the catalog and checks. Separate these attempts from the introduction build (130) and refill pilots (131 and 132). Record whether players can connect incoming pips into longer traces and whether they use or defer authored trumps. Keep layouts, tiers, quotas and move limits unchanged during this comparison. The proposed Silver exchange on 259 was never applied.
 

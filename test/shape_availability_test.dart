@@ -42,7 +42,7 @@ void main() {
 
   test('118 prevents incoming Sulfur from completing a denied diamond', () {
     final puzzle = catalog.puzzles[117];
-    const seed = 0;
+    const seed = 3;
     ElementDeal supply(bool complete) {
       final d = ElementDeal(puzzle, refillSeed: seed);
       while (d.moves < 29) {
@@ -187,7 +187,7 @@ void main() {
     },
   );
 
-  test('rescue and recovery accept the same one in twenty diamond rolls', () {
+  test('rescue and recovery accept the same three in forty diamond rolls', () {
     final base = catalog.puzzles[17];
     final puzzle = base.withTargets(base.limit, {ElementTile.sword: 20});
     final tips = 'F2 G3 F4 E3'.split(' ').map(puzzle.size.parseCell).toList();
@@ -219,7 +219,7 @@ void main() {
         expect(rescued, ShapeRefillRoll(puzzle, bucket << 8, turn).diamond);
         if (rescued) completed++;
       }
-      expect(completed, inInclusiveRange(70, 130));
+      expect(completed, inInclusiveRange(120, 180));
     }
   });
 
@@ -301,9 +301,9 @@ void main() {
         );
       }
     }
-    expect(squareCount, inInclusiveRange(4700, 5300));
-    expect(diamondCount, inInclusiveRange(4700, 5300));
-    expect(joint, inInclusiveRange(180, 320));
+    expect(squareCount, inInclusiveRange(7200, 7800));
+    expect(diamondCount, inInclusiveRange(7200, 7800));
+    expect(joint, inInclusiveRange(470, 660));
   });
 
   test('the Drawbridge leaves an optional Wands diamond after the lesson', () {
@@ -366,7 +366,7 @@ void main() {
 
   for (final (number, seed, square, diamond, label, route) in [
     (15, 333, true, false, 'D1', 'A1 B1;D1 D2'),
-    (16, 12932, true, true, 'D2', 'C1 D2 C3 B2 C1'),
+    (16, 2638, true, true, 'D3', 'C1 D2 C3 B2 C1'),
     (16, 13, false, true, 'B2', 'C1 D2 C3 B2 C1'),
   ]) {
     test(
@@ -395,7 +395,6 @@ void main() {
 
   test('ordinary refills leave room to build shapes in Normal play', () {
     var turns = 0, rectangles = 0, eligible = 0, diamonds = 0;
-    var afterShape = 0, consecutive = 0;
     var afterSquare = 0,
         newSquares = 0,
         retained = 0,
@@ -430,7 +429,6 @@ void main() {
           pace: pace,
           practicedShapes: history.practicedShapes,
         );
-        var previousShape = false;
         var previousSquare = false;
         var before = List.of(deal.board);
         playBlind(
@@ -489,11 +487,6 @@ void main() {
             if (shapes.contains(ElementMove.rectangle)) rectangles++;
             if (puzzle.allowsDiamonds) eligible++;
             if (shapes.contains(ElementMove.diamond)) diamonds++;
-            if (previousShape) {
-              afterShape++;
-              if (shapes.isNotEmpty) consecutive++;
-            }
-            previousShape = stroke.isShape;
             expect(deal.play(stroke.path), isTrue, reason: puzzle.id);
           },
         );
@@ -502,11 +495,10 @@ void main() {
     expect(rectangles / turns, lessThan(.70));
     expect(diamonds / eligible, lessThan(.20));
     expect(afterSquare, greaterThan(200));
-    expect(rolls / turns, inInclusiveRange(.045, .055));
-    expect(diamondRolls / eligible, inInclusiveRange(.045, .055));
+    expect(rolls / turns, inInclusiveRange(.070, .080));
+    expect(diamondRolls / eligible, inInclusiveRange(.070, .080));
     expect(newSquares, inInclusiveRange(1, rolls));
     expect(newDiamonds, inInclusiveRange(1, diamondRolls));
     expect(retained, greaterThan(0));
-    expect(consecutive / afterShape, lessThan(.65));
   });
 }

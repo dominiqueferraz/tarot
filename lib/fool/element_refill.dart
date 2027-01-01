@@ -8,8 +8,8 @@ typedef _SupplyEdit = bool Function(
 class ShapeRefillRoll {
   ShapeRefillRoll(PuzzleDefinition puzzle, int seed, int move)
     : _random = math.Random(seed ^ (move * 0x9e3779b9) ^ 0x73915) {
-    square = puzzle.id.compareTo('011') >= 0 && _random.nextInt(20) == 0;
-    diamond = puzzle.allowsDiamonds && _random.nextInt(20) == 0;
+    square = puzzle.id.compareTo('011') >= 0 && _random.nextInt(40) < 3;
+    diamond = puzzle.allowsDiamonds && _random.nextInt(40) < 3;
   }
 
   final math.Random _random;
@@ -422,6 +422,52 @@ extension _ElementRefillSupply on ElementDeal {
     }
   }
 
+  void _connectArrival(Set<int> incoming, _SupplyEdit edit) {
+    final candidates = <({int cell, int near, int score})>[];
+    for (final cell in incoming) {
+      final old = board[cell];
+      if (!old.pip ||
+          !_repairSlot(cell) ||
+          _owed(old) > 0 ||
+          cell == stalledRescue) {
+        continue;
+      }
+      final adjacent = size.neighbours(cell).where((j) => !fenced(cell, j));
+      if (adjacent.any((j) => _extends([cell], j))) continue;
+      if (outlines.any((o) => o.path.contains(cell) && _matching(o))) continue;
+      for (final near in adjacent) {
+        final suit = board[near];
+        if (!suit.pip || !_repairSlot(near)) continue;
+        final extend = size
+            .neighbours(near)
+            .any((j) => board[j] == suit && !covered(j) && !fenced(near, j));
+        final gold =
+            level.spreadsByContact &&
+            (!gilded.contains(cell) || !gilded.contains(near)) &&
+            (_touchesGold(cell, gilded) || _touchesGold(near, gilded));
+        candidates.add((
+          cell: cell,
+          near: near,
+          score: (gold ? 2 : 0) + (extend ? 1 : 0),
+        ));
+      }
+    }
+    if (candidates.isEmpty) return;
+    candidates.shuffle(math.Random(refillSeed! ^ moves * 0x91e10da5));
+    candidates.sort((a, b) => b.score.compareTo(a.score));
+    for (final c in candidates) {
+      if (edit(
+        {c.cell: board[c.near]},
+        () =>
+            !_crowded(c.cell) &&
+            !outlines.any((o) => o.path.contains(c.cell) && _matching(o)) &&
+            inspect([c.cell, c.near]) != null,
+      )) {
+        return;
+      }
+    }
+  }
+
   bool _joinsElement(int cell) {
     final tile = board[cell].base;
     return (tile.traceableElement || level.refillInterval(tile) != null) &&
@@ -435,8 +481,8 @@ extension _ElementRefillSupply on ElementDeal {
   }
 
   void _limitRefills(Set<int> incoming, {Set<int>? returned}) {
-    if (_modernSupply && moves >= puzzle.compulsoryMoves) {
-      _parcelCollectibles(incoming);
+    if (_randomSupply) {
+      _parcelGoals(incoming);
     }
     for (final cell in incoming) {
       final x = size.columnOf(cell);

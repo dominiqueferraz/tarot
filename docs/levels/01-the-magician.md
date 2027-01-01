@@ -1,6 +1,6 @@
 # I · The Magician · 025–050
 
-## Playable deals · version 135
+## Playable deals · version 138
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,11 +8,11 @@ On January 1 the owner requested more Stone and two-stud walls for 029. B2 takes
 
 On 030, break C2 with Swords from B2. Crack D5 with Wands from E6 and break it with Coins from C6. Check that any new walls stay clear of D5 and its row, column and neighbours. See [Stone arrivals](../mechanics.md#opening-only-stock).
 
-On 031 A3 holds a Cup. On 046 check a clear without powers, then spend a stocked Magician to trace a wildcard. On 049 the Cup stamp at E2 distinguishes the board from 050. Check the fixed gold beside the lower Scrolls and the remaining work after their release.
+On 031 A3 holds a Cup. On 046 check a clear without powers, then spend a stocked Magician to trace a wildcard. On 049 the Cup stamp at E2 distinguishes the board from 050. On January 1 the owner requested a rework within the Extra Hard cap. Check that the Cup rectangle from B1 spreads gold from B2. Three Scrolls start on elements and one arrives later. Leave time for fresh Salt and Sulfur after the opening.
 
 From 039, check [Scroll and blast interactions](../mechanics.md#scroll-deadline) with stamped blanks in the opening and on later arrivals.
 
-The Sulfur lesson on 026 uses Scrolls at F3 and G2 with two more in reserve. On 027, start Gilding at D3 and collect Coins while extending the floor.
+The Sulfur lesson on 026 uses Scrolls at F3 and G2 with two more in reserve. On 027, start Gilding at D3 and collect Coins while extending the floor. Check the [shared refill](../mechanics.md#shared-refill) after the first Cup trace and again when the Coin goal closes.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -40,7 +40,7 @@ The Sulfur lesson on 026 uses Scrolls at F3 and G2 with two more in reserve. On 
 | 046 | Normal | 7 × 7 | 36 | 5 sulfur, 4 scroll, 4 stone, 45 gilding | 0 |
 | 047 | Normal | 6 × 7 | 34 | kitten, 4 sulfur, 3 salt, 3 scroll | 0 |
 | 048 | Normal | 8 × 8 | 36 | 8 salt, 3 scroll, 7 sulfur, 53 gilding | 0 |
-| 049 | Extra Hard | 7 × 7 | 34 | 5 salt, 47 gilding, 4 sulfur, 5 scroll | 0 |
+| 049 | Extra Hard | 7 × 7 | 13 | 6 salt, 47 gilding, 4 sulfur, 4 scroll | 0 |
 | 050 | Normal | 8 × 8 | 36 | 6 sulfur, 5 scroll, 4 salt, 58 gilding | 0 |
 
 On 025, compare a free kitten step toward the highest exposed rank with a deliberate escort. The three Scrolls at C1, D1 and E1 cover both opening Salt grains and a Coin.

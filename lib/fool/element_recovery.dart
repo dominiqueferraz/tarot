@@ -54,7 +54,9 @@ extension _ElementRecovery on ElementDeal {
     return true;
   }
 
-  Iterable<ElementStroke> _independentChoices({bool beforeSpread = false}) sync* {
+  Iterable<ElementStroke> _independentChoices({
+    bool beforeSpread = false,
+  }) sync* {
     ElementStroke? first;
     final actions = beforeSpread
         ? _options(board.length, false, true, true)
@@ -400,6 +402,32 @@ extension _ElementRecovery on ElementDeal {
     if (!shuffle && edit != null && _restoreFromSupply(incoming, edit: edit)) {
       return;
     }
+    if (!shuffle && edit != null) {
+      for (final cell in incoming) {
+        final card = board[cell];
+        if (!card.numbered || !_repairSlot(cell)) continue;
+        final tap = inspect([cell]);
+        if (tap == null || !usesOptionalPower(tap)) continue;
+        for (final near in size.neighbours(cell)) {
+          if (!_repairSlot(near) || fenced(cell, near)) continue;
+          final suit = card.cardSuit!;
+          final changes = {cell: suit};
+          if (board[near] != suit) {
+            if (!incoming.contains(near) ||
+                !board[near].pip ||
+                _owed(board[near]) > 0) {
+              continue;
+            }
+            changes[near] = suit;
+          }
+          if (edit(changes, () => _validRepair(changes.keys))) {
+            _shapeSupport.remove(cell);
+            _forcedCards.remove(cell);
+            return;
+          }
+        }
+      }
+    }
     throw StateError(
       'No eligible incoming repair in ${puzzle.id} seed $refillSeed after move $moves, '
       'incoming ${incoming.map((i) => (i, board[i], surfaceAt(i), _owed(board[i].goalKey)))}, drop rank $dropRank, shuffle $shuffle',
@@ -532,7 +560,9 @@ extension _ElementRecovery on ElementDeal {
             if (board[next] != suit) next: suit,
           };
           if (changes.isEmpty) continue;
-          final originals = {for (final cell in changes.keys) cell: board[cell]};
+          final originals = {
+            for (final cell in changes.keys) cell: board[cell],
+          };
           final valid = edit == null
               ? _tryRepair(changes)
               : edit(changes, () => _validRepair(changes.keys));
@@ -634,17 +664,9 @@ extension _ElementRecovery on ElementDeal {
         continue;
       }
       final quota = level.goals[goal]!;
-      final existing = board.indexed
-          .where(
-            (e) =>
-                !incoming.contains(e.$1) &&
-                !covered(e.$1) &&
-                !occupied(e.$1) &&
-                e.$2.goalKey == goal,
-          )
-          .length;
+      final existing = _availableStock(goal, incoming);
       final ahead = (quota - left) / quota >= moves / _refillBudget;
-      final stock = goal.pip ? 4 : 2;
+      final stock = refillTarget(goal, quota);
       if (existing < stock || !ahead && existing < left) continue;
       for (final cell in incoming) {
         if (board[cell].goalKey != goal ||
