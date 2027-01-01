@@ -2,6 +2,27 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Stone mix and refill placement · version 135
+
+January 1 on `codex/029-stones` from `0174988`. The owner requested more Stone on [029](01-the-magician.md) and clarified the [stud mix](../mechanics.md#water-and-obstacles) across the campaign and [same-move placement](../mechanics.md#opening-only-stock) after seeing an apparent moving wall on 030. The placement rule supersedes the trial delay. No change to the scoring unit or production seeds.
+
+- [x] All 73 Stone deals have each strength. Counts within a deal differ by at most one across opening and queued stock. Of 325 walls, 122 start with one stud, 106 with two and 97 with three. After five walls on 029 failed the consecutive quantity check at 032, six passed. The other 72 totals are unchanged.
+- [x] The first 128-attempt 030 diagnostic had 19 moves with an immediate replacement in the same cell. On the revised campaign, 148 winning routes and 65 losses covered all Stone levels. Of 889 moves breaking walls, 24 broke several and 61 had multiple waves. All 128 moves with simultaneous Stone delivery respected the exclusion zones. Verified all winning routes received the authored mix and all triangular outlets saw use, including 073 with spread displayed. Checked wave sound selection and both Stone sounds.
+- [x] On the iPhone simulator at normal and reduced motion, 029 showed all three strengths. On 030 the second hit at D5 broke the wall and new walls landed at C1 and C2. Fixed a display error uncovered here. C2 used the strength of its original wall. Gameplay and help now retain the arriving wall’s starting studs through damage. Checked the three-stud face at C2 and the counters. English, Portuguese and Spanish board introductions and help passed.
+- [x] A campaign run on 256 with decision seed 2 exposed recursion between Mercury placement and Zinc previews. During the pre-spread arrival check, inspect legal input before projecting Zinc. Live actions still resolve the arcs. Both blind suites passed. All 16 pilot players completed all 260 attempts. Save compatibility checks passed. The new version resets incompatible progress at 001 while retaining settings and logs.
+- [x] The mixed-strength pilot gave 74.02% on 029 and 48.63% on 030. Adjusted live Salt caps to five and four respectively, with 36 moves on 029 and 26 on 030. Final average personal profile through 030 used campaign pace, random adaptive supply, offset zero and decision seeds 0–255 and 10000–10255. Winning, free and independent moves had the same minimum and median on each. No wins within four moves. Three-star wins were rare.
+
+| Deal | Wins by group | Clear rate and Wilson 95% interval | Winning moves min / independent p05 / median | Stars 1 / 2 / 3 | Winning openings / most common wins | Unfinished on losses | Retry wins / control / losses |
+|---|---|---|---|---|---|---|---|
+| 029 | 208 + 203 | 80.27% (76.61–83.49%) | 21 / 29 / 33 | 393 / 16 / 2 | 28 / 96 | Salt 75, Stone 21, Sulfur 15 | 87 / 87 / 101 |
+| 030 | 206 + 217 | 82.62% (79.09–85.65%) | 14 / 19 / 23 | 381 / 35 / 7 | 36 / 218 | Salt 72, Stone 15, Sulfur 6 | 78 / 66 / 89 |
+
+After passing up available progress, 510 of 510 resumed progress on 029 and 500 of 502 on 030. Median delays were two moves and one move respectively. Of those passing up progress, 409 and 414 won. Within two attempts 498 cleared 029 and 501 cleared 030.
+
+- [ ] In a separate full-campaign pilot with decision seeds 0–7 and 10000–10007, used outstanding Stone to review late arrivals. Moved stronger walls earlier on difficult deals and extended the budgets on 033, 064, 082, 095, 104, 151 and 160 within the Normal range. Across 1,168 Stone attempts, wins rose from 496 to 557 and unfinished Stone fell from 290 to 180. No final pilot wins on 061, 075, 125, 126, 185 or 236. All have engine wins. Full calibration beyond 030 remains open.
+- [x] Reconciled the tracing changes on local main at `33090b7` before promotion. The combined version passed Flutter analysis, goal checks and all 213 Stone routes with the placement and stud counts above. The two test runs passed 332 of 334 checks, including both blind suites, compatibility, off-centre 016 haptics, tracing, localized help, rotation and first refills.
+- [ ] The G4 Salt ripple assertion on 011 failed identically on unchanged main. The budget check stopped at unchanged 049 with 34 moves against the Extra Hard ceiling of 15. Physical audio and haptics, Android device play and the full campaign route report remain open.
+
 ## Off-centre tracing · version 134
 
 January 1 on `codex/trace-diamonds` from `0174988`. The [pointer correction](../mechanics.md#playable-fool-prologue) affects the first direction only. No catalog, save or calibration change.

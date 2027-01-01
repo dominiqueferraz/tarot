@@ -14,6 +14,9 @@ class _HelpMove {
           if (deal.board[cell] == ElementTile.wild)
             cell: deal.inheritedTile(stroke.path, cell),
       },
+      beforeStuds = {
+        for (final cell in deal.wallCells) cell: deal.startingStudsAt(cell),
+      },
       beforeStrength = {
         for (final cell in deal.wallCells) cell: deal.wallStrengthAt(cell),
       } {
@@ -25,6 +28,9 @@ class _HelpMove {
     afterVines = Set.of(deal.vines);
     afterInk = _ink(deal);
     afterPresses = Set.of(deal.presses);
+    afterStuds = {
+      for (final cell in deal.wallCells) cell: deal.startingStudsAt(cell),
+    };
     afterStrength = {
       for (final cell in deal.wallCells) cell: deal.wallStrengthAt(cell),
     };
@@ -56,7 +62,8 @@ class _HelpMove {
   final Map<int, ElementTile> wildcardShapes;
   late final List<ElementTile> after;
   late final Map<int, int> falls, afterStrength;
-  final Map<int, int> beforeStrength;
+  final Map<int, int> beforeStrength, beforeStuds;
+  late final Map<int, int> afterStuds;
 
   static final _catalogs = Expando<Map<HelpMechanic?, List<_HelpMove>>>();
   static Map<HelpMechanic?, List<_HelpMove>> examples(
@@ -465,6 +472,7 @@ class _ElementDemo extends StatelessWidget {
         : landed
         ? move.afterPresses
         : refill?.presses ?? move.beforePresses;
+    final studs = landed ? move.afterStuds : move.beforeStuds;
     final wallStrength = landed
         ? move.afterStrength
         : refill?.wallStrength ?? move.beforeStrength;
@@ -658,8 +666,7 @@ class _ElementDemo extends StatelessWidget {
                                             board,
                                             i,
                                             grid.columns,
-                                            strength:
-                                                shownPuzzle.elements.stones[i]!,
+                                            strength: studs[i]!,
                                             remaining: wallStrength[i]!,
                                             action: landed ? null : action,
                                             wave: index,

@@ -1,6 +1,6 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 134
+## Playable deals · version 135
 
 On 259 check the [combined Echoes](../mechanics.md#the-bell) against exposed Silver. Ink still covers its host until cleared.
 

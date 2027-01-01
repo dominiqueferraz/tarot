@@ -670,7 +670,7 @@
   "elementSpark": "Fogo entre elementos",
   "elementTransmute": "Transmutar",
   "elementSulfurRule": "Ligue porções vizinhas de enxofre ou acerte-as para recolhê-las. O pó vira brasa após duas jogadas e se consome após quatro. Recolha-o antes que desapareça.",
-  "elementStoneRule": "Cada golpe remove um ponto do muro. O último abre caminho.",
+  "elementStoneRule": "Cada golpe quebra uma marca. Na mesma jogada, novos muros evitam a linha, a coluna e as casas vizinhas do muro que caiu.",
   "elementSparkRule": "Ligue elementos diferentes. O fogo se propaga entre os elementos que aceitam traços e compartilham um lado. Cada um recebe um golpe.",
   "elementSulfurHint": "Ligue porções de Enxofre para coletá-las. Você também pode terminar um traço de naipe no Enxofre.",
   "elementSulfurAgeHint": "Ligue os símbolos para ver o Enxofre fresco virar brasa.",

@@ -87,10 +87,14 @@ extension _Batches on ElementDeal {
       }
     }
     preview._deliverBatches(incoming.difference(due), boundary: due);
-    if (due.isEmpty || !preview._hasRefillMove) return null;
-    final original = _independentChoices().singleOrNull;
+    if (due.isEmpty) return null;
+    final beforeZinc = beforeSpread && level.hasZinc;
+    if (!preview._hasBatchMove(beforeZinc)) return null;
+    final original = _independentChoices(beforeSpread: beforeZinc).singleOrNull;
+    ElementStroke? check(List<int> path) =>
+        beforeZinc ? preview._inspect(path) : preview.inspect(path);
     if (original != null) {
-      final kept = preview.inspect(original.path);
+      final kept = check(original.path);
       if (kept == null || preview.usesOptionalPower(kept)) return null;
     }
     bool canConvert(int cell) {
@@ -101,9 +105,9 @@ extension _Batches on ElementDeal {
       }
       final pip = preview.board[cell];
       preview.board[cell] = ElementTile.mercury;
-      final kept = original == null ? null : preview.inspect(original.path);
+      final kept = original == null ? null : check(original.path);
       final valid = original == null
-          ? preview._hasRefillMove
+          ? preview._hasBatchMove(beforeZinc)
           : kept != null && !preview.usesOptionalPower(kept);
       preview.board[cell] = pip;
       return valid;
@@ -140,6 +144,19 @@ extension _Batches on ElementDeal {
       }
     }
     _placeBatches(incoming, boundary: boundary);
+  }
+
+  bool _hasBatchMove(bool beforeZinc) => beforeZinc
+      ? _options(2, false, true, true).any((move) => !usesOptionalPower(move))
+      : _hasRefillMove;
+
+  bool _allowsStone(int cell) {
+    for (final broken in _brokenWalls) {
+      final dx = (size.columnOf(cell) - size.columnOf(broken)).abs();
+      final dy = (size.rowOf(cell) - size.rowOf(broken)).abs();
+      if (dx == 0 || dy == 0 || dx == 1 && dy == 1) return false;
+    }
+    return true;
   }
 
   void _placeBatches(Set<int> incoming, {Set<int>? boundary}) {
@@ -187,7 +204,8 @@ extension _Batches on ElementDeal {
           : const <int>{};
       final candidates = [
         for (final i in available)
-          if ((!goal.delivery || lanes.contains(i)) &&
+          if ((goal != ElementTile.stone || _allowsStone(i)) &&
+              (!goal.delivery || lanes.contains(i)) &&
               (board[i].pip ||
                   short &&
                       cover &&
@@ -310,7 +328,7 @@ extension _Batches on ElementDeal {
         for (final i in candidates) {
           preview.board[i] = ElementTile.water;
         }
-        if (!preview._hasRefillMove) {
+        if (!preview._hasBatchMove(boundary != null && level.hasZinc)) {
           final exit = candidates.lastWhere(_exitSlot);
           candidates.remove(exit);
           available.remove(exit);
@@ -349,7 +367,9 @@ extension _Batches on ElementDeal {
           }
           board[i] = puzzle.elements.opening[original];
           if (goal.hasStuds) {
-            _wallStrength[i] = puzzle.elements.stones[original]!;
+            final studs = puzzle.elements.stones[original]!;
+            _arrivingStuds[i] = studs;
+            _wallStrength[i] = studs;
           }
           if (goal.rings) bellMarks[i] = 3;
           if (goal.directional) facing[i] = puzzle.elements.facing[original]!;

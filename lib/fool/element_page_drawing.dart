@@ -364,7 +364,7 @@ extension _BoardDrawing on _ElementPageState {
         tiles,
         cell,
         deal.size.columns,
-        strength: deal.level.stones[cell] ?? remaining,
+        strength: deal.startingStudsAt(cell),
         remaining: remaining,
         action: _falling ? null : action,
         wave: _wave,

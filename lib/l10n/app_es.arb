@@ -670,7 +670,7 @@
   "elementSpark": "Fuego entre elementos",
   "elementTransmute": "Transmutar",
   "elementSulfurRule": "Une porciones vecinas de azufre o golpéalas para recogerlas. El polvo se enciende tras dos jugadas y se consume tras cuatro. Recógelo antes de que desaparezca.",
-  "elementStoneRule": "Cada golpe quita un punto del muro. El último abre el paso.",
+  "elementStoneRule": "Cada golpe rompe una marca. En esa jugada, los nuevos muros evitan la fila, la columna y las casillas vecinas del muro caído.",
   "elementSparkRule": "Une elementos distintos. El fuego se propaga entre los elementos que admiten trazos y comparten un lado. Cada uno recibe un golpe.",
   "elementSulfurHint": "Une porciones de Azufre para recogerlas. También puedes terminar un trazo de palo en el Azufre.",
   "elementSulfurAgeHint": "Une los símbolos para ver cómo se enciende el Azufre fresco.",

@@ -193,21 +193,36 @@ void main() {
     }
   });
 
-  test('a remaining wall keeps a three-Stone workshop deal open', () {
-    final puzzle = catalog.puzzles.firstWhere(
-      (p) => p.elements.stones.length == 3 && p.id.compareTo('050') <= 0,
-    );
-    final deal = ElementDeal(puzzle);
-    final goal = deal.level.goals[ElementTile.stone];
-    expect(goal, 3);
-    for (final entry in deal.level.goals.entries) {
-      if (entry.key != ElementTile.stone) {
-        deal.progress[entry.key] = entry.value;
-      }
+  test('029 introduces all three wall strengths', () {
+    final deal = ElementDeal(catalog.puzzles.singleWhere((p) => p.id == '029'));
+    final at = deal.size.parseCell;
+    expect(deal.level.goals[ElementTile.stone], 6);
+    expect(deal.level.tuning.reserve[ElementTile.stone], hasLength(3));
+    expect([
+      for (final i in deal.board.asMap().keys)
+        if (deal.board[i] == ElementTile.stone) deal.wallStrengthAt(i),
+    ], unorderedEquals([1, 2, 3]));
+    expect(deal.play([at('A3'), at('A2'), at('B2')]), isTrue);
+    expect(deal.wallStrengthAt(at('B2')), 1);
+    expect(deal.progress[ElementTile.stone] ?? 0, 0);
+    expect(deal.play([at('F5'), at('F6'), at('E6')]), isTrue);
+    expect(deal.progress[ElementTile.stone], 1);
+  });
+
+  test('a remaining wall keeps each Stone workshop deal open', () {
+    for (final puzzle in catalog.puzzles.skip(24).take(26)) {
+      final goal = puzzle.elements.goals[ElementTile.stone];
+      if (goal == null) continue;
+      final deal = ElementDeal(puzzle);
+      deal.progress.addAll(deal.level.goals);
+      deal.progress[ElementTile.stone] = goal - 1;
+      expect(deal.won, isFalse, reason: puzzle.id);
+      expect(
+        deal.outstanding,
+        deal.level.hasCompanion ? 2 : 1,
+        reason: puzzle.id,
+      );
     }
-    deal.progress[ElementTile.stone] = 2;
-    expect(deal.won, isFalse);
-    expect(deal.outstanding, 1);
   });
 
   test('a reserve Magician leads to a clear using a wildcard', () {

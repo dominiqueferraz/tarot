@@ -49,6 +49,10 @@ extension _ElementGravity on ElementDeal {
       ..addEntries(
         bells.entries.toList()..sort((a, b) => a.key.compareTo(b.key)),
       );
+    final incomingStuds = turn.positions(_arrivingStuds);
+    _arrivingStuds
+      ..clear()
+      ..addAll(incomingStuds);
     final strengths = turn.positions(_wallStrength);
     _wallStrength
       ..clear()
@@ -356,7 +360,7 @@ extension _ElementGravity on ElementDeal {
       if (!clear.contains(i) || !legacyObstacleHits && covered(i)) continue;
       if (i == escortEnd && animal == Companion.lion) {
         holes.add(i);
-        _wallStrength.remove(i);
+        if (_wallStrength.remove(i) != null) _brokenWalls.add(i);
         final key = tile.goalKey;
         if (level.goals.containsKey(key)) {
           if (tile.type.scoring == Scoring.hit) {
@@ -398,6 +402,7 @@ extension _ElementGravity on ElementDeal {
           continue;
         }
         _wallStrength.remove(i);
+        _brokenWalls.add(i);
       }
       final damage =
           tile.type.stages == Stages.harden && _burnsThroughSalt(kind)

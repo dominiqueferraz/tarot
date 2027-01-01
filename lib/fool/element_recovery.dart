@@ -54,12 +54,12 @@ extension _ElementRecovery on ElementDeal {
     return true;
   }
 
-  Iterable<ElementStroke> _independentChoices() sync* {
+  Iterable<ElementStroke> _independentChoices({bool beforeSpread = false}) sync* {
     ElementStroke? first;
-    for (final action in options(
-      traceDepth: board.length,
-      followOptionalGuide: false,
-    )) {
+    final actions = beforeSpread
+        ? _options(board.length, false, true, true)
+        : options(traceDepth: board.length, followOptionalGuide: false);
+    for (final action in actions) {
       if (usesOptionalPower(action)) continue;
       if (first == null) {
         first = action;

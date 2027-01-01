@@ -1,6 +1,6 @@
 # III · The Empress · 076–100
 
-## Playable deals · version 134
+## Playable deals · version 135
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -18,7 +18,7 @@ On 086 the Seven can help collect Salt while the player uncovers Shutters and ga
 | 079 | Normal | 8 × 7 | 36 | 5 stone, 4 salt, 5 copper ore, 42 gilding, 4 scroll | 0 |
 | 080 | Normal | 8 × 8 | 29 | 5 stone, 3 mercury, 5 copper ore, 3 salt, 6 sulfur | 0 |
 | 081 | Normal | 8 × 8 | 36 | 55 gilding, 6 copper ore, 3 mercury, 3 scroll | 0 |
-| 082 | Normal | 7 × 7 | 35 | 9 salt, 3 stone, 8 copper ore | 0 |
+| 082 | Normal | 7 × 7 | 36 | 9 salt, 3 stone, 8 copper ore | 0 |
 | 083 | Extra Hard | 8 × 8 | 15 | 6 sulfur, 4 canal, 6 copper ore, 5 mercury, 4 shutter, 5 salt | 0 |
 | 084 | Normal | 8 × 8 | 36 | eaglet, 4 shutter, 3 copper ore, 7 mercury, 3 stone | 0 |
 | 085 | Normal | 8 × 8 | 36 | 5 salt, 7 canal, 4 copper ore, 4 shutter, 6 mercury, 5 stone, 6 sulfur | 0 |
@@ -31,7 +31,7 @@ On 086 the Seven can help collect Salt while the player uncovers Shutters and ga
 | 092 | Normal | 8 × 8 | 36 | 8 salt, 5 sulfur, 3 vine | 2 |
 | 093 | Normal | 8 × 8 | 36 | 4 salt, 3 vine, 5 sulfur, 3 scroll, 5 copper ore, 4 shutter | 0 |
 | 094 | Normal | 7 × 6 | 36 | 6 salt, 4 stone, 6 sulfur, 4 scroll, 7 copper ore | 0 |
-| 095 | Normal | 7 × 7 | 25 | 10 sulfur, 5 stone, 8 copper ore | 0 |
+| 095 | Normal | 7 × 7 | 34 | 10 sulfur, 5 stone, 8 copper ore | 0 |
 | 096 | Normal | 8 × 8 | 36 | 3 sulfur, 4 shutter, 7 mercury, 3 scroll, 4 salt, 55 gilding | 0 |
 | 097 | Extra Hard | 8 × 8 | 15 | 4 mercury, 5 shutter, 6 salt, 4 copper ore | 0 |
 | 098 | Normal | 8 × 8 | 36 | 6 copper ore, 53 gilding, 3 mercury, 3 sulfur | 0 |

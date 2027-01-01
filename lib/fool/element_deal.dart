@@ -353,10 +353,12 @@ class ElementDeal {
         progress[ElementTile.gilding] = gilded.length;
       }
       fallRows.clear();
+      _brokenWalls.clear();
       _zincDraws = 0;
     }
   }
 
+  final _brokenWalls = <int>{};
   final _pending = <ElementTile, List<int>>{};
   final _landed = <int>{};
   final _deferred = <ElementTile>[];
@@ -545,6 +547,9 @@ class ElementDeal {
     (board.length - masked.length + 13) ~/ 14,
   );
   final Map<int, int> _wallStrength;
+  final _arrivingStuds = <int, int>{};
+  int startingStudsAt(int cell) =>
+      _arrivingStuds[cell] ?? level.stones[cell] ?? wallStrengthAt(cell);
   int wallStrengthAt(int cell) => _wallStrength[cell] ?? 0;
 
   int hitsRemaining(int cell) => switch (surfaceAt(cell).stages) {
@@ -2542,6 +2547,7 @@ class ElementDeal {
         if (board[i] == ElementTile.legacyFresh) board[i] = ElementTile.salt;
       }
     }
+    _brokenWalls.clear();
     practiceFoolArrived =
         level.practiceFool &&
         arrivalsBefore < level.foolArrival &&

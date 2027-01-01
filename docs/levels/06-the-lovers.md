@@ -1,6 +1,6 @@
 # VI · The Lovers · 141–160
 
-## Playable deals · version 134
+## Playable deals · version 135
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -24,7 +24,7 @@ On 156, Ink supplies ordinary practice after the Lovers lesson. Check growth and
 | 148 | Hard | 8 × 8 | 24 | serpents, 4 copper ore, 4 shutter, 10 mercury, 5 silver | 0 |
 | 149 | Normal | 8 × 8 | 31 | 10 sulfur, 3 iron, 3 stone | 0 |
 | 150 | Normal | 7 × 7 | 36 | 4 silver, 5 tin, 43 gilding, 4 shutter, 5 scroll | 0 |
-| 151 | Normal | 7 × 7 | 31 | 5 copper ore, 5 canal, 3 stone, 3 bell, 7 salt | 0 |
+| 151 | Normal | 7 × 7 | 33 | 5 copper ore, 5 canal, 3 stone, 3 bell, 7 salt | 0 |
 | 152 | Normal | 8 × 8 | 36 | 4 salt, 4 silver, 3 ink | 0 |
 | 153 | Normal | 8 × 8 | 36 | 3 ink, 3 tin, 5 copper ore, 4 silver, 4 sulfur | 0 |
 | 154 | Normal | 8 × 8 | 35 | serpents, 7 mercury, 6 tin, 7 shutter, 4 canal, 5 copper ore | 0 |
@@ -33,7 +33,7 @@ On 156, Ink supplies ordinary practice after the Lovers lesson. Check growth and
 | 157 | Hard | 8 × 8 | 20 | 8 silver, 10 tin, 59 gilding, 6 bell, 3 iron, 3 vine | 0 |
 | 158 | Normal | 7 × 7 | 36 | serpents, 5 salt, 5 shutter, 6 copper ore, 7 tin | 0 |
 | 159 | Normal | 8 × 8 | 36 | 3 sulfur, 5 stone, 4 iron, 4 vine, 3 tin | 0 |
-| 160 | Normal | 8 × 8 | 32 | 4 stone, 5 mercury, 7 canal, 6 iron | 0 |
+| 160 | Normal | 8 × 8 | 35 | 4 stone, 5 mercury, 7 canal, 6 iron | 0 |
 
 **142 · Silver.** Tap the Two at C3. Silver at B3 reflects the hit onto Sulfur at G3. On Standard the lesson leaves nine Silver, five Sulfur and three Shutters.
 

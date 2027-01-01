@@ -55,6 +55,22 @@ void main() {
     );
   }
 
+  testWidgets('030 paints the arriving wall’s own studs at C2', (tester) async {
+    await open(tester, '030', 'en', 0);
+    for (final trace in ['B2 B1 C1 C2', 'E6 D6 D5', 'C6 C5 D5']) {
+      await dragStroke(tester, trace);
+    }
+    final deal = tester.widget<ElementPage>(find.byType(ElementPage)).active!.elements;
+    final cell = deal.size.parseCell('C2');
+    final wall = tester.widget<CustomPaint>(
+      find.byKey(const ValueKey('stone-wall-C2')),
+    );
+    final dynamic painter = wall.painter;
+    expect(deal.wallStrengthAt(cell), 3);
+    expect(painter.strength, 3);
+    expect(painter.remaining, 3);
+  });
+
   for (final language in ['en', 'pt', 'es']) {
     final words = lookupAppLocalizations(Locale(language));
     for (final (id, text) in [

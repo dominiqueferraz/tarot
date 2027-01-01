@@ -1,6 +1,6 @@
 # II · The Popess · 051–075
 
-## Playable deals · version 134
+## Playable deals · version 135
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -25,7 +25,7 @@ On 070, use Sulfur with Salt and Scrolls during the Popess lesson. On 072, advan
 | 061 | Hard | 8 × 8 | 24 | 5 stone, 6 sulfur, 5 mercury, 3 salt, 58 gilding, 3 scroll | 0 |
 | 062 | Normal | 7 × 7 | 35 | 3 sulfur, 3 scroll, 4 stone | 0 |
 | 063 | Normal | 6 × 7 | 36 | 5 salt, 4 stone, 5 sulfur, 36 gilding, 4 scroll | 0 |
-| 064 | Normal | 8 × 8 | 34 | owlet, 3 stone, 7 mercury, 9 sulfur, 5 scroll | 0 |
+| 064 | Normal | 8 × 8 | 36 | owlet, 3 stone, 7 mercury, 9 sulfur, 5 scroll | 0 |
 | 065 | Normal | 6 × 7 | 36 | 39 gilding, 4 salt, 3 stone, 3 scroll, 6 shutter | 0 |
 | 066 | Extra Hard | 8 × 8 | 15 | 4 mercury, 5 stone, 6 sulfur, 4 scroll, 5 salt | 0 |
 | 067 | Normal | 7 × 7 | 32 | 10 salt, 8 sulfur, 3 shutter | 2 |

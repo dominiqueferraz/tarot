@@ -160,7 +160,7 @@ void main() {
         expect(hidden.board[i], Tile.water);
       }
     }
-    expect(strengths, containsAll([1, 3]));
+    expect(strengths, containsAll([1, 2, 3]));
   });
 
   test('gilding reaches the visible Ink surface without exposing its host', () {

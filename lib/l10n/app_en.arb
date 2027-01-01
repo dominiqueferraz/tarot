@@ -676,7 +676,7 @@
   "elementSpark": "Mixed fire",
   "elementTransmute": "Transmute",
   "elementSulfurRule": "Trace neighbouring Sulfur or hit it to collect it. Powder kindles after two moves and burns away after four. Collect it before it burns away.",
-  "elementStoneRule": "Each hit cracks one stud. The last hit opens the way.",
+  "elementStoneRule": "Each hit cracks one stud. On this move, new walls avoid each broken wall’s row, column and neighbors.",
   "elementSparkRule": "Trace different elements together. Fire spreads through all traceable elements connected side to side, hitting each once.",
   "elementSulfurHint": "Trace pieces of Sulfur together to collect them. You can also end a suit trace on Sulfur.",
   "elementSulfurAgeHint": "Trace the pips to see fresh Sulfur kindle.",

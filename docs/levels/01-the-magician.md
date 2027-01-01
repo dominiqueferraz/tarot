@@ -1,8 +1,12 @@
 # I · The Magician · 025–050
 
-## Playable deals · version 134
+## Playable deals · version 135
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
+
+On January 1 the owner requested more Stone and two-stud walls for 029. B2 takes two hits and E4 takes three. E6 crumbles in one. The three queued walls repeat that mix. Count broken walls once each.
+
+On 030, break C2 with Swords from B2. Crack D5 with Wands from E6 and break it with Coins from C6. Check that any new walls stay clear of D5 and its row, column and neighbours. See [Stone arrivals](../mechanics.md#opening-only-stock).
 
 On 031 A3 holds a Cup. On 046 check a clear without powers, then spend a stocked Magician to trace a wildcard. On 049 the Cup stamp at E2 distinguishes the board from 050. Check the fixed gold beside the lower Scrolls and the remaining work after their release.
 
@@ -16,11 +20,11 @@ The Sulfur lesson on 026 uses Scrolls at F3 and G2 with two more in reserve. On 
 | 026 | Normal | 7 × 6 | 29 | 3 salt, 7 sulfur, 4 scroll | 4 |
 | 027 | Normal | 7 × 7 | 36 | 3 salt, 5 sulfur, 47 gilding, 13 coin | 0 |
 | 028 | Normal | 8 × 8 | 36 | 4 salt, 4 sulfur, 60 gilding, 13 sword | 0 |
-| 029 | Normal | 6 × 7 | 36 | 4 salt, 4 sulfur, 3 stone | 0 |
-| 030 | Normal | 6 × 6 | 36 | 4 salt, 5 sulfur, 4 stone, 8 wand | 0 |
+| 029 | Normal | 6 × 7 | 36 | 4 salt, 4 sulfur, 6 stone | 0 |
+| 030 | Normal | 6 × 6 | 26 | 4 salt, 5 sulfur, 4 stone, 8 wand | 0 |
 | 031 | Normal | 8 × 7 | 36 | 3 salt, 5 sulfur, 50 gilding, 13 sword | 0 |
 | 032 | Normal | 7 × 7 | 36 | 4 salt, 5 sulfur, 4 scroll, 13 cup | 0 |
-| 033 | Normal | 6 × 7 | 33 | kitten, 7 salt, 8 sulfur, 3 stone | 0 |
+| 033 | Normal | 6 × 7 | 35 | kitten, 7 salt, 8 sulfur, 3 stone | 0 |
 | 034 | Normal | 8 × 6 | 36 | 7 salt, 5 sulfur, 4 scroll | 2 |
 | 035 | Hard | 7 × 8 | 24 | 3 sulfur, 52 gilding, 3 salt, 12 sword | 0 |
 | 036 | Normal | 7 × 6 | 34 | 10 salt, 11 sulfur, 3 stone, 13 coin | 1 |

@@ -1,6 +1,6 @@
 # IV · The Emperor · 101–120
 
-## Playable deals · version 134
+## Playable deals · version 135
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -13,7 +13,7 @@ On 101, collect Copper alongside the ram escort and Shutters. On 109 the Eight a
 | 101 | Normal | 8 × 8 | 36 | ram, 3 copper ore, 5 shutter | 0 |
 | 102 | Normal | 6 × 6 | 36 | 8 salt, 10 sulfur, 4 iron | 2 |
 | 103 | Hard | 8 × 8 | 24 | 3 iron, 5 copper ore, 5 sulfur, 4 vine, 3 scroll, 4 shutter, 6 salt | 0 |
-| 104 | Normal | 8 × 8 | 33 | 9 canal, 4 salt, 8 mercury, 4 stone, 7 copper ore, 8 sulfur | 0 |
+| 104 | Normal | 8 × 8 | 35 | 9 canal, 4 salt, 8 mercury, 4 stone, 7 copper ore, 8 sulfur | 0 |
 | 105 | Normal | 8 × 8 | 36 | 3 copper ore, 5 mercury, 6 stone, 5 scroll, 6 shutter | 0 |
 | 106 | Normal | 7 × 7 | 36 | 5 copper ore, 39 gilding, 4 salt, 5 sulfur, 4 scroll | 0 |
 | 107 | Normal | 8 × 8 | 36 | 3 iron, 5 sulfur, 5 copper ore, 4 vine, 3 salt, 4 canal | 0 |

@@ -906,6 +906,9 @@ extension ElementCascade on ElementDeal {
   );
 
   void _copySupplyAndBoard(ElementDeal other) {
+    _brokenWalls
+      ..clear()
+      ..addAll(other._brokenWalls);
     _targetTrace = other._targetTrace?.copy();
     _deferred
       ..clear()
@@ -958,6 +961,9 @@ extension ElementCascade on ElementDeal {
     bellMarks
       ..clear()
       ..addAll(other.bellMarks);
+    _arrivingStuds
+      ..clear()
+      ..addAll(other._arrivingStuds);
     _wallStrength
       ..clear()
       ..addAll(other._wallStrength);

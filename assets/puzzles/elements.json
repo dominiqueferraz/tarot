@@ -874,20 +874,20 @@
     },
     {
       "id": "029",
-      "tuning": {"hint": "stone", "reserve": {"#": {"C4": "O", "E2": "O"}}},
+      "tuning": {"hint": "stone", "reserve": {"#": {"C4": "O", "E2": "O", "B6": "C"}}},
       "scene": "winter029",
       "textKey": "twoClocks",
       "board": [
         "WCSSO.",
-        "CC_S#1W",
+        "C#2_S#2W",
         "CaWWS_",
-        "CO#1WOO",
+        "CO#3W#3O",
         "SWWa_C",
-        "SCWO#1C",
+        "S#1WO#1C",
         ">SOSOC"
       ],
       "openingValues": {},
-      "goals": {"a": 4, "u": 4, "#": 3},
+      "goals": {"a": 4, "u": 4, "#": 6},
       "seed": 539740,
       "maxRank": 3,
       "reduceSetup": true,
@@ -899,7 +899,7 @@
       "moves": 36,
       "difficulty": "normal",
       "sulfurStock": 2,
-      "saltStock": 3,
+      "saltStock": 5,
       "randomIntervals": {
         "sulfur": 16
       }
@@ -913,8 +913,8 @@
         ".SSCCS",
         ".S#1SuC",
         "CSOOuS",
-        "Cuu#1_S",
-        "#1OO#1CW",
+        "Cuu#3_S",
+        "#1OO#2CW",
         "WWOWW."
       ],
       "openingValues": {},
@@ -927,9 +927,10 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 36,
+      "moves": 26,
       "difficulty": "normal",
       "sulfurStock": 4,
+      "saltStock": 4,
       "randomIntervals": {
         "sulfur": 7,
         "salt": 10
@@ -1016,10 +1017,10 @@
       "scene": "winter033",
       "textKey": "pigmentPress",
       "board": [
-        "SSOS#1S",
+        "SSOS#2S",
         "SOW#1SW",
         ".WWOOO",
-        "Sa#1_WC",
+        "Sa#3_WC",
         "SCaCC.",
         "_COCSS",
         "OOOWCC"
@@ -1037,7 +1038,7 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 33,
+      "moves": 35,
       "difficulty": "normal",
       "sulfurStock": 3
     },
@@ -1105,7 +1106,7 @@
       "board": [
         "CCCSWW.",
         "CuuOS_C",
-        "W#1#3#1SSC",
+        "W#1#3#2SSC",
         "S_OWuuC",
         "SCWOSOS",
         ".WOWOSO"
@@ -1174,9 +1175,9 @@
         ".WWOCW.O",
         "WSOOCWSO",
         "WCSSOCSS",
-        "OCS<#1OCS",
-        "SCu#1#1OOS",
-        "OSS#1#1uOW",
+        "OCS<#2OCS",
+        "SCu#1#3OOS",
+        "OSS#2#1uOW",
         "CCCWCWWW",
         "..WWCCS."
       ],
@@ -1326,9 +1327,9 @@
       "board": [
         "O_CCW.",
         "OSS#1W.",
-        "OC#1WYS",
+        "OC#3WYS",
         "SCaaWS",
-        "OWC#1#1O",
+        "OWC#1#2O",
         ">W_CCO",
         ".WSSOO"
       ],
@@ -1396,9 +1397,9 @@
       "textKey": "visitor",
       "board": [
         ".WWSCC",
-        "CC#1aSS",
-        "W_#1#1OO",
-        "W_a#1#1S",
+        "CC#2aSS",
+        "W_#3#1OO",
+        "W_a#1#2S",
         "WW_CCS",
         "OOOSSW",
         "SWOOS."
@@ -1468,9 +1469,9 @@
         ".WSSCC.",
         "WWSWOOO",
         "WSO_#1CH",
-        "SOO#1OCC",
-        "S_#1O_WW",
-        "SO#1WSC<",
+        "SOO#2OCC",
+        "S_#2O_WW",
+        "SO#3WSC<",
         "WCCCSC."
       ],
       "openingValues": {},
@@ -1740,9 +1741,9 @@
       "board": [
         ".SW_SSO.",
         ".SmWWWOC",
-        "S#1mmWO#1S",
+        "S#2mmWO#1S",
         "OOOmW_S.",
-        "CCOaO#1OO",
+        "CCOaO#3OO",
         "WWOCCCaS",
         "WCCWWCSS",
         "SKWCWWCC"
@@ -1776,8 +1777,8 @@
         "S.SOOWWC",
         "SOOCmm>C",
         "mCCO#1S_W",
-        "W.O_#1#1SW",
-        "WS_u#1#1_W",
+        "W.O_#3#2SW",
+        "WS_u#1#2_W",
         "O.C.m..C",
         "WCCSSOOO"
       ],
@@ -1819,8 +1820,8 @@
       "board": [
         "OCWSS.",
         "O#1CSWC",
-        "SS#1#1W.",
-        "S#1aaOC",
+        "SS#2#2W.",
+        "S#3aaOC",
         "S___OC",
         "OOWOWW"
       ],
@@ -1880,8 +1881,8 @@
       "board": [
         "OOSOWCW",
         "O_S#1OCS",
-        "S_#1#1WCS",
-        "WC#1Wa_O",
+        "S_#1#3WCS",
+        "WC#2Wa_O",
         "CWOaSWO",
         "C_OOSWC",
         "WWWOC.C",
@@ -1912,9 +1913,9 @@
         "SmmOW.S.",
         "SSmOa.SC",
         "CSWWaS#1O",
-        "CC#1W#1COO",
+        "CC#3W#1COO",
         "WCO.WCOS",
-        "WWOO#1CSS"
+        "WWOO#2CSS"
       ],
       "openingValues": {},
       "goals": {
@@ -1952,10 +1953,10 @@
         ".WSSSOOO",
         "SWW_SO<C",
         "OOWSSu.C",
-        "WuWW#1SWC",
-        "S#1#1mm.WW",
+        "WuWW#3SWC",
+        "S#2#3mm.WW",
         "S#1..CC.C",
-        "C#1m#1mO_.",
+        "C#2m#1mO_.",
         "WOOCOOC."
       ],
       "openingValues": {},
@@ -1981,8 +1982,8 @@
       "textKey": "archive061",
       "board": [
         "..SWWWSS",
-        "SSS#1#1CCW",
-        "SO#1#1CC_S",
+        "SSS#2#3CCW",
+        "SO#2#1CC_S",
         "CO#1.._OS",
         "CCO_OOHC",
         "mSWWOWWW",
@@ -2020,11 +2021,11 @@
       "board": [
         "WWOOWS.",
         "OSSCCWW",
-        "O#1CWW#1O",
+        "O#3CWW#1O",
         "CCC!OOW",
         "COOCCW.",
         "WSOC#1S.",
-        "S#1SSS.."
+        "S#2SSS.."
       ],
       "openingValues": {},
       "goals": {"u": 3, "scroll": 3, "#": 4},
@@ -2049,8 +2050,8 @@
       "board": [
         "CCSWCW",
         "C__WSS",
-        "C!a#1.S",
-        "SS#1#1#1W",
+        "C!a#2.S",
+        "SS#1#2#3W",
         "S.aOOO",
         "S....O",
         "OOWWWO"
@@ -2079,12 +2080,12 @@
       "textKey": "archive064",
       "board": [
         "WWOOWCSS",
-        "mC#1SSWm#1",
+        "mC#1SSWm#3",
         "WCSu_WWO",
         "WSSmmWOO",
         "OCCmm_C.",
         "WOOu_SCC",
-        "OCmO#1S.C",
+        "OCmO#2S.C",
         "CSC.WO.."
       ],
       "openingValues": {},
@@ -2092,7 +2093,7 @@
       "seed": 223809,
       "maxRank": 5,
       "lesson": [],
-      "moves": 34,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "foolArrival": 0,
@@ -2110,7 +2111,7 @@
         "WSSWOO",
         "W.WW_O",
         "WaWSCS",
-        "C_#1#1_S",
+        "C_#2#3_S",
         "CCa#1OW",
         "W.OC.C",
         "SSSOOC"
@@ -2137,11 +2138,11 @@
       "textKey": "archive066",
       "board": [
         "OCWSWCWO",
-        "OCmmO#1_S",
-        "OumC_#1.W",
+        "OCmmO#2_S",
+        "OumC_#3.W",
         "SWOS>uWC",
         "W#1C_C#1WS",
-        "OaO#1.SOS",
+        "OaO#2.SOS",
         "Sm_WaC.S",
         "OCWSCOCO"
       ],
@@ -2214,8 +2215,8 @@
       "board": [
         "WWOSOSSS",
         "W..OO_.O",
-        "C#1#1Wum.O",
-        "S#1#1#1umCC",
+        "C#2#3Wum.O",
+        "S#3#1#2umCC",
         "W#1Wmum.C",
         "O_m__..S",
         "S.CCWW.W",
@@ -2243,11 +2244,11 @@
       "textKey": "archive069",
       "board": [
         "SCSCCSW",
-        "CSS#1WOW",
+        "CSS#3WOW",
         "COOSCSS",
         "#1W_WC_#1",
         "OWHOWWC",
-        ".O#1SOWS"
+        ".O#2SOWS"
       ],
       "openingValues": {},
       "goals": {"a": 5, "scroll": 4, "#": 4},
@@ -2306,9 +2307,9 @@
         ".CCWOOWO",
         "W_COW_WC",
         "CC_WWmmC",
-        "SC#1W#1SSS",
+        "SC#2W#2SSS",
         "SSOS#1SHC",
-        "OSm>#1mWC",
+        "OSm>#3mWC",
         "OOSSWWWC",
         ".OCCOWO."
       ],
@@ -2387,8 +2388,8 @@
         "Cm.OWCCm",
         "OOCOWSSS",
         "uOW__SOW",
-        "CCWOm#1OO",
-        "C#1WOu#1mC",
+        "CCWOm#3OO",
+        "C#1WOu#2mC",
         "COOmm<W.",
         "SCSCS.WS",
         "SSCWWmSS"
@@ -2419,9 +2420,9 @@
         "WOSWWOCS",
         "SSSOOWWC",
         "S_mm_SWW",
-        "O>#1umW<W",
-        "Ou#1#1COCC",
-        "Om#1#1C_.C",
+        "O>#2umW<W",
+        "Ou#1#3COCC",
+        "Om#2#1C_.C",
         "CCWCOOWS",
         "CSWOOSSS"
       ],
@@ -2451,9 +2452,9 @@
         "WSOOWO..",
         "SSWOOSC.",
         "WSWmmOCC",
-        "Cm#1#1#1CSS",
-        "OS#1#1mWCS",
-        "WW#1#1aCCS",
+        "Cm#1#2#3CSS",
+        "OS#1#3mWCS",
+        "WW#2#1aCCS",
         "WCCOOOWW",
         "..CCWOC."
       ],
@@ -2580,8 +2581,8 @@
       "textKey": "orchard079",
       "board": [
         "..WWCC..",
-        ".SSSOO#1.",
-        "WS#1C#1_OO",
+        ".SSSOO#3.",
+        "WS#2C#3_OO",
         "WSS..O!#1",
         "WWOCC_WW",
         ">#1OCCOW.",
@@ -2618,12 +2619,12 @@
       "textKey": "orchard080",
       "board": [
         ".CSSC..W",
-        "OSS#1O#1WW",
+        "OSS#1O#3WW",
         "_mmC#1SOO",
         "WYmCuCWO",
         "..WrCSSO",
-        ".CaO#1CCC",
-        "WCOOWW#1S",
+        ".CaO#2CCC",
+        "WCOOWW#2S",
         "SSWSWOOC"
       ],
       "openingValues": {},
@@ -2678,7 +2679,7 @@
         ".CCW#1O.",
         "WWWW_SO",
         "OCW=i#3C",
-        "OC#1CCSS",
+        "OC#2CCSS",
         "OSWOCWS",
         ".SSOSS."
       ],
@@ -2696,7 +2697,7 @@
       "lesson": [
         "A3 B3 C3 D3 D4"
       ],
-      "moves": 35,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "optionalGuide": true,
@@ -2768,12 +2769,12 @@
       "shutters": ["C7", "B6", "B2", "C3"],
       "board": [
         ".SSC_WWC",
-        "WrC#1CO#1W",
+        "WrC#1CO#3W",
         "CmmmC!WW",
         "CW_..WOO",
         "CWS..OS.",
         "OmmSSSS.",
-        "CrmOSO#1S",
+        "CrmOSO#2S",
         ".WCOmWO_"
       ],
       "openingValues": {},
@@ -2798,9 +2799,9 @@
         "WCSOOWSO",
         "WO_CmSSW",
         "OSSmS#1_W",
-        "WOC#1mWWS",
-        "O>Cm#1#1mS",
-        "SS_m#1_.C",
+        "WOC#3mWWS",
+        "O>Cm#2#1mS",
+        "SS_m#2_.C",
         "WOOCCCWC"
       ],
       "openingValues": {},
@@ -2954,7 +2955,7 @@
         "WOOCCSWW",
         "OS_mS_>O",
         "C<a#1amOO",
-        "CCC#1#1OWC",
+        "CCC#3#2OWC",
         "SCmOmCHW",
         "O_OWWS.W",
         "CWWOCSSS"
@@ -2981,8 +2982,8 @@
       "board": [
         "CWOOCSSS",
         "CmSOCS.W",
-        "S_#1#1mW.W",
-        "C_#1#1mWOO",
+        "S_#2#3mW.W",
+        "C_#1#3mWOO",
         "CO#1mHW<S",
         "WO_OWOSS",
         "WWSOOCCC",
@@ -3012,10 +3013,10 @@
       "scene": "orchard091",
       "textKey": "orchard091",
       "board": [
-        ".SS#1O.",
+        ".SS#3O.",
         "CO#1WWS",
         "OOW=_W",
-        "C#1uuOS",
+        "C#2uuOS",
         "C_OCSS",
         ".WOC#1."
       ],
@@ -3123,8 +3124,8 @@
       "board": [
         "WWCWCOO",
         "OW#1SS.C",
-        "OH#1=#1.C",
-        "O.#1SS.O",
+        "OH#1=#3.C",
+        "O.#2SS.O",
         "W.C!SCO",
         "WWSOSCC"
       ],
@@ -3150,13 +3151,13 @@
       "scene": "orchard095",
       "textKey": "orchard095",
       "board": [
-        "..#1S#1..",
-        ".CCS#1W#1",
+        "..#1S#2..",
+        ".CCS#1W#3",
         ".CWSSS.",
         "OOWESrC",
         ".OWWC_.",
         ".OCOOO.",
-        "..S#1W.."
+        "..S#2W.."
       ],
       "openingValues": {},
       "goals": {
@@ -3172,7 +3173,7 @@
       "lesson": [
         "D4"
       ],
-      "moves": 25,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "optionalGuide": true,
@@ -3334,9 +3335,9 @@
       "textKey": "orchard100",
       "board": [
         "..COOO..",
-        ".W#1SSOC.",
+        ".W#3SSOC.",
         "WWO_SSCC",
-        "WC#1_C_=C",
+        "WC#2_C_=C",
         ".WW#1SCW.",
         "..WWOS..",
         ".CW..SO.",
@@ -3468,11 +3469,11 @@
       "textKey": "bridge104",
       "board": [
         ".CmSmSC.",
-        "CCWWSSS#1",
+        "CCWWSSS#3",
         "mOCaSWWS",
         "OOC..CCS",
         "mSSammC#1",
-        ".W#1OmO#1.",
+        ".W#1OmO#2.",
         "mW....WW",
         "WWOO.OO."
       ],
@@ -3488,7 +3489,7 @@
       "seed": 166845,
       "maxRank": 0,
       "lesson": [],
-      "moves": 33,
+      "moves": 35,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 9,
@@ -3512,9 +3513,9 @@
       "textKey": "bridge105",
       "board": [
         "mC....CC",
-        "r#1#1O#1OCS",
-        "WO#1SCOCS",
-        "W#1W_C#1_S",
+        "r#1#2O#1OCS",
+        "WO#3SCOCS",
+        "W#2W_C#3_S",
         ">CWCCSSO",
         ".WW..OOO",
         "CWSSmOSW",
@@ -3645,14 +3646,14 @@
       "scene": "bridge109",
       "textKey": "bridge109",
       "board": [
-        ".OOOW.W#1",
+        ".OOOW.W#3",
         "SaSOWOWW",
         "SaSWSCOO",
         ".WWCSC#1S",
         "..WOWWWS",
-        "CCWW#1CCC",
+        "CCWW#3CCC",
         "CSSSSOOO",
-        "#1.C#1SS#1O"
+        "#1.C#2SS#2O"
       ],
       "openingValues": {"D4": 8},
       "goals": {
@@ -3724,9 +3725,9 @@
         "CCO...CW",
         ".SS!CCCW",
         ".S_#1r_SC",
-        "SWrW#1OOC",
+        "SWrW#3OOC",
         "SS_WOSOS",
-        "CSOW#1OOC",
+        "CSOW#2OOC",
         "CSSOOWWC",
         ".WW...W."
       ],
@@ -3759,8 +3760,8 @@
         "OOOWSCWW",
         "O..W_C.C",
         "WS!rWCCC",
-        "CNW#1#1O_S",
-        "WWrS#1#1SS",
+        "CNW#1#3O_S",
+        "WWrS#1#2SS",
         "OWWrCCSO",
         "WS.WCSSO",
         "SSCCCOOO"
@@ -3830,9 +3831,9 @@
       "board": [
         "COOOWSSW",
         "CC_SOSYC",
-        "WCCS#1#1rO",
+        "WCCS#1#3rO",
         "SW<_W#1_O",
-        "WWSCr#1WO",
+        "WWSCr#2WO",
         "CSCWWSOS",
         "W..OOWSS",
         "WOSOCWCC"
@@ -3900,8 +3901,8 @@
         ".SSWOSW.",
         "OWOWWSWS",
         "OCC_uWWS",
-        "C_#1#1#1W<S",
-        "CC#1#1_OCO",
+        "C_#3#2#1W<S",
+        "CC#1#2_OCO",
         "SSuCWOS.",
         "..OCWO.."
       ],
@@ -4053,7 +4054,7 @@
       "board": [
         "SSS..OOW",
         "OWWWCWOW",
-        "C#1#1W#1W._",
+        "C#3#2W#3W._",
         "CC#1CCCOC",
         "CC.WW.CC",
         "OOO__OSS",
@@ -4198,7 +4199,7 @@
         "WOSSmmmC",
         "WCOmrSCC",
         "OOYm=#1_S",
-        "OSm#1#1#1rO",
+        "OSm#3#2#1rO",
         "CSCCOW.O",
         "SSWWWOOO"
       ],
@@ -4229,12 +4230,12 @@
       ],
       "board": [
         "SW..CCCS",
-        "SW#1CCW#1S",
+        "SW#3CCW#3S",
         "SSWOOCS#1",
-        "C#1#1OCOCC",
+        "C#1#2OCOCC",
         "OWWOCSSO",
         "O#1WSOSOO",
-        "OC#1SSOWW",
+        "OC#2SSOWW",
         "SW..OWO."
       ],
       "openingValues": {},
@@ -4276,9 +4277,9 @@
       "textKey": "foundry126",
       "board": [
         "OWOWSOO",
-        "O_rC#1.C",
-        "CCC#1_.C",
-        "SS#1W#1SC",
+        "O_rC#2.C",
+        "CCC#3_.C",
+        "SS#3W#1SC",
         "S_OrOOO",
         "WSSSWOW",
         ">SWWCCC"
@@ -4537,11 +4538,11 @@
         "CCCO_WW",
         "WS#1SCSC",
         "YWCWWCW",
-        ".WS#1OW.",
+        ".WS#3OW.",
         "SSOCO#1O",
-        "#1tStO#1S",
-        "WSSO#1#1C",
-        "#1#1OOWOC"
+        "#2tStO#1S",
+        "WSSO#2#2C",
+        "#3#3OOWOC"
       ],
       "openingValues": {},
       "goals": {"r": 5, "#": 9, "gilding": 54, "t": 6, "scroll": 5},
@@ -4662,9 +4663,9 @@
         "SCCSWWWS",
         "SS_WS_.C",
         "O.mIWmCS",
-        "OS#1W#1#1SW",
+        "OS#3W#1#2SW",
         "WII#1OmOO",
-        "W>#1I#1<OW",
+        "W>#3I#2<OW",
         "C.Im_W_W",
         "CCCOOCCC"
       ],
@@ -4807,8 +4808,8 @@
       "scene": "foundry140",
       "textKey": "foundry140",
       "board": [
-        ".OSS#1WC.",
-        ".O#1SO#1O.",
+        ".OSS#2WC.",
+        ".O#3SO#3O.",
         "OOCO#1WtC",
         "OICCO_WS",
         "mCISCmSW",
@@ -5081,9 +5082,9 @@
         "..WOOO..",
         ".CCIC_CC",
         "CI#1uC_OO",
-        "CO#1IISSS",
+        "CO#3IISSS",
         "OII#1ISCS",
-        "O#1S<WuCW",
+        "O#2S<WuCW",
         "WWS_WOC.",
         ".WWWSSW."
       ],
@@ -5177,8 +5178,8 @@
       "textKey": "lovers149",
       "board": [
         "SSS.CCWW",
-        "O#1CSO#1O.",
-        "CC#1OSOWW",
+        "O#3CSO#1O.",
+        "CC#2OSOWW",
         ".CC.uS.W",
         "OIIISSWW",
         "OWSSWCuC",
@@ -5247,11 +5248,11 @@
       "textKey": "lovers151",
       "board": [
         "WC.SCSS",
-        "WC.S#1SW",
+        "WC.S#2SW",
         "OOOSCCW",
         "WWO|OCC",
         "CSSS#1WC",
-        "CS#1WWOO",
+        "CS#3WWOO",
         "COO...O"
       ],
       "openingValues": {},
@@ -5265,7 +5266,7 @@
       "seed": 217257,
       "maxRank": 0,
       "lesson": [],
-      "moves": 31,
+      "moves": 33,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -5448,10 +5449,10 @@
       "board": [
         "SSS!!WWO",
         "SWWI=ICO",
-        "C#1#1CS#1OO",
+        "C#2#3CS#1OO",
         "OuCCISOC",
         "OOSS#1IWW",
-        "OOO#1CI#1W",
+        "OOO#3CI#2W",
         "C.!COWCC",
         "CWSSSWWW"
       ],
@@ -5553,10 +5554,10 @@
       "scene": "lovers159",
       "textKey": "lovers159",
       "board": [
-        "CW.#1O.C#1",
+        "CW.#3O.C#2",
         "WWOOO_WS",
-        "SO#1WWWOO",
-        "SCCO#1WWC",
+        "SO#2WWWOO",
+        "SCCO#3WWC",
         "SSSOOSIW",
         "OSISOICC",
         "C.CSCI.C",
@@ -5587,8 +5588,8 @@
         ".OOOCCS.",
         "WOImSSCW",
         "WOOCm#1WW",
-        "WWSI#1CI#1",
-        "S#1SCCmII",
+        "WWSI#1CI#3",
+        "S#2SCCmII",
         "OOSCWmIO",
         ".OO<.mS.",
         "..WCWW.."
@@ -5603,7 +5604,7 @@
       "seed": 328092,
       "maxRank": 0,
       "lesson": [],
-      "moves": 32,
+      "moves": 35,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -5774,12 +5775,12 @@
       "shutters": ["E6", "E5", "E4", "E3", "D4"],
       "board": [
         "SWW|_W|O",
-        "SS#1|S#1CW",
-        ".C_#1W#1OC",
+        "SS#3|S#1CW",
+        ".C_#3W#1OC",
         "OC>aa.CO",
         "OW._aSOO",
         ".SSWOC_S",
-        "C#1S#1OCC."
+        "C#2S#2OCC."
       ],
       "openingValues": {},
       "goals": {"r": 4, "a": 9, "shutter": 5, "#": 6, "gilding": 50, "|": 9, "t": 5},
@@ -6124,11 +6125,11 @@
       "textKey": "chariot176",
       "board": [
         ".pppOp_.",
-        ".O_W_#1O.",
-        "WCSCO#1#1O",
-        "WWW|S[#1C",
+        ".O_W_#3O.",
+        "WCSCO#1#2O",
+        "WWW|S[#2C",
         "|S[[SSCS",
-        "WCCO#1CSS",
+        "WCCO#3CSS",
         ".WCOW|W."
       ],
       "openingValues": {},
@@ -6228,10 +6229,10 @@
       "textKey": "chariot179",
       "board": [
         "CWWWCOO|",
-        "C#1.S#1W=W",
+        "C#3.S#1W=W",
         "CWWW.WCO",
         ".COtSYC.",
-        "|#1SStC#1S",
+        "|#2SStC#3S",
         "C#1OOO.S|",
         "SSWW!OSS"
       ],
@@ -6459,8 +6460,8 @@
         "COWCCWWW",
         "S.WCS..O",
         "SOOSCC.S",
-        "SSWC#1#1SS",
-        "CWW#1IIIS",
+        "SSWC#3#1SS",
+        "CWW#2IIIS",
         "OOW#1SICC",
         "WWOCOCOO",
         "WOOOSSCC"
@@ -6502,10 +6503,10 @@
         "OS#1OSW..",
         "WOCOSSS.",
         "WWWqCqS#1",
-        "#1W_mCW#1W",
+        "#3W_mCW#2W",
         "C!SCC=mm",
-        "WSSCaO#1O",
-        ".COCa#1O.",
+        "WSSCaO#2O",
+        ".COCa#3O.",
         "..CSCW.."
       ],
       "openingValues": {},
@@ -6594,11 +6595,11 @@
       "scene": "justice189",
       "textKey": "justice189",
       "board": [
-        "..CCW#1..",
+        "..CCW#3..",
         ".OOSWOu.",
         "OOSSSOOO",
-        "#1OW<.t#1W",
-        "#1tSCCWSW",
+        "#1OW<.t#3W",
+        "#2tSCCWSW",
         "SOWSCWWC",
         ".CSSCuW.",
         "#1COCO.W."
@@ -7028,9 +7029,9 @@
       "textKey": "justice200",
       "board": [
         "SWWSCOCS",
-        "WO!_#1#1CS",
+        "WO!_#1#3CS",
         "WOO|?#1CC",
-        "WS_?#1?_C",
+        "WS_?#2?_C",
         "SSrSrWSC",
         "SOOOWWW<",
         "O.CWWCCC",
@@ -7115,10 +7116,10 @@
       "board": [
         ".SCC[WO.",
         ".SSCCSKW",
-        "COWOC#1#1W",
+        "COWOC#3#1W",
         "WO~%xySS",
         "W[SCO[WS",
-        "SW#1OOWWW",
+        "SW#2OOWWW",
         "..OOCC.."
       ],
       "openingValues": {},
@@ -7398,8 +7399,8 @@
         "CWOOOWWS",
         "OOOCCSCS",
         "CC_CSWSC",
-        "CW_S#1OWS",
-        "CWW~#1#1OS",
+        "CW_S#2OWS",
+        "CWW~#3#1OS",
         "OSW|_OCC",
         "O.OW=WCS",
         "OCSSWWWS"
@@ -7582,10 +7583,10 @@
       "scene": "hermit214",
       "textKey": "hermit214",
       "board": [
-        ".COC#1C..",
+        ".COC#3C..",
         "Smm✿mWC.",
         "SWmOSmSS",
-        "S_m_WW#1✿",
+        "S_m_WW#2✿",
         ".C_rWOOW",
         ".C✿r_OSW",
         "..S✿C✿C.",
@@ -7831,9 +7832,9 @@
       "board": [
         "OOOWWWOO",
         "O✿.CS.✿C",
-        "O.#1yy#1.C",
+        "O.#2yy#1.C",
         "W✿W_WW✿C",
-        "W.#1yy#1.W",
+        "W.#3yy#2.W",
         "C✿S__S✿S",
         "C.SC_C.S",
         "SCOOOCSS"
@@ -7948,9 +7949,9 @@
       "board": [
         ".SWWSW..",
         "CCCWSSS.",
-        ">OC[@#1SC",
+        ">OC[@#3SC",
         "OS[[[CCW",
-        "SOO#1#1SWW",
+        "SOO#3#2SWW",
         "SO#1WO#1O.",
         ".OOOSCWW",
         ".CCWSS.."
@@ -8435,8 +8436,8 @@
         "OOOSSOCC",
         "S.#1.._.C",
         "S..mq..C",
-        "C#1ICq!WW",
-        "C#1#1#1Im_W",
+        "C#2ICq!WW",
+        "C#3#1#2Im_W",
         "C.mImmmW",
         "W..O_..O",
         "WSSOWSSO"
@@ -8625,10 +8626,10 @@
         "OOpppSWS",
         "SO✿✿✿z✿W",
         ">OSSCCzS",
-        "S#1SCCOOS",
-        "WW#1C!COO",
+        "S#3SCCOOS",
+        "WW#2C!COO",
         "✿SWWW#1WW",
-        "WSC#1C✿#1C",
+        "WSC#3C✿#2C",
         "S✿COOOCC"
       ],
       "openingValues": {},
@@ -8749,9 +8750,9 @@
         "Sm+WCmSS",
         "..OSWC+O",
         "SCW#1WCCO",
-        "OO_r#1#1rC",
+        "OO_r#1#3rC",
         "CWmSSCOC",
-        "C..S#1..S",
+        "C..S#2..S",
         "COOWWOWW"
       ],
       "openingValues": {},
@@ -9218,13 +9219,13 @@
       "textKey": "strength256",
       "board": [
         ".OCOO...",
-        "WO#1#1OO..",
+        "WO#3#1OO..",
         "mCCWWWSS",
         "CWCSW@@O",
         "CSSSmmWW",
         ".mm#1SmS.",
-        "..CWO#1..",
-        "CC#1WSOO."
+        "..CWO#2..",
+        "CC#2WSOO."
       ],
       "goals": {
         "+": 9,
