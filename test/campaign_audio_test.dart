@@ -19,6 +19,7 @@ import 'package:tarot_squared/main.dart';
 
 import 'current_clear.dart';
 import 'campaign_audio_checks.dart';
+import 'numbered_ranks.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -382,7 +383,7 @@ void main() {
   test('every single rank has a distinct pop in the same key', () {
     final deal = ElementDeal(catalog.puzzles.first);
     final pitches = <int>{};
-    for (var rank = 2; rank <= 10; rank++) {
+    for (final rank in numberedRanks) {
       deal.board[0] = ElementTile.wand.filledCard(rank);
       final wave = CascadeSounds(1)
           .stroke(deal, deal.inspect([0])!, Duration.zero)
@@ -390,7 +391,7 @@ void main() {
       expect(wave.lead.sound, BoardSound.card);
       pitches.add(wave.lead.semitones);
     }
-    expect(pitches, hasLength(9));
+    expect(pitches, hasLength(numberedRanks.length));
   });
 
   test('wave sounds follow the resolved campaign moves and refills', () {

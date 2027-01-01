@@ -5,6 +5,7 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 
 import 'package:tarot_squared/fool/puzzle_definition.dart';
+import 'numbered_ranks.dart';
 
 void main() {
   final campaign = PuzzleCatalog.parse(
@@ -72,7 +73,7 @@ void main() {
   });
 
   test('rank bands split Gold once, protecting non-pips and scarce spaces', () {
-    for (var rank = 2; rank <= 10; rank++) {
+    for (final rank in numberedRanks) {
       final d = deal(182);
       final at = d.size.parseCell;
       final origin = at('D4');

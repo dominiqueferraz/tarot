@@ -14,6 +14,7 @@ import 'blind_adapter.dart';
 import 'blind_player.dart';
 
 import 'package:tarot_squared/fool/puzzle_definition.dart';
+import 'numbered_ranks.dart';
 
 ElementDeal board(
   String mark,
@@ -1034,7 +1035,7 @@ void main() {
   });
 
   test('each rank connects through side hits but not diagonals alone', () {
-    for (var rank = 2; rank <= 10; rank++) {
+    for (final rank in numberedRanks) {
       final d = golden(0);
       d.board[27] = ElementTile.cup.filledCard(rank);
       final shot = d.inspect([27])!;

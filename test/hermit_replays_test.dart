@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
@@ -14,8 +13,8 @@ void main() {
   );
   for (final puzzle in catalog.puzzles) {
     final trumps = puzzle.elements.opening
-        .map((t) => t.popess ? ElementTile.popessRow : t)
-        .where(ArcanaReserve.cards.contains)
+        .where((tile) => tile.trump)
+        .map((tile) => tile.type)
         .toSet();
     if (trumps.isEmpty || puzzle.compulsoryMoves > 0) continue;
     test('${puzzle.id} allows using and deferring each free opening trump', () {
@@ -28,19 +27,17 @@ void main() {
           final choices = d.options(followOptionalGuide: false).toList();
           for (final card in pending.toList()) {
             bool fires(ElementStroke m) {
-              if (card == ElementTile.pope) {
+              if (card == ObjectType.pope) {
                 return m.resolutions.any((w) => w.echoOrigin != null);
               }
-              if (card == ElementTile.lovers) {
+              if (card == ObjectType.lovers) {
                 return m.kind == ElementMove.attract;
               }
-              if (card == ElementTile.wheel) {
+              if (card == ObjectType.wheel) {
                 return m.kind == ElementMove.revolution;
               }
               final tile = d.board[m.path.first];
-              return m.path.length == 1 &&
-                  (tile == card ||
-                      tile.popess && card == ElementTile.popessRow);
+              return m.path.length == 1 && tile.type == card;
             }
 
             bool exercise(List<List<int>> setup, List<ElementStroke> options) {
@@ -58,7 +55,7 @@ void main() {
             }
 
             if (!exercise([], choices)) {
-              if (card != ElementTile.pope) continue;
+              if (card != ObjectType.pope) continue;
               var found = false;
               for (final build in choices.where(
                 (m) => m.kind == ElementMove.make,

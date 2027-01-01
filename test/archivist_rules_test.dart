@@ -70,15 +70,10 @@ void main() {
   });
 
   test('each pair of traceable elements sparks in either direction', () {
-    const elements = [
-      ElementTile.salt,
-      ElementTile.burning,
-      ElementTile.mercury,
-      ElementTile.moltenCopper,
-    ];
+    final elements = ElementTile.values.where((tile) => tile.traceableElement);
     for (final a in elements) {
       for (final b in elements) {
-        if (a == b) continue;
+        if (a.base == b.base) continue;
         final d = fixture({'C2': a, 'D2': b});
         final stroke = path(d, 'C2 D2');
         expect(d.canContinueElementStroke(stroke), isTrue);
@@ -87,8 +82,18 @@ void main() {
         expect(action.cells, stroke.toSet());
         expect(d.inspect(stroke.reversed.toList())!.cells, action.cells);
         expect(d.play(stroke), isTrue);
-        expect(d.progress[a.base], 1);
-        expect(d.progress[b.base], 1);
+        for (final (i, tile) in [a, b].indexed) {
+          expect(
+            action.resolutions.first.disappearing.contains(stroke[i]),
+            tile.hits == 1,
+            reason: '${a.name} and ${b.name}, ${tile.name}',
+          );
+          expect(
+            d.progress[tile.goalKey] ?? 0,
+            tile.hits == 1 && d.level.goals.containsKey(tile.goalKey) ? 1 : 0,
+            reason: '${a.name} and ${b.name}, ${tile.name}',
+          );
+        }
       }
     }
   });

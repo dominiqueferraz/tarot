@@ -9,6 +9,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
 import 'blind_player.dart';
+import 'numbered_ranks.dart';
 
 void main() {
   final puzzles = PuzzleCatalog.parse(
@@ -140,10 +141,10 @@ void main() {
   );
 
   test('every higher eligible rank has fewer ready-made draws', () {
-    for (var mask = 1; mask < 512; mask++) {
+    for (var mask = 1; mask < (1 << numberedRanks.length); mask++) {
       final ranks = [
-        for (var rank = 2; rank <= 10; rank++)
-          if (mask & (1 << (rank - 2)) != 0) rank,
+        for (final (index, rank) in numberedRanks.indexed)
+          if (mask & (1 << index) != 0) rank,
       ];
       final supply = RankSupply(ranks);
       final counts = {for (final rank in ranks) rank: 0};
@@ -156,7 +157,7 @@ void main() {
         expect(count, inInclusiveRange(1, previous - 1));
         previous = count;
       }
-      if (ranks.length == 9) {
+      if (ranks.length == numberedRanks.length) {
         expect(counts[10]! / supply.total, lessThan(.01));
         expect(counts[2]! + counts[3]!, greaterThan(supply.total / 2));
       }

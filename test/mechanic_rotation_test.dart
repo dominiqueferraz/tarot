@@ -40,23 +40,13 @@ Set<String> mechanics(ElementLevel level) {
     if (level.hasAntimony) 'antimony',
     if (level.hasZinc) 'zinc',
     if (level.hasElastic) 'elastic',
-    if (tiles.contains(ElementTile.strength)) 'strength',
-    if (tiles.contains(ElementTile.wheel)) 'wheel',
+    for (final tile in tiles)
+      if (tile.trump) tile.type.name,
     if (tiles.contains(ElementTile.shield)) 'shield',
     if (tiles.contains(ElementTile.cogwheel)) 'cogwheel',
     if (tiles.any((t) => t.stamped)) 'stamp',
     if (tiles.contains(ElementTile.cracked)) 'cracked',
     if (level.presses.isNotEmpty) 'press',
-    if (tiles.contains(ElementTile.fool)) 'fool',
-    if (tiles.contains(ElementTile.magician)) 'magician',
-    if (tiles.any((t) => t.popess)) 'popess',
-    if (tiles.contains(ElementTile.empress)) 'empress',
-    if (tiles.contains(ElementTile.emperor)) 'emperor',
-    if (tiles.contains(ElementTile.pope)) 'pope',
-    if (tiles.contains(ElementTile.lovers)) 'lovers',
-    if (tiles.contains(ElementTile.chariot)) 'chariot',
-    if (tiles.contains(ElementTile.justice)) 'justice',
-    if (tiles.contains(ElementTile.hermit)) 'hermit',
     if (level.hasCompanion) 'companion',
   };
 }
@@ -82,6 +72,12 @@ void main() {
     for (final r in registry)
       if (r[2] == 'arcana') r.first,
   };
+  Set<String> withRole(ObjectRole role) => {
+    for (final type in ObjectType.values)
+      if (type.role == role) type.name,
+  };
+  final contaminants = withRole(ObjectRole.contaminant);
+  final spreaders = withRole(ObjectRole.spreader);
   final rotation = [for (final mix in mixes) mix.difference(arcana)];
   final core = [
     for (final mix in rotation) mix.difference({...variants, 'numbered'}),
@@ -176,7 +172,7 @@ void main() {
     'Gilding pairs with every contaminant and Flowers remain independent',
     () {
       final pairs = mixes.where((mix) => mix.contains('gilding'));
-      for (final contaminant in ['ink', 'vine', 'mercury']) {
+      for (final contaminant in contaminants) {
         expect(pairs.any((mix) => mix.contains(contaminant)), isTrue);
       }
       expect(pairs.any((mix) => mix.containsAll({'flower', 'vine'})), isTrue);
@@ -207,23 +203,23 @@ void main() {
   test('every board offers at most one contaminant and one spreader', () {
     for (final (i, puzzle) in puzzles.indexed) {
       expect(
-        mixes[i].intersection({'canal', 'gilding'}).length,
+        mixes[i].intersection(spreaders).length,
         lessThanOrEqualTo(1),
         reason: puzzle.id,
       );
       expect(
-        mixes[i].intersection({'vine', 'ink', 'mercury'}).length,
+        mixes[i].intersection(contaminants).length,
         lessThanOrEqualTo(1),
         reason: puzzle.id,
       );
     }
   });
 
-  test('companion boards exclude Ink, Vines and Gilding', () {
-    for (final (i, puzzle) in puzzles.indexed) {
+  test('companion boards exclude every incompatible object', () {
+    for (final puzzle in puzzles) {
       if (puzzle.elements.hasCompanion) {
         expect(
-          mixes[i].intersection({'vine', 'ink', 'gilding'}),
+          puzzle.elements.objects.where((type) => !type.allowsCompanion),
           isEmpty,
           reason: puzzle.id,
         );
@@ -231,15 +227,9 @@ void main() {
     }
   });
 
-  test('contaminants and Flowers need full-sized boards', () {
-    for (final (i, puzzle) in puzzles.indexed) {
-      final spread = mixes[i].intersection({
-        'vine',
-        'ink',
-        'mercury',
-        'flower',
-      });
-      if (spread.isEmpty) continue;
+  test('every full-size object requires an eight by eight board', () {
+    for (final puzzle in puzzles) {
+      if (!puzzle.elements.objects.any((type) => type.fullSize)) continue;
       expect(
         (puzzle.size.columns, puzzle.size.rows),
         (8, 8),
@@ -321,14 +311,13 @@ void main() {
           if (row[2] == 'arcana' && row[1] == puzzle.id) row.first,
       };
       void check(ElementTile tile) {
-        final name = tile.popess ? 'popess' : tile.name;
-        if (arcana.contains(name)) {
-          expect(allowed, contains(name), reason: puzzle.id);
+        if (tile.trump) {
+          expect(allowed, contains(tile.type.name), reason: puzzle.id);
         }
       }
 
       expect(
-        level.opening.where((t) => t.trump).map((t) => t.popess ? 'popess' : t.name),
+        level.opening.where((t) => t.trump).map((t) => t.type.name),
         unorderedEquals(allowed),
         reason: puzzle.id,
       );
@@ -367,7 +356,7 @@ void main() {
           .where((r) => r[2] == 'arcana' && int.parse(r[1]) <= puzzles.length)
           .map((r) => r.first),
       unorderedEquals(
-        ArcanaReserve.cards.map((t) => t.popess ? 'popess' : t.name),
+        ArcanaReserve.cards.map((t) => t.type.name),
       ),
     );
     for (final tile in ElementTile.values) {
@@ -507,12 +496,7 @@ void main() {
       int.parse(ArcanaReserve.debut),
       2,
     };
-    final growth = {
-      for (final type in ObjectType.values)
-        if (type.role == ObjectRole.contaminant ||
-            type.role == ObjectRole.spreader)
-          type.name,
-    };
+    final growth = {...contaminants, ...spreaders};
     final introductions = {
       ...otherDebuts,
       for (final row in registry) int.parse(row[1]),
@@ -684,7 +668,7 @@ void main() {
       expect(puzzles[first].elements.maxRank >= rank, isTrue);
     }
     expect(puzzles.indexWhere((p) => p.allowsDiamonds) + 1, 16);
-    for (int start = 101; start <= 241; start += 20) {
+    for (int start = 101; start <= puzzles.length; start += 20) {
       expect(core[start - 1], contains('companion'));
       expect(mixes[start + 13].intersection(arcana), hasLength(1));
     }
@@ -786,7 +770,14 @@ void main() {
         if (result.stars > 0) used.addAll(usage.used);
       }
     }
-    expect(used, containsAll(['stamp', 'press', 'cracked']));
+    expect(
+      used,
+      containsAll([
+        for (final row in registry)
+          if (row[2] == 'card_variant' && int.parse(row[1]) <= puzzles.length)
+            row.first,
+      ]),
+    );
   });
 
   test('established chapters rotate every optional mechanic', () {
@@ -804,19 +795,12 @@ void main() {
   test(
     'each chapter after the Fool teaches its first mechanic on deal two',
     () {
-      for (final (first, name) in [
-        (25, 'sulfur'),
-        (51, 'mercury'),
-        (76, 'copper'),
-        (101, 'iron'),
-        (121, 'tin'),
-        (141, 'silver'),
-        (161, 'lead'),
-        (181, 'gold'),
-        (201, 'phosphorus'),
-        (221, 'antimony'),
-        (241, 'zinc'),
-      ]) {
+      for (final chapter in chapters.entries) {
+        if (chapter.key == ElementTile.fool) continue;
+        final first = chapter.value.first + 1;
+        final name = registry.singleWhere(
+          (row) => int.parse(row[1]) == first + 1,
+        ).first;
         expect(mixes[first - 1], contains('companion'));
         expect(mixes[first - 1], isNot(contains(name)));
         expect(mixes[first], contains(name));

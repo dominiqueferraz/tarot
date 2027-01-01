@@ -283,41 +283,17 @@ void main() {
   test('legacy stock upgrades and earned chapter awards persist', () async {
     final stroke = suggestedCascade();
     var saved = ['96', '2', '3'];
-    final earned = [
-      ElementTile.fool,
-      ElementTile.magician,
-      ElementTile.popessRow,
-      ElementTile.empress,
-      ElementTile.emperor,
-      ElementTile.pope,
-      ElementTile.lovers,
-      ElementTile.chariot,
-      ElementTile.justice,
-      ElementTile.hermit,
-      ElementTile.wheel,
-      ElementTile.strength,
-    ];
-    for (final (index, chapter) in [
-      (3, ElementTile.popessRow),
-      (4, ElementTile.empress),
-      (5, ElementTile.emperor),
-      (6, ElementTile.pope),
-      (7, ElementTile.lovers),
-      (8, ElementTile.chariot),
-      (9, ElementTile.justice),
-      (10, ElementTile.hermit),
-      (11, ElementTile.wheel),
-      (12, ElementTile.strength),
-    ]) {
+    const earned = ArcanaReserve.cards;
+    for (final (index, chapter) in earned.indexed.skip(2)) {
       final reserve = ArcanaReserve(
         saved: saved,
-        random: _CardDraw(earned.length, index - 1),
+        random: _CardDraw(earned.length, index),
         save: (state) async => saved = state,
       );
       expect(reserve.count(chapter), 0);
       expect(reserve.resolve(stroke, earned)?.card, chapter);
       await reserve.pendingSave;
-      expect(saved[index], '1');
+      expect(saved[index + 1], '1');
       expect(saved.take(3), ['0', '2', '3']);
       expect(ArcanaReserve(saved: saved).count(chapter), 1);
       saved[0] = '96';
@@ -326,16 +302,7 @@ void main() {
       '96',
       '2',
       '3',
-      '1',
-      '1',
-      '1',
-      '1',
-      '1',
-      '1',
-      '1',
-      '1',
-      '1',
-      '1',
+      for (final _ in earned.skip(2)) '1',
       'wheel=2',
     ]);
   });
@@ -406,20 +373,7 @@ void main() {
     test(
       '${puzzle.id} can use each supported stock card and keeps the others',
       () {
-        for (final card in [
-          ElementTile.fool,
-          ElementTile.magician,
-          ElementTile.popessRow,
-          ElementTile.empress,
-          ElementTile.emperor,
-          ElementTile.pope,
-          ElementTile.lovers,
-          if (int.parse(puzzle.id) >= 175) ElementTile.chariot,
-          if (int.parse(puzzle.id) >= 195) ElementTile.justice,
-          if (int.parse(puzzle.id) >= 215) ElementTile.hermit,
-          if (int.parse(puzzle.id) >= 235) ElementTile.wheel,
-          if (int.parse(puzzle.id) >= 255) ElementTile.strength,
-        ]) {
+        for (final card in ArcanaReserve.cards) {
           final opening = ElementDeal(puzzle);
           if (!ArcanaReserve.supports(opening, card)) {
             final reserve = ArcanaReserve(

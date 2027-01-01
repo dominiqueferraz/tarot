@@ -30,7 +30,7 @@ void main() {
             catalog: catalog,
             artwork: art,
             initialLanguage: language,
-            unlockedPuzzle: '260',
+            unlockedPuzzle: catalog.puzzles.last.id,
           ),
         );
         await tester.tap(find.text(s.play));
@@ -210,6 +210,10 @@ void main() {
       249: [HelpMechanic.elementElastic],
       255: [HelpMechanic.elementWhirlwind],
     };
+    expect(
+      orderedDebuts.values.expand((topics) => topics),
+      unorderedEquals(HelpMechanic.values),
+    );
     final saved = [for (final topic in HelpMechanic.values) topic.name];
     final replay = HelpProgress(
       catalog: catalog,
@@ -545,7 +549,7 @@ void main() {
           catalog: catalog,
           artwork: art,
           initialLanguage: 'en',
-          unlockedPuzzle: '260',
+          unlockedPuzzle: catalog.puzzles.last.id,
         ),
       );
       await tester.tap(find.text(s.play));

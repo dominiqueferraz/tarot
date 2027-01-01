@@ -2,6 +2,18 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Test coverage for future mechanics · version 135
+
+January 1 on `codex/quiet-win`, reconciled with local main at `abd1026`. The owner asked for present and future trump coverage and a review of other mechanics. This review targeted tests that claim coverage of a whole group. It did not change gameplay, the catalog, saves or calibration.
+
+- [x] Flutter analysis and all 42 focused app checks passed, including 36 deterministic award cases across three languages. The [win tests](../../test/app_test.dart) enumerate the [object registry](objects.csv) through `ObjectFamily.trump`. Each type needs exactly one reserve entry and chapter. The Popess has two orientations and one award. Registering a type without wiring it into the playable campaign fails the checks. The [touch helper](../../test/element_touch_replay.dart) uses the reveal schedule and checks for reserve notices on wins.
+- [x] All 297 reserve, wheel and reserve UI tests passed. The [placement test](../../test/arcana_reserve_test.dart) now checks 12 trumps on all 260 deals, including 1,070 previously omitted early replay combinations for the Chariot through Strength. Unsupported placement must preserve stock. Wheel layout tests cover all 22 display cards. Locked designs without a playable type have no award to exercise.
+- [x] Focused checks passed for free opening trumps, traceable element pairs including nuggets and Phosphorus, contaminant and spreader limits, board size, companion compatibility, chapter introductions, special blanks and teaching coverage. The [rank cases](../../test/numbered_ranks.dart) now follow numbered tiles for Gold, Gilding, supply subsets and sound. The guide schedule accounts for every help topic.
+- [x] The launch preview failure on 212 came from counting one visible Flower and omitting two queued Flowers. The [countdown check](../../test/board_ui_harness.dart) now includes both sources. All 260 previews passed in English, Portuguese and Spanish.
+- Explicit expected power labels, debut dates and help order still require authored expectations. The tests compare them to the complete roster or registry. Selected sound cues in [campaign audio](../../test/campaign_audio_test.dart) and material captions in [help](../../test/element_help_ui_test.dart) remain example lists. New effects still need their own behavioral checks.
+- [x] Before local promotion from `abd1026`, Flutter analysis and 456 tests passed. The app, reserve, wheel, opening trump, mechanic family and object suites passed 433 tests. Another 23 focused checks covered rotation, traceable pairs, ranks and help. The separate connected-refill worktree was outside this run. The save version remains 135.
+- [ ] This was a targeted audit. The complete campaign touch suite and device runs were not repeated on version 135.
+
 ## Stone mix and refill placement · version 135
 
 January 1 on `codex/029-stones` from `0174988`. The owner requested more Stone on [029](01-the-magician.md) and clarified the [stud mix](../mechanics.md#water-and-obstacles) across the campaign and [same-move placement](../mechanics.md#opening-only-stock) after seeing an apparent moving wall on 030. The placement rule supersedes the trial delay. No change to the scoring unit or production seeds.
