@@ -394,7 +394,7 @@ void main() {
       player.finishAttempt(won: won, remaining: left);
     }
 
-    final player = calibrationPlayer(Persona.average, 5);
+    final player = calibrationPlayer(Persona.average, 10);
     final fresh = player.fork();
     attempt(player, won: false);
     final timing = player.timingPriority(Tile.cup);
@@ -403,14 +403,14 @@ void main() {
     expect(combo, isPositive);
     expect(player.timingPriority(Tile.coin), allOf(isPositive, lessThan(timing)));
     expect(player.combinationPriority(Tile.bell), 0);
-    final retry = player.fork()..beginDeal(5, retry: true);
+    final retry = player.fork()..beginDeal(12, retry: true);
     attempt(retry, won: false);
     expect(retry.timingPriority(Tile.cup), greaterThan(timing));
     expect(retry.combinationPriority(Tile.cup), greaterThan(combo));
     expect(player.timingPriority(Tile.cup), timing);
     expect(player.combinationPriority(Tile.cup), combo);
-    player.beginDeal(13, retry: true);
-    fresh.beginDeal(13, retry: true);
+    player.beginDeal(10, retry: true);
+    fresh.beginDeal(10, retry: true);
     expect(fresh.choose(view), isNot(contains(0)));
     attempt(player, won: true);
     player.beginDeal(0);

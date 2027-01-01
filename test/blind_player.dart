@@ -566,8 +566,8 @@ final class ChoiceProfile {
   static const setupIndex = 11;
   static const completionIndex = 22;
   static const weights = <double>[
-    3.7184,
-    2.2718,
+    4.7184,
+    3.2718,
     -1.5305,
     1.4537,
     -0.5654,
@@ -579,7 +579,7 @@ final class ChoiceProfile {
     1.6525,
     1.4011,
     0.353,
-    -0.278,
+    0.322,
     -0.4405,
     -0.1903,
     0.8849,
@@ -1835,11 +1835,25 @@ final class BlindPlayer {
       for (final g in focus) {
         counts[g.index] = 0;
       }
+      var personalBias = 0.0;
+      if (style == SearchStyle.personal && noticed && !lapse) {
+        if (shape) {
+          if (view.goals.containsKey(Tile.gilding)) personalBias = -.85;
+        } else if (path.length == 1 && board[path.first].numbered) {
+          personalBias = .55;
+        } else if (path.length == 3 &&
+            !board[path.last].blankCard &&
+            (board[path.first].pip || board[path.first].grain) &&
+            gesture(view, path) != 'spark') {
+          personalBias = view.goals.containsKey(Tile.scroll) ? .55 : .3;
+        }
+      }
       final score = noticed
           ? 1 +
                 (lapse
                     ? _random.nextDouble()
                     : preference +
+                          personalBias +
                           decision.bonus(mask, openings) +
                           sqrt(value) +
                           volume * .035 +

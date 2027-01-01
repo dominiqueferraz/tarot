@@ -56,6 +56,10 @@ The CSV identifies a companion when its position appears in any recorded state. 
 
 ## Fit a personal move profile
 
+On January 1 the owner requested a closer personal tester. The build 6333 adjustment uses recorded action frequencies, including losses. Treat unrecorded alternatives as unknown. Increase the two outline weights by 1 and the three-piece weight by 0.6 on supported positions. In the personal fallback, give noticed numbered taps 0.55 more and eligible triples 0.30 more (0.55 with Scrolls pending). Reduce the outline preference by 0.85 while Gilding remains. Keep lapses and other testers unchanged.
+
+Run `dart -Dlevels=49 test/profile_trial.dart 32 40` for aggregate first visits through 049 with 32 players per cohort at offset 40. Compare free action shares per level, moves, unfinished goals and connectivity after nonterminal moves. Incoming pip observations start at 011. An empty denominator means unavailable. Use the same build and catalog when measuring fit. Transfer to new rules needs new play logs.
+
 Use one installation's exports. Run the [choice study](../test/fit_choices.dart) from the project root. Pass comma-separated build numbers followed by one or more exports. It keeps the longest event list per attempt. The last build in a holdout run is reserved for evaluation.
 
 ```sh
