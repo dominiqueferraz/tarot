@@ -446,7 +446,7 @@ Future<void> checkQuickTraces(
   await short.updateWithCustomEvent(
     PointerUpEvent(
       pointer: 43,
-      position: center('B6') + Offset(.46 * pitch, -.35 * pitch),
+      position: center('B6') + Offset(.495 * pitch, -.44 * pitch),
     ),
   );
   expect(deal.play(['B5', 'B6'].map(puzzle.size.parseCell).toList()), isTrue);

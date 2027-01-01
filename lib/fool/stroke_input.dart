@@ -50,16 +50,25 @@ bool sweepStroke(
         if (previous == null && allowsDiamonds) corner = .52;
         var edge = backtrack ? .5 : .49;
         var crossEdge = edge;
-        if (!backtrack && (dx == 0 || dy == 0)) {
+        if (dx == 0 || dy == 0) {
           final forward = delta.dx * dx + delta.dy * dy;
           final across = dx == 0 ? delta.dx.abs() : delta.dy.abs();
-          if ((previous == null || straight) && forward > across) {
-            final alignment = math.min(1.0, 2 * (1 - across / forward));
-            if (previous == null) corner += (.9 - corner) * alignment;
-            crossEdge += .07 * alignment;
-          } else if (previous != null && !straight ||
-              across > 2 * forward.abs()) {
+          final turn = previous != null && !straight && !backtrack;
+          if (turn || !backtrack && across > 2 * forward.abs()) {
             edge -= .07;
+          }
+          if (forward > across) {
+            if (!backtrack && !turn) {
+              final alignment = math.min(1.0, 2 * (1 - across / forward));
+              if (previous == null) corner += (.9 - corner) * alignment;
+              crossEdge += .07 * alignment;
+            }
+            final finishesInside =
+                end.dx.floor() == x + dx && end.dy.floor() == y + dy;
+            if (forward > 2 * across || finishesInside) {
+              crossEdge = math.max(.5, crossEdge);
+              corner = edge + crossEdge;
+            }
           }
         }
         final entry = _strokeEntry(

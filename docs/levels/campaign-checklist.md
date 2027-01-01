@@ -2,6 +2,10 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Border tracing promotion · version 128
+
+On January 1 the owner requested local promotion of the [border tracing correction](../mechanics.md) onto e313448. The Scroll and Gilding changes remain in place. The catalog and save format are unchanged. Flutter analysis and all 70 checks in stroke_input, element_board_ui, wildcard_input and move_resolution passed. The 003 quick trace passed on the iPhone 17e simulator and Android API 37 emulator. Physical-device feel remains unchecked.
+
 ## Combined playtest · version 128
 
 On January 1 the owner requested local promotion of Scroll charges (4439776) with fixed Gilding and side hits (1c2bc10), keeping [retuning paused](rebalance-work.md#resume-here--human-playtesting--version-128). The combined build uses the version 127 catalog unchanged. Save version 128 separates it from both branches. Incompatible runs reset to 001 while settings and playthrough logs remain.
@@ -29,6 +33,10 @@ The owner corrected [Gilding contact and placement](../mechanics.md#water-and-ob
 - [x] Check the first Gilding lesson by tracing, declining and firing the Sword Two from D3. E3 and D4 touch E4. The counter falls from 47 to 42. Check each numbered rank, Scroll rays, mixed groups, direct powers, later waves, connected shape removals, masks, normal and reduced motion and English, Portuguese and Spanish teaching.
 - [x] Flutter analysis found no issues. All 603 checks in 12 suites passed, including both blind suites, current clears across all 260 deals, opening Zinc, Zinc after rotation, Whirlwind beside Gilding and the surviving Mirror and Shield after gravity. Current saves resume and incompatible runs reset, including between deals.
 - [ ] Keep difficulty bands, human comparison and physical device feedback open. The full two-cohort audit was stopped during the human playtest pause. No estimate from that run is used. Reconcile the separate Scroll work on version 126, including its spell effects, blind estimates and save version, before any combined promotion.
+
+## Border tracing · version 125
+
+January 1, `codex/trace-borders` on 9623802. Reproduced a missed short swipe and a dropped perimeter turn before correcting [pointer tracking](../mechanics.md). All 67 tests in stroke_input, element_board_ui, wildcard_input and move_resolution passed, including border reversals and corner skims. Flutter analysis was clean. The quick trace check on 003 passed on the iPhone 17e simulator and Android API 37 emulator. On iOS the held trace selected all six Wands 0.5% of a cell below the upper edge. Physical-device feel remains unchecked. Catalog and gameplay rules are unchanged.
 
 ## Human playtesting · version 125
 

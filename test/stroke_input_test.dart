@@ -56,6 +56,59 @@ void main() {
     }
   });
 
+  test('short swipes reach the next cell near every border', () {
+    for (final axis in const [
+      Offset(1, 0),
+      Offset(-1, 0),
+      Offset(0, 1),
+      Offset(0, -1),
+    ]) {
+      const origin = Offset(2.5, 2.5);
+      for (final sign in [-1.0, 1.0]) {
+        final side = Offset(-axis.dy, axis.dx) * sign;
+        for (final diamonds in [false, true]) {
+          expect(
+            trace([
+              origin + axis * .3 + side * .46,
+              origin + axis * .55 + side * .495,
+            ], allowsDiamonds: diamonds),
+            [12, size.cellAt(2 + axis.dx.toInt(), 2 + axis.dy.toInt())],
+          );
+        }
+      }
+    }
+  });
+
+  test('a turn can follow the outer edge and close near a corner', () {
+    expect(
+      trace(const [
+        Offset(.005, .005),
+        Offset(1.995, .005),
+        Offset(1.995, 1.995),
+        Offset(.005, 1.995),
+        Offset(.005, .895),
+      ]),
+      [0, 1, 6, 5, 0],
+    );
+  });
+
+  test('reversing along the border undoes the last step', () {
+    final path = [0, 1, 2];
+    sweepStroke(
+      size,
+      path,
+      const Offset(2.5, .005),
+      const Offset(1.95, .005),
+      allowsDiamonds: true,
+      visit: (cell) {
+        expect(cell, 1);
+        path.removeLast();
+        return true;
+      },
+    );
+    expect(path, [0, 1]);
+  });
+
   test('fast three-card swipes tolerate slight drift along either edge', () {
     const origin = Offset(2.5, 2.5);
     for (final axis in const [
