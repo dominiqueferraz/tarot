@@ -518,6 +518,7 @@ void main() {
       inscriptions: {},
       falls: {},
       converted: {},
+      evaporated: null,
       flames: {},
       explosions: {book},
       ironHits: {},

@@ -31,12 +31,13 @@ void checkMoveResolution({
   for (final (id, route, number) in [
     ('001', 'clear', 1),
     ('005', 'clear', 5),
-    ('057', 'alternate', 3),
+    ('057', 'recovery', 1),
+    ('068', 'alternate', 3),
     ('192', 'turn', 1),
     ('229', 'turn', 1),
     ('053', 'longFill', 2),
     ('072', 'recovery', 5),
-    ('092', 'vine', 11),
+    ('092', 'loss', 10),
     ('153', 'ink', 2),
     ('240', 'flower', 1),
   ]) {
@@ -53,20 +54,6 @@ void checkMoveResolution({
           final active = ActiveDeal(puzzle, null);
           final deal = active.elements;
           final steps = switch (id) {
-            '092' => [
-              'B6 B5 B4',
-              'B4 E4 E6 B6 B4',
-              'F7 F8 E8',
-              'A3 A4 A5',
-              'H8 H7',
-              'D3 D4 D5 C5',
-              'E8 F8 F7',
-              'B1 D1 D3 B3 B1',
-              'D5 D4 D3',
-              'A2 D2 D3 A3 A2',
-              'A6 E6 E8 A8 A6',
-              'B1 B2',
-            ],
             '153' => ['F6 F5 E5 D5 C5', 'E4 H4 H7 E7 E4', 'H1 H2'],
             '192' => ['E7 D7', 'D1'],
             '240' => ['A2 B2 C2', 'G1 H1'],
@@ -229,6 +216,31 @@ void checkMoveResolution({
             }
           }
           expect(deal.moves, number);
+          if (id == '068') {
+            final source = deal.lastSpread!.evaporated!;
+            final fade = find.byKey(const Key('mercury-evaporation'));
+            if (reduced) {
+              expect(fade, findsNothing);
+              expect(
+                find.byKey(Key('still-hit-${deal.size.cellLabel(source)}')),
+                findsOneWidget,
+              );
+            } else {
+              for (
+                var frame = 0;
+                frame < 80 && fade.evaluate().isEmpty;
+                frame++
+              ) {
+                await tester.pump(const Duration(milliseconds: 16));
+              }
+              expect(fade, findsOneWidget);
+              await tester.pump(const Duration(milliseconds: 48));
+              expect(
+                tester.widget<FadeTransition>(fade).opacity.value,
+                inExclusiveRange(0, 1),
+              );
+            }
+          }
           if (id == '005') {
             await tester.pumpAndSettle();
             return;
@@ -256,7 +268,7 @@ void checkMoveResolution({
             }
           }
           if (id == '092') {
-            expect(deal.vines, contains(deal.size.parseCell('G7')));
+            expect(deal.vines, contains(deal.size.parseCell('D4')));
           }
           if (id == '240') {
             expect(deal.flowers, isNot(contains(deal.size.parseCell('C2'))));

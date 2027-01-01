@@ -213,6 +213,19 @@ extension _BoardDrawing on _ElementPageState {
       widget.artwork,
       facing: deal.facing[cell] ?? 0,
     );
+    if (!settlingBeforeSpread && spreading?.evaporated == cell) {
+      return FadeTransition(
+        key: const Key('mercury-evaporation'),
+        opacity: ReverseAnimation(evaporation),
+        child: SlideTransition(
+          position: Tween(
+            begin: Offset.zero,
+            end: const Offset(0, -.24),
+          ).animate(evaporation),
+          child: glyph,
+        ),
+      );
+    }
     if (_turned.contains(cell) && !MediaQuery.disableAnimationsOf(context)) {
       return TweenAnimationBuilder<double>(
         key: ValueKey(('quarter-turn', deal.moves, cell)),

@@ -1,6 +1,6 @@
 # VI · The Lovers · 141–160
 
-## Playable deals · version 122
+## Playable deals · version 123
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -17,7 +17,7 @@ On 156, check the last available move after the seed 4 recovery. A legal trace c
 | 145 | Normal | 8 × 8 | 36 | 56 gilding, 3 salt, 3 silver, 4 vine, 3 tin, 3 scroll | 0 |
 | 146 | Normal | 8 × 8 | 31 | 3 scroll, 6 salt, 6 silver, 3 vine | 0 |
 | 147 | Normal | 8 × 8 | 24 | 3 iron, 3 stone, 3 vine, 4 copper ore, 3 shutter, 3 sulfur, 6 tin | 0 |
-| 148 | Hard | 8 × 8 | 22 | serpents, 6 copper ore, 3 shutter, 6 mercury, 5 silver | 0 |
+| 148 | Hard | 8 × 8 | 22 | serpents, 6 copper ore, 3 shutter, 3 mercury, 5 silver | 0 |
 | 149 | Normal | 8 × 8 | 33 | 10 sulfur, 3 iron, 3 stone | 0 |
 | 150 | Normal | 7 × 7 | 32 | 3 silver, 3 tin, 43 gilding, 3 shutter, 3 scroll | 0 |
 | 151 | Normal | 7 × 7 | 31 | 5 copper ore, 5 canal, 3 stone, 3 bell, 7 salt | 0 |

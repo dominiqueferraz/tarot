@@ -758,6 +758,24 @@ void main() {
         for (final (title, body) in lessons) {
           final captions = (body as Column).children.whereType<Text>();
           expect(captions, isNotEmpty, reason: title);
+          if ({
+            s.elementSulfur,
+            s.archiveMercury,
+            s.orchardCopper,
+            s.foundryTin,
+            s.loversSilver,
+            s.chariotLead,
+            s.justiceGold,
+            s.hermitPhosphorus,
+            s.antimony,
+            s.zinc,
+          }.contains(title)) {
+            expect(
+              captions.map((text) => text.data),
+              contains(s.elementTraceHit),
+              reason: title,
+            );
+          }
           expect(
             [title, ...captions.map((c) => c.data)].join(' '),
             isNot(

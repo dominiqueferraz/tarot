@@ -8,11 +8,13 @@ import 'package:tarot_squared/display_card.dart';
 
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/main.dart';
 
 import '../test/app_test.dart' show english, openPhase;
-import '../test/archivist_replays.dart';
+import '../test/element_replays.dart';
 import '../test/element_touch_replay.dart';
 import 'campaign_capture.dart';
 
@@ -38,7 +40,6 @@ void main() {
     final catalog = PuzzleCatalog.parse(
       await rootBundle.loadString(PuzzleCatalog.assetPath),
     );
-    final d = ElementDeal(catalog.puzzles[50]);
     await tester.pumpWidget(
       RepaintBoundary(
         key: const Key('campaign-replay-surface'),
@@ -53,6 +54,11 @@ void main() {
     );
     await tester.pumpAndSettle();
     await openPhase(tester, '052');
+    final d = tester
+        .widget<ElementPage>(find.byType(ElementPage))
+        .active!
+        .elements;
+    expect(find.text(english.archiveMercuryHint), findsOneWidget);
     final center = _cellCenters(tester, d);
 
     final bead = d.size.parseCell('C6');
@@ -62,11 +68,6 @@ void main() {
     await drag.moveTo(center('A2'));
     await tester.pump();
     expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
-    final route = ['A1', 'A2'].map(d.size.parseCell).toList();
-    expect(d.play(route, showSpread: true), isTrue);
-    final spread = d.lastSpread!;
-    expect(spread.converted, {d.size.parseCell('B6')});
-    expect(spread.explosions, isEmpty);
     final destination = center('B6');
     final predicted = find.byWidgetPredicate(
       (w) => w is Semantics && w.properties.selected == true,
@@ -88,12 +89,24 @@ void main() {
       await tester.pump(const Duration(milliseconds: 16));
     }
     expect(reaction, findsOneWidget);
+    final spread = d.lastSpread!;
+    expect(spread.converted, {d.size.parseCell('B6')});
+    expect(spread.explosions, isEmpty);
+    expect(find.byKey(const Key('mercury-evaporation')), findsNothing);
     await tester.pumpAndSettle();
     expect(reaction, findsNothing);
-    expect(find.textContaining('Trace the silver beads'), findsOneWidget);
+    expect(spread.evaporated, isNull);
+    expect(find.text(english.archiveMercuryTrace), findsOneWidget);
+    final trace = await tester.startGesture(center('B6'));
+    await trace.moveTo(center('C6'));
+    await trace.up();
+    await tester.pumpAndSettle();
+    expect(find.text(english.archiveMercuryTrace), findsNothing);
+    expect(d.progress[ElementTile.mercury], 2);
+    expect(d.lastSpread!.evaporated, isNull);
   });
 
-  for (final route in ['containment', 'mapFill']) {
+  for (final route in ['clear', 'alternate']) {
     testWidgets('uncovers the orchard road via $route', (tester) async {
       tester.platformDispatcher.accessibilityFeaturesTestValue =
           const FakeAccessibilityFeatures(disableAnimations: true);
@@ -121,7 +134,7 @@ void main() {
       final map = find.bySemanticsLabel(english.archiveRoadFound);
       expect(map, findsNothing);
       final center = _cellCenters(tester, d);
-      for (final move in archivistReplays['075']![route]!.split(';')) {
+      for (final move in elementReplays['075']![route]!.split(';')) {
         final cells = move.split(' ');
         final trace = await tester.startGesture(center(cells.first));
         for (final cell in cells.skip(1)) {

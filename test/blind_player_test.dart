@@ -149,6 +149,13 @@ void main() {
     anchored: const <int>{},
   );
 
+  test('only exposed Mercury beside a pip threatens net growth', () {
+    const size = VisibleSize(4, 1);
+    const board = [Tile.mercury, Tile.water, Tile.mercury, Tile.coin];
+    expect(mercurySources(position(size, board)), {2});
+    expect(mercurySources(position(size, board, moves: 1)), isEmpty);
+  });
+
   test('compact outlines compete with distant matching corners', () {
     final view = position(
       const VisibleSize(4, 2),

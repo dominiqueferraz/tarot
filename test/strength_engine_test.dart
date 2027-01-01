@@ -76,6 +76,15 @@ ElementDeal _deal(
 );
 
 void main() {
+  test('a suit trace collects isolated Zinc without an arc', () {
+    final deal = _deal({'C3': '+', 'B5': '+', 'D6': '+'}, goals: {'+': 3});
+    final path = _path('A3 B3 C3');
+    final stroke = deal.inspect(path)!;
+    expect(stroke.resolutions.expand((wave) => wave.zincArcs), isEmpty);
+    expect(deal.play(path), isTrue);
+    expect(deal.progress[ElementTile.zinc], 1);
+  });
+
   test('Zinc reads all crossing spans from the opening and scores once', () {
     final deal = _deal(
       {'B4': '+', 'D4': '+', 'F4': '+', 'D6': '+', 'E4': 'I'},

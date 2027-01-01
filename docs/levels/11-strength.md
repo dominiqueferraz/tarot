@@ -1,6 +1,6 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 122
+## Playable deals · version 123
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -23,7 +23,7 @@ On 254 the Lion shares the board with Zinc, Copper, Phosphorus, Shields and Shut
 | 253 | Normal | 8 × 8 | 36 | 3 mirror, 12 canal, 3 mercury, 3 scroll, 7 tin, 3 phosphorus | 0 |
 | 254 | Normal | 8 × 7 | 36 | lion, 3 phosphorus, 3 shutter, 3 shield, 4 zinc, 3 copper ore | 0 |
 | 255 | Normal | 7 × 7 | 28 | 3 salt, 9 sulfur, 3 iron | 0 |
-| 256 | Normal | 8 × 8 | 24 | 9 zinc, 11 antimony, 5 stone, 6 mercury, 3 copper ore | 0 |
+| 256 | Normal | 8 × 8 | 24 | 9 zinc, 11 antimony, 5 stone, 3 mercury, 3 copper ore | 0 |
 | 257 | Normal | 8 × 8 | 36 | 5 sulfur, 3 elastic, 3 cogwheel, 3 nugget, 3 ink, 3 zinc, 3 tin | 0 |
 | 258 | Normal | 8 × 7 | 36 | lion, 3 phosphorus, 3 cogwheel, 3 copper ore, 4 tin, 3 silver | 0 |
 | 259 | Normal | 8 × 8 | 28 | 3 lead, 4 ink, 6 bell, 4 flower, 3 mirror, 3 silver | 0 |

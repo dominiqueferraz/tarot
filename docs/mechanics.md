@@ -189,6 +189,8 @@ After bonuses, award 100% of the total for three stars, 60% for two and 30% for 
 | Lead | Move it one space down where possible before gravity. |
 | Gold ingot | Split into at least two nuggets if there is room. |
 | Phosphorus | Advance one colour or collect black. |
+| Antimony | Collect the crystal and fire upwards. |
+| Zinc | Collect the piece. Alignment triggers arcs separately. |
 
 Ageing and Mercury spread still happen once per paid move. Historical replays through board version 50 use their earlier interactions and layouts.
 
@@ -348,11 +350,11 @@ Each placement replaces one uniformly random ordinary suit pip. It leaves the mo
 
 ## Playable City Archive
 
-**Paid move.** Resolve the stroke and each armed card with its own fall and refill. On archive boards the Fool also shuffles before the spread. Read the settled board once for Mercury. Apply the combined changes, then age surviving Salt and Sulfur and open or close each surviving book once. Refill the holes left by flames. Newly dealt pieces first change on the next paid move. Each collected piece advances its ordinary goal once.
+**Paid move.** Resolve the stroke and each armed card with its own fall and refill. On archive boards the Fool also shuffles before the spread. Read the settled board once for Mercury. Apply the combined changes, then age surviving Salt and Sulfur and open or close each surviving book once. Refill holes left by flames and evaporated beads together. Newly dealt pieces first change on the next paid move. Each collected piece advances its ordinary goal once.
 
 **Mercury.** Collect beads with a trace, matching outline or hit. After the fall, convert at most one ordinary suit pip into Mercury across the whole board. Check beads in reading order and neighbours left, right, above, below. Choose the first eligible pip. With no eligible neighbour, nothing converts.
 
-Conversion earns no collection credit. Salt keeps its layers and burning Sulfur expires normally without an explosion.
+Following the January 1 owner decision, each successful conversion has a 75% chance of evaporating the source bead. The new bead stays. Roll once per successful spread, independently of progress, using the attempt seed and paid move. A blocked bead cannot evaporate. Neither conversion nor evaporation earns collection credit. The two required Mercury tutorial moves teach spread and collection without demonstrating evaporation. Apply evaporation from the first free move there and from the first spread elsewhere. Salt keeps its layers and burning Sulfur expires normally without an explosion.
 
 **Shield.** The Chariot introduces [directional obstacles](#directional-obstacles) at 169. In-progress deals from earlier versions keep their original obstacles until restart.
 

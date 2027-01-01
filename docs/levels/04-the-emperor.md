@@ -1,6 +1,6 @@
 # IV · The Emperor · 101–120
 
-## Playable deals · version 122
+## Playable deals · version 123
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -15,7 +15,7 @@ On 116 the blank at D4 can take a fill before the Emperor fires on turn two. The
 | 105 | Normal | 8 × 8 | 36 | 3 copper ore, 4 mercury, 3 stone, 3 scroll, 3 shutter | 0 |
 | 106 | Normal | 7 × 7 | 36 | 3 copper ore, 39 gilding, 3 salt, 3 sulfur, 3 scroll | 0 |
 | 107 | Normal | 8 × 8 | 36 | 3 iron, 4 sulfur, 3 copper ore, 3 vine, 3 salt, 4 canal | 0 |
-| 108 | Hard | 8 × 8 | 19 | ram, 4 sulfur, 4 mercury, 3 shutter, 3 scroll | 0 |
+| 108 | Hard | 8 × 8 | 24 | ram, 4 sulfur, 3 mercury, 3 shutter, 3 scroll | 0 |
 | 109 | Normal | 8 × 8 | 31 | 4 salt, 3 stone, 3 mercury | 0 |
 | 110 | Normal | 8 × 8 | 35 | 3 mercury, 8 canal, 3 iron, 3 scroll, 3 shutter, 3 copper ore | 0 |
 | 111 | Normal | 8 × 8 | 36 | 3 salt, 3 sulfur, 3 shutter, 3 copper ore, 3 vine, 3 stone, 4 canal | 0 |

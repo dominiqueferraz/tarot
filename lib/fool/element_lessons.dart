@@ -202,6 +202,10 @@ MechanicPages elementHelpPages(
               else
                 _ElementDemo(example, artwork, revealed),
             Text(caption),
+            if (HelpMechanic.materials.contains(topic) &&
+                topic != HelpMechanic.elementSalt &&
+                topic != HelpMechanic.elementIron)
+              Text(s.elementTraceHit),
             for (final example in (examples[topic] ?? const <_HelpMove>[]).skip(
               1,
             ))

@@ -151,6 +151,7 @@ extension _ElementGravity on ElementDeal {
   }) {
     final converted = <int>{};
     int? firstPip;
+    int? source;
     ElementTile? converter;
     final burning = <int>{};
     var touchesSalt = false;
@@ -172,7 +173,10 @@ extension _ElementGravity on ElementDeal {
         }
         if (board[j] == ElementTile.burning) burning.add(j);
       }
-      firstPip ??= pip;
+      if (firstPip == null && pip != null) {
+        firstPip = pip;
+        source = i;
+      }
       if (legacyMercury && pip != null) converted.add(pip);
     }
     if (!touchesSalt && firstPip != null) converted.add(firstPip);
@@ -206,11 +210,20 @@ extension _ElementGravity on ElementDeal {
       incoming.removeAll(exposed);
       return _finishArchiveMove(ageing, incoming, showSpread, shuffled: false);
     }
-    final expire = {
+    final teachingMercury =
+        level.tuning.hint == LessonHint.mercury &&
+        moves < puzzle.compulsoryMoves;
+    int? evaporated;
+    if (source != null && !touchesSalt && !teachingMercury) {
+      final seed = (refillSeed ?? level.seed) ^ ((moves + 1) * 0x9e3779b9);
+      if (math.Random(seed).nextInt(4) < 3) evaporated = source;
+    }
+    final flames = {
       if (touchesSalt) ...burning,
       for (final i in ageing)
         if (board[i] == ElementTile.burning) i,
     };
+    final expire = {...flames, ?evaporated};
     lastSpread = showSpread && (converted.isNotEmpty || expire.isNotEmpty)
         ? (
             board: List.of(board),
@@ -221,7 +234,8 @@ extension _ElementGravity on ElementDeal {
             ),
             halfOpenScrolls: halfOpenScrolls.difference(_struckScrolls),
             inscriptions: inscriptions,
-            flames: expire,
+            evaporated: evaporated,
+            flames: flames,
             explosions: touchesSalt ? burning : const <int>{},
             ironHits: ironHits.keys.toSet(),
           )
@@ -246,7 +260,7 @@ extension _ElementGravity on ElementDeal {
         ...expire,
         ...ironHits.keys,
         if (legacyAdjacency && level.hasPhosphorus)
-          ..._legacyPhosphorus(expire),
+          ..._legacyPhosphorus(flames),
       },
       ironHits: ironHits,
       stoneDamage: 0,

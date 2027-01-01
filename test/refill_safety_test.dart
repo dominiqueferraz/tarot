@@ -76,26 +76,15 @@ void main() {
     }
   });
 
-  for (final (number, label, path) in [
-    (
-      219,
-      'F1',
-      'C1 D1;E1 E2;E1 E2;E1 E2;D1 E1;D1 E1;E1 F1;G2 G3;D7 E7;D1 D2;D1 E1;C1 D1;C1 D1;C1 D1;C1 D1;A8 B8;B1 B2;B1 C1;B1 B2;A8 B8;A8 B8;G3;F2 G2',
-    ),
-    (239, 'E4', 'E1 F1;G2 G3;H3 H4;H3 H4;H3 H4;B4 B4;D7 E7;D7 E7;E5 F5'),
-    (
-      103,
-      'H4',
-      'B1 C1;E1 E2;E1 E2;E1 E2;F1 F2;F1 G1;H1 H2;H1 H2;F2 G2;F2 G2;F3 G3;H3 H4;A4 A5;G5 H5;F6 G6;G5 H5;F3 G3;G4 H4;F4 G4;H6 H7',
-    ),
+  for (final (number, label, turn) in [
+    (219, 'F2', 24),
+    (239, 'E2', 22),
+    (103, 'G3', 22),
   ]) {
     test('$number offers a usable numbered response without a trump', () {
       final deal = ElementDeal(catalog.puzzles[number - 1], refillSeed: 0);
-      for (final step in path.split(';')) {
-        expect(
-          deal.play(step.split(' ').map(deal.size.parseCell).toList()),
-          isTrue,
-        );
+      for (var i = 0; i < turn; i++) {
+        expect(deal.play(nextMove(deal)), isTrue);
       }
       final cell = deal.size.parseCell(label);
       expect(deal.board[cell].numbered, isTrue);
@@ -113,10 +102,10 @@ void main() {
   }
 
   for (final (number, seed, turn) in [
-    (179, 101, 31),
+    (179, 101, 35),
     (188, 101, 23),
     (203, 2, 32),
-    (156, 4, 35),
+    (156, 4, 34),
   ]) {
     test('$number can resume and lose after last-resort recovery', () async {
       String? saved;

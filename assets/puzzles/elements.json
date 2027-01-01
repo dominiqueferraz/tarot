@@ -4283,14 +4283,14 @@
       "openingValues": {},
       "goals": {
         "u": 4,
-        "m": 4,
+        "m": 3,
         "shutter": 3,
         "scroll": 3
       },
       "seed": 173249,
       "maxRank": 0,
       "lesson": [],
-      "moves": 19,
+      "moves": 24,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -6046,7 +6046,7 @@
       "goals": {
         "r": 6,
         "shutter": 3,
-        "m": 6,
+        "m": 3,
         "z": 5
       },
       "seed": 882462,
@@ -10794,7 +10794,7 @@
         "+": 9,
         "@": 11,
         "#": 5,
-        "m": 6,
+        "m": 3,
         "r": 3
       },
       "seed": 107955,

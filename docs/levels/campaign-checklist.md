@@ -2,6 +2,27 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Full sentences in element hints · January 1 · version 123
+
+- [x] On codex/hint-sentences based on 241d833, checked the [two-sentence hints](../product-requirements.md#teaching) and scanned all 1,046 messages per language in English, Portuguese and Spanish for parentheses and em dashes. None remain in the message catalogs. The Settings build number retains its numeric formatting. Flutter analysis, 56 focused checks and the live 052 iPhone simulator check passed. No gameplay changes or calibration.
+
+## Message punctuation · January 1 · version 123
+
+- [x] On codex/message-punctuation based on 85b4f2b, verified the [hint wording](../product-requirements.md#teaching) in English, Portuguese and Spanish. Shortened Silver in Portuguese and Iron in Spanish to keep the gesture visible. Flutter analysis, 56 focused checks and the live 052 iPhone simulator check passed. Wording only, no calibration.
+
+## Mercury evaporation and suit traces · January 1 · version 123
+
+The owner approved [Mercury evaporation](../mechanics.md#playable-city-archive) and a written hint on 052, with no demonstration of evaporation. The owner also requested a reminder about [suit traces](../product-requirements.md#teaching) at every other element debut after Salt.
+
+- [x] Check both guided moves across 64 attempt seeds. Compare the first independent turn with and without spread playback. Measure the source outcome on 512 fresh draws, including the other bead, the converted neighbour, gravity and collection credit. Check blocked spread and simultaneous Sulfur burnout separately.
+- [x] Check a terminal pip hit on every element and stage including Iron, isolated Zinc and both forms of Gold. On 053, one Sword fails and two Swords ending at G5 collect one bead. On 055 check the wildcard after evaporation. Exercise the 068 cascade in both speeds and reduced motion. The spread keeps its rising ripple and no collection or burnout cue is added for the evaporating bead.
+- [x] Run the live Flutter lessons in English, Portuguese and Spanish including 011 and the repeat on 235. Check alternative gestures on optional steps, text placement, accessibility hints and How to Play. Shorten the prompts that hid their own strokes on a 360 × 740 surface.
+- [x] Replace Mercury routes from the current catalog and verify each [winning example](goal-review-123.csv). Check the move budget and quantities at every pace, campaign resets in and between deals, and the first refill. Refresh the stale shutter, vine and recovery interaction cases found during regression checks.
+- [x] Before integrating Gilding, probe all 65 Mercury deals in isolation with the personal average profile, standard pace, no history and offset 55,000,000. Use 128 draws for each of 108, 148 and 256 and 24 for each other deal. The previous targets on those three exceeded the three starting beads. With no scheduled Mercury refill, 5, 66 and 54 attempts respectively ended short with no Mercury left. Set each target to three and increase 108 from 19 to 24 moves. Repeat the same 1,872 draws. None ended short with zero stock. There were 30, 77 and 118 wins out of 128 on those three deals. Across the sample there were 9,486 collections and 4,900 net additions before collections in 45,515 moves. This measures supply only. It includes blocked moves and is separate from the campaign difficulty test.
+- [x] Before integrating Gilding, Flutter analysis passed. The 16-file regression run passed 331 tests, including both blind-player suites. The focused lesson run passed 65 tests with overlapping coverage. The iPhone simulator passed the 052 reaction and collection check through the live controls.
+- [x] Integrated Gilding from d5a5770 and advanced the board version to 123. Replaced routes on the 16 shared deals. Flutter analysis and 55 focused lesson checks passed. After refreshing five winning recoveries, all 73 checks in the affected suites passed.
+- [ ] The broader run reproduced the existing opening cover priority failure on 015 D4. Physical haptics and unaided player comprehension remain open. The owner requested local promotion without calibration on January 1. A separate chat will handle calibration. The calibration columns remain empty. Goal quantity, recovery and symbol work remain separate.
+
 ## Gilding contact and introduction · January 1 · version 122
 
 The owner requested [side contact throughout a trace](../mechanics.md#water-and-obstacles) on every Gilding deal and a [fixed optional introduction](00-the-fool.md) on 021. The change can alter progress and later refills. Version 122 resets incompatible campaigns. The target recovery and goal quantity branches also edit deal data, balance evidence and versions. Reconcile those before promotion.

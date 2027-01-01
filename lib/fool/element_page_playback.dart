@@ -290,6 +290,7 @@ extension _BoardPlayback on _ElementPageState {
         if (!animate)
           if (deal.lastSpread case final spread?) ...{
             ...spread.converted,
+            ?spread.evaporated,
             ...spread.flames,
             ...spread.ironHits,
           },

@@ -138,6 +138,14 @@ bool _encloses(List<int> c, bool diamond, int cell, int width) {
   return (x - center % width).abs() + (y - center ~/ width).abs() < radius;
 }
 
+Set<int> mercurySources(View view) => {
+  if (view.moves > 1)
+    for (final (i, tile) in view.board.indexed)
+      if (tile == Tile.mercury &&
+          view.size.neighbours(i).any((j) => view.board[j].pip))
+        i,
+};
+
 class GrowthPressure {
   GrowthPressure(VisibleSize size) {
     final pending = size.stains.toSet();
@@ -1107,6 +1115,7 @@ final class BlindPlayer {
         view.moves > 1 && (size.stains.isNotEmpty || size.vines.isNotEmpty)
         ? GrowthPressure(size)
         : null;
+    final beads = mercurySources(view);
     final prevention = growth == null ? 0.0 : growth.credit(view);
     final belowLead = <int>{};
     if (view.goals.containsKey(Tile.lead)) {
@@ -1453,6 +1462,9 @@ final class BlindPlayer {
           value += 3;
         }
         if (size.vines.contains(i) || size.stains.contains(i)) value += 4;
+      }
+      if (beads.isNotEmpty && affected.containsAll(beads)) {
+        value += 4 * .25;
       }
       if (growth != null) {
         value += growth.prevented(affected) * prevention;

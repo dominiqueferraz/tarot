@@ -206,16 +206,36 @@ void main() {
   }
   for (final language in ['en', 'pt', 'es']) {
     final s = lookupAppLocalizations(Locale(language));
+    final twoSentenceHints = {
+      'gildingHint': s.gildingHint,
+      'elementSulfurHint': s.elementSulfurHint,
+      'archiveMercuryHint': s.archiveMercuryHint,
+      'orchardCopperHint': s.orchardCopperHint,
+      'bridgeFirstHit': s.bridgeFirstHit,
+      'foundryTinHint': s.foundryTinHint,
+      'loversSilverHint': s.loversSilverHint,
+      'chariotLeadHint': s.chariotLeadHint,
+      'justiceGoldHint': s.justiceGoldHint,
+    };
     test('hint sentence counts in $language', () {
       final messages = jsonDecode(
         File('lib/l10n/app_$language.arb').readAsStringSync(),
       ) as Map<String, dynamic>;
-      expect(s.gildingHint, matches(RegExp(r'^[^.!?—]+\. [^.!?—]+\.$')));
+      for (final key in twoSentenceHints.keys) {
+        expect(
+          messages[key],
+          matches(RegExp(r'^[^.!?()]+\. [^.!?()]+\.$')),
+          reason: key,
+        );
+      }
       for (final entry in messages.entries) {
+        if (!entry.key.startsWith('@') && entry.value is String) {
+          expect(entry.value, isNot(contains('\u2014')), reason: entry.key);
+        }
         if (entry.key.endsWith('Hint') && entry.value is String) {
           expect(
             RegExp(r'[.!?]').allMatches(entry.value as String),
-            hasLength(entry.key == 'gildingHint' ? 2 : 1),
+            hasLength(twoSentenceHints.containsKey(entry.key) ? 2 : 1),
             reason: entry.key,
           );
         }
@@ -272,7 +292,7 @@ void main() {
           );
           expect(
             RegExp(r'[.!?]').allMatches(words),
-            hasLength(words == s.gildingHint ? 2 : 1),
+            hasLength(twoSentenceHints.containsValue(words) ? 2 : 1),
             reason: words,
           );
           final route = d.tutorialStep ?? d.suggestedStroke?.path;

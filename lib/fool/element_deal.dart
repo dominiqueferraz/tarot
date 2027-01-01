@@ -89,6 +89,7 @@ typedef MercurySpread = ({
   List<ElementTile> board,
   Map<int, int> falls,
   Set<int> converted,
+  int? evaporated,
   Set<int> scrolls,
   Set<int> halfOpenScrolls,
   Map<int, ScrollSpell> inscriptions,
