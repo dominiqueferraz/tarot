@@ -852,6 +852,7 @@ final class BlindPlayer {
     int seed, {
     int interest = 0,
     this.delayedLearning = false,
+    this.immediateTrumps = false,
     this.style = SearchStyle.standard,
   }) : assert(interest >= 0 && interest <= 100),
        _interest = interest,
@@ -861,6 +862,7 @@ final class BlindPlayer {
   final SearchStyle style;
   _Plan? _plan;
   final bool delayedLearning;
+  final bool immediateTrumps;
   int _coordinated = 0;
   int get focusBonus => delayedLearning && _coordinated >= 3 ? 1 : 0;
   bool recalls(String kind) => _lessons.contains(kind);
@@ -998,6 +1000,7 @@ final class BlindPlayer {
           0,
           interest: _interest,
           delayedLearning: delayedLearning,
+          immediateTrumps: immediateTrumps,
           style: style,
         )
         .._coordinated = _coordinated
@@ -1283,6 +1286,31 @@ final class BlindPlayer {
     return best;
   }
 
+  Iterable<List<int>> _trumpActions(View view) sync* {
+    final board = view.board;
+    for (final (i, tile) in board.indexed) {
+      if (!tile.trump) continue;
+      if (tile == Tile.pope) {
+        for (final (j, card) in board.indexed) {
+          if (card.numbered &&
+              blastEstimate(view, j, j, estimate: true).contains(i)) {
+            yield [j];
+          }
+        }
+      } else if (tile == Tile.lovers) {
+        if (view.size.enclosed(i)) continue;
+        for (final (j, card) in board.indexed) {
+          if (card.numbered && !view.size.enclosed(j)) yield [i, j];
+        }
+      } else if (tile == Tile.wheel) {
+        yield [i, i];
+        yield [i, i, i];
+      } else {
+        yield [i];
+      }
+    }
+  }
+
   List<int>? choose(
     View view, {
     bool allowOptionalPowers = false,
@@ -1300,6 +1328,7 @@ final class BlindPlayer {
     _before = view.goals;
     _decision = null;
     bool usesPower(List<int> path) =>
+        !immediateTrumps &&
         !allowOptionalPowers &&
         (board[path.first].trump ||
             board[path.last].trump &&
@@ -1312,6 +1341,19 @@ final class BlindPlayer {
         (!view.optional || !usesPower(suggested));
     if (eligible && !delayedLearning) {
       _learn(view, suggested);
+    }
+    if (immediateTrumps && (suggested == null || view.optional)) {
+      for (final path in _trumpActions(view)) {
+        if (rejected.any(
+          (r) =>
+              r.length == path.length &&
+              path.indexed.every((pair) => r[pair.$1] == pair.$2),
+        )) {
+          continue;
+        }
+        considered?.add(path);
+        return path;
+      }
     }
     if (eligible &&
         (!view.optional || _random.nextDouble() < .85 - .4 * p.planning)) {

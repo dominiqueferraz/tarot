@@ -61,12 +61,16 @@ void checkMoveResolution({
             deal.board[at('D4')] = ElementTile.cracked;
           } else if (id == '057') {
             deal.board[at('G2')] = ElementTile.cup2;
-          } else if (id == '053' || id == '068' || id == '072') {
+          } else if (id == '072') {
+            deal.board[at('D5')] = ElementTile.cup2;
+            deal.board[at('C5')] = ElementTile.wand2;
+          } else if (id == '053' || id == '068') {
             deal.board[at('A1')] = ElementTile.cup2;
             deal.board[at('B1')] = ElementTile.wand2;
           }
           final steps = switch (id) {
-            '053' || '068' || '072' => ['A1'],
+            '053' || '068' => ['A1'],
+            '072' => ['D5'],
             '057' => ['G2'],
             '094' => ['D5'],
             '153' => [
@@ -297,6 +301,9 @@ void checkMoveResolution({
               await tester.pump(const Duration(milliseconds: 100));
               await capture(tester, effect);
             }
+          }
+          if (id == '072') {
+            expect(deal.filledCanalCells, contains(at('D4')));
           }
           if (id == '153') {
             expect(deal.stains, contains(deal.size.parseCell('D1')));

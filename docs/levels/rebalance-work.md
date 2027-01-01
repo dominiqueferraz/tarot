@@ -1,16 +1,18 @@
 # Campaign rebalance work list
 
-Use this list for the combined campaign on local main. The [mechanics reference](../mechanics.md) owns gameplay decisions. The [campaign checklist](campaign-checklist.md#introductions--version-130) records results by build. The [validation requirements](../product-requirements.md#level-validation) apply throughout.
+Use this list for the combined campaign on local main. The [mechanics reference](../mechanics.md) owns gameplay decisions. The [campaign checklist](campaign-checklist.md#refill-playtest--version-133) records results by build. The [validation requirements](../product-requirements.md#level-validation) apply throughout.
 
 <a id="resume-here--human-playtesting--version-125"></a>
 
 <a id="resume-here--human-playtesting--version-128"></a>
 
-## Resume here · human playtesting · version 130
+<a id="resume-here--human-playtesting--version-130"></a>
 
-On January 1 the owner requested promotion of the introduction changes with recalibration still paused. Use local main with board version 130. The [playtest baseline](campaign-checklist.md#introductions--version-130) identifies the catalog and checks. Separate these attempts from version 128, especially on the 15 introductions and five practice boards that changed. Keep layouts, tiers, quotas and move limits unchanged during this comparison. The proposed Silver exchange on 259 was never applied.
+## Resume here · human playtesting · version 133
 
-1. Record build and device, prior exposure and whether the player starts fresh or returns. Incompatible runs reset to 001 on version 130. Follow [recording and export](../playthrough-diagnostics.md) before using Reset levels, which deletes the device’s attempt history.
+On January 1 the owner requested promotion of the combined refill changes for playtesting and deferred rebalancing. Use local main with board version 133. The [playtest baseline](campaign-checklist.md#refill-playtest--version-133) identifies the catalog and checks. Separate these attempts from the introduction build (130) and refill pilots (131 and 132). Record whether players can connect incoming pips into longer traces and whether they use or defer authored trumps. Keep layouts, tiers, quotas and move limits unchanged during this comparison. The proposed Silver exchange on 259 was never applied.
+
+1. Record build and device, prior exposure and whether the player starts fresh or returns. Incompatible runs reset to 001 on version 133. Follow [recording and export](../playthrough-diagnostics.md) before using Reset levels, which deletes the device’s attempt history.
 2. Let players progress naturally. Keep first visits, retries, replays, departures, unfinished attempts and compulsory instruction distinct. Report how many players reached each level. Do not count unreached levels as losses.
 3. For the first review, compare actual decisions on 049 and 108 with the simulated bottlenecks. On 049 check Scroll follow-through, coverage from spells, simultaneous goals and what remains with five moves left. On 137 and 191 note whether play ever appears to require an optional power. Keep any strategy explanations for after play.
 4. Compare observations within a build and catalog before drawing conclusions about difficulty. Use only recorded actions and observations, leave unseen alternatives unknown and never reconstruct past deals. Retain wins as well as losses. Check where the simulated strategy diverges before resuming tuning.
@@ -43,7 +45,7 @@ The entries below preserve earlier work and open findings. Their status belongs 
 - [x] Vary totals across 260 deals, including obstacle quantities and Bell scoring units. Preserve the minimum of three, existing seed sources, unlocked mechanics, rank schedule and move bands.
 - [x] Establish a baseline for the first 80 confirmed misses and cracked blanks. The pre-correction draft had zero confirmed misses but 109 raw misses. This does not validate the revised game.
 - [ ] Reconcile the object registry, generated Dart types, planner, schedule, app and blind player. Count sliders and hatching as obstacles without adding counters. Treat Gilding as floor coverage. Verify that the new set of possible combinations is exhausted before a repeat or suit fallback.
-- [ ] Check starting layouts with the live engine. Preserve 001–010 onboarding and compulsory gestures. Count optional guides as free choices. Balance suits per board and across successive draws. Reject supplied solid suit lines, oversized clears and clusters of obstacles. Protect player-created setups.
+- [ ] Check starting layouts with the live engine. Preserve 001–010 onboarding and compulsory gestures. Count optional guides as free choices. Check opening balance and [refill spacing](../mechanics.md#independent-shape-rolls). Reject oversized clears and clusters of obstacles. Protect player-created setups.
 - [ ] Apply the 5% square/rectangle and independent 5% diamond checks to all incoming supply, including assistance, recovery and cascades. Measure actual new legal shapes separately from preserved setups, including rare free openings.
 - [ ] Parcel objective stock. Verify counters include pending scoring units exactly once, release later batches as current pieces clear or moves run short, prefer lower separated locations and check the last batch is playable. Keep growth and floor features out of the refill queue.
 - [ ] Verify Stone, Iron and Shutters stay fixed. Verify Flowers, Cogwheels, Shields, Bells and Mirrors fall, preserving state. Scrolls follow hosts and Elastic ends fall. Test successive falls, rotations, cascades, preview, save/resume and simultaneous effects.

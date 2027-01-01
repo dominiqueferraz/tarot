@@ -199,17 +199,7 @@ extension _ElementRefillSupply on ElementDeal {
         _due(ElementTile.copperOre, columnDraw + x, level.copperEvery)) {
       return _refillTile(ElementTile.copperOre, x);
     }
-    var suit = ElementTile.values[(_seed >> 16) % 4];
-    if (_modernSupply) {
-      final least = _suitDraws.reduce(math.min);
-      for (var k = 0; k < 4; k++) {
-        final option = ElementTile.values[(suit.index + k) % 4];
-        if (_suitDraws[option.index] <= least + 1) {
-          suit = option;
-          break;
-        }
-      }
-    }
+    final suit = ElementTile.values[(_seed >> 16) % 4];
     if (_ranksInRefill.isNotEmpty) {
       final slot = ((_seed >>> 18) * 200) >>> 14;
       if (!legacyCardSupply && slot < 2) {
@@ -235,7 +225,6 @@ extension _ElementRefillSupply on ElementDeal {
         columnDraw % 6 != 5) {
       return ElementTile.values[(level.seed + x ~/ 4) % 4];
     }
-    _suitDraws[suit.index]++;
     return suit;
   }
 
@@ -332,14 +321,13 @@ extension _ElementRefillSupply on ElementDeal {
         return edit(
           changes,
           () =>
-              !(_modernSupply &&
-                  (changes.keys.any(_longLine) ||
-                      outlines.any(
-                        (o) =>
-                            o.path.every(changes.containsKey) &&
-                            (o.diamond ? !diamond : !square) &&
-                            _matching(o),
-                      ))),
+              !_modernSupply ||
+              !outlines.any(
+                (o) =>
+                    o.path.every(changes.containsKey) &&
+                    (o.diamond ? !diamond : !square) &&
+                    _matching(o),
+              ),
         );
       }
 

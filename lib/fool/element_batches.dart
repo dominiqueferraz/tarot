@@ -392,26 +392,6 @@ extension _FreeSupply on ElementDeal {
     }
   }
 
-  bool _longLine(int i) {
-    final t = board[i];
-    if (!t.pip || heldByCover(i)) return false;
-    for (final step in [1, size.columns]) {
-      var length = 1;
-      for (final dir in [-step, step]) {
-        for (
-          int j = i + dir;
-          j >= 0 && j < board.length && board[j] == t;
-          j += dir
-        ) {
-          if (heldByCover(j)) break;
-          if (step == 1 && size.rowOf(j) != size.rowOf(i)) break;
-          if (++length >= 4) return true;
-        }
-      }
-    }
-    return false;
-  }
-
   bool _crowded(int i) {
     final suit = board[i];
     if (!suit.pip || heldByCover(i)) return false;
@@ -425,7 +405,7 @@ extension _FreeSupply on ElementDeal {
           continue;
         }
         group.add(j);
-        if (group.length >= 4) return true;
+        if (group.length >= 6) return true;
       }
     }
     return false;
@@ -433,29 +413,14 @@ extension _FreeSupply on ElementDeal {
 
   void _checkSuppliedShapes(Set<int> incoming, Set<int> priorSalt) {
     final roll = ShapeRefillRoll(puzzle, refillSeed!, moves);
-    final counts = List.of(_suitDraws);
+    final random = math.Random(refillSeed! ^ (moves * 0x9e3779b9) ^ 0x241ef);
     bool denied(ElementOutline o) => o.diamond ? !roll.diamond : !roll.square;
     bool illegal(int i) =>
-        _longLine(i) ||
         _crowded(i) ||
         outlines.any((o) => o.path.contains(i) && denied(o) && _matching(o));
     final locked = <int>{};
-    int alignedCount(int i, ElementTile suit) {
-      var count = 0;
-      for (int j = size.columnOf(i); j < board.length; j += size.columns) {
-        if (j != i && board[j] == suit && !heldByCover(j)) count++;
-      }
-      for (
-        int j = i - size.columnOf(i);
-        j < i - size.columnOf(i) + size.columns;
-        j++
-      ) {
-        if (j != i && board[j] == suit && !heldByCover(j)) count++;
-      }
-      return count;
-    }
 
-    void repair(int i, {bool spread = false}) {
+    void repair(int i) {
       if (heldByCover(i)) return;
       if (!board[i].pip &&
           !(board[i].traceableElement &&
@@ -463,35 +428,26 @@ extension _FreeSupply on ElementDeal {
         return;
       }
       final old = board[i];
-      ElementTile? best;
-      for (int k = 0; k < 4; k++) {
-        final t = ElementTile.values[(_seed + i + k) % 4];
-        if (t == old ||
-            spread &&
-                (alignedCount(i, t) >= alignedCount(i, old) ||
-                    counts[t.index] > counts[old.index] + 1) ||
-            best != null && counts[t.index] >= counts[best.index]) {
-          continue;
-        }
-        board[i] = t;
-        if (!illegal(i)) best = t;
+      final suits = ElementTile.values.take(4).toList()..shuffle(random);
+      for (final suit in suits) {
+        if (suit == old) continue;
+        board[i] = suit;
+        if (illegal(i)) continue;
+        if (!old.pip) _returnStagedTile(old.goalKey);
+        return;
       }
-      board[i] = best ?? old;
-      if (best == null &&
-          !spread &&
-          (old.pip || old.isSulfur || old.isCopper || old.isPhosphorus)) {
+      board[i] = old;
+      if (old.pip || old.isSulfur || old.isCopper || old.isPhosphorus) {
         for (final j in incoming) {
           final other = board[j];
           if (!other.pip || i == j || locked.contains(j) || !_repairSlot(j)) {
             continue;
           }
-          for (final t in ElementTile.values.take(4)) {
+          for (final t in suits) {
             if (t == old) continue;
             board[i] = t;
             board[j] = old;
             if (!illegal(i) && !illegal(j) && !_joinsElement(j)) {
-              counts[other.index]--;
-              counts[t.index]++;
               return;
             }
           }
@@ -524,7 +480,7 @@ extension _FreeSupply on ElementDeal {
           board[i] = other;
           for (final replacement in [
             old,
-            if (old.pip) ...ElementTile.values.take(4).where((t) => t != old),
+            if (old.pip) ...suits.where((t) => t != old),
           ]) {
             board[j] = replacement;
             if (illegal(i) ||
@@ -538,10 +494,6 @@ extension _FreeSupply on ElementDeal {
                 ..remove(j)
                 ..add(i);
               _repeatedSalt = {..._repeatedSalt}..remove(j);
-            }
-            if (replacement != old) {
-              counts[old.index]--;
-              counts[replacement.index]++;
             }
             return;
           }
@@ -561,20 +513,16 @@ extension _FreeSupply on ElementDeal {
           bool rearrange(int start, int budget) {
             final slot = changed.last;
             final previous = board[slot];
-            for (final suit in ElementTile.values.take(4)) {
+            for (final suit in suits) {
               if (suit == previous) continue;
               board[slot] = suit;
               if (!changed.any(illegal)) {
-                counts[previous.index]--;
-                counts[suit.index]++;
                 return true;
               }
               if (budget == 0) continue;
               for (int k = start; k < slots.length; k++) {
                 changed.add(slots[k]);
                 if (rearrange(k + 1, budget - 1)) {
-                  counts[previous.index]--;
-                  counts[suit.index]++;
                   return true;
                 }
                 changed.removeLast();
@@ -587,14 +535,6 @@ extension _FreeSupply on ElementDeal {
           if (!rearrange(0, 1) && slots.length >= 2) rearrange(0, 2);
         }
       }
-      if (best != null) {
-        if (old.pip) {
-          counts[old.index]--;
-        } else {
-          _returnStagedTile(old.goalKey);
-        }
-        counts[best.index]++;
-      }
     }
 
     if (roll.square || roll.diamond) {
@@ -603,14 +543,7 @@ extension _FreeSupply on ElementDeal {
       }
     }
     for (final i in incoming) {
-      if (_longLine(i) || !locked.contains(i) && _crowded(i)) {
-        repair(i);
-      } else if (board[i].pip &&
-          !locked.contains(i) &&
-          _owed(board[i]) <= 0 &&
-          alignedCount(i, board[i]) >= 3) {
-        repair(i, spread: true);
-      }
+      if (!locked.contains(i) && _crowded(i)) repair(i);
     }
     for (final o in outlines) {
       if (!denied(o) || !_matching(o)) continue;
@@ -639,7 +572,6 @@ extension _FreeSupply on ElementDeal {
           .firstOrNull;
       if (i == null || _ranksInRefill.isEmpty) continue;
       final rank = _rankSupply.draw(roll._random.nextInt(_rankSupply.total));
-      counts[board[i].index]--;
       board[i] = board[i].filledCard(rank);
       _forcedCards.add(i);
     }

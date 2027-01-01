@@ -2,6 +2,56 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Refill playtest · version 133
+
+On January 1 the owner requested local promotion for playtesting and deferred rebalancing. This combines the [refill changes](../mechanics.md#independent-shape-rolls) and [immediate trump policy for difficulty runs](../mechanics.md#arcana-reserve) with main at `d0be386`, including Scroll charges, Gilding, spread, input and the revised introductions. The 260-level catalog SHA-256 remains `3ac6026a75a0b67efcc415d65316f75f61085b26955e9a42411e46b46323ea56`. No layout, quota, tier or move limit changed during integration. Incompatible runs reset to 001 with settings and playthrough logs preserved.
+
+- [x] Flutter analysis and 844 tests across 23 suites passed, including both blind suites, save compatibility, recovery, motion, shape availability and the 65% Normal follow-up ceiling. Independent power tests still cover deferral.
+- [ ] The owner deferred difficulty testing. The campaign run was stopped before results. No combined difficulty estimate is available.
+- [ ] In a separate companion escape run, 11 tests passed and the squirrel check on 238 still failed with decision seed 1. The required three-cell path toward home was unavailable after escape.
+- [ ] Independent play on 191 can still exhaust incoming repairs when the player avoids the Pope. Stress runs encountered this on moves 35 and 33. Immediate use in calibration does not solve it for players. Assistance remains unchanged.
+- [ ] Full campaign routes, device play, sound, haptics and human difficulty remain open. Keep the pilot measurements below separate from this build.
+
+## Random suit draws · January 1 · version 132
+
+On `codex/refill-connectivity`, the owner replaced the suit preference and straight-line spacing with [random refill suits](../mechanics.md#independent-shape-rolls). The comparison uses the same campaign, player, immediate trump policy and 32 paired seeds as the version 131 pilot below. Opening layouts, quotas, budgets, arrival streak rules, connected group cap and independent shape rolls are unchanged. No local pair assistance was added.
+
+| Levels | Version 131 first clears | Version 132 first clears |
+|---|---:|---:|
+| Normal | 4,167 / 6,880 | 4,376 / 6,880 |
+| Hard | 314 / 896 | 333 / 896 |
+| Extra Hard | 44 / 224 | 44 / 224 |
+| All affected | 4,525 / 8,000 | 4,753 / 8,000 |
+
+- [x] From 011 to 260, first-attempt wins rose 2.85 percentage points. The approximate 95% interval over 32 paired player means was +1.48 to +4.22 points. Mean moves fell from 28.69 to 28.43. All onboarding results matched. These are simulated first attempts.
+- [x] Using the same neighbour measure as below, isolated incoming pips fell from 65.09% to 54.10% and pips in groups of at least four rose from 3.87% to 9.95%. The denominator changed from 1,044,971 to 1,092,383 supplied pips. Test straight and bent traces of four and five across full refills.
+- [x] Flutter analysis and both blind suites passed (68 tests). Updated the current recovery and shape examples and reran all seven affected cases in an 11-test focused pass.
+- [ ] The audit wrapper timed out at 15 minutes. The direct `dart test/blind_difficulty.dart --choices --check` run completed all 260 rows with 512 first attempts each and failed the band and Press usage checks. Every deal had wins. Both groups confirmed 123 levels below and 47 above their bands. Another 41 missed without confirmation. The remaining 49 were in range. Press use on 196 missed the target. The 250 affected levels went from 72,697 to 76,739 wins in 128,000 attempts (56.79% to 59.95%). Normal went from 60.89% to 64.06%, Hard from 34.67% to 37.77% and Extra Hard from 19.42% to 22.68%. Onboarding stayed at 99.24%. No budgets or goals retuned.
+- [x] The measured 63.85% Normal follow-up rate exceeded the former 60% ceiling. After the [January 1 owner revision](../product-requirements.md#level-validation) to 65%, all 14 shape availability tests passed on version 132, including the 24 experienced-player runs. Both independent 5% roll checks passed. No newly supplied outline appeared on a denied roll. Gameplay was unchanged by the ceiling revision.
+- [ ] The independent no-power stress diagnostic on 191 found a failed move repair on turn 34 with seed 138. The owner retained authored trumps and immediate use during difficulty runs. No changes to the independent move requirement.
+- [ ] Reconcile concurrent main changes, including Scrolls, Gilding, input and the revised introductions, before promotion. Combined routes, mobile play, feedback checks and human difficulty remain open.
+
+## Refill spacing experiment · January 1 · version 131
+
+Branch `codex/refill-connectivity` uses the 260 deals at `9623802` for both arms. The changed [spacing](../mechanics.md#independent-shape-rolls) breaks saved move sequences. The branch version moved past concurrent playtest versions. No quotas, layouts, budgets, suit weights, trump placements or recovery rules changed. The owner clarified that [difficulty runs](../mechanics.md#arcana-reserve) should use every available trump immediately. Keep the individual power and deferral tests separate. The following comparison replaces the exploratory runs with other power policies.
+
+- [x] Matched 32 personal-style average players, seeds 0–15 and 10000–10015, one visit to each deal in sequence with campaign pace, learning and the audit refill draws. All 320 onboarding results matched. From 011 to 260, 1,062 losses became wins and 1,051 wins became losses. The net gain was 11 wins in 8,000 visits. Mean paid moves changed from 28.71 to 28.69. The approximate 95% interval on the win-rate change across 32 paired player means is −0.94 to +1.22 percentage points. These are simulations and the pilot cannot validate individual tiers.
+
+| First attempts | Group spacing from four | Group spacing from six |
+|---|---:|---:|
+| Normal | 4,169 / 6,880 | 4,167 / 6,880 |
+| Hard | 304 / 896 | 314 / 896 |
+| Extra Hard | 41 / 224 | 44 / 224 |
+| All affected | 4,514 / 8,000 | 4,525 / 8,000 |
+
+- [x] Count exposed incoming suit pips on unfinished boards after compulsory guidance, including the last teaching fall. Of 1,022,702 and 1,044,971 pips respectively, 66.20% and 65.09% had no matching side neighbour. The share in groups of at least four connected through unfenced sides rose from 0.58% to 3.87%. Groups may branch. This measures connections, not executed traces.
+- [x] For the first four seeds of each group, 170,809 of 261,747 supplied pips were isolated. Of those, 160,938 had a different exposed suit pip across an unfenced side. For 134,194, another incoming pip could supply that suit without moving the neighbour. This is a candidate count before checking both swap locations, shape denials, cooldowns, stock or streaks. No swaps applied.
+- [x] Retained the row and column check. Dropping it in an earlier independent-play trial left another outline available after 62.66% of Normal shape strokes, above the 60% limit. The shape rolls themselves remained independent.
+- [x] Flutter analysis, 68 blind checks, 117 campaign, refill, shape and save checks and 126 power, move ordering and calibration checks passed. Exercise all trumps including both Popess orientations in the difficulty player and its retry copy. Keep direct Pope shots distinct from predicting hidden chains.
+- [ ] The full campaign audit completed and failed the difficulty and usage gates. All 260 deals had wins. The two 256-player groups confirmed 167 misses (129 below and 38 above). Another 39 estimates were outside the band without confirmation and 54 were in range. Press use on 223 and rectangle use on 141 failed the usage checks. With immediate trumps the affected deals had 72,697 wins in 128,000 attempts (56.79%). Normal had 60.89%, Hard 34.67% and Extra Hard 19.42%. Onboarding had 99.24%. These are absolute rates for the experiment. Only the matched pilot above measures the effect of spacing. No per-level retuning in this comparison.
+- [ ] Independent play stress runs on 191 exposed unresolved move recovery failures with the Pope present. With prior campaign decisions from seed 46, refill seeds 433 and 2715 failed on turns 34 and 29. With decision and refill seed 890 on that deal, a single arrival failed on turn 35. The new simulation priority does not repair human play that defers powers. No exception or extra assistance introduced.
+- [ ] Reconcile concurrent Scroll, Gilding, input and introduction changes and the save version before promotion. Combined route validation, mobile checks, feedback in motion and human difficulty remain open.
+
 ## Introductions · version 130
 
 On January 1 the owner excluded spreaders and Gilding from levels introducing anything else. See [practice and rotation](../product-requirements.md#practice-and-rotation). This branch includes the combined Scroll and Gilding work at e313448. Catalog SHA-256 is `3ac6026a75a0b67efcc415d65316f75f61085b26955e9a42411e46b46323ea56`. Use save version 130 to distinguish these boards from the separate refill-connectivity work using 129.

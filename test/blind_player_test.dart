@@ -994,17 +994,14 @@ void main() {
     () {
       final deal = ElementDeal(puzzles[14], refillSeed: 95);
       final at = deal.size.parseCell;
-      for (final step
-          in 'A1 B1;D1 D2;G1 G2;A2 A3;E2 F2;F1 F2;F3 G3;E2 F2;G4 G5'.split(
-            ';',
-          )) {
-        expect(deal.play(step.split(' ').map(at).toList()), isTrue);
-      }
       final corners = 'A1 G1 G3 A3'.split(' ').map(at).toList();
-      final hits = shapeHits(visible(deal), corners, Tile.coin, diamond: false);
+      for (final i in corners) {
+        deal.board[i] = ElementTile.wand;
+      }
+      final hits = shapeHits(visible(deal), corners, Tile.wand, diamond: false);
       expect(deal.scrolls, containsAll([at('B4'), at('F4')]));
-      expect(hits, containsAll([at('B2'), at('C2'), at('D2'), at('F2')]));
-      expect(hits.intersection({at('B4'), at('F4'), at('C4')}), isEmpty);
+      expect(hits, containsAll([at('B2'), at('F2'), at('C2'), at('D2')]));
+      expect(hits.intersection({at('B4'), at('F4'), at('C5')}), isEmpty);
       expect(hits, deal.inspect([...corners, corners.first])!.firstImpact);
     },
   );
@@ -1558,6 +1555,28 @@ void main() {
     );
   });
 
+  test('difficulty players and retries use every available trump first', () {
+    for (final trump in ElementTile.values.where((t) => t.trump)) {
+      final deal = ElementDeal(puzzles[190]);
+      final cross = deal.board.indexOf(ElementTile.pope);
+      final card = deal.size.parseCell('G3');
+      deal.board[cross] = trump;
+      deal.board[card] = ElementTile.coin2;
+      final player = calibrationPlayer(Persona.average, 7);
+      for (final trial in [player, player.fork()]) {
+        final path = trial.choose(visible(deal))!;
+        final action = deal.inspect(path)!;
+        expect(deal.usesOptionalPower(action), isTrue, reason: trump.name);
+        if (trump == ElementTile.pope) {
+          expect(path, [card]);
+          expect(action.resolutions.any((wave) => wave.echoOrigin != null), isTrue);
+        } else {
+          expect(path.first, cross, reason: trump.name);
+        }
+      }
+    }
+  });
+
   test('only the compulsory Fool is used on 019', () {
     final puzzle = puzzles[18];
     for (final persona in Persona.values) {
@@ -1579,7 +1598,7 @@ void main() {
     }
   });
 
-  test('calibration actions replay without any reserve stock or awards', () {
+  test('independent actions replay without any reserve stock or awards', () {
     final player = BlindPlayer(Persona.average, 4);
     for (final puzzle in puzzles) {
       player.beginDeal(4);
@@ -1641,15 +1660,21 @@ void main() {
     expect(batch.suppliedCells.any((i) => batch.board[i].rings), isTrue);
     expect(batch.usesOptionalPower(batch.inspect([at('G7')])!), isFalse);
 
-    for (final (level, seed) in [(137, 30), (191, 46)]) {
+    var repairedWithSaltPending = false;
+    for (final (level, seed, campaign) in [
+      (137, 30, true),
+      (191, 46, true),
+      (191, 453, false),
+    ]) {
       final history = CampaignPace();
-      final player = calibrationPlayer(Persona.average, seed);
+      final player = BlindPlayer(Persona.average, seed, style: calibrationStyle);
       var observed = false;
-      for (final (i, puzzle) in puzzles.take(level).indexed) {
+      final deals = campaign ? puzzles.take(level) : [puzzles[level - 1]];
+      for (final (i, puzzle) in deals.indexed) {
         player.beginDeal(seed);
-        final refill = puzzle.elements.chooseRefillSeed(
-          Random(seed ^ (i * 0x9e3779b9)),
-        );
+        final refill = campaign
+            ? puzzle.elements.chooseRefillSeed(Random(seed ^ (i * 0x9e3779b9)))
+            : seed;
         final deal = CampaignLaunch(puzzle, history).start(refillSeed: refill);
         playBlind(
           puzzle,
@@ -1657,22 +1682,22 @@ void main() {
           history: history,
           startingDeal: deal,
           decisionSeed: seed,
-          onTurn: i + 1 != level ? null : (_, stroke, _, _) {
+          onTurn: i + 1 != deals.length ? null : (_, stroke, _, _) {
             expect(stroke.resolutions.any((w) => w.echoOrigin != null), isFalse);
             if (deal.finished) return;
             final options = deal.options(followOptionalGuide: false);
             expect(options.any((a) => !deal.usesOptionalPower(a)), isTrue);
-            if (level == 137) {
-              observed |= deal.board.contains(ElementTile.pope);
-            } else {
-              observed |= deal.repairedMove &&
+            observed |= deal.board.contains(ElementTile.pope);
+            if (level == 191) {
+              repairedWithSaltPending |= deal.repairedMove &&
                   deal.pendingUnits(ElementTile.salt) > 0;
             }
           },
         );
       }
-      expect(observed, isTrue, reason: 'Boundary not exercised on $level');
+      expect(observed, isTrue, reason: 'Pope missing on $level');
     }
+    expect(repairedWithSaltPending, isTrue);
   });
 
   test('every persona can finish every deal and replay deterministically', () {

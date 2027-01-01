@@ -891,7 +891,7 @@ PuzzleDefinition readCompanionBoard(
 class PuzzleCatalog {
   PuzzleCatalog._(this.puzzles);
 
-  static const boardVersion = 130;
+  static const boardVersion = 133;
   static const assetPath = 'assets/puzzles/elements.json';
   static const _clearedPrefix = 'cleared:';
   final List<PuzzleDefinition> puzzles;

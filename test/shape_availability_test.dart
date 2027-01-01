@@ -42,7 +42,7 @@ void main() {
 
   test('118 prevents incoming Sulfur from completing a denied diamond', () {
     final puzzle = catalog.puzzles[117];
-    const seed = 0;
+    const seed = 14;
     ElementDeal supply(bool complete) {
       final d = ElementDeal(puzzle, refillSeed: seed);
       while (d.moves < 29) {
@@ -223,6 +223,44 @@ void main() {
     }
   });
 
+  test('random suit draws allow straight and bent traces', () {
+    final puzzle = board('016');
+    final path = 'A1 B1 B2 A2 A1'
+        .split(' ')
+        .map(puzzle.size.parseCell)
+        .toList();
+    final counts = List.filled(4, 0);
+    final sizes = <int>{};
+    final straight = <int>{};
+    for (var seed = 0; seed < 4096; seed++) {
+      final roll = ShapeRefillRoll(puzzle, seed, 1);
+      if (roll.square || roll.diamond) continue;
+      final deal = ElementDeal(puzzle, refillSeed: seed);
+      expect(deal.play(path), isTrue);
+      for (final i in deal.suppliedCells) {
+        final suit = deal.board[i];
+        if (suit.pip) counts[suit.index]++;
+      }
+      for (final action in deal.options(traceDepth: 5, includeShapes: false)) {
+        if (action.kind != ElementMove.trace) continue;
+        final cells = action.path;
+        if (!cells.every((i) => deal.board[i].pip)) continue;
+        if (cells.map(deal.size.rowOf).toSet().length == 1 ||
+            cells.map(deal.size.columnOf).toSet().length == 1) {
+          straight.add(cells.length);
+        } else {
+          sizes.add(cells.length);
+        }
+      }
+    }
+    expect(sizes, containsAll([4, 5]));
+    expect(straight, containsAll([4, 5]));
+    final total = counts.reduce((a, b) => a + b);
+    for (final count in counts) {
+      expect(count / total, closeTo(.25, .03));
+    }
+  });
+
   test('square and diamond rolls are independent on a full refill', () {
     final controlBoard = board('009');
     final early = board('010'), squares = board('011'), both = board('016');
@@ -327,8 +365,8 @@ void main() {
   );
 
   for (final (number, seed, square, diamond, label, route) in [
-    (15, 10, true, false, 'D2', 'A1 B1;D1 D2'),
-    (16, 46, true, true, 'G3', 'C1 D2 C3 B2 C1;B4 C5 B6 A5 B4;A1 G1 G2 A2 A1'),
+    (15, 333, true, false, 'D1', 'A1 B1;D1 D2'),
+    (16, 12932, true, true, 'D2', 'C1 D2 C3 B2 C1'),
     (16, 13, false, true, 'B2', 'C1 D2 C3 B2 C1'),
   ]) {
     test(
@@ -463,12 +501,12 @@ void main() {
     }
     expect(rectangles / turns, lessThan(.70));
     expect(diamonds / eligible, lessThan(.20));
-    expect(consecutive / afterShape, lessThan(.60));
     expect(afterSquare, greaterThan(200));
     expect(rolls / turns, inInclusiveRange(.045, .055));
     expect(diamondRolls / eligible, inInclusiveRange(.045, .055));
     expect(newSquares, inInclusiveRange(1, rolls));
     expect(newDiamonds, inInclusiveRange(1, diamondRolls));
     expect(retained, greaterThan(0));
+    expect(consecutive / afterShape, lessThan(.65));
   });
 }

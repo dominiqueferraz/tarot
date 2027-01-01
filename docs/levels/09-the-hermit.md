@@ -1,6 +1,6 @@
 # IX · The Hermit · 201–220
 
-## Playable deals · version 130
+## Playable deals · version 133
 
 On 213 and 217 check the [combined Echoes](../mechanics.md#the-bell) from a Flower hitting a Bell twice, including the ordinary pip fallback.
 

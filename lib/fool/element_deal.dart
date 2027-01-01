@@ -366,7 +366,7 @@ class ElementDeal {
   Set<int> get forcedCards => Set.unmodifiable(_forcedCards);
   Set<int> get shapeSupport => Set.unmodifiable(_shapeSupport);
   Set<int> get suppliedCells => Set.unmodifiable(_landed);
-  final _suitDraws = [0, 0, 0, 0];
+
   int pendingUnits(ElementTile goal) {
     if (goal.type.supply == SupplyKind.collectible) {
       return _deferred.where((t) => t.goalKey == goal).length;
@@ -2223,7 +2223,7 @@ class ElementDeal {
     growthResponse = null;
     _forcedCards.clear();
     final priorSalt = _previousSalt;
-    final countsBefore = _modernSupply ? List.of(_suitDraws) : null;
+
     final incoming = _settleStroke(stroke, showSpread: showSpread);
     if (_substantialRefills < 3) {
       for (final wave in stroke.resolutions) {
@@ -2508,7 +2508,7 @@ class ElementDeal {
     }
     finishShapes?.call();
     _revealScrolls();
-    if (countsBefore != null &&
+    if (_modernSupply &&
         !finished &&
         moves >= puzzle.compulsoryMoves &&
         _landed.isNotEmpty) {
@@ -2536,13 +2536,6 @@ class ElementDeal {
       finalCheck: true,
       edit: edit,
     );
-    if (countsBefore != null && !finished) {
-      for (final i in _landed) {
-        final t = board[i];
-        if (t.pip) countsBefore[t.index]++;
-      }
-      _suitDraws.setAll(0, countsBefore);
-    }
     if (moves == legacySaltMoves) {
       for (var i = 0; i < board.length; i++) {
         if (board[i] == ElementTile.legacySemi) board[i] = ElementTile.semi;

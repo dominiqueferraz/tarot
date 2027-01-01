@@ -32,6 +32,7 @@ BlindPlayer calibrationPlayer(
   persona,
   seed,
   interest: interest,
+  immediateTrumps: true,
   style: style,
   delayedLearning: delayedLearning,
 );
@@ -121,7 +122,9 @@ Result playBlind(
           'options at trace depth 4',
         );
       }
-      if (!allowOptionalPowers && triggersOptionalRite(d, path)) {
+      if (!player.immediateTrumps &&
+          !allowOptionalPowers &&
+          triggersOptionalRite(d, path)) {
         rejected.add(path);
         continue;
       }

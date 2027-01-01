@@ -917,7 +917,6 @@ extension ElementCascade on ElementDeal {
       ..addEntries(
         other._pending.entries.map((e) => MapEntry(e.key, List.of(e.value))),
       );
-    _suitDraws.setAll(0, other._suitDraws);
     _landed
       ..clear()
       ..addAll(other._landed);

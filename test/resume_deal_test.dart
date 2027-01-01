@@ -55,7 +55,7 @@ void main() {
       }
       String? saved;
       Future<void> save(String? value) async => saved = value;
-      var active = ActiveDeal(puzzle, save, refillRandom: Random(number));
+      var active = ActiveDeal(puzzle, save, refillRandom: Random(0));
       for (var count = 1; count <= pairs; count++) {
         final deal = active.elements;
         while (deal.elasticPaths.isEmpty && !deal.finished) {

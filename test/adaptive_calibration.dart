@@ -189,7 +189,7 @@ class TrialDeal extends ElementDeal {
         if (path == null || rejected.length >= 32) {
           throw StateError('Stalled ${puzzle.id} turn $moves');
         }
-        if (triggersOptionalRite(this, path)) {
+        if (!player.immediateTrumps && triggersOptionalRite(this, path)) {
           rejected.add(path);
           continue;
         }

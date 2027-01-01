@@ -98,8 +98,7 @@ extension _ElementRecovery on ElementDeal {
           continue;
         }
         if (edit({slot: suit}, () {
-          if (_longLine(slot) ||
-              _crowded(slot) ||
+          if (_crowded(slot) ||
               outlines.any((o) => o.path.contains(slot) && _matching(o))) {
             return false;
           }
@@ -418,7 +417,7 @@ extension _ElementRecovery on ElementDeal {
   bool _validRepair(Iterable<int> changed) {
     if (_modernSupply && moves >= puzzle.compulsoryMoves) {
       final roll = ShapeRefillRoll(puzzle, refillSeed!, moves);
-      if (changed.any((i) => _longLine(i) || _crowded(i)) ||
+      if (changed.any(_crowded) ||
           outlines.any(
             (o) =>
                 !(o.diamond ? roll.diamond : roll.square) &&
@@ -780,7 +779,7 @@ extension _ElementRecovery on ElementDeal {
 
   bool _safeFollowUp(int slot) {
     if (!_modernSupply) return true;
-    if (_longLine(slot) || _crowded(slot)) return false;
+    if (_crowded(slot)) return false;
     final roll = ShapeRefillRoll(puzzle, refillSeed!, moves);
     return !outlines.any(
       (o) =>
