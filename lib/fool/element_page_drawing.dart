@@ -397,7 +397,9 @@ extension _BoardDrawing on _ElementPageState {
         : _showSuggestions && widget.puzzle.id == ArcanaReserve.debut
         ? (deal.moves == 0 ? s.reserveSetup : s.reserveCascade)
         : hint(s, guided);
-    final preview = path.isEmpty ? null : deal.inspect(path);
+    final preview = _cancelOnRelease || path.isEmpty
+        ? null
+        : deal.inspect(path);
     final openingHint = guided == null ? _openingHint(s) : null;
     final displayed = guided ?? preview;
     final held = preview != null && deal.followsLesson(preview)
@@ -1541,6 +1543,28 @@ extension _BoardDrawing on _ElementPageState {
                       ),
                     ),
                   ),
+              if (_cancelOnRelease)
+                Positioned.fromRect(
+                  rect: Rect.fromCenter(
+                    center: centerOf(path.last),
+                    width: pitch * .52,
+                    height: pitch * .52,
+                  ),
+                  child: DecoratedBox(
+                    key: const Key('trace-cancel'),
+                    decoration: BoxDecoration(
+                      color: const Color(0xff962f31),
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white, width: 2),
+                    ),
+                    child: Icon(
+                      Icons.close,
+                      color: Colors.white,
+                      size: pitch * .38,
+                      semanticLabel: s.cancel,
+                    ),
+                  ),
+                ),
               if (still != null || highlights.isNotEmpty)
                 Positioned.fill(
                   key: still == null

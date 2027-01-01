@@ -282,6 +282,10 @@ extension _BoardInput on _ElementPageState {
         return;
       }
       final tip = end / pitch;
+      bool nearEndpoint() =>
+          (tip.dx - size.columnOf(path.last) - .5).abs() <= .68 &&
+          (tip.dy - size.rowOf(path.last) - .5).abs() <= .68;
+
       bool grazesInvalidCard(int cell) {
         if (event.kind != ui.PointerDeviceKind.touch ||
             path.length < 2 ||
@@ -289,18 +293,14 @@ extension _BoardInput on _ElementPageState {
             path.contains(cell)) {
           return false;
         }
-        final last = path.last;
-        if ((tip.dx - size.columnOf(last) - .5).abs() > .68 ||
-            (tip.dy - size.rowOf(last) - .5).abs() > .68) {
-          return false;
-        }
+        if (!nearEndpoint()) return false;
         final current = deal.inspect(path);
         if (current == null || !deal.followsLesson(current)) return false;
         final extended = deal.inspect([...path, cell]);
         return extended == null || !deal.followsLesson(extended);
       }
 
-      if (sweepStroke(
+      final changed = sweepStroke(
         size,
         path,
         start / pitch,
@@ -313,8 +313,10 @@ extension _BoardInput on _ElementPageState {
         visit: (cell) =>
             !grazesInvalidCard(cell) &&
             _visit(cell, sampledAt: event.timeStamp),
-      )) {
-        _updateBoard(() {});
+      );
+      final cancel = path.length > 1 && !nearEndpoint();
+      if (changed || cancel != _cancelOnRelease) {
+        _updateBoard(() => _cancelOnRelease = cancel);
       }
     }
 
@@ -401,12 +403,14 @@ extension _BoardInput on _ElementPageState {
         if (touch != null && before != null && !listEquals(before, path)) {
           touch['beforeUp'] = before.map(size.cellLabel).toList();
         }
+        final cancel = _cancelOnRelease;
         _endPointer();
         final release = e.localPosition / pitch;
         final missed =
             (_tracingBand || _tracingLion) &&
             size.cellAt(release.dx.floor(), release.dy.floor()) != path.last;
-        if (missed ||
+        if (cancel ||
+            missed ||
             path.length == 1 &&
                 (!withinTapSlop ||
                     deal.board[path.first] == ElementTile.lovers)) {

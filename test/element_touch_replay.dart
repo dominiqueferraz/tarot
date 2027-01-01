@@ -751,6 +751,26 @@ Future<void> checkShapeHaptics(
     for (var lesson = 0; lesson < count; lesson++) {
       final path = deal.lesson!;
       final targets = deal.inspect(path)!.firstImpact;
+      if (holdMilliseconds == 0) {
+        final drag = await tester.startGesture(center(path.first));
+        for (final cell in path.skip(1)) {
+          await drag.moveTo(center(cell));
+        }
+        await tester.pump();
+        expect(impacts.last, shapePulse);
+        impacts.clear();
+        final end = center(path.last);
+        await drag.moveTo(end + (end - center(path[path.length - 2])));
+        await tester.pump();
+        expect(find.byKey(const Key('trace-cancel')), findsOneWidget);
+        await drag.up();
+        await tester.pumpAndSettle();
+        expect(impacts, isEmpty);
+        expect(
+          find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+          findsOneWidget,
+        );
+      }
       for (final cancel in [true, false]) {
         impacts.clear();
         final offset = id == '016' ? Offset(.46 * pitch, 0) : Offset.zero;

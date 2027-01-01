@@ -762,7 +762,7 @@
   "elementGoalRule": "Cleared pips count toward their suit’s goal. The counters show what remains. Finish every goal before you run out of moves. Some goals arrive in batches. The counters include pieces still to come.",
   "companionRule": "Start on the animal. Step onto a neighbouring pip or trace one suit. Lift to move and clear the path. Enter home from beside it or finish a trace there. If an animal escapes, guide it home again.",
   "shapeCardsRule": "Exposed numbered cards inside fire. With suit corners, exposed numbered cards of that suit fire too. Exposed ordinary blanks inside become Twos of that suit.",
-  "elementTrace": "Drag through two or more pips of one suit. Move along rows and columns and turn as you go. Lift to clear them and let new pieces fall. Retrace your path to undo it. Lift at the start to cancel.",
+  "elementTrace": "Drag through two or more pips of one suit along rows and columns. Lift to clear them. Trace back to undo. To cancel, lift at the start or turn diagonally and lift when × appears.",
   "elementTraceStop": "A suit trace stops at the first element it reaches. Only that element takes a direct hit.",
   "elementCardRule": "Trace two or more matching pips into a blank. They count toward the suit goal and make a card of that suit. Its rank is the number of pips. Tap it to fire. If a shape cannot fit, a numbered card can arrive instead.",
   "elementBlastAbsorption": "A blast fills an ordinary blank with the firing suit, one rank lower. A Two leaves one pip. A later blast can fire the new card.",

@@ -138,10 +138,35 @@ void checkMoveResolution({
           final turn = route == 'turn';
           final ordinary = id == '001';
           expect(action.cascades, !panel && !turn && !ordinary && id != '240');
+          final cancel = find.byKey(const Key('trace-cancel'));
+          if (ordinary) {
+            final attempt = await tester.startGesture(center(path.first));
+            await attempt.moveTo(center(path.last));
+            await attempt.moveTo(center(at('C3')));
+            await tester.pump();
+            expect(cancel, findsOneWidget);
+            if (fast && !reduced) await capture?.call(tester, 'trace-cancel');
+            await attempt.up();
+            await tester.pumpAndSettle();
+            expect(cancel, findsNothing);
+            expect(deal.moves, 0);
+            expect(
+              tester.widget<TraceHalo>(find.byType(TraceHalo)).path,
+              isEmpty,
+            );
+          }
           final drag = await tester.startGesture(center(path.first));
           for (final i in path.skip(1)) {
             await drag.moveTo(center(i));
             await tester.pump();
+          }
+          if (ordinary) {
+            await drag.moveTo(center(at('C3')));
+            await tester.pump();
+            expect(cancel, findsOneWidget);
+            await drag.moveTo(center(path.last));
+            await tester.pump();
+            expect(cancel, findsNothing);
           }
           await drag.up();
           await tester.pump();

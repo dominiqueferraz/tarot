@@ -2,6 +2,14 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Invalid turn cancellation · version 134
+
+January 1 on `codex/void-trace` from `9af3b58`. The [stroke change](../mechanics.md#playable-fool-prologue) affects pointer input only. Legal moves, catalog, saves and calibration are unchanged.
+
+- [x] On 001 the iPhone simulator and Android emulator showed the ×, cancelled on release without spending a move and accepted the trace after returning to its endpoint. Android also passed normal speed and reduced motion. Stroke input, board UI and localized help passed in the widget harness.
+- [x] On both mobile platform variants the centred square on 001 and diamond on 016 closed, showed the × on moving away and cancelled without a release pulse or move. Haptics were checked through platform calls.
+- [ ] The existing off-centre 016 closure assertions failed on both platform variants after the centred checks. Five Strength tests and three 153 resolution tests also failed. All ten failures reproduced on unchanged source at `9af3b58`. Physical feedback remains unchecked. The promotion run passed Flutter analysis and 100 of 110 tests across the six affected suites, with the same ten failures.
+
 ## Reserve-only trumps · version 134
 
 The January 1 owner decision on [trump supply](../mechanics.md#arcana-reserve) removes 98 repeat placements on 82 boards. The catalog on `codex/reserve-only` starts from `aebdbbb` and has SHA-256 `476b67b5c7c36f986dd2a28e740a555caed86ae9e93f6fe5a22bb5084a718d1c`. Each vacated cell holds a suit pip. Only 019 has a second trump in its lesson. The new save version resets incompatible runs to 001, retaining settings and playthrough logs.

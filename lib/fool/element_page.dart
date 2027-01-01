@@ -310,6 +310,7 @@ class _ElementPageState extends State<ElementPage>
   void _updateBoard(VoidCallback change) => setState(change);
 
   Offset? previousSample;
+  bool _cancelOnRelease = false;
   final _touches = <int, TouchTrace>{};
   final _restingTouches = <int, Offset>{};
   bool withinTapSlop = false;
@@ -453,6 +454,7 @@ class _ElementPageState extends State<ElementPage>
   void _endPointer() {
     pointer = null;
     previousSample = null;
+    _cancelOnRelease = false;
     _touches.clear();
     _restingTouches.clear();
     _otherTouch = null;
