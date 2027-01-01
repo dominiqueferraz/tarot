@@ -34,7 +34,7 @@ On 053 Mercury and Gilding share the board with Salt, Sulfur and Scrolls. Only M
 | 074 | Normal | 8 × 8 | 36 | 3 salt, 3 stone, 3 mercury, 3 sulfur, 3 scroll, 3 shutter, 4 canal | 0 |
 | 075 | Hard | 8 × 8 | 24 | 3 mercury, 3 stone, 3 salt, 3 sulfur, 58 gilding, 3 shutter | 0 |
 
-**052 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** With the extra beads at G7 and C8, C6 is the first source. After A1–A2 turns B6 into a bead, trace B6–C6. This collects two of three Mercury. The second hint mentions that Mercury evaporates slowly. Neither guided stroke demonstrates it. The player decides how to contain the remaining spill under the [Mercury rule](../mechanics.md#playable-city-archive).
+**052 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** With the extra beads at G7 and C8, C6 is the first source. After A1–A2 turns B6 into a bead, trace B6–C6. This collects two of three Mercury. The first hint explains spread and mentions slow evaporation. The second teaches tracing two beads together and offers ending a suit trace on a bead as another way to collect it. Neither guided stroke demonstrates it. The player decides how to contain the remaining spill under the [Mercury rule](../mechanics.md#playable-city-archive).
 
 On 055, the [wildcard](../mechanics.md#wildcard-balls) regression uses supply seed 0. Tap A3 and trace D5–D6 to collect two Mercury. This is a test draw only. The 066 clear route was renewed after correcting how Transmute compares element corners.
 
@@ -60,7 +60,7 @@ Every row is an authored playtest. The four suits continue through the supply. N
 | Place | Role | Goals | Decision and payoff |
 |---|---|---|---|
 | 051 · Quarantine Niche | Owlet debut | Owlet, Salt, Sulfur, Threes | Fly from F6 over the gap at E6 and on to C6. Leave a landing for the flight to A3. |
-| 052 · Spill Ledger | Debut · Mercury | Salt, Sulfur, Mercury, Twos | Watch the Coin at B6 turn silver, then trace the four beads through E6. |
+| 052 · Spill Ledger | Debut · Mercury | Salt, Sulfur, Mercury, Twos | Watch B6 turn silver, then trace B6–C6 to collect both beads. |
 | 053 · Parcel Hatch | Reprise | Fours, Salt, Coins | F7 creates wildcards. E1–F1 opens a lane. Wand stamp A4, slide F4 → E5. |
 | 054 · Wax Cabinet | Combination | Twos, Sulfur | Fill the Wand stamp at B8 from the bottom row or start with the diamond around G2. |
 | 055 · Book Returns | Rest | Threes, Salt, Coins | F3–E3–D3–C3 builds a card. D5–D6 opens a lane. Slide A1 → B2. |

@@ -206,10 +206,12 @@ void main() {
   }
   for (final language in ['en', 'pt', 'es']) {
     final s = lookupAppLocalizations(Locale(language));
-    final twoSentenceHints = {
-      'gildingHint': s.gildingHint,
+    final elementReminders = {
       'elementSulfurHint': s.elementSulfurHint,
-      'archiveMercuryHint': s.archiveMercuryHint,
+      'archiveMercuryTrace': s.archiveMercuryTrace,
+      'phosphorusHint': s.phosphorusHint,
+      'antimonyHint': s.antimonyHint,
+      'zincHint': s.zincHint,
       'orchardCopperHint': s.orchardCopperHint,
       'bridgeFirstHit': s.bridgeFirstHit,
       'foundryTinHint': s.foundryTinHint,
@@ -217,6 +219,24 @@ void main() {
       'chariotLeadHint': s.chariotLeadHint,
       'justiceGoldHint': s.justiceGoldHint,
     };
+    final twoSentenceHints = {
+      ...elementReminders,
+      'gildingHint': s.gildingHint,
+      'archiveMercuryHint': s.archiveMercuryHint,
+    };
+    test('element actions precede suit alternatives in $language', () {
+      final suit = switch (language) {
+        'pt' => 'de naipe',
+        'es' => 'de palo',
+        _ => 'suit trace',
+      };
+      expect(s.archiveMercuryHint.toLowerCase(), isNot(contains(suit)));
+      for (final hint in elementReminders.values) {
+        final sentences = hint.toLowerCase().split('. ');
+        expect(sentences.first, isNot(contains(suit)), reason: hint);
+        expect(sentences.last, contains(suit), reason: hint);
+      }
+    });
     test('hint sentence counts in $language', () {
       final messages = jsonDecode(
         File('lib/l10n/app_$language.arb').readAsStringSync(),

@@ -2,6 +2,10 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Element actions and suit alternatives · January 1 · version 123
+
+- [x] On codex/element-core-hints based on 8e33a56, checked the [element reminders](../product-requirements.md#teaching) across all 12 debuts and the repeat on 235 in English, Portuguese and Spanish. The focused run passed 57 of 59 checks. Portuguese and Spanish Tin covered C3. After shortening those prompts and refining Spanish Antimony, all 18 checks in the affected subset passed, including the wording checks in each language. Flutter analysis and the live 052 iPhone simulator check passed. No change to guided inputs or gameplay. No calibration.
+
 ## Full sentences in element hints · January 1 · version 123
 
 - [x] On codex/hint-sentences based on 241d833, checked the [two-sentence hints](../product-requirements.md#teaching) and scanned all 1,046 messages per language in English, Portuguese and Spanish for parentheses and em dashes. None remain in the message catalogs. The Settings build number retains its numeric formatting. Flutter analysis, 56 focused checks and the live 052 iPhone simulator check passed. No gameplay changes or calibration.
