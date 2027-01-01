@@ -2,6 +2,16 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Fixed Gilding and side hits · January 1 · version 127
+
+The owner corrected [Gilding contact and placement](../mechanics.md#water-and-obstacles) across all 60 affected levels. This branch starts at 9623802. Catalog SHA-256 is `e43d5b070bfed44b47888fa079d97c1fbf8f813c666483c6197ff551b44d4738`.
+
+- 021 retains E4. Of 59 newly specified squares, 58 use the level’s default preview placement. On 049 the expert player found no clear in 512 draws with C3. A7 beside the lower Scrolls gave a current clear. This search establishes playability only. Move limits, goal quantities and supply settings are unchanged.
+- [x] Compare settled preview and fresh play on all 260 levels, including the guide, pieces, covers, floor, companion positions and counters. No other variation appeared. No live opening starts with a Zinc discharge. Verify the full range of refill draws and different first arrivals independently.
+- [x] Check the first Gilding lesson by tracing, declining and firing the Sword Two from D3. E3 and D4 touch E4. The counter falls from 47 to 42. Check each numbered rank, Scroll rays, mixed groups, direct powers, later waves, connected shape removals, masks, normal and reduced motion and English, Portuguese and Spanish teaching.
+- [x] Flutter analysis found no issues. All 603 checks in 12 suites passed, including both blind suites, current clears across all 260 deals, opening Zinc, Zinc after rotation, Whirlwind beside Gilding and the surviving Mirror and Shield after gravity. Current saves resume and incompatible runs reset, including between deals.
+- [ ] Keep difficulty bands, human comparison and physical device feedback open. The full two-cohort audit was stopped during the human playtest pause. No estimate from that run is used. Reconcile the separate Scroll work on version 126, including its spell effects, blind estimates and save version, before any combined promotion.
+
 ## Human playtesting · version 125
 
 The owner requested local promotion without recalibration and excluded the separate board-size experiment. This build combines the 260-deal rebalance with main through 3f8ef07. Use the [human playtest plan](rebalance-work.md#resume-here--human-playtesting--version-125). Catalog SHA-256 is `8a3fa048b23ef2a8ff9f98afb28ea6ae2aad699429efdcf03c48ac9d88e6fcab`.

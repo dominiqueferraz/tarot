@@ -679,6 +679,7 @@
     },
     {
       "id": "023",
+      "tuning": {"gildedCell": "F1"},
       "scene": "landingTable",
       "textKey": "landingTable",
       "board": [
@@ -774,7 +775,7 @@
     },
     {
       "id": "026",
-      "tuning": {"hint": "sulfur", "lessonSupply": {"2": {"C2": "coin"}}},
+      "tuning": {"gildedCell": "B2", "hint": "sulfur", "lessonSupply": {"2": {"C2": "coin"}}},
       "scene": "winter025",
       "textKey": "firstEmber",
       "gilding": true,
@@ -846,6 +847,7 @@
     },
     {
       "id": "028",
+      "tuning": {"gildedCell": "E6"},
       "scene": "winter028",
       "textKey": "painterBasin",
       "board": [
@@ -938,6 +940,7 @@
     },
     {
       "id": "031",
+      "tuning": {"gildedCell": "C7"},
       "scene": "winter031",
       "textKey": "stoneMortar",
       "board": [
@@ -1071,7 +1074,7 @@
     },
     {
       "id": "035",
-      "tuning": {"masterFloor": 21, "supportDisabled": true},
+      "tuning": {"gildedCell": "A6", "masterFloor": 21, "supportDisabled": true},
       "scene": "winter035",
       "textKey": "heavyPress",
       "board": [
@@ -1138,6 +1141,7 @@
     },
     {
       "id": "037",
+      "tuning": {"gildedCell": "E3"},
       "scene": "winter037",
       "textKey": "pastTheBend",
       "board": [
@@ -1280,7 +1284,7 @@
     },
     {
       "id": "041",
-      "tuning": {"reserve": {"scroll": {"D2": "", "D4": "", "D3": ""}}},
+      "tuning": {"gildedCell": "A2", "reserve": {"scroll": {"D2": "", "D4": "", "D3": ""}}},
       "scene": "winter041",
       "textKey": "looseType",
       "board": [
@@ -1459,7 +1463,7 @@
     },
     {
       "id": "046",
-      "tuning": {"reserve": {"scroll": {"C3": "", "D5": ""}, "#": {"D4": "O", "E3": "O"}}},
+      "tuning": {"gildedCell": "E4", "reserve": {"scroll": {"C3": "", "D5": ""}, "#": {"D4": "O", "E3": "O"}}},
       "scene": "winter046",
       "textKey": "printerLamp",
       "scrolls": ["E4", "B6", "C3", "D5"],
@@ -1521,7 +1525,7 @@
     },
     {
       "id": "048",
-      "tuning": {"reserve": {"scroll": {"G5": "", "F5": ""}}},
+      "tuning": {"gildedCell": "A5", "reserve": {"scroll": {"G5": "", "F5": ""}}},
       "scene": "winter048",
       "textKey": "twoDoors",
       "scrolls": [
@@ -1559,7 +1563,7 @@
     },
     {
       "id": "049",
-      "tuning": {"masterFloor": 14, "reserve": {"scroll": {"B5": "", "A7": "", "B6": ""}}},
+      "tuning": {"gildedCell": "A7", "masterFloor": 14, "reserve": {"scroll": {"B5": "", "A7": "", "B6": ""}}},
       "scene": "winter049",
       "textKey": "printersError",
       "board": [
@@ -1604,7 +1608,7 @@
     },
     {
       "id": "050",
-      "tuning": {"reserve": {"scroll": {"D6": "", "E5": "", "D7": ""}}},
+      "tuning": {"gildedCell": "F1", "reserve": {"scroll": {"D6": "", "E5": "", "D7": ""}}},
       "scene": "winter050",
       "textKey": "signPainter",
       "board": [
@@ -1704,7 +1708,7 @@
     },
     {
       "id": "053",
-      "tuning": {"reserve": {"scroll": {"F1": "", "E2": "", "E1": "", "D1": ""}, "m": {"G5": "S", "E4": "S", "A2": "C"}}},
+      "tuning": {"gildedCell": "E6", "reserve": {"scroll": {"F1": "", "E2": "", "E1": "", "D1": ""}, "m": {"G5": "S", "E4": "S", "A2": "C"}}},
       "scene": "archive053",
       "textKey": "archive053",
       "board": [
@@ -1733,7 +1737,7 @@
     },
     {
       "id": "054",
-      "tuning": {"masterFloor": 18, "supportMoves": 1, "reserve": {"#": {"B3": "S", "G3": "O"}, "m": {"C2": "C", "D3": "S"}}},
+      "tuning": {"gildedCell": "G3", "masterFloor": 18, "supportMoves": 1, "reserve": {"#": {"B3": "S", "G3": "O"}, "m": {"C2": "C", "D3": "S"}}},
       "scene": "archive054",
       "textKey": "archive054",
       "board": [
@@ -1767,7 +1771,7 @@
     },
     {
       "id": "055",
-      "tuning": {"reserve": {"scroll": {"G5": "", "F4": ""}, "#": {"F6": "S", "E6": "W", "E5": "W"}, "m": {"F3": "C", "E3": "S"}}},
+      "tuning": {"gildedCell": "H7", "reserve": {"scroll": {"G5": "", "F4": ""}, "#": {"F6": "S", "E6": "W", "E5": "W"}, "m": {"F3": "C", "E3": "S"}}},
       "scene": "archive055",
       "textKey": "archive055",
       "board": [
@@ -1812,7 +1816,7 @@
     },
     {
       "id": "056",
-      "tuning": {"reserve": {"scroll": {"C2": "", "D2": "", "B3": ""}, "#": {"D3": "W", "B2": "C"}}},
+      "tuning": {"gildedCell": "D1", "reserve": {"scroll": {"C2": "", "D2": "", "B3": ""}, "#": {"D3": "W", "B2": "C"}}},
       "scene": "archive056",
       "textKey": "archive056",
       "board": [
@@ -1902,7 +1906,7 @@
     },
     {
       "id": "059",
-      "tuning": {"reserve": {"scroll": {"D5": "", "E4": ""}, "#": {"G5": "S", "E6": "W"}, "m": {"B3": "W", "C3": "W"}}},
+      "tuning": {"gildedCell": "E4", "reserve": {"scroll": {"D5": "", "E4": ""}, "#": {"G5": "S", "E6": "W"}, "m": {"B3": "W", "C3": "W"}}},
       "scene": "archive059",
       "textKey": "archive059",
       "board": [
@@ -1944,7 +1948,7 @@
     },
     {
       "id": "060",
-      "tuning": {"reserve": {"#": {"D7": "C", "B6": "C", "B5": "S"}, "scroll": {"B3": "", "F2": ""}, "m": {"E5": "W", "D5": "S"}}},
+      "tuning": {"gildedCell": "A3", "reserve": {"#": {"D7": "C", "B6": "C", "B5": "S"}, "scroll": {"B3": "", "F2": ""}, "m": {"E5": "W", "D5": "S"}}},
       "scene": "archive060",
       "textKey": "archive060",
       "board": [
@@ -1975,7 +1979,7 @@
     },
     {
       "id": "061",
-      "tuning": {"reserve": {"scroll": {"A2": "", "A3": ""}, "#": {"C4": "O", "D3": "W", "D2": "W"}, "m": {"A6": "W", "B7": "C", "C7": "C"}}},
+      "tuning": {"gildedCell": "B2", "reserve": {"scroll": {"A2": "", "A3": ""}, "#": {"C4": "O", "D3": "W", "D2": "W"}, "m": {"A6": "W", "B7": "C", "C7": "C"}}},
       "scene": "archive061",
       "textKey": "archive061",
       "board": [
@@ -2042,7 +2046,7 @@
     },
     {
       "id": "063",
-      "tuning": {"reserve": {"scroll": {"D5": "", "E5": ""}, "#": {"D4": "C", "C4": "C"}}},
+      "tuning": {"gildedCell": "D3", "reserve": {"scroll": {"D5": "", "E5": ""}, "#": {"D4": "C", "C4": "C"}}},
       "scene": "archive063",
       "textKey": "archive063",
       "board": [
@@ -2102,7 +2106,7 @@
     },
     {
       "id": "065",
-      "tuning": {"reserve": {"scroll": {"D3": "", "C3": ""}, "shutter": {"E5": "", "D2": "", "C6": ""}, "#": {"D5": "O", "C4": "C"}}},
+      "tuning": {"gildedCell": "E7", "reserve": {"scroll": {"D3": "", "C3": ""}, "shutter": {"E5": "", "D2": "", "C6": ""}, "#": {"D5": "O", "C4": "C"}}},
       "scene": "archive065",
       "textKey": "archive065",
       "board": [
@@ -2206,7 +2210,7 @@
     },
     {
       "id": "068",
-      "tuning": {"reserve": {"scroll": {"C5": "", "E4": "", "D2": ""}, "#": {"B5": "W", "C4": "W", "B3": "C"}, "m": {"F3": "O", "F4": "S", "F5": "O"}}},
+      "tuning": {"gildedCell": "B8", "reserve": {"scroll": {"C5": "", "E4": "", "D2": ""}, "#": {"B5": "W", "C4": "W", "B3": "C"}, "m": {"F3": "O", "F4": "S", "F5": "O"}}},
       "scene": "archive068",
       "textKey": "archive068",
       "scrolls": ["D2", "E3", "E4", "E5", "C5"],
@@ -2296,7 +2300,7 @@
     },
     {
       "id": "071",
-      "tuning": {"reserve": {"scroll": {"C5": "", "D5": "", "F4": ""}, "shutter": {"G3": "", "F3": ""}, "#": {"C4": "O", "E5": "S"}, "m": {"G3": "O", "F3": "C"}}},
+      "tuning": {"gildedCell": "H1", "reserve": {"scroll": {"C5": "", "D5": "", "F4": ""}, "shutter": {"G3": "", "F3": ""}, "#": {"C4": "O", "E5": "S"}, "m": {"G3": "O", "F3": "C"}}},
       "scene": "archive071",
       "textKey": "archive071",
       "board": [
@@ -2408,7 +2412,7 @@
     },
     {
       "id": "074",
-      "tuning": {"reserve": {"scroll": {"E5": "", "E6": ""}, "shutter": {"E4": "", "B5": ""}, "#": {"D6": "C", "C5": "W", "C4": "W"}, "m": {"D3": "W", "E4": "S"}}},
+      "tuning": {"gildedCell": "G1", "reserve": {"scroll": {"E5": "", "E6": ""}, "shutter": {"E4": "", "B5": ""}, "#": {"D6": "C", "C5": "W", "C4": "W"}, "m": {"D3": "W", "E4": "S"}}},
       "scene": "archive074",
       "textKey": "archive074",
       "board": [
@@ -2440,7 +2444,7 @@
     },
     {
       "id": "075",
-      "tuning": {"masterFloor": 16, "supportMoves": 0, "reserve": {"shutter": {"E3": "", "E5": "", "D3": ""}, "#": {"D6": "O", "C5": "S", "C4": "W", "D4": "S"}, "m": {"D3": "S", "E3": "S"}}},
+      "tuning": {"gildedCell": "B2", "masterFloor": 16, "supportMoves": 0, "reserve": {"shutter": {"E3": "", "E5": "", "D3": ""}, "#": {"D6": "O", "C5": "S", "C4": "W", "D4": "S"}, "m": {"D3": "S", "E3": "S"}}},
       "scene": "archive075",
       "textKey": "archive075",
       "board": [
@@ -2571,7 +2575,7 @@
     },
     {
       "id": "079",
-      "tuning": {"reserve": {"scroll": {"D5": "", "C5": ""}, "#": {"H4": "O", "E3": "C", "C3": "C"}}},
+      "tuning": {"gildedCell": "E6", "reserve": {"scroll": {"D5": "", "C5": ""}, "#": {"H4": "O", "E3": "C", "C3": "C"}}},
       "scene": "orchard079",
       "textKey": "orchard079",
       "board": [
@@ -2637,7 +2641,7 @@
     },
     {
       "id": "081",
-      "tuning": {"reserve": {"scroll": {"E4": "", "D6": ""}, "m": {"D2": "C", "E3": "W"}}},
+      "tuning": {"gildedCell": "F2", "reserve": {"scroll": {"E4": "", "D6": ""}, "m": {"D2": "C", "E3": "W"}}},
       "scene": "orchard081",
       "textKey": "orchard081",
       "board": [
@@ -2829,7 +2833,7 @@
     },
     {
       "id": "086",
-      "tuning": {"hint": "seven", "reserve": {"shutter": {"D3": "", "D5": ""}}},
+      "tuning": {"gildedCell": "G3", "hint": "seven", "reserve": {"shutter": {"D3": "", "D5": ""}}},
       "scene": "orchard086",
       "textKey": "orchard086",
       "shutters": [
@@ -2867,7 +2871,7 @@
     },
     {
       "id": "087",
-      "tuning": {"reserve": {"scroll": {"C4": "", "C5": ""}, "shutter": {"E5": "", "D4": ""}, "m": {"E4": "O", "E5": "W", "D3": "S", "D4": "O"}}},
+      "tuning": {"gildedCell": "E2", "reserve": {"scroll": {"C4": "", "C5": ""}, "shutter": {"E5": "", "D4": ""}, "m": {"E4": "O", "E5": "W", "D3": "S", "D4": "O"}}},
       "scene": "orchard087",
       "textKey": "orchard087",
       "scrolls": [
@@ -2913,7 +2917,7 @@
     },
     {
       "id": "088",
-      "tuning": {"masterFloor": 14, "supportEffort": 82, "supportAfter": 32, "supportMoves": 1},
+      "tuning": {"gildedCell": "D3", "masterFloor": 14, "supportEffort": 82, "supportAfter": 32, "supportMoves": 1},
       "scene": "orchard088",
       "textKey": "orchard088",
       "board": [
@@ -3013,7 +3017,7 @@
     },
     {
       "id": "091",
-      "tuning": {"reserve": {"shutter": {"C4": "", "E4": ""}, "#": {"E6": "C", "D1": "W"}}},
+      "tuning": {"gildedCell": "E4", "reserve": {"shutter": {"C4": "", "E4": ""}, "#": {"E6": "C", "D1": "W"}}},
       "scene": "orchard091",
       "textKey": "orchard091",
       "board": [
@@ -3190,7 +3194,7 @@
     },
     {
       "id": "096",
-      "tuning": {"reserve": {"scroll": {"D6": "", "E5": ""}, "shutter": {"F5": "", "F6": ""}, "m": {"F5": "O", "E4": "O", "C4": "C", "F6": "C"}}},
+      "tuning": {"gildedCell": "H2", "reserve": {"scroll": {"D6": "", "E5": ""}, "shutter": {"F5": "", "F6": ""}, "m": {"F5": "O", "E4": "O", "C4": "C", "F6": "C"}}},
       "scene": "orchard096",
       "textKey": "orchard096",
       "board": [
@@ -3270,7 +3274,7 @@
     },
     {
       "id": "098",
-      "tuning": {"reserve": {"m": {"C4": "S", "D5": "C"}}},
+      "tuning": {"gildedCell": "G2", "reserve": {"m": {"C4": "S", "D5": "C"}}},
       "scene": "orchard098",
       "textKey": "orchard098",
       "board": [
@@ -3299,7 +3303,7 @@
     },
     {
       "id": "099",
-      "tuning": {"reserve": {"scroll": {"E4": "", "D5": ""}}},
+      "tuning": {"gildedCell": "F6", "reserve": {"scroll": {"E4": "", "D5": ""}}},
       "scene": "orchard099",
       "textKey": "orchard099",
       "board": [
@@ -3541,7 +3545,7 @@
     },
     {
       "id": "106",
-      "tuning": {"reserve": {"scroll": {"D3": "", "D4": ""}}},
+      "tuning": {"gildedCell": "D2", "reserve": {"scroll": {"D3": "", "D4": ""}}},
       "scene": "bridge106",
       "textKey": "bridge106",
       "board": [
@@ -3931,7 +3935,7 @@
     },
     {
       "id": "117",
-      "tuning": {"masterFloor": 9},
+      "tuning": {"gildedCell": "A4", "masterFloor": 9},
       "scene": "bridge117",
       "textKey": "bridge117",
       "board": [
@@ -4167,7 +4171,7 @@
     },
     {
       "id": "123",
-      "tuning": {"reserve": {"scroll": {"E3": "", "B7": "", "F4": ""}}},
+      "tuning": {"gildedCell": "D5", "reserve": {"scroll": {"E3": "", "B7": "", "F4": ""}}},
       "scene": "foundry123",
       "textKey": "foundry123",
       "board": [
@@ -4309,6 +4313,7 @@
     },
     {
       "id": "127",
+      "tuning": {"gildedCell": "F7"},
       "scene": "foundry127",
       "textKey": "foundry127",
       "board": [
@@ -4492,7 +4497,7 @@
     },
     {
       "id": "132",
-      "tuning": {"reserve": {"m": {"E3": "W", "B5": "C"}}},
+      "tuning": {"gildedCell": "F5", "reserve": {"m": {"E3": "W", "B5": "C"}}},
       "scene": "foundry132",
       "textKey": "foundry132",
       "board": [
@@ -4537,7 +4542,7 @@
     },
     {
       "id": "133",
-      "tuning": {"reserve": {"scroll": {"B3": "", "G1": "", "C6": ""}, "#": {"D4": "S", "A6": "O", "F5": "C", "B8": "S", "E7": "W", "F6": "C"}}},
+      "tuning": {"gildedCell": "B2", "reserve": {"scroll": {"B3": "", "G1": "", "C6": ""}, "#": {"D4": "S", "A6": "O", "F5": "C", "B8": "S", "E7": "W", "F6": "C"}}},
       "scene": "foundry133",
       "textKey": "foundry133",
       "board": [
@@ -4729,7 +4734,7 @@
     },
     {
       "id": "138",
-      "tuning": {"masterFloor": 17, "supportMoves": 0},
+      "tuning": {"gildedCell": "F5", "masterFloor": 17, "supportMoves": 0},
       "scene": "foundry138",
       "textKey": "foundry138",
       "vines": [
@@ -5007,7 +5012,7 @@
     },
     {
       "id": "145",
-      "tuning": {"reserve": {"scroll": {"D3": "", "F3": ""}}},
+      "tuning": {"gildedCell": "F2", "reserve": {"scroll": {"D3": "", "F3": ""}}},
       "scene": "lovers145",
       "textKey": "lovers145",
       "board": [
@@ -5219,7 +5224,7 @@
     },
     {
       "id": "150",
-      "tuning": {"reserve": {"scroll": {"D3": "", "C3": "", "E4": ""}, "shutter": {"C4": "", "C2": ""}}},
+      "tuning": {"gildedCell": "C7", "reserve": {"scroll": {"D3": "", "C3": "", "E4": ""}, "shutter": {"C4": "", "C2": ""}}},
       "scene": "lovers150",
       "textKey": "lovers150",
       "board": [
@@ -5484,7 +5489,7 @@
     },
     {
       "id": "157",
-      "tuning": {"reserve": {"|": {"F7": "S"}}},
+      "tuning": {"gildedCell": "B4", "reserve": {"|": {"F7": "S"}}},
       "scene": "lovers157",
       "textKey": "lovers157",
       "board": [
@@ -5699,7 +5704,7 @@
     },
     {
       "id": "163",
-      "tuning": {"reserve": {"scroll": {"C5": "", "D5": ""}, "p": {"D1": "O", "E1": "C"}}},
+      "tuning": {"gildedCell": "C2", "reserve": {"scroll": {"C5": "", "D5": ""}, "p": {"D1": "O", "E1": "C"}}},
       "scene": "chariot163",
       "textKey": "chariot163",
       "vines": ["E1", "B1", "D1", "D4"],
@@ -5762,6 +5767,7 @@
     },
     {
       "id": "165",
+      "tuning": {"gildedCell": "F5"},
       "scene": "chariot165",
       "textKey": "chariot165",
       "board": [
@@ -5790,7 +5796,7 @@
     },
     {
       "id": "166",
-      "tuning": {"reserve": {"shutter": {"E3": "", "E4": "", "E6": ""}, "#": {"C2": "W", "D7": "S", "F3": "W", "D3": "O"}, "|": {"G1": "C", "D2": "W"}}},
+      "tuning": {"gildedCell": "A2", "reserve": {"shutter": {"E3": "", "E4": "", "E6": ""}, "#": {"C2": "W", "D7": "S", "F3": "W", "D3": "O"}, "|": {"G1": "C", "D2": "W"}}},
       "scene": "chariot166",
       "textKey": "chariot166",
       "shutters": ["E6", "E5", "E4", "E3", "D4"],
@@ -6177,7 +6183,7 @@
     },
     {
       "id": "177",
-      "tuning": {"reserve": {"[": {"F2": "W", "F4": "C"}}},
+      "tuning": {"gildedCell": "G1", "reserve": {"[": {"F2": "W", "F4": "C"}}},
       "scene": "chariot177",
       "textKey": "chariot177",
       "board": [
@@ -6403,7 +6409,7 @@
     },
     {
       "id": "183",
-      "tuning": {"reserve": {"|": {"E3": "S", "G4": "C"}, "[": {"D6": "O", "D4": "O"}, "q": {"C1": "C"}}},
+      "tuning": {"gildedCell": "D7", "reserve": {"|": {"E3": "S", "G4": "C"}, "[": {"D6": "O", "D4": "O"}, "q": {"C1": "C"}}},
       "scene": "justice183",
       "textKey": "justice183",
       "board": [
@@ -6523,7 +6529,7 @@
     },
     {
       "id": "186",
-      "tuning": {"reserve": {"#": {"H3": "S", "C1": "O", "G6": "O", "G4": "W"}, "q": {"F3": "O"}, "m": {"H5": "S", "D4": "W"}}},
+      "tuning": {"gildedCell": "G7", "reserve": {"#": {"H3": "S", "C1": "O", "G6": "O", "G4": "W"}, "q": {"F3": "O"}, "m": {"H5": "S", "D4": "W"}}},
       "scene": "justice186",
       "textKey": "justice186",
       "board": [
@@ -7045,6 +7051,7 @@
     },
     {
       "id": "199",
+      "tuning": {"gildedCell": "F3"},
       "scene": "justice199",
       "textKey": "justice199",
       "board": [
@@ -7382,7 +7389,7 @@
     },
     {
       "id": "207",
-      "tuning": {"reserve": {"?": {"G5": "C", "C4": "C", "B3": "O"}}},
+      "tuning": {"gildedCell": "E4", "reserve": {"?": {"G5": "C", "C4": "C", "B3": "O"}}},
       "scene": "hermit207",
       "textKey": "hermit207",
       "board": [
@@ -7529,7 +7536,7 @@
     },
     {
       "id": "211",
-      "tuning": {"reserve": {"|": {"E4": "W"}}},
+      "tuning": {"gildedCell": "C6", "reserve": {"|": {"E4": "W"}}},
       "scene": "hermit211",
       "textKey": "hermit211",
       "board": [
@@ -7897,7 +7904,7 @@
     },
     {
       "id": "220",
-      "tuning": {"reserve": {"flower": {"B2": "S", "G6": "S", "B4": "W", "G2": "C"}, "#": {"F5": "W", "F3": "W"}}},
+      "tuning": {"gildedCell": "D1", "reserve": {"flower": {"B2": "S", "G6": "S", "B4": "W", "G2": "C"}, "#": {"F5": "W", "F3": "W"}}},
       "scene": "hermit220",
       "textKey": "hermit220",
       "board": [
@@ -8090,7 +8097,7 @@
     },
     {
       "id": "225",
-      "tuning": {"reserve": {"shutter": {"D1": "", "G4": "", "E1": "", "D4": ""}, "flower": {"F2": "O", "C2": "O", "D3": "S", "F3": "C"}, "m": {"H4": "O", "D1": "C", "F8": "O", "E1": "W"}}},
+      "tuning": {"gildedCell": "F7", "reserve": {"shutter": {"D1": "", "G4": "", "E1": "", "D4": ""}, "flower": {"F2": "O", "C2": "O", "D3": "S", "F3": "C"}, "m": {"H4": "O", "D1": "C", "F8": "O", "E1": "W"}}},
       "scene": "wheel225",
       "textKey": "wheel225",
       "board": [
@@ -8122,6 +8129,7 @@
     },
     {
       "id": "226",
+      "tuning": {"gildedCell": "B6"},
       "scene": "wheel226",
       "textKey": "wheel226",
       "board": [
@@ -8315,7 +8323,7 @@
     },
     {
       "id": "231",
-      "tuning": {"reserve": {"]": {"F4": "O", "C3": "O"}, "q": {"B2": "C"}}},
+      "tuning": {"gildedCell": "D1", "reserve": {"]": {"F4": "O", "C3": "O"}, "q": {"B2": "C"}}},
       "scene": "wheel231",
       "textKey": "wheel231",
       "board": [
@@ -8701,7 +8709,7 @@
     },
     {
       "id": "240",
-      "tuning": {"reserve": {"flower": {"G2": "W", "A6": "W", "E2": "O", "D2": "O"}, "#": {"B4": "S", "G7": "W", "F6": "C"}, "p": {"E1": "S", "D1": "O"}}},
+      "tuning": {"gildedCell": "H4", "reserve": {"flower": {"G2": "W", "A6": "W", "E2": "O", "D2": "O"}, "#": {"B4": "S", "G7": "W", "F6": "C"}, "p": {"E1": "S", "D1": "O"}}},
       "scene": "wheel240",
       "textKey": "wheel240",
       "board": [
@@ -8935,6 +8943,7 @@
     },
     {
       "id": "246",
+      "tuning": {"gildedCell": "C4"},
       "scene": "strength246",
       "textKey": "strength246",
       "board": [
@@ -9138,7 +9147,7 @@
     },
     {
       "id": "251",
-      "tuning": {"reserve": {"[": {"C4": "W", "A4": "C", "D4": "O"}, "q": {"C3": "S"}}},
+      "tuning": {"gildedCell": "F6", "reserve": {"[": {"C4": "W", "A4": "C", "D4": "O"}, "q": {"C3": "S"}}},
       "scene": "strength251",
       "textKey": "strength251",
       "board": [

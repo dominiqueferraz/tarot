@@ -48,12 +48,55 @@ void main() {
     expect(visible(d).size.gilded, d.gilded);
   });
 
-  test('023 varies the gilded square across its playable area', () {
-    final seen = <int>{};
-    for (var seed = 0; seed < 1000 && seen.length < 43; seed++) {
-      seen.add(ElementDeal(puzzles[22], refillSeed: seed).gilded.single);
+  test('all settled openings are independent of the refill draw', () {
+    List<Object?> opening(ElementDeal deal) {
+      final view = visible(deal);
+      final x = view.size;
+      return [
+        deal.board,
+        view.board,
+        view.hint,
+        view.goals,
+        view.anchored,
+        x.gilded,
+        x.stains,
+        x.vines,
+        x.facing,
+        x.scrolls,
+        x.scrollDirections,
+        x.halfOpenScrolls,
+        x.shutters,
+        x.openShutters,
+        x.flowers,
+        x.bellMarks,
+        x.wallStrength,
+        x.canalGates,
+        x.occupied,
+        x.fences,
+        x.lanes,
+        deal.animalCell,
+        deal.homeCell,
+        deal.progress,
+        deal.inscriptions,
+        deal.filledCanalCells,
+        deal.presses,
+        deal.secondFoal,
+        deal.harnessed,
+      ];
     }
-    expect(seen, hasLength(43));
+
+    for (final puzzle in puzzles) {
+      final a = ElementDeal(puzzle);
+      final b = ElementDeal(
+        puzzle,
+        refillSeed: puzzle.elements.seed ^ 0x519cab,
+      );
+      expect(opening(b), opening(a), reason: puzzle.id);
+      if (a.level.gilding) {
+        expect(a.size.cellLabel(a.gilded.single), a.level.tuning.gildedCell);
+        expect(a.masked, isNot(contains(a.gilded.single)));
+      }
+    }
   });
 
   test('gilding estimates include the whole outline', () {
@@ -87,9 +130,11 @@ void main() {
     }
     d.gilded
       ..clear()
-      ..add(2);
+      ..add(9);
     final view = visible(d);
     final shot = d.inspect([4])!;
+    expect(shot.firstImpact, isNot(contains(9)));
+    expect(d.gildingWave(shot, 0), shot.firstImpact);
     expect(
       gildingEstimate(view, [4], shot.firstImpact),
       d.gildingWave(shot, 0).difference(d.gilded),
@@ -117,7 +162,10 @@ void main() {
   });
 
   test('gilding reaches the visible Ink surface without exposing its host', () {
-    final deal = ElementDeal(puzzles[164], refillSeed: 0);
+    final deal = ElementDeal(puzzles[164]);
+    deal.gilded
+      ..clear()
+      ..add(deal.size.parseCell('F3'));
     final view = visible(deal);
     final path = ['D1', 'E1', 'E2', 'E3'].map(deal.size.parseCell).toList();
     expect(view.board[path.last], Tile.water);

@@ -149,6 +149,30 @@ void main() {
     }
   });
 
+  testWidgets('a Sword Two gilds its whole cross from side hits on 021', (
+    tester,
+  ) async {
+    await open(tester, '021', 'en', 42);
+    final d = tester
+        .widget<ElementPage>(find.byType(ElementPage))
+        .active!
+        .elements;
+    await dragStroke(tester, 'D3 D2 D1', size: d.size);
+    expect(d.gilded, {d.size.parseCell('E4')});
+    expect(d.board[d.size.parseCell('D3')], ElementTile.sword2);
+    await dragStroke(tester, 'D3', size: d.size);
+    expect(
+      d.gilded.map(d.size.cellLabel),
+      unorderedEquals(['E4', 'D2', 'C3', 'D3', 'E3', 'D4']),
+    );
+    for (final i in d.gilded) {
+      expect(
+        find.byKey(ValueKey('gilded-${d.size.cellLabel(i)}')),
+        findsOneWidget,
+      );
+    }
+  });
+
   testWidgets('tracing away from Gilding connects in reverse', (tester) async {
     await open(tester, '021');
     final d = tester

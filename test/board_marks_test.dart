@@ -40,6 +40,7 @@ ElementDeal board(
           ?extraCover: ['A1'],
           'maxRank': 10,
           'seed': 41,
+          if (mark == 'gilding') 'tuning': {'gildedCell': 'A1'},
           'goals': {
             'W': 40,
             if (salt) 'a': 4,
@@ -800,10 +801,7 @@ void main() {
       final path = [25, 26, 27];
       final stroke = d.inspect(path)!;
       expect(stroke.resolutions.single.spellPaths, hasLength(2));
-      expect(
-        d.gildingWave(stroke, 0),
-        start == 36 ? <int>{} : stroke.firstImpact,
-      );
+      expect(d.gildingWave(stroke, 0), stroke.firstImpact);
     }
   });
 
@@ -852,14 +850,37 @@ void main() {
     expect(d.gilded, isNot(contains(27)));
   });
 
-  test('passing beside Gilding with a blast does not connect it', () {
+  test('a side hit away from the origin connects the entire blast', () {
     final d = golden(21);
     d.board[27] = ElementTile.cup4;
     final shot = d.inspect([27])!;
     expect(shot.firstImpact, contains(29));
     expect(shot.firstImpact, isNot(contains(21)));
     expect(d.play([27]), isTrue);
-    expect(d.gilded, {21});
+    expect(d.gilded, {21, ...shot.firstImpact});
+  });
+
+  test('each rank connects through side hits but not diagonals alone', () {
+    for (var rank = 2; rank <= 10; rank++) {
+      final d = golden(0);
+      d.board[27] = ElementTile.cup.filledCard(rank);
+      final shot = d.inspect([27])!;
+      final hits = shot.firstImpact;
+      final sides = hits.expand(d.size.neighbours).toSet()..removeAll(hits);
+      expect(sides, isNotEmpty);
+      for (var cell = 0; cell < d.board.length; cell++) {
+        if (hits.contains(cell)) continue;
+        d.gilded
+          ..clear()
+          ..add(cell);
+        final expected = sides.contains(cell) ? hits : <int>{};
+        expect(
+          d.gildingWave(shot, 0),
+          expected,
+          reason: 'rank $rank, cell $cell',
+        );
+      }
+    }
   });
 
   test('direct powers spread from a side or through a distant target', () {
@@ -1168,33 +1189,34 @@ void main() {
     expect(d.gilded, hits);
     expect(d.progress[ElementTile.gilding], hits.length);
   });
-  test('a falling card can start beside gold after an unconnected blast', () {
-    for (final startsBesideGold in [false, true]) {
+  test('a falling card can hit beside gold after an unconnected blast', () {
+    for (final hitsBesideGold in [false, true]) {
       final d = golden(0);
       d.board[27] = ElementTile.cup2;
       d.board[19] = ElementTile.cup3;
       final shot = d.inspect([27])!;
       final origin = shot.resolutions[1].origin!;
       expect(origin, isNot(19));
-      if (startsBesideGold) {
+      if (hitsBesideGold) {
+        expect(shot.waveImpact(1), isNot(contains(origin + 10)));
         d.gilded
           ..clear()
-          ..add(origin + 1);
+          ..add(origin + 10);
       }
       expect(d.gildingWave(shot, 0), isEmpty);
       expect(d.play([27]), isTrue);
       expect(
         d.gilded,
-        startsBesideGold ? {origin + 1, ...shot.waveImpact(1)} : {0},
+        hitsBesideGold ? {origin + 10, ...shot.waveImpact(1)} : {0},
       );
     }
   });
-  test('a spark does not gild untraced members of the group', () {
-    final d = golden(1, sulfur: true);
+  test('a spark connects through an untraced group hit', () {
+    final d = golden(3, sulfur: true);
     d.board[0] = d.board[2] = ElementTile.salt;
     d.board[1] = ElementTile.sulfur;
     expect(d.play([0, 1]), isTrue);
-    expect(d.gilded, {0, 1});
+    expect(d.gilded, {0, 1, 2, 3});
   });
   test('seeds hit obstacles then goals then cards and arm numbered cards', () {
     final d = board('flower', ['A1'], 1, sulfur: true);

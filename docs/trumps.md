@@ -4,9 +4,9 @@ The element campaign includes twelve board trumps, from the Fool through Strengt
 
 ## Gilding
 
-Apply the [Gilding rule](mechanics.md#water-and-obstacles) to the Popess’s sweep, Strength’s circle, the Chariot’s exposed targets and the Hermit’s isolated pips. The Lovers fire from the heart. The Pope repeats a connected blast with its connection intact. An Emperor starting on or beside Gilding connects every order. Otherwise check each ordered card where it fires, including contact with Gilding from earlier waves.
+Check the source and every impact for [Gilding contact](mechanics.md#water-and-obstacles) on the Popess’s sweep, Strength’s circle, the Chariot’s exposed targets and the Hermit’s isolated pips. The Lovers fire from the heart. The Pope repeats a connected blast with its connection intact. An Emperor starting on or beside Gilding connects every order. Otherwise check each ordered card where it fires, including contact with Gilding from earlier waves.
 
-The Fool, Magician, Empress and Justice rearrange or change pieces without spreading Gilding. The Wheel rotates existing Gilding with the board.
+The Fool, Magician, Empress and Justice rearrange or change pieces without spreading Gilding. The Wheel rotates existing Gilding with the board. Any subsequent Zinc arc checks the rotated floor.
 
 ## The Fool in the redesign
 

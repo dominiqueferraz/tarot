@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 125
+## Playable deals · version 127
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -84,7 +84,7 @@ With the final opening, the two average-player cohorts cleared 196 and 203 of 25
 | 016 · The Drawbridge | Demonstrate Purification and compare actual first refills. Check whether the player can repeat the taught solution without reading the new board. |
 | 019 · Lamp and Line | Follow and decline the optional diamond after the required shuffle. Test the [second Fool](../trumps.md#the-fool-in-the-redesign) with a tap, another trace and a cancelled touch. |
 | 020 · The Mooring | With the [reserve](../mechanics.md#arcana-reserve) unlocked, show the optional charging example. Check charge on a miss, stock on an award, an alternative opening and the earned card at victory. Skip the lesson when playing ahead without the unlock. |
-| 021 · The Landing Light | Start with 47 ungilded squares. Gild E4 and always suggest D2–D3–D4. Follow the [hint length rule](../product-requirements.md#teaching) for tracing beside gold and using squares and diamonds. Leave details to How to Play. Compare side contact at the start, middle and end, a crossing, a connected sweep and an unrelated trace. Check the counter between waves and the settled board. |
+| 021 · The Landing Light | Start with 47 ungilded squares. Gild E4 and always suggest D2–D3–D4. Follow the [hint length rule](../product-requirements.md#teaching) for tracing or hitting beside gold and using squares and diamonds. Leave details to How to Play. Compare side contact at the start, middle and end, a crossing, a connected sweep and an unrelated trace. Check the counter between waves and the settled board. |
 | 022 · Slack Water | Check the puppy’s return and escape with Scrolls. Gilding practice resumes on 023. Keep the old gauge prompt off this board. |
 
 ## Earlier design and playtests

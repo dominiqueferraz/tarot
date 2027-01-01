@@ -392,33 +392,29 @@ Set<int> gildingEstimate(
       (first.pip || first.traceableElement || first == Tile.elastic
           ? path
           : const <int>[]);
-  final reach = <int>{
-    if (trace.isNotEmpty)
-      ...trace
-    else if (first.numbered ||
-        first == Tile.lovers ||
-        _reactive(first) ||
-        first.popess ||
-        first == Tile.strength ||
-        first == Tile.chariot ||
-        first == Tile.hermit) ...{
-      path.first,
-      ...affected,
-    },
-  };
-  bool starts(int cell) =>
-      size.gilded.contains(cell) ||
-      size.neighbours(cell).any(size.gilded.contains);
-  final spells = size.scrollDirections.keys.where(affected.contains);
-  if (spells.isNotEmpty) reach.addAll(affected);
+  final reach = trace.toSet();
+  if (perimeter == null &&
+      (trace.isNotEmpty ||
+          first.numbered ||
+          first == Tile.lovers ||
+          _reactive(first) ||
+          first.popess ||
+          first == Tile.strength ||
+          first == Tile.chariot ||
+          first == Tile.hermit)) {
+    reach.add(path.first);
+    reach.addAll(affected);
+  } else if (size.scrollDirections.keys.any(affected.contains)) {
+    reach.addAll(affected);
+  }
+  reach.removeWhere((i) => board[i] == Tile.water && !size.surface(i));
   var connected =
       inherited ||
-      starts(path.first) ||
-      trace.any(
-        (i) => (board[i] != Tile.water || size.surface(i)) && starts(i),
-      ) ||
-      spells.any(starts) ||
-      reach.any(size.gilded.contains);
+      reach.any(
+        (cell) =>
+            size.gilded.contains(cell) ||
+            size.neighbours(cell).any(size.gilded.contains),
+      );
   if (!connected) reach.clear();
   if (perimeter != null) {
     final remaining = <int>{};
@@ -1244,7 +1240,12 @@ final class BlindPlayer {
         final gain = distance(path.first, target) - distance(next, target);
         final value =
             gain +
-            (grid.gilding && route.any(grid.gilded.contains)
+            (grid.gilding &&
+                    route.any(
+                      (i) =>
+                          grid.gilded.contains(i) ||
+                          grid.neighbours(i).any(grid.gilded.contains),
+                    )
                 ? route.where((i) => !grid.gilded.contains(i)).length
                 : 0) +
             (view.goals.containsKey(tile.goalKey) ? .6 : 0) +
