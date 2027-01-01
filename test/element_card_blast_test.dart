@@ -546,7 +546,7 @@ void main() {
           _ => 3,
         });
       }
-      if (tile == ElementTile.blank || tile == ElementTile.stampedSword) {
+      if (tile.acceptsTrace(ElementTile.sword)) {
         expect(shot.absorbed, {target: ElementTile.sword});
         expect(deal.board[target], ElementTile.sword);
       } else if (!damaged) {

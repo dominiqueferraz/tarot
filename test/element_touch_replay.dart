@@ -39,6 +39,7 @@ Future<void> checkScrollLesson(
   PuzzleCatalog? loadedCatalog,
   String language = 'en',
   bool detour = false,
+  bool showCharge = false,
   bool longTrace = false,
   bool reduced = false,
   bool haptics = true,
@@ -73,6 +74,8 @@ Future<void> checkScrollLesson(
       board.topLeft +
       Offset(deal.size.columnOf(i) + .5, deal.size.rowOf(i) + .5) * pitch;
   final scroll = deal.size.parseCell('E4');
+  final blank = deal.size.parseCell('C4');
+  if (showCharge) deal.board[blank] = ElementTile.blank;
   final impacts = _recordImpacts(tester);
   final hint = find.byKey(const Key('fool-help-bubble'));
   Future<TestGesture> trace(List<int> path) async {
@@ -212,6 +215,11 @@ Future<void> checkScrollLesson(
   }
   expect(hint, findsNothing);
   expect(deal.covered(scroll), isFalse);
+  if (showCharge) {
+    expect(deal.board[blank].rank, 3);
+    expect(deal.remaining, greaterThan(0));
+    expect(deal.finished, isFalse);
+  }
 }
 
 Future<void> checkLongElementTrace(

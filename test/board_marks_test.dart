@@ -19,6 +19,7 @@ ElementDeal board(
   String mark,
   Object cells,
   int amount, {
+  int maxRank = 10,
   bool salt = false,
   bool sulfur = false,
   ElementTile first = ElementTile.cup,
@@ -38,7 +39,7 @@ ElementDeal board(
             ...List.filled(7, 'CCCCCCCC'),
           ],
           ?extraCover: ['A1'],
-          'maxRank': 10,
+          'maxRank': maxRank,
           'seed': 41,
           'goals': {
             'W': 40,
@@ -574,7 +575,157 @@ void main() {
     }
   });
 
+  for (final scroll in [false, true]) {
+    test(
+      '${scroll ? "Scroll" : "Blast"} charges a press and fires cracks before gravity',
+      () {
+        final d = board('scroll', ['D4'], 1);
+        d.inscriptions[27] = ScrollSpell.fire;
+        d.halfOpenScrolls.add(27);
+        final path = scroll ? [25, 26, 27] : [27];
+        if (!scroll) {
+          d.scrolls.clear();
+          d.halfOpenScrolls.clear();
+          d.inscriptions.clear();
+          d.board[27] = ElementTile.wand4;
+        }
+        d.board[19] = ElementTile.cracked;
+        d.board[35] = ElementTile.press;
+        d.presses.add(35);
+        final stroke = d.inspect(path)!;
+        final waves = stroke.resolutions;
+        final sounds = CascadeSounds(240).stroke(d, stroke, Duration.zero);
+        expect(
+          sounds.first.detail?.sound,
+          scroll ? BoardSound.sweepColumn : BoardSound.crack,
+        );
+        expect(waves.first.absorbed[19]?.rank, scroll ? 2 : 3);
+        expect(waves.first.absorbed[35]?.rank, scroll ? 2 : 3);
+        expect(waves[1].origin, 19);
+        final view = visible(d);
+        final estimate = cascadeEstimate(
+          view,
+          path,
+          scroll ? path : blastEstimate(view, 27, 27, estimate: true),
+        );
+        expect(estimate.waves, 2);
+        expect(waves[1].refillBefore!.falls, isEmpty);
+        expect(waves[1].refillBefore!.board[19], waves.first.absorbed[19]);
+        expect(waves[1].targets, contains(scroll ? 18 : 10));
+        expect(d.play(path), isTrue);
+        expect(d.board[35], waves.first.absorbed[35]);
+        expect(d.presses, contains(35));
+        expect(d.board, isNot(contains(ElementTile.water)));
+        expect(d.play([35]), isTrue);
+        expect(d.presses, isNot(contains(35)));
+      },
+    );
+  }
+
+  test('a charged press stays fixed until a later blast arms it', () {
+    final puzzle = PuzzleCatalog.parse(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    ).puzzles[81];
+    final d = ElementDeal(puzzle);
+    final at = d.size.parseCell;
+    d.board[at('D3')] = ElementTile.wand4;
+    d.board[at('D2')] = ElementTile.cracked;
+    final path = [at('D3')];
+    final waves = d.inspect(path)!.resolutions;
+    final press = at('D4');
+    expect(waves.map((wave) => wave.origin), [
+      at('D3'),
+      at('D2'),
+      at('E3'),
+      press,
+    ]);
+    for (final wave in waves.skip(1)) {
+      expect(wave.refillBefore!.presses, contains(press));
+      expect(wave.refillBefore!.board[press], ElementTile.wand3);
+    }
+    expect(d.play(path), isTrue);
+    expect(d.presses, isNot(contains(press)));
+  });
+
+  test('a reflected spell counts the mirror and both legs', () {
+    final d = board('scroll', ['D4'], 1);
+    d.inscriptions[27] = ScrollSpell.water;
+    d.halfOpenScrolls.add(27);
+    d.board[29] = ElementTile.mirror;
+    d.facing[29] = 0;
+    d.board[13] = ElementTile.blank;
+    final wave = d.inspect([25, 26, 27])!.resolutions.single;
+    expect(wave.absorbed[13]?.rank, 5);
+  });
+
+  test('nested and simultaneous cracks finish before the first fall', () {
+    final d = board('scroll', ['D4'], 1);
+    d.inscriptions[27] = ScrollSpell.fire;
+    d.halfOpenScrolls.add(27);
+    d.board[11] = ElementTile.cracked;
+    d.board[35] = ElementTile.cracked;
+    d.board[18] = ElementTile.cracked;
+    final path = [25, 26, 27];
+    final waves = d.inspect(path)!.resolutions;
+    expect(waves.skip(1).map((w) => w.origin), [11, 35, 18]);
+    for (final wave in waves.skip(1)) {
+      expect(wave.refillBefore!.falls, isEmpty);
+    }
+    expect(d.play(path), isTrue);
+    expect(d.board, isNot(contains(ElementTile.water)));
+    expect(d.moves, 1);
+  });
+
+  test('Scrolls respect locked ranks, stamps, gaps and covers', () {
+    final d = board('scroll', ['D4'], 1, maxRank: 4);
+    d.inscriptions[27] = ScrollSpell.fire;
+    d.halfOpenScrolls.add(27);
+    d.board[19] = ElementTile.stampedSword;
+    d.board[11] = ElementTile.blank;
+    d.vines.add(11);
+    d.board[35] = ElementTile.water;
+    d.board[43] = ElementTile.stampedCup;
+    d.board[51] = ElementTile.blank;
+    d.board[59] = ElementTile.blank;
+    final wave = d.inspect([25, 26, 27])!.resolutions.single;
+    expect(wave.absorbed.keys, unorderedEquals([19, 43, 51]));
+    expect(wave.absorbed[19], ElementTile.sword.filledCard(2));
+    expect(wave.absorbed[43], ElementTile.cup.filledCard(3));
+    expect(wave.absorbed[51]!.rank, 4);
+  });
+
+  test('Scroll suits vary across seeds and stay stable through preview', () {
+    final puzzle = board('scroll', ['D4'], 1).puzzle;
+    final suits = <ElementTile?>{};
+    for (var seed = 0; seed < 32; seed++) {
+      final d = ElementDeal(puzzle, refillSeed: seed);
+      d.inscriptions[27] = ScrollSpell.water;
+      d.halfOpenScrolls.add(27);
+      d.board[28] = ElementTile.blank;
+      final path = [25, 26, 27];
+      final card = d.inspect(path)!.resolutions.single.absorbed[28]!;
+      suits.add(card.cardSuit);
+      expect(d.play(path), isTrue);
+      expect(d.board[28], card);
+    }
+    expect(suits, hasLength(4));
+  });
+
   for (final spell in ScrollSpell.values) {
+    test('${spell.name} counts both endpoints and charges each blank', () {
+      final d = board('scroll', ['D4'], 1);
+      d.inscriptions[27] = spell;
+      d.halfOpenScrolls.add(27);
+      final step = spell.dy * 8 + spell.dx;
+      for (var n = 1; n <= 3; n++) {
+        d.board[27 + n * step] = ElementTile.blank;
+      }
+      final wave = d.inspect([25, 26, 27])!.resolutions.single;
+      for (var n = 1; n <= 3; n++) {
+        expect(wave.absorbed[27 + n * step]?.rank, n + 1);
+      }
+    });
+
     test('a released ${spell.name} scroll hits both ways for one credit', () {
       final d = board('scroll', ['D4'], 1);
       d.inscriptions[27] = spell;
@@ -618,10 +769,12 @@ void main() {
     d.board[27] = ElementTile.cup2;
     d.halfOpenScrolls.add(18);
     d.inscriptions[18] = ScrollSpell.water;
+    d.board[24] = ElementTile.blank;
     final stroke = d.inspect([27])!;
     expect(stroke.resolutions.first.spellPaths, isEmpty);
     final last = stroke.resolutions.last;
     expect(last.refillBefore!.halfOpenScrolls, {26});
+    expect(last.absorbed[24]?.rank, 3);
     expect(last.spellPaths.map((ray) => ray.$2.first), [26, 26]);
     final waves = CascadeSounds(240).stroke(d, stroke, Duration.zero);
     expect(waves.last.detail?.sound, BoardSound.sweepRow);

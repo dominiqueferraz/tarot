@@ -8,6 +8,7 @@ class _RayFeedback {
   final bool mirrors;
   final List<List<int>> reflections;
   final spells = <(ScrollSpell, List<int>)>[];
+  final charges = <int, ElementTile>{};
   bool blocked;
 }
 
@@ -38,6 +39,7 @@ extension ElementCascade on ElementDeal {
   }) sync* {
     var cell = origin;
     var left = reach;
+    var rank = 1;
     final seen = <(int, int, int)>{};
     final path = <int>[origin];
     if (spell != null) paths?.spells.add((spell, path));
@@ -48,6 +50,7 @@ extension ElementCascade on ElementDeal {
       if (next == null || next == origin) return;
       jump = null;
       cell = next;
+      rank++;
       final tile = board[cell];
       if (tile.reflects) {
         final side = facing[cell]!;
@@ -71,6 +74,19 @@ extension ElementCascade on ElementDeal {
         continue;
       }
       path.add(cell);
+      if (spell != null &&
+          paths != null &&
+          tile.blankCard &&
+          rank <= dropRank &&
+          !covered(cell)) {
+        paths.charges.putIfAbsent(cell, () {
+          final random = math.Random(
+            _seed ^ (moves << 16) ^ (origin << 8) ^ cell,
+          );
+          final suit = tile.cardSuit ?? ElementTile.values[random.nextInt(4)];
+          return suit.filledCard(rank);
+        });
+      }
       if (!tile.directional || _exposed(cell, previous, paths)) yield cell;
       if (antimony && tile.stopsAntimony) {
         return;
@@ -424,6 +440,8 @@ extension ElementCascade on ElementDeal {
     final stages = <ElementResolution>[];
     final ironSparks = _ironSparkHits(sparkHits);
     var pending = cards.toList();
+    final immediate = <int>{};
+    var gaps = const <int>{};
     var goldCards = const <int>{};
     var goldEcho = false;
     ({int origin, ElementTile card, Set<int> cells, _RayFeedback? paths})? echo;
@@ -441,11 +459,12 @@ extension ElementCascade on ElementDeal {
         kind != ElementMove.order;
     while (true) {
       final landing = stages.isEmpty ? _lionTarget : null;
-      final repeat = arcs.isEmpty ? echo : null;
+      final repeat = arcs.isEmpty && immediate.isEmpty ? echo : null;
       if (repeat != null) echo = null;
       final origin = isShape || repeat != null || arcs.isNotEmpty
           ? null
           : pending.removeAt(0);
+      immediate.remove(origin);
       final paths = active.facing.isEmpty && active.halfOpenScrolls.isEmpty
           ? null
           : _RayFeedback(
@@ -608,10 +627,11 @@ extension ElementCascade on ElementDeal {
         if (isShape) ...shapeAbsorption,
         if (firingCard?.cardSuit case final suit?)
           for (final cell in footprint)
-            if (active.board[cell].absorbs(suit))
+            if (!active.covered(cell) && active.board[cell].acceptsTrace(suit))
               cell: firingCard!.rank == 2
                   ? suit
                   : suit.filledCard(firingCard.rank - 1),
+        ...?paths?.charges,
       };
       if (level.hasGold && (firingCard != null || !legacyInteractions)) {
         active._scatterGold(targets, firingCard?.rank ?? 2, absorbed);
@@ -721,6 +741,18 @@ extension ElementCascade on ElementDeal {
           pending.add(cell);
         }
       }
+      for (final entry in absorbed.entries) {
+        if (entry.value.numbered &&
+            active.board[entry.key].removal == Removal.fillAndFire) {
+          immediate.add(entry.key);
+        }
+      }
+      if (immediate.isNotEmpty) {
+        pending = [
+          ...immediate,
+          ...pending.where((i) => !immediate.contains(i)),
+        ];
+      }
       final expire = !finishing && pending.isEmpty && echo == null
           ? active._expiring(clear, identical(active, this) ? null : ageing)
           : const <int>{};
@@ -777,6 +809,7 @@ extension ElementCascade on ElementDeal {
               : (
                   state: active,
                   cells: clear,
+                  gaps: gaps,
                   ageing: prepared && identical(active, this)
                       ? _ageingPieces
                       : ageing,
@@ -789,6 +822,7 @@ extension ElementCascade on ElementDeal {
         ageing = initialAgeing ?? _ageingPieces;
       }
       final destinations = <int, int>{};
+      final deferred = immediate.isEmpty ? null : <int>{};
       final drawn = active._clearAndDrop(
         kind,
         path,
@@ -813,8 +847,11 @@ extension ElementCascade on ElementDeal {
             ? active._wildForms(path)
             : const {},
         destinations: destinations,
+        gaps: gaps,
+        deferred: deferred,
       );
-      if (!_guidedSupply) active._limitRefills(drawn);
+      gaps = deferred ?? const {};
+      if (deferred == null && !_guidedSupply) active._limitRefills(drawn);
 
       if (level.gilding) {
         final coverage = gildingWave(
@@ -840,7 +877,7 @@ extension ElementCascade on ElementDeal {
         };
       }
       pending = [for (final cell in pending) destinations[cell]!];
-      arcs = level.hasZinc ? active._zincArcs() : const [];
+      arcs = deferred == null && level.hasZinc ? active._zincArcs() : const [];
       if (finishing) {
         pending = {...pending, ..._numberedCells}.toList();
         if (pending.isEmpty && echo == null && arcs.isEmpty) {

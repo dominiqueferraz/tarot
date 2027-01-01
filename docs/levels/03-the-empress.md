@@ -6,6 +6,8 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 
 On 089 the eaglet and a Scroll each offer an opening action. On 099 the player can cut the Vine at E5 with D4–D5–E5 immediately or leave it to grow while working on Gilding and Salt.
 
+From 082, check [Scroll and blast interactions](../mechanics.md#scroll-deadline) with press blanks in the opening and on later arrivals.
+
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 076 | Normal | 7 × 6 | 36 | eaglet, 5 sulfur, 6 salt | 0 |

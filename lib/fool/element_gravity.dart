@@ -111,6 +111,7 @@ extension _ElementGravity on ElementDeal {
           : tail == null && leadsCompanion(stroke)
           ? path.last
           : null,
+      gaps: tail?.gaps ?? const {},
       absorbed: stroke.resolutions.lastOrNull?.absorbed ?? const {},
       vineHits: stroke.resolutions.lastOrNull?.vineHits ?? const {},
       inkHits: stroke.resolutions.lastOrNull?.inkHits ?? const {},
@@ -315,6 +316,8 @@ extension _ElementGravity on ElementDeal {
     Set<int> doubleSeeds = const {},
     Map<int, int> ironHits = const {},
     Set<int> expired = const {},
+    Set<int> gaps = const {},
+    Set<int>? deferred,
     Set<int> vineHits = const {},
     Set<int> inkHits = const {},
     Map<int, int>? destinations,
@@ -330,6 +333,7 @@ extension _ElementGravity on ElementDeal {
       }
     }
     final holes = {
+          ...gaps,
           ...expired,
           if (!refill)
             for (final (cell, tile) in board.indexed)
@@ -538,6 +542,17 @@ extension _ElementGravity on ElementDeal {
     presses.removeAll(holes);
     held.addAll(presses);
     fallRows.clear();
+    if (deferred != null) {
+      deferred.addAll(holes);
+      for (var i = 0; i < board.length; i++) {
+        if (holes.contains(i)) {
+          board[i] = ElementTile.water;
+        } else {
+          destinations?[i] = i;
+        }
+      }
+      return {};
+    }
     for (final cell in held) {
       destinations?[cell] = cell;
       if (presses.contains(cell)) fallRows[cell] = 0;

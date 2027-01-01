@@ -45,7 +45,7 @@ The optional Wands trace G2–G3–G4 stops at the first grain. The suggested B3
 
 ### 013 · The Upper Basin
 
-The Wands at C3–D3–E3 reach E4. Unroll halfway to show the Water inscription, highlight its row and explain the deadline. The Swords at F3–F4 unroll it fully before the row strike. Use the piece revealed on this deal in the spoken cell label. The first missed follow-up points to the scroll at its new position and explains why it rolled shut. The next trace dismisses the explanation without spending an extra move.
+Following the January 1 owner request, the release hint introduces [Scroll charges](../mechanics.md#scroll-deadline). The guide uses a blank at C4 to show a Three from E4 without changing the playable opening. The Wands at C3–D3–E3 reach E4. Unroll halfway to show the Water inscription, highlight its row and explain the deadline. The Swords at F3–F4 unroll it fully before the row strike. Use the piece revealed on this deal in the spoken cell label. The first missed follow-up points to the scroll at its new position and explains why it rolled shut. The next trace dismisses the explanation without spending an extra move.
 
 ### 016 · The Drawbridge
 

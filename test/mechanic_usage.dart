@@ -118,6 +118,8 @@ class MechanicUsage {
       for (final entry in wave.absorbed.entries) {
         if (!board[entry.key].blankCard) continue;
         if (board[entry.key].stamped) used.add('stamp');
+        if (board[entry.key] == ElementTile.cracked) used.add('cracked');
+        if (board[entry.key] == ElementTile.press) used.add('press');
         if (entry.value.numbered) _rank(entry.value.rank);
       }
       if (wave.absorbed.values.contains(ElementTile.nugget)) used.add('gold');

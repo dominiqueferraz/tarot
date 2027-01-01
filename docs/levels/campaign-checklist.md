@@ -2,6 +2,14 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Scroll charges · branch version 126
+
+January 1, based on 9623802. The owner requested [Scroll charges and special blank fixes](../mechanics.md#scroll-deadline) and explicitly kept simulation-led retuning paused. Keep the playable catalog, supplies and budgets unchanged. New resolutions can change a restored sequence, so version 126 resets incompatible progress.
+
+- [x] Flutter analysis passed. The 884 checks across 13 files included all 260 deals in blind play, both blind suites, campaign compatibility, resume, motion, guide and teaching checks in English, Portuguese and Spanish. After adding interaction cases, the overlapping controls and orchard run passed 100 checks and the board marks run passed 79.
+- [x] The 013 lesson and reduced-motion guide passed on the background Tarot Duo Tests iOS simulator. The guide and focused touch tests put a blank at C4. The playable deal keeps its original opening. Focused tests also checked diagonal and reflected distance, a later casting position, locked ranks, stamps, covered blanks, random suits, sound selection, chained cracks and a held card firing later. The 094 input test includes a Scroll opening during the chain.
+- [ ] No difficulty recertification or retuning. Physical haptics, Android, full device coverage and combined branch checks remain open. Reconcile concurrent Gilding work (version 127), trace input tests and compact artwork before promotion.
+
 ## Human playtesting · version 125
 
 The owner requested local promotion without recalibration and excluded the separate board-size experiment. This build combines the 260-deal rebalance with main through 3f8ef07. Use the [human playtest plan](rebalance-work.md#resume-here--human-playtesting--version-125). Catalog SHA-256 is `8a3fa048b23ef2a8ff9f98afb28ea6ae2aad699429efdcf03c48ac9d88e6fcab`.

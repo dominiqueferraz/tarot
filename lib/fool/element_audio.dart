@@ -174,7 +174,11 @@ BoardSound? _detail(
   final fences = wave?.refillBefore?.fences ?? deal.fences;
   final targets = wave?.targets ?? move.cells;
   final hits = <BoardSound>{
-    if (presses.contains(wave?.origin)) BoardSound.press,
+    if (presses.contains(wave?.origin) ||
+        wave?.absorbed.keys.any(presses.contains) == true)
+      BoardSound.press,
+    if (wave?.absorbed.keys.any((i) => board[i] == ElementTile.cracked) == true)
+      BoardSound.crack,
     if (index == 0 && move.path.any((i) => board[i] == ElementTile.wild))
       BoardSound.wild,
     if (wave?.blocked == true) BoardSound.block,
@@ -243,6 +247,7 @@ const _accents = [
   BoardSound.gold,
   BoardSound.nugget,
   BoardSound.stamp,
+  BoardSound.crack,
   BoardSound.press,
   BoardSound.block,
   BoardSound.breakIron,

@@ -99,7 +99,12 @@ typedef MercurySpread = ({
   Set<int> ironHits,
 });
 
-typedef _CascadeTail = ({ElementDeal state, Set<int> cells, Set<int> ageing});
+typedef _CascadeTail = ({
+  ElementDeal state,
+  Set<int> cells,
+  Set<int> ageing,
+  Set<int> gaps,
+});
 
 class ElementStroke {
   ElementStroke._(

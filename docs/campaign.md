@@ -43,7 +43,7 @@ The Fool introduces the puppy at 003. Each later playable chapter opens with its
 | 004 | Triangular sliders |
 | 005 | Fill blanks, create and tap Twos and Threes |
 | 011 | Salt, with Wands at 011 and Cups at 012 |
-| 013 | Scrolls and their elemental line spells |
+| 013 | Scrolls and their elemental line spells, including [blank charges](mechanics.md#scroll-deadline) |
 | 016 | Diamonds and Purification |
 | 019 | The Fool |
 | 020 | [Arcana reserve](mechanics.md#arcana-reserve) |

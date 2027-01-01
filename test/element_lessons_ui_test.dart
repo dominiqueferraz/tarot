@@ -190,6 +190,18 @@ void main() {
       );
     }
   }
+  for (final reduced in [false, true]) {
+    testWidgets(
+      '013 guide example charges a Three with reduced motion $reduced',
+      (tester) => checkScrollLesson(
+        tester,
+        loadedArt: art,
+        loadedCatalog: catalog,
+        showCharge: true,
+        reduced: reduced,
+      ),
+    );
+  }
   testWidgets(
     '013 permits a different opening',
     (tester) => checkScrollLesson(

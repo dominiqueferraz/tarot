@@ -37,6 +37,7 @@ void checkMoveResolution({
     ('229', 'turn', 1),
     ('053', 'impact', 1),
     ('072', 'impact', 1),
+    ('094', 'impact', 1),
     ('092', 'longFill', 7),
     ('153', 'ink', 5),
     ('240', 'loss', 1),
@@ -55,7 +56,10 @@ void checkMoveResolution({
           final active = ActiveDeal(puzzle, null);
           final deal = active.elements;
           final at = deal.size.parseCell;
-          if (id == '057') {
+          if (id == '094') {
+            deal.board[at('D5')] = ElementTile.wand4;
+            deal.board[at('D4')] = ElementTile.cracked;
+          } else if (id == '057') {
             deal.board[at('G2')] = ElementTile.cup2;
           } else if (id == '053' || id == '068' || id == '072') {
             deal.board[at('A1')] = ElementTile.cup2;
@@ -64,6 +68,7 @@ void checkMoveResolution({
           final steps = switch (id) {
             '053' || '068' || '072' => ['A1'],
             '057' => ['G2'],
+            '094' => ['D5'],
             '153' => [
               'D6 D5 C5',
               'B8 C8 D8',
@@ -232,6 +237,14 @@ void checkMoveResolution({
             }
           }
           expect(deal.moves, number);
+          if (id == '094') {
+            final press = at('D3');
+            expect(action.resolutions[1].origin, at('D4'));
+            expect(action.resolutions[1].refillBefore!.falls, isEmpty);
+            expect(deal.board[press], ElementTile.wand3);
+            expect(deal.presses, contains(press));
+            expect(deal.halfOpenScrolls, isNotEmpty);
+          }
           if (id == '068') {
             final source = deal.lastSpread!.evaporated!;
             final fade = find.byKey(const Key('mercury-evaporation'));

@@ -6,6 +6,8 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 
 On 046 the Magician can help reach Sulfur, Scrolls, Stone and Gilding. Check the opening transmutation and the subsequent wildcard capture.
 
+From 039, check [Scroll and blast interactions](../mechanics.md#scroll-deadline) with stamped blanks in the opening and on later arrivals.
+
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 025 | Normal | 6 × 7 | 36 | kitten, 4 salt, 3 scroll | 0 |

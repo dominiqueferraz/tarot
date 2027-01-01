@@ -467,6 +467,7 @@ Set<int> blastEstimate(
   int i, {
   required bool estimate,
   Tile? projected,
+  void Function(int, int)? onBlank,
 }) {
   final size = view.size, t = projected ?? view.board[i];
   final hits = {i};
@@ -501,12 +502,13 @@ Set<int> blastEstimate(
                 _ => 0,
               },
             };
-      var cell = origin, x = dx, y = dy;
+      var cell = origin, x = dx, y = dy, distance = 1;
       Set<(int, int, int)>? seen;
       for (var left = range; left > 0; left--) {
         final next = size.cellAt(size.columnOf(cell) + x, size.rowOf(cell) + y);
         if (next == null || next == origin) break;
         cell = next;
+        distance++;
         if (t == Tile.silver && seen == null && left > 1) continue;
         final tile = view.board[cell];
         final side = size.facing[cell];
@@ -531,6 +533,9 @@ Set<int> blastEstimate(
         if (side == null ||
             const [(0, -1), (1, 0), (0, 1), (-1, 0)][side] == (-x, -y)) {
           hits.add(cell);
+          if (tile.blankCard && !size.surface(cell)) {
+            onBlank?.call(cell, distance);
+          }
         }
         if (antimony &&
             (side != null ||
@@ -2434,6 +2439,8 @@ CascadeEstimate _project(
     var volume = 0;
     var current = view;
     var pending = <int>[];
+    final immediate = <int>{};
+    var gaps = const <int>{};
     var struck = <int>{};
     var linked = <int>{};
     void credit(Tile key, [int n = 1]) {
@@ -2449,6 +2456,7 @@ CascadeEstimate _project(
       result.waves = max(result.waves, wave + 1);
       final s = current.size, b = current.board;
       final origin = wave == 0 ? path.first : pending.removeAt(0);
+      immediate.remove(origin);
       final hits = wave == 0
           ? {...first}
           : reactionEstimate(
@@ -2514,6 +2522,40 @@ CascadeEstimate _project(
       }
       final holes = <int>{}, released = <int>{};
       final stages = <int, Tile>{};
+      void charge(int i, int rank, Tile suit) {
+        stages[i] = rank == 1
+            ? suit
+            : Tile.values.firstWhere(
+                (t) => t.rank == rank && t.cardSuit == suit,
+              );
+        if (rank > 1 && b[i] == Tile.cracked) immediate.add(i);
+      }
+
+      if (b[origin].numbered) {
+        final suit = b[origin].cardSuit!;
+        for (final i in hits) {
+          if ((b[i] == Tile.cracked || b[i] == Tile.press) && !s.surface(i)) {
+            charge(i, b[origin].rank - 1, suit);
+          }
+        }
+      }
+      if (s.scrollDirections.isNotEmpty) {
+        final charged = <int>{};
+        for (final source in hits.where(s.scrollDirections.containsKey)) {
+          if (struck.contains(source)) continue;
+          blastEstimate(
+            current,
+            source,
+            source,
+            estimate: true,
+            onBlank: (i, rank) {
+              if (rank <= current.rank && charged.add(i)) {
+                charge(i, rank, b[i].cardSuit ?? Tile.values[rolls.pick(4)]);
+              }
+            },
+          );
+        }
+      }
       final marks = Map.of(s.bellMarks), walls = Map.of(s.wallStrength);
       final scrolls = s.scrolls, shutters = s.shutters;
       final stains = Set.of(s.stains), vines = Set.of(s.vines);
@@ -2581,6 +2623,12 @@ CascadeEstimate _project(
           }
         }
       }
+      if (immediate.isNotEmpty) {
+        pending = [
+          ...immediate,
+          ...pending.where((i) => !immediate.contains(i)),
+        ];
+      }
       pending.removeWhere(holes.contains);
       final gold = s.gilding
           ? gildingEstimate(
@@ -2594,7 +2642,14 @@ CascadeEstimate _project(
           : const <int>{};
       credit(Tile.gilding, gold.length);
       if (pending.isEmpty || wave + 1 == maxWaves) break;
-      final dest = fallEstimate(current, holes);
+      holes.addAll(gaps);
+      final dest = immediate.isEmpty
+          ? fallEstimate(current, holes)
+          : {
+              for (var i = 0; i < b.length; i++)
+                if (!holes.contains(i)) i: i,
+            };
+      gaps = immediate.isEmpty ? const {} : holes;
       final board = List.filled(b.length, Tile.water);
       for (final e in dest.entries) {
         board[e.value] = stages[e.key] ?? b[e.key];

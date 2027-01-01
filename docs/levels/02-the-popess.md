@@ -6,6 +6,8 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 
 On 053 Mercury and Gilding share the board with Salt, Sulfur and Scrolls. Only Mercury counts as a contaminant.
 
+From 062, check [Scroll and blast interactions](../mechanics.md#scroll-deadline) with cracked blanks in the opening and on later arrivals.
+
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 051 | Normal | 7 × 6 | 27 | owlet, 4 sulfur, 3 scroll | 0 |

@@ -227,7 +227,15 @@ class _HelpMove {
               missing.contains(HelpMechanic.elementSlide) ||
               missing.contains(HelpMechanic.elementStamped)),
     )) {
-      final deal = ElementDeal(puzzle);
+      ElementDeal exampleDeal() {
+        final example = ElementDeal(puzzle);
+        if (debuts[HelpMechanic.elementScroll] == puzzle) {
+          example.board[example.size.parseCell('C4')] = ElementTile.blank;
+        }
+        return example;
+      }
+
+      final deal = exampleDeal();
       for (final path in deal.level.suggestions) {
         final stroke = deal.inspect(path);
         if (stroke == null) break;
@@ -237,9 +245,8 @@ class _HelpMove {
             HelpMechanic.elementScroll,
             () => [],
           );
-          move.beforeMarks =
-              lesson.lastOrNull?.afterMarks ?? ElementDeal(puzzle);
-          final after = ElementDeal(puzzle);
+          move.beforeMarks = lesson.lastOrNull?.afterMarks ?? exampleDeal();
+          final after = exampleDeal();
           for (final step in deal.level.suggestions.take(deal.moves)) {
             after.play(step);
           }
@@ -430,6 +437,14 @@ class _ElementDemo extends StatelessWidget {
     final board = (landed ? move.after : refill?.board ?? move.before)
         .map(shown)
         .toList();
+    if (!landed &&
+        wave != null &&
+        wave.spellPaths.isNotEmpty &&
+        (phase >= .55 || MediaQuery.disableAnimationsOf(context))) {
+      for (final entry in wave.absorbed.entries) {
+        board[entry.key] = shown(entry.value);
+      }
+    }
     final marks = landed ? move.afterMarks : move.beforeMarks;
     final flowers = visible.contains(HelpMechanic.elementFlower)
         ? marks?.flowers ?? const <int>{}
@@ -628,7 +643,10 @@ class _ElementDemo extends StatelessWidget {
                                                           move.beforeBells)[i]) ??
                                                 0,
                                             hits: wave?.bellHits(i) ?? 0,
-                                            strike: !landed && wave != null && wave.echoes.containsKey(i)
+                                            strike:
+                                                !landed &&
+                                                    wave != null &&
+                                                    wave.echoes.containsKey(i)
                                                 ? AlwaysStoppedAnimation(phase)
                                                 : null,
                                           ),
