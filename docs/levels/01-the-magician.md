@@ -1,10 +1,10 @@
 # I · The Magician · 025–050
 
-## Playable deals · version 125
+## Playable deals · version 128
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-On 046 the Magician can help reach Sulfur, Scrolls, Stone and Gilding. Check the opening transmutation and the subsequent wildcard capture.
+On 046 the Magician can help reach Sulfur, Scrolls, Stone and Gilding. Check the opening transmutation and the subsequent wildcard capture. On 049 check the fixed gold beside the lower Scrolls and the remaining work after their release.
 
 From 039, check [Scroll and blast interactions](../mechanics.md#scroll-deadline) with stamped blanks in the opening and on later arrivals.
 

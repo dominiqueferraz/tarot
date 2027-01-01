@@ -1000,7 +1000,7 @@ extension _ElementRecovery on ElementDeal {
       _ranksInRefill.isNotEmpty && (goal.hasStuds || goal == ElementTile.iron);
 
   bool _connectedToGold(Iterable<int> cells) =>
-      !level.gilding || cells.any(gilded.contains);
+      !level.gilding || cells.any((i) => _touchesGold(i, gilded));
 
   bool _offerBlank(Set<int> slots, {Set<int>? targets}) {
     if (level.maxRank < 2 ||
@@ -1299,7 +1299,7 @@ extension _ElementRecovery on ElementDeal {
       if (o.diamond ? !allowDiamond : roll?.square == false) continue;
       final corners = o.path.take(4).toList();
       if (_blocked(o) ||
-          level.gilding && !gilded.any(o.onEdge) ||
+          !_connectedToGold(o._perimeter) ||
           !corners.any(slots.contains) ||
           previousCorners != null && corners.every(previousCorners.contains)) {
         continue;

@@ -18,6 +18,7 @@ PuzzleCatalog _catalog(
   Map<String, int> ranks = const {},
   Map<String, int> facing = const {},
   int zincEvery = 0,
+  String? gilding,
   String? den,
 }) {
   final cells = List.filled(49, 'W');
@@ -41,6 +42,10 @@ PuzzleCatalog _catalog(
           'saltEvery': 0,
           'foolArrival': 0,
           'zincEvery': zincEvery,
+          if (gilding != null) ...{
+            'gilding': true,
+            'tuning': {'gildedCell': gilding},
+          },
           'moves': 24,
           'seed': 197,
           'lesson': <String>[],
@@ -63,6 +68,7 @@ ElementDeal _deal(
   Map<String, int> ranks = const {},
   Map<String, int> facing = const {},
   int zincEvery = 0,
+  String? gilding,
   String? den,
 }) => ElementDeal(
   _catalog(
@@ -71,6 +77,7 @@ ElementDeal _deal(
     ranks: ranks,
     facing: facing,
     zincEvery: zincEvery,
+    gilding: gilding,
     den: den,
   ).puzzles.single,
 );
@@ -97,6 +104,32 @@ void main() {
     expect(deal.board[_i('E4')], ElementTile.warpedIron);
     expect(deal.progress[ElementTile.zinc], 4);
     expect(deal.moves, 0);
+  });
+
+  test('opening Zinc spreads gold from beside the middle of its span', () {
+    final d = _deal(
+      {'B4': '+', 'F4': '+'},
+      goals: {'gilding': 49},
+      gilding: 'D3',
+    );
+    expect(d.gilded, _path('D3 B4 C4 D4 E4 F4').toSet());
+    expect(d.progress[ElementTile.gilding], 6);
+  });
+
+  test('only the arc after a turn spreads from the rotated gold', () {
+    final d = _deal(
+      {'C4': '+', 'D4': '&', 'D2': '+'},
+      goals: {'gilding': 49},
+      gilding: 'E3',
+    );
+    final path = _path('D4 D4');
+    final action = d.inspect(path)!;
+    expect(d.gildingWave(action, 0), isEmpty);
+    expect(d.gildingWave(action, 1), _path('D4 E4 F4').toSet());
+    expect(d.gilded, {_i('E3')});
+    expect(d.play(path), isTrue);
+    expect(d.gilded, _path('E5 D4 E4 F4').toSet());
+    expect(d.progress[ElementTile.gilding], 4);
   });
 
   test('Zinc arms a number that fires from where it falls', () {
@@ -504,10 +537,14 @@ void main() {
       final sword = _deal(
         {'C4': '[', 'D4': r'$', 'E4': ']', 'D5': '?'},
         facing: {'C4': 3, 'E4': 3, 'D5': 0},
+        gilding: 'D1',
+        goals: {'gilding': 49},
       );
       expect(sword.play(_path('D4')), isTrue);
-      expect(sword.board[_i('D5')], ElementTile.mirror);
-      expect(sword.board[_i('C4')], ElementTile.shield);
+      expect(sword.gilded, containsAll(_path('D1 D2 D4 D6')));
+      expect(sword.gilded, isNot(contains(_i('D5'))));
+      expect(sword.board[_i('D6')], ElementTile.mirror);
+      expect(sword.board[_i('C6')], ElementTile.shield);
       expect(sword.board, isNot(contains(ElementTile.cogwheel)));
     },
   );

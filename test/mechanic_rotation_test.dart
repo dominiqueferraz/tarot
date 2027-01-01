@@ -191,6 +191,7 @@ void main() {
       (row) => row['canals'] != null,
     );
     board['gilding'] = true;
+    board['tuning']['gildedCell'] = 'A1';
     expect(
       () => PuzzleCatalog.parse(jsonEncode(catalog)),
       throwsA(

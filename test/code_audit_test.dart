@@ -150,13 +150,13 @@ void main() {
     d.board[0] = ElementTile.cup;
     d.gilded
       ..clear()
-      ..add(3);
+      ..add(4);
     final before = List.of(d.board);
     expect(d.rescueRefill({0}, previous), isFalse);
     expect(d.board, before);
     d.gilded
       ..clear()
-      ..add(0);
+      ..add(3);
     expect(d.rescueRefill({0}, previous), isTrue);
     expect(d.gildingWave(d.inspect(path)!, 0), containsAll(path));
     d.board.last = ElementTile.cup2;

@@ -85,6 +85,7 @@ void main() {
       (p) => p['id'] == '031',
     );
     data.remove('gilding');
+    data['tuning'].remove('gildedCell');
     data['board'] = [
       '#1#2#3#4#5#6.',
       'OuuOS_S',

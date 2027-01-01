@@ -686,11 +686,10 @@ class ElementLevel {
         (goals[ElementTile.scroll] ?? 0) != scrolls.length ||
         (goals[ElementTile.shutter] ?? shutters.length) != shutters.length ||
         (goals[ElementTile.flower] ?? flowers.length) != flowers.length ||
-        (tuning.gildedCell != null) != (tuning.hint == LessonHint.gilding) ||
-        tuning.gildedCell != null &&
-            (!gilding ||
-                tiles[size.parseCell(tuning.gildedCell!)] ==
-                    ElementTile.water) ||
+        (tuning.gildedCell != null) != gilding ||
+        tuning.hint == LessonHint.gilding && !gilding ||
+        gilding &&
+            tiles[size.parseCell(tuning.gildedCell!)] == ElementTile.water ||
         (goals[ElementTile.gilding] ?? 0) > 0 &&
             (!gilding ||
                 goals[ElementTile.gilding] !=

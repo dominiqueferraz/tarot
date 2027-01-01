@@ -336,14 +336,7 @@ class ElementDeal {
            puzzle.elements.seed {
     if (level.spreadsByContact) {
       if (homeCell case final home?) gilded.add(home);
-      final cells = [
-        for (var i = 0; i < board.length; i++)
-          if (!masked.contains(i) && !gilded.contains(i)) i,
-      ];
-      gilded.add(switch (level.tuning.gildedCell) {
-        final label? => size.parseCell(label),
-        null => cells[math.Random(_seed).nextInt(cells.length)],
-      });
+      gilded.add(size.parseCell(level.tuning.gildedCell!));
       progress[ElementTile.gilding] = gilded.length;
     }
     if (animalCell case final dog?) {
@@ -355,6 +348,10 @@ class ElementDeal {
     if (settleOpening && level.tuning.reserve.isNotEmpty) _prepareBatches();
     if (settleOpening && level.hasZinc) {
       _discharge(<int>{}, <int>{}, openingWaves);
+      if (level.spreadsByContact && openingWaves.isNotEmpty) {
+        gilded.addAll(_strokeGold(openingStroke!));
+        progress[ElementTile.gilding] = gilded.length;
+      }
       fallRows.clear();
       _zincDraws = 0;
     }

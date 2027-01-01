@@ -8,42 +8,53 @@ extension BoardMarks on ElementDeal {
           action.kind == ElementMove.grow ||
           action.kind == ElementMove.equalize);
 
-  Set<int> gildingWave(ElementStroke action, int index) {
-    if (!_marksBoard(action)) return const {};
-    final visible = {...gilded};
-    for (var i = 0; i < index; i++) {
-      visible.addAll(_contactWave(action, i, visible));
+  Set<int> gildingWave(ElementStroke action, int index) =>
+      _goldThrough(action, index, cumulative: false);
+
+  Set<int> _goldThrough(
+    ElementStroke action,
+    int index, {
+    required bool cumulative,
+  }) {
+    final start = _marksBoard(action) ? 0 : 1;
+    if (index < start) return const {};
+    var state = this;
+    if (action.clockwise case final clockwise?) {
+      state = _previewDeal().._copySupplyAndBoard(this);
+      state._turn(
+        BoardTurn(size, clockwise: clockwise, legacyRotation: legacyRotation),
+      );
     }
-    return _contactWave(action, index, visible);
+    final visible = {...state.gilded};
+    final result = <int>{};
+    for (var i = start; i <= index; i++) {
+      final wave = state._contactWave(action, i, visible);
+      if (cumulative || i == index) result.addAll(wave);
+      if (i < index) visible.addAll(wave);
+    }
+    return result;
   }
+
+  bool _touchesGold(int cell, Set<int> visible) =>
+      !masked.contains(cell) &&
+      (visible.contains(cell) || size.neighbours(cell).any(visible.contains));
 
   Set<int> _contactWave(ElementStroke action, int index, Set<int> visible) {
     final gold = index == 0 ? _tracedGold(action) : <int>{};
-    final traceContact = gold.any(
-      (cell) =>
-          !masked.contains(cell) && size.neighbours(cell).any(visible.contains),
-    );
     _addBlastGold(action, index, gold);
     gold.removeAll(masked);
-    bool starts(int cell) =>
-        visible.contains(cell) || size.neighbours(cell).any(visible.contains);
     final shot = action.resolutions.isEmpty ? null : action.resolutions[index];
     final origin = shot?.origin ?? shot?.echoOrigin;
-    final fromGesture =
-        index == 0 && action.path.isNotEmpty && starts(action.path.first);
-    final ordered =
-        action.kind == ElementMove.order &&
-        (gilded.contains(action.path.first) ||
-            size.neighbours(action.path.first).any(gilded.contains));
+    bool touches(int cell) => _touchesGold(cell, visible);
     final connected =
-        traceContact ||
-        fromGesture ||
-        ordered ||
         shot?.chainedGold == true ||
-        origin != null && starts(origin) ||
-        shot != null && shot.zincArcs.any((line) => starts(line.first)) ||
-        shot != null && shot.spellPaths.any((ray) => starts(ray.$2.first)) ||
-        gold.any(visible.contains);
+        action.kind == ElementMove.order &&
+            _touchesGold(action.path.first, gilded) ||
+        index == 0 && action.path.isNotEmpty && touches(action.path.first) ||
+        origin != null && touches(origin) ||
+        shot != null && shot.zincArcs.any((line) => touches(line.first)) ||
+        shot != null && shot.spellPaths.any((ray) => touches(ray.$2.first)) ||
+        gold.any(touches);
     if (index != 0 || !action.isShape) return connected ? gold : const {};
     final remaining = _shapeRemovals(action).toSet();
     final reached = <int>{if (connected) ...gold};
@@ -99,11 +110,9 @@ extension BoardMarks on ElementDeal {
     if (action.resolutions.isNotEmpty) {
       final wave = action.resolutions[index];
       if (index > 0 ||
-          wave.origin != null ||
+          !action.isShape ||
           wave.zincArcs.isNotEmpty ||
-          wave.spellPaths.isNotEmpty ||
-          action.kind == ElementMove.advance ||
-          action.kind == ElementMove.solitude) {
+          wave.spellPaths.isNotEmpty) {
         final hits = action.waveImpact(index);
         hits.removeWhere(
           (i) =>
@@ -117,9 +126,8 @@ extension BoardMarks on ElementDeal {
 
   ({Set<int> hits, Set<int> gold}) _markHits(ElementStroke action) {
     final path = action.path;
-    if (!_marksBoard(action)) {
-      return (hits: <int>{}, gold: <int>{});
-    }
+    final gold = level.spreadsByContact ? _strokeGold(action) : <int>{};
+    if (!_marksBoard(action)) return (hits: <int>{}, gold: gold);
     final hits = <int>{
       ...action.firstImpact,
       for (var i = 1; i < action.resolutions.length; i++)
@@ -140,15 +148,14 @@ extension BoardMarks on ElementDeal {
             _elementTarget(board[i]),
       );
     }
-    final gold = <int>{};
-    if (level.spreadsByContact) {
-      gold.addAll(gildingWave(action, 0));
-      for (var i = 1; i < action.resolutions.length; i++) {
-        gold.addAll(gildingWave(action, i));
-      }
-    }
     return (hits: hits, gold: gold);
   }
+
+  Set<int> _strokeGold(ElementStroke action) => _goldThrough(
+    action,
+    math.max(0, action.resolutions.length - 1),
+    cumulative: true,
+  );
 
   void _revealScrolls() {
     for (final cell in halfOpenScrolls) {
