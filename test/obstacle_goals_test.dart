@@ -41,7 +41,18 @@ void main() {
     int live(ElementDeal d) =>
         goal == ElementTile.ink ? d.stains.length : d.vines.length;
 
-    test('$id plays hit and growth cues on the corresponding moves', () {
+    test('$id checks counters and cues through hits and growth', () {
+      var grew = false;
+      final start = ElementDeal(puzzle);
+      expect(opening, greaterThan(0));
+      expect(opening, live(start));
+      for (final move in start.options(traceDepth: 3)) {
+        final d = ElementDeal(puzzle);
+        expect(d.play(move.path), isTrue);
+        grew |= live(d) > opening;
+        expect(opening - d.progress[goal]!, live(d));
+        if (live(d) > 0) expect(d.won, isFalse);
+      }
       final heard = <BoardSound>{};
       for (var seed = 0; seed < 6; seed++) {
         final d = ElementDeal(puzzle, refillSeed: seed);
@@ -51,6 +62,9 @@ void main() {
           final ink = inkBeforeFall(d, move);
           final branches = d.vines.length;
           final waves = sounds.stroke(d, move, Duration.zero);
+          final before = Map.of(d.progress);
+          final gain = d.gains(move);
+          expect(d.progress, before);
           expect(d.play(path), isTrue);
           final accents = waves.map((w) => w.detail?.sound).nonNulls;
           if (d.vines.length > branches) {
@@ -58,7 +72,23 @@ void main() {
           }
           heard.addAll(accents);
           if (inkSound(ink, d.stains) case final sound?) heard.add(sound);
+          final expected = d.level.goals.entries.fold<int>(
+            0,
+            (sum, e) =>
+                sum +
+                max(
+                  0,
+                  min(e.value, d.progress[e.key] ?? 0) -
+                      min(e.value, before[e.key] ?? 0),
+                ),
+          );
+          expect(gain, expected, reason: '$id $seed $path');
+          grew |= live(d) > opening;
+          expect(opening - d.progress[goal]!, live(d));
+          if (live(d) > 0) expect(d.won, isFalse);
         }
+        expect(d.finished, isTrue);
+        if (d.won) expect(live(d), 0);
       }
       if (goal == ElementTile.vine && !heard.contains(BoardSound.root)) {
         final deal = ElementDeal(puzzle);
@@ -91,75 +121,28 @@ void main() {
             ? containsAll([BoardSound.ink, BoardSound.wash])
             : contains(BoardSound.root),
       );
-    });
-
-    test(
-      '$id counts every surviving obstacle after direct hits and spread',
-      () {
-        final start = ElementDeal(puzzle);
-        expect(opening, greaterThan(0));
-        expect(opening, live(start));
-        for (final move in start.options(traceDepth: 3)) {
-          final d = ElementDeal(puzzle);
-          expect(d.play(move.path), isTrue);
+      for (var seed = 0; !grew && seed < 6; seed++) {
+        final d = ElementDeal(puzzle, refillSeed: seed);
+        while (!d.finished && live(d) > 0 && !grew) {
+          final path =
+              d.lesson ??
+              d
+                  .options()
+                  .where((move) {
+                    return move.resolutions.every(
+                      (wave) => wave.vineHits.isEmpty && wave.inkHits.isEmpty,
+                    );
+                  })
+                  .firstOrNull
+                  ?.path;
+          if (path == null) break;
+          expect(d.play(path), isTrue);
           expect(opening - d.progress[goal]!, live(d));
-          if (live(d) > 0) expect(d.won, isFalse);
+          grew = live(d) > opening;
         }
-        var grew = false;
-        for (var seed = 0; seed < 6; seed++) {
-          final d = ElementDeal(puzzle, refillSeed: seed);
-          for (final path in sampleMoves(puzzle, seed)) {
-            final before = Map.of(d.progress);
-            final gain = d.gains(d.inspect(path)!);
-            expect(d.progress, before);
-            expect(d.play(path), isTrue);
-            final expected = d.level.goals.entries.fold<int>(
-              0,
-              (sum, e) =>
-                  sum +
-                  max(
-                    0,
-                    min(e.value, d.progress[e.key] ?? 0) -
-                        min(e.value, before[e.key] ?? 0),
-                  ),
-            );
-            expect(gain, expected, reason: '$id $seed $path');
-            grew |= live(d) > opening;
-            expect(opening - d.progress[goal]!, live(d));
-            if (live(d) > 0) expect(d.won, isFalse);
-          }
-          expect(d.finished, isTrue);
-          if (d.won) expect(live(d), 0);
-        }
-        if (!grew) {
-          grew = start.options(traceDepth: 3).any((move) {
-            final d = ElementDeal(puzzle);
-            return d.play(move.path) && live(d) > opening;
-          });
-        }
-        for (var seed = 0; !grew && seed < 6; seed++) {
-          final d = ElementDeal(puzzle, refillSeed: seed);
-          while (!d.finished && live(d) > 0 && !grew) {
-            final path =
-                d.lesson ??
-                d
-                    .options()
-                    .where((move) {
-                      return move.resolutions.every(
-                        (wave) => wave.vineHits.isEmpty && wave.inkHits.isEmpty,
-                      );
-                    })
-                    .firstOrNull
-                    ?.path;
-            if (path == null) break;
-            expect(d.play(path), isTrue);
-            expect(opening - d.progress[goal]!, live(d));
-            grew = live(d) > opening;
-          }
-        }
-        expect(grew, isTrue);
-      },
-    );
+      }
+      expect(grew, isTrue);
+    });
   }
 
   for (final (id, step) in [('125', 'E3'), ('162', 'D4')]) {

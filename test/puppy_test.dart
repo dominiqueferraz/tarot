@@ -101,11 +101,13 @@ void main() {
   }
 
   test('board clears, refills and Fool shuffles protect both squares', () {
+    final opening = ElementDeal(puzzle);
+    final dog = opening.animalCell!, home = opening.homeCell!;
+    expect(opening.canPlaceArcana(dog), isFalse);
+    expect(opening.canPlaceArcana(home), isFalse);
+    checkCells(opening);
     for (var seed = 0; seed < 16; seed++) {
       final d = ElementDeal(puzzle, refillSeed: seed);
-      final dog = d.animalCell!, home = d.homeCell!;
-      expect(d.canPlaceArcana(dog), isFalse);
-      expect(d.canPlaceArcana(home), isFalse);
       expect(d.play(path('B4 D4 D5 B5 B4')), isTrue);
       expect(d.animalCell, dog);
       checkCells(d);
@@ -127,7 +129,6 @@ void main() {
     test('reaches home across refill seeds via $route', () {
       for (var seed = 0; seed < 128; seed++) {
         final d = ElementDeal(puzzle, refillSeed: seed);
-        checkCells(d);
         for (final step in route.split(';')) {
           expect(d.finished, isFalse);
           expect(d.play(path(step)), isTrue, reason: '$step seed $seed');

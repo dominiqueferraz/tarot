@@ -680,10 +680,10 @@ void main() {
       ('210', {ElementTile.gold}),
     ]) {
       final puzzle = puzzles.singleWhere((p) => p.id == id);
+      expect(ElementDeal(puzzle).board, containsAll(metals));
       var reacted = false, split = false;
       for (var seed = 0; seed < 16 && !reacted; seed++) {
         final d = ElementDeal(puzzle, refillSeed: seed);
-        expect(d.board, containsAll(metals));
         for (final path in sampleMoves(puzzle, seed)) {
           expect(d.play(path), isTrue, reason: id);
           split |= d.board.contains(ElementTile.nugget);

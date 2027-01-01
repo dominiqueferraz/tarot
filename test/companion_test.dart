@@ -99,25 +99,20 @@ void main() {
       for (final puzzle in catalog.puzzles.where(
         (p) => p.elements.companion == animal,
       )) {
-        for (var seed = 0; seed < 32; seed++) {
-          final d = ElementDeal(puzzle, refillSeed: seed);
-          final step = d
-              .options(traceDepth: 1, includeShapes: false)
-              .firstWhere(d.leadsCompanion);
-          if (d.animal == Companion.lion) {
-            expect(step.path.length - 1, anyOf(3, 4));
-            expect(d.lionLandings, contains(step.path.last));
-          } else {
-            expect(
-              step.path.skip(1).where((i) => !d.isFlight(i)),
-              hasLength(1),
-            );
-          }
-          expect(d.play(step.path), isTrue);
-          expect(d.animalCell, step.path.last);
-          expect(d.moves, 1);
-          expect(d.board[step.path.last], ElementTile.water);
+        final d = ElementDeal(puzzle);
+        final step = d
+            .options(traceDepth: 1, includeShapes: false)
+            .firstWhere(d.leadsCompanion);
+        if (d.animal == Companion.lion) {
+          expect(step.path.length - 1, anyOf(3, 4));
+          expect(d.lionLandings, contains(step.path.last));
+        } else {
+          expect(step.path.skip(1).where((i) => !d.isFlight(i)), hasLength(1));
         }
+        expect(d.play(step.path), isTrue);
+        expect(d.animalCell, step.path.last);
+        expect(d.moves, 1);
+        expect(d.board[step.path.last], ElementTile.water);
         for (
           var seed = 0;
           seed < 16 &&

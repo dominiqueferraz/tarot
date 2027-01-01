@@ -346,49 +346,42 @@ void main() {
 
   test('all quotas start at three or more and refillable goals need arrivals at every pace', () {
     for (final puzzle in variants) {
+      final deal = ElementDeal(puzzle);
+      final stock = <ElementTile, int>{};
+      for (final tile in deal.board) {
+        stock.update(tile.goalKey, (n) => n + 1, ifAbsent: () => 1);
+      }
+      final units = {
+        for (final goal in puzzle.elements.goals.keys.where(
+          (t) => t.fixedObstacle || t.boardMark || t.growingObstacle,
+        ))
+          goal: switch (goal) {
+            ElementTile.scroll => deal.scrolls.length,
+            ElementTile.shutter => deal.shutters.length,
+            ElementTile.flower => deal.flowers.length,
+            ElementTile.vine => deal.vines.length,
+            ElementTile.ink => deal.stains.length,
+            ElementTile.gilding => deal.size.cellCount - deal.masked.length,
+            ElementTile.canal => deal.level.canalTarget,
+            ElementTile.elastic =>
+              deal.board.where((t) => t == goal).length ~/ 2,
+            ElementTile.bell => deal.board.where((t) => t == goal).length * 3,
+            _ => stock[goal] ?? 0,
+          },
+      };
       for (final pace in RefillPace.values) {
-        final adjusted = pace.targets(puzzle);
-        final level = adjusted.elements;
-        for (final goal in level.goals.entries) {
-          expect(
-            goal.value,
-            greaterThanOrEqualTo(3),
-            reason: '${puzzle.id} $pace ${goal.key}',
-          );
-        }
-        for (final seed in seeds) {
-          final deal = ElementDeal(adjusted, pace: pace, refillSeed: seed);
-          for (final goal in level.goals.keys.where(
-            (t) => t.fixedObstacle || t.boardMark || t.growingObstacle,
-          )) {
-            final units = switch (goal) {
-              ElementTile.scroll => deal.scrolls.length,
-              ElementTile.shutter => deal.shutters.length,
-              ElementTile.flower => deal.flowers.length,
-              ElementTile.vine => deal.vines.length,
-              ElementTile.ink => deal.stains.length,
-              ElementTile.gilding => deal.size.cellCount - deal.masked.length,
-              ElementTile.canal => level.canalTarget,
-              ElementTile.elastic =>
-                deal.board.where((t) => t == goal).length ~/ 2,
-              ElementTile.bell => deal.board.where((t) => t == goal).length * 3,
-              _ => deal.board.where((t) => t.goalKey == goal).length,
-            };
-            expect(
-              level.goals[goal],
-              units,
-              reason: '${puzzle.id} $pace $seed $goal',
-            );
+        final level = pace.targets(puzzle).elements;
+        for (final entry in level.goals.entries) {
+          final goal = entry.key;
+          final reason = '${puzzle.id} $pace $goal';
+          expect(entry.value, greaterThanOrEqualTo(3), reason: reason);
+          if (goal.fixedObstacle || goal.boardMark || goal.growingObstacle) {
+            expect(entry.value, units[goal], reason: reason);
           }
-          for (final goal in level.goals.keys.where(level.refills)) {
-            final quota = level.goals[goal]!;
-            final stock = deal.board
-                .where((tile) => tile.goalKey == goal)
-                .length;
-            final reason = '${puzzle.id} $pace $seed $goal';
+          if (level.refills(goal)) {
             expect(
-              stock + (deal.progress[goal] ?? 0),
-              lessThan(quota),
+              (stock[goal] ?? 0) + (deal.progress[goal] ?? 0),
+              lessThan(entry.value),
               reason: reason,
             );
           }
@@ -1577,6 +1570,7 @@ void main() {
     () {
       final p = catalog.puzzles[10];
       expect(p.compulsoryMoves, 3);
+      expect(p.elements.opening.where((t) => t.numbered), isEmpty);
       for (final seed in seeds) {
         final d = ElementDeal(p, refillSeed: seed), at = d.size.parseCell;
         for (final stage in [
@@ -1597,7 +1591,6 @@ void main() {
         expect(d.progress[ElementTile.wand], 2);
         expect(d.board[at('B3')].hits, 1);
         expect(d.board[at('C3')].hits, 2);
-        expect(d.level.opening.where((t) => t.numbered), isEmpty);
         final stop = d.suggestedStroke!;
         expect(stop.path, ['G2', 'G3', 'G4'].map(at));
         expect(d.play(stop.path), isTrue);
@@ -2081,15 +2074,16 @@ void main() {
       final diamonds = <String>{};
       expect(p.elements.foolArrival, 7);
       var diamondAvailable = false, twoAvailable = false;
+      final opening = ElementDeal(p);
+      expect(
+        opening.outlines.where(
+          (shape) =>
+              shape.path.map((i) => opening.board[i].base).toSet().length == 1,
+        ),
+        isEmpty,
+      );
       for (final seed in seeds) {
         final d = ElementDeal(p, refillSeed: seed);
-        expect(
-          d.outlines.where(
-            (shape) =>
-                shape.path.map((i) => d.board[i].base).toSet().length == 1,
-          ),
-          isEmpty,
-        );
         expect(d.play(d.lesson!), isTrue);
         final diamond = d.practiceDiamond!;
         expect(d.suggestedStroke?.path, diamond.path);

@@ -69,9 +69,6 @@ void main() {
   ElementStroke suggestedCascade({int? seed}) {
     final deal = ElementDeal(mooring, refillSeed: seed);
     final routes = deal.level.suggestions;
-    expect(routes, hasLength(2));
-    expect(deal.inspect(routes.first)!.kind, ElementMove.trace);
-    expect(ArcanaReserve.gain(deal.inspect(routes.first)!), 0);
     expect(deal.play(routes.first), isTrue);
     expect(deal.board[routes.last.first], ElementTile.wand);
     return deal.inspect(routes.last)!;
@@ -81,6 +78,11 @@ void main() {
     final fool = catalog.puzzles.singleWhere((p) => p.awardsFool);
     expect(catalog.next(fool), mooring);
     expect(mooring.elements.guide, isEmpty);
+    final routes = mooring.elements.suggestions;
+    expect(routes, hasLength(2));
+    final opening = ElementDeal(mooring).inspect(routes.first)!;
+    expect(opening.kind, ElementMove.trace);
+    expect(ArcanaReserve.gain(opening), 0);
     for (final seed in [null, ...List.generate(64, (i) => i)]) {
       final stroke = suggestedCascade(seed: seed);
       expect(stroke.kind, ElementMove.rectangle);
@@ -115,22 +117,24 @@ void main() {
   });
 
   test('a random replacement uses only eligible cells and costs no move', () {
+    final locked = ElementDeal(catalog.puzzles.first);
+    final stock = ArcanaReserve(saved: ['0', '1', '0']);
+    expect(stock.placeRandomly(locked, ElementTile.fool), isNull);
+    expect(stock.count(ElementTile.fool), 1);
+    final opening = ElementDeal(catalog.puzzles[92]);
+    final eligible = opening.board
+        .asMap()
+        .keys
+        .where(opening.canPlaceArcana)
+        .toSet();
     final destinations = <int>{};
     for (var seed = 0; seed < 80; seed++) {
       final reserve = ArcanaReserve(
         saved: ['0', '1', '0'],
         random: Random(seed),
       );
-      final locked = ElementDeal(catalog.puzzles.first);
-      expect(reserve.placeRandomly(locked, ElementTile.fool), isNull);
-      expect(reserve.count(ElementTile.fool), 1);
       final deal = ElementDeal(catalog.puzzles[92]);
       final before = [...deal.board];
-      final eligible = deal.board
-          .asMap()
-          .keys
-          .where(deal.canPlaceArcana)
-          .toSet();
       final cell = reserve.placeRandomly(deal, ElementTile.fool)!;
       destinations.add(cell);
       expect(eligible, contains(cell));
@@ -431,7 +435,7 @@ void main() {
             while (deal.lesson != null && !deal.level.optionalGuide) {
               expect(deal.play(deal.lesson!), isTrue);
             }
-            if (seed >= 12) {
+            if (seed >= 12 && seed % 12 != 0) {
               final steps = sampleMoves(puzzle, seed).skip(deal.moves);
               for (final step in steps.take(seed % 12)) {
                 if (deal.remaining <= 1 || deal.finished) break;
