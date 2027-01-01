@@ -161,7 +161,7 @@ void main() {
     expect(summary.containsKey('passedOver'), isFalse);
   });
 
-  test('013 records scroll goals and replays older exports', () async {
+  test('013 records scroll goals and rejects a mismatched catalog', () async {
     final active = ActiveDeal(catalog.puzzles[12], saveDeal);
     await active.recordWith(
       log,
@@ -178,23 +178,9 @@ void main() {
     attempt['build']['catalogSha256'] = 'current';
     expect(analysis.replay(attempt, catalog, 'current')['status'], 'verified');
 
-    final previous = jsonDecode(
-      jsonEncode(attempt).replaceAll('"scroll":', '"knot":'),
-    );
-    previous['build']['catalogSha256'] = 'previous';
-    final source = await rootBundle.loadString(PuzzleCatalog.assetPath);
-    final oldCatalog = PuzzleCatalog.parse(
-      source
-          .replaceAll('"scrolls":', '"knots":')
-          .replaceAll('"scroll":', '"knot":'),
-    );
     expect(
-      analysis.replay(previous, catalog, 'current')['status'],
+      analysis.replay(attempt, catalog, 'other')['status'],
       'catalogMismatch',
-    );
-    expect(
-      analysis.replay(previous, oldCatalog, 'previous')['status'],
-      'verified',
     );
   });
 

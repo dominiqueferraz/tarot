@@ -254,7 +254,13 @@ void main() {
           await tester.pumpAndSettle();
           expect(deal.moves, step + 1);
         }
-        expect(deal.facing.containsKey(obstacle), isFalse);
+        expect(deal.progress[obstacleTile], 1, reason: id);
+        if (id == '192') {
+          expect(deal.facing.values.single, 0);
+          expect(deal.pendingUnits(obstacleTile), 1);
+        } else {
+          expect(deal.facing.containsKey(obstacle), isFalse);
+        }
         if (id == '229') {
           expect(deal.progress[ElementTile.cogwheel], 1);
           expect(deal.facing, hasLength(2));

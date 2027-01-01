@@ -185,6 +185,7 @@ void main() {
   ) async {
     final source = jsonDecode(catalogSource);
     source['puzzles'][76]['scrolls'][0] = 'A3';
+    source['puzzles'][76]['tuning']['reserve']['scroll'] = {'A3': '', 'E2': ''};
     source['puzzles'][76]['board'][2] = 'OaOOW_';
     source['puzzles'][76]['saltEvery'] = 5;
     source['puzzles'][76]['goals']['a'] = 3;
@@ -216,6 +217,8 @@ void main() {
   testWidgets('mixed fire leaves the cracked stone intact', (tester) async {
     final source = jsonDecode(catalogSource);
     source['puzzles'][43]['saltEvery'] = 5;
+    source['puzzles'][43]['tuning']['reserve']['#'] = {'C2': 'C'};
+    source['puzzles'][43]['scrolls'] = ['D2', 'E2', 'C5'];
     source['puzzles'][43]['goals']['a'] = 3;
     source['puzzles'][43]['board'][2] = 'OauOSS';
     source['puzzles'][43]['board'][3] = 'W#2S_OW';

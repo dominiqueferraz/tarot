@@ -13,7 +13,7 @@ import 'campaign_targets.dart';
 typedef Counts = Map<(Persona, CampaignTarget, int), List<int>>;
 
 Counts sample(int start, int end, int attempts, List<Persona> players) {
-  final puzzles = PuzzleCatalog.parse(
+  final puzzles = calibrationCatalog(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   ).puzzles;
   final counts = <(Persona, CampaignTarget, int), List<int>>{};

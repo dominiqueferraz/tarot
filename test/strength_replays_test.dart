@@ -98,17 +98,11 @@ void main() {
       (
         254,
         0,
-        'A5 B5 C5;C7 C6;H4 H5;B5 A5;A5 A4 B4;B4 B5 C5;E1 E2;E7 F7',
+        'F4 G4;F6 F5;E7 F7 F6;C2 B2;E4 F4',
         'F2',
-        'G4 F4;C4 B4',
+        'F1',
       ),
-      (
-        258,
-        0,
-        'A5 B5 C5;D2 D3 E3;D3 D4 C4;F6 G6;A4 B4 C4;C4 C5 C6;F4 F3 F2;C3 C2 C1',
-        'B2',
-        'H3 H4;C4 D4;F5 F4',
-      ),
+      (258, 0, 'D6 D5;B4 B5', 'B2', 'C2 C1;F1 F2'),
     ]) {
       final puzzle = puzzles[level - 1];
       final deal = ElementDeal(puzzle, refillSeed: seed);
@@ -160,7 +154,7 @@ void main() {
   test('the second Zinc board offers two ways to align different spans', () {
     final p = puzzles[242];
     for (final (trace, span) in [
-      ('B6 C6', 'C3 D3 E3 F3 G3'),
+      ('D1 E1 E4 D4 D1', 'E1 F1 G1 H1'),
       ('G2 H2', 'C2 D2 E2 F2 G2 H2'),
     ]) {
       final d = ElementDeal(p);

@@ -14,7 +14,7 @@ void main() {
 
   test('the gatehouse opens a free-play rectangle across the grille', () {
     final deal = ElementDeal(levels[101]), at = deal.size.parseCell;
-    final rectangle = 'B4 F4 F6 B6 B4'.split(' ').map(at).toList();
+    final rectangle = 'A4 E4 E6 A6 A4'.split(' ').map(at).toList();
     expect(deal.inspect(rectangle), isNull);
     expect(deal.play(deal.lesson!), isTrue);
     expect(deal.board[at('D4')].hits, 1);
@@ -25,6 +25,9 @@ void main() {
     expect(deal.progress[ElementTile.iron], 1);
     expect(deal.board[at('D3')].isIron, isTrue);
     expect(deal.board[at('D5')].isIron, isTrue);
+    for(final step in ['B5 B6','C5 B5 A5','A1 B1 B2','E3 E2','B3 B4','F3 F4 E4']){
+      expect(deal.play(step.split(' ').map(at).toList()),isTrue);
+    }
     expect(deal.inspect(rectangle)?.kind, ElementMove.rectangle);
     expect(deal.play(rectangle), isTrue);
   });

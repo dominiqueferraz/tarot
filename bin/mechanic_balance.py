@@ -3,7 +3,7 @@ import csv
 from collections import deque
 from pathlib import Path
 
-from bin.mechanic_rotation import board_sizes, distribution, goal_mix, rank_schedule
+from bin.mechanic_rotation import board_sizes, check_quantities, distribution, goal_mix, rank_schedule
 from bin.mechanic_rotation import directory, load_plan, rate_at, registry, slot_shares
 
 
@@ -146,6 +146,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--plan", action="store_true", help="Check availability without simulated play")
     args = parser.parse_args()
+    check_quantities()
     plan = load_plan()
     build = Path("build")
     build.mkdir(exist_ok=True)

@@ -77,8 +77,16 @@ void main() {
           tile == ElementTile.stone,
         );
         expect(deal.play(path), isTrue);
-        expect(deal.board[cell], tile);
-        if (tile == ElementTile.stone) expect(deal.wallStrengthAt(cell), 2);
+        if (tile == ElementTile.stone) {
+          expect(deal.board[cell], tile);
+          expect(deal.wallStrengthAt(cell), 2);
+        } else {
+          final landed = deal.board.indexed.singleWhere((e) => e.$2 == tile).$1;
+          expect(
+            landed,
+            cell + (deal.fallRows[landed] ?? 0) * deal.size.columns,
+          );
+        }
       }
     });
   }

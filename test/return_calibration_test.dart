@@ -9,7 +9,7 @@ import 'blind_player.dart';
 import 'return_calibration.dart';
 
 void main() {
-  final catalog = PuzzleCatalog.parse(
+  final catalog = calibrationCatalog(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
   final puzzles = catalog.puzzles;

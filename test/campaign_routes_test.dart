@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
+import 'campaign_audio_checks.dart';
 import 'companion_replays.dart';
 import 'element_replays.dart';
 
@@ -24,6 +25,7 @@ void main() {
         puzzles.where((p) => p.elements.hasCompanion).map((p) => p.id),
       ),
     );
+    final audio = CampaignAudioCoverage();
     for (final puzzle in puzzles) {
       final example = examples[int.parse(puzzle.id) - 1];
       expect(
@@ -38,12 +40,33 @@ void main() {
       if (puzzle.elements.hasCompanion) {
         expect(escorts, isNotEmpty, reason: puzzle.id);
       }
+      final heard = <String>{};
+      final primary = puzzle.elements.hasCompanion
+          ? escorts.first
+          : routes['clear'];
       for (final (name, route) in [
         for (final entry in routes.entries) (entry.key, entry.value),
         for (final (i, steps) in escorts.indexed) ('escort $i', steps),
       ]) {
         final deal = ElementDeal(puzzle);
         final label = '${puzzle.id} $name';
+        final win = puzzle.elements.hasCompanion
+            ? name.startsWith('escort ')
+            : name != 'loss';
+        final playAudio = win && heard.add(route)
+            ? audio.forDeal(
+                deal,
+                checkLead: puzzle.scene.isChariot && route == primary,
+              )
+            : null;
+        void play(List<int> path, String reason) {
+          if (playAudio != null) {
+            playAudio(path);
+          } else {
+            expect(deal.play(path), isTrue, reason: reason);
+          }
+        }
+
         for (final step in route.split(';')) {
           final path = step.split(' ').map(deal.size.parseCell).toList();
           expect(deal.finished, isFalse, reason: '$label before $step');
@@ -55,7 +78,7 @@ void main() {
               hasLength(int.parse(example[12])),
               reason: label,
             );
-            expect(deal.play(path), isTrue, reason: label);
+            play(path, label);
             final advanced = [
               for (final goal in puzzle.elements.goals.entries)
                 if ((before[goal.key] ?? 0) < goal.value &&
@@ -68,7 +91,7 @@ void main() {
             }
             verified = true;
           } else {
-            expect(deal.play(path), isTrue, reason: '$label at $step');
+            play(path, '$label at $step');
           }
         }
         expect(deal.finished, isTrue, reason: label);
@@ -76,5 +99,6 @@ void main() {
       }
       expect(verified, isTrue, reason: puzzle.id);
     }
+    audio.verify(puzzles);
   });
 }

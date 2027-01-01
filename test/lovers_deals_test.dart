@@ -5,7 +5,7 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'lovers_replays.dart';
+import 'element_replays.dart';
 
 void main() {
   final catalog = PuzzleCatalog.parse(
@@ -17,7 +17,12 @@ void main() {
     'the river has distinct shores and four lessons across twenty deals',
     () {
       expect(chapter.map((p) => p.id), [for (var i = 141; i <= 160; i++) '$i']);
-      expect(loversReplays.keys, chapter.map((p) => p.id));
+      expect(
+        elementReplays.keys.where(
+          (id) => int.parse(id) >= 141 && int.parse(id) <= 160,
+        ),
+        chapter.map((p) => p.id),
+      );
       final shores = <String>{};
       for (final p in catalog.puzzles) {
         final level = p.elements;

@@ -1,6 +1,179 @@
 part of 'element_deal.dart';
 
+class _TargetTrace {
+  _TargetTrace(Iterable<int> cells) : origins = {for (final i in cells) i: i};
+  Map<int, int> origins;
+  final hits = <int>{};
+
+  _TargetTrace copy() => _TargetTrace(const [])
+    ..origins = Map.of(origins)
+    ..hits.addAll(hits);
+}
+
 extension _ElementRecovery on ElementDeal {
+  bool _exitSlot(int i) =>
+      _repairSlot(i) &&
+      (board[i].pip ||
+          board[i].blankCard ||
+          board[i].numbered ||
+          _canDefer(board[i]));
+
+  bool _sameChoice(ElementStroke a, ElementStroke b) {
+    bool same(Set<int> x, Set<int> y) =>
+        x.length == y.length && x.containsAll(y);
+    if (a.kind != b.kind ||
+        a.charge != b.charge ||
+        a.lionLanding != b.lionLanding ||
+        a.resolutions.length != b.resolutions.length ||
+        !same(a.cells, b.cells)) {
+      return false;
+    }
+    if (leadsCompanion(a) || leadsCompanion(b)) {
+      if (a.path.first != b.path.first || a.path.last != b.path.last) {
+        return false;
+      }
+    }
+    if (a.kind == ElementMove.make && a.path.last != b.path.last) return false;
+    for (var i = 0; i < a.resolutions.length; i++) {
+      final first = a.resolutions[i], second = b.resolutions[i];
+      if (first.origin != second.origin ||
+          first.echoOrigin != second.echoOrigin ||
+          !same(a.waveImpact(i), b.waveImpact(i)) ||
+          !same(first.disappearing, second.disappearing) ||
+          first.absorbed.length != second.absorbed.length ||
+          first.absorbed.entries.any(
+            (e) => second.absorbed[e.key] != e.value,
+          )) {
+        return false;
+      }
+    }
+    if (level.hasMarks) {
+      final x = _markHits(a), y = _markHits(b);
+      if (!same(x.gold, y.gold) || !same(x.hits, y.hits)) return false;
+    }
+    return true;
+  }
+
+  Iterable<ElementStroke> _independentChoices() sync* {
+    ElementStroke? first;
+    for (final action in options(
+      traceDepth: board.length,
+      followOptionalGuide: false,
+    )) {
+      if (usesOptionalPower(action)) continue;
+      if (first == null) {
+        first = action;
+        yield action;
+      } else if (!_sameChoice(first, action)) {
+        yield action;
+        return;
+      }
+    }
+  }
+
+  void _offerSecondChoice(Set<int> incoming, _SupplyEdit edit) {
+    if (lesson != null && !level.optionalGuide ||
+        !incoming.any(
+          (i) => board[i].pip && _owed(board[i]) <= 0 && _repairSlot(i),
+        )) {
+      return;
+    }
+    final sole = _independentChoices().singleOrNull;
+    if (sole == null) return;
+    for (final slot in incoming) {
+      final old = board[slot];
+      if (!old.pip ||
+          _owed(old) > 0 ||
+          !_repairSlot(slot) ||
+          sole.path.contains(slot)) {
+        continue;
+      }
+      for (final near in size.neighbours(slot)) {
+        final suit = board[near];
+        if (!suit.pip ||
+            suit == old ||
+            !_repairSlot(near) ||
+            fenced(slot, near) ||
+            !_connectedToGold([slot, near])) {
+          continue;
+        }
+        if (edit({slot: suit}, () {
+          if (_longLine(slot) ||
+              _crowded(slot) ||
+              outlines.any((o) => o.path.contains(slot) && _matching(o))) {
+            return false;
+          }
+          final original = inspect(sole.path);
+          final pair = inspect([slot, near]);
+          return original != null &&
+              pair != null &&
+              !usesOptionalPower(original) &&
+              !usesOptionalPower(pair) &&
+              _sameChoice(sole, original) &&
+              !_sameChoice(original, pair);
+        })) {
+          return;
+        }
+      }
+    }
+  }
+
+  void _growSafely(
+    Set<int> cells,
+    Set<int> incoming,
+    void Function(Set<int>) grow,
+  ) {
+    final exits = incoming.where(_exitSlot).toSet();
+    final before = Set.of(cells);
+    grow(const {});
+    if (_offeredControl || cells.length == before.length || _hasRefillMove) {
+      return;
+    }
+    final ordinary = Set.of(cells);
+    cells
+      ..clear()
+      ..addAll(before);
+    final paths =
+        (exits.isEmpty
+                ? options(
+                    traceDepth: 2,
+                    followOptionalGuide: false,
+                  ).where((a) => !usesOptionalPower(a))
+                : _independentChoices())
+            .map((a) => a.path.toSet())
+            .toList();
+    Set<int>? alternative;
+    if (exits.isEmpty || paths.length == 1) {
+      for (final path in paths) {
+        cells
+          ..clear()
+          ..addAll(before);
+        grow(path);
+        if (!_hasRefillMove) continue;
+        if (cells.length >= ordinary.length) return;
+        if (exits.isEmpty &&
+            (alternative == null || cells.length > alternative.length)) {
+          alternative = Set.of(cells);
+        }
+      }
+    }
+    if (exits.isNotEmpty && ordinary.containsAll(exits)) {
+      for (final slot in ordinary.where(exits.contains).toList().reversed) {
+        cells
+          ..clear()
+          ..addAll(before);
+        grow({slot});
+        if (cells.length >= ordinary.length) return;
+        if (alternative == null || cells.length > alternative.length) {
+          alternative = Set.of(cells);
+        }
+      }
+    }
+    cells
+      ..clear()
+      ..addAll(alternative ?? ordinary);
+  }
+
   void _afterGrowth(Set<int> spread, Set<int> incoming) {
     if (_rules.replay?.legacySpreadRecovery == true || _offeredControl) {
       if (!_hasMove) _takeOver(spread);
@@ -13,6 +186,9 @@ extension _ElementRecovery on ElementDeal {
     }
     _offeredControl = _offerControlCard(spread, incoming);
   }
+
+  Iterable<int> get _recoveryRanks =>
+      _rankSupply.recoveryOrder(refillSeed ?? level.seed, moves);
 
   bool _offerControlCard(Set<int> spread, Set<int> incoming) {
     bool reachesSpread(int cell) {
@@ -30,7 +206,7 @@ extension _ElementRecovery on ElementDeal {
     }
     bool offer(Iterable<int> slots) {
       final eligible = slots.toList();
-      for (final rank in _ranksInRefill) {
+      for (final rank in _recoveryRanks) {
         for (final cell in eligible) {
           final original = board[cell];
           final suit = original.pip
@@ -38,6 +214,7 @@ extension _ElementRecovery on ElementDeal {
               : ElementTile.values[(_seed + cell) % 4];
           board[cell] = suit.filledCard(rank);
           if (reachesSpread(cell)) {
+            growthResponse = cell;
             _returnStagedTile(original.goalKey);
             return true;
           }
@@ -67,15 +244,137 @@ extension _ElementRecovery on ElementDeal {
         0;
   }
 
-  void _ensureMove(Set<int> incoming, {bool shuffle = false}) {
+  bool _canDefer(ElementTile tile) =>
+      tile.type.supply == SupplyKind.collectible && level.refills(tile.goalKey);
+
+  bool _stockFull(ElementTile goal) {
+    final cap = switch (goal) {
+      ElementTile.salt => _saltStock,
+      ElementTile.sulfur => _sulfurStock,
+      ElementTile.copperOre when _mixedRefill => 3,
+      _ => null,
+    };
+    return cap != null &&
+        board
+                .where((t) => t.goalKey == goal && t != ElementTile.burning)
+                .length >=
+            cap;
+  }
+
+  bool _deliverDeferred(int i, ElementTile? avoid, _RefillRun run) {
+    if (!board[i].pip || !_repairSlot(i) || _owed(board[i]) > 0) return false;
+    for (final tile in _deferred) {
+      final goal = tile.goalKey;
+      if (_stockFull(goal) ||
+          tile.base == avoid ||
+          run.tile == tile.base && run.count >= 4 ||
+          tile.grain &&
+              (!_saltLane(size.columnOf(i)) || _repeatedSalt.contains(i))) {
+        continue;
+      }
+      final old = board[i];
+      board[i] = tile;
+      if (_pairCooldown && _joinsElement(i) ||
+          !_hasRefillMove ||
+          outlines.any((o) => o.path.contains(i) && _matching(o))) {
+        board[i] = old;
+        continue;
+      }
+      _deferred.remove(tile);
+      return true;
+    }
+    return false;
+  }
+
+  bool _emergencyNumber(Set<int> incoming) {
+    if (_ranksInRefill.isEmpty) return false;
+    final surplus = <ElementTile, int>{};
+    final candidates = [
+      for (final i in incoming)
+        if (board[i].pip) i,
+      for (final i in incoming)
+        if (board[i].blankCard || _spareMaterial(board[i], surplus)) i,
+      for (final i in incoming)
+        if (_canDefer(board[i]) && !_spareMaterial(board[i], surplus)) i,
+    ];
+    for (final i in candidates) {
+      if (!_repairSlot(i)) continue;
+      final old = board[i];
+      final suit = old.pip ? old : ElementTile.values[(_seed + i) % 4];
+      for (final rank in _recoveryRanks) {
+        board[i] = suit.filledCard(rank);
+        final tap = inspect([i]);
+        if (tap != null &&
+            tap.kind == ElementMove.tap &&
+            followsLesson(tap) &&
+            !usesOptionalPower(tap)) {
+          if (_canDefer(old) && (surplus[old.goalKey] ?? 0) <= 0) {
+            _deferred.add(old);
+          } else {
+            _returnStagedTile(old.goalKey);
+          }
+          if (old.grain) {
+            _previousSalt.remove(i);
+            _repeatedSalt.remove(i);
+          }
+          emergencyCard = i;
+          repairedMove = true;
+          return true;
+        }
+        board[i] = old;
+      }
+    }
+    return false;
+  }
+
+  bool _restoreElement(Set<int> incoming) {
+    if (_pairCooldown || incoming.isEmpty) return false;
+    for (final slot in incoming) {
+      if (!board[slot].pip || !_repairSlot(slot)) continue;
+      for (final near in size.neighbours(slot)) {
+        final tile = board[near].base;
+        if (!_repairSlot(near) ||
+            fenced(slot, near) ||
+            !tile.traceableElement ||
+            !level.refills(tile) ||
+            _remainingElementSupply(tile) < 1) {
+          continue;
+        }
+        if (_stockFull(tile) ||
+            tile.grain &&
+                (!_saltLane(size.columnOf(slot)) ||
+                    _repeatedSalt.contains(slot))) {
+          continue;
+        }
+        final replacement = _refillTile(tile, slot);
+        if (_tryRepair({slot: replacement})) return true;
+        _returnStagedTile(tile);
+      }
+    }
+    return false;
+  }
+
+  void _ensureMove(
+    Set<int> incoming, {
+    bool shuffle = false,
+    bool finalCheck = false,
+    bool beforeLimits = false,
+    _SupplyEdit? edit,
+  }) {
     if (finished || _guidedSupply || _hasRefillMove) return;
+    if (!shuffle && _targetPair(incoming, _stagedTargets, followUp: true)) {
+      repairedMove = true;
+      return;
+    }
     if (!shuffle && _restoreLocalMove(incoming)) return;
-    if (_restorePair(preservePieces: shuffle)) return;
+    if (_swapIncoming(incoming)) return;
     if (_rules.replay?.legacySpreadRecovery != true &&
         !shuffle &&
         _restoreFromSupply(incoming)) {
       return;
     }
+    if (beforeLimits && !shuffle && _restoreElement(incoming)) return;
+    if (!finalCheck) return;
     final growth =
         _propagator(Propagation.pool) ?? _propagator(Propagation.branch);
     if (growth != null) {
@@ -86,62 +385,85 @@ extension _ElementRecovery on ElementDeal {
         _offeredControl = true;
         return;
       }
-      _takeOver(growth.cells);
+      if (_offeredControl && !_hasMove) {
+        _takeOver(growth.cells);
+        return;
+      }
+    }
+    if (!shuffle && _emergencyNumber(incoming)) {
+      if (growth != null && !_offeredControl) {
+        _offeredControl = _offerControlCard(growth.cells, incoming);
+        if (_offeredControl) growthResponse = emergencyCard;
+      }
       return;
     }
-    throw StateError('No connected pair of playable cells in ${puzzle.id}');
+    if (_independentChoices().isNotEmpty) return;
+    if (!shuffle && edit != null && _restoreFromSupply(incoming, edit: edit)) {
+      return;
+    }
+    throw StateError(
+      'No eligible incoming repair in ${puzzle.id} seed $refillSeed after move $moves, '
+      'incoming ${incoming.map((i) => (i, board[i], surfaceAt(i), _owed(board[i].goalKey)))}, drop rank $dropRank, shuffle $shuffle',
+    );
   }
 
   bool _tryRepair(Map<int, ElementTile> changes) {
     final previous = {for (final i in changes.keys) i: board[i]};
     changes.forEach((i, tile) => board[i] = tile);
-    if (legacyRefillChoices || _hasRefillMove) return true;
+    if (_validRepair(changes.keys)) return true;
     previous.forEach((i, tile) => board[i] = tile);
     return false;
   }
 
+  bool _validRepair(Iterable<int> changed) {
+    if (_modernSupply && moves >= puzzle.compulsoryMoves) {
+      final roll = ShapeRefillRoll(puzzle, refillSeed!, moves);
+      if (changed.any((i) => _longLine(i) || _crowded(i)) ||
+          outlines.any(
+            (o) =>
+                !(o.diamond ? roll.diamond : roll.square) &&
+                o.path.any(changed.contains) &&
+                _matching(o),
+          )) {
+        return false;
+      }
+    }
+    if (legacyRefillChoices || _hasRefillMove) {
+      repairedMove = true;
+      return true;
+    }
+    return false;
+  }
+
   bool _restoreLocalMove(Set<int> incoming) {
-    final candidates = outlines
-        .where(
-          (o) =>
-              !o.diamond &&
-              !_blocked(o) &&
-              o.path.take(4).every((i) => board[i].pip),
-        )
-        .toList();
-    int cost(ElementOutline o, ElementTile suit) => o.path
-        .take(4)
-        .fold(
-          0,
-          (n, i) =>
-              n +
-              (board[i] == suit
-                  ? 0
-                  : incoming.contains(i)
-                  ? 1
-                  : 10),
-        );
-    ElementOutline? best;
-    var suit = ElementTile.wand, score = 100;
-    for (final o in candidates) {
-      for (final t in ElementTile.values.take(4)) {
-        final n = cost(o, t);
-        if (n < score) {
-          score = n;
-          best = o;
-          suit = t;
+    if (!_modernSupply) {
+      for (final o in outlines) {
+        if (o.diamond || _blocked(o)) continue;
+        final corners = o.path.take(4).toSet();
+        if (!corners.every((i) => board[i].pip)) continue;
+        for (final suit in ElementTile.values.take(4)) {
+          final changes = {
+            for (final i in corners)
+              if (board[i] != suit) i: suit,
+          };
+          if (changes.isNotEmpty &&
+              changes.keys.every(
+                (i) => incoming.contains(i) && _repairSlot(i),
+              ) &&
+              _tryRepair(changes)) {
+            return true;
+          }
         }
       }
     }
-    if (best != null && _tryRepair({for (final i in best.path) i: suit})) {
-      return true;
-    }
-    for (var i = 0; i < board.length; i++) {
-      if (!board[i].pip || covered(i)) continue;
-      for (final j in size.neighbours(i)) {
+    for (final j in incoming) {
+      if (!_repairSlot(j) || !(board[j].pip || board[j] == ElementTile.blank)) {
+        continue;
+      }
+      for (final i in size.neighbours(j)) {
         if (!fenced(i, j) &&
-            !covered(j) &&
-            (board[j].pip || board[j] == ElementTile.blank) &&
+            _repairSlot(i) &&
+            board[i].pip &&
             _tryRepair({j: board[i]})) {
           return true;
         }
@@ -158,67 +480,80 @@ extension _ElementRecovery on ElementDeal {
       !presses.contains(i) &&
       !enclosedByFence(i);
 
-  bool _restorePair({required bool preservePieces}) {
-    for (var i = 0; i < board.length; i++) {
-      final tile = board[i];
-      if (!tile.pip && !(preservePieces && tile.traceableElement)) continue;
-      if (!_repairSlot(i)) continue;
-      for (final next in size.neighbours(i)) {
-        if (fenced(i, next) || !_repairSlot(next)) continue;
-        for (final (donor, other) in board.indexed) {
-          if (donor == i || donor == next || !_repairSlot(donor)) continue;
-          if (preservePieces ? !tile.tracesWith(other) : !other.pip) continue;
-          if (_tryRepair({
-            donor: board[next],
-            next: preservePieces ? other : tile,
-          })) {
-            return true;
-          }
+  bool _swapIncoming(Set<int> incoming) {
+    for (final slot in incoming) {
+      if (!_repairSlot(slot) || !board[slot].pip) continue;
+      for (final donor in incoming) {
+        if (!_repairSlot(donor) ||
+            !board[donor].pip ||
+            board[slot] == board[donor]) {
+          continue;
+        }
+        if (size
+                .neighbours(slot)
+                .any(
+                  (i) =>
+                      i != donor &&
+                      _repairSlot(i) &&
+                      !fenced(i, slot) &&
+                      board[i] == board[donor],
+                ) &&
+            _tryRepair({slot: board[donor], donor: board[slot]})) {
+          return true;
         }
       }
     }
     return false;
   }
 
-  bool _restoreFromSupply(Set<int> incoming) {
+  bool _restoreFromSupply(Set<int> incoming, {_SupplyEdit? edit}) {
     final surplus = <ElementTile, int>{};
-    final donors = <int>[];
-    final pips = <int>[];
-    for (final (i, tile) in board.indexed) {
-      if (!_repairSlot(i)) continue;
-      if (tile.pip) {
-        pips.add(i);
-      } else if (tile == ElementTile.blank ||
-          incoming.contains(i) && tile.blankCard) {
-        donors.add(i);
-      } else if (incoming.contains(i) && _spareMaterial(tile, surplus)) {
-        donors.add(i);
-      }
-    }
-    final starts = [...pips, ...donors];
-    for (final swap in [false, true]) {
-      for (final i in starts) {
-        final suit = board[i].pip
-            ? board[i]
-            : ElementTile.values[(_seed + i) % 4];
-        for (final next in size.neighbours(i)) {
-          if (fenced(i, next) || !_repairSlot(next)) continue;
-          if (!swap && !donors.contains(next)) continue;
-          for (final donor in swap ? donors : [next]) {
-            if (donor == i || swap && donor == next) continue;
-            final first = board[i].goalKey;
-            final second = board[donor].goalKey;
-            if (first == second && surplus[first] == 1) continue;
-            if (_tryRepair({
-              i: suit,
-              next: suit,
-              if (swap) donor: board[next],
-            })) {
-              _returnStagedTile(first);
-              _returnStagedTile(second);
-              return true;
+    final slots = {
+      for (final i in incoming)
+        if (_repairSlot(i) &&
+            (board[i].pip ||
+                board[i].blankCard ||
+                _spareMaterial(board[i], surplus) ||
+                edit != null && _canDefer(board[i])))
+          i,
+    };
+    for (final i in slots) {
+      for (final next in size.neighbours(i)) {
+        if (fenced(i, next) || !_repairSlot(next)) continue;
+        final first = board[i].goalKey;
+        final second = board[next].goalKey;
+        if (edit == null && first == second && surplus[first] == 1) continue;
+        if (!board[next].pip && !slots.contains(next)) continue;
+        final suits = board[next].pip
+            ? [board[next]]
+            : ElementTile.values.take(4);
+        for (final suit in suits) {
+          final changes = {
+            if (board[i] != suit) i: suit,
+            if (board[next] != suit) next: suit,
+          };
+          if (changes.isEmpty) continue;
+          final originals = {for (final cell in changes.keys) cell: board[cell]};
+          final valid = edit == null
+              ? _tryRepair(changes)
+              : edit(changes, () => _validRepair(changes.keys));
+          if (!valid) continue;
+          for (final cell in originals.keys) {
+            final tile = originals[cell]!;
+            final key = tile.goalKey;
+            final extra = surplus[key] ?? 0;
+            if (tile.grain && edit != null) {
+              _previousSalt.remove(cell);
+              _repeatedSalt.remove(cell);
+            }
+            if (edit != null && _canDefer(tile) && extra <= 0) {
+              _deferred.add(tile);
+            } else {
+              _returnStagedTile(key);
+              if (extra > 0) surplus[key] = extra - 1;
             }
           }
+          return true;
         }
       }
     }
@@ -368,34 +703,167 @@ extension _ElementRecovery on ElementDeal {
     _dropBreaker(slots, targets);
   }
 
-  void _supportHalfOpenScroll(Set<int> incoming) {
-    bool playable(int cell) =>
-        board[cell].pip && !occupied(cell) && !covered(cell);
-    for (final scroll in halfOpenScrolls) {
-      int? slot;
-      ElementTile? match;
-      var ready = false;
-      for (final near in size.neighbours(scroll)) {
-        if (!playable(near) || fenced(scroll, near)) continue;
+  Set<int> get _stagedTargets => {
+    ...halfOpenScrolls,
+    ...openShutters,
+    for (var i = 0; i < board.length; i++)
+      if (switch (surfaceAt(i).stages) {
+        Stages.consecutive || Stages.separate => true,
+        Stages.damage ||
+        Stages.harden ||
+        Stages.studs ||
+        Stages.rings => _owed(board[i].goalKey) > 0,
+        Stages.none || Stages.age || Stages.alternate => false,
+      })
+        i,
+  };
+
+  Set<int> _stranded(Iterable<int> cells) {
+    final targets = cells.toSet();
+    if (targets.isEmpty) return targets;
+    for (final action in options(traceDepth: 2, followOptionalGuide: false)) {
+      if (usesOptionalPower(action)) continue;
+      targets.removeAll(action.firstImpact);
+      if (targets.isEmpty) break;
+      if (action.resolutions.length > 1) {
+        final preview = _previewDeal()
+          .._copySupplyAndBoard(this)
+          .._targetTrace = _TargetTrace(targets);
+        final candidate = preview.inspect(action.path);
+        if (candidate == null) continue;
+        preview._settleStroke(candidate, showSpread: false);
+        targets.removeAll(preview._targetTrace!.hits);
+        if (targets.isEmpty) break;
+      }
+    }
+    return targets;
+  }
+
+  bool _targetPair(
+    Set<int> incoming,
+    Iterable<int> targets, {
+    bool followUp = false,
+  }) {
+    for (final target in targets) {
+      for (final near in size.neighbours(target)) {
+        if (!board[near].pip || !_repairSlot(near) || fenced(near, target)) {
+          continue;
+        }
         for (final far in size.neighbours(near)) {
-          if (!playable(far) || fenced(near, far)) continue;
-          if (board[near] == board[far]) ready = true;
-          if (slot != null) continue;
-          for (final cell in [near, far]) {
-            if (!incoming.contains(cell) || presses.contains(cell)) {
-              continue;
+          if (far == target ||
+              !board[far].pip ||
+              !_repairSlot(far) ||
+              fenced(far, near) ||
+              board[far] == board[near]) {
+            continue;
+          }
+          final path = [far, near, target];
+          if (!followUp && !_connectedToGold(path)) continue;
+          for (final slot in [far, near]) {
+            if (!incoming.contains(slot)) continue;
+            final original = board[slot];
+            board[slot] = board[slot == far ? near : far];
+            final action = inspect(path);
+            if (action != null &&
+                !usesOptionalPower(action) &&
+                action.firstImpact.contains(target) &&
+                (!followUp || _safeFollowUp(slot))) {
+              return true;
             }
-            slot = cell;
-            match = board[cell == near ? far : near];
-            break;
+            board[slot] = original;
           }
         }
       }
-      if (!ready && slot != null && match != null) {
-        board[slot] = match;
-        return;
-      }
     }
+    return false;
+  }
+
+  bool _safeFollowUp(int slot) {
+    if (!_modernSupply) return true;
+    if (_longLine(slot) || _crowded(slot)) return false;
+    final roll = ShapeRefillRoll(puzzle, refillSeed!, moves);
+    return !outlines.any(
+      (o) =>
+          o.path.contains(slot) &&
+          !(o.diamond ? roll.diamond : roll.square) &&
+          _matching(o),
+    );
+  }
+
+  void _supportHalfOpenScroll(Set<int> incoming) {
+    final missing = halfOpenScrolls.where((target) {
+      for (final near in size.neighbours(target)) {
+        if (!board[near].pip || !_repairSlot(near)) continue;
+        for (final far in size.neighbours(near)) {
+          if (far == target || board[far] != board[near] || !_repairSlot(far)) {
+            continue;
+          }
+          final action = inspect([far, near, target]);
+          if (action != null && action.firstImpact.contains(target)) {
+            return false;
+          }
+        }
+      }
+      return true;
+    });
+    _targetPair(incoming, missing, followUp: true);
+  }
+
+  bool _buildAttack(Set<int> slots, Set<int> targets) {
+    if (targets.isEmpty ||
+        remaining < 2 ||
+        level.maxRank < 2 ||
+        board.where((t) => t.blankCard).length >= blankLimit) {
+      return false;
+    }
+    bool canHit(List<int> path) {
+      if (path.length >= 3 && _connectedToGold(path)) {
+        final preview = _previewDeal()
+          .._copySupplyAndBoard(this)
+          .._targetTrace = _TargetTrace(targets);
+        final make = preview.inspect(path);
+        if (make != null &&
+            make.kind == ElementMove.make &&
+            preview.followsLesson(make)) {
+          final marks = level.hasMarks ? preview._markHits(make) : null;
+          preview._settleStroke(make, showSpread: false);
+          if (marks != null) preview._applyMarks(make, marks);
+          preview.moves++;
+          final origin = preview.formedAt;
+          if (origin != null && preview.board[origin].numbered) {
+            preview._targetTrace!.hits.clear();
+            final shot = preview.inspect([origin]);
+            if (shot != null &&
+                !preview.usesOptionalPower(shot) &&
+                preview.followsLesson(shot)) {
+              preview._settleStroke(shot, showSpread: false);
+              if (preview._targetTrace!.hits.isNotEmpty) return true;
+            }
+          }
+        }
+      }
+      if (path.length > level.maxRank) return false;
+      for (final i in size.neighbours(path.first)) {
+        if (!board[i].pip ||
+            !_repairSlot(i) ||
+            path.contains(i) ||
+            fenced(i, path.first) ||
+            path.length > 1 && board[i] != board[path.first]) {
+          continue;
+        }
+        if (canHit([i, ...path])) return true;
+      }
+      return false;
+    }
+
+    for (final slot in slots) {
+      if (!board[slot].pip || !_repairSlot(slot)) continue;
+      final old = board[slot];
+      board[slot] = ElementTile.blank;
+      if (canHit([slot])) return true;
+      board[slot] = old;
+    }
+    return false;
   }
 
   void _supportNextMove(Set<int> incoming) {
@@ -468,7 +936,10 @@ extension _ElementRecovery on ElementDeal {
       if (_breakable(goal)) {
         final targets = goal.hasStuds
             ? _wallStrength.keys.toSet()
-            : level.ironCells.where((i) => board[i].isIron).toSet();
+            : {
+                for (final (i, tile) in board.indexed)
+                  if (tile.isIron) i,
+              };
         if (_dropBreaker(slots, targets)) return;
         continue;
       }
@@ -571,7 +1042,14 @@ extension _ElementRecovery on ElementDeal {
   }
 
   bool _dropBreaker(Set<int> slots, Set<int> targets) {
-    if (!legacyCardSupply) return _offerBlank(slots, targets: targets);
+    if (!legacyCardSupply) {
+      final staged = targets.intersection(_stagedTargets);
+      if (staged.isNotEmpty && _buildAttack(slots, _stranded(staged))) {
+        return true;
+      }
+      final other = targets.difference(staged);
+      return other.isNotEmpty && _offerBlank(slots, targets: other);
+    }
     for (final cell in slots) {
       final pip = board[cell];
       for (final rank in _ranksInRefill) {
@@ -716,7 +1194,27 @@ extension _ElementRecovery on ElementDeal {
   bool _rescueRefill(Set<int> incoming, ElementStroke previous) {
     final slots = incoming.where((i) => board[i].pip).toSet();
     if (slots.isEmpty) return false;
+    final staged = _stagedTargets;
+    final stranded = _stranded(staged);
+    if (_modernSupply &&
+        _behindSince != null &&
+        moves - _behindSince! >= 2 &&
+        _ranksInRefill.isNotEmpty &&
+        (stranded.isNotEmpty || !board.any((t) => t.numbered)) &&
+        !outlines.any(_matching)) {
+      final roll = ShapeRefillRoll(puzzle, refillSeed!, moves);
+      if (!roll.square && !roll.diamond) {
+        stalledRescue = _offerShapeSupport(slots, const {}, roll._random);
+        if (stalledRescue != null) {
+          _behindSince = moves;
+          return true;
+        }
+      }
+    }
     if (!legacyObstacleHits && !legacyAdjacency) {
+      if (_targetPair(slots, stranded) || _buildAttack(slots, stranded)) {
+        return true;
+      }
       for (final end in [
         ...halfOpenScrolls,
         ...flowers,
@@ -732,6 +1230,7 @@ extension _ElementRecovery on ElementDeal {
           for (int i = 0; i < board.length; i++)
             if (!gilded.contains(i) && !masked.contains(i)) i,
       ]) {
+        if (staged.contains(end)) continue;
         for (final near in size.neighbours(end)) {
           if (fenced(end, near) ||
               !board[near].pip ||
@@ -782,10 +1281,7 @@ extension _ElementRecovery on ElementDeal {
     ];
     if (!puzzle.allowsDiamonds && _saltStall) {
       final isolated = grains.where(_isolatedCrystal).toSet();
-      final reachable = board.indexed.any(
-        (e) => e.$2.numbered && _cardFootprint(e.$1).any(isolated.contains),
-      );
-      if (!reachable && _dropBreaker(slots, isolated)) return true;
+      if (_dropBreaker(slots, isolated)) return true;
     }
     final saltRoom = math.min(
       _remainingElementSupply(ElementTile.salt),
@@ -795,9 +1291,12 @@ extension _ElementRecovery on ElementDeal {
     ElementOutline? best;
     ElementTile? bestMark;
     var bestValue = refillPace.value;
-    final allowDiamond = _canDealDiamond(previous);
+    final roll = _modernSupply
+        ? ShapeRefillRoll(puzzle, refillSeed!, moves)
+        : null;
+    final allowDiamond = roll?.diamond ?? _canDealDiamond(previous);
     for (final o in outlines) {
-      if (o.diamond && !allowDiamond) continue;
+      if (o.diamond ? !allowDiamond : roll?.square == false) continue;
       final corners = o.path.take(4).toList();
       if (_blocked(o) ||
           level.gilding && !gilded.any(o.onEdge) ||

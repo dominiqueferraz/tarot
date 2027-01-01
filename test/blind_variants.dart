@@ -12,7 +12,7 @@ import 'campaign_targets.dart';
 enum Variant { authored, refill, setup }
 
 final _source = File(PuzzleCatalog.assetPath).readAsStringSync();
-final _campaign = PuzzleCatalog.parse(_source).puzzles;
+final _campaign = calibrationCatalog(_source).puzzles;
 
 bool _swapSuits(Map<String, dynamic> level, Random random) {
   if ((level['lesson'] as List).isNotEmpty) return false;
@@ -102,7 +102,7 @@ List<String> _run(Variant variant, int draw, int count) {
       changed.add(id);
     }
   }
-  final puzzles = PuzzleCatalog.parse(jsonEncode(source)).puzzles;
+  final puzzles = calibrationCatalog(jsonEncode(source)).puzzles;
   final samples = [for (final _ in puzzles) Sample()];
   for (var i = 0; i < count; i++) {
     final seed = 20000 + draw * count + i;

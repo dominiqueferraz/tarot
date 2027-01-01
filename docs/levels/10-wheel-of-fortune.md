@@ -1,6 +1,6 @@
 # X · Wheel of Fortune · 221–240
 
-## Playable deals · version 122
+## Playable deals · version 125
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -9,25 +9,25 @@ On 240 Flowers can help clear the Vines while the player delivers Lead, uses Sil
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 221 | Hard | 8 × 8 | 16 | squirrel, 6 nugget, 3 flower | 0 |
-| 222 | Normal | 7 × 7 | 24 | 7 antimony, 3 shield, 6 silver | 0 |
-| 223 | Normal | 8 × 8 | 36 | 3 salt, 4 sulfur, 3 antimony, 3 stone, 3 vine, 3 shield | 0 |
-| 224 | Normal | 8 × 8 | 36 | 3 lead, 3 copper ore, 3 salt, 3 ink, 3 antimony, 4 canal | 0 |
-| 225 | Normal | 8 × 8 | 28 | 10 sulfur, 3 flower, 5 antimony, 48 gilding, 3 shutter, 4 mercury, 3 tin | 0 |
-| 226 | Hard | 8 × 8 | 24 | 4 antimony, 3 silver, 3 iron, 53 gilding, 3 phosphorus | 0 |
-| 227 | Normal | 8 × 8 | 36 | 3 mirror, 3 ink, 3 antimony, 3 silver, 3 copper ore, 3 phosphorus, 4 tin | 0 |
-| 228 | Normal | 8 × 8 | 36 | squirrel, 4 mercury, 3 antimony, 3 nugget, 3 scroll | 0 |
-| 229 | Normal | 8 × 7 | 33 | 3 lead, 3 cogwheel, 4 shutter | 0 |
-| 230 | Normal | 7 × 7 | 24 | 10 tin, 3 cogwheel, 9 bell, 3 mirror, 10 antimony | 0 |
-| 231 | Normal | 8 × 7 | 36 | 3 bell, 3 iron, 3 nugget, 47 gilding, 3 cogwheel | 0 |
-| 232 | Normal | 8 × 8 | 24 | 3 lead, 3 flower, 3 cogwheel, 3 phosphorus, 4 tin, 3 vine | 0 |
-| 233 | Normal | 8 × 8 | 36 | 3 sulfur, 3 salt, 3 shield, 5 canal, 3 vine | 0 |
-| 234 | Normal | 8 × 8 | 29 | squirrel, 4 copper ore, 3 scroll, 3 mercury, 3 shield, 3 tin | 0 |
-| 235 | Normal | 8 × 8 | 24 | 6 antimony, 3 mirror, 3 ink | 0 |
-| 236 | Normal | 8 × 8 | 36 | 3 sulfur, 3 stone, 3 nugget, 3 iron, 4 mercury, 3 shutter | 0 |
-| 237 | Extra Hard | 8 × 8 | 15 | 4 antimony, 3 cogwheel, 3 mercury, 3 scroll, 3 tin | 0 |
-| 238 | Normal | 8 × 8 | 28 | squirrel, 10 copper ore, 3 cogwheel, 3 silver, 4 tin, 4 canal | 0 |
-| 239 | Normal | 8 × 8 | 36 | 3 phosphorus, 4 sulfur, 3 bell, 3 mirror, 3 ink, 4 tin | 0 |
-| 240 | Normal | 8 × 8 | 36 | 3 lead, 3 flower, 16 silver, 4 stone, 63 gilding, 3 vine | 0 |
+| 222 | Normal | 7 × 7 | 31 | 7 antimony, 4 shield, 6 silver | 0 |
+| 223 | Normal | 8 × 8 | 36 | 3 salt, 4 sulfur, 5 antimony, 5 stone, 3 vine, 4 shield | 0 |
+| 224 | Normal | 8 × 8 | 36 | 4 lead, 6 copper ore, 5 salt, 6 ink, 5 antimony, 4 canal | 0 |
+| 225 | Normal | 8 × 8 | 30 | 10 sulfur, 6 flower, 5 antimony, 48 gilding, 7 shutter, 6 mercury, 5 tin | 0 |
+| 226 | Hard | 8 × 8 | 24 | 4 antimony, 3 silver, 3 iron, 53 gilding, 4 phosphorus | 0 |
+| 227 | Normal | 8 × 8 | 36 | 4 mirror, 3 ink, 5 antimony, 3 silver, 5 copper ore, 6 phosphorus, 4 tin | 0 |
+| 228 | Normal | 8 × 8 | 36 | squirrel, 4 mercury, 5 antimony, 4 nugget, 6 scroll | 0 |
+| 229 | Normal | 8 × 7 | 36 | 3 lead, 5 cogwheel, 7 shutter | 0 |
+| 230 | Normal | 7 × 7 | 27 | 10 tin, 3 cogwheel, 9 bell, 3 mirror, 10 antimony | 0 |
+| 231 | Normal | 8 × 7 | 36 | 3 bell, 3 iron, 4 nugget, 47 gilding, 4 cogwheel | 0 |
+| 232 | Normal | 8 × 8 | 36 | 4 lead, 4 flower, 6 cogwheel, 5 phosphorus, 6 tin, 5 vine | 0 |
+| 233 | Normal | 8 × 8 | 36 | 6 sulfur, 5 salt, 4 shield, 5 canal, 4 vine | 0 |
+| 234 | Normal | 8 × 8 | 36 | squirrel, 5 copper ore, 5 scroll, 7 mercury, 3 shield, 3 tin | 0 |
+| 235 | Normal | 8 × 8 | 31 | 6 antimony, 4 mirror, 4 ink | 0 |
+| 236 | Normal | 8 × 8 | 36 | 6 sulfur, 5 stone, 3 nugget, 3 iron, 6 mercury, 5 shutter | 0 |
+| 237 | Extra Hard | 8 × 8 | 15 | 5 antimony, 4 cogwheel, 5 mercury, 7 scroll, 4 tin | 0 |
+| 238 | Normal | 8 × 8 | 34 | squirrel, 6 copper ore, 3 cogwheel, 3 silver, 4 tin, 4 canal | 0 |
+| 239 | Normal | 8 × 8 | 36 | 3 phosphorus, 4 sulfur, 9 bell, 5 mirror, 3 ink, 4 tin | 0 |
+| 240 | Normal | 8 × 8 | 30 | 3 lead, 7 flower, 16 silver, 5 stone, 63 gilding, 5 vine | 0 |
 
 **229 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** The optional B2–C2 trace turns all three upward gaps to the right. Tapping E4 then breaks D4 alone. The remaining two Cogwheels turn again, so the player must time the next strike.
 
@@ -77,7 +77,7 @@ The [mechanic plan](mechanic-plan.csv) includes both opening pieces and schedule
 
 The [chapter replay](../../integration_test/wheel_campaign_test.dart) covers 221–240. See [current device coverage](README.md#shields-and-mirrors). The [phone widget checks](../../test/wheel_widget_test.dart) also cover English, Brazilian Portuguese and Spanish, dismissal of the direction chooser and both turns.
 
-The [saved routes](../../test/wheel_replays.dart) use the authored supply. Each base clear earns three stars. Alternate clears, recoveries after a lower-scoring choice and losses at the limit use the same opening. The [base tests](../../test/element_campaign_test.dart) include a clear without a free diamond on each Normal deal. The [squirrel checks](../../test/companion_test.dart) exercise the live objectives, resume, failed escorts and a win after an escape. The first squirrel clear on each board earns three stars.
+The [saved routes](../../test/element_replays.dart) use the authored supply. Each base clear earns three stars. Alternate clears, recoveries after a lower-scoring choice and losses at the limit use the same opening. The [base tests](../../test/element_campaign_test.dart) include a clear without a free diamond on each Normal deal. The [squirrel checks](../../test/companion_test.dart) exercise the live objectives, resume, failed escorts and a win after an escape. The first squirrel clear on each board earns three stars.
 
 The [move-order audit](../../test/element_move_orders_test.dart) found a winning alternative at each free decision, a pair of scoring strokes playable in either order and two clears reversing the completion order of two goals. It uses the first squirrel win for 221, 234 and 238, the second for 228 and the recovery for 236. On 225 it uses the eight-move route starting with D2–D3 and the Ten at E4. On 231 the audit follows the clockwise route. Other rows use the base clear. The swap column lists the paid turn and strokes.
 

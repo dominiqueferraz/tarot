@@ -107,10 +107,8 @@ Set<int> shapeHits(
           size.scrolls.contains(i) ||
           size.flowers.contains(i);
     }
-    return tile != Tile.elastic &&
-        !size.facing.containsKey(i) &&
-        !tile.trump &&
-        !tile.blankCard;
+    if (tile.blankCard) return mark.pip && tile.absorbs(mark);
+    return tile != Tile.elastic && !size.facing.containsKey(i) && !tile.trump;
   }
 
   return {
@@ -310,17 +308,73 @@ class _Grid {
   }
 }
 
-void _includeSpells(View view, Set<int> affected) {
+Map<int, int> fallEstimate(
+  View view,
+  Set<int> holes, {
+  bool changesOnly = false,
+}) {
   final size = view.size;
-  final pending = size.scrollDirections.keys.where(affected.contains).toList();
-  for (var n = 0; n < pending.length; n++) {
-    final origin = pending[n];
-    for (final cell in blastEstimate(view, origin, origin, estimate: true)) {
-      if (affected.add(cell) && size.scrollDirections.containsKey(cell)) {
-        pending.add(cell);
+  final destinations = <int, int>{};
+  final lanes = size.lanes.isNotEmpty
+      ? size.lanes
+      : [
+          for (var x = 0; x < size.columns; x++)
+            [
+              for (
+                var i = size.cellCount - size.columns + x;
+                i >= 0;
+                i -= size.columns
+              )
+                if (view.board[i] != Tile.water || size.surface(i)) i,
+            ],
+        ];
+  for (final lane in lanes) {
+    if (changesOnly && !lane.any(holes.contains)) continue;
+    final slots = <int>[];
+    var filled = 0;
+    for (final i in lane) {
+      final t = view.board[i];
+      if (!holes.contains(i) &&
+          (view.anchored.contains(i) ||
+              size.occupied.contains(i) ||
+              size.enclosed(i) ||
+              t == Tile.stone ||
+              t.isIron ||
+              size.stains.contains(i) ||
+              size.vines.contains(i) ||
+              size.shutters.contains(i))) {
+        if (!changesOnly) destinations[i] = i;
+      } else {
+        slots.add(i);
+        if (!holes.contains(i)) {
+          final to = slots[filled++];
+          if (!changesOnly || i != to) destinations[i] = to;
+        }
       }
     }
   }
+  return destinations;
+}
+
+bool _reactive(Tile t) =>
+    t == Tile.tin || t == Tile.silver || t == Tile.antimony;
+
+Set<int> reactionEstimate(View view, Iterable<int> direct) {
+  final affected = direct.toSet();
+  final pending = affected.toList();
+  for (var n = 0; n < pending.length; n++) {
+    final i = pending[n];
+    if (!_reactive(view.board[i]) &&
+        !view.size.scrollDirections.containsKey(i)) {
+      continue;
+    }
+    for (final j in blastEstimate(view, i, i, estimate: true)) {
+      final target = view.board[j];
+      if (target.trump || target.blankCard || target == Tile.elastic) continue;
+      if (affected.add(j)) pending.add(j);
+    }
+  }
+  return affected;
 }
 
 Set<int> gildingEstimate(
@@ -328,6 +382,8 @@ Set<int> gildingEstimate(
   List<int> path,
   Set<int> affected, {
   List<int>? perimeter,
+  bool inherited = false,
+  Set<int>? removals,
 }) {
   final board = view.board, size = view.size;
   final first = board[path.first];
@@ -341,7 +397,7 @@ Set<int> gildingEstimate(
       ...trace
     else if (first.numbered ||
         first == Tile.lovers ||
-        first == Tile.antimony ||
+        _reactive(first) ||
         first.popess ||
         first == Tile.strength ||
         first == Tile.chariot ||
@@ -356,8 +412,11 @@ Set<int> gildingEstimate(
   final spells = size.scrollDirections.keys.where(affected.contains);
   if (spells.isNotEmpty) reach.addAll(affected);
   var connected =
+      inherited ||
       starts(path.first) ||
-      trace.any((i) => board[i] != Tile.water && starts(i)) ||
+      trace.any(
+        (i) => (board[i] != Tile.water || size.surface(i)) && starts(i),
+      ) ||
       spells.any(starts) ||
       reach.any(size.gilded.contains);
   if (!connected) reach.clear();
@@ -365,10 +424,14 @@ Set<int> gildingEstimate(
     final remaining = <int>{};
     for (final i in affected) {
       final tile = board[i];
+      if (removals != null) {
+        if (removals.contains(i)) remaining.add(i);
+        continue;
+      }
       if (tile.numbered ||
-          tile.hits > 1 ||
+          tile.blankCard ||
+          size.durability(i, tile) > 1 ||
           tile == Tile.lead ||
-          tile == Tile.bell && (view.goals[Tile.bell] ?? 0) != 1 ||
           size.scrolls.contains(i) && !size.halfOpenScrolls.contains(i) ||
           size.shutters.contains(i) && !size.openShutters.contains(i)) {
         continue;
@@ -389,16 +452,12 @@ Set<int> gildingEstimate(
       }
     }
   }
-  for (final cell in affected) {
-    if (board[cell].numbered && !path.contains(cell)) {
-      final blast = blastEstimate(view, cell, cell, estimate: true);
-      if (connected || starts(cell) || blast.any(size.gilded.contains)) {
-        reach.addAll(blast);
-      }
-    }
-  }
   return reach
-      .where((i) => board[i] != Tile.water && !size.gilded.contains(i))
+      .where(
+        (i) =>
+            (board[i] != Tile.water || size.surface(i)) &&
+            !size.gilded.contains(i),
+      )
       .toSet();
 }
 
@@ -414,6 +473,7 @@ Set<int> blastEstimate(
   if (!estimate) return hits;
   final spell = size.scrollDirections[i];
   final antimony = t == Tile.antimony;
+  final opposite = size.columns - 1 - 2 * size.columnOf(origin);
   final long = max(size.columns, size.rows);
   for (var dy = -1; dy <= 1; dy++) {
     for (var dx = -1; dx <= 1; dx++) {
@@ -422,6 +482,9 @@ Set<int> blastEstimate(
       final range = spell != null
           ? (dx * spell.$2 == dy * spell.$1 ? long : 0)
           : switch (t) {
+              Tile.tin => straight ? long : 0,
+              Tile.silver =>
+                dy == 0 && dx == opposite.sign ? opposite.abs() : 0,
               Tile.antimony => dx == 0 && dy == -1 ? long : 0,
               Tile.popessRow => dy == 0 ? long : 0,
               Tile.popessColumn => dx == 0 ? long : 0,
@@ -444,6 +507,7 @@ Set<int> blastEstimate(
         final next = size.cellAt(size.columnOf(cell) + x, size.rowOf(cell) + y);
         if (next == null || next == origin) break;
         cell = next;
+        if (t == Tile.silver && seen == null && left > 1) continue;
         final tile = view.board[cell];
         final side = size.facing[cell];
         if (tile == Tile.mirror) {
@@ -677,42 +741,26 @@ final class _Plan {
   }
 
   static int? landing(View view, List<int> path) {
-    final w = view.size.columns;
     final end = path.last;
-    var cell = end;
-    for (final i in path.take(path.length - 1)) {
-      if (i > end && (i - end) % w == 0) cell += w;
-    }
-    if (cell >= view.board.length) return null;
-    for (var i = end; i <= cell; i += w) {
-      if (view.anchored.contains(i) ||
-          view.board[i] == Tile.water ||
-          view.size.enclosed(i)) {
-        return null;
-      }
-    }
-    return cell;
+    if (view.anchored.contains(end)) return end;
+    return fallEstimate(
+          view,
+          path.take(path.length - 1).toSet(),
+          changesOnly: true,
+        )[end] ??
+        end;
   }
 
   static _Square? prepare(View view, List<int> path) {
     if (view.moves <= 1 || view.size.fences.isNotEmpty) return null;
     final w = view.size.columns, board = view.board;
-    final falling = <int, Tile?>{};
-    for (final col in path.map((i) => i % w).toSet()) {
-      var drop = 0;
-      for (var i = board.length - w + col; i >= 0; i -= w) {
-        if (view.anchored.contains(i) ||
-            board[i] == Tile.water ||
-            board[i] == Tile.stone) {
-          break;
-        }
-        if (path.contains(i)) {
-          drop++;
-        } else if (drop > 0) {
-          falling[i + drop * w] = board[i];
-        }
-        if (drop > 0) falling[i] = null;
-      }
+    final falling = <int, Tile?>{for (final i in path) i: null};
+    final destinations = fallEstimate(view, path.toSet(), changesOnly: true);
+    for (final e in destinations.entries) {
+      falling[e.key] = null;
+    }
+    for (final e in destinations.entries) {
+      falling[e.value] = board[e.key];
     }
     _Square? found;
     for (final i in falling.keys) {
@@ -729,6 +777,60 @@ final class _Plan {
       }
     }
     return found;
+  }
+}
+
+typedef _Sample = ({List<int> path, double score, int goals, int openings});
+typedef _Priority = ({double timing, double combination});
+
+final class _AttemptGoal {
+  int postponed = 0, missed = 0;
+  bool early = false, late = false, combined = false;
+}
+
+Tile _family(Tile goal) => switch (goal) {
+  Tile.wand || Tile.cup || Tile.sword || Tile.coin => Tile.wand,
+  Tile.salt || Tile.sulfur || Tile.copperOre || Tile.phosphorus => Tile.salt,
+  Tile.ink || Tile.vine => Tile.ink,
+  Tile.shutter || Tile.scroll => Tile.scroll,
+  Tile.stone || Tile.iron || Tile.shield || Tile.cogwheel => Tile.stone,
+  Tile.tin || Tile.silver || Tile.bell || Tile.flower => Tile.bell,
+  _ => goal,
+};
+
+bool _multiple(int mask) => mask & (mask - 1) != 0;
+
+final class _Decision {
+  _Decision(this.goals, this.early, BlindPlayer player, double planning) {
+    for (final (i, goal) in goals.indexed) {
+      bits[goal] = 1 << i;
+      timing.add(player.timingPriority(goal) * (early ? 1 : .5) * planning);
+      combination.add(player.combinationPriority(goal) * planning);
+    }
+  }
+
+  final List<Tile> goals;
+  final bool early;
+  final bits = <Tile, int>{};
+  final timing = <double>[], combination = <double>[];
+  int offered = 0, joint = 0, chosen = 0, preparing = 0;
+
+  void notice(int mask) {
+    offered |= mask;
+    if (_multiple(mask)) joint |= mask;
+  }
+
+  double bonus(int mask, [int openings = 0]) {
+    final joint = _multiple(mask) ? mask : 0;
+    mask |= openings;
+    var urgency = 0.0, efficiency = 0.0;
+    while (mask != 0) {
+      final i = (mask & -mask).bitLength - 1;
+      urgency = max(urgency, timing[i]);
+      if (joint & (1 << i) != 0) efficiency = max(efficiency, combination[i]);
+      mask &= mask - 1;
+    }
+    return urgency + efficiency;
   }
 }
 
@@ -753,12 +855,100 @@ final class BlindPlayer {
   double recognition(Tile goal) =>
       delayedLearning ? .5 + min(3, _practice[goal] ?? 0) / 6 : 1.0;
 
+  final _priorities = <Tile, _Priority>{};
+  final _families = <Tile, _Priority>{};
+  final _attempt = <Tile, _AttemptGoal>{};
+  _Decision? _decision;
+  int? _initialMoves;
+
+  double timingPriority(Tile goal) =>
+      .8 * (_priorities[goal]?.timing ?? 0) +
+      .2 * (_families[_family(goal)]?.timing ?? 0);
+
+  double combinationPriority(Tile goal) =>
+      .8 * (_priorities[goal]?.combination ?? 0) +
+      .2 * (_families[_family(goal)]?.combination ?? 0);
+
+  void finishAttempt({required bool won, required Map<Tile, int> remaining}) {
+    void update(Map<Tile, _Priority> memory, Tile key, _Priority evidence) {
+      final previous = memory[key];
+      double revise(double? prior, double evidence) {
+        final retained = (prior ?? 0) * .9;
+        return retained + (1 - retained) * evidence;
+      }
+
+      memory[key] = (
+        timing: revise(previous?.timing, evidence.timing),
+        combination: revise(previous?.combination, evidence.combination),
+      );
+    }
+
+    final shared = <Tile, _Priority>{};
+    for (final entry in _attempt.entries) {
+      final goal = entry.key, a = entry.value;
+      final failed = !won && (remaining[goal] ?? 0) > 0;
+      final evidence = (
+        timing: failed && a.postponed > 0
+            ? min(.6, .12 * a.postponed + (a.late ? .2 : .1))
+            : won && a.early
+            ? .12
+            : 0.0,
+        combination: failed && a.missed > 0
+            ? min(.6, .15 * a.missed + .1)
+            : won && a.combined
+            ? .2
+            : 0.0,
+      );
+      update(_priorities, goal, evidence);
+      final family = _family(goal);
+      final prior = shared[family];
+      shared[family] = (
+        timing: max(prior?.timing ?? 0.0, evidence.timing),
+        combination: max(prior?.combination ?? 0.0, evidence.combination),
+      );
+    }
+    shared.forEach((family, evidence) => update(_families, family, evidence));
+    _attempt.clear();
+    _decision = null;
+    _initialMoves = null;
+    _before = null;
+  }
+
+  void _review(_Decision turn, Map<Tile, int> before, Map<Tile, int> left) {
+    var gained = 0;
+    for (final goal in turn.goals) {
+      if ((left[goal] ?? 0) < before[goal]!) gained |= turn.bits[goal]!;
+    }
+    for (final goal in turn.goals) {
+      final bit = turn.bits[goal]!;
+      if ((turn.offered | gained) & bit == 0) continue;
+      final a = _attempt.putIfAbsent(goal, _AttemptGoal.new);
+      if (gained & bit != 0) {
+        if (turn.early) {
+          a.early = true;
+        } else if (!a.early) {
+          a.late = true;
+        }
+        if (_multiple(gained)) a.combined = true;
+      } else if (turn.early && (turn.chosen | turn.preparing) & bit == 0) {
+        a.postponed = min(4, a.postponed + 1);
+      }
+      if (turn.joint & bit != 0 &&
+          (gained | turn.chosen) & bit == 0 &&
+          !_multiple(gained) &&
+          !_multiple(turn.chosen)) {
+        a.missed = min(4, a.missed + 1);
+      }
+    }
+  }
+
   void accepted(
     View view,
     List<int> path,
     Map<Tile, int> left, {
     required bool followed,
   }) {
+    if (followed) _decision = null;
     if (style == SearchStyle.intentions || style == SearchStyle.personal) {
       (_plan ??= _Plan()).record(view, path, left);
     }
@@ -801,6 +991,8 @@ final class BlindPlayer {
         .._coordinated = _coordinated
         .._practisedDeals = _practisedDeals
         .._madeProgress = _madeProgress
+        .._priorities.addAll(_priorities)
+        .._families.addAll(_families)
         .._practice.addAll(_practice)
         .._lessons.addAll(_lessons)
         .._blastTargets.addAll(_blastTargets)
@@ -817,6 +1009,9 @@ final class BlindPlayer {
     if (!(rust >= 0 && rust <= 1)) {
       throw RangeError('Rust must be between zero and one');
     }
+    _decision = null;
+    _initialMoves = null;
+    _attempt.clear();
     _plan = null;
     _rust = rust;
     _unfinished = retry ? unfinished.toSet() : const {};
@@ -841,6 +1036,9 @@ final class BlindPlayer {
   void observe(Map<Tile, int> left) {
     final before = _before;
     if (before == null) return;
+    final decision = _decision;
+    if (decision != null) _review(decision, before, left);
+    _decision = null;
     for (final goal in before.keys) {
       if ((left[goal] ?? 0) < before[goal]!) {
         _madeProgress = true;
@@ -1083,6 +1281,7 @@ final class BlindPlayer {
     candidates?.clear();
     final p = _skill, board = view.board, size = view.size;
     _before = view.goals;
+    _decision = null;
     bool usesPower(List<int> path) =>
         !allowOptionalPowers &&
         (board[path.first].trump ||
@@ -1178,16 +1377,24 @@ final class BlindPlayer {
       capacity,
       (5 + (capacity - 5) * pow(1 - _rust, 2)).round(),
     );
-    final samples = <({List<int> path, double score})>[];
-    ({List<int> path, double score})? retained, urgent;
+    final samples = <_Sample>[];
+    _Sample? retained, urgent;
     final interested =
         _interest > 0 && _attentionDraw.nextDouble() < _interest / 100;
-    ({List<int> path, double score})? remembered;
+    _Sample? remembered;
     final recallLesson = _lessons.isNotEmpty && _random.nextDouble() < recall;
     var rememberedPriority = 0, matches = 0;
     var priority = 0;
     var seen = 0;
     final lapse = _random.nextDouble() < p.lapse + .14 * _rust;
+    _initialMoves ??= view.moves;
+    final decision = _Decision(
+      noticed,
+      view.moves * 2 > _initialMoves!,
+      this,
+      planning,
+    );
+    final personalGoals = personal == null ? null : <List<int>, int>{};
     double best = -1;
     List<int>? choice;
     final counts = List.filled(Tile.values.length, 0);
@@ -1237,10 +1444,16 @@ final class BlindPlayer {
         return;
       }
       if (personal != null) {
-        personal.putIfAbsent(
-          ChoiceProfile.key(view, path),
-          () => (
-            path: path.toList(),
+        personal.putIfAbsent(ChoiceProfile.key(view, path), () {
+          final copy = path.toList();
+          var mask = 0;
+          for (final i in hits) {
+            mask |= decision.bits[board[i].goalKey] ?? 0;
+          }
+          personalGoals![copy] = mask;
+          decision.notice(mask);
+          return (
+            path: copy,
             features: ChoiceProfile._features(
               view,
               path,
@@ -1248,8 +1461,8 @@ final class BlindPlayer {
               perimeter,
               _plan,
             ),
-          ),
-        );
+          );
+        });
         return;
       }
       final shape = perimeter != null;
@@ -1372,10 +1585,16 @@ final class BlindPlayer {
           remember = ++matches == 1 || _random.nextInt(matches) == 0;
         }
       }
-      final affected = hits.toSet();
-      if (size.scrolls.isNotEmpty && size.gilding) {
-        _includeSpells(view, affected);
-      }
+      if (!noticed && samples.isNotEmpty) return;
+      final cascade = hits.any(
+        (i) =>
+            _reactive(board[i]) ||
+            size.scrollDirections.containsKey(i) ||
+            size.flowers.contains(i) ||
+            size.bellMarks.containsKey(i) ||
+            board[i].numbered && i != path.first,
+      );
+      final affected = cascade ? reactionEstimate(view, hits) : hits.toSet();
       final freshGold = size.gilding && view.goals.containsKey(Tile.gilding)
           ? gildingEstimate(view, path, affected, perimeter: perimeter).length
           : 0;
@@ -1385,13 +1604,13 @@ final class BlindPlayer {
           (preference > 0 ||
               travel > 0 ||
               freshGold > 0 ||
-              size.canalGates.any(hits.contains) ||
-              size.flowers.any(hits.contains) ||
-              size.shutters.any(hits.contains) ||
-              size.scrolls.any(hits.contains) ||
-              size.vines.any(hits.contains) ||
-              size.stains.any(hits.contains) ||
-              hits.any(
+              size.canalGates.any(affected.contains) ||
+              size.flowers.any(affected.contains) ||
+              size.shutters.any(affected.contains) ||
+              size.scrolls.any(affected.contains) ||
+              size.vines.any(affected.contains) ||
+              size.stains.any(affected.contains) ||
+              affected.any(
                 (i) =>
                     size.facing.containsKey(i) ||
                     focus.contains(Tile.lead) &&
@@ -1400,19 +1619,32 @@ final class BlindPlayer {
                     board[i].isIron,
               ));
       if (slot >= limit && !retain && !remember && !pressing) return;
-      if (!noticed && samples.isNotEmpty) return;
       var value = travel;
       if (travel == 0 && access.isNotEmpty) {
         for (final cells in access) {
           if (cells.any(affected.contains)) value += 4;
         }
       }
-      var volume = 0;
+      final forecast =
+          cascade &&
+              noticed &&
+              !lapse &&
+              affected.any(
+                (i) =>
+                    size.flowers.contains(i) ||
+                    size.bellMarks.containsKey(i) ||
+                    board[i].numbered && i != path.first,
+              )
+          ? _project(view, path, affected, perimeter, _waveLimit)
+          : null;
+      double volume = forecast?.volume ?? 0;
+      if (forecast != null) value += forecast.value(focus);
       if (size.scrolls.isNotEmpty) {
-        if (!size.gilding) _includeSpells(view, affected);
-        value +=
-            size.scrolls.where(affected.contains).length * 4 +
-            size.halfOpenScrolls.where(affected.contains).length * 8;
+        if (forecast == null) {
+          value +=
+              size.scrolls.where(affected.contains).length * 4 +
+              size.halfOpenScrolls.where(affected.contains).length * 8;
+        }
         for (final piece in size.underScrolls.entries) {
           if (affected.contains(piece.key) &&
               focus.contains(piece.value.goalKey)) {
@@ -1420,26 +1652,7 @@ final class BlindPlayer {
           }
         }
       }
-      if (size.flowers.isNotEmpty) {
-        final blossoms = size.flowers.where(affected.contains).length;
-        if (blossoms > 0) {
-          final useful =
-              board
-                  .where(
-                    (tile) =>
-                        tile.isIron ||
-                        tile == Tile.stone ||
-                        tile.purifiable && focus.contains(tile.goalKey),
-                  )
-                  .length +
-              size.scrolls.length +
-              size.shutters.length;
-          value +=
-              blossoms * (view.goals.containsKey(Tile.flower) ? 4 : 1) +
-              min(3 * blossoms, useful);
-        }
-      }
-      if (size.shutters.isNotEmpty) {
+      if (forecast == null && size.shutters.isNotEmpty) {
         for (final cell in size.shutters.where(affected.contains)) {
           value += size.openShutters.contains(cell)
               ? 8
@@ -1451,17 +1664,18 @@ final class BlindPlayer {
       if (size.canalGates.isNotEmpty && focus.contains(Tile.canal)) {
         value += 4 * size.canalGates.where(affected.contains).length;
       }
-      if (freshGold > 0) {
+      if (forecast == null && freshGold > 0) {
         value += freshGold * (focus.contains(Tile.gilding) ? 1.7 : .8);
       }
-      for (final i in affected) {
-        if (size.bellMarks[i] case final marks?) value += marks;
-        if (size.facing.containsKey(i) ||
-            board[i] == Tile.stone ||
-            board[i].isIron) {
-          value += 3;
+      if (forecast == null) {
+        for (final i in affected) {
+          if (size.facing.containsKey(i) ||
+              board[i] == Tile.stone ||
+              board[i].isIron) {
+            value += 3;
+          }
+          if (size.vines.contains(i) || size.stains.contains(i)) value += 4;
         }
-        if (size.vines.contains(i) || size.stains.contains(i)) value += 4;
       }
       if (beads.isNotEmpty && affected.containsAll(beads)) {
         value += 4 * .25;
@@ -1472,24 +1686,76 @@ final class BlindPlayer {
       if (focus.contains(Tile.fence) ||
           focus.contains(Tile.vine) ||
           focus.contains(Tile.ink)) {
-        bool clears(int i) => affected.contains(i) && board[i].hits == 1;
+        bool clears(int i) =>
+            affected.contains(i) && size.durability(i, board[i]) == 1;
         if (focus.contains(Tile.fence)) {
           value += size.fences
               .where((e) => clears(e.$1) || clears(e.$2))
               .length;
         }
-        if (focus.contains(Tile.vine)) {
+        if (forecast == null && focus.contains(Tile.vine)) {
           value += size.vines
               .where((i) => affected.contains(i) && !size.stains.contains(i))
               .length;
         }
-        if (focus.contains(Tile.ink)) {
+        if (forecast == null && focus.contains(Tile.ink)) {
           value += size.stains.where(affected.contains).length;
+        }
+      }
+      var mask = 0, openings = 0;
+      final compare = noticed && !lapse;
+      if (compare) {
+        if (forecast != null) {
+          for (final e in forecast.gains.entries) {
+            if (e.value >= .5) mask |= decision.bits[e.key] ?? 0;
+          }
+          if (view.moves > 1) {
+            for (final e in forecast.partial.entries) {
+              if ((e.key == Tile.scroll || e.key == Tile.shutter) &&
+                  e.value >= .5) {
+                openings |= decision.bits[e.key] ?? 0;
+              }
+            }
+          }
+        } else if (freshGold > 0) {
+          mask |= decision.bits[Tile.gilding] ?? 0;
+        }
+        if (size.canalGates.any(affected.contains)) {
+          mask |= decision.bits[Tile.canal] ?? 0;
+        }
+        if (decision.bits.containsKey(Tile.fence)) {
+          bool clears(int i) =>
+              affected.contains(i) && size.durability(i, board[i]) == 1;
+          if (size.fences.any((e) => clears(e.$1) || clears(e.$2))) {
+            mask |= decision.bits[Tile.fence]!;
+          }
         }
       }
       for (final i in affected) {
         final t = board[i];
-        if (t == Tile.water) continue;
+        if (t == Tile.water) {
+          if (!compare || forecast != null) continue;
+          final goal = size.stains.contains(i)
+              ? Tile.ink
+              : size.vines.contains(i)
+              ? Tile.vine
+              : size.flowers.contains(i)
+              ? Tile.flower
+              : size.scrolls.contains(i)
+              ? Tile.scroll
+              : size.shutters.contains(i)
+              ? Tile.shutter
+              : null;
+          if (goal == null) continue;
+          final bit = decision.bits[goal] ?? 0;
+          if (goal == Tile.scroll && !size.halfOpenScrolls.contains(i) ||
+              goal == Tile.shutter && !size.openShutters.contains(i)) {
+            if (view.moves > 1) openings |= bit;
+          } else {
+            mask |= bit;
+          }
+          continue;
+        }
         if (t == Tile.gold && focus.contains(Tile.nugget)) {
           value += board[path.first].rank >= 8
               ? 2
@@ -1498,12 +1764,14 @@ final class BlindPlayer {
               : 1;
         }
         if (belowLead.contains(i)) value += .5;
+        if (forecast != null) continue;
         volume++;
         final key = t == Tile.wild ? board[path.first].base : t.goalKey;
+        if (compare) mask |= decision.bits[key] ?? 0;
         if (!focus.contains(key) || counts[key.index]++ >= view.goals[key]!) {
           continue;
         }
-        value += 1 / t.hits;
+        value += 1 / size.durability(i, t);
       }
       for (final g in focus) {
         counts[g.index] = 0;
@@ -1513,6 +1781,7 @@ final class BlindPlayer {
                 (lapse
                     ? _random.nextDouble()
                     : preference +
+                          decision.bonus(mask, openings) +
                           sqrt(value) +
                           volume * .035 +
                           setup * (view.moves > 1 ? planning : 0) +
@@ -1521,7 +1790,12 @@ final class BlindPlayer {
                           _random.nextDouble() * (1.25 - attention))
           : _random.nextDouble();
       if (noticed) {
-        final entry = (path: List<int>.of(path), score: score);
+        final entry = (
+          path: List<int>.of(path),
+          score: score,
+          goals: mask,
+          openings: openings,
+        );
         if (pressing && (urgent == null || urgent!.score < score)) {
           urgent = entry;
         }
@@ -1781,7 +2055,8 @@ final class BlindPlayer {
         final relevant =
             _unfinished.isNotEmpty &&
             path.any((i) => _unfinished.contains(board[i].goalKey));
-        return skillGap *
+        return decision.bonus(personalGoals![path]!) +
+            skillGap *
                 (gain +
                     setup +
                     option.features[ChoiceProfile.completionIndex]) +
@@ -1800,6 +2075,7 @@ final class BlindPlayer {
       }
 
       final modify =
+          _priorities.isNotEmpty ||
           skillGap != 0 ||
           _rust != 0 ||
           _unfinished.isNotEmpty ||
@@ -1810,11 +2086,17 @@ final class BlindPlayer {
         ChoiceProfile.weights,
         modify ? adjust : null,
       );
+      var selected = personal.values.last.path;
       for (final e in chances.entries) {
         draw -= e.value;
-        if (draw <= 0) return personal[e.key]!.path;
+        if (draw <= 0) {
+          selected = personal[e.key]!.path;
+          break;
+        }
       }
-      return personal.values.last.path;
+      decision.chosen = personalGoals![selected]!;
+      _decision = decision;
+      return selected;
     }
     if (remembered != null && !samples.contains(remembered)) {
       samples.last = remembered!;
@@ -1838,11 +2120,21 @@ final class BlindPlayer {
         best = double.negativeInfinity;
       }
     }
+    var openings = 0, chosenOpenings = 0;
     for (final sample in samples) {
+      decision.notice(sample.goals);
+      openings |= sample.openings;
       if (sample.score > best) {
+        decision.chosen = sample.goals;
+        chosenOpenings = sample.openings;
         best = sample.score;
         choice = sample.path;
       }
+    }
+    if (!lapse && samples.isNotEmpty) {
+      decision.preparing = chosenOpenings & ~decision.offered;
+      decision.offered |= openings;
+      _decision = decision;
     }
     if (choice == null) {
       for (final escort in escorts) {
@@ -1862,4 +2154,529 @@ final class BlindPlayer {
     }
     return choice;
   }
+}
+
+int echoAllowance(int marks, {bool doubled = false}) =>
+    marks + (doubled && marks > 1 ? marks - 1 : 0);
+
+const _waveLimit = 8;
+const _outcomeLimit = 8;
+
+final class _Outcomes {
+  _Outcomes(this.index) : sample = index;
+  final int sample;
+  int index;
+  int width = _outcomeLimit;
+  double weight = 1;
+  int draw = 0;
+  bool bounded = false;
+
+  double fraction() {
+    final phase = width == 1
+        ? (sample + .5) / _outcomeLimit
+        : (index + .5) / width;
+    weight /= width;
+    width = 1;
+    return (phase + draw++ * .61803398875) % 1;
+  }
+
+  int pick(int count) => count == 1 ? 0 : (fraction() * count).floor();
+
+  bool branch(double chance) {
+    if (chance == 1) return true;
+    if (chance == 0) return false;
+    if (width == 1) return fraction() < chance;
+    final left = width ~/ 2;
+    if (index < left) {
+      width = left;
+      weight *= chance;
+      return true;
+    }
+    index -= left;
+    width -= left;
+    weight *= 1 - chance;
+    return false;
+  }
+}
+
+List<int> _seeds(
+  View v,
+  int source,
+  Set<int> used,
+  Set<int> struck,
+  _Outcomes rolls,
+) {
+  final s = v.size;
+  final obstacles = <int>[], elements = <int>[], cards = <int>[];
+  for (final (i, t) in v.board.indexed) {
+    if (used.contains(i) || s.occupied.contains(i) || s.flowers.contains(i)) {
+      continue;
+    }
+    if (s.surface(i)) {
+      if (!s.scrolls.contains(i) || !struck.contains(i)) obstacles.add(i);
+    } else if (t == Tile.mirror) {
+      continue;
+    } else if (s.facing[i] case final side?) {
+      final dx = (s.columnOf(source) - s.columnOf(i)).sign;
+      final dy = (s.rowOf(source) - s.rowOf(i)).sign;
+      if (const [(0, -1), (1, 0), (0, 1), (-1, 0)][side] == (dx, dy)) {
+        obstacles.add(i);
+      }
+    } else if (t.isIron || t == Tile.stone || t == Tile.bell) {
+      obstacles.add(i);
+    } else if (t.purifiable) {
+      if (v.goals.containsKey(t == Tile.gold ? Tile.nugget : t.goalKey)) {
+        elements.add(i);
+      }
+    } else if (t.pip || t.numbered || t == Tile.wild) {
+      cards.add(i);
+    }
+  }
+  final selected = <int>[];
+  for (final group in [obstacles, elements, cards]) {
+    final multi = <int>[];
+    final single = <int>[];
+    for (final i in group) {
+      (s.durability(i, v.board[i]) > 1 ? multi : single).add(i);
+    }
+    if (selected.length + 2 * multi.length + single.length <= 3) {
+      selected.addAll([...multi, ...multi, ...single]);
+      if (selected.length == 3) break;
+      continue;
+    }
+    while (selected.length < 3 && (multi.isNotEmpty || single.isNotEmpty)) {
+      final weighted = 5 * multi.length;
+      final repeatable = rolls.branch(
+        weighted / (weighted + 4 * single.length),
+      );
+      final pool = repeatable ? multi : single;
+      final equivalent =
+          pool.every((i) => s.vines.contains(i)) ||
+          pool.every((i) => s.stains.contains(i));
+      final pos = equivalent
+          ? rolls.index % pool.length
+          : rolls.pick(pool.length);
+      final i = pool[pos];
+      if (!repeatable || selected.contains(i)) pool.removeAt(pos);
+      selected.add(i);
+    }
+  }
+  return selected;
+}
+
+List<int> _echoes(
+  View v,
+  Set<int> excluded,
+  Set<int> doubleSeeds,
+  int limit,
+  _Outcomes rolls,
+) {
+  final candidates = <int>[], pips = <int>[];
+  final board = v.board, s = v.size;
+  for (final (i, t) in board.indexed) {
+    if (excluded.contains(i) || s.surface(i) || s.occupied.contains(i)) {
+      continue;
+    }
+    if (t.numbered || _reactive(t)) candidates.add(i);
+    if (t.pip) pips.add(i);
+  }
+  if (candidates.isEmpty) {
+    if (!s.gilding &&
+        !v.goals.keys.any((t) => t.pip) &&
+        !excluded.any((i) => board[i].numbered || _reactive(board[i]))) {
+      return pips.take(limit).toList();
+    }
+    return [
+      for (var n = 0; n < limit && pips.isNotEmpty; n++)
+        pips.removeAt(rolls.pick(pips.length)),
+    ];
+  }
+  if (candidates.length <= limit) return candidates;
+  final quotas = Map.of(v.goals);
+  for (final i in excluded) {
+    final key = board[i].goalKey;
+    if (quotas.containsKey(key) &&
+        board[i].hits == 1 &&
+        (s.wallStrength[i] ?? 1) == 1) {
+      final hits = board[i] == Tile.bell && doubleSeeds.contains(i) ? 2 : 1;
+      quotas[key] = quotas[key]! - hits;
+    }
+  }
+  final effects = [
+    for (final i in candidates)
+      reactionEstimate(
+            v,
+            board[i].numbered ? blastEstimate(v, i, i, estimate: true) : [i],
+          )
+          .where(
+            (j) =>
+                (!excluded.contains(j) || board[j] == Tile.bell) &&
+                (quotas[board[j].goalKey] ?? 0) > 0 &&
+                board[j].hits == 1 &&
+                (s.wallStrength[j] ?? 1) == 1,
+          )
+          .toList(),
+  ];
+  final used = List.filled(board.length, 0);
+  final group = <int>[];
+  var best = <int>[], score = -1, visits = 0;
+  void search(int start, int gain) {
+    if (group.length == limit) {
+      if (gain > score) {
+        best = group.toList();
+        score = gain;
+      }
+      return;
+    }
+    for (var n = start; n <= candidates.length - limit + group.length; n++) {
+      if (++visits > 4096) {
+        rolls.bounded = true;
+        return;
+      }
+      var next = gain;
+      for (final i in effects[n]) {
+        if (used[i]++ == 0) {
+          final key = board[i].goalKey;
+          if (quotas[key]! > 0) next++;
+          quotas[key] = quotas[key]! - 1;
+        }
+      }
+      group.add(candidates[n]);
+      search(n + 1, next);
+      group.removeLast();
+      for (final i in effects[n]) {
+        if (--used[i] == 0) {
+          final key = board[i].goalKey;
+          quotas[key] = quotas[key]! + 1;
+        }
+      }
+    }
+  }
+
+  search(0, 0);
+  return best;
+}
+
+final class CascadeEstimate {
+  final gains = <Tile, double>{};
+  final partial = <Tile, double>{};
+  final echoes = <int, double>{};
+  final firstImpact = <int>{};
+  double volume = 0;
+  double truncated = 0;
+  int waves = 0;
+
+  double value(Set<Tile> focus) {
+    var total = 0.0;
+    for (final e in gains.entries) {
+      final focused = focus.contains(e.key);
+      total +=
+          e.value *
+          switch (e.key) {
+            Tile.flower => 4,
+            Tile.scroll => 12,
+            Tile.shutter => 8,
+            Tile.gilding => focused ? 1.7 : .8,
+            Tile.vine || Tile.ink => focused ? 5 : 4,
+            Tile.bell => focused ? 2 : 1,
+            Tile.iron ||
+            Tile.stone ||
+            Tile.shield ||
+            Tile.cogwheel => focused ? 4 : 3,
+            _ => focused ? 1 : 0,
+          };
+    }
+    for (final e in partial.entries) {
+      total +=
+          e.value *
+          switch (e.key) {
+            Tile.scroll => 4,
+            Tile.shutter => focus.contains(Tile.shutter) ? 4 : 3,
+            Tile.stone || Tile.iron => 3,
+            _ => focus.contains(e.key) ? 1 : 0,
+          };
+    }
+    return total;
+  }
+}
+
+CascadeEstimate cascadeEstimate(
+  View view,
+  List<int> path,
+  Iterable<int> direct, {
+  List<int>? perimeter,
+  int maxWaves = _waveLimit,
+}) {
+  return _project(
+    view,
+    path,
+    reactionEstimate(view, direct),
+    perimeter,
+    maxWaves,
+  );
+}
+
+CascadeEstimate _project(
+  View view,
+  List<int> path,
+  Set<int> first,
+  List<int>? perimeter,
+  int maxWaves,
+) {
+  final result = CascadeEstimate();
+  result.firstImpact.addAll(first);
+  for (var sample = 0; sample < _outcomeLimit;) {
+    final rolls = _Outcomes(sample);
+    final gains = <Tile, int>{};
+    final partial = <Tile, double>{};
+    var damaged = <int, double>{};
+    final echoes = <int, int>{};
+    var volume = 0;
+    var current = view;
+    var pending = <int>[];
+    var struck = <int>{};
+    var linked = <int>{};
+    void credit(Tile key, [int n = 1]) {
+      final quota = view.goals[key] ?? 0;
+      if (quota > 0) gains[key] = min(quota, (gains[key] ?? 0) + n);
+    }
+
+    void damage(Tile key, double n) {
+      if (view.goals.containsKey(key)) partial[key] = (partial[key] ?? 0) + n;
+    }
+
+    for (var wave = 0; wave < maxWaves; wave++) {
+      result.waves = max(result.waves, wave + 1);
+      final s = current.size, b = current.board;
+      final origin = wave == 0 ? path.first : pending.removeAt(0);
+      final hits = wave == 0
+          ? {...first}
+          : reactionEstimate(
+              current,
+              b[origin].numbered
+                  ? blastEstimate(current, origin, origin, estimate: true)
+                  : [origin],
+            );
+      final doubles = <int>{};
+      if (s.flowers.isNotEmpty) {
+        final blossomed = <int>{};
+        while (true) {
+          final source = s.flowers
+              .where((i) => hits.contains(i) && !blossomed.contains(i))
+              .firstOrNull;
+          if (source == null) break;
+          blossomed.add(source);
+          final seeds = _seeds(
+            current,
+            source,
+            {...hits, ...pending},
+            struck,
+            rolls,
+          );
+          final seen = <int>{};
+          for (final i in seeds) {
+            if (!seen.add(i)) doubles.add(i);
+          }
+          hits.addAll(reactionEstimate(current, seeds));
+        }
+      }
+      final activated = <int>{};
+      for (final i in hits) {
+        if (b[i].numbered && i != origin && !pending.contains(i)) {
+          pending.add(i);
+          activated.add(i);
+        }
+      }
+      if (s.bellMarks.isNotEmpty) {
+        final bells = s.bellMarks.keys.where(hits.contains).toList()..sort();
+        for (final i in bells) {
+          final limit = echoAllowance(
+            s.bellMarks[i]!,
+            doubled: doubles.contains(i),
+          );
+          final chosen = _echoes(
+            current,
+            {...hits, ...pending},
+            doubles,
+            limit,
+            rolls,
+          );
+          echoes[i] = (echoes[i] ?? 0) + chosen.length;
+          for (final j in chosen) {
+            if (b[j].pip) {
+              hits.add(j);
+            } else {
+              pending.add(j);
+              activated.add(j);
+            }
+          }
+        }
+      }
+      final holes = <int>{}, released = <int>{};
+      final stages = <int, Tile>{};
+      final marks = Map.of(s.bellMarks), walls = Map.of(s.wallStrength);
+      final scrolls = s.scrolls, shutters = s.shutters;
+      final stains = Set.of(s.stains), vines = Set.of(s.vines);
+      for (final i in hits) {
+        final t = b[i];
+        if (stains.remove(i)) {
+          credit(Tile.ink);
+        } else if (vines.remove(i)) {
+          credit(Tile.vine);
+        } else if (scrolls.contains(i)) {
+          if (!struck.add(i)) continue;
+          if (s.halfOpenScrolls.contains(i)) {
+            credit(Tile.scroll);
+            released.add(i);
+          } else {
+            damage(Tile.scroll, 1);
+          }
+        } else if (shutters.contains(i)) {
+          if (!struck.add(i)) continue;
+          if (s.openShutters.contains(i)) {
+            credit(Tile.shutter);
+            released.add(i);
+          } else {
+            damage(Tile.shutter, 1);
+          }
+        } else if (s.flowers.contains(i)) {
+          holes.add(i);
+          credit(Tile.flower);
+        } else if (t != Tile.water &&
+            !t.trump &&
+            !t.blankCard &&
+            t != Tile.lead &&
+            t != Tile.elastic &&
+            !(t.numbered && i != origin)) {
+          volume++;
+          final strength = s.durability(i, t);
+          final amount = doubles.contains(i) ? 2 : 1;
+          final remaining = strength - amount;
+          if (t == Tile.bell) {
+            credit(t, min(amount, strength));
+            if (remaining > 0) marks[i] = remaining;
+          }
+          if (remaining <= 0) {
+            if (damaged.remove(i) case final earlier?) {
+              damage(t.goalKey, -earlier);
+            }
+            holes.add(i);
+            walls.remove(i);
+            marks.remove(i);
+            if (t != Tile.bell) {
+              credit(t == Tile.wild ? b[origin].base : t.goalKey);
+            }
+          } else if (t != Tile.bell) {
+            final earlier = damaged[i] ?? 0;
+            final fraction = (1 - earlier) * amount / strength;
+            damaged[i] = earlier + fraction;
+            damage(t.goalKey, fraction);
+            if (t == Tile.stone) walls[i] = remaining;
+            if (t.isIron) stages[i] = Tile.warpedIron;
+            if (t.grain) stages[i] = remaining == 2 ? Tile.semi : Tile.salt;
+            if (t.isPhosphorus) {
+              stages[i] =
+                  Tile.values[Tile.phosphorusBlack.index - remaining + 1];
+            }
+          }
+        }
+      }
+      pending.removeWhere(holes.contains);
+      final gold = s.gilding
+          ? gildingEstimate(
+              current,
+              wave == 0 ? path : [origin],
+              hits,
+              perimeter: wave == 0 ? perimeter : null,
+              inherited: linked.contains(origin),
+              removals: {...holes, ...released},
+            )
+          : const <int>{};
+      credit(Tile.gilding, gold.length);
+      if (pending.isEmpty || wave + 1 == maxWaves) break;
+      final dest = fallEstimate(current, holes);
+      final board = List.filled(b.length, Tile.water);
+      for (final e in dest.entries) {
+        board[e.value] = stages[e.key] ?? b[e.key];
+      }
+      Set<int> moved(Iterable<int> cells) => {for (final i in cells) ?dest[i]};
+      Map<int, T> movedMap<T>(Map<int, T> map) => {
+        for (final e in map.entries) ?dest[e.key]: e.value,
+      };
+      final connected =
+          gold.isNotEmpty ||
+          linked.contains(origin) ||
+          s.gilded.contains(origin);
+      linked = moved(
+        pending.where(
+          (i) =>
+              linked.contains(i) ||
+              connected && (hits.contains(i) || activated.contains(i)),
+        ),
+      );
+      pending = [for (final i in pending) ?dest[i]];
+      if (pending.isEmpty) break;
+      final half = moved(s.halfOpenScrolls);
+      final spells = movedMap({
+        for (final e in s.scrollDirections.entries)
+          if (!struck.contains(e.key)) e.key: e.value,
+      });
+      struck = moved(struck);
+      damaged = movedMap(damaged);
+      current = (
+        size: VisibleSize(
+          s.columns,
+          s.rows,
+          s.fences,
+          stains,
+          vines,
+          movedMap(s.facing),
+          moved(scrolls),
+          shutters,
+          s.openShutters,
+          moved(s.flowers),
+          {...s.gilded, ...gold},
+          s.gilding,
+          half,
+          s.canalGates,
+          movedMap(s.underScrolls),
+          spells,
+          movedMap(marks),
+          walls,
+          s.lanes,
+          s.occupied,
+        ),
+        board: board,
+        goals: {
+          for (final e in view.goals.entries)
+            if (e.value > (gains[e.key] ?? 0))
+              e.key: e.value - (gains[e.key] ?? 0),
+        },
+        moves: view.moves,
+        hint: null,
+        optional: false,
+        rank: view.rank,
+        diamonds: view.diamonds,
+        sparks: view.sparks,
+        anchored: view.anchored,
+      );
+    }
+    final weight = rolls.weight;
+    void add<T>(Map<T, double> target, Map<T, num> values) {
+      for (final e in values.entries) {
+        target[e.key] = (target[e.key] ?? 0) + weight * e.value;
+      }
+    }
+
+    add(result.gains, gains);
+    partial.removeWhere(
+      (key, value) => value <= 0 || gains[key] == view.goals[key],
+    );
+    add(result.partial, partial);
+    add(result.echoes, echoes);
+    result.volume += volume * weight;
+    if (pending.isNotEmpty || rolls.bounded) result.truncated += weight;
+    sample += rolls.width;
+  }
+  return result;
 }

@@ -105,7 +105,7 @@ void main() {
       }
     });
 
-    test('$name matches the blind player on direct interior hits', () {
+    test('$name matches the blind player on interior hits and fills', () {
       final d = _deal();
       for (final tile in ElementTile.values) {
         if (tile.type.occupancy == Occupancy.floor ||
@@ -121,8 +121,15 @@ void main() {
           Tile.cup,
           diamond: name == 'diamond',
         );
+        final filled =
+            tile.type.interior == ShapeInterior.fill &&
+            d.inspect(path)!.resolutions.first.absorbed.containsKey(12);
+        if (tile.blankCard) {
+          expect(filled, tile.absorbs(ElementTile.cup), reason: tile.name);
+          expect(seen.contains(12), filled, reason: tile.name);
+        }
         expect(
-          seen.contains(12),
+          seen.contains(12) && !filled,
           tile.type.interior == ShapeInterior.hit ||
               tile.type.interior == ShapeInterior.arm,
           reason: tile.name,
@@ -141,9 +148,10 @@ void main() {
           final d = _deal(center: tile.symbol, facing: side);
           expect(d.inspect(path)!.firstImpact, isNot(contains(12)));
           expect(d.play(path), isTrue);
-          expect(d.board[12], tile);
+          final landed = d.board.indexed.singleWhere((e) => e.$2 == tile).$1;
+          expect(landed, 12 + (d.fallRows[landed] ?? 0) * d.size.columns);
           expect(
-            d.facing[12],
+            d.facing[landed],
             tile == ElementTile.shield ? side : (side + 1) % 4,
           );
         }

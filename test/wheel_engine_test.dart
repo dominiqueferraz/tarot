@@ -108,10 +108,11 @@ void main() {
       expect(shot.resolutions.every((r) => !r.targets.contains(12)), isTrue);
       expect(d.facing[12], side);
       expect(d.play([11]), isTrue);
-      expect(d.board[12], ElementTile.mirror);
-      expect(d.facing[12], (side + 1) % 4);
-      expect(d.play([12]), isFalse);
-      expect(d.facing[12], (side + 1) % 4);
+      final landed = side == 0 ? 12 : 22;
+      expect(d.board[landed], ElementTile.mirror);
+      expect(d.facing[landed], (side + 1) % 4);
+      expect(d.play([landed]), isFalse);
+      expect(d.facing[landed], (side + 1) % 4);
     }
   });
 
@@ -138,7 +139,11 @@ void main() {
         ],
       ]);
       expect(d.play([16]), isTrue);
-      expect(d.facing, {6: 3, 8: (side + 1) % 4, if (!bounces) 18: 0});
+      expect(d.facing, {
+        16: 3,
+        (bounces ? 18 : 8): (side + 1) % 4,
+        if (!bounces) 18: 0,
+      });
       expect(d.progress[ElementTile.cup], bounces ? 3 : 2);
     }
   });
@@ -387,8 +392,8 @@ void main() {
     expect(d.inspect([6])!.firstImpact, isNot(contains(12)));
     final diamond = [7, 13, 17, 11, 7];
     expect(d.play(diamond), isTrue);
-    expect(d.facing[12], 0);
-    expect(d.board[12], ElementTile.cogwheel);
+    expect(d.facing[17], 0);
+    expect(d.board[17], ElementTile.cogwheel);
   });
 
   test('the Pope echo resolves before a surviving cog turns', () {
@@ -402,8 +407,8 @@ void main() {
     final shot = d.inspect([12])!;
     expect(shot.resolutions.last.echoOrigin, 12);
     expect(d.play(shot.path), isTrue);
-    expect(d.facing[7], 2);
-    expect(d.board[7], ElementTile.cogwheel);
+    expect(d.facing[17], 2);
+    expect(d.board[17], ElementTile.cogwheel);
   });
 
   test('shield backs and cog openings only accept aligned hits', () {
@@ -452,8 +457,8 @@ void main() {
     final shot = d.inspect([12])!;
     expect(shot.resolutions, hasLength(2));
     expect(d.play(shot.path), isTrue);
-    expect(d.facing[7], 2);
-    expect(d.board[7], ElementTile.cogwheel);
+    expect(d.facing[22], 2);
+    expect(d.board[22], ElementTile.cogwheel);
   });
 
   test('an alternate opening dismisses the optional post-turn shot', () {
@@ -497,7 +502,7 @@ void main() {
     expect(d.level.facing, {9: 1, 26: 1});
     expect(d.board[15], ElementTile.antimony);
     expect(d.play([15]), isTrue);
-    expect(d.facing, {9: 1, 26: 3});
+    expect(d.facing, {15: 1, 26: 3});
   });
 
   test('a counterclockwise turn moves the animal, home, blanks and walls', () {

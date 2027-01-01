@@ -75,14 +75,14 @@ extension _LayerRules on ElementDeal {
 
   int _stock(ElementTile tile) => tile.type.occupancy == Occupancy.edge
       ? fences.length
-      : _layerByTile[tile]!.cells.length;
+      : _layerByTile[tile]!.cells.length + pendingUnits(tile);
 
   void _countObstacles() {
     for (final layer in _layers) {
       final tile = layer.tile;
       if (!tile.growingObstacle) continue;
       if (level.goals[tile] case final opening?) {
-        progress[tile] = opening - layer.cells.length;
+        progress[tile] = opening - layer.cells.length - pendingUnits(tile);
       }
     }
     if (level.goals[ElementTile.fence] case final opening?) {

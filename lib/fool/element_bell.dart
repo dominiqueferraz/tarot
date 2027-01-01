@@ -1,11 +1,26 @@
 part of 'element_deal.dart';
 
+extension BellHits on ElementResolution {
+  int bellHits(int cell) {
+    if (!echoes.containsKey(cell)) return 0;
+    return seedFlights.values.any(
+          (flight) => flight.where((i) => i == cell).length > 1,
+        )
+        ? 2
+        : 1;
+  }
+
+  int get bellCredit =>
+      echoes.keys.fold(0, (sum, cell) => sum + bellHits(cell));
+}
+
 extension _Bell on ElementDeal {
   Set<int> _echoSelection(
     Set<int> clear,
     List<int> pending,
     Set<int> trapped,
     int limit,
+    Set<int> doubleSeeds,
   ) {
     final candidates = <int>[];
     final ordinary = <int>[];
@@ -33,7 +48,8 @@ extension _Bell on ElementDeal {
     for (final i in {...clear, ...pending}) {
       final tile = board[i];
       if (tile.hits == 1 && (!tile.hasStuds || wallStrengthAt(i) == 1)) {
-        quotas.update(tile.goalKey, (n) => n - 1, ifAbsent: () => 0);
+        final hits = tile.rings && doubleSeeds.contains(i) ? 2 : 1;
+        quotas.update(tile.goalKey, (n) => n - hits, ifAbsent: () => 0);
       }
     }
     Set<int> effects(int origin) {
@@ -62,35 +78,54 @@ extension _Bell on ElementDeal {
     }
 
     final impacts = candidates.map(effects).toList();
+    final attainable = <ElementTile, int>{};
+    var ceiling = 0;
+    for (final cell in impacts.expand((cells) => cells).toSet()) {
+      final key = board[cell].goalKey;
+      if (attainable.update(key, (n) => n + 1, ifAbsent: () => 1) <=
+          quotas[key]!) {
+        ceiling++;
+      }
+    }
+    final maxGain = List.filled(candidates.length + 1, 0);
+    for (var j = candidates.length - 1; j >= 0; j--) {
+      maxGain[j] = math.max(maxGain[j + 1], impacts[j].length);
+    }
+    final impactCounts = List.filled(board.length, 0);
+    final group = <int>[];
     var best = -1;
     var chosen = <int>{};
-    void choose(int first, List<int> group) {
-      if (group.length < limit) {
-        for (
-          var i = first;
-          i <= candidates.length - limit + group.length;
-          i++
-        ) {
-          choose(i + 1, [...group, i]);
+    void choose(int first, int score) {
+      final needed = limit - group.length;
+      if (needed == 0) {
+        if (score > best) {
+          best = score;
+          chosen = group.toSet();
         }
         return;
       }
-      final counts = <ElementTile, int>{};
-      var score = 0;
-      for (final i in {for (final j in group) ...impacts[j]}) {
-        final key = board[i].goalKey;
-        if (counts.update(key, (n) => n + 1, ifAbsent: () => 1) <=
-            quotas[key]!) {
-          score++;
+      for (var j = first; j <= candidates.length - needed; j++) {
+        if (best == ceiling || score + needed * maxGain[j] <= best) break;
+        var next = score;
+        for (final cell in impacts[j]) {
+          if (impactCounts[cell]++ != 0) continue;
+          final key = board[cell].goalKey;
+          if (quotas[key]! > 0) next++;
+          quotas[key] = quotas[key]! - 1;
         }
-      }
-      if (score > best) {
-        best = score;
-        chosen = {for (final j in group) candidates[j]};
+        group.add(candidates[j]);
+        choose(j + 1, next);
+        group.removeLast();
+        for (final cell in impacts[j]) {
+          if (--impactCounts[cell] == 0) {
+            final key = board[cell].goalKey;
+            quotas[key] = quotas[key]! + 1;
+          }
+        }
       }
     }
 
-    choose(0, []);
+    choose(0, 0);
     return chosen;
   }
 }

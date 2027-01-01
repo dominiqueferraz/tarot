@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 122
+## Playable deals · version 125
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -21,17 +21,17 @@ Only Salt is available on 011 and 012. Scrolls join on 013. The last suit quota 
 | 011 | Normal | 8 × 6 | 36 | 16 salt, 17 wand | 3 |
 | 012 | Normal | 6 × 5 | 36 | 7 salt, 18 cup | 0 |
 | 013 | Normal | 6 × 6 | 36 | 5 salt, 3 scroll | 0 |
-| 014 | Normal | 6 × 5 | 36 | 5 salt, 3 scroll | 0 |
-| 015 | Normal | 7 × 5 | 36 | 4 salt, 3 coin, 3 scroll | 0 |
-| 016 | Normal | 7 × 7 | 33 | 8 salt, 3 scroll | 1 |
+| 014 | Normal | 6 × 5 | 36 | 5 salt, 4 scroll | 0 |
+| 015 | Normal | 7 × 5 | 36 | 4 salt, 9 coin, 4 scroll | 0 |
+| 016 | Normal | 7 × 7 | 28 | 8 salt, 3 scroll | 1 |
 | 017 | Hard | 7 × 6 | 24 | puppy, 5 salt, 3 scroll | 0 |
 | 018 | Normal | 8 × 8 | 36 | 6 salt, 15 coin, 4 scroll | 0 |
 | 019 | Normal | 8 × 6 | 36 | 12 salt, 3 scroll | 1 |
-| 020 | Normal | 8 × 8 | 35 | 5 salt, 3 scroll, 9 wand | 0 |
+| 020 | Normal | 8 × 8 | 36 | 6 salt, 4 scroll, 13 wand | 0 |
 | 021 | Normal | 7 × 7 | 36 | 8 salt, 48 gilding | 0 |
 | 022 | Normal | 7 × 6 | 36 | puppy, 8 salt, 3 scroll | 0 |
-| 023 | Normal | 7 × 7 | 36 | 8 salt, 43 gilding | 0 |
-| 024 | Hard | 8 × 8 | 24 | 8 salt, 4 scroll | 0 |
+| 023 | Normal | 7 × 7 | 36 | 10 salt, 43 gilding | 0 |
+| 024 | Hard | 8 × 8 | 20 | 8 salt, 4 scroll | 0 |
 
 ### 005 · The Ferryman’s Fare
 
@@ -126,7 +126,7 @@ All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#
 | 018 · Across the Channel | Combination | Salt, Coins | Sweep Coins before Salt hardens or soften the grains first. The supply has no numbered cards. Clear C6 to draw a card from B5. |
 | 019 · Lamp and Line | Reprise | Salt, Threes | Clear F6 to slide a Sword from E5 into place, or start with the Salt rectangle from B3 to G4. |
 | 020 · The Mooring | Rest | Salt, Threes | Collect the seven opening grains and at least four more from refills. Save a Three for a later wave. |
-| 021 · The Landing Light | Debut | Salt, Gilding | Follow the three Swords beside the gilded square or start with a square. Use closed shapes to reach more of the floor while collecting Salt. |
+| 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Four of the six isolated grains now form a diamond at F4 G5 F6 E5. Close it to collect six Salt. The refill leaves no matching outlines or connected Salt. Tap the second Fool at G1 for a scoring diamond and a way to build a Two, or save him and play on. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
 | 022 · Slack Water | Reserve practice | Puppy, Salt, Threes | Fill the blank at E1 from F2 via F1. Close A2–D2–D3–A3–A2 to charge the reserve with a cascade, or lead the puppy first. |
 | 023 · The Landing Table | Rank increase | Salt, Fours | Make the Four at E5. Its cross reaches just one grain at E3. The Three at D5 fires without hitting any more Salt. Eight grains remain to collect. |
 | 024 · Far Bank | Encounter | Salt, Fours | Keep a Salt cluster on one bank. Keep a Two for the near bank or use a Four to reach deeper into it. |

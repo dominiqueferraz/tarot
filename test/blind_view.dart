@@ -30,8 +30,24 @@ final class VisibleSize {
     this.underScrolls = const {},
     this.scrollDirections = const {},
     this.bellMarks = const {},
+    this.wallStrength = const {},
+    this.lanes = const [],
+    this.occupied = const {},
   ]);
   final Map<int, int> bellMarks;
+  final Map<int, int> wallStrength;
+  final List<List<int>> lanes;
+  final Set<int> occupied;
+
+  bool surface(int i) =>
+      stains.contains(i) ||
+      vines.contains(i) ||
+      scrolls.contains(i) ||
+      shutters.contains(i) ||
+      flowers.contains(i);
+
+  int durability(int i, Tile tile) =>
+      bellMarks[i] ?? wallStrength[i] ?? tile.hits;
   final Map<int, int> facing;
   final Map<int, Tile> underScrolls;
   final Map<int, (int, int)> scrollDirections;

@@ -688,6 +688,7 @@ extension ElementCascade on ElementDeal {
       final pulse = <int>{};
       for (final cell in active.bellMarks.keys.where(clear.contains)) {
         if (active.board[cell].reaction != Reaction.echo) continue;
+        final marks = active.bellMarks[cell]!;
         final chosen = active._echoSelection(
           {...clear, ...pulse},
           pending,
@@ -702,7 +703,12 @@ extension ElementCascade on ElementDeal {
                   cell,
             if (!legacyAdjacency) ...active.stains.difference(inkHits),
           },
-          legacyBell ? 3 : active.bellMarks[cell]!,
+          legacyBell
+              ? 3
+              : doubles.contains(cell)
+              ? marks + (marks - 1)
+              : marks,
+          doubles,
         );
         echoes[cell] = chosen;
         pulse.addAll(chosen);
@@ -779,6 +785,7 @@ extension ElementCascade on ElementDeal {
       }
       if (!finishing && identical(active, this)) {
         active = _previewDeal().._copySupplyAndBoard(this);
+        if (arcs.isEmpty) active._landed.clear();
         ageing = initialAgeing ?? _ageingPieces;
       }
       final destinations = <int, int>{};
@@ -808,6 +815,7 @@ extension ElementCascade on ElementDeal {
         destinations: destinations,
       );
       if (!_guidedSupply) active._limitRefills(drawn);
+
       if (level.gilding) {
         final coverage = gildingWave(
           ElementStroke._(
@@ -861,8 +869,21 @@ extension ElementCascade on ElementDeal {
   );
 
   void _copySupplyAndBoard(ElementDeal other) {
+    _targetTrace = other._targetTrace?.copy();
+    _deferred
+      ..clear()
+      ..addAll(other._deferred);
     _legacyClears = other._legacyClears?.toSet();
     _level = other.level;
+    _pending
+      ..clear()
+      ..addEntries(
+        other._pending.entries.map((e) => MapEntry(e.key, List.of(e.value))),
+      );
+    _suitDraws.setAll(0, other._suitDraws);
+    _landed
+      ..clear()
+      ..addAll(other._landed);
     for (final layer in _layers) {
       layer.copyFrom(other._layerByTile[layer.tile]!);
     }

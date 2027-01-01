@@ -12,7 +12,7 @@ import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
 import 'element_board_fixture.dart';
-import 'element_replays.dart';
+import 'current_clear.dart';
 
 void main() {
   setUpElementBoard();
@@ -345,10 +345,10 @@ void main() {
           expect(observed.difference(topics), isEmpty, reason: puzzle.id);
         }
 
-        final deal = ElementDeal(puzzle);
+        final clear = findCurrentClear(puzzle);
+        final deal = ElementDeal(puzzle, refillSeed: clear.seed);
         check(deal.board);
-        for (final step in elementReplays[puzzle.id]!['clear']!.split(';')) {
-          final path = step.split(' ').map(deal.size.parseCell).toList();
+        for (final path in clear.steps) {
           final action = deal.inspect(path)!;
           expect(deal.play(path), isTrue, reason: puzzle.id);
           for (final wave in action.resolutions) {

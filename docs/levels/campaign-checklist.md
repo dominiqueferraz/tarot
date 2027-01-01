@@ -2,6 +2,191 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Human playtesting · version 125
+
+The owner requested local promotion without recalibration and excluded the separate board-size experiment. This build combines the 260-deal rebalance with main through 3f8ef07. Use the [human playtest plan](rebalance-work.md#resume-here--human-playtesting--version-125). Catalog SHA-256 is `8a3fa048b23ef2a8ff9f98afb28ea6ae2aad699429efdcf03c48ac9d88e6fcab`.
+
+- Preserve the fixed E4 introduction on 021, Mercury evaporation, suit hits and localized teaching from main. Use the rebalance's opening and queued Mercury quantities on 108, 148 and 256 with targets of 4, 10 and 9 respectively. Main's earlier target of three on each applied to different supplies. Version 125 resets incompatible runs to 001.
+- [x] Flutter analysis and 233 non-calibration checks passed on the combined source. The 210 engine, UI and save checks cover archive rules, help, introductions, compound effects, last moves, target recovery, compatibility, resume, marks, moving obstacles and wildcards. Another 12 cover input during resolution on 053, 057, 068 and 072. Ten focused checks cover Gilding, demonstrations, quotas, refill variation and tier spacing. One validates the catalog before simulation.
+- [ ] The full route refresh, winning examples, difficulty bands, device checks and release sign-off remain open. The owner deferred calibration. Prior simulation results describe their original builds only.
+
+## Human playtest baseline · version 124
+
+The owner paused automated tuning for human playtesting on January 1. Follow the [playtest plan](rebalance-work.md#resume-here--human-playtesting--version-125). This was a working snapshot on `codex/goal-quantities` (base `3ffd353` plus uncommitted changes). The version number alone cannot distinguish all experiments. Catalog file SHA-256 is `f142c5be337bb9702e6edd808571aa97ee44945c7e2e189743bc926d8b94a9df`. The final simulation input fingerprint is `4b986e498225d93e9be36a89bfdfd432b85b8f25`. Record the actual installed app build with each human sample.
+
+- The current engine includes compounded Bell Echoes, protection for the last independent move, due stock priority at the last usable arrival, shared campaign pace and Gilding contact along the trace. Level 021 keeps its random opening. No layout experiments were incorporated.
+- The blind model learns timing and combination priorities from visible decisions and outcomes, including direct cover hits. The corrected harness passed Flutter analysis and both blind suites (64 checks). The independent-play regression exercises the Bell and Rite boundary without requiring a specific learned route. Later boards use heuristic play because the fitted choice model excludes diamonds from 016. No equivalent human rate has been established.
+- The [completed progression sample](#progression-with-direct-cover-feedback) advances only after a win. The [version 123 result](#combined-audit--january-1--version-123) of 178 confirmed misses predates the learning and Gilding changes. The aborted learning-only audit stopped on 137 without aggregate rows. The preliminary version 124 audit stopped before the cover correction and produced no rows.
+- The final version 124 two-cohort audit with choice profiles was stopped at the human playtest handoff after about 44 minutes. It had emitted no aggregate rows or errors. No current first-attempt difficulty count, profile comparison or updated board-size breakdown is available. The win-gated progression sample answers a different question.
+- Physical feedback, current device presentation, the full route refresh and final balance remain open. Keep the documented Supported adjustment on 088 separate from its authored 15-move cap pending review.
+
+### Level 049 observations
+
+A fresh instrumented progression matched the 64-player totals (77,820 attempts, 43 clears). All clears used a rectangle, advanced Scrolls and Gilding together at least twice and advanced multiple goals on at least four moves. No opening was universal. The 43 wins averaged 0.44 expired Scrolls versus 2.07 on the same players’ preceding losses. They noticed more rectangle opportunities, so the difference cannot be attributed to preference alone. Twenty-three wins used the last move. Of 189 losses one unit short, 92 lacked a Scroll, 90 a gilded cell and seven an element.
+
+In a separate 32-attempt sample, at least 121 of 187 newly gilded cells on Scroll release turns came from spell rays beyond other identified effects. In 352 paired retry comparisons, learning reduced mean equally weighted unfinished work from 32.85% to 31.21%. Neither side won. Priority for Scroll timing rose while combination priority fell. The model can still value a first hit too late to finish and does not consistently reinforce effective combinations in a loss. These findings suggest questions for observation, not a prescribed route or a human difficulty estimate.
+
+## Gilding contact · January 1 · version 124
+
+The owner requested the trace correction from `df44a7b` on the uncommitted `codex/goal-quantities` worktree, retaining the existing levels and teaching. All 60 Gilding goals use the [corrected rule](../mechanics.md#water-and-obstacles). On 021 the opening remains random and the optional guide still finds a spreading stroke or points to the seed. The catalog, quotas, refill selection and move limits are unchanged by this correction.
+
+- [x] All 68 board mark tests passed, including contact in the middle and at the end, reversed direction, diagonal separation and a blast that only passes beside gold.
+- [x] All 12 focused widget and compatibility checks passed together. On 021 a stroke ending at G5 now reaches gold at G6. The isolated-seed test now clears the nearby pieces in its test setup to retain the check for an absent suggestion. Coverage includes the three localized hints, a suggested stroke, a disconnected alternative and later waves on 023 with both motion settings. Current saves round-tripped across the catalog. Incompatible and unversioned runs reset, including between deals. Flutter analysis passed.
+- [x] The combined test run passed 93 checks, covering both blind suites, last-exit recovery, moving obstacles and target recovery. Four additional focused campaign attempts finished without stalls. The concurrent batch preview correction on 137 also affects this build (input fingerprint `c28cd29e734ccc2984faf22f2793d59ec6301e67`). A comparison against version 123 cannot isolate Gilding alone.
+- [ ] Repeat the official difficulty measurement after the corrections. Recheck live device presentation before handoff. The owner deferred layout changes.
+
+### Progression with direct cover feedback
+
+After Flutter analysis and all 64 blind checks passed, the same 64 players ran with a fresh history each, personal style, offset zero and 2,048 retries each (input fingerprint `4b986e498225d93e9be36a89bfdfd432b85b8f25`). All 260 rows reconciled. **33 finished, up from 27** in the [preceding version 124 run](#progression-comparison-before-cover-feedback-was-corrected). Median retries among finishers fell from 1,323 to 1,284.
+
+- Across 120,564 attempts, 11,112 were first visits and 109,452 were retries. Players cleared 6,616 visits on the first attempt (59.54%), 1,903 on the second and 2,562 later. Of 31 stops at the retry limit, one came before a second attempt on 235.
+- Both runs had 43 clears and 21 stops on 049, with no clears within two attempts. Retries there fell from 81,168 to 77,756 (71.04% of all retries in the corrected run). Median attempts among winners fell from 834 to 696. Stops after 049 fell from 16 to ten. Level 108 still required the most retries after 049, rising from 4,949 across 38 arrivals to 5,681 across 40.
+- Later levels depend on who reached them. These aggregate counts do not identify individual changes or establish human clear rates.
+
+### Progression comparison before cover feedback was corrected
+
+**27 of 64 players cleared the campaign, up from 18.** The [version 123 progression](#progression-through-wins) and this version 124 run used the same 64 decision seeds, personal style, offset zero and limit of 2,048 retries per player. Both runs omitted direct hits on covers from strategic memory. The comparison includes the Gilding and batch corrections together. Histories diverge as soon as outcomes differ.
+
+- [x] All 260 rows reconciled against the preceding level's wins and the final totals. Of 122,321 attempts, 10,314 were first visits and 112,007 were retries. Players cleared 6,045 on the first try, 1,791 on the second and 2,441 later. The 27 finishers used a median of 1,323 retries (range 688–1,987).
+- [x] **049 still consumed 72.47% of retries**, down from 83.08%. All 64 reached it in both runs and none cleared it in two tries. Clears rose from 25 to 43. The median attempts among winners rose from 695 to 834 as the group of winners changed. That median excludes 42,588 attempts by the 21 players who stopped there in version 124.
+- The other 16 players exhausted their budgets on 108 (four), 236 (three), 090 (two) and 065, 075, 083, 173, 176, 185 and 188 (one each). Only the stop on 188 came before a second attempt on that level.
+- Later levels received 7,178 visits, up from 4,361. Across the campaign, first wins per visit fell from 61.21% to 58.61%. With equal weight per level, the mean first-win rate fell from 57.47% to 56.85%. Both measures depend on who reached each level. Neither establishes human difficulty.
+
+Retries per arrival include unfinished visits. Level 108 remained the largest burden after 049. Its total retries rose because more players arrived, while retries per arrival fell.
+
+| Level | Reached v123 → v124 | Retries v123 → v124 | Retries per arrival v123 → v124 |
+|---|---:|---:|---:|
+| 049 | 64 → 64 | 98,517 → 81,168 | 1,539.33 → 1,268.25 |
+| 108 | 22 → 38 | 3,566 → 4,949 | 162.09 → 130.24 |
+| 185 | 20 → 32 | 1,292 → 2,069 | 64.60 → 64.66 |
+| 090 | 22 → 40 | 1,745 → 2,376 | 79.32 → 59.40 |
+| 075 | 23 → 42 | 1,806 → 1,959 | 78.52 → 46.64 |
+| 236 | 18 → 30 | 537 → 1,129 | 29.83 → 37.63 |
+
+## Learning audit · January 1 · version 123
+
+The owner requested learning from successful and unsuccessful attempts and advancement through wins. Both blind suites passed together (64 checks). The [player tests](../../test/blind_player_test.dart) exercised transfer of timing and combination priorities to related objectives and independence of retry copies. The aggregate run did not measure the causal contribution of individual priorities.
+
+The official `--check --choices` run stopped after move 21 on 137 with no eligible incoming repair. No cohorts or profiles merged. The [178 confirmed misses](#combined-audit--january-1--version-123) below belong to the earlier player. There is no completed version 123 benchmark with the new learning model for a direct comparison. The independent progression run finished before the Gilding and recovery corrections.
+
+### Progression through wins
+
+**18 of 64 simulated players cleared all 260 levels.** On the owner's request, the [progression run](../../test/blind_progression.dart) used `--progression=64 --retry-budget=2048 --style=personal --offset=0`. The first 32 seeds from each audit cohort carried one average player and live campaign pace history through every attempt. Each loss required another attempt on the same level with a fresh draw. After spending 2,048 retries across the entire campaign, a player could still advance on first wins. The next loss ended observation, leaving the time to clear unknown.
+
+- [x] All 260 rows reconciled. At each level the number of first attempts equalled the preceding level's wins, starting with 64 at 001. Across 126,073 attempts, 7,497 were first attempts and 118,576 were retries. Players won 4,589 times on the first attempt (61.21% of visits), 1,299 on the second and 1,563 later. One of the 46 censored visits ended before a second attempt, on 143.
+- [x] All 64 reached 049. No one cleared it in two attempts. It consumed **98,517 retries (83.08%)**. Its 25 successful players took a median of 695 attempts there (mean 782.2, maximum 1,987). Those time-to-clear statistics exclude 79,026 of the 98,581 attempts on 049 because 39 players exhausted their budgets there.
+- One player exhausted the budget at each of 061, 074, 075, 125, 143, 201 and 227. A stopping point can reflect retries spent much earlier. The next highest retry totals after 049 were 108 (3,566 across 22 players), 075 (1,806 across 23), 090 (1,745 across 22) and 185 (1,292 across 20). The 18 finishers used a median of 1,385 retries across the campaign, ranging from 689 to 1,935.
+- First attempts used Standard 6,612 times, Supported 619, Confident 165, Skilled 42 and Blazing 59. None used Master or a retry pace. The first-attempt rate across visits gives early levels more weight and includes only players who reached each later level. It cannot measure the effect of learning alone or replace the fixed-denominator difficulty check.
+
+## Combined audit · January 1 · version 123
+
+**Difficulty check failed. Choice profiles and mechanic usage verified.** These checks used the uncommitted `codex/goal-quantities` worktree. The [version 122 diagnostic](#goal-quantities--december-31--version-122) remains historical.
+
+- [x] Before the Rite corrections, all 61 checks in `test/blind_mechanics_test.dart` and `test/blind_player_test.dart` passed together after the last-arrival priority change, including continuing players on 206 and 209.
+- The subsequent `--choices` run stopped on 191 after 31 moves, before workers merged results. All four rejected taps in a fresh average-player check triggered Rite. Four other legal gestures used the Lovers. Every unlocked rank at either arrival still triggered Rite. On 137 a preview treated incoming Bells as empty cells, missing the Echoes that made the last tap trigger Rite. No totals or profiles can be inferred from the interrupted run.
+- [x] After the [refill corrections](../mechanics.md#arcana-reserve), all three reported sequences finished in fresh campaign checks. On 137 a Bell stayed queued. On 191 Salt was deferred and a legal pair remained. The combined run passed Flutter analysis and both blind suites, including the new independent-play regression. Across the combined test files 352 checks passed and two failed.
+- [x] Both failures passed in a separate focused rerun after test changes only. Bell practice now finds a current win for each Bell opening, checks marks, stock and credit, and requires an elephant hit in the winning game on 139. The elastic save check chooses the independent move affecting the most cells when no pair connects. On 250 all five pairs contracted by move 7 with the same random seed. The broader campaign run has not been repeated since these test changes.
+- [x] All 43 checks passed together in `bin/test test/bell_test.dart test/resume_deal_test.dart --concurrency=1` after removing the Bell test’s dependency on historical fence rules. The synthetic board uses a Vine on the adjacent pip. Inspection and move enumeration reject the blocked stroke, cutting the Vine earns no Bell credit and the freed stroke rings once. Targeted Flutter analysis and formatting checks passed for both files.
+- [x] Independently verified the repaired [difficulty audit](../../test/blind_difficulty.dart) with `--check --style=personal --offset=0`. The two average-player cohorts used decision seeds 0–255 and 10000–10255, with 66,560 first attempts each. Recomputing the [bands and 95% Wilson intervals](../product-requirements.md#level-validation) from both win counts matched every raw and confirmed classification. Confirmation requires both cohort intervals beyond the same boundary.
+- [ ] Resolve **178 confirmed misses**. Another 34 levels fell outside their bands without confirmation (23 low and 11 high). Of the 145 confirmed low levels, 135 already use the authored move ceiling for their tier.
+- [x] The repaired `--choices` run used the same personal style and offset zero. Its difficulty CSV matched the primary CSV byte for byte. Both runs used input fingerprint `37d0f68178c2bc0edf8e8faf8c87b4a541913777`. The repeated results cover the same cohorts.
+- [x] Verified the retry comparison, all 1,070 profile rows and the [rolling usage checks](../../bin/mechanic_balance.py). The sandbox blocked the built-in verifier from writing to the Flutter SDK cache. A separate verifier run on the completed aggregates passed.
+- [ ] Rebalance the affected deals when the owner resumes layout work. Follow the [current work list](rebalance-work.md#resume-here--human-playtesting--version-125). Layout experiments are deferred by owner decision.
+
+### First-attempt results
+
+Each level contributed 512 attempts. The clear rate combines both cohorts. The last five columns count levels.
+
+| Tier | Levels | First wins | Holdout wins | Total wins | Clear rate | Raw low | In range | Raw high | Confirmed low | Confirmed high |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Onboarding | 10 | 2,541 | 2,547 | 5,088 | 99.38% | 0 | 10 | 0 | 0 | 0 |
+| Normal | 215 | 31,958 | 32,014 | 63,972 | 58.11% | 142 | 34 | 39 | 122 | 29 |
+| Hard | 28 | 2,264 | 2,308 | 4,572 | 31.89% | 21 | 3 | 4 | 18 | 3 |
+| Extra Hard | 7 | 238 | 238 | 476 | 13.28% | 5 | 1 | 1 | 5 | 1 |
+| Total | 260 | 37,001 | 37,107 | 74,108 | 55.67% | 168 | 48 | 44 | 145 | 33 |
+
+The version 122 and 123 primary audits each covered 133,120 attempts with the same authored tiers and budgets. From version 122 at offset 980000 to version 123 at offset 0, wins rose from 65,905 to 74,108 (49.51% to 55.67%). Confirmed misses fell from 188 to 178. Different seeds and intervening changes prevent a paired comparison or attribution to any one correction.
+
+Of the 188 previous misses, 163 remained confirmed, including six that crossed from low to high (123, 147, 159, 187, 190, 237). Of the 25 that lost confirmation, 12 reached their band, ten remained low and three remained high. Fifteen became newly confirmed, three low and twelve high.
+
+Of the original 80 misses, 68 remain confirmed (63 low and five high). The count also stood at 68 in version 122. Four left the confirmed set (069, 146, 156, 257) and four returned (070, 117, 122, 213). Of the twelve without confirmation, seven reached their band, four were low and one was high.
+
+### Retry and star results
+
+After 59,012 first losses, the [blind player](../../test/blind_calibration.dart) won 23,405 retries with attention to unfinished goals (39.66%) and 21,461 paired controls with ordinary retry attention (36.37%). Both used the same fresh decision and supply seeds within each pair. With the targeted retry, 97,513 of 133,120 attempts to clear a level succeeded within two tries (73.25%). The difficulty check still uses first attempts.
+
+| Tier | First-attempt clear rate | Clears within two tries | Rate within two tries | Three stars among first-attempt wins |
+|---|---:|---:|---:|---:|
+| Onboarding | 99.38% | 5,120 / 5,120 | 100.00% | 75.39% |
+| Normal | 58.11% | 84,461 / 110,080 | 76.73% | 24.99% |
+| Hard | 31.89% | 7,075 / 14,336 | 49.35% | 15.94% |
+| Extra Hard | 13.28% | 857 / 3,584 | 23.91% | 2.31% |
+| Total | 55.67% | 97,513 / 133,120 | 73.25% | 27.74% |
+
+First-attempt wins earned one star 41,731 times, two stars 11,816 times and three stars 20,561 times. On 42 levels no first-attempt win earned three stars. On 13 levels at most 10% cleared within two tries.
+
+### Profile coverage and limits
+
+Each profile contributed 128 first attempts per eligible level. The average profile here is a subset of the 512 attempts per level used for difficulty. Beginners stop at 030, so their rate covers a different mix of levels.
+
+| Simulated profile | Levels | First-attempt wins | First attempts | Clear rate |
+|---|---|---:|---:|---:|
+| Beginner | 001–030 | 2,824 | 3,840 | 73.54% |
+| Casual | 001–260 | 17,852 | 33,280 | 53.64% |
+| Average | 001–260 | 18,481 | 33,280 | 55.53% |
+| Experienced | 001–260 | 22,458 | 33,280 | 67.48% |
+| Expert | 001–260 | 23,710 | 33,280 | 71.24% |
+
+The [personal profile](../product-requirements.md#level-validation) fits one player. Its [fitted choice model](../../test/blind_player.dart) requires diamonds to be disabled, no active escort and other supported board features. The [catalog](../../assets/puzzles/elements.json) enables diamonds from 016 through 260. The [adapter](../../test/blind_adapter.dart) passes that permission even when no diamond is visible. All 245 of those levels therefore use the intention model, including 174 of the 178 confirmed misses. The fit applies only to eligible decisions within 001–015. No version 123 comparison establishes that these rates match human difficulty.
+
+The primary audit carries first-attempt outcomes and learning forward, with retry and control outcomes isolated. Of 132,608 transitions to the next level, 58,865 followed a first loss (44.39%). Ordinary progression can include retries before advancing. The aggregates do not separate results by starting pace.
+
+### Mechanic coverage
+
+All 4,738 availability observations met the minimum. The 6,250 usage observations comprised 6,015 that met the minimum and 235 shared-action observations without a separate quota. For cracked blanks on 147–166, 450 of 2,560 average-profile attempts recorded use (17.58% against a 6.25% reference). For rectangles on 200–219, 1,649 of 2,560 recorded use (64.41% against 70%). The [verifier](../../bin/mechanic_balance.py) checks the accumulated shortfall. At 219 the rectangle shortfall was 1.56406 against a limit of 2, so the check passed despite the lower window rate.
+
+### Remaining confirmed misses
+
+**Confirmed low (145)**
+
+011, 012, 014, 015, 017, 018, 021, 022, 023, 026, 028, 033, 035, 038, 041, 045, 046, 048, 049, 050, 053, 054, 055, 056, 057, 058, 059, 060, 061, 063, 064, 065, 066, 068, 070, 071, 072, 073, 074, 075, 078, 079, 082, 083, 085, 087, 088, 089, 090, 091, 092, 093, 094, 096, 097, 098, 099, 101, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 116, 117, 118, 120, 124, 125, 126, 127, 131, 134, 136, 138, 144, 145, 148, 151, 157, 162, 163, 164, 169, 170, 171, 172, 176, 177, 178, 179, 180, 183, 184, 185, 186, 188, 189, 193, 194, 195, 197, 198, 199, 200, 202, 203, 204, 205, 206, 207, 208, 209, 211, 215, 216, 217, 219, 220, 223, 224, 226, 227, 228, 229, 231, 233, 234, 236, 239, 243, 245, 246, 247, 251, 253, 254, 258
+
+**Confirmed high (33)**
+
+030, 043, 047, 062, 076, 084, 100, 102, 115, 121, 122, 123, 128, 129, 130, 140, 147, 149, 159, 166, 187, 190, 191, 210, 212, 213, 214, 218, 221, 237, 241, 255, 256
+
+## Shape availability · January 1 · version 123
+
+- [x] Six focused [shape checks](../../test/shape_availability_test.dart) passed. A short trace creates a square from settled pieces after a free clear. When all four suits would complete a denied rectangle, both incoming positions receive playable numbered cards. The independent-roll check now compares two current onboarding controls. The three successful-roll assistance examples still pass. Targeted Dart analysis passed.
+- [x] On January 1 the owner [retired the follow-up rate target for 001–010](../mechanics.md#onboarding-follow-ups). Removed only the rate test. Ten focused checks passed with one worker across the shape and campaign suites, covering compulsory gestures, retry, varied draws and first falls, settled setups, independent rolls, rescue and recovery. Targeted Dart analysis passed. Production and calibration inputs were unchanged. The full Normal simulation was not repeated during the two-cohort diagnostic.
+
+**Historical observation before retirement.** Across 32 average journeys, 1,114 of 1,342 nonfinal free rectangle clears offered a fresh rectangle (83.01%). Tracing falls through all waves showed 664 clears with fresh outlines made only from pre-existing pieces, 117 with only fresh outlines involving arrivals, 333 with both kinds and 228 with neither. A changed incoming corner appeared on 327 clears. Counting any incoming corner from the last fall alone gave 286 and omitted earlier waves.
+
+## Shared campaign pace · January 1 · version 123
+
+On the uncommitted goal-quantities worktree, Flutter analysis passed and all 44 checks in `campaign_pace_test.dart` and `resume_deal_test.dart` passed after sharing [launch and outcome handling](../mechanics.md#campaign-pace). Coverage includes guide preservation, launch limits, practiced shapes, mastery, retries and seeded resume. See the [combined audit](#combined-audit--january-1--version-123) for the subsequent blind suites and completed difficulty and profile results. This pass covered no device interactions or difficulty results.
+
+- [ ] Resolve the scope of the [tier caps](../product-requirements.md#challenge-hints-and-fairness) before sign-off. The live catalog lists 088 as Extra Hard with 15 moves and 129 as Normal with 24. The [existing Supported settings](../../lib/fool/campaign_pace.dart) and [pace check](../../test/campaign_pace_test.dart) give them 16 and 25 respectively. The 088 adjustment exceeds 15 on a Supported attempt. Confirm whether the owner intends the cap to include this adjustment. No limit, setting or assertion changed in this review.
+
+## Incoming recovery and access · January 1 · version 123
+
+- [x] Flutter analysis passed after the January 1 boundary decision. The 60 focused checks in target recovery, last exit, refill safety, code audit, rank supply and moving obstacles passed. The 26 checks in takeover and moving obstacles passed together, including the same ten moving checks. These cover the seven staged families, chains, Scroll deadlines, distant numbers, fallen pips, optional powers and each unlocked rank through Ten for emergency taps and growth responses. The rank ceiling matches the schedule on every deal.
+- [x] Focused 206 and 209 checks preserve both ends of a Phosphorus pair across Ink growth. A controlled 147 tap reaches two Vines with one arrival. The Shutters wait while Copper provides the next trace and return later. On 239 seed 6 five Ink spreads leave a playable response on move 14 and the no-arrival trace survives growth on move 32. A controlled 173 check holds Silver and Tin together. In a fresh 173 run at seed 95 each deferred unit separately survived a current-writer save and returned, and move 22 left two distinct traces.
+- [x] Competing batches on 089, 207 and 234 cleared their queues before timeout across all ten paces under the unchanged first-option policy. On 089 Master, the two Stones arrived on moves 13 and 14. Two direct hits were available on the latter Stone immediately, and it was removed on move 21. The shared check verifies conservation, remaining play and Mercury's one-conversion limit.
+- [x] Controlled current-engine interactions on 112 and 200 verified accepting and declining the control card. Takeover, protected hosts, lost life, localized failure and retry passed in English, Portuguese and Spanish with both motion settings. These focused states replace fixed gesture sequences. Campaign refill safety also ran on the live catalog.
+- [ ] Recheck full routes and affected boards after the [combined audit correction](#combined-audit--january-1--version-123). Device interaction and physical feedback remain open.
+
+## Flower seeds and Bell Echoes · December 31 · version 123
+
+The owner approved [combined Echoes](../mechanics.md#the-bell) for two seeds on one Bell. The checkpoint writer records actions, so the change to resolved targets can change restored boards. Version 123 resets incompatible runs. No level, move allowance or supply change was made for this interaction.
+
+- [x] On the uncommitted goal-quantities worktree, Flutter analysis passed. The compound Echo, Bell UI, campaign compatibility, resume and haptics files passed 52 checks. Nine selected Bell, seed and chapter-table checks passed separately. Preview and retry used current deals and the current writer. The compatibility checks changed or removed version fields on fresh data.
+- [x] Check single and double hits on all three current combinations. On 213 and 217 a double hit produced five distinct fallback pips. On 259 only the exposed Silver was selected and fired in a later wave. Check two and one remaining marks, damage, audio cues, overlapping footprints, tie order and a dense candidate pool. See [regressions](../../test/compound_echo_test.dart).
+- [x] Verify preview and live goal hints and both help topics in English, Portuguese and Spanish. On the Tarot Duo Tests iOS 27.1 simulator the 213 gesture passed in normal and reduced motion. The animated frame showed five Echo targets and four remaining Bell hits across the deal. Simulator checks preceded the final search quota accounting for the second hit. Those openings use fallback or a single eligible target and bypass the search.
+- [x] Time current double-hit inspections in a local Dart VM after ten warmups, 100 samples per case. Median and 95th percentile in microseconds were 143/150 on 213, 25/44 on 217 and 71/144 on 259. Replacing 48 available pips with Tin in a disposable 213 stress probe gave 3974/4418. The search keeps reading order and prunes branches using remaining attainable credit and an upper bound on distinct impacts. These are host measurements, not device frame times or worst-case guarantees.
+- [x] January 1 after the recovery work, all three previously blocked [audio checks](../../test/campaign_audio_test.dart) passed on version 123. The test finds a fresh expert clear for each of the 260 current deals, keeps it in memory for this run and fails if no win is found within 512 attempts. Both spread modes use the same Chariot inputs. The wave check covered every move type and the expected sound set, including an additional winning run starting with a reflected sweep on 198. This is functional coverage only. The [shared assertions](../../test/campaign_audio_checks.dart) also run on named winning routes in the separate [route audit](../../test/campaign_routes_test.dart).
+- [ ] Refresh current winning examples and the version 123 goal review in the coordinated route pass. The named route audit is still unverified pending that refresh. Recheck feedback on current routes, including later waves and physical sound and haptics. Check Android and complete the [combined audit](#combined-audit--january-1--version-123) and affected rebalance before promotion. Earlier cohort evidence does not verify this version.
+
 ## Element actions and suit alternatives · January 1 · version 123
 
 - [x] On codex/element-core-hints based on 8e33a56, checked the [element reminders](../product-requirements.md#teaching) across all 12 debuts and the repeat on 235 in English, Portuguese and Spanish. The focused run passed 57 of 59 checks. Portuguese and Spanish Tin covered C3. After shortening those prompts and refining Spanish Antimony, all 18 checks in the affected subset passed, including the wording checks in each language. Flutter analysis and the live 052 iPhone simulator check passed. No change to guided inputs or gameplay. No calibration.
@@ -50,13 +235,62 @@ The owner corrected [covered pieces](../mechanics.md#playable-fool-prologue) and
 - [x] Check remote suit pips, Salt and numbered cards beneath Scrolls, Shutters, Vines and Ink for squares, rectangles and diamonds. Compare the blind view with the engine. Verify that enclosing a cover still hits it directly.
 - [x] Check the suggested diamond at each pace. It collects six grains, softens the two opening crystals and leaves three closed Scrolls. A separate play can use the next Fool or leave him on the board. The simulation leaves optional trumps unused.
 - [x] Exercise current saves through the live writer and restore path, including a second move, restart, move budgets, companion positions and elastic goals. Check rejection of a changed version on a freshly written save. The analysis tool now returns recorded observations alone when the version differs. No historical board patches are required.
-- [x] Replay all 1,934 current routes through the engine, including escorts and losses. The [review](goal-review-121.csv) lists a winning example per deal, with two goals advancing on one move from 011. Route keys are historical fixture identifiers. The outcome check verifies the recorded win or loss, not every property implied by a key.
+- [x] Replay all 1,934 current routes through the engine, including escorts and losses. The review at 5c03f64 lists a winning example per deal, with two goals advancing on one move from 011. Route keys are historical fixture identifiers. The outcome check verifies the recorded win or loss, not every property implied by a key.
 - [x] Follow and decline the live 019 hint in the Flutter app across English, Portuguese and Spanish, including reduced motion. Check the next Fool on arrival seven, cancellation and an alternative trace. Flutter analysis passed.
 - [x] Compare 2,048 fresh 019 supplies using the personal run’s seed generator with offset 52,500,000 and no history. Compare each shuffle with its own settled preview without reordering, counting at least one legal shape of each kind. The first tap went from neither to both in every run. After following the diamond and tapping the next Fool immediately, available diamonds rose from 319 to 772 boards and squares from 1,664 to 1,868. Both were available on 271 boards before and 717 after. Small shape counts increased on 994 boards. These observations describe this route only.
-- [x] Run the personal profile through 001–021 at offset 53,000,000. Both 256-player groups ran from the beginning with adaptive history. The [review](goal-review-121.csv) records the two groups. On 019, 178 and 194 won for 72.66% combined (95% Wilson interval 68.64–76.34%). Below the Normal band, this did not meet the two-group confirmation criterion. The median win took 18 moves, 16 independent. The fifth percentile was eight independent moves. Of 372 wins, 275 earned three stars and 48 earned two. Of 140 losses, 124 still needed Scrolls and 32 still needed Salt. Retry and control each won 99 times.
+- [x] Run the personal profile through 001–021 at offset 53,000,000. Both 256-player groups ran from the beginning with adaptive history. The review at 5c03f64 records the two groups. On 019, 178 and 194 won for 72.66% combined (95% Wilson interval 68.64–76.34%). Below the Normal band, this did not meet the two-group confirmation criterion. The median win took 18 moves, 16 independent. The fifth percentile was eight independent moves. Of 372 wins, 275 earned three stars and 48 earned two. Of 140 losses, 124 still needed Scrolls and 32 still needed Salt. Retry and control each won 99 times.
 - [x] The December 31 owner decision calls for local promotion without rebalancing. Only 019 changes its authored board. Keep the other 259 layouts, quotas and budgets in place for reconciliation with goal quantities and target recovery. Those branches also used version 121 during development. Check compatibility and advance the combined version before integrating incompatible changes.
 - [ ] Complete the campaign rebalance on reconciled boards. An exploratory run at offset 37,500,000 on an earlier draft flagged 48 confirmed misses, including no wins on 103. The current 001–021 results supersede that draft for these levels. The partial choice report on a provisional draft could not validate the full mechanic plan. Blank calibration cells are unverified.
 - [ ] Check physical feedback and manual device playback. Rerun cover priority, refill safety and shape availability on the reconciled catalog. The provisional 015 and 018 balance draft measured 8.38% new rectangles after a rectangle without a successful shape roll, above the 8% ceiling. The earlier catalog already failed opening cover priority at 015 and refill safety on 103, 156, 179, 219 and 239.
+
+## Goal quantities · December 31 · version 122
+
+The owner approved combining main through 5c03f64 with this work as version 122. This includes inert covered pieces, the revised Salt artwork and help, and 019. The teaching diamond collects six exposed grains. Two Scrolls start on Salt and a third follows in play. Only the live catalog and current writer may supply test deals. The [working review](goal-review-122-rebalance.csv) needs refreshed route and rate columns before sign-off.
+
+**Version 122 diagnostic at offset 980000, before further rearrangement work.** Both blind suites passed 53 checks before the two independent groups of 256. The 133,120 first attempts produced 65,905 wins. Independent Wilson calculations agreed on all 260 rows. Raw rates were 33 in range, 203 low and 24 high. Both groups confirmed 172 low and 16 high. Of the original 80 misses, 66 remained confirmed low and two high. All ten onboarding levels passed. Level 049 recorded zero wins. Of the confirmed low levels, 153 were already at the tier cap. Cracked blanks passed every window, including the one ending at 166. Rectangle use fell short in the window ending at 219. This sample predates the extra incoming-piece rearrangements and cannot validate later changes.
+
+**Placement and motion.** The route audit covered the current 260 deals with a move advancing two objectives from 011. Free openings had 23 ready boards out of 241, including seven in onboarding. All 16 later ready boards offered a single shape. No opening after 010 differed by more than three pips across suits. First-choice routes at ten paces conserved batch units and Lead across 2,600 runs. Active-deal checkpoints reproduced later Lead, Gold and Mercury deliveries. The simulator showed the four Iron segments in the objective on 102. The owner permits connected groups formed by successful random shape rolls. Keep measuring ordinary incoming suits separately.
+
+**Superseded diagnostic before reconciliation.** In draft 143 the two 256-player groups recorded 67,919 wins in 133,120 first attempts. The raw results were 41 in range, 197 low and 22 high. Both groups confirmed 162 low and 13 high, including 71 of the original 80 misses. Cracked use passed. Rectangle use missed at 243. Recheck all levels, usage and rolling windows with fresh groups on the combined rules. The next pre-reconciliation candidate passed 317 checks including both blind suites and current routes. The cover change invalidated 579 paths.
+
+The owner requested wide variation across all 260 deals, including obstacle quantities, with enforcement during planning and recalibration. The earlier check allowed any multi-goal board with two different numbers. It ignored the prevalence of a single value, neighboring boards and the history of each family. The [quantity rules](../mechanics.md#campaign-goals) now run on the entire catalog at each pace.
+
+**Reopened for the December 31 supply corrections.** The measurements and version 121 review below describe a superseded draft. They do not verify the new openings, falling obstacles, queued stock, independent shape checks or the owner-approved numbered card support. Recheck every row and both cohorts. The separate planning review found a 19-level limit on repeat detection and a single-substitution search. The revised draw uses all earlier levels and searches combinations. A live catalog repeat audit is still required. See the [working checklist](rebalance-work.md).
+
+**December 31 continuation, before recalibration.** The first-choice route on 089 at confident pace received no more pieces for the last 15 moves. The previous delivery rule also left pending units on 207 and 234. Budgeting for visible and queued work and returning displaced staged material cleared the conservation and timeout diagnostic across 260 deals × ten paces on the intermediate build. The checks use the first legal choice at trace depth three. They do not establish a winning route or a usable hit on every final arrival.
+
+**Rotation revision, still experimental.** The combined Flutter run passed 194 checks and the Python run passed 55. The original 59.68% shape result is withdrawn. The counter stopped at the first non-shape action. A separate first-option run across ten paces found no discrepancies in batch accounting and no units pending at timeout. A 36-player average diagnostic cleared 52.91% of attempts. Cracked use was 20.69% over 147–166. Neither result replaces the two full cohorts or the rolling usage check. The replay audit still found 29 invalid paths and three missing combinations.
+
+**Corrected shape check, draft 143.** Counting every legal action exposed 61.11% consecutive offers. After limiting aligned pips and excluding mid-wave Gold conversions from incoming stock, 8,866 of 15,039 Normal turns after shapes offered an outline (58.95%). Across 24 experienced journeys the diagnostic checked 151,870 turns with arrivals and found no newly supplied outline after denial. Both blind suites passed 53 checks before the two-cohort run. Later teaching corrections reopen calibration. The earlier draft 134 missed 200 levels in both cohorts and used a superseded plan.
+
+After the row and column distribution revision, an experienced-player diagnostic across 24 journeys measured 8,963 consecutive offers after 15,041 Normal shape moves (59.59%). It found no newly supplied shape on a failed roll. The Flutter check remains authoritative. The earlier seven recovery examples and 1,321 campaign paths failed on the revised game. Rebuild them before relying on the outcome tables. The family review found repeats with unused candidate sets at 060, 062, 066, 069, 074, 076, 090, 094, 115, 116, 131, 141 and 255 before checking all rolling constraints. Concurrent main changes through `630c9ee` include Salt artwork, help, goal rendering, requirements and this checklist. They are outside these results.
+
+**Intermediate checks after recolouring.** A combined run passed 196 tests and failed the Normal consecutive-shape check. Shapes remained available after 60.92% of shape moves against a strict limit below 60%. The blind, historical replay, movement, quantity and rotation suites in that run preceded the latest queue and stalled-player changes. A separate diagnostic used the first available stroke on all 260 boards at ten paces. It found no counter discrepancies but 14 distinct level and goal combinations still had pending stock at timeout. The next timing revision still leaves stock undelivered on 089. The new two-move rescue and delivery changes require fresh tests. No current result establishes campaign difficulty, cracked blank usage or device coverage.
+
+**Superseded draft.** The owner authorised reworking layouts until all 80 confirmed misses passed and the cracked blank usage shortfall was resolved, retaining the checks. The revised layouts offer cracked blanks on 150, 153, 156 and 157. Levels 197 and 233 now start with a Seven at D4. The owner's subsequent review of 087 identified excessive ready shapes, concentrated suits and front-loaded objectives. Do not promote this draft.
+
+In the December 31 draft, 25 boards use only one ordinary pip suit. In four campaign passes with average players (0, 1, 10000, 10001), 868 of 964 openings without compulsory moves offered a square, rectangle or diamond. After the first free choice, 2,948 of 21,732 turns from 011 offered a new square and 1,676 of 21,318 turns from 016 offered a new diamond. These figures count changes in available paths or corner cards, including player setups. The rolls alone succeeded 1,095 and 1,015 times respectively. On 112 of the 178 boards with multiple refillable goals, all those types were present on the opening. The quota check alone missed this.
+
+The superseded review compared starting targets with version 120 and shows an engine move from a winning route for each deal. Family selection and the mechanic schedule are unchanged. The 204 revised deals include 175 with new targets, 184 with changed board rows and 115 with changed move budgets. Obstacle quantities changed on 154 deals. These groups overlap. Production seeds are unchanged.
+
+| Standard opening | 120 | 121 |
+|---|---:|---:|
+| Counters at three out of 1,147 | 729 | 215 |
+| Levels containing a three | 239 | 134 |
+| Longest run sharing any number | 103 | 3 |
+| Adjacent matching sets of numbers, including duplicates | 6 | 0 |
+
+Both Scrolls and Shutters range from three to seven. Stone and Iron each range from three to nine. Bell goals count hits in multiples of three. Save compatibility follows the [campaign reset](../mechanics.md#moves-lives-and-progress). The previous rows are retained in the historical replay fixtures.
+
+- [x] The planner accepted the live campaign and rejected the version 120 catalog at 014. Both Python test suites passed, with 71 tests in total.
+- [x] Flutter analysis and the focused quantity and return calibration tests passed.
+- [x] Engine playback verified the recorded outcomes for all 260 levels. Each example after onboarding advances at least two numeric objectives in a single stroke.
+- [x] Across ten paces and four draws per pace, all 20,600 refillable counters needed fresh supply. In 47 observations on nine levels the attempt ended in a loss before enough pieces appeared. These cases require review.
+- [x] In the Normal shape sample, 684 of 8,832 eligible clears produced a new square or rectangle (7.74%). The same check on version 120 gave 631 of 8,102 (7.79%). Revisions changed the starting suits without changing refill probabilities for shapes or the acceptance range.
+- [x] The final regression run passed 1,061 tests including live teaching, saved-run reset, mechanical rotation, cover preference, replay, audio and refill checks. The version 120 fixture retains the last-resort pair on 188. The live checks verify recovered pairs after resuming on 156, 179, 188 and 203.
+- [x] Before the December 31 supply correction, the compiled difficulty runner with `--choices --check` reported 97,471 wins in 133,120 first attempts. Of 260 levels, 151 were in range and 109 fell outside without confirmation (91 low, 18 high). Both cohorts passed the existing confirmation check across all 260, including the 80 previous misses. See the level results at 5c03f64. Cracked blank usage rose from 4.73% to 15% in the window ending on 166, above the unchanged 6.25% minimum.
+- [ ] Recheck all levels with the new opening and supply rules. The earlier metrics do not verify those rules.
+- [ ] Check manual playback, sounds and haptics on devices. Recheck with the concurrent Salt artwork, help and checklist changes before integration.
 
 ## Campaign recalibration · December 31 · version 120
 
@@ -1162,7 +1396,7 @@ This check covers the goal branch based on `bafc726`. Level 011 retains the vers
 
 - [x] All 1,033 starting counters on 260 deals meet the minimum. The [quota test](../../test/element_campaign_test.dart) checks all ten pace settings, including retries, and compares refillable objectives with opening stock and credit.
 - [x] The saved overrides reconstruct every version 90 board from `bafc726`. Historical replay, saving again and restarting were checked with [the resume tests](../../test/resume_deal_test.dart). On 249, 250, 257 and 260 every end reaches all five partners. Each pair awards one point and the other ends stay anchored through save and restore.
-- [x] Each of the 260 reference routes earned three stars on the standard deal. The replay audit checked 1,841 stored lines through win or loss, including the companion routes. Four additional [last-pair routes](../../test/strength_replays.dart) completed 249, 250, 257 and 260 in 12, 9, 15 and 17 moves. Each reference clear finishes the bands before another objective.
+- [x] Each of the 260 reference routes earned three stars on the standard deal. The replay audit checked 1,841 stored lines through win or loss, including the companion routes. Four additional [last-pair routes](../../test/element_replays.dart) completed 249, 250, 257 and 260 in 12, 9, 15 and 17 moves. Each reference clear finishes the bands before another objective.
 - [x] The [Strength widget tests](../../test/strength_widget_test.dart) replayed the chapter in the Flutter test host. The live gesture checks covered English, Portuguese and Spanish, including cancellation, repeated releases, the elastic cue and reduced motion. On 019 the suggested diamond collects six of ten Salt. The seventh arrival is the practice Fool. The engine accepts a trace with him still available. Follow-up shapes and builds vary with the draw.
 - [x] All 260 deals supported [different winning move orders](../../test/element_move_orders_test.dart). The focused rerun passed on 017, 024, 041 and 155, including both goal orders on 024 and 041.
 - [ ] All 27 blind-player and mechanic tests passed. The [blind difficulty check](../../test/blind_difficulty.dart) ran 133,120 attempts across two groups of 256 players on this branch. The combined clear rate fell in range on 140 deals. Both groups confirmed 58 misses. The other 62 misses need review. These figures use the refill and Knot rules of this branch. Repeat after integration.

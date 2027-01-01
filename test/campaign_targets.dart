@@ -56,3 +56,31 @@ enum CampaignTarget {
   PuzzleDifficulty.hard => (16, 24),
   PuzzleDifficulty.superHard => (1, 15),
 };
+
+class TargetReport {
+  final low = <String>[], high = <String>[], confirmed = <String>[];
+  int inRange = 0;
+
+  void record(String level, String status, bool miss) {
+    switch (status) {
+      case 'in range':
+        inRange++;
+      case 'low':
+        low.add(level);
+      case 'high':
+        high.add(level);
+      default:
+        throw FormatException('Unknown target status $status');
+    }
+    if (miss) confirmed.add(level);
+  }
+
+  @override
+  String toString() => [
+    '$inRange in range, ${low.length + high.length} outside the target bands, ${confirmed.length} confirmed by both groups.',
+    if (low.isNotEmpty) 'Below target (${low.length}) ${low.join(", ")}',
+    if (high.isNotEmpty) 'Above target (${high.length}) ${high.join(", ")}',
+    if (confirmed.isNotEmpty)
+      'Confirmed misses (${confirmed.length}) ${confirmed.join(", ")}',
+  ].join('\n');
+}

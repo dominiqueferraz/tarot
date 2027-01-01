@@ -1,37 +1,39 @@
 # IX · The Hermit · 201–220
 
-## Playable deals · version 122
+## Playable deals · version 125
+
+On 213 and 217 check the [combined Echoes](../mechanics.md#the-bell) from a Flower hitting a Bell twice, including the ordinary pip fallback.
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 On 220 Flowers can assist with Phosphorus, Stone, Vines and Gilding. Each Flower also advances its own counter.
 
-On 203, the seed 2 recovery starts with a Coin at F1 and a blank at G2. Diagonal neighbors cannot form a trace. Check the repaired pair after saving and reopening. [Refill checks](campaign-checklist.md#refill-recovery-and-board-accessibility)
+On 203, with seed 1, save after the recovery on turn 33. Check the D1–C1 trace on reopening and the final three moves. [Refill checks](../../test/refill_safety_test.dart)
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 201 | Hard | 8 × 8 | 17 | moth, 4 lead, 3 scroll | 0 |
+| 201 | Hard | 8 × 8 | 16 | moth, 4 lead, 3 scroll | 0 |
 | 202 | Normal | 8 × 7 | 36 | 7 phosphorus, 3 stone, 3 shield | 0 |
-| 203 | Normal | 8 × 7 | 36 | 4 sulfur, 3 iron, 3 shield, 3 silver, 3 phosphorus, 4 tin | 0 |
-| 204 | Normal | 8 × 7 | 36 | 4 phosphorus, 3 tin, 3 salt, 3 copper ore, 4 canal | 0 |
-| 205 | Normal | 8 × 8 | 36 | 7 canal, 3 salt, 3 vine, 3 phosphorus, 3 shutter, 3 sulfur, 3 tin | 0 |
-| 206 | Normal | 8 × 8 | 36 | 3 silver, 3 iron, 3 ink, 3 phosphorus, 4 nugget | 0 |
-| 207 | Hard | 8 × 7 | 22 | 3 mirror, 43 gilding, 3 copper ore, 3 phosphorus, 3 sulfur | 0 |
-| 208 | Normal | 8 × 8 | 36 | moth, 3 phosphorus, 4 mercury, 3 scroll | 0 |
-| 209 | Normal | 8 × 8 | 36 | 3 stone, 3 bell, 3 phosphorus, 3 ink, 3 copper ore, 3 salt, 4 silver | 0 |
-| 210 | Normal | 8 × 7 | 29 | 4 mirror, 3 nugget, 3 lead, 5 canal, 9 tin | 0 |
-| 211 | Normal | 8 × 7 | 35 | 3 phosphorus, 4 iron, 46 gilding, 3 bell, 3 copper ore | 0 |
-| 212 | Normal | 8 × 8 | 29 | 3 flower, 4 nugget, 3 vine | 0 |
-| 213 | Hard | 8 × 8 | 16 | 9 salt, 3 flower, 3 bell, 3 vine, 10 silver, 9 tin | 0 |
-| 214 | Normal | 8 × 8 | 25 | moth, 6 copper ore, 3 stone, 3 mercury, 3 flower, 3 scroll | 0 |
-| 215 | Normal | 8 × 8 | 28 | 10 sulfur, 3 shield, 3 mercury | 0 |
-| 216 | Normal | 8 × 7 | 33 | 3 lead, 3 salt, 4 nugget, 3 iron, 3 shield, 3 shutter, 3 tin | 0 |
-| 217 | Normal | 8 × 8 | 27 | 3 lead, 3 sulfur, 3 flower, 3 bell, 4 mirror, 3 ink | 0 |
-| 218 | Normal | 8 × 8 | 36 | moth, 3 scroll, 4 tin, 3 shutter, 3 mercury, 3 sulfur, 3 bell | 0 |
-| 219 | Normal | 8 × 8 | 36 | 3 iron, 7 canal, 3 ink, 3 bell, 3 mirror, 3 copper ore | 0 |
-| 220 | Normal | 8 × 8 | 35 | 3 phosphorus, 3 vine, 4 flower, 4 stone, 49 gilding | 0 |
+| 203 | Normal | 8 × 7 | 36 | 6 sulfur, 4 iron, 5 shield, 5 silver, 4 phosphorus, 6 tin | 0 |
+| 204 | Normal | 8 × 7 | 36 | 6 phosphorus, 5 tin, 4 salt, 5 copper ore, 4 canal | 0 |
+| 205 | Normal | 8 × 8 | 36 | 7 canal, 8 salt, 3 vine, 6 phosphorus, 3 shutter, 6 sulfur, 7 tin | 0 |
+| 206 | Normal | 8 × 8 | 36 | 4 silver, 3 iron, 3 ink, 5 phosphorus, 4 nugget | 0 |
+| 207 | Hard | 8 × 7 | 24 | 5 mirror, 43 gilding, 6 copper ore, 5 phosphorus, 6 sulfur | 0 |
+| 208 | Normal | 8 × 8 | 36 | moth, 4 phosphorus, 7 mercury, 4 scroll | 0 |
+| 209 | Normal | 8 × 8 | 36 | 3 stone, 3 bell, 5 phosphorus, 4 ink, 5 copper ore, 4 salt, 6 silver | 0 |
+| 210 | Normal | 8 × 7 | 32 | 4 mirror, 3 nugget, 3 lead, 5 canal, 4 tin | 0 |
+| 211 | Normal | 8 × 7 | 36 | 6 phosphorus, 5 iron, 54 gilding, 6 bell, 5 copper ore | 0 |
+| 212 | Normal | 8 × 8 | 24 | 3 flower, 4 nugget, 3 vine | 0 |
+| 213 | Hard | 8 × 8 | 16 | 9 salt, 5 flower, 6 bell, 5 vine, 10 silver, 9 tin | 0 |
+| 214 | Normal | 8 × 8 | 24 | moth, 6 copper ore, 3 stone, 7 mercury, 5 flower, 5 scroll | 0 |
+| 215 | Normal | 8 × 8 | 36 | 10 sulfur, 4 shield, 5 mercury | 0 |
+| 216 | Normal | 8 × 7 | 36 | 3 lead, 6 salt, 4 nugget, 7 iron, 6 shield, 3 shutter, 4 tin | 0 |
+| 217 | Normal | 8 × 8 | 36 | 4 lead, 5 sulfur, 7 flower, 6 bell, 4 mirror, 5 ink | 0 |
+| 218 | Normal | 8 × 8 | 34 | moth, 3 scroll, 6 tin, 5 shutter, 6 mercury, 9 sulfur, 3 bell | 0 |
+| 219 | Normal | 8 × 8 | 36 | 5 iron, 7 canal, 4 ink, 3 bell, 3 mirror, 4 copper ore | 0 |
+| 220 | Normal | 8 × 8 | 36 | 6 phosphorus, 4 vine, 6 flower, 4 stone, 56 gilding | 0 |
 
-On 205, the Magician starts at E4 beside the Phosphorus at D4. The clear route opens with G7–F7–F8–E8–E7. The recovery route starts with B8–C8–C7.
+On 205, the Magician starts at E4 beside Salt at D4. The clear opens with A1–H1–H8–A8–A1. The recovery route starts with B1–F1–F7–B7–B1.
 
 ## Earlier design and playtests
 
@@ -100,7 +102,7 @@ Each [deal](../../assets/puzzles/elements.json) draws all four suits. The [mecha
 | 219 | 24 / 16 | 9 / 9 / 15 | — | — | 3 Fours, 1 Sword | 24 | — | 9 · 1 · B3 H3 H4 B4 B3 ↔ E4 | 201 / 197 |
 | 220 | 24 / 16 | 9 / 13 / 15 | 24 | 15 | 2 Salt | 24 | — | 9 · 2 · F7 E7 ↔ B3 C3 | 203 / 190 |
 
-The [directional routes](../../test/hermit_replays.dart) break the obstacle and win in 11 moves on 206, 11 on 207, 7 on 210, 8 on 212 and 9 on 219. On 206 one route finishes Coins on move 17 and delivers the last Lead on move 18.
+The [directional routes](../../test/element_replays.dart) break the obstacle and win in 11 moves on 206, 11 on 207, 7 on 210, 8 on 212 and 9 on 219. On 206 one route finishes Coins on move 17 and delivers the last Lead on move 18.
 
 On 209 the Popess opens a twenty-move win by breaking the Shield. The route saving her takes twenty-three moves. On 220 spending Solitude at E4 immediately gives an eleven-move clear. The alternative saves it and wins in sixteen.
 
@@ -108,9 +110,9 @@ On 209 the Popess opens a twenty-move win by breaking the Shield. The route savi
 
 The following checks and device results describe earlier versions of the deals.
 
-The [saved strokes](../../test/hermit_replays.dart) include distinct clears, alternatives, recoveries and losses on the base deals. Each reference earns three stars. A recovery chooses a lower immediate gain while a better one is available and still wins. The losing routes spend the budget on low-yield strokes while leaving at least one quota open. The [campaign tests](../../test/element_campaign_test.dart) replay these deals with companions disabled. The [companion checks](../../test/companion_test.dart) replay the live moth wins in file order, including an escape. The first earns three stars. Both versions use the same limits and quotas.
+The [saved strokes](../../test/element_replays.dart) include distinct clears, alternatives, recoveries and losses on the base deals. Each reference earns three stars. A recovery chooses a lower immediate gain while a better one is available and still wins. The losing routes spend the budget on low-yield strokes while leaving at least one quota open. The [campaign tests](../../test/element_campaign_test.dart) replay these deals with companions disabled. The [companion checks](../../test/companion_test.dart) replay the live moth wins in file order, including an escape. The first earns three stars. Both versions use the same limits and quotas.
 
-On 206 the [Coins-first route](../../test/hermit_replays.dart) waits to open the last Lead lane and wins in 28 moves. The shorter route drops all three ingots on the first stroke. Level 216 has a separate eight-move reference for the scoring-order swap.
+On 206 the [Coins-first route](../../test/element_replays.dart) waits to open the last Lead lane and wins in 28 moves. The shorter route drops all three ingots on the first stroke. Level 216 has a separate eight-move reference for the scoring-order swap.
 
 The [trump checks](../../test/hermit_replays_test.dart) verify clears with each opening power used and saved on the live deal. The table gives one winning move count in each order. It also checks that each requested rank can be built from a blank. [Move-order checks](../../test/element_move_orders_test.dart) examine alternative scoring strokes separately.
 

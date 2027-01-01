@@ -27,12 +27,12 @@ class GoalCombinationsTest(unittest.TestCase):
                 self.assertTrue(present)
                 goals = puzzles[level - 1]['goals']
                 if level >= 13 and set(goals).intersection('COWS'):
+                    self.assertTrue(pip_fallback(self.plan, level, self.rules))
                     if level < 25:
                         self.assertEqual(unused, 0)
-                    else:
-                        self.assertTrue(pip_fallback(self.plan, level, self.rules))
                 self.assertGreaterEqual(count, 1)
-                self.assertLessEqual(unused, count - int(repeat))
+                if repeat:
+                    self.assertEqual(unused, 0)
 
     def test_a_suit_cannot_displace_a_fourth_eligible_family(self):
         self.assertTrue(pip_fallback(self.plan, 27, self.rules))

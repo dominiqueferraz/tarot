@@ -1,35 +1,37 @@
 # VI · The Lovers · 141–160
 
-## Playable deals · version 123
+## Playable deals · version 125
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
+On 150, 153, 156 and 157, check traces into the cracked blanks. On 156 the top pair at D1 and E1 has adjacent Swords on either side.
+
 On 157 Silver and Tin share the board with Bell, Iron, Gilding and Vines. The Lovers remain optional.
 
-On 156, check the last available move after the seed 4 recovery. A legal trace can leave the collection goals unfinished. [Refill checks](campaign-checklist.md#refill-recovery-and-board-accessibility)
+On 156, use seed 744 to check the G1–H1 recovery after move 35. A legal final trace can leave collection goals unfinished. [Refill checks](../../test/refill_safety_test.dart)
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 141 | Hard | 7 × 7 | 22 | serpents, 4 sulfur, 3 scroll | 0 |
-| 142 | Normal | 8 × 6 | 28 | 6 sulfur, 10 silver, 3 shutter | 1 |
+| 141 | Hard | 7 × 7 | 24 | serpents, 5 sulfur, 4 iron | 0 |
+| 142 | Normal | 8 × 6 | 36 | 6 sulfur, 10 silver, 3 shutter | 1 |
 | 143 | Normal | 8 × 8 | 29 | 4 vine, 3 silver, 7 sulfur, 4 tin | 0 |
-| 144 | Normal | 8 × 8 | 36 | 3 mercury, 12 canal, 3 copper ore, 3 silver, 3 scroll, 3 sulfur | 0 |
-| 145 | Normal | 8 × 8 | 36 | 56 gilding, 3 salt, 3 silver, 4 vine, 3 tin, 3 scroll | 0 |
-| 146 | Normal | 8 × 8 | 31 | 3 scroll, 6 salt, 6 silver, 3 vine | 0 |
-| 147 | Normal | 8 × 8 | 24 | 3 iron, 3 stone, 3 vine, 4 copper ore, 3 shutter, 3 sulfur, 6 tin | 0 |
-| 148 | Hard | 8 × 8 | 22 | serpents, 6 copper ore, 3 shutter, 3 mercury, 5 silver | 0 |
-| 149 | Normal | 8 × 8 | 33 | 10 sulfur, 3 iron, 3 stone | 0 |
-| 150 | Normal | 7 × 7 | 32 | 3 silver, 3 tin, 43 gilding, 3 shutter, 3 scroll | 0 |
+| 144 | Normal | 8 × 8 | 36 | 6 mercury, 12 canal, 5 copper ore, 4 silver, 4 scroll, 8 sulfur | 0 |
+| 145 | Normal | 8 × 8 | 36 | 56 gilding, 4 salt, 3 silver, 7 vine, 4 tin, 3 scroll | 0 |
+| 146 | Normal | 8 × 8 | 36 | 3 scroll, 3 salt, 6 silver, 5 vine | 0 |
+| 147 | Normal | 8 × 8 | 36 | 7 iron, 4 stone, 4 vine, 6 copper ore, 5 shutter, 5 sulfur, 6 tin | 0 |
+| 148 | Hard | 8 × 8 | 24 | serpents, 4 copper ore, 4 shutter, 10 mercury, 5 silver | 0 |
+| 149 | Normal | 8 × 8 | 31 | 10 sulfur, 3 iron, 3 stone | 0 |
+| 150 | Normal | 7 × 7 | 36 | 4 silver, 5 tin, 43 gilding, 4 shutter, 5 scroll | 0 |
 | 151 | Normal | 7 × 7 | 31 | 5 copper ore, 5 canal, 3 stone, 3 bell, 7 salt | 0 |
 | 152 | Normal | 8 × 8 | 36 | 4 salt, 4 silver, 3 ink | 0 |
-| 153 | Normal | 8 × 8 | 24 | 3 ink, 3 tin, 5 copper ore, 7 silver, 4 sulfur | 0 |
-| 154 | Normal | 8 × 8 | 31 | serpents, 3 mercury, 3 tin, 3 shutter, 4 canal, 3 copper ore | 0 |
+| 153 | Normal | 8 × 8 | 36 | 3 ink, 3 tin, 5 copper ore, 4 silver, 4 sulfur | 0 |
+| 154 | Normal | 8 × 8 | 35 | serpents, 7 mercury, 6 tin, 7 shutter, 4 canal, 5 copper ore | 0 |
 | 155 | Normal | 8 × 7 | 36 | 3 salt, 8 silver, 3 scroll | 0 |
-| 156 | Normal | 8 × 8 | 35 | 5 stone, 3 mercury, 6 iron, 7 silver, 3 salt, 4 sulfur, 3 tin | 0 |
-| 157 | Hard | 8 × 8 | 16 | 8 silver, 10 tin, 59 gilding, 6 bell, 3 iron, 3 vine | 0 |
-| 158 | Normal | 7 × 7 | 36 | serpents, 4 salt, 3 shutter, 4 copper ore, 3 tin | 0 |
-| 159 | Normal | 8 × 8 | 25 | 4 sulfur, 3 stone, 3 iron, 3 vine, 9 tin | 0 |
-| 160 | Normal | 8 × 8 | 24 | 4 stone, 3 mercury, 7 canal, 3 iron | 0 |
+| 156 | Normal | 8 × 8 | 36 | 6 stone, 5 mercury, 5 iron, 7 silver, 6 salt, 4 sulfur, 4 tin | 0 |
+| 157 | Hard | 8 × 8 | 20 | 8 silver, 10 tin, 59 gilding, 6 bell, 3 iron, 3 vine | 0 |
+| 158 | Normal | 7 × 7 | 36 | serpents, 5 salt, 5 shutter, 6 copper ore, 7 tin | 0 |
+| 159 | Normal | 8 × 8 | 36 | 3 sulfur, 5 stone, 4 iron, 4 vine, 3 tin | 0 |
+| 160 | Normal | 8 × 8 | 32 | 4 stone, 5 mercury, 7 canal, 6 iron | 0 |
 
 **142 · Silver.** Tap the Two at C3. Silver at B3 reflects the hit onto Sulfur at G3. On Standard the lesson leaves nine Silver, five Sulfur and three Shutters.
 
@@ -106,7 +108,7 @@ On 149 the six-move route spends the Popess at D1 immediately, breaking the Shie
 
 The following checks and device results describe earlier versions of the deals.
 
-[Saved strokes](../../test/lovers_replays.dart) use a fresh deal and an empty reserve. Numbers give paid moves and stars for wins. The loss column gives the moves spent and remaining goals. A dash means there is no separate last-turn win. These routes use the ordinary board. The companion routes above use the live objectives. The [order check](../../test/element_move_orders_test.dart) replays both orders on the live board from the indicated turn.
+[Saved strokes](../../test/element_replays.dart) use a fresh deal and an empty reserve. Numbers give paid moves and stars for wins. The loss column gives the moves spent and remaining goals. A dash means there is no separate last-turn win. These routes use the ordinary board. The companion routes above use the live objectives. The [order check](../../test/element_move_orders_test.dart) replays both orders on the live board from the indicated turn.
 
 | Level | Clear | Alternate | Recovery | Last turn | No free diamond | Loss and shortfall | Live turn and interchangeable strokes |
 |---|---|---|---|---|---|---|---|

@@ -6,7 +6,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'adaptive_calibration.dart';
 import 'blind_adapter.dart';
-import 'blind_calibration.dart' show calibrationPlayer;
+import 'blind_calibration.dart' show calibrationCatalog, calibrationPlayer;
 import 'blind_player.dart';
 import 'campaign_targets.dart';
 
@@ -145,7 +145,7 @@ const breaks = [3, 14, 60, 120, 180, 240];
 const starts = [45, 65, 100, 125];
 const horizon = 10;
 List<String> simulateReturns(int seed) {
-  final puzzles = PuzzleCatalog.parse(
+  final puzzles = calibrationCatalog(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   ).puzzles;
   final rows = <String>[];

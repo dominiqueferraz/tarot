@@ -8,7 +8,7 @@ import 'package:tarot_squared/fool/element_level.dart'
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_adapter.dart';
-import 'blind_calibration.dart' show calibrationPlayer;
+import 'blind_calibration.dart' show calibrationCatalog, calibrationPlayer;
 import 'blind_player.dart';
 import 'calibration_profiles.dart';
 import 'campaign_targets.dart';
@@ -233,7 +233,7 @@ Table simulate(
   bool individual = false,
   bool adaptiveOnly = false,
 }) {
-  final puzzles = PuzzleCatalog.parse(
+  final puzzles = calibrationCatalog(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   ).puzzles;
   final rows = <String, List<int>>{};

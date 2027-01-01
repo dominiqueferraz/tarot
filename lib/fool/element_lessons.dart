@@ -202,6 +202,11 @@ MechanicPages elementHelpPages(
               else
                 _ElementDemo(example, artwork, revealed),
             Text(caption),
+            if ((topic == HelpMechanic.elementBell ||
+                    topic == HelpMechanic.elementFlower) &&
+                revealed.contains(HelpMechanic.elementBell) &&
+                revealed.contains(HelpMechanic.elementFlower))
+              Text(s.compoundEchoRule),
             if (HelpMechanic.materials.contains(topic) &&
                 topic != HelpMechanic.elementSalt &&
                 topic != HelpMechanic.elementIron)

@@ -1,6 +1,6 @@
 # VII · The Chariot · 161–180
 
-## Playable deals · version 122
+## Playable deals · version 125
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,30 +8,30 @@ On 161, 168, 174 and 178, check both free foals against both available harnesses
 
 On 163 Copper and Lead share the board with Vines and Gilding. Build the route without relying on a rare numbered drop. There are no blanks.
 
-On 179, taking E1–F1 repeatedly after the seed 101 recovery spends the five remaining moves. Check that the player can still choose an extended trace. [Refill checks](campaign-checklist.md#refill-recovery-and-board-accessibility)
+On 179, with seed 8, check D1–C1 after move 34, save and reopen. Two moves remain. [Refill checks](../../test/refill_safety_test.dart)
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 161 | Normal | 8 × 8 | 24 | foals, 3 bell, 4 mercury | 0 |
+| 161 | Normal | 8 × 8 | 25 | foals, 3 bell, 4 mercury | 0 |
 | 162 | Normal | 8 × 8 | 24 | 3 lead, 6 sulfur, 3 ink | 1 |
-| 163 | Hard | 8 × 8 | 24 | 3 copper ore, 3 lead, 3 vine, 61 gilding, 3 sulfur, 3 scroll | 0 |
-| 164 | Normal | 8 × 8 | 36 | 3 ink, 3 sulfur, 3 iron, 3 scroll, 3 bell, 4 stone | 0 |
-| 165 | Normal | 8 × 8 | 35 | 3 salt, 3 ink, 5 tin, 57 gilding | 0 |
-| 166 | Normal | 8 × 7 | 24 | 4 copper ore, 5 salt, 3 shutter, 3 stone, 50 gilding, 3 bell, 3 tin | 0 |
-| 167 | Normal | 8 × 7 | 24 | 7 canal, 10 silver, 3 bell, 3 scroll, 10 tin | 0 |
-| 168 | Hard | 8 × 8 | 20 | foals, 3 mercury, 3 copper ore, 4 canal, 3 sulfur, 3 tin | 0 |
-| 169 | Normal | 8 × 7 | 28 | 6 sulfur, 3 iron, 3 shield | 0 |
-| 170 | Normal | 8 × 7 | 36 | 3 shield, 4 tin, 3 shutter, 3 salt, 3 scroll | 0 |
-| 171 | Normal | 8 × 8 | 28 | 3 bell, 3 vine, 3 silver, 3 scroll, 4 copper ore, 4 shutter | 0 |
-| 172 | Normal | 8 × 7 | 36 | 6 copper ore, 4 iron, 3 tin, 3 silver, 3 scroll | 0 |
-| 173 | Hard | 8 × 8 | 21 | 3 lead, 3 ink, 5 canal, 9 tin, 3 bell, 3 silver, 3 copper ore | 0 |
-| 174 | Normal | 8 × 8 | 31 | foals, 3 mercury, 3 iron, 3 salt, 4 sulfur | 0 |
-| 175 | Normal | 8 × 7 | 34 | 3 lead, 4 sulfur, 3 scroll | 0 |
-| 176 | Normal | 8 × 7 | 31 | 3 lead, 4 silver, 3 bell, 3 shield, 3 salt, 3 stone, 3 tin | 0 |
-| 177 | Normal | 8 × 7 | 31 | 3 shield, 3 copper ore, 3 salt, 51 gilding | 0 |
-| 178 | Normal | 8 × 7 | 36 | foals, 3 lead, 4 sulfur, 3 shutter, 3 silver | 0 |
-| 179 | Normal | 8 × 7 | 36 | 9 bell, 3 salt, 3 stone, 3 tin, 3 shutter, 3 silver | 0 |
-| 180 | Normal | 8 × 8 | 31 | 3 copper ore, 3 iron, 3 vine, 3 bell, 4 silver | 0 |
+| 163 | Hard | 8 × 8 | 24 | 4 copper ore, 3 lead, 4 vine, 61 gilding, 6 sulfur, 3 scroll | 0 |
+| 164 | Normal | 8 × 8 | 36 | 4 ink, 6 sulfur, 5 iron, 6 bell, 4 copper ore, 5 salt | 0 |
+| 165 | Normal | 8 × 8 | 32 | 3 salt, 3 ink, 5 tin, 57 gilding | 0 |
+| 166 | Normal | 8 × 7 | 32 | 4 copper ore, 9 salt, 5 shutter, 6 stone, 50 gilding, 9 bell, 5 tin | 0 |
+| 167 | Normal | 8 × 7 | 27 | 7 canal, 10 silver, 3 bell, 3 scroll, 10 tin | 0 |
+| 168 | Hard | 8 × 8 | 24 | foals, 5 mercury, 6 copper ore, 4 canal, 5 sulfur, 4 tin | 0 |
+| 169 | Normal | 8 × 7 | 34 | 5 sulfur, 3 iron, 3 shield | 0 |
+| 170 | Normal | 8 × 7 | 36 | 4 shield, 5 tin, 7 shutter, 5 salt, 4 scroll | 0 |
+| 171 | Normal | 8 × 8 | 36 | 6 bell, 3 vine, 6 silver, 3 scroll, 4 copper ore, 4 shutter | 0 |
+| 172 | Normal | 8 × 7 | 36 | 6 copper ore, 5 iron, 4 tin, 4 silver, 5 scroll | 0 |
+| 173 | Hard | 8 × 8 | 24 | 3 lead, 5 ink, 5 canal, 6 tin, 9 bell, 6 silver, 3 copper ore | 0 |
+| 174 | Normal | 8 × 8 | 36 | foals, 5 mercury, 3 iron, 3 salt, 7 sulfur | 0 |
+| 175 | Normal | 8 × 7 | 36 | 4 lead, 8 sulfur, 4 scroll | 0 |
+| 176 | Normal | 8 × 7 | 36 | 4 lead, 4 silver, 9 bell, 3 shield, 3 salt, 5 stone, 5 tin | 0 |
+| 177 | Normal | 8 × 7 | 36 | 4 shield, 6 copper ore, 4 salt, 51 gilding | 0 |
+| 178 | Normal | 8 × 7 | 36 | foals, 3 lead, 7 sulfur, 3 shutter, 5 silver | 0 |
+| 179 | Normal | 8 × 7 | 36 | 9 bell, 4 salt, 5 stone, 5 tin, 4 shutter, 6 silver | 0 |
+| 180 | Normal | 8 × 8 | 36 | 5 copper ore, 4 iron, 4 vine, 6 bell, 5 silver | 0 |
 
 **162 · Lead.** Tap the Five at D4. The lesson leaves all three deliveries and six Sulfur to collect. Ink spreads from three cells to four. The clear route continues with G2–G3–H3–H4–G4–G5–F5.
 
@@ -104,7 +104,7 @@ The [catalog](../../assets/puzzles/elements.json) sets the supply and limits. Th
 | 179 | 24 / 16 | 2 / 16 / 12 | 24 | 2 | 9 Coins | 24 | — | 2 · 1 · D1 D2 D3 D4 ↔ E5 E6 E7 | 207 / 208 |
 | 180 | 24 / 16 | 8 / 11 / 13 | — | 11 | 10 Copper, 6 Sulfur | 24 | — | 8 · 3 · H4 H3 ↔ F2 G2 | 209 / 222 |
 
-The [Mirror routes](../../test/chariot_replays.dart) break the glass on turn 8 of a 12-move win at 176 and turn 3 of a six-move win at 177. Firing the Popess at 177 wins in three moves. Saving the book wins in four.
+The [Mirror routes](../../test/element_replays.dart) break the glass on turn 8 of a 12-move win at 176 and turn 3 of a six-move win at 177. Firing the Popess at 177 wins in three moves. Saving the book wins in four.
 
 On 179 the Empress at B6 prepares a two-move win with a shot from G1. Saving her takes sixteen moves on the recorded alternative.
 
@@ -112,7 +112,7 @@ On 179 the Empress at B6 prepares a two-move win with a shot from G1. Saving her
 
 The following checks and device results describe earlier versions of the deals.
 
-[Saved strokes](../../test/chariot_replays.dart) use a fresh deal and an empty reserve. Numbers give paid moves and stars for wins. The loss column gives the moves spent and remaining goals. A dash means there is no separate last-turn win. These routes use the ordinary board. The companion routes above use the live objectives. The [order check](../../test/element_move_orders_test.dart) replays both orders on the live board from the indicated turn.
+[Saved strokes](../../test/element_replays.dart) use a fresh deal and an empty reserve. Numbers give paid moves and stars for wins. The loss column gives the moves spent and remaining goals. A dash means there is no separate last-turn win. These routes use the ordinary board. The companion routes above use the live objectives. The [order check](../../test/element_move_orders_test.dart) replays both orders on the live board from the indicated turn.
 
 | Level | Clear | Alternate | Recovery | Last turn | No free diamond | Loss and shortfall | Live turn and interchangeable strokes |
 |---|---|---|---|---|---|---|---|

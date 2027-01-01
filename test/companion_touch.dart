@@ -275,7 +275,8 @@ void companionTouches({bool device = false}) {
           await drag.moveTo(point);
         }
         await drag.up();
-        if (!device && count == 0 && (id == '003' || id == '084')) {
+        if (!device &&
+            ((id == '003' && count == 0) || (id == '084' && count == 2))) {
           final cells = move.split(' ');
           double opacity(int step) => tester
               .widget<FadeTransition>(
@@ -305,7 +306,7 @@ void companionTouches({bool device = false}) {
           await tester.pump(const Duration(milliseconds: 40));
           expect(opacity(2), 0);
           expect(opacity(3), 1);
-          expect(active.elements.moves, 0);
+          expect(active.elements.moves, count);
         }
         await tester.pumpAndSettle();
         if (find.text(s.slowModeQuestion).evaluate().isNotEmpty) {

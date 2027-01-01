@@ -102,6 +102,8 @@ void main() {
     );
     gasworks['openingValues'] = {};
     gasworks['lesson'] = [];
+    gasworks['board'][0] = '#1CCSW#1.';
+    gasworks['tuning']['reserve']['#'] = {'A1': 'C', 'F1': 'W'};
     gasworks['board'][4] = 'WS#2OCaa';
     gasworks['board'][2] = '>au..W<';
     gasworks['board'][3] = 'WOaCOCC';

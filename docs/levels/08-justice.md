@@ -1,35 +1,35 @@
 # VIII · Justice · 181–200
 
-## Playable deals · version 122
+## Playable deals · version 125
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 On 187, contain Ink while advancing the Canal. Copper, Lead, Tin and Silver each have their own counter.
 
-On 188, the seed 101 recovery leaves D1–E1 playable with one move left. Confirm that the Magpie still needs to reach home if it has not already arrived. [Refill checks](campaign-checklist.md#refill-recovery-and-board-accessibility)
+On 188, with seed 4, save after move 23 and verify that B8–C8 is still playable on resume. The D1–E1 recovery belongs to the version 120 replay. [Refill checks](../../test/refill_safety_test.dart)
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 181 | Hard | 8 × 8 | 16 | magpie, 4 mercury, 3 scroll | 0 |
+| 181 | Hard | 8 × 8 | 24 | magpie, 4 mercury, 3 scroll | 0 |
 | 182 | Normal | 8 × 7 | 32 | 3 nugget, 6 sulfur, 3 shield | 1 |
-| 183 | Normal | 8 × 7 | 36 | 3 silver, 3 nugget, 4 shield, 3 tin, 52 gilding, 3 bell, 3 copper ore | 0 |
-| 184 | Normal | 8 × 8 | 33 | 8 sulfur, 3 iron, 3 copper ore, 3 ink, 4 canal | 0 |
-| 185 | Normal | 8 × 8 | 36 | 3 salt, 4 stone, 3 iron, 3 vine, 3 shutter | 0 |
-| 186 | Normal | 8 × 8 | 35 | 3 stone, 55 gilding, 3 salt, 3 nugget, 3 silver, 3 mercury | 0 |
-| 187 | Normal | 8 × 8 | 24 | 3 ink, 8 canal, 3 lead, 3 copper ore, 3 tin, 3 silver | 0 |
-| 188 | Hard | 8 × 8 | 24 | magpie, 3 shield, 4 nugget, 3 scroll, 3 silver, 3 tin | 0 |
-| 189 | Normal | 8 × 8 | 28 | 4 sulfur, 3 stone, 3 vine | 0 |
-| 190 | Normal | 8 × 8 | 24 | 7 canal, 3 mercury, 3 nugget, 3 shutter, 4 copper ore, 10 tin | 0 |
-| 191 | Normal | 8 × 7 | 24 | 3 iron, 3 bell, 3 nugget, 5 tin, 8 salt | 0 |
-| 192 | Normal | 8 × 7 | 28 | 3 bell, 3 mirror, 4 nugget | 0 |
-| 193 | Normal | 8 × 8 | 36 | 3 salt, 3 iron, 3 vine, 5 mirror | 0 |
-| 194 | Hard | 8 × 7 | 21 | magpie, 3 lead, 4 copper ore, 3 salt, 3 sulfur, 3 shutter | 0 |
-| 195 | Normal | 8 × 8 | 24 | 6 salt, 4 sulfur, 3 ink | 0 |
-| 196 | Normal | 8 × 8 | 26 | 3 nugget, 3 iron, 3 bell, 3 shield, 9 silver, 3 vine, 3 tin | 0 |
-| 197 | Normal | 8 × 7 | 36 | 4 sulfur, 3 mirror, 3 shield, 3 bell, 3 salt, 3 shutter | 0 |
-| 198 | Normal | 8 × 8 | 36 | magpie, 3 salt, 3 mercury, 3 mirror, 3 silver, 3 sulfur, 4 tin | 0 |
-| 199 | Normal | 8 × 7 | 36 | 48 gilding, 3 tin, 3 silver, 3 copper ore, 3 sulfur | 0 |
-| 200 | Normal | 8 × 8 | 36 | 4 copper ore, 3 bell, 3 stone, 3 ink, 3 mirror | 0 |
+| 183 | Normal | 8 × 7 | 36 | 6 silver, 4 nugget, 4 shield, 5 tin, 52 gilding, 9 bell, 6 copper ore | 0 |
+| 184 | Normal | 8 × 8 | 36 | 7 sulfur, 3 iron, 4 copper ore, 3 ink, 4 canal | 0 |
+| 185 | Normal | 8 × 8 | 36 | 6 salt, 4 stone, 4 iron, 5 vine, 5 shutter | 0 |
+| 186 | Normal | 8 × 8 | 36 | 6 stone, 55 gilding, 5 salt, 3 nugget, 5 silver, 3 mercury | 0 |
+| 187 | Normal | 8 × 8 | 36 | 4 ink, 8 canal, 3 lead, 3 copper ore, 4 tin, 5 silver | 0 |
+| 188 | Hard | 8 × 8 | 24 | magpie, 3 shield, 4 nugget, 4 scroll, 6 silver, 6 tin | 0 |
+| 189 | Normal | 8 × 8 | 36 | 6 sulfur, 5 stone, 6 vine | 0 |
+| 190 | Normal | 8 × 8 | 34 | 7 canal, 5 mercury, 4 nugget, 4 shutter, 5 copper ore, 7 tin | 0 |
+| 191 | Normal | 8 × 7 | 36 | 5 iron, 6 bell, 3 nugget, 5 tin, 3 salt | 0 |
+| 192 | Normal | 8 × 7 | 25 | 3 bell, 3 mirror, 4 nugget | 0 |
+| 193 | Normal | 8 × 8 | 36 | 4 salt, 5 iron, 4 vine, 6 mirror | 0 |
+| 194 | Hard | 8 × 7 | 24 | magpie, 3 lead, 5 copper ore, 5 salt, 6 sulfur, 3 shutter | 0 |
+| 195 | Normal | 8 × 8 | 36 | 6 salt, 6 sulfur, 4 ink | 0 |
+| 196 | Normal | 8 × 8 | 36 | 4 nugget, 3 iron, 9 bell, 5 shield, 5 silver, 3 vine, 4 tin | 0 |
+| 197 | Normal | 8 × 8 | 36 | 5 sulfur, 4 mirror, 4 shield, 3 bell, 3 salt, 5 shutter | 0 |
+| 198 | Normal | 8 × 8 | 36 | magpie, 6 salt, 5 mercury, 5 mirror, 6 silver, 7 sulfur, 7 tin | 0 |
+| 199 | Normal | 8 × 7 | 36 | 48 gilding, 4 tin, 4 silver, 6 copper ore, 7 sulfur | 0 |
+| 200 | Normal | 8 × 8 | 36 | 5 copper ore, 3 bell, 4 stone, 4 ink, 3 mirror | 0 |
 
 ## Earlier design and playtests
 
@@ -115,7 +115,7 @@ On 190 spending the Popess at F1 immediately breaks the Shield and leads to a fo
 
 The following checks and device results describe earlier versions of the deals.
 
-The [saved strokes](../../test/justice_replays.dart) give the complete paths. The [campaign tests](../../test/element_campaign_test.dart) check paid moves on the base deal with companions disabled. The reference clear earns three stars. Alternate and recovery routes win, and the loss exhausts the budget. A recovery passes up available progress and can also serve as the reference clear. The [magpie replays](../../test/companion_test.dart) list winning costs in file order with the companion active. The magpie limit is 36 moves (par 24) on 182 and 198, 33 moves (par 22) on 188 and 29 moves (par 19) on 194. The [move-order tests](../../test/element_move_orders_test.dart) check alternatives separately.
+The [saved strokes](../../test/element_replays.dart) give the complete paths. The [campaign tests](../../test/element_campaign_test.dart) check paid moves on the base deal with companions disabled. The reference clear earns three stars. Alternate and recovery routes win, and the loss exhausts the budget. A recovery passes up available progress and can also serve as the reference clear. The [magpie replays](../../test/companion_test.dart) list winning costs in file order with the companion active. The magpie limit is 36 moves (par 24) on 182 and 198, 33 moves (par 22) on 188 and 29 moves (par 19) on 194. The [move-order tests](../../test/element_move_orders_test.dart) check alternatives separately.
 
 Winning moves with the opening trump spent / saved are 181 (5 / 5), 185 (18 / 16), 187 (3 / 14), 191 (11 / 7), 192 (18 / 21), 193 (3 / 3), 195 (20 / 19), 196 (10 / 10), 197 (12 / 10), 200 (11 / 20).
 

@@ -12,7 +12,8 @@ def read_objects():
     if len(rows) != len(objects):
         raise ValueError("Duplicate object")
     for name, row in objects.items():
-        if (row["role"] not in {"ordinary", "contaminant", "spreader", "aid"}
+        if (row["supply"] not in {"ordinary", "collectible", "batch", "parcel", "openingOnly"}
+                or row["role"] not in {"ordinary", "contaminant", "spreader", "aid"}
                 or row["footprint"] not in {"full", "any"}
                 or row["companion"] not in {"yes", "no"}):
             raise ValueError(f"Invalid object policy for {name}")
@@ -31,7 +32,7 @@ FIELDS = {
     "border": "ShapeBorder", "interior": "ShapeInterior", "defense": "Defense",
     "stages": "Stages", "occupancy": "Occupancy", "mobility": "Mobility",
     "propagation": "Propagation", "reaction": "Reaction", "scoring": "Scoring",
-    "target": "HitTarget",
+    "target": "HitTarget", "supply": "SupplyKind",
 }
 
 

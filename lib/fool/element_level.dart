@@ -4,7 +4,26 @@ import 'stroke.dart';
 
 part 'object_types.dart';
 
-enum ObjectFamily { card, element, obstacle, terrain, escort, edge, trump }
+enum SupplyKind {
+  ordinary,
+  collectible,
+  batch,
+  parcel,
+  openingOnly;
+
+  bool get queued => this == batch || this == parcel;
+}
+
+enum ObjectFamily {
+  card,
+  element,
+  obstacle,
+  floor,
+  terrain,
+  escort,
+  edge,
+  trump,
+}
 
 enum HitTarget { ordinary, material, surface }
 
@@ -444,7 +463,14 @@ enum LessonHint {
 
 final class LevelTuning {
   LevelTuning(Map<String, dynamic> data)
-    : followUpChances = data['followUpChances'] as int? ?? 1,
+    : reserve = {
+        for (final entry
+            in (data['reserve'] as Map<String, dynamic>? ?? const {}).entries)
+          ElementTile.read(entry.key): Map<String, String>.from(
+            entry.value as Map,
+          ),
+      },
+      followUpChances = data['followUpChances'] as int? ?? 1,
       gildedCell = data['gildedCell'] as String?,
       scrollRelease = data['scrollRelease'] as bool? ?? false,
       supportedMargin = data['supportedMargin'] as double? ?? .05,
@@ -482,6 +508,7 @@ final class LevelTuning {
       supportEffort = data['supportEffort'] as int?,
       supportDisabled = data['supportDisabled'] as bool? ?? false;
 
+  final Map<ElementTile, Map<String, String>> reserve;
   final LessonHint? hint;
   final int followUpChances;
   final String? gildedCell;
@@ -696,6 +723,11 @@ class ElementLevel {
     if (stains.length != ((data['ink'] as List?)?.length ?? 0) ||
         stains.any((i) => !tiles[i].canHoldSpread || blocked(i))) {
       throw const FormatException('Ink needs distinct exposed pieces.');
+    }
+    for (final tile in tuning.reserve.keys) {
+      if (!tile.type.supply.queued) {
+        throw FormatException('Cannot batch ${tile.type.name}');
+      }
     }
     for (final entry in triangles.entries) {
       final cell = entry.key;

@@ -522,13 +522,13 @@ class _ElementPageState extends State<ElementPage>
         ...earned,
         ElementTile.gilding: gold.length,
         if (_ringing)
-          ElementTile.bell: (earned[ElementTile.bell] ?? 0) + _rings.length,
+          ElementTile.bell: (earned[ElementTile.bell] ?? 0) + firing!.resolutions[_wave].bellCredit,
       };
     }
     if (!_ringing) return earned;
     return {
       ...earned,
-      ElementTile.bell: (earned[ElementTile.bell] ?? 0) + _rings.length,
+      ElementTile.bell: (earned[ElementTile.bell] ?? 0) + firing!.resolutions[_wave].bellCredit,
     };
   }
 

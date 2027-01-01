@@ -154,7 +154,7 @@ String journey(int n, {required bool varySeeds}) {
   return output.toString();
 }
 
-final catalog = PuzzleCatalog.parse(
+final catalog = calibrationCatalog(
   File(PuzzleCatalog.assetPath).readAsStringSync(),
 );
 Future<void> main(List<String> args) async {

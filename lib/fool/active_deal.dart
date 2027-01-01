@@ -54,13 +54,7 @@ class ActiveDeal {
         ? null
         : puzzle.elements.chooseRefillSeed(random);
     _legacyPowerMoves = 0;
-    final pace = history?.paceFor(puzzle) ?? RefillPace.standard;
-    elements = ElementDeal(
-      pace.targets(puzzle),
-      refillSeed: seed,
-      pace: pace,
-      practicedShapes: history?.practicedShapes ?? false,
-    );
+    elements = CampaignLaunch(puzzle, history).start(refillSeed: seed);
   }
 
   int _boardVersion;
@@ -301,12 +295,8 @@ class ActiveDeal {
           return null;
         }
         final puzzle = catalog.puzzles[phase];
-        final elements = ElementDeal(
-          pace.targets(puzzle),
-          pace: pace,
-          practicedShapes: practiced,
-          refillSeed: seed,
-        );
+        final launch = CampaignLaunch.atPace(puzzle, pace, practiced);
+        final elements = launch.start(refillSeed: seed);
         final active = ActiveDeal.fromReplay(
           puzzle,
           save,
@@ -394,13 +384,7 @@ class ActiveDeal {
       outcome: finished ? (won ? 'won' : 'lost') : null,
     );
     if (finished) {
-      history?.record(
-        elements.puzzle,
-        elements.moves,
-        won: won,
-        outstanding: elements.outstanding,
-        combinations: elements.combinations,
-      );
+      history?.recordDeal(elements);
       _reserve?.endDeal(won: won);
       _write(null);
     } else {

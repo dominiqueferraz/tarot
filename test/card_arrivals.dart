@@ -9,7 +9,7 @@ import 'blind_calibration.dart';
 import 'blind_player.dart';
 
 Future<void> main(List<String> args) async {
-  final puzzles = PuzzleCatalog.parse(
+  final puzzles = calibrationCatalog(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   ).puzzles;
   final attempts = args.isEmpty ? 8 : int.parse(args.single);

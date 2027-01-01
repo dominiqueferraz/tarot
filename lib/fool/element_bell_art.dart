@@ -1,8 +1,13 @@
 part of 'element_page.dart';
 
 class _BellFace extends StatelessWidget {
-  const _BellFace(this.marks, {this.active = false, this.strike});
-  final int marks;
+  const _BellFace(
+    this.marks, {
+    this.active = false,
+    this.strike,
+    this.hits = 1,
+  });
+  final int marks, hits;
   final bool active;
   final Animation<double>? strike;
 
@@ -13,7 +18,7 @@ class _BellFace extends StatelessWidget {
       heightFactor: marks == 0 ? .90 : .78,
       child: CustomPaint(
         key: ValueKey('bell-$marks'),
-        foregroundPainter: _BellMarks(marks, strike),
+        foregroundPainter: _BellMarks(marks, strike, hits),
         child: boardIcon(ElementTile.bell),
       ),
     );
@@ -28,7 +33,7 @@ class _BellFace extends StatelessWidget {
                 alignment: const Alignment(0, -.56),
                 angle: .34 * math.sin(t * math.pi * 4) * (1 - t),
                 child: Transform.scale(
-                  scale: marks == 1 && t > .65 ? (1 - t) / .35 : 1,
+                  scale: marks == hits && t > .65 ? (1 - t) / .35 : 1,
                   child: child,
                 ),
               );
@@ -52,8 +57,8 @@ class _BellFace extends StatelessWidget {
 }
 
 class _BellMarks extends CustomPainter {
-  _BellMarks(this.marks, this.strike) : super(repaint: strike);
-  final int marks;
+  _BellMarks(this.marks, this.strike, this.hits) : super(repaint: strike);
+  final int marks, hits;
   final Animation<double>? strike;
   @override
   void paint(Canvas canvas, Size size) {
@@ -63,7 +68,7 @@ class _BellMarks extends CustomPainter {
     canvas.translate(size.width / 2, size.height / 2);
     canvas.scale(side / 100);
     final fill = Paint();
-    final remaining = marks - (t > .35 ? 1 : 0);
+    final remaining = marks - (t > .35 ? hits : 0);
     if (marks > 0 && remaining < 3) {
       final crack = Path()
         ..moveTo(-26, 25)
@@ -116,7 +121,7 @@ class _BellMarks extends CustomPainter {
 
   @override
   bool shouldRepaint(_BellMarks old) =>
-      old.marks != marks || old.strike != strike;
+      old.marks != marks || old.hits != hits || old.strike != strike;
 }
 
 class _EchoPulse extends CustomPainter {

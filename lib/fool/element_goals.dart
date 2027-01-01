@@ -432,7 +432,11 @@ class ElementGoals extends BoardGoals {
         : progress?[tile] ?? 0;
     final remaining = math.max(0, quota - earned);
     final name = elementGoalName(s, tile);
-    final rule = elementGoalHint(s, tile);
+    final rule = (tile == ElementTile.bell || tile == ElementTile.flower) &&
+            puzzle.elements.bellCells.isNotEmpty &&
+            puzzle.elements.flowers.isNotEmpty
+        ? '${elementGoalHint(s, tile)} ${s.compoundEchoRule}'
+        : elementGoalHint(s, tile);
     final goal = Semantics(
       hint: rule,
       label: s.elementGoalRemaining(name, remaining),

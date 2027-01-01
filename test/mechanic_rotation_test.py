@@ -1,11 +1,13 @@
 import csv
 import io
+import json
 import random
+import tempfile
 import unittest
 from collections import Counter
 from unittest.mock import patch
 
-from bin.mechanic_rotation import goal_count, introduction
+from bin.mechanic_rotation import check_quantities, goal_count, introduction, main, paced_draw
 
 from bin.mechanic_balance import audit, targets, trajectory, variety_issues
 from bin.mechanic_rotation import board_sizes, distribution, goal_mix, practice_limit, rank_schedule, rate_at
@@ -22,6 +24,41 @@ def schedule(**debuts):
 
 
 class MechanicRotationTest(unittest.TestCase):
+    def test_draw_uses_all_history_and_can_change_both_partners(self):
+        rules = schedule(salt=1, copper=1, stone=1, scroll=1)
+        for key in ("stone", "scroll"):
+            rules[key]["kind"] = "obstacle"
+        plan = {1: ["salt", "stone"], 2: ["salt", "scroll"], 3: ["copper", "stone"]}
+        with patch("bin.mechanic_rotation.distribution", return_value={}), \
+                patch("bin.mechanic_rotation.priority", side_effect=lambda rows, key, *args: 1 if key in ("stone", "salt") else 0), \
+                patch("bin.mechanic_rotation.terrain_obstacle", return_value=False):
+            draw = paced_draw(plan, 25, rules, set(), list(rules), set(), 2, random.Random(1), True)
+        self.assertEqual(set(draw), {"copper", "scroll"})
+
+    def test_draw_stops_before_selecting_mechanics_on_invalid_quantities(self):
+        with patch("sys.argv", ["mechanic_rotation.py", "2", "--seed", "17"]), \
+                patch("bin.mechanic_rotation.check_quantities", side_effect=SystemExit("invalid")), \
+                patch("bin.mechanic_rotation.rotation") as draw:
+            with self.assertRaisesRegex(SystemExit, "invalid"):
+                main()
+            draw.assert_not_called()
+
+    def test_candidate_includes_existing_levels_and_checks_the_first_pair(self):
+        catalog = json.loads((directory.parents[1] / "assets/puzzles/elements.json").read_text())
+        rows = catalog["puzzles"]
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".json") as candidate:
+            json.dump({**catalog, "puzzles": rows[:-1]}, candidate)
+            candidate.flush()
+            with self.assertRaisesRegex(SystemExit, "omits levels"):
+                check_quantities(candidate.name)
+            rows[0]["goals"] = {"C": next(iter(rows[1]["goals"].values()))}
+            candidate.seek(0)
+            candidate.truncate()
+            json.dump(catalog, candidate)
+            candidate.flush()
+            with self.assertRaisesRegex(SystemExit, "Puzzle 002.*Repeated starting quantities"):
+                check_quantities(candidate.name)
+
     def test_availability_needs_no_player_or_solution(self):
         rules = schedule(salt=1)
         rows = {i: ["salt"] for i in range(1, 21)}
@@ -71,10 +108,10 @@ class MechanicRotationTest(unittest.TestCase):
 
     def test_every_pool_matches_the_available_slots_and_lessons(self):
         plan, rules, sizes, ranks = load_plan(), registry(), board_sizes(), rank_schedule()
-        core = {m for m, r in rules.items() if r["kind"] in {"element", "obstacle", "card"}}
+        core = {m for m, r in rules.items() if r["kind"] in {"element", "obstacle", "floor", "card"}}
         pools = distribution(plan, rules, sizes, ranks)
         for name, rule in rules.items():
-            if rule["kind"] != "obstacle":
+            if rule["kind"] not in {"obstacle", "floor"}:
                 continue
             start = int(rule["debut"])
             levels = range(start, min(start + 25, max(plan) + 1))
@@ -150,7 +187,7 @@ class MechanicRotationTest(unittest.TestCase):
 
     def test_core_mix_varies_between_deals_and_across_recent_windows(self):
         rules = registry()
-        core = {m for m, r in rules.items() if r["kind"] in {"card", "element", "obstacle"}}
+        core = {m for m, r in rules.items() if r["kind"] in {"card", "element", "obstacle", "floor"}}
         mixes = [frozenset(core.intersection(row)) for row in load_plan().values()]
         changes = sum(a != b for a, b in zip(mixes, mixes[1:]))
         diversity = [len(set(mixes[end - 20:end])) for end in range(20, len(mixes) + 1)]
@@ -211,7 +248,7 @@ class MechanicRotationTest(unittest.TestCase):
                 self.assertEqual(goal_count(draw, rules), goal_count(plan[level], rules))
                 for name in set(draw) - set(plan[level]):
                     start = int(rules[name]["debut"])
-                    if rules[name]["kind"] == "obstacle" and level < start + 25:
+                    if rules[name]["kind"] in {"obstacle", "floor"} and level < start + 25:
                         previous = sum(name in plan.get(i, ()) for i in range(start, start + 25))
                         self.assertLess(previous, practice_limit(name, rules))
         with self.assertRaisesRegex(ValueError, "four to seven"):
@@ -393,7 +430,8 @@ class MechanicRotationTest(unittest.TestCase):
             if fixed:
                 self.assertFalse({"vine", "ink", "gilding"}.intersection(rows[i]), i)
             kinds = {rules[m]["kind"] for m in rows[i]}
-            self.assertTrue({"element", "obstacle"} <= kinds, i)
+            self.assertIn("element", kinds, i)
+            self.assertTrue("obstacle" in kinds or "slide" in rows[i], i)
             self.assertLessEqual(len(SPREADERS & set(rows[i])), 1, i)
             self.assertLessEqual(len({"mercury", "ink", "vine"} & set(rows[i])), 1, i)
         samples = {i: (1, dict.fromkeys(row, 1), {}) for i, row in rows.items()}

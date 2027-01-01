@@ -26,32 +26,6 @@ void main() {
     expect(current.elements.tuning.masterFloor, 14);
   });
 
-  test('high pace raises suit pressure and keeps Salt recovery', () {
-    for (final pace in [RefillPace.skilled, RefillPace.blazing]) {
-      for (final p in puzzles) {
-        final before = pace.targets(p, legacy: true);
-        final after = pace.targets(p);
-        if (p.tutorial) {
-          expect(after.limit, before.limit);
-          expect(after.elements.goals, before.elements.goals);
-        }
-        for (final g in before.elements.goals.keys.where((g) => !g.pip)) {
-          expect(
-            after.elements.goals[g],
-            p.elements.hasCompanion &&
-                    p.elements.goals.length == 2 &&
-                    (g == ElementTile.salt || g == ElementTile.sulfur) &&
-                    !p.elements.goals.keys.any((t) => t.pip) &&
-                    p.difficulty == PuzzleDifficulty.normal
-                ? p.elements.goals[g]! + 1
-                : before.elements.goals[g],
-            reason: p.id,
-          );
-        }
-      }
-    }
-  });
-
   test('exceptional wins count more than ordinary fast wins', () {
     final ordinary = CampaignPace();
     final dominant = CampaignPace();
@@ -129,7 +103,7 @@ void main() {
       final active = ActiveDeal(hard, (_) async {}, history: h);
       expect(active.elements.puzzle.limit, 21);
       final longer = ActiveDeal(puzzles[53], null, history: h);
-      expect(longer.elements.puzzle.limit, 18);
+      expect(longer.elements.puzzle.limit, 19);
       h.record(
         active.elements.puzzle,
         active.elements.puzzle.limit,
@@ -367,6 +341,35 @@ void main() {
         final tuned = pace.targets(p);
         expect(tuned.elements.opening, p.elements.opening, reason: p.id);
         expect(tuned.elements.goals.keys, original.keys);
+        if (pace == RefillPace.skilled || pace == RefillPace.blazing) {
+          final blazing = pace == RefillPace.blazing;
+          final cut = p.tutorial ? (blazing ? 3 : 2) : (blazing ? 5 : 3);
+          final expected = Map.of(original);
+          final counters = original.length + (p.elements.hasCompanion ? 1 : 0);
+          if (p.difficulty == PuzzleDifficulty.normal &&
+              counters <= (p.tutorial ? 2 : 3)) {
+            final suit = original.keys.where((g) => g.pip).firstOrNull;
+            if (suit != null) {
+              expected[suit] =
+                  original[suit]! + (original[suit]! * cut / 20).ceil();
+            } else if (original.length <= 2) {
+              for (final goal in [ElementTile.salt, ElementTile.sulfur]) {
+                final count = original[goal];
+                if (count == null || count >= 15) continue;
+                expected[goal] = count + 1;
+                break;
+              }
+            }
+          }
+          expect(tuned.elements.goals, expected, reason: '${p.id} $pace');
+          if (p.tutorial) {
+            expect(
+              tuned.limit,
+              min(p.limit, max(24, p.limit - cut)),
+              reason: '${p.id} $pace',
+            );
+          }
+        }
         if (pace == RefillPace.supported &&
             const {'088', '129'}.contains(p.id)) {
           expect(tuned.limit, p.limit + 1);

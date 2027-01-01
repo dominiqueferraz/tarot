@@ -3,7 +3,6 @@ import 'dart:isolate';
 import 'dart:math';
 
 import 'package:tarot_squared/fool/campaign_pace.dart';
-import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
@@ -12,7 +11,7 @@ import 'blind_player.dart';
 enum Learning { benchmark, delayed, retained }
 
 List<List<int>> _run(String source, int first, int end) {
-  final puzzles = PuzzleCatalog.parse(source).puzzles;
+  final puzzles = calibrationCatalog(source).puzzles;
   final rows = List.generate(
     puzzles.length * Learning.values.length,
     (_) => List.filled(9, 0),
@@ -66,14 +65,11 @@ List<List<int>> _run(String source, int first, int end) {
           retry: true,
           unfinished: result.left.keys,
         );
-        final pace = history.paceFor(puzzle);
+        final launch = CampaignLaunch(puzzle, history);
         final again = playBlind(
           puzzle,
           retry,
-          startingDeal: ElementDeal(
-            pace.targets(puzzle),
-            pace: pace,
-            practicedShapes: history.practicedShapes,
+          startingDeal: launch.start(
             refillSeed: puzzle.elements.chooseRefillSeed(rng),
           ),
           recordChoices: false,

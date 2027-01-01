@@ -1,5 +1,10 @@
 part of 'element_deal.dart';
 
+typedef _SupplyEdit = bool Function(
+  Map<int, ElementTile> changes,
+  bool Function() valid,
+);
+
 class ShapeRefillRoll {
   ShapeRefillRoll(PuzzleDefinition puzzle, int seed, int move)
     : _random = math.Random(seed ^ (move * 0x9e3779b9) ^ 0x73915) {
@@ -27,6 +32,17 @@ class RankSupply {
   static const weights = [55, 34, 21, 13, 8, 5, 3, 2, 1];
   final List<int> ranks;
   final int total;
+
+  Iterable<int> recoveryOrder(int seed, int move) sync* {
+    final random = math.Random(seed ^ (move * 0x9e3779b9) ^ 0x47a61);
+    final remaining = List.of(ranks);
+    while (remaining.isNotEmpty) {
+      final supply = RankSupply(remaining);
+      final rank = supply.draw(random.nextInt(supply.total));
+      yield rank;
+      remaining.remove(rank);
+    }
+  }
 
   int draw(int roll) {
     var slot = roll % total;
@@ -183,7 +199,17 @@ extension _ElementRefillSupply on ElementDeal {
         _due(ElementTile.copperOre, columnDraw + x, level.copperEvery)) {
       return _refillTile(ElementTile.copperOre, x);
     }
-    final suit = ElementTile.values[(_seed >> 16) % 4];
+    var suit = ElementTile.values[(_seed >> 16) % 4];
+    if (_modernSupply) {
+      final least = _suitDraws.reduce(math.min);
+      for (var k = 0; k < 4; k++) {
+        final option = ElementTile.values[(suit.index + k) % 4];
+        if (_suitDraws[option.index] <= least + 1) {
+          suit = option;
+          break;
+        }
+      }
+    }
     if (_ranksInRefill.isNotEmpty) {
       final slot = ((_seed >>> 18) * 200) >>> 14;
       if (!legacyCardSupply && slot < 2) {
@@ -209,27 +235,61 @@ extension _ElementRefillSupply on ElementDeal {
         columnDraw % 6 != 5) {
       return ElementTile.values[(level.seed + x ~/ 4) % 4];
     }
+    _suitDraws[suit.index]++;
     return suit;
   }
 
-  void Function()? _shapeRefill(Set<int> incoming, ElementStroke stroke) {
+  _SupplyEdit _supplyEdit(Set<int> incoming) {
+    final runs = List.of(_columnRuns);
+    final uniform = _uniformMoves;
+    final wave = _waveTile;
+    final mixed = _mixedWave;
+    return (changes, valid) {
+      final columns = List.of(runs);
+      var first = wave, varied = mixed;
+      for (final cell in incoming) {
+        final tile = changes[cell] ?? board[cell].base;
+        final x = size.columnOf(cell);
+        final run = columns[x];
+        if (run.tile == tile && run.count >= 4) return false;
+        columns[x] = (tile: tile, count: run.tile == tile ? run.count + 1 : 1);
+        first ??= tile;
+        if (first != tile) varied = true;
+      }
+      if (!varied && uniform.tile == first && uniform.count >= 2) {
+        return false;
+      }
+      final originals = {for (final cell in changes.keys) cell: board[cell]};
+      changes.forEach((cell, tile) => board[cell] = tile);
+      if (!valid()) {
+        originals.forEach((i, t) => board[i] = t);
+        return false;
+      }
+      _columnRuns.setAll(0, columns);
+      _uniformMoves = (
+        tile: varied ? null : first,
+        count: varied
+            ? 0
+            : uniform.tile == first
+            ? uniform.count + 1
+            : 1,
+      );
+      return true;
+    };
+  }
+
+  void Function()? _shapeRefill(Set<int> incoming, _SupplyEdit edit) {
     if (!_randomSupply ||
         legacyShapeRefill ||
         puzzle.id.compareTo('011') < 0 ||
         finished ||
         moves < puzzle.compulsoryMoves ||
-        incoming.isEmpty ||
-        stroke.kind == ElementMove.renew ||
-        stroke.kind == ElementMove.transmute) {
+        incoming.isEmpty) {
       return null;
     }
     final roll = ShapeRefillRoll(puzzle, refillSeed!, moves);
     final square = roll.square, diamond = roll.diamond;
     if (!square && !diamond) return null;
-    final runs = List.of(_columnRuns);
-    final uniform = _uniformMoves;
-    final wave = _waveTile;
-    final mixed = _mixedWave;
     return () {
       final slots = incoming
           .where((i) => board[i].pip && !heldByCover(i))
@@ -239,11 +299,6 @@ extension _ElementRefillSupply on ElementDeal {
       for (final shape in outlines) {
         final path = shape.path;
         if (shape.diamond ? !diamond : !square) continue;
-        if (!shape.diamond &&
-            size.columnOf(path[1]) - size.columnOf(path[0]) !=
-                size.rowOf(path[2]) - size.rowOf(path[1])) {
-          continue;
-        }
         if (!path.any(slots.contains) || _blocked(shape) || _matching(shape)) {
           continue;
         }
@@ -274,34 +329,18 @@ extension _ElementRefillSupply on ElementDeal {
             changes[cell] = second!;
           }
         }
-        final columns = List.of(runs);
-        var first = wave, varied = mixed;
-        for (final cell in incoming) {
-          final tile = changes[cell] ?? board[cell].base;
-          final x = size.columnOf(cell);
-          final run = columns[x];
-          if (run.tile == tile && run.count >= 4) return false;
-          columns[x] = (
-            tile: tile,
-            count: run.tile == tile ? run.count + 1 : 1,
-          );
-          first ??= tile;
-          if (first != tile) varied = true;
-        }
-        if (!varied && uniform.tile == first && uniform.count >= 2) {
-          return false;
-        }
-        changes.forEach((cell, tile) => board[cell] = tile);
-        _columnRuns.setAll(0, columns);
-        _uniformMoves = (
-          tile: varied ? null : first,
-          count: varied
-              ? 0
-              : uniform.tile == first
-              ? uniform.count + 1
-              : 1,
+        return edit(
+          changes,
+          () =>
+              !(_modernSupply &&
+                  (changes.keys.any(_longLine) ||
+                      outlines.any(
+                        (o) =>
+                            o.path.every(changes.containsKey) &&
+                            (o.diamond ? !diamond : !square) &&
+                            _matching(o),
+                      ))),
         );
-        return true;
       }
 
       if (square && diamond) {
@@ -342,7 +381,7 @@ extension _ElementRefillSupply on ElementDeal {
     }
   }
 
-  void _reduceFollowUpSquares(List<ElementTile> before) {
+  void _reduceFollowUpSquares(List<ElementTile> before, Set<int> incoming) {
     final exceptions = moves <= legacyFollowUpMoves
         ? 1
         : level.tuning.followUpChances;
@@ -356,7 +395,10 @@ extension _ElementRefillSupply on ElementDeal {
             level.guide[moves].contains(cell)) {
           continue;
         }
-        if (!pip.pip || pip == before[cell] || heldByCover(cell)) {
+        if (!incoming.contains(cell) ||
+            !pip.pip ||
+            pip == before[cell] ||
+            heldByCover(cell)) {
           continue;
         }
         for (var step = 1; step <= 3; step++) {
@@ -411,7 +453,10 @@ extension _ElementRefillSupply on ElementDeal {
     if (tile == ElementTile.salt) _saltArrivals--;
   }
 
-  void _limitRefills(Set<int> incoming) {
+  void _limitRefills(Set<int> incoming, {Set<int>? returned}) {
+    if (_modernSupply && moves >= puzzle.compulsoryMoves) {
+      _parcelCollectibles(incoming);
+    }
     for (final cell in incoming) {
       final x = size.columnOf(cell);
       final run = _columnRuns[x];
@@ -423,6 +468,12 @@ extension _ElementRefillSupply on ElementDeal {
               cell == incoming.last
           ? _uniformMoves.tile
           : null;
+      if (returned != null &&
+          _deferred.isNotEmpty &&
+          _deliverDeferred(cell, avoid, run)) {
+        returned.add(cell);
+        tile = board[cell].base;
+      }
       final repeatsSalt =
           tile == ElementTile.salt && _repeatedSalt.contains(cell);
       final repeated =

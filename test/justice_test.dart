@@ -56,6 +56,7 @@ void main() {
   test('an unranked hit splits each ingot once and leaves the nuggets', () {
     final d = deal(186);
     final at = d.size.parseCell;
+    d.board[at('F3')] = ElementTile.gold;
     final path = ['B1', 'C2', 'B3', 'A2', 'B1'].map(at).toList();
     for (final cell in path) {
       d.board[cell] = ElementTile.salt;
@@ -117,7 +118,8 @@ void main() {
     }
     expect(d.play(path), isTrue);
     expect(d.progress[ElementTile.nugget], 5);
-    expect(d.board.where((t) => t == ElementTile.gold), hasLength(2));
+    expect(d.board.where((t) => t == ElementTile.gold), hasLength(1));
+    expect(d.board, isNot(contains(ElementTile.nugget)));
   });
 
   test('a covered ingot stays intact while the exposed ingot splits', () {
@@ -263,7 +265,8 @@ void main() {
     'the magpie crosses only adjacent uncovered Coins and can turn diagonally',
     () {
       final d = deal(181);
-      final path = 'B3 C3 D3 E4'.split(' ').map(d.size.parseCell).toList();
+      final path = 'B3 C4 D3 E4'.split(' ').map(d.size.parseCell).toList();
+      d.board[path[2]] = ElementTile.coin;
       expect(d.inspect(path), isNotNull);
       expect(d.inspect([path.first, path[2]]), isNull);
       d.stains.add(path[2]);
@@ -279,13 +282,13 @@ void main() {
       final counted = ElementDeal(
         p.withTargets(p.limit, {...p.elements.goals, ElementTile.coin: 3}),
       );
-      expect(
-        counted.play(
-          'G3 F3 E3'.split(' ').map(counted.size.parseCell).toList(),
-        ),
-        isTrue,
-      );
-      expect(counted.progress[ElementTile.coin], 1);
+      final countedPath = 'G3 F3 E3'
+          .split(' ')
+          .map(counted.size.parseCell)
+          .toList();
+      final before = counted.progress[ElementTile.coin] ?? 0;
+      expect(counted.play(countedPath), isTrue);
+      expect(counted.progress[ElementTile.coin], before + 1);
     },
   );
 }

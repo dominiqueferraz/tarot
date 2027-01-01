@@ -11,7 +11,7 @@ import 'blind_player.dart';
 enum _Policy { alwaysSupport, current, persistent }
 
 void main() {
-  final catalog = PuzzleCatalog.parse(
+  final catalog = calibrationCatalog(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
   stdout.writeln(
@@ -30,10 +30,11 @@ void main() {
           player.beginDeal(seed);
           attempts++;
           final refill = seed * 1000 + int.parse(p.id);
+          final launch = CampaignLaunch(p, history);
           final d = ReplayDeal(
-            history?.paceFor(p).targets(p) ?? p,
-            pace: history?.paceFor(p) ?? RefillPace.standard,
-            practicedShapes: history?.practicedShapes ?? false,
+            launch.puzzle,
+            pace: launch.pace,
+            practicedShapes: launch.practicedShapes,
             refillSeed: refill,
             legacyRefills: policy == _Policy.alwaysSupport,
           );
@@ -81,13 +82,7 @@ void main() {
             player.observe(remaining(d));
           }
           counts[d.pace.index]++;
-          history?.record(
-            d.puzzle,
-            d.moves,
-            won: d.won,
-            outstanding: d.outstanding,
-            combinations: d.combinations,
-          );
+          history?.recordDeal(d);
           if (missed) {
             misses++;
             if (d.won) recoveries++;

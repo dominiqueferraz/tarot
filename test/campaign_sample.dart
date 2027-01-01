@@ -42,7 +42,7 @@ Future<void> main(List<String> args) async {
     jsonEncode({
       if (args.length == 2) 'style': style.name,
       'version': PuzzleCatalog.boardVersion,
-      'levels': PuzzleCatalog.parse(source).puzzles.map((p) => p.id).toList(),
+      'levels': calibrationCatalog(source).puzzles.map((p) => p.id).toList(),
       'players': {for (final batch in batches) ...batch},
     }),
   );
@@ -54,7 +54,7 @@ Map<String, Object> sample(
   SearchStyle style,
   bool measure,
 ) {
-  final puzzles = PuzzleCatalog.parse(source).puzzles;
+  final puzzles = calibrationCatalog(source).puzzles;
   final players = <String, Object>{};
   for (final seed in seeds) {
     final player = calibrationPlayer(Persona.average, seed, style: style);

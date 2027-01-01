@@ -1,6 +1,6 @@
 # IV · The Emperor · 101–120
 
-## Playable deals · version 123
+## Playable deals · version 125
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,34 +8,34 @@ On 116 the blank at D4 can take a fill before the Emperor fires on turn two. The
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 101 | Normal | 8 × 8 | 28 | ram, 4 mercury, 3 shutter | 0 |
-| 102 | Normal | 6 × 6 | 24 | 8 salt, 10 sulfur, 3 iron | 2 |
-| 103 | Hard | 8 × 8 | 24 | 3 iron, 3 copper ore, 3 stone, 57 gilding, 3 vine, 3 scroll, 3 shutter | 0 |
-| 104 | Normal | 8 × 8 | 30 | 9 canal, 4 salt, 4 mercury, 3 stone, 3 copper ore, 3 sulfur | 0 |
-| 105 | Normal | 8 × 8 | 36 | 3 copper ore, 4 mercury, 3 stone, 3 scroll, 3 shutter | 0 |
-| 106 | Normal | 7 × 7 | 36 | 3 copper ore, 39 gilding, 3 salt, 3 sulfur, 3 scroll | 0 |
-| 107 | Normal | 8 × 8 | 36 | 3 iron, 4 sulfur, 3 copper ore, 3 vine, 3 salt, 4 canal | 0 |
-| 108 | Hard | 8 × 8 | 24 | ram, 4 sulfur, 3 mercury, 3 shutter, 3 scroll | 0 |
-| 109 | Normal | 8 × 8 | 31 | 4 salt, 3 stone, 3 mercury | 0 |
-| 110 | Normal | 8 × 8 | 35 | 3 mercury, 8 canal, 3 iron, 3 scroll, 3 shutter, 3 copper ore | 0 |
-| 111 | Normal | 8 × 8 | 36 | 3 salt, 3 sulfur, 3 shutter, 3 copper ore, 3 vine, 3 stone, 4 canal | 0 |
-| 112 | Normal | 8 × 8 | 36 | 3 stone, 3 vine, 3 scroll, 4 copper ore | 0 |
-| 113 | Hard | 7 × 7 | 24 | ram, 3 salt, 3 sulfur, 3 iron, 4 copper ore | 0 |
-| 114 | Normal | 8 × 8 | 32 | 3 vine, 3 stone, 3 copper ore, 4 canal, 3 shutter, 3 salt | 0 |
-| 115 | Normal | 7 × 6 | 33 | 9 salt, 7 sulfur, 3 iron | 0 |
-| 116 | Normal | 8 × 8 | 36 | 3 sulfur, 3 stone, 3 shutter, 3 copper ore, 52 gilding | 0 |
-| 117 | Normal | 7 × 7 | 36 | 3 salt, 3 iron, 38 gilding, 3 copper ore, 3 sulfur | 0 |
-| 118 | Normal | 8 × 8 | 32 | ram, 3 copper ore, 3 shutter, 4 mercury, 3 salt, 3 sulfur | 0 |
-| 119 | Normal | 8 × 8 | 30 | 3 iron, 3 mercury, 10 copper ore, 6 salt | 0 |
-| 120 | Normal | 8 × 8 | 36 | 3 salt, 3 stone, 3 vine, 7 canal, 3 sulfur, 3 copper ore | 0 |
+| 101 | Normal | 8 × 8 | 36 | ram, 3 mercury, 5 shutter | 0 |
+| 102 | Normal | 6 × 6 | 36 | 8 salt, 10 sulfur, 4 iron | 2 |
+| 103 | Hard | 8 × 8 | 24 | 3 iron, 5 copper ore, 5 sulfur, 4 vine, 3 scroll, 4 shutter, 6 salt | 0 |
+| 104 | Normal | 8 × 8 | 33 | 9 canal, 4 salt, 8 mercury, 4 stone, 7 copper ore, 8 sulfur | 0 |
+| 105 | Normal | 8 × 8 | 36 | 3 copper ore, 5 mercury, 6 stone, 5 scroll, 6 shutter | 0 |
+| 106 | Normal | 7 × 7 | 36 | 5 copper ore, 39 gilding, 4 salt, 5 sulfur, 4 scroll | 0 |
+| 107 | Normal | 8 × 8 | 36 | 3 iron, 5 sulfur, 5 copper ore, 4 vine, 3 salt, 4 canal | 0 |
+| 108 | Hard | 8 × 8 | 24 | ram, 6 sulfur, 4 mercury, 7 shutter, 4 scroll | 0 |
+| 109 | Normal | 8 × 8 | 36 | 5 salt, 6 stone, 5 mercury | 0 |
+| 110 | Normal | 8 × 8 | 36 | 5 mercury, 8 canal, 4 iron, 3 scroll, 4 shutter, 3 copper ore | 0 |
+| 111 | Normal | 8 × 8 | 36 | 4 salt, 6 sulfur, 3 shutter, 5 copper ore, 5 vine, 3 stone, 4 canal | 0 |
+| 112 | Normal | 8 × 8 | 36 | 4 stone, 6 vine, 4 scroll, 7 copper ore | 0 |
+| 113 | Hard | 7 × 7 | 24 | ram, 3 salt, 6 sulfur, 5 iron, 5 copper ore | 0 |
+| 114 | Normal | 8 × 8 | 36 | 3 vine, 4 stone, 5 copper ore, 4 canal, 3 shutter, 5 salt | 0 |
+| 115 | Normal | 7 × 6 | 33 | 7 sulfur, 3 iron, 6 copper ore | 0 |
+| 116 | Normal | 8 × 8 | 36 | 5 sulfur, 5 stone, 4 shutter, 4 copper ore, 6 scroll | 0 |
+| 117 | Normal | 7 × 7 | 36 | 6 salt, 4 iron, 38 gilding, 7 copper ore, 5 sulfur | 0 |
+| 118 | Normal | 8 × 8 | 36 | ram, 5 copper ore, 4 shutter, 4 mercury, 5 salt, 7 sulfur | 0 |
+| 119 | Normal | 8 × 8 | 33 | 3 iron, 3 mercury, 10 copper ore, 6 salt | 0 |
+| 120 | Normal | 8 × 8 | 36 | 3 salt, 4 stone, 3 vine, 7 canal, 5 sulfur, 4 copper ore | 0 |
 
-On 118, the Magician starts at B2. The clear route opens with B4–A4 then A4–A5–A6. The alternate route starts with B4–B5 then B5–A5–A6.
+On 118, the Magician starts at B2. The clear opens with D4–G4–G7–D7–D4. The alternate opens with C4–G4–G7–C7–C4.
 
 ## Earlier design and playtests
 
 ### Opening notes before version 113
 
-On 102, the two compulsory hits remove D4 and open the B4–F4–F6–B6 rectangle. D3 and D5 still hold Iron. On 115 the Emperor can fire on the first move. On 116 make a numbered card first. The [winning routes](../../test/bridge_deals_test.dart) use Order on move two, defer it or finish without it.
+On 102, Iron starts at D2 through D5. The two compulsory hits remove D4. D2 and D3 stay connected, and the player can build the A4–E4–E6–A6 rectangle. On 115 the Emperor can fire on the first move. On 116 make a numbered card first. The [winning routes](../../test/bridge_deals_test.dart) use Order on move two, defer it or finish without it.
 
 On 110, a Mercury trace through C5–E5 reaches both canal starts.
 
@@ -106,7 +106,7 @@ The opening locations and supply are fixed. Only 102 has compulsory strokes. The
 
 The following checks and device results describe earlier versions of the deals.
 
-[Saved strokes](../../test/bridge_replays.dart) use a fresh deal and an empty reserve. Numbers give paid moves and stars for wins. The loss column gives the moves spent and remaining goals. A dash means there is no separate last-turn win. These routes use the ordinary board. The companion routes above use the live objectives. The [order check](../../test/element_move_orders_test.dart) replays both orders on the live board from the indicated turn.
+[Saved strokes](../../test/element_replays.dart) use a fresh deal and an empty reserve. Numbers give paid moves and stars for wins. The loss column gives the moves spent and remaining goals. A dash means there is no separate last-turn win. These routes use the ordinary board. The companion routes above use the live objectives. The [order check](../../test/element_move_orders_test.dart) replays both orders on the live board from the indicated turn.
 
 | Level | Clear | Alternate | Recovery | Last turn | No free diamond | Loss and shortfall | Live turn and interchangeable strokes |
 |---|---|---|---|---|---|---|---|
@@ -162,7 +162,7 @@ These results predate the [shared hit rule](README.md#playable-campaign-calibrat
 
 ## Earlier replay and calibration evidence
 
-Each saved route starts from a fresh deal. The four move counts are paid strokes and include the guide. The clear, alternate and recovery each meet every goal. The fourth win and the loss use the entire move allowance. The miss column compares an actual stroke on the winning recovery route to a higher-scoring option available on that turn. The final column counts wins by the limited-scan player for seeds 0–511 and 10000–10511. [Saved strokes](../../test/bridge_replays.dart) · [Replay and calibration checks](../../test/element_campaign_test.dart)
+Each saved route starts from a fresh deal. The four move counts are paid strokes and include the guide. The clear, alternate and recovery each meet every goal. The fourth win and the loss use the entire move allowance. The miss column compares an actual stroke on the winning recovery route to a higher-scoring option available on that turn. The final column counts wins by the limited-scan player for seeds 0–511 and 10000–10511. [Saved strokes](../../test/element_replays.dart) · [Replay and calibration checks](../../test/element_campaign_test.dart)
 
 | Level | Tier | Base par | Clear / alternate / recovery / last-move | Recoverable miss → higher-scoring option | Outstanding at limit | Clears per 512, calibration / verification |
 |---|---|---:|---|---|---|---|

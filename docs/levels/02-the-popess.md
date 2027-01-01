@@ -1,6 +1,6 @@
 # II · The Popess · 051–075
 
-## Playable deals · version 123
+## Playable deals · version 125
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -9,34 +9,34 @@ On 053 Mercury and Gilding share the board with Salt, Sulfur and Scrolls. Only M
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 051 | Normal | 7 × 6 | 27 | owlet, 4 sulfur, 3 scroll | 0 |
-| 052 | Normal | 8 × 8 | 24 | 7 sulfur, 3 mercury, 3 scroll | 2 |
-| 053 | Normal | 8 × 8 | 36 | 3 mercury, 59 gilding, 5 salt, 3 sulfur, 3 scroll | 0 |
-| 054 | Hard | 8 × 8 | 23 | 6 sulfur, 3 stone, 4 salt, 4 mercury, 60 gilding | 0 |
-| 055 | Normal | 8 × 8 | 36 | 3 salt, 3 mercury, 3 stone, 57 gilding, 3 sulfur, 3 scroll | 0 |
-| 056 | Normal | 6 × 6 | 36 | 3 sulfur, 34 gilding, 3 salt, 3 stone, 3 scroll | 0 |
-| 057 | Normal | 8 × 8 | 24 | 3 shutter, 10 sulfur, 3 scroll | 0 |
-| 058 | Normal | 7 × 8 | 36 | owlet, 3 salt, 3 shutter, 4 stone, 3 scroll | 0 |
+| 052 | Normal | 8 × 8 | 27 | 7 sulfur, 3 mercury, 3 scroll | 2 |
+| 053 | Normal | 8 × 8 | 36 | 5 mercury, 59 gilding, 5 salt, 6 sulfur, 6 scroll | 0 |
+| 054 | Hard | 8 × 8 | 24 | 6 sulfur, 3 stone, 4 salt, 4 mercury, 60 gilding | 0 |
+| 055 | Normal | 8 × 8 | 36 | 3 salt, 4 mercury, 5 stone, 57 gilding, 4 sulfur, 3 scroll | 0 |
+| 056 | Normal | 6 × 6 | 36 | 4 sulfur, 34 gilding, 5 salt, 4 stone, 5 scroll | 0 |
+| 057 | Normal | 8 × 8 | 27 | 3 shutter, 10 sulfur, 3 scroll | 0 |
+| 058 | Normal | 7 × 8 | 36 | owlet, 5 salt, 4 shutter, 4 stone, 6 scroll | 0 |
 | 059 | Normal | 8 × 8 | 36 | 4 stone, 4 salt, 3 mercury, 57 gilding, 3 scroll | 0 |
-| 060 | Normal | 8 × 8 | 36 | 4 sulfur, 3 mercury, 3 salt, 3 stone, 55 gilding | 0 |
-| 061 | Hard | 8 × 8 | 24 | 3 stone, 3 sulfur, 3 mercury, 3 salt, 58 gilding, 3 scroll | 0 |
-| 062 | Normal | 7 × 7 | 35 | 4 salt, 3 sulfur, 3 scroll | 0 |
-| 063 | Normal | 6 × 7 | 36 | 3 salt, 3 stone, 3 sulfur, 36 gilding, 3 scroll | 0 |
-| 064 | Normal | 8 × 8 | 26 | owlet, 3 stone, 4 mercury, 3 sulfur, 3 scroll | 0 |
-| 065 | Normal | 6 × 7 | 28 | 39 gilding, 3 salt, 3 stone, 3 scroll, 3 shutter | 0 |
-| 066 | Extra Hard | 8 × 8 | 15 | 3 mercury, 3 stone, 3 salt, 3 sulfur, 60 gilding | 0 |
-| 067 | Normal | 7 × 7 | 29 | 10 salt, 8 sulfur, 3 shutter | 2 |
-| 068 | Normal | 8 × 8 | 36 | 3 scroll, 3 mercury, 3 stone, 3 sulfur, 55 gilding | 0 |
-| 069 | Normal | 7 × 6 | 36 | owlet, 3 salt, 4 sulfur, 3 scroll | 0 |
-| 070 | Normal | 8 × 8 | 34 | 3 salt, 4 mercury, 3 scroll | 0 |
-| 071 | Normal | 8 × 8 | 34 | 5 sulfur, 3 stone, 3 mercury, 60 gilding, 3 scroll, 3 shutter | 0 |
-| 072 | Normal | 8 × 8 | 27 | 5 canal, 4 mercury, 3 salt | 0 |
-| 073 | Normal | 8 × 8 | 36 | 6 canal, 4 salt, 4 mercury, 3 stone, 3 sulfur, 3 scroll, 3 shutter | 0 |
-| 074 | Normal | 8 × 8 | 36 | 3 salt, 3 stone, 3 mercury, 3 sulfur, 3 scroll, 3 shutter, 4 canal | 0 |
-| 075 | Hard | 8 × 8 | 24 | 3 mercury, 3 stone, 3 salt, 3 sulfur, 58 gilding, 3 shutter | 0 |
+| 060 | Normal | 8 × 8 | 36 | 5 sulfur, 4 mercury, 6 stone, 4 scroll, 55 gilding | 0 |
+| 061 | Hard | 8 × 8 | 24 | 5 stone, 6 sulfur, 5 mercury, 3 salt, 58 gilding, 3 scroll | 0 |
+| 062 | Normal | 7 × 7 | 35 | 3 sulfur, 3 scroll, 4 stone | 0 |
+| 063 | Normal | 6 × 7 | 36 | 5 salt, 4 stone, 5 sulfur, 36 gilding, 4 scroll | 0 |
+| 064 | Normal | 8 × 8 | 34 | owlet, 3 stone, 7 mercury, 9 sulfur, 5 scroll | 0 |
+| 065 | Normal | 6 × 7 | 36 | 39 gilding, 4 salt, 3 stone, 3 scroll, 6 shutter | 0 |
+| 066 | Extra Hard | 8 × 8 | 15 | 4 mercury, 5 stone, 6 sulfur, 4 scroll, 5 salt | 0 |
+| 067 | Normal | 7 × 7 | 32 | 10 salt, 8 sulfur, 3 shutter | 2 |
+| 068 | Normal | 8 × 8 | 36 | 5 scroll, 5 mercury, 6 stone, 6 sulfur, 55 gilding | 0 |
+| 069 | Normal | 7 × 6 | 36 | owlet, 5 salt, 4 scroll, 4 stone | 0 |
+| 070 | Normal | 8 × 8 | 36 | 3 salt, 4 mercury, 3 scroll | 0 |
+| 071 | Normal | 8 × 8 | 36 | 3 sulfur, 4 stone, 4 mercury, 60 gilding, 5 scroll, 3 shutter | 0 |
+| 072 | Normal | 8 × 8 | 36 | 5 canal, 8 mercury, 7 salt | 0 |
+| 073 | Normal | 8 × 8 | 36 | 6 canal, 4 salt, 7 mercury, 3 stone, 6 sulfur, 3 scroll, 4 shutter | 0 |
+| 074 | Normal | 8 × 8 | 36 | 3 salt, 5 stone, 4 mercury, 5 sulfur, 3 scroll, 4 shutter, 61 gilding | 0 |
+| 075 | Hard | 8 × 8 | 24 | 4 mercury, 7 stone, 4 salt, 5 sulfur, 58 gilding, 5 shutter | 0 |
 
-**052 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** With the extra beads at G7 and C8, C6 is the first source. After A1–A2 turns B6 into a bead, trace B6–C6. This collects two of three Mercury. The first hint explains spread and mentions slow evaporation. The second teaches tracing two beads together and offers ending a suit trace on a bead as another way to collect it. Neither guided stroke demonstrates it. The player decides how to contain the remaining spill under the [Mercury rule](../mechanics.md#playable-city-archive).
+**052 · [Tutorial revision](campaign-checklist.md#tutorials--version-96).** C6 is the first source. Two more beads are queued. After A1–A2 turns B6 into a bead, trace B6–C6. This collects two of three Mercury. The first hint explains spread and mentions slow evaporation. The second teaches tracing two beads together and offers ending a suit trace on a bead as another way to collect it. Neither guided stroke demonstrates it. The player decides how to contain the remaining spill under the [Mercury rule](../mechanics.md#playable-city-archive).
 
-On 055, the [wildcard](../mechanics.md#wildcard-balls) regression uses supply seed 0. Tap A3 and trace D5–D6 to collect two Mercury. This is a test draw only. The 066 clear route was renewed after correcting how Transmute compares element corners.
+On 055, the [wildcard](../mechanics.md#wildcard-balls) regression uses supply seed 3. Tap A3 and trace A4–B4 to collect two Mercury. This is a test draw only. The 066 clear route was renewed after correcting how Transmute compares element corners.
 
 ## Earlier design and playtests
 
@@ -123,7 +123,7 @@ The following checks and device results describe earlier versions of the deals.
 
 With the rightward slide, 055 cleared 389 of 512 blind attempts at its original limit. The reference route cleared by touch on the Tarot Duo iOS simulator in English with engraved cards and returned to the path.
 
-[Saved strokes](../../test/archivist_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
+[Saved strokes](../../test/element_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
@@ -155,7 +155,7 @@ With the rightward slide, 055 cleared 389 of 512 blind attempts at its original 
 
 ## Power choices
 
-On 054 the [current routes](../../test/archivist_replays.dart) clear in 12 moves by using the Magician at D7 before the G2 diamond, or in 10 moves by tracing that diamond immediately and saving the trump. The [power check](../../test/archivist_rules_test.dart) verifies both decisions.
+On 054 the [current routes](../../test/element_replays.dart) clear in 12 moves by using the Magician at D7 before the G2 diamond, or in 10 moves by tracing that diamond immediately and saving the trump. The [power check](../../test/archivist_rules_test.dart) verifies both decisions.
 
 The table below predates the [shared hit rule](README.md#playable-campaign-calibration).
 
@@ -198,7 +198,7 @@ On 066 the delayed column route takes 18 moves. On 071 the long fill clears in 1
 
 ## Earlier replays
 
-The [coordinate replays](../../test/archivist_replays.dart) start from a fresh deal. The four move counts below are the reference clear, alternate opening, recovery, and final-move win. Each loss spends the full limit. The missed stroke in the recovery earns less immediate progress than the alternative shown. Both independent limited-scan cohorts contain 512 attempts. The full-board column counts all 128 search probes, including their deliberately weak play styles.
+The [coordinate replays](../../test/element_replays.dart) start from a fresh deal. The four move counts below are the reference clear, alternate opening, recovery, and final-move win. Each loss spends the full limit. The missed stroke in the recovery earns less immediate progress than the alternative shown. Both independent limited-scan cohorts contain 512 attempts. The full-board column counts all 128 search probes, including their deliberately weak play styles.
 
 | Level | Clear / alternate / recovery / final | Recovery miss → stronger opportunity | Outstanding on loss | Limited scan, first / second | Full board |
 |---|---:|---|---|---:|---:|

@@ -138,11 +138,11 @@ BoardSound? _detail(
   int index,
   BoardSound lead,
 ) {
-  if (wave != null && wave.targets.any((i) => board[i] == ElementTile.bell)) {
+  if (wave != null && wave.echoes.isNotEmpty) {
     final marks = wave.refillBefore?.bellMarks ?? deal.bellMarks;
-    final ringing = wave.targets.where(marks.containsKey).map((i) => marks[i]!);
-    if (ringing.contains(1)) return BoardSound.brokenBell;
-    if (ringing.contains(2)) return BoardSound.crackedBell;
+    final ringing = wave.echoes.keys.map((i) => marks[i]! - wave.bellHits(i));
+    if (ringing.contains(0)) return BoardSound.brokenBell;
+    if (ringing.contains(1)) return BoardSound.crackedBell;
     return BoardSound.bell;
   }
   if (wave != null) {
@@ -268,7 +268,7 @@ final _accentPriority = {
 
 int remainingLeadRows(ElementDeal deal) {
   if (!deal.level.hasLead) return 0;
-  var rows = 0;
+  var rows = deal.pendingUnits(ElementTile.lead) * deal.size.rows;
   for (final (i, tile) in deal.board.indexed) {
     if (tile == ElementTile.lead) rows += deal.size.rows - deal.size.rowOf(i);
   }
@@ -371,27 +371,31 @@ class CompanionSounds {
 class MarkSounds {
   MarkSounds(ElementDeal deal)
     : halfOpen = deal.halfOpenScrolls.length,
-      scrolls = deal.scrolls.length,
-      shutters = deal.shutters.length,
+      scrolls = (deal.scrolls.length + deal.pendingUnits(ElementTile.scroll)),
+      shutters =
+          (deal.shutters.length + deal.pendingUnits(ElementTile.shutter)),
       opened = {...deal.openShutters},
       water = deal.filledCanalCells.length,
       gold = deal.gilded.length,
-      flowers = deal.flowers.length;
+      flowers = (deal.flowers.length + deal.pendingUnits(ElementTile.flower));
   final int scrolls, shutters, gold, flowers, water;
   final int halfOpen;
   final Set<int> opened;
 
   Iterable<BoardSound> changes(ElementDeal deal) sync* {
-    final released = scrolls - deal.scrolls.length;
+    final released =
+        scrolls - (deal.scrolls.length + deal.pendingUnits(ElementTile.scroll));
     if (halfOpen > released) {
       yield BoardSound.block;
     }
     if (released > 0 ||
         deal.halfOpenScrolls.isNotEmpty ||
-        deal.flowers.length < flowers) {
+        (deal.flowers.length + deal.pendingUnits(ElementTile.flower)) <
+            flowers) {
       yield BoardSound.root;
     }
-    if (deal.shutters.length < shutters) {
+    if ((deal.shutters.length + deal.pendingUnits(ElementTile.shutter)) <
+        shutters) {
       yield BoardSound.crack;
     } else if (opened.length != deal.openShutters.length ||
         !opened.containsAll(deal.openShutters)) {

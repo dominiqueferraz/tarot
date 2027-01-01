@@ -41,7 +41,14 @@ void main() {
       expect(pairs, greaterThanOrEqualTo(3));
       expect(ends, hasLength(2 * pairs));
       final opening = ElementDeal(puzzle);
-      expect(opening.elasticPaths.map((p) => p.first).toSet(), ends);
+      final visible = ends
+          .where((i) => opening.board[i] == ElementTile.elastic)
+          .toSet();
+      expect(
+        visible.length + opening.pendingUnits(ElementTile.elastic) * 2,
+        ends.length,
+      );
+      expect(opening.elasticPaths.map((p) => p.first).toSet(), visible);
       for (final route in opening.elasticPaths) {
         expect(opening.inspect(route)?.kind, ElementMove.elastic);
         expect(route.length, opening.distance(route.first, route.last) + 1);
@@ -51,20 +58,95 @@ void main() {
       var active = ActiveDeal(puzzle, save, refillRandom: Random(number));
       for (var count = 1; count <= pairs; count++) {
         final deal = active.elements;
+        while (deal.elasticPaths.isEmpty && !deal.finished) {
+          final next = deal
+              .options()
+              .where((m) => !deal.usesOptionalPower(m))
+              .reduce((a, b) => a.cells.length >= b.cells.length ? a : b)
+              .path;
+          expect(deal.play(next), isTrue);
+          active.move(next);
+          expect(deal.progress[ElementTile.elastic] ?? 0, count - 1);
+        }
+        expect(deal.finished, isFalse, reason: puzzle.id);
         final path = deal.lesson ?? deal.elasticPaths.first;
-        expect(deal.play(path), isTrue);
-        active.move(path);
+        active.checkpoint();
         await active.pending;
-        active = ActiveDeal.restore(saved!, catalog, index, save)!;
+        final restored = ActiveDeal.restore(saved!, catalog, index, save)!;
+        expect(deal.play(path), isTrue);
+        expect(restored.elements.play(path), isTrue);
+        restored.move(path);
+        await restored.pending;
+        if (deal.finished) {
+          expect(count, pairs);
+          expect(deal.won, isTrue);
+          expect(saved, isNull);
+          active = restored;
+        } else {
+          active = ActiveDeal.restore(saved!, catalog, index, save)!;
+        }
         expect(active.elements.board, deal.board);
         expect(active.elements.progress[ElementTile.elastic], count);
         expect(
           active.elements.board.where((t) => t == ElementTile.elastic),
-          hasLength(ends.length - 2 * count),
+          hasLength(
+            ends.length -
+                2 * (count + active.elements.pendingUnits(ElementTile.elastic)),
+          ),
         );
       }
     }
   });
+  test('later Lead, Gold and Mercury deliveries survive resume', () async {
+    for (final (number, goal) in [
+      (162, ElementTile.lead),
+      (186, ElementTile.gold),
+      (101, ElementTile.mercury),
+    ]) {
+      final puzzle = catalog.puzzles[number - 1];
+      String? checkpoint;
+      final active = ActiveDeal(puzzle, (value) async {
+        checkpoint = value;
+      }, refillRandom: Random(number));
+      final d = active.elements;
+      expect(d.pendingUnits(goal), greaterThan(0));
+      active.checkpoint();
+      await active.pending;
+      bool delivered = false;
+      while (!d.finished && !delivered) {
+        final path = d.lesson ?? d.options(traceDepth: 3).first.path;
+        final count = d.pendingUnits(goal);
+        final restored = ActiveDeal.restore(
+          checkpoint!,
+          catalog,
+          number - 1,
+          null,
+        )!.elements;
+        expect(restored.pendingUnits(goal), count);
+        expect(restored.play(path), isTrue);
+        expect(d.play(path), isTrue);
+        active.move(path);
+        await active.pending;
+        expect(restored.board, d.board);
+        expect(restored.progress, d.progress);
+        expect(restored.pendingUnits(goal), d.pendingUnits(goal));
+        if (d.pendingUnits(goal) < count &&
+            d.suppliedCells.any((i) => d.board[i] == goal)) {
+          delivered = true;
+          if (goal.delivery) {
+            expect(
+              d.suppliedCells
+                  .where((i) => d.board[i] == goal)
+                  .map(d.size.rowOf),
+              everyElement(0),
+            );
+          }
+        }
+      }
+      expect(delivered, isTrue, reason: puzzle.id);
+    }
+  });
+
   test('an interior slide keeps its supply when resumed mid-deal', () async {
     final puzzle = catalog.puzzles.singleWhere((p) => p.id == '093');
     String? checkpoint;
@@ -96,7 +178,12 @@ void main() {
 
         final active = ActiveDeal(p, write, refillRandom: Random(index));
         final deal = active.elements;
-        for (final cell in p.elements.flowers) {
+        final opening = deal.flowers.length;
+        expect(
+          opening + deal.pendingUnits(ElementTile.flower),
+          p.elements.flowers.length,
+        );
+        for (final cell in deal.flowers) {
           expect(deal.board[cell], ElementTile.flower, reason: p.id);
         }
         final miss = deal
@@ -117,7 +204,12 @@ void main() {
                       .any((next) => trial.flowers.contains(next.path.last));
             });
         expect(deal.play(miss.path), isTrue);
-        expect(deal.flowers, p.elements.flowers, reason: p.id);
+        expect(
+          deal.flowers.length + deal.pendingUnits(ElementTile.flower),
+          p.elements.flowers.length,
+          reason: p.id,
+        );
+        expect(deal.progress[ElementTile.flower] ?? 0, 0);
         active.move(miss.path);
         final hit = deal
             .options(followOptionalGuide: false)
@@ -137,11 +229,23 @@ void main() {
         final sounds = MarkSounds(deal);
         expect(deal.play(hit.path), isTrue);
         expect(sounds.changes(deal), contains(BoardSound.root));
-        expect(deal.flowers, isNot(contains(hit.path.last)));
-        expect(deal.board[hit.path.last], isNot(ElementTile.flower));
+        expect(deal.progress[ElementTile.flower], greaterThan(0));
+        expect(
+          deal.flowers.contains(hit.path.last),
+          deal.board[hit.path.last] == ElementTile.flower,
+        );
+        if (deal.flowers.contains(hit.path.last)) {
+          expect(
+            deal.suppliedCells.contains(hit.path.last) ||
+                deal.fallRows.containsKey(hit.path.last),
+            isTrue,
+          );
+        }
         expect(
           deal.progress[ElementTile.flower],
-          p.elements.flowers.length - deal.flowers.length,
+          p.elements.flowers.length -
+              deal.flowers.length -
+              deal.pendingUnits(ElementTile.flower),
         );
         expect(restored.elements.play(hit.path), isTrue);
         restored.move(hit.path);
@@ -151,7 +255,7 @@ void main() {
         expect(resumed.elements.flowers, deal.flowers);
         expect(resumed.elements.progress, deal.progress);
         resumed.restart();
-        expect(resumed.elements.flowers, p.elements.flowers);
+        expect(resumed.elements.flowers, ElementDeal(p).flowers);
       }
     },
   );
@@ -184,7 +288,8 @@ void main() {
       expect(restored.elements.progress[ElementTile.scroll], 1);
       restored.restart();
       expect(restored.elements.halfOpenScrolls, isEmpty);
-      expect(restored.elements.scrolls, puzzle.elements.scrolls);
+      expect(restored.elements.scrolls, ElementDeal(puzzle).scrolls);
+      expect(restored.elements.pendingUnits(ElementTile.scroll), 1);
     },
   );
 
@@ -210,7 +315,8 @@ void main() {
     expect(reopened.elements.board, d.board);
     expect(reopened.elements.halfOpenScrolls, d.halfOpenScrolls);
     expect(current.elements.scrolls, contains(d.size.parseCell('C3')));
-    expect(current.elements.scrolls, contains(d.size.parseCell('B2')));
+    expect(current.elements.scrolls, contains(d.size.parseCell('E4')));
+    expect(current.elements.pendingUnits(ElementTile.scroll), 1);
     expect(current.elements.board, d.board);
     final changed = jsonDecode(saved!) as List;
     changed[4] = PuzzleCatalog.boardVersion - 1;
@@ -252,7 +358,7 @@ void main() {
 
   test('resume reproduces a pending pair cooldown', () async {
     final puzzle = catalog.puzzles[36];
-    final liveFirst = 'B2 B3 C3'.split(' ').map(puzzle.size.parseCell).toList();
+    final liveFirst = 'A1 B1 B2'.split(' ').map(puzzle.size.parseCell).toList();
     String? saved;
     final current = ActiveDeal(puzzle, (value) async => saved = value);
     expect(current.elements.play(liveFirst), isTrue);
@@ -423,7 +529,10 @@ void main() {
         expect(resumed.elements.refillSeed, originalSeed);
         resumed.restart();
         expect(resumed.elements.refillSeed, isNot(originalSeed));
-        expect(resumed.elements.board, puzzle.elements.opening);
+        expect(
+          resumed.elements.board,
+          ElementDeal(puzzle, refillSeed: resumed.elements.refillSeed).board,
+        );
       },
     );
   }

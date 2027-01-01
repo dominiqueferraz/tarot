@@ -10,6 +10,8 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
+import 'package:tarot_squared/fool/element_level.dart';
+
 import 'app_test.dart' show dragStroke, openPhase;
 
 void main() {
@@ -114,7 +116,7 @@ void main() {
                       )
                       .painter!
                   as ConnectedSprite;
-          expect(neighbor.previous, cell == 'D3' ? 4 : 1);
+          expect(neighbor.previous, cell == 'D3' ? 5 : 1);
           expect(neighbor.remaining, opacity);
         }
         fading = true;
@@ -123,11 +125,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(segment, findsNothing);
       for (final cell in ['D3', 'D5']) {
-        expect(frame(tester, cell), 0);
+        expect(frame(tester, cell), cell == 'D3' ? 1 : 0);
       }
       expect(
         tester.widget<Text>(find.byKey(const Key('goal-remaining-I'))).data,
-        '2',
+        '${catalog.puzzles[101].elements.goals[ElementTile.iron]! - 1}',
       );
       expect(tester.takeException(), isNull);
     },

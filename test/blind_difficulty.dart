@@ -5,6 +5,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
 import 'blind_player.dart';
+import 'blind_progression.dart';
 import 'campaign_targets.dart';
 
 Object median(List<int> values) {
@@ -21,6 +22,34 @@ Future<void> main(List<String> args) async {
       : SearchStyle.values.byName(styles.single.substring('--style='.length));
   final offsets = args.where((a) => a.startsWith('--offset='));
   final offset = offsets.isEmpty ? 0 : int.parse(offsets.single.substring(9));
+  final progress = args.where((a) => a.startsWith('--progression='));
+  if (progress.isNotEmpty) {
+    final budgets = args.where((a) => a.startsWith('--retry-budget='));
+    if (budgets.length != 1 ||
+        args.any(
+          (a) => !const [
+            '--progression=',
+            '--retry-budget=',
+            '--style=',
+            '--offset=',
+          ].any(a.startsWith),
+        )) {
+      throw ArgumentError(
+        'Expected --progression=PLAYERS --retry-budget=RETRIES_PER_PLAYER '
+        '[--offset=N] [--style=personal|standard|patterns|intentions]',
+      );
+    }
+    await runProgression(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+      players: int.parse(progress.single.substring('--progression='.length)),
+      retryBudget: int.parse(
+        budgets.single.substring('--retry-budget='.length),
+      ),
+      offset: offset,
+      style: style,
+    );
+    return;
+  }
   if (offset < 0 ||
       args.any(
         (arg) =>
@@ -35,7 +64,7 @@ Future<void> main(List<String> args) async {
   }
   final choices = args.contains('--choices');
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
-  final puzzles = PuzzleCatalog.parse(source).puzzles;
+  final puzzles = calibrationCatalog(source).puzzles;
   final reports = await runReports(
     source,
     choices ? profileAttempts : 0,
@@ -75,7 +104,7 @@ Future<void> main(List<String> args) async {
       exitCode = 1;
     }
   }
-  final misses = <String>[];
+  final summary = TargetReport();
   stdout.writeln(
     'level,group,authored_tier,compulsory_moves,move_limit,target_pct,lower_pct,upper_pct,first_wins,holdout_wins,attempts,clear_pct,status,confirmed,median_win_moves,three_star_wins,unfinished_on_losses,two_star_wins,quick_wins,median_free_moves,free_wins_le4,p05_independent_moves,median_independent_moves,independent_wins_le4,passed_score,progress_resumed,median_turns_to_progress,recovered_wins,winning_openings,top_opening_wins,lower95_pct,upper95_pct,seed_offset,retries,retry_wins,control_wins,repeat_scroll_losses,min_win_moves,min_free_moves,min_independent_moves,cleared_within_two',
   );
@@ -94,7 +123,7 @@ Future<void> main(List<String> args) async {
       );
     final rate = (a + b) / auditAttempts;
     final confirmed = target.confirmedMiss(a, b, calibrationAttempts);
-    if (confirmed) misses.add(puzzle.id);
+    summary.record(puzzle.id, target.status(rate), confirmed);
     stdout.writeln(
       [
         puzzle.id,
@@ -146,10 +175,6 @@ Future<void> main(List<String> args) async {
       ].join(','),
     );
   }
-  if (args.contains('--check') && misses.isNotEmpty) {
-    stderr.writeln(
-      'Confirmed target misses on ${misses.length} boards: ${misses.join(", ")}',
-    );
-    exitCode = 1;
-  }
+  stderr.writeln(summary);
+  if (args.contains('--check') && summary.confirmed.isNotEmpty) exitCode = 1;
 }

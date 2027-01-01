@@ -1,6 +1,6 @@
 # I · The Magician · 025–050
 
-## Playable deals · version 122
+## Playable deals · version 125
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,32 +8,32 @@ On 046 the Magician can help reach Sulfur, Scrolls, Stone and Gilding. Check the
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 025 | Normal | 6 × 7 | 36 | kitten, 6 salt, 3 scroll | 0 |
+| 025 | Normal | 6 × 7 | 36 | kitten, 4 salt, 3 scroll | 0 |
 | 026 | Normal | 7 × 6 | 29 | 3 salt, 7 sulfur, 40 gilding | 4 |
-| 027 | Normal | 7 × 7 | 36 | 3 salt, 5 sulfur, 3 scroll, 11 coin | 0 |
-| 028 | Normal | 8 × 8 | 27 | 3 salt, 7 sulfur, 60 gilding, 13 sword | 0 |
-| 029 | Normal | 6 × 7 | 26 | 6 salt, 10 sulfur, 3 stone | 0 |
-| 030 | Normal | 6 × 6 | 36 | 13 salt, 13 sulfur, 4 stone, 8 wand | 0 |
+| 027 | Normal | 7 × 7 | 36 | 3 salt, 5 sulfur, 3 scroll, 13 coin | 0 |
+| 028 | Normal | 8 × 8 | 36 | 4 salt, 4 sulfur, 60 gilding, 13 sword | 0 |
+| 029 | Normal | 6 × 7 | 36 | 4 salt, 4 sulfur, 3 stone | 0 |
+| 030 | Normal | 6 × 6 | 36 | 4 salt, 5 sulfur, 4 stone, 8 wand | 0 |
 | 031 | Normal | 8 × 7 | 36 | 3 salt, 5 sulfur, 50 gilding, 13 sword | 0 |
-| 032 | Normal | 7 × 7 | 31 | 3 salt, 3 sulfur, 3 scroll, 13 cup | 0 |
-| 033 | Normal | 6 × 7 | 30 | kitten, 7 salt, 8 sulfur, 3 stone | 0 |
-| 034 | Normal | 8 × 6 | 36 | 5 salt, 3 sulfur, 3 scroll | 2 |
-| 035 | Hard | 7 × 8 | 24 | 3 sulfur, 52 gilding, 3 salt, 10 sword | 0 |
+| 032 | Normal | 7 × 7 | 36 | 4 salt, 5 sulfur, 4 scroll, 13 cup | 0 |
+| 033 | Normal | 6 × 7 | 33 | kitten, 7 salt, 8 sulfur, 3 stone | 0 |
+| 034 | Normal | 8 × 6 | 36 | 7 salt, 5 sulfur, 4 scroll | 2 |
+| 035 | Hard | 7 × 8 | 24 | 3 sulfur, 52 gilding, 3 salt, 12 sword | 0 |
 | 036 | Normal | 7 × 6 | 34 | 10 salt, 11 sulfur, 3 stone, 13 coin | 1 |
-| 037 | Normal | 6 × 7 | 29 | 3 salt, 6 sulfur, 39 gilding, 13 sword | 0 |
-| 038 | Normal | 8 × 8 | 36 | 3 salt, 3 scroll, 3 stone, 4 sulfur | 0 |
-| 039 | Normal | 7 × 6 | 31 | 3 salt, 5 sulfur, 3 scroll | 0 |
+| 037 | Normal | 6 × 7 | 34 | 3 salt, 5 sulfur, 39 gilding, 13 sword | 0 |
+| 038 | Normal | 8 × 8 | 36 | 4 salt, 5 scroll, 5 stone, 6 sulfur | 0 |
+| 039 | Normal | 7 × 6 | 36 | 6 salt, 8 sulfur, 4 scroll | 0 |
 | 040 | Normal | 7 × 7 | 36 | kitten, 4 sulfur, 3 scroll, 3 salt | 0 |
-| 041 | Normal | 6 × 6 | 36 | 3 salt, 3 scroll, 3 sulfur, 34 gilding | 0 |
+| 041 | Normal | 6 × 6 | 36 | 5 salt, 5 scroll, 6 sulfur, 34 gilding | 0 |
 | 042 | Hard | 6 × 7 | 24 | 3 sulfur, 5 salt, 4 stone, 3 scroll | 0 |
-| 043 | Normal | 7 × 7 | 34 | 3 salt, 4 sulfur, 3 scroll | 2 |
-| 044 | Normal | 6 × 7 | 36 | 5 sulfur, 3 scroll, 3 salt, 3 stone | 0 |
-| 045 | Normal | 7 × 6 | 26 | 3 salt, 4 sulfur, 3 scroll | 1 |
-| 046 | Normal | 7 × 7 | 36 | 3 sulfur, 3 scroll, 3 stone, 45 gilding | 0 |
-| 047 | Normal | 6 × 7 | 24 | kitten, 4 sulfur, 3 salt, 3 scroll | 0 |
+| 043 | Normal | 7 × 7 | 36 | 4 salt, 6 sulfur, 4 scroll | 2 |
+| 044 | Normal | 6 × 7 | 36 | 5 sulfur, 3 scroll, 4 salt, 5 stone | 0 |
+| 045 | Normal | 7 × 6 | 36 | 6 salt, 6 sulfur, 5 scroll | 1 |
+| 046 | Normal | 7 × 7 | 36 | 5 sulfur, 4 scroll, 4 stone, 45 gilding | 0 |
+| 047 | Normal | 6 × 7 | 34 | kitten, 4 sulfur, 3 salt, 3 scroll | 0 |
 | 048 | Normal | 8 × 8 | 36 | 8 salt, 3 scroll, 7 sulfur, 53 gilding | 0 |
-| 049 | Extra Hard | 7 × 7 | 15 | 3 salt, 47 gilding, 3 sulfur, 3 scroll | 0 |
-| 050 | Normal | 8 × 8 | 36 | 3 sulfur, 3 scroll, 4 salt, 58 gilding | 0 |
+| 049 | Extra Hard | 7 × 7 | 15 | 5 salt, 47 gilding, 4 sulfur, 5 scroll | 0 |
+| 050 | Normal | 8 × 8 | 36 | 6 sulfur, 5 scroll, 4 salt, 58 gilding | 0 |
 
 On 025, compare a free kitten step toward the highest exposed rank with a deliberate escort. The three Scrolls at C1, D1 and E1 cover both opening Salt grains and a Coin.
 
@@ -128,7 +128,7 @@ The following checks and device results describe earlier versions of the deals.
 
 Before the one-stud change, 036 cleared 403 of 512 blind attempts at 26 moves. On 043 the original Sulfur goal produced 227 clears in 512 attempts. Reducing the goal by one brought that to 261 of 512 at the Hard move limit. Both reference routes cleared by touch on the Tarot Duo iOS simulator in English with engraved cards and returned to the path.
 
-[Saved strokes](../../test/magician_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
+[Saved strokes](../../test/element_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
@@ -165,7 +165,7 @@ The printshop opens with the Magician and the guided Transmute. A saved route us
 
 ### Earlier replay and balance evidence
 
-Each row starts from a fresh deal with its fixed seed. The first two routes choose different openings after the guide. The recovery passes up available progress and reaches a later scoring stroke. The loss reaches the move limit with the listed quotas outstanding. Every deal also has a saved win on its final move. The reported two independent samples each use 512 limited-scan players. The full-board search ran 128 additional seeds per level. These simulations measure the authored boards. Unaided first attempts are still needed to decide whether the path needs extra practice levels. [Chapter routes](../../test/magician_replays.dart) · [Calibration rules](../../test/element_campaign_test.dart)
+Each row starts from a fresh deal with its fixed seed. The first two routes choose different openings after the guide. The recovery passes up available progress and reaches a later scoring stroke. The loss reaches the move limit with the listed quotas outstanding. Every deal also has a saved win on its final move. The reported two independent samples each use 512 limited-scan players. The full-board search ran 128 additional seeds per level. These simulations measure the authored boards. Unaided first attempts are still needed to decide whether the path needs extra practice levels. [Chapter routes](../../test/element_replays.dart) · [Calibration rules](../../test/element_campaign_test.dart)
 
 | Level | Clear / alternate / recovery, moves | Win on final move | Loss still needs | Limited-scan wins, calibration / verification |
 |---|---:|---:|---|---:|

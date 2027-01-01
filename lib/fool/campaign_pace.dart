@@ -1,22 +1,102 @@
 import 'dart:math';
 
+import 'element_deal.dart';
 import 'element_level.dart';
 import 'puzzle_definition.dart';
 
 extension CampaignGoals on PuzzleCatalog {
   void validateGoalQuantities() {
-    for (final puzzle in puzzles) {
-      for (final pace in RefillPace.values) {
-        final quantities = pace.targets(puzzle).elements.goals.values;
-        if (quantities.any((value) => value < 3)) {
+    for (final pace in RefillPace.values) {
+      final history = _GoalHistory();
+      for (final puzzle in puzzles) {
+        final goals = pace.targets(puzzle).elements.goals;
+        try {
+          history.add(goals);
+        } on FormatException catch (error) {
           throw FormatException(
-            'Puzzle ${puzzle.id} at ${pace.name} needs at least three per goal.',
+            'Puzzle ${puzzle.id} at ${pace.name}: ${error.message}',
           );
         }
-        if (quantities.length > 1 &&
-            quantities.every((v) => v == quantities.first)) {
+      }
+      history.checkDistribution(pace);
+    }
+    for (final puzzle in puzzles) {
+      for (final pace in RefillPace.values) {
+        final adjusted = pace.targets(puzzle);
+        final level = adjusted.elements;
+        final deal = ElementDeal(adjusted, pace: pace);
+        for (final goal in level.goals.keys.where(level.refills)) {
+          final stock = deal.board.where((t) => t.goalKey == goal).length;
+          if (stock + (deal.progress[goal] ?? 0) >= level.goals[goal]!) {
+            throw FormatException(
+              'Puzzle ${puzzle.id} at ${pace.name}: ${goal.name} needs arrivals.',
+            );
+          }
+        }
+      }
+    }
+  }
+}
+
+class _GoalHistory {
+  final _recent = <List<int>>[];
+  final _appearances = <ElementTile, List<int>>{};
+
+  void add(Map<ElementTile, int> goals) {
+    final values = goals.values.toList()..sort();
+    final distinct = values.toSet();
+    if (values.first < 3) {
+      throw const FormatException('Each goal needs at least three.');
+    }
+    if (distinct.length < (values.length >= 4 ? 3 : min(2, values.length)) ||
+        distinct.any((n) => values.where((v) => v == n).length > 2)) {
+      throw FormatException('Insufficient variety in $values.');
+    }
+    if (_recent.reversed
+        .take(2)
+        .any((row) => row.join(',') == values.join(','))) {
+      throw FormatException(
+        'Repeated starting quantities $values within three levels.',
+      );
+    }
+    if (_recent.length >= 3) {
+      for (final n in distinct) {
+        if (_recent.reversed.take(3).every((row) => row.contains(n))) {
+          throw FormatException('Four consecutive levels include $n.');
+        }
+      }
+    }
+    for (final entry in goals.entries) {
+      final past = _appearances[entry.key] ??= [];
+      if (past.length >= 3 &&
+          past.reversed.take(3).every((n) => n == entry.value)) {
+        throw FormatException(
+          '${entry.key.name} repeats ${entry.value} on four appearances.',
+        );
+      }
+      past.add(entry.value);
+    }
+    _recent.add(values);
+    if (_recent.length == 10) {
+      final counters = _recent.expand((row) => row);
+      if (_recent.where((row) => row.contains(3)).length > 6 ||
+          counters.where((n) => n == 3).length * 4 > counters.length) {
+        throw const FormatException(
+          'Too many targets of three in the last ten levels.',
+        );
+      }
+      _recent.removeAt(0);
+    }
+  }
+
+  void checkDistribution(RefillPace pace) {
+    for (final entry in _appearances.entries) {
+      final values = entry.value;
+      for (final n in values.toSet()) {
+        final count = values.where((v) => v == n).length;
+        if (count > (2 * values.length + 2) ~/ 3) {
           throw FormatException(
-            'Puzzle ${puzzle.id} at ${pace.name} needs varied goal quantities.',
+            '${entry.key.name} at ${pace.name} uses $n on $count of ${values.length} appearances.',
           );
         }
       }
@@ -157,6 +237,32 @@ enum _Result { loss, narrow, steady, comfortable, fast, exceptional }
 
 typedef _Attempt = ({_Result result, bool shapes});
 
+class CampaignLaunch {
+  CampaignLaunch(PuzzleDefinition puzzle, CampaignPace? history)
+    : this.atPace(
+        puzzle,
+        history?.paceFor(puzzle) ?? RefillPace.standard,
+        history?.practicedShapes ?? false,
+      );
+
+  CampaignLaunch.atPace(
+    PuzzleDefinition original,
+    this.pace,
+    this.practicedShapes,
+  ) : puzzle = pace.targets(original);
+
+  final PuzzleDefinition puzzle;
+  final RefillPace pace;
+  final bool practicedShapes;
+
+  ElementDeal start({required int? refillSeed}) => ElementDeal(
+    puzzle,
+    pace: pace,
+    practicedShapes: practicedShapes,
+    refillSeed: refillSeed,
+  );
+}
+
 class CampaignPace {
   CampaignPace({List<String>? saved, this.save}) {
     if (saved == null || saved.isEmpty) return;
@@ -294,6 +400,14 @@ class CampaignPace {
     if (moves <= comfortable) return _Result.comfortable;
     return moves <= puzzle.twoStarMoves ? _Result.steady : _Result.narrow;
   }
+
+  void recordDeal(ElementDeal deal) => record(
+    deal.puzzle,
+    deal.moves,
+    won: deal.won,
+    outstanding: deal.outstanding,
+    combinations: deal.combinations,
+  );
 
   void record(
     PuzzleDefinition puzzle,

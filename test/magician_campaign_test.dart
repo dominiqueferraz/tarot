@@ -6,7 +6,6 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'element_replays.dart';
-import 'magician_replays.dart' show magicianReplays;
 
 void main() {
   final catalog = PuzzleCatalog.parse(
@@ -55,14 +54,20 @@ void main() {
       wild.cardDestinations(path.take(3).toList()),
       isNot(contains(stamp)),
     );
-    expect(wild.options().any((s) => s.path.last == stamp), isFalse);
+    for (final option in wild.options().where((s) => s.path.last == stamp)) {
+      expect(option.kind, ElementMove.make);
+      expect(
+        option.path.take(option.path.length - 1).map((i) => wild.board[i]),
+        everyElement(isIn([ElementTile.cup, ElementTile.wild])),
+      );
+    }
   });
 
   test('shapes leave stamps blank and only matching blasts fill them', () {
     final puzzle = catalog.puzzles.singleWhere((p) => p.id == '039');
     final at = puzzle.size.parseCell;
     final stamp = at('B2');
-    final rectangle = 'A2 C2 C3 A3 A2'.split(' ').map(at).toList();
+    final rectangle = 'A1 B1 B3 A3 A1'.split(' ').map(at).toList();
     for (final suit in ElementTile.values.where((t) => t.pip)) {
       final deal = ElementDeal(puzzle);
       for (final cell in rectangle) {
@@ -195,7 +200,9 @@ void main() {
 
   test('workshop refills do not deal powers', () {
     const trumps = [ElementTile.fool, ElementTile.magician];
-    for (final id in magicianReplays.keys) {
+    for (final id in elementReplays.keys.where(
+      (id) => int.parse(id) >= 25 && int.parse(id) <= 50,
+    )) {
       final p = catalog.puzzles[int.parse(id) - 1];
       final deal = ElementDeal(p);
       for (final step in elementReplays[id]!['clear']!.split(';')) {

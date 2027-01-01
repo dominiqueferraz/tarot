@@ -139,7 +139,13 @@ void main() {
         expect(puzzle.masked, isNotEmpty, reason: puzzle.id);
         expect(puzzle.elements.goals.keys.any((t) => t.pip), isTrue);
       } else {
-        expect(kinds, contains('obstacle'), reason: puzzle.id);
+        expect(
+          kinds.contains('obstacle') ||
+              puzzle.masked.isNotEmpty ||
+              puzzle.elements.triangles.isNotEmpty,
+          isTrue,
+          reason: puzzle.id,
+        );
       }
     }
   });
@@ -251,7 +257,9 @@ void main() {
   });
 
   test('every obstacle has varied authored goals across its levels', () {
-    for (final row in registry.where((r) => r[2] == 'obstacle')) {
+    for (final row in registry.where(
+      (r) => const {'floor', 'obstacle'}.contains(r[2]),
+    )) {
       final goal = ElementTile.values.byName(row.first);
       final counts = {for (final p in puzzles) ?p.elements.goals[goal]};
       expect(counts.length, greaterThan(1), reason: goal.name);
@@ -260,7 +268,7 @@ void main() {
 
   test('the complexity ramp counts every removable obstacle once', () {
     final obstacles = registry
-        .where((r) => r[2] == 'obstacle')
+        .where((r) => const {'floor', 'obstacle'}.contains(r[2]))
         .map((r) => r.first)
         .toSet();
     for (final (i, p) in puzzles.indexed) {
@@ -641,7 +649,7 @@ void main() {
 
   test('live clears resolve all planned obstacles and directional targets', () {
     final obstacles = registry
-        .where((row) => row[2] == 'obstacle')
+        .where((row) => const {'floor', 'obstacle'}.contains(row[2]))
         .map((row) => row.first)
         .toSet();
     final seen = <String>{};
@@ -792,7 +800,9 @@ void main() {
 
   test('obstacles recur during practice and return to rotation', () {
     for (final row in registry.where(
-      (r) => r[2] == 'obstacle' && int.parse(r[1]) <= puzzles.length,
+      (r) =>
+          const {'floor', 'obstacle'}.contains(r[2]) &&
+          int.parse(r[1]) <= puzzles.length,
     )) {
       final name = row.first;
       final deals = mixes.map((m) => m.contains(name)).toList();
@@ -804,7 +814,9 @@ void main() {
       final forced =
           registry
               .where(
-                (r) => r[2] == 'obstacle' && int.parse(r[1]) <= puzzles.length,
+                (r) =>
+                    const {'floor', 'obstacle'}.contains(r[2]) &&
+                    int.parse(r[1]) <= puzzles.length,
               )
               .map((r) => int.parse(r[1]))
               .toList()

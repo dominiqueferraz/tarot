@@ -41,22 +41,19 @@ void main() {
   });
 
   test(
-    '077 can collect both metals while the Scroll blocks the Coin rectangle',
+    '077 keeps covered Copper inert while a second pair can be collected',
     () {
-      final harvest = deal(77), wait = deal(77);
-      expect(harvest.play(stroke(harvest, 'C5 D5')), isTrue);
-      expect(harvest.progress[ElementTile.copperOre], 2);
-      const rectangle = 'A3 C3 C5 A5 A3';
-      expect(wait.inspect(stroke(wait, rectangle)), isNull);
-      expect(wait.play(stroke(wait, 'E1 F1')), isTrue);
-      expect(tile(wait, 'C5'), ElementTile.coin);
-      expect(wait.progress[ElementTile.copperOre], isNull);
-      expect(wait.inspect(stroke(wait, rectangle)), isNull);
-      expect(wait.scrolls.remove(wait.size.parseCell('B3')), isTrue);
-      expect(
-        wait.inspect(stroke(wait, rectangle))?.kind,
-        ElementMove.rectangle,
-      );
+      final d=deal(77);
+      final host=d.size.parseCell('D5');
+      expect(d.scrolls,contains(host));
+      expect(d.board[host].isCopper,isTrue);
+      expect(d.inspect(stroke(d,'C5 D5')),isNull);
+      for(final step in ['E1 F1','C3 C4 B4','B2 A2 A3','A1 B1']){
+        expect(d.play(stroke(d,step)),isTrue);
+      }
+      expect(d.progress[ElementTile.copperOre],2);
+      expect(d.scrolls,contains(host));
+      expect(d.board[host].isCopper,isTrue);
     },
   );
 
@@ -79,7 +76,7 @@ void main() {
     expect(blast.firstImpact, containsAll([at('D3'), at('D7')]));
     expect(blast.resolutions.map((wave) => wave.origin), [at('B5'), at('D7')]);
     expect(d.play([at('B5')]), isTrue);
-    expect(d.shutters, contains(at('D4')));
+    expect(d.shutters, contains(at('E4')));
     expect(d.openShutters, isEmpty);
     expect(d.progress[ElementTile.copperOre], isNull);
   });
@@ -104,9 +101,11 @@ void main() {
   });
   test('099 offers an immediate nursery cut or a different opening', () {
     final opening = deal(99);
-    final vine = opening.size.parseCell('D7');
+    final vine = opening.size.parseCell('E5');
     expect(opening.vines, contains(vine));
-    final cuts = <bool>{};
+    final cut=deal(99);
+    expect(cut.play(stroke(cut,'D4 D5 E5')),isTrue);
+    final cuts = <bool>{!cut.vines.contains(vine)};
     for (final move in opening.options(traceDepth: 6)) {
       final run = deal(99);
       expect(run.play(move.path), isTrue);
@@ -136,12 +135,13 @@ void main() {
       expect(d.inspect(stroke(d, 'A3 B3 C3 D3 E3'))?.kind, ElementMove.make);
       expect(d.play(stroke(d, 'A3 B3 C3 D3 D4')), isTrue);
       expect(tile(d, 'D4'), ElementTile.wand4);
-      expect(d.play(stroke(d, 'D5 D6')), isTrue);
+      expect(d.play(stroke(d, 'D6 D7')), isTrue);
       expect(tile(d, 'D4'), ElementTile.wand4);
       expect(d.presses, contains(at('D4')));
       expect(d.inspect([at('D4')])!.firstImpact, contains(at('F4')));
       expect(d.play([at('D4')]), isTrue);
-      expect(d.wallStrengthAt(at('F4')), 2);
+      expect(d.pendingUnits(ElementTile.stone),2);
+      expect(d.wallStrengthAt(at('F4')), 0);
       expect(d.progress[ElementTile.stone], isNull);
       expect(d.presses, isNot(contains(at('D4'))));
     },

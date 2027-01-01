@@ -28,6 +28,7 @@ void main() {
           t.reaction.name,
           t.scoring.name,
           t.target.name,
+          t.supply.name,
         ].join(','),
       ),
       orderedEquals(rows),
@@ -101,6 +102,7 @@ void main() {
       'element': {ObjectFamily.element},
       'arcana': {ObjectFamily.trump},
       'obstacle': {ObjectFamily.obstacle},
+      'floor': {ObjectFamily.floor},
     };
     for (final line in File(
       'docs/levels/mechanics.csv',

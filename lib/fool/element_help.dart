@@ -15,8 +15,7 @@ class _HelpMove {
             cell: deal.inheritedTile(stroke.path, cell),
       },
       beforeStrength = {
-        for (final cell in deal.level.stones.keys)
-          cell: deal.wallStrengthAt(cell),
+        for (final cell in deal.wallCells) cell: deal.wallStrengthAt(cell),
       } {
     deal.play(stroke.path);
     afterPuzzle = deal.puzzle.oriented(deal.level, deal.masked);
@@ -27,8 +26,7 @@ class _HelpMove {
     afterInk = _ink(deal);
     afterPresses = Set.of(deal.presses);
     afterStrength = {
-      for (final cell in deal.level.stones.keys)
-        cell: deal.wallStrengthAt(cell),
+      for (final cell in deal.wallCells) cell: deal.wallStrengthAt(cell),
     };
     falls = Map.of(deal.fallRows);
   }
@@ -308,7 +306,8 @@ class _HelpMove {
           final applies = switch (topic) {
             HelpMechanic.elementShutter => result.openShutters.isNotEmpty,
             HelpMechanic.elementFlower =>
-              result.flowers.length < deal.flowers.length,
+              result.flowers.length + result.pendingUnits(ElementTile.flower) <
+                  deal.flowers.length + deal.pendingUnits(ElementTile.flower),
             HelpMechanic.elementGilding =>
               result.gilded.length > deal.gilded.length,
             HelpMechanic.elementCanal => result.canalGates.any(
@@ -628,6 +627,10 @@ class _ElementDemo extends StatelessWidget {
                                                     : (refill?.bellMarks ??
                                                           move.beforeBells)[i]) ??
                                                 0,
+                                            hits: wave?.bellHits(i) ?? 0,
+                                            strike: !landed && wave != null && wave.echoes.containsKey(i)
+                                                ? AlwaysStoppedAnimation(phase)
+                                                : null,
                                           ),
                                         )
                                       : board[i] == ElementTile.stone

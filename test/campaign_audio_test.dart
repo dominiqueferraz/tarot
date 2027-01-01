@@ -17,8 +17,8 @@ import 'package:tarot_squared/lives.dart';
 import 'package:tarot_squared/game_audio.dart';
 import 'package:tarot_squared/main.dart';
 
-import 'element_replays.dart';
-import 'companion_replays.dart';
+import 'current_clear.dart';
+import 'campaign_audio_checks.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -249,33 +249,6 @@ void main() {
     }
   });
 
-  for (final showSpread in [true, false]) {
-    test('Lead only sounds on a fall or delivery with spread $showSpread', () {
-      for (final puzzle in catalog.puzzles.where((p) => p.scene.isChariot)) {
-        final deal = ElementDeal(puzzle);
-        for (final text
-            in (puzzle.elements.hasCompanion
-                    ? companionReplays[puzzle.id]!.first
-                    : elementReplays[puzzle.id]!['clear']!)
-                .split(';')) {
-          final path = text.split(' ').map(deal.size.parseCell).toList();
-          final before = [
-            for (final (i, tile) in deal.board.indexed)
-              if (tile == ElementTile.lead) i,
-          ];
-          final leadRows = remainingLeadRows(deal);
-          expect(deal.play(path, showSpread: showSpread), isTrue);
-          final moved = before.any((i) => deal.board[i] != ElementTile.lead);
-          expect(
-            leadLanding(deal, leadRows),
-            moved ? BoardSound.leadDrop : null,
-            reason: '${puzzle.id} $text',
-          );
-        }
-      }
-    });
-  }
-
   test('the guided moves keep their own material and power cues', () {
     for (final (phase, sound) in [
       (39, BoardSound.stamp),
@@ -421,137 +394,44 @@ void main() {
   });
 
   test('wave sounds follow the resolved campaign moves and refills', () {
-    final heard = <BoardSound>{};
-    final moves = <ElementMove>{};
+    final coverage = CampaignAudioCoverage();
+    void check(ElementDeal deal, CurrentClear clear) {
+      final play = coverage.forDeal(
+        deal,
+        checkLead: deal.puzzle.scene.isChariot,
+      );
+      clear.steps.forEach(play);
+      expect(deal.won, isTrue, reason: deal.puzzle.id);
+    }
+
     for (final puzzle in catalog.puzzles) {
-      final routes = puzzle.elements.hasCompanion
-          ? companionReplays[puzzle.id]!
-          : elementReplays[puzzle.id]!.entries
-                .where((entry) => entry.key != 'loss')
-                .map((entry) => entry.value);
-      for (final route in routes.toSet()) {
-        final player = CascadeSounds(int.parse(puzzle.id));
-        final deal = ElementDeal(puzzle);
-        for (final text in route.split(';')) {
-          final path = text.split(' ').map(deal.size.parseCell).toList();
-          final move = deal.inspect(path)!;
-          moves.add(move.kind);
-          final waves = player.stroke(deal, move, Duration.zero);
-          if (move.isShape) {
-            expect(
-              waves.first.lead.sound,
-              move.kind == ElementMove.diamond
-                  ? BoardSound.diamond
-                  : BoardSound.shape,
-            );
-          }
-          expect(
-            waves.length,
-            move.resolutions.isEmpty ? 1 : move.resolutions.length,
-          );
-          expect(
-            waves
-                .where(
-                  (wave) =>
-                      wave.detail != null && wave.detail?.sound.rings != true,
-                )
-                .length,
-            lessThanOrEqualTo(1),
-          );
-          for (final (index, wave) in waves.indexed) {
-            if (move.resolutions.isNotEmpty) {
-              final resolution = move.resolutions[index];
-              final board = resolution.refillBefore?.board ?? deal.board;
-              expect(
-                wave.detail?.sound.rings == true,
-                resolution.targets.any((i) => board[i] == ElementTile.bell),
-              );
-            }
-            expect(wave.lead.layer, SoundLayer.lead);
-            heard.add(wave.lead.sound);
-            if (wave.detail case final detail?) {
-              expect(detail.layer, SoundLayer.detail);
-              expect(detail.sound, isNot(wave.lead.sound));
-              heard.add(detail.sound);
-            }
-          }
-          if (move.kind == ElementMove.advance) {
-            expect(waves.first.lead.sound, BoardSound.advance);
-            expect(waves.first.lead.speed, 1);
-          }
-          final compact = reducedWave(waves);
-          expect(
-            compact.detail,
-            waves.map((w) => w.detail).nonNulls.firstOrNull,
-          );
-          final opening = waves.first.lead.sound;
-          expect(
-            compact.lead,
-            opening == BoardSound.ceramic || opening == BoardSound.bubble
-                ? waves.last.lead
-                : waves.first.lead,
-          );
-          final leadRows = remainingLeadRows(deal);
-          final ink = inkBeforeFall(deal, move);
-          expect(deal.play(path, showSpread: true), isTrue, reason: puzzle.id);
-          if (inkSound(ink, deal.stains) case final sound?) heard.add(sound);
-          if (leadLanding(deal, leadRows) case final sound?) heard.add(sound);
-          if (settlementSound(deal) case final sound?) heard.add(sound);
-          if (deal.lastSpread case final spread?) {
-            heard.add(player.spread(spread, Duration.zero)!.sound);
-          }
-        }
-        expect(deal.won, isTrue, reason: puzzle.id);
-      }
+      final clear = findCurrentClear(puzzle);
+      check(ElementDeal(puzzle, refillSeed: clear.seed), clear);
     }
-    final archive = ElementDeal(catalog.puzzles[55]);
-    final book = archive.board.indexWhere((tile) => tile.pip);
-    archive.board[book] = ElementTile.popessRow;
-    final sweep = CascadeSounds(56)
-        .stroke(archive, archive.inspect([book])!, Duration.zero);
-    expect(sweep.first.lead.sound, BoardSound.sweepRow);
-    heard.add(sweep.first.lead.sound);
-    final blast = CascadeSounds(52).spread((
-      board: archive.board,
-      scrolls: {},
-      halfOpenScrolls: {},
-      inscriptions: {},
-      falls: {},
-      converted: {},
-      evaporated: null,
-      flames: {},
-      explosions: {book},
-      ironHits: {},
-    ), Duration.zero);
-    expect(blast?.sound, BoardSound.explosion);
-    heard.add(blast!.sound);
-    final quarry = ElementDeal(catalog.puzzles[35]);
-    final column = quarry.size.parseCell('C1');
-    quarry.board[column] = ElementTile.popessColumn;
-    final hit = CascadeSounds(31)
-        .stroke(quarry, quarry.inspect([column])!, Duration.zero);
-    expect(hit.first.detail?.sound, BoardSound.stone);
-    heard.add(hit.first.detail!.sound);
-    expect(moves, containsAll(ElementMove.values));
-    for (final animal in Companion.values) {
-      final cues = CompanionSounds(animal, 2);
-      heard.add(cues.advance(.45, arriving: true)!.sound);
-      heard.add(cues.advance(1, arriving: true)!.sound);
-    }
-    expect(BoardSound.values.toSet().difference(heard), {
-      BoardSound.charge,
-      BoardSound.clear,
-      BoardSound.fail,
-      BoardSound.wheel,
-      BoardSound.select,
-      BoardSound.place,
-      BoardSound.award,
-      BoardSound.undo,
-      BoardSound.miss,
-      BoardSound.squareClose,
-      BoardSound.diamondClose,
-    });
-  });
+    final (puzzle, opening) = catalog.puzzles
+        .where((p) => p.elements.goals.containsKey(ElementTile.mirror))
+        .expand(
+          (p) => ElementDeal(p)
+              .options(traceDepth: 2)
+              .where(
+                (move) =>
+                    move.kind == ElementMove.sweep &&
+                    move.resolutions.singleOrNull?.reflectedPaths.isNotEmpty ==
+                        true,
+              )
+              .map((move) => (p, move.path)),
+        )
+        .first;
+    final reflected = findCurrentClear(puzzle, opening: opening);
+    final deal = ElementDeal(puzzle, refillSeed: reflected.seed);
+    final player = CascadeSounds(int.parse(puzzle.id));
+    final wave = player
+        .stroke(deal, deal.inspect(opening)!, Duration.zero)
+        .single;
+    expect(wave.detail?.sound, BoardSound.reflect, reason: puzzle.id);
+    check(deal, reflected);
+    coverage.verify(catalog.puzzles);
+  }, timeout: const Timeout(Duration(minutes: 3)));
 
   test('phrases answer in both voices and land on the cue tonic', () {
     for (var phase = 1; phase <= catalog.puzzles.length; phase++) {

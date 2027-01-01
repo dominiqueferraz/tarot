@@ -69,19 +69,209 @@ void main() {
 
   test('visible side contacts and incoming hits predict new gold', () {
     final d = ElementDeal(puzzles[20]);
+    d.board[0] = d.board[1] = d.board[2] = ElementTile.cup;
+    d.board[4] = ElementTile.cup4;
+    for (final (gold, path, connected) in [
+      (2, [1, 0], true),
+      (2, [0, 1], true),
+      (8, [0, 1, 2], true),
+      (9, [0, 1], false),
+    ]) {
+      d.gilded
+        ..clear()
+        ..add(gold);
+      final trace = d.inspect(path)!;
+      final estimate = gildingEstimate(visible(d), path, trace.firstImpact);
+      expect(estimate, connected ? path.toSet() : <int>{});
+      expect(estimate, d.gildingWave(trace, 0).difference(d.gilded));
+    }
     d.gilded
       ..clear()
       ..add(2);
-    d.board[0] = d.board[1] = ElementTile.cup;
-    d.board[4] = ElementTile.cup4;
     final view = visible(d);
-    expect(gildingEstimate(view, [1, 0], {1, 0}), {1, 0});
-    expect(gildingEstimate(view, [0, 1], {0, 1}), {0, 1});
     final shot = d.inspect([4])!;
     expect(
       gildingEstimate(view, [4], shot.firstImpact),
       d.gildingWave(shot, 0).difference(d.gilded),
     );
+  });
+
+  test('only exposed Stone shows its remaining studs', () {
+    final strengths = <int>{};
+    for (final puzzle in puzzles.where((p) => p.elements.stones.isNotEmpty)) {
+      final deal = ElementDeal(puzzle, refillSeed: 0);
+      final view = visible(deal);
+      final hidden = visible(deal, null, deal.wallCells.toSet());
+      expect(hidden.size.wallStrength, isEmpty);
+      for (final i in deal.wallCells) {
+        if (deal.covered(i)) {
+          expect(view.size.wallStrength, isNot(contains(i)));
+          continue;
+        }
+        strengths.add(deal.wallStrengthAt(i));
+        expect(view.size.durability(i, view.board[i]), deal.wallStrengthAt(i));
+        expect(hidden.board[i], Tile.water);
+      }
+    }
+    expect(strengths, containsAll([1, 3]));
+  });
+
+  test('gilding reaches the visible Ink surface without exposing its host', () {
+    final deal = ElementDeal(puzzles[164], refillSeed: 0);
+    final view = visible(deal);
+    final path = ['D1', 'E1', 'E2', 'E3'].map(deal.size.parseCell).toList();
+    expect(view.board[path.last], Tile.water);
+    expect(view.size.stains, contains(path.last));
+    final estimate = gildingEstimate(view, path, path.toSet());
+    expect(estimate, contains(path.last));
+    expect(deal.play(path), isTrue);
+    expect(deal.gilded.difference(view.size.gilded), estimate);
+    expect(visible(deal).board[path.last], Tile.tin);
+    expect(deal.progress[ElementTile.tin] ?? 0, 0);
+  });
+
+  test('Tin and Silver include recursive hits without double credit', () {
+    final deal = ElementDeal(puzzles[198], refillSeed: 0);
+    final view = visible(deal);
+    for (final cells in [
+      ['B5', 'B6', 'C6'],
+      ['F7', 'F6', 'G6'],
+    ]) {
+      final path = cells.map(deal.size.parseCell).toList();
+      final estimate = reactionEstimate(view, path);
+      expect(estimate, containsAll(['B6', 'G6'].map(deal.size.parseCell)));
+      expect(estimate, deal.inspect(path)!.resolutions.single.targets);
+    }
+  });
+
+  test('falling pieces skip fixed Shutters and carry their Scrolls', () {
+    final deal = ElementDeal(puzzles[56], refillSeed: 0);
+    final view = visible(deal);
+    final cell = deal.size.parseCell;
+    final path = [cell('E4'), cell('F4')];
+    final destinations = fallEstimate(view, path.toSet());
+    expect(view.size.shutters, contains(cell('F2')));
+    expect(destinations[cell('F2')], cell('F2'));
+    expect(destinations[cell('F1')], cell('F3'));
+    expect(destinations[cell('F3')], cell('F4'));
+    expect(deal.play(path), isTrue);
+    final settled = visible(deal);
+    expect(settled.size.shutters, contains(cell('F2')));
+    for (final source in [cell('F1'), cell('F3')]) {
+      final target = destinations[source]!;
+      expect(settled.board[target], view.board[source]);
+      expect(deal.fallRows[target], (target - source) ~/ view.size.columns);
+    }
+
+    final scroll = ElementDeal(puzzles[12], refillSeed: 0);
+    final before = visible(scroll);
+    final outline = ['C2', 'E2', 'E3', 'C3', 'C2']
+        .map(scroll.size.parseCell)
+        .toList();
+    final holes = outline.toSet();
+    final host = scroll.size.parseCell('C1');
+    final landing = fallEstimate(before, holes)[host];
+    expect(landing, scroll.size.parseCell('C3'));
+    expect(before.size.scrolls, contains(host));
+    expect(scroll.play(outline), isTrue);
+    final after = visible(scroll);
+    expect(after.size.scrolls, contains(landing));
+    expect(after.size.scrolls, isNot(contains(host)));
+  });
+
+  test('three visible Vines receive all three Flower seeds', () {
+    final deal = ElementDeal(puzzles[211], refillSeed: 0);
+    final view = visible(deal);
+    final path = ['D8', 'C8', 'B8'].map(deal.size.parseCell).toList();
+    final estimate = cascadeEstimate(view, path, path);
+    final wave = deal.inspect(path)!.resolutions.single;
+    expect(wave.seedFlights[path.last]!.toSet(), view.size.vines);
+    expect(estimate.gains[Tile.vine], 3);
+    expect(estimate.gains[Tile.flower], 1);
+    expect(estimate.echoes, isEmpty);
+    expect(deal.play(path), isTrue);
+    expect(deal.progress[ElementTile.vine], estimate.gains[Tile.vine]);
+    expect(deal.progress[ElementTile.flower], estimate.gains[Tile.flower]);
+  });
+
+  ElementDeal flowerAndBell(int marks, int owed) {
+    final deal = ElementDeal(puzzles[212], refillSeed: 0);
+    final bell = deal.bellMarks.keys.single;
+    deal.bellMarks[bell] = marks;
+    final total = deal.level.goals[ElementTile.bell]!;
+    deal.progress[ElementTile.bell] = total - owed;
+    deal.vines
+      ..clear()
+      ..add(deal.size.parseCell('D4'));
+    for (final (i, t) in deal.board.indexed) {
+      if (t != ElementTile.water && t != ElementTile.flower && i != bell) {
+        deal.board[i] = ElementTile.cup;
+      }
+    }
+    return deal;
+  }
+
+  test('compounded Echoes respect both seed hits and the remaining quota', () {
+    for (final (marks, owed, competing) in [
+      (3, 6, false),
+      (2, 5, false),
+      (2, 2, true),
+      (2, 5, true),
+    ]) {
+      final deal = flowerAndBell(marks, owed);
+      final cell = deal.size.parseCell;
+      final path = ['G5', 'H5', 'H4'].map(cell).toList();
+      final bell = deal.bellMarks.keys.single;
+      final spent = deal.progress[ElementTile.bell]!;
+      final card = bell - deal.size.columns;
+      final silvers = ['A6', 'D7', 'C8'].map(cell).toList();
+      if (competing) {
+        deal.board[card] = ElementTile.cup2;
+        for (final i in silvers) {
+          deal.board[i] = ElementTile.silver;
+        }
+      }
+      final view = visible(deal);
+      final estimate = cascadeEstimate(view, path, path);
+      final wave = deal.inspect(path)!.resolutions.first;
+      expect(wave.bellHits(bell), 2);
+      expect(estimate.gains[Tile.bell], 2);
+      expect(estimate.gains[Tile.flower], 1);
+      final targets = wave.echoes[bell]!;
+      expect(targets, hasLength(marks == 3 ? 5 : 3));
+      expect(estimate.echoes[bell], targets.length);
+      final seeds = wave.seedFlights[path.last]!;
+      expect(targets.intersection({...seeds, ...path}), isEmpty);
+      if (competing) {
+        final best = owed == 2 ? silvers.toSet() : {card, ...silvers.take(2)};
+        expect(targets, best);
+        expect(estimate.gains[Tile.silver], owed == 2 ? 3 : 2);
+      }
+      expect(deal.play(path), isTrue);
+      final credit = deal.progress[ElementTile.bell]! - spent;
+      expect(credit, estimate.gains[Tile.bell]);
+      if (competing) {
+        expect(deal.progress[ElementTile.silver], estimate.gains[Tile.silver]);
+      }
+    }
+  });
+
+  test('Echoes select only the two Tins and predict Iron damage', () {
+    final deal = ElementDeal(puzzles[190], refillSeed: 0);
+    final path = ['C3', 'C4', 'B4'].map(deal.size.parseCell).toList();
+    final view = visible(deal);
+    final estimate = cascadeEstimate(view, path, path);
+    final waves = deal.inspect(path)!.resolutions;
+    expect(view.size.bellMarks[path.last], 3);
+    expect(waves.first.echoes[path.last], hasLength(2));
+    expect(estimate.echoes[path.last], 2);
+    expect(estimate.waves, greaterThan(1));
+    expect(deal.play(path), isTrue);
+    expect(estimate.gains[Tile.tin], 2);
+    expect(deal.progress[ElementTile.tin], estimate.gains[Tile.tin]);
+    final warped = deal.board.where((t) => t == ElementTile.warpedIron);
+    expect(warped, hasLength(4));
+    expect(estimate.partial[Tile.iron], warped.length / Tile.iron.hits);
   });
 
   test('the visible vocabulary agrees with the engine for every piece', () {

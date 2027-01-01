@@ -6,7 +6,7 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'chariot_replays.dart';
+import 'element_replays.dart';
 import 'companion_replays.dart';
 
 void main() {
@@ -15,7 +15,12 @@ void main() {
   ElementDeal open(int level) => ElementDeal(catalog.puzzles[level - 1]);
   test('the harbour road has distinct layouts and two teaching deals', () {
     final road = catalog.puzzles.where((p) => p.scene.isChariot);
-    expect(road.map((p) => p.id), chariotReplays.keys);
+    expect(
+      road.map((p) => p.id),
+      elementReplays.keys.where(
+        (id) => int.parse(id) >= 161 && int.parse(id) <= 180,
+      ),
+    );
     final shapes = <String>{};
     for (final p in road) {
       final level = p.elements;
@@ -30,7 +35,12 @@ void main() {
       expect(level.optionalGuide, n == 175);
       expect(p.awardsChariot, n == 175);
       expect(level.maxRank, anyOf(0, 9));
-      expect(level.goals[ElementTile.lead], level.hasLead ? 3 : null);
+      expect(
+        level.goals[ElementTile.lead],
+        level.hasLead
+            ? level.opening.where((tile) => tile == ElementTile.lead).length
+            : null,
+      );
       if (n < 175) expect(level.opening, isNot(contains(ElementTile.chariot)));
     }
   });
@@ -41,7 +51,7 @@ void main() {
     rows[1] = rows[1].replaceFirst('C', 'p');
     expect(() => PuzzleCatalog.parse(jsonEncode(data)), throwsFormatException);
   });
-  test('Advance moves every ingot once even across the trump column', () {
+  test('Advance pushes each ingot once before the trump space collapses', () {
     final deal = open(175)..scrolls.clear();
     final start = deal.board.indexOf(ElementTile.chariot);
     final ingots = <int>[];
@@ -52,11 +62,14 @@ void main() {
         deal.board[i] = ElementTile.cup;
       }
     }
-    expect(ingots, hasLength(3));
+    expect(ingots,isNotEmpty);
+    expect(deal.pendingUnits(ElementTile.lead),greaterThan(0));
+    expect(ingots.length+deal.pendingUnits(ElementTile.lead), deal.level.goals[ElementTile.lead]);
     expect(deal.inspect([start])!.kind, ElementMove.advance);
     expect(deal.play([start]), isTrue);
     for (final i in ingots) {
-      expect(deal.board[i + deal.size.columns], ElementTile.lead);
+      final fall = start % deal.size.columns == i ? 2 : 1;
+      expect(deal.board[i + fall * deal.size.columns], ElementTile.lead);
     }
     expect(deal.moves, 1);
     expect(deal.board, isNot(contains(ElementTile.chariot)));
@@ -66,6 +79,7 @@ void main() {
     () {
       final deal = open(175)..scrolls.clear();
       final start = deal.board.indexOf(ElementTile.chariot);
+      final pending=deal.pendingUnits(ElementTile.lead);
       for (final i
           in deal.board.indexed
               .where((e) => e.$2 == ElementTile.lead)
@@ -81,8 +95,11 @@ void main() {
       expect(salt, isNonNegative);
       expect(deal.inspect([start])!.cells, contains(salt));
       expect(deal.play([start]), isTrue);
-      expect(deal.progress[ElementTile.lead], 3);
-      expect(deal.board, isNot(contains(ElementTile.lead)));
+      expect(
+        deal.progress[ElementTile.lead],
+        deal.level.goals[ElementTile.lead]!-pending,
+      );
+      expect(deal.board.where((t)=>t.delivery).length+deal.pendingUnits(ElementTile.lead),pending);
     },
   );
   test('each harness stays occupied and the goal needs both foals', () {

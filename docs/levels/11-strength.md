@@ -1,6 +1,8 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 123
+## Playable deals · version 125
+
+On 259 check the [combined Echoes](../mechanics.md#the-bell) against exposed Silver. Ink still covers its host until cleared.
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -9,25 +11,25 @@ On 254 the Lion shares the board with Zinc, Copper, Phosphorus, Shields and Shut
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 241 | Normal | 8 × 8 | 24 | lion, 4 flower, 8 antimony | 0 |
-| 242 | Normal | 8 × 8 | 26 | 9 zinc, 4 shutter, 6 nugget | 0 |
-| 243 | Hard | 8 × 8 | 24 | 3 copper ore, 4 zinc, 4 salt, 3 stone, 3 ink, 3 shutter | 0 |
-| 244 | Normal | 8 × 8 | 36 | 3 sulfur, 8 canal, 3 scroll, 3 salt, 3 silver, 3 zinc, 3 flower | 0 |
-| 245 | Normal | 8 × 8 | 36 | 3 phosphorus, 3 shield, 3 flower, 4 tin, 3 silver | 0 |
-| 246 | Normal | 8 × 7 | 36 | 3 silver, 3 iron, 44 gilding, 3 copper ore, 3 phosphorus, 3 zinc, 3 tin | 0 |
-| 247 | Normal | 8 × 8 | 36 | 6 bell, 3 ink, 3 silver, 3 phosphorus | 0 |
-| 248 | Normal | 8 × 8 | 31 | lion, 3 shutter, 4 nugget, 3 mercury, 3 copper ore, 7 zinc, 3 tin | 0 |
-| 249 | Normal | 8 × 7 | 32 | 3 salt, 4 antimony, 3 elastic | 0 |
-| 250 | Normal | 8 × 8 | 35 | 3 lead, 3 flower, 5 elastic, 3 mirror, 3 vine, 3 silver | 0 |
-| 251 | Hard | 8 × 8 | 24 | 3 shield, 3 nugget, 3 iron, 51 gilding, 3 tin, 8 copper ore | 0 |
-| 252 | Normal | 8 × 8 | 24 | 4 zinc, 4 cogwheel, 3 bell, 10 antimony, 11 tin, 3 vine | 0 |
-| 253 | Normal | 8 × 8 | 36 | 3 mirror, 12 canal, 3 mercury, 3 scroll, 7 tin, 3 phosphorus | 0 |
-| 254 | Normal | 8 × 7 | 36 | lion, 3 phosphorus, 3 shutter, 3 shield, 4 zinc, 3 copper ore | 0 |
-| 255 | Normal | 7 × 7 | 28 | 3 salt, 9 sulfur, 3 iron | 0 |
-| 256 | Normal | 8 × 8 | 24 | 9 zinc, 11 antimony, 5 stone, 3 mercury, 3 copper ore | 0 |
-| 257 | Normal | 8 × 8 | 36 | 5 sulfur, 3 elastic, 3 cogwheel, 3 nugget, 3 ink, 3 zinc, 3 tin | 0 |
-| 258 | Normal | 8 × 7 | 36 | lion, 3 phosphorus, 3 cogwheel, 3 copper ore, 4 tin, 3 silver | 0 |
-| 259 | Normal | 8 × 8 | 28 | 3 lead, 4 ink, 6 bell, 4 flower, 3 mirror, 3 silver | 0 |
-| 260 | Normal | 8 × 8 | 36 | 4 sulfur, 3 salt, 3 zinc, 3 elastic, 3 scroll | 0 |
+| 242 | Normal | 8 × 8 | 29 | 9 zinc, 4 shutter, 6 nugget | 0 |
+| 243 | Hard | 8 × 8 | 24 | 6 copper ore, 4 zinc, 6 salt, 4 stone, 5 shutter, 5 mercury | 0 |
+| 244 | Normal | 8 × 8 | 36 | 6 sulfur, 8 canal, 5 scroll, 6 salt, 3 silver, 5 zinc, 3 flower | 0 |
+| 245 | Normal | 8 × 8 | 36 | 3 phosphorus, 4 shield, 4 flower, 7 tin, 3 silver | 0 |
+| 246 | Normal | 8 × 7 | 36 | 6 silver, 4 iron, 44 gilding, 5 copper ore, 6 phosphorus, 5 zinc, 4 tin | 0 |
+| 247 | Normal | 8 × 8 | 36 | 6 bell, 3 ink, 5 silver, 3 phosphorus | 0 |
+| 248 | Normal | 8 × 8 | 36 | lion, 5 shutter, 4 nugget, 5 mercury, 6 copper ore, 7 zinc, 4 tin | 0 |
+| 249 | Normal | 8 × 7 | 36 | 3 salt, 4 antimony, 3 elastic | 0 |
+| 250 | Normal | 8 × 8 | 36 | 4 lead, 6 flower, 5 elastic, 4 mirror, 5 vine, 6 silver | 0 |
+| 251 | Hard | 8 × 8 | 24 | 5 shield, 3 nugget, 5 iron, 51 gilding, 3 tin, 6 copper ore | 0 |
+| 252 | Normal | 8 × 8 | 30 | 4 zinc, 4 cogwheel, 3 bell, 7 antimony, 7 tin, 3 vine | 0 |
+| 253 | Normal | 8 × 8 | 36 | 4 mirror, 12 canal, 4 mercury, 5 scroll, 6 tin, 5 phosphorus | 0 |
+| 254 | Normal | 8 × 7 | 36 | lion, 4 phosphorus, 3 shutter, 3 shield, 5 zinc, 4 copper ore | 0 |
+| 255 | Normal | 7 × 7 | 25 | 9 sulfur, 3 iron, 3 tin | 0 |
+| 256 | Normal | 8 × 8 | 32 | 9 zinc, 11 antimony, 5 stone, 9 mercury, 4 copper ore | 0 |
+| 257 | Normal | 8 × 8 | 36 | 4 sulfur, 6 elastic, 5 cogwheel, 4 nugget, 6 ink, 5 zinc, 7 tin | 0 |
+| 258 | Normal | 8 × 7 | 36 | lion, 5 phosphorus, 3 cogwheel, 3 copper ore, 7 tin, 5 silver | 0 |
+| 259 | Normal | 8 × 8 | 36 | 4 lead, 4 ink, 9 bell, 6 flower, 6 mirror, 7 silver | 0 |
+| 260 | Normal | 8 × 8 | 36 | 5 sulfur, 3 salt, 4 zinc, 4 elastic, 3 scroll | 0 |
 
 ## Lion routes
 
@@ -83,7 +85,7 @@ The [mechanic plan](mechanic-plan.csv) covers the opening and scheduled supply. 
 
 ## Replay checks
 
-[Saved strokes](../../test/strength_replays.dart) use the authored supply with an empty reserve. The [base checks](../../test/element_campaign_test.dart) replay each clear, alternate, recovery and loss with companions off. The [lion checks](../../test/companion_test.dart) include an escape and a resumed deal on each journey. [Strength checks](../../test/strength_replays_test.dart) exercise both spending and saving the sword. The [move-order audit](../../test/element_move_orders_test.dart) uses the live companion where present and the swap route on 256. All 196 free reference turns had a winning alternative. Each deal had two independent scoring moves that could trade places and two goals that could be finished in opposite orders.
+[Saved strokes](../../test/element_replays.dart) use the authored supply with an empty reserve. The [base checks](../../test/element_campaign_test.dart) replay each clear, alternate, recovery and loss with companions off. The [lion checks](../../test/companion_test.dart) include an escape and a resumed deal on each journey. [Strength checks](../../test/strength_replays_test.dart) exercise both spending and saving the sword. The [move-order audit](../../test/element_move_orders_test.dart) uses the live companion where present and the swap route on 256. All 196 free reference turns had a winning alternative. Each deal had two independent scoring moves that could trade places and two goals that could be finished in opposite orders.
 
 ★ marks a three-star win. † marks a last-move win. Every loss uses the full allowance. The figures are observed move counts.
 
@@ -150,7 +152,7 @@ The [campaign audit](README.md#playable-campaign-calibration) uses two groups of
 | 259 | 214 / 196 | 80.08% | 18 | 142 / 120 / 148 | 0 | 8 |
 | 260 | 123 / 125 | 48.44% | 14 | 158 / 50 / 40 | 0 | 12 |
 
-After optional openings began using free-play refills, three deals missed the Normal range. On 242, spacing Tin every eleven draws instead of nine reduced the clear rate from 92.38% to 77.54% and wins within four moves from 38 to two. In the [alternate goal order](../../test/strength_replays.dart), Tin finishes on move six and Zinc on seven. The alternate clear finishes Zinc on three and Tin on five.
+After optional openings began using free-play refills, three deals missed the Normal range. On 242, spacing Tin every eleven draws instead of nine reduced the clear rate from 92.38% to 77.54% and wins within four moves from 38 to two. In the [alternate goal order](../../test/element_replays.dart), Tin finishes on move six and Zinc on seven. The alternate clear finishes Zinc on three and Tin on five.
 
 On 246, increasing the limit from 24 to 28 moves raised the clear rate from 71.29% to 81.25%. On 251, asking for seven Salt instead of nine raised it from 63.09% to 82.42%. All three opening lessons remain optional.
 

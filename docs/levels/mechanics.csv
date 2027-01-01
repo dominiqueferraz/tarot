@@ -5,7 +5,7 @@ numbered,005,card,12,11,
 salt,011,element,3,3,
 scroll,013,obstacle,3,1,
 fool,019,arcana,,,
-gilding,021,obstacle,3,0.5,
+gilding,021,floor,3,0.5,
 sulfur,026,element,3,3,
 stone,029,obstacle,3,2.5,
 stamp,039,card_variant,3,1,numbered
@@ -14,7 +14,7 @@ mercury,052,element,3,3,
 shutter,057,obstacle,3,1,
 cracked,062,card_variant,3,1.25,numbered
 popess,070,arcana,,,
-canal,072,obstacle,3,1.5,
+canal,072,floor,3,1.5,
 copper,077,element,3,3,
 press,082,card_variant,3,2,numbered
 vine,092,obstacle,3,2.5,

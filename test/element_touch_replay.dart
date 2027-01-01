@@ -964,6 +964,7 @@ Future<void> checkClosingCascade(
     ..remove('companion')
     ..remove('suggestions')
     ..remove('saltStock')
+    ..remove('tuning')
     ..remove('scrolls')
     ..addAll({
       'moves': 1,

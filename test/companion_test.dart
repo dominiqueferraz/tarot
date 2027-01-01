@@ -247,7 +247,8 @@ void main() {
     () {
       final deal = open(22);
       expect(deal.level.suggestions, isEmpty);
-      final route = path(deal, 'A2 D2 D3 A3 A2');
+      expect(deal.play(path(deal, 'E3 E2 F2 G2 G3 G4')),isTrue);
+      final route = path(deal, 'A2 F2 F3 A3 A2');
       final rectangle = deal.inspect(route)!;
       expect(rectangle.kind, ElementMove.rectangle);
       expect(rectangle.resolutions, hasLength(1));
@@ -272,7 +273,8 @@ void main() {
   });
   test('owlet flies over one gap without filling it', () {
     final d = open(51);
-    expect(d.inspect(path(d, 'F6 E6 D6 C6 C5')), isNull);
+    d.board[d.size.parseCell('D6')]=ElementTile.coin;
+    expect(d.inspect(path(d, 'F6 E6 D6 C6 B6')), isNull);
     expect(d.play(path(d, 'F6 E6 D6 C6')), isTrue);
     expect(d.board[d.size.parseCell('E6')], ElementTile.water);
     expect(d.animalCell, d.size.parseCell('C6'));
@@ -293,6 +295,7 @@ void main() {
     d.board[at('D2')] = ElementTile.kindled;
     d.board[at('D3')] = ElementTile.salt;
     d.board[at('D1')] = ElementTile.cup;
+    d.board[at('C1')] = d.board[at('B1')] = ElementTile.wand;
     return d;
   }
 
@@ -302,7 +305,7 @@ void main() {
       final d = mixedEscort();
       expect(d.inspect(path(d, 'C2 D2 D3')), isNull);
       d.shutters.remove(d.size.parseCell('D2'));
-      expect(d.inspect(path(d, 'C2 B2 A2')), isNotNull);
+      expect(d.inspect(path(d, 'C2 C1 B1')), isNotNull);
       expect(d.inspect(path(d, 'C2 D2 D1')), isNull);
       expect(d.inspect(path(d, 'C2 D2 D3'))!.kind, ElementMove.spark);
       expect(d.play(path(d, 'C2 D2 D3')), isTrue);
@@ -326,14 +329,10 @@ void main() {
     expect(d.progress[ElementTile.salt], greaterThan(0));
   });
   test('a straight ram charge cracks only one wall stud', () {
-    final walls = PuzzleCatalog.parse(
-      source.replaceFirst(
-        'CCCII..',
-        'CCC#3I..',
-        source.lastIndexOf('"id": "113"'),
-      ),
-    );
-    final deal = ElementDeal(walls.puzzles[112]);
+    final data=jsonDecode(source);
+    final row=data['puzzles'][112];
+    row['board'][4]=row['board'][4].replaceRange(3,4,'#3');
+    final deal=ElementDeal(PuzzleCatalog.parse(jsonEncode(data)).puzzles[112]);
     final wall = deal.size.parseCell('D5');
     final run = path(deal, 'A5 B5 C5');
     expect(deal.inspect(run)!.charge, wall);
@@ -351,6 +350,7 @@ void main() {
   test('trumpet fires adjacent numbers and reserves the landing throughout the cascade', () {
     final d = open(121);
     final route = path(d, 'C5 C6 D6');
+    d.board[route[1]]=d.board[route.last]=ElementTile.coin;
     d.board[d.size.parseCell('E6')] = ElementTile.wand4;
     final action = d.inspect(route)!;
     expect(action.cascades, isTrue);

@@ -31,30 +31,46 @@ void main() {
     );
   });
 
-  for (final (level, seed, remaining, route) in [
-    (
-      200,
-      1,
-      1,
-      'C1 D1;C1 D1;E1 F1;B2 B3;F2 F3;C1 D1;C1 D1;D1 D2;E1 F1;F1 F2;E1 F1;E1 F1;E1 F1;B5 B6;B4 B5;B4 B5;B4 B5;B4 B5;E7 F7;E6 E7;E6 E7;E7 F7;D6 E6;D6 E6;E6 E7;D6 E6;D6 E6;D6 E6;E6 E7;E6 E7;F7 F8;F7 F8;F7 F8;F7 F8;F7 F8',
-    ),
-    (
-      112,
-      33,
-      5,
-      'G1 H1;G1 H1;C2 D2;D2 E2;H2 H3;H1 H2;C4 C5;C2 C3;C1 C2;C1 C2;G1 H1;C2 C3;D4 D5;D1 D2;D1 D2;C1 C2;C2 C3;C1 C2;C7 D7;D2 E2;A8 B8;B8 C8;B2 C2;C4;B2 C2;C1 D1;B4 C4;C3 D3;B3;B3 B4;B3 C3',
-    ),
-  ]) {
-    test('a numbered response can hit the growth on $level', () {
-      final d = ActiveDeal(
+  for (final (level, remaining) in [(200, 1), (112, 5)]) {
+    ActiveDeal beforeChoice() {
+      final active = ActiveDeal(
         catalog.puzzles[level - 1],
         null,
-        refillRandom: _Seed(seed),
-      ).elements;
-      for (final step in route.split(';').take(18)) {
-        expect(d.play(step.split(' ').map(d.size.parseCell).toList()), isTrue);
+        refillRandom: _Seed(0),
+      );
+      final d = active.elements;
+      final at = d.size.parseCell;
+      final growth = level == 112 ? d.vines : d.stains;
+      for (final (i, tile) in d.board.indexed) {
+        if (growth.contains(i) ||
+            tile.canHoldSpread &&
+                !d.covered(i) &&
+                !d.masked.contains(i) &&
+                !tile.fixedObstacle) {
+          d.board[i] = ElementTile.water;
+        }
       }
-      final cell = d.size.parseCell(level == 112 ? 'C2' : 'B5');
+      growth.clear();
+      for (final name in ['C4', 'C5', 'D5', 'F4', 'G4', 'H4', 'H5']) {
+        final cell = at(name);
+        growth.add(cell);
+        d.board[cell] = ElementTile.coin;
+      }
+      d.board[at('D4')] = ElementTile.cup2;
+      d.board[at('C3')] = ElementTile.copperOre;
+      d.board[at('C1')] = ElementTile.cup;
+      d.board[at('D1')] = ElementTile.cup;
+      d.board[at('G1')] = ElementTile.cup2;
+      d.moves = d.puzzle.limit - remaining - 2;
+      expect(d.play([at('G1')], showSpread: true), isTrue);
+      expect(d.takenOver, isFalse);
+      expect(d.inspect([at('D4')]), isNotNull);
+      return active;
+    }
+
+    test('a numbered response can hit the growth on $level', () {
+      final d = beforeChoice().elements;
+      final cell = d.size.parseCell('D4');
       final action = d.inspect([cell])!;
       expect(d.board[cell].numbered, isTrue);
       expect(d.usesOptionalPower(action), isFalse);
@@ -70,22 +86,11 @@ void main() {
     });
 
     test('growth takes over $level on the last playable action', () {
-      final d = ActiveDeal(
-        catalog.puzzles[level - 1],
-        null,
-        refillRandom: _Seed(seed),
-      ).elements;
-      for (final step in route.split(';')) {
-        expect(d.takenOver, isFalse);
-        expect(
-          d.play(
-            step.split(' ').map(d.size.parseCell).toList(),
-            showSpread: true,
-          ),
-          isTrue,
-          reason: step,
-        );
-      }
+      final d = beforeChoice().elements;
+      expect(
+        d.play(['C1', 'D1'].map(d.size.parseCell).toList(), showSpread: true),
+        isTrue,
+      );
       expect(d.takenOver, isTrue);
       expect(d.finished, isTrue);
       expect(d.won, isFalse);
@@ -124,15 +129,8 @@ void main() {
           addTearDown(tester.view.resetPhysicalSize);
           addTearDown(tester.view.resetDevicePixelRatio);
           final puzzle = catalog.puzzles[level - 1];
-          final active = ActiveDeal(puzzle, null, refillRandom: _Seed(seed));
+          final active = beforeChoice();
           final deal = active.elements;
-          final steps = route.split(';');
-          final number = steps.length;
-          List<int> cells(String step) =>
-              step.split(' ').map(deal.size.parseCell).toList();
-          for (final step in steps.take(number - 1)) {
-            expect(deal.play(cells(step)), isTrue);
-          }
           final lives = LifePool();
           addTearDown(lives.dispose);
           await tester.pumpWidget(
@@ -176,7 +174,7 @@ void main() {
               board.topLeft +
               Offset(deal.size.columnOf(i) + .5, deal.size.rowOf(i) + .5) *
                   pitch;
-          final path = cells(steps[number - 1]);
+          final path = ['C1', 'D1'].map(deal.size.parseCell).toList();
 
           final livesBefore = lives.remaining;
           final drag = await tester.startGesture(center(path.first));

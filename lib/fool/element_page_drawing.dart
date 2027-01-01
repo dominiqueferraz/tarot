@@ -289,15 +289,18 @@ extension _BoardDrawing on _ElementPageState {
     );
   }
 
+  int _bellHits(int cell) => _ringing ? firing!.resolutions[_wave].bellHits(cell) : 0;
+
   Widget _bellCell(int cell, int marks) {
+    final hits = _bellHits(cell);
     final face = BoardStyle.scaleIcon(
       _BellFace(
         marks,
         active: !resolving,
-        strike: _rings.containsKey(cell) ? evaporation : null,
+        strike: hits > 0 ? evaporation : null, hits: hits,
       ),
     );
-    if (!_rings.containsKey(cell) || marks != 1) return face;
+    if (marks != hits) return face;
     return FadeTransition(
       key: ValueKey('evaporate-${deal.size.cellLabel(cell)}'),
       opacity: ReverseAnimation(
@@ -361,7 +364,7 @@ extension _BoardDrawing on _ElementPageState {
         tiles,
         cell,
         deal.size.columns,
-        strength: deal.level.stones[cell]!,
+        strength: deal.level.stones[cell] ?? remaining,
         remaining: remaining,
         action: _falling ? null : action,
         wave: _wave,
@@ -833,7 +836,7 @@ extension _BoardDrawing on _ElementPageState {
             : s.elementDestination;
       }
       if (tiles[i] == ElementTile.bell) {
-        return s.bellRemaining(bellMarks[i]! - (_rings.containsKey(i) ? 1 : 0));
+        return s.bellRemaining(bellMarks[i]! - _bellHits(i));
       }
       if (tiles[i] == ElementTile.stone) {
         return s.elementStoneRemaining(wallStrengthAt(i));

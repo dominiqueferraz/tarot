@@ -5,6 +5,7 @@ import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/help_progress.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/fool/trace_halo.dart';
@@ -31,15 +32,15 @@ void checkMoveResolution({
   for (final (id, route, number) in [
     ('001', 'clear', 1),
     ('005', 'clear', 5),
-    ('057', 'recovery', 1),
-    ('068', 'alternate', 3),
+    ('057', 'impact', 1),
     ('192', 'turn', 1),
     ('229', 'turn', 1),
-    ('053', 'longFill', 2),
-    ('072', 'recovery', 5),
-    ('092', 'loss', 10),
-    ('153', 'ink', 2),
-    ('240', 'flower', 1),
+    ('053', 'impact', 1),
+    ('072', 'impact', 1),
+    ('092', 'longFill', 7),
+    ('153', 'ink', 5),
+    ('240', 'loss', 1),
+    ('068', 'spread', 1),
   ]) {
     for (final (fast, reduced) in [
       (true, false),
@@ -53,10 +54,25 @@ void checkMoveResolution({
           final puzzle = catalog.puzzles[level - 1];
           final active = ActiveDeal(puzzle, null);
           final deal = active.elements;
+          final at = deal.size.parseCell;
+          if (id == '057') {
+            deal.board[at('G2')] = ElementTile.cup2;
+          } else if (id == '053' || id == '068' || id == '072') {
+            deal.board[at('A1')] = ElementTile.cup2;
+            deal.board[at('B1')] = ElementTile.wand2;
+          }
           final steps = switch (id) {
-            '153' => ['F6 F5 E5 D5 C5', 'E4 H4 H7 E7 E4', 'H1 H2'],
-            '192' => ['E7 D7', 'D1'],
-            '240' => ['A2 B2 C2', 'G1 H1'],
+            '053' || '068' || '072' => ['A1'],
+            '057' => ['G2'],
+            '153' => [
+              'D6 D5 C5',
+              'B8 C8 D8',
+              'E2 E1 D1 D2',
+              'G3 G4 G5 H5',
+              'G7',
+              'E1 F1',
+            ],
+            '192' => ['A4 A5', 'D1 D2 D3'],
             '229' => ['B2 C2', 'E4'],
             _ => elementReplays[id]![route]!.split(';'),
           };
@@ -245,7 +261,9 @@ void checkMoveResolution({
             await tester.pumpAndSettle();
             return;
           }
-          final next = cells(steps[number]);
+          final next = steps.length > number
+              ? cells(steps[number])
+              : deal.options().first.path;
           if (turn || panel) {
             final label = panel
                 ? 'F2'
@@ -267,11 +285,14 @@ void checkMoveResolution({
               await capture(tester, effect);
             }
           }
+          if (id == '153') {
+            expect(deal.stains, contains(deal.size.parseCell('D1')));
+          }
           if (id == '092') {
-            expect(deal.vines, contains(deal.size.parseCell('D4')));
+            expect(deal.vines, contains(deal.size.parseCell('G3')));
           }
           if (id == '240') {
-            expect(deal.flowers, isNot(contains(deal.size.parseCell('C2'))));
+            expect(deal.flowers, isNot(contains(deal.size.parseCell('B8'))));
             expect(
               action.resolutions.single.seedFlights.values.single,
               hasLength(3),

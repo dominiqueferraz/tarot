@@ -151,6 +151,8 @@ extension _ElementGravity on ElementDeal {
   }) {
     final converted = <int>{};
     int? firstPip;
+    final arrivals = _modernSupply ? _landed : incoming;
+    bool Function(int)? canConvert;
     int? source;
     ElementTile? converter;
     final burning = <int>{};
@@ -163,6 +165,15 @@ extension _ElementGravity on ElementDeal {
       for (final j in size.neighbours(i)) {
         if (heldByCover(j)) continue;
         if (board[j].pip) {
+          if (firstPip == null && pip == null && !shuffled && !legacyMercury) {
+            if (canConvert == null && arrivals.contains(j)) {
+              final due = _dueArrivals(arrivals, beforeSpread: true);
+              if (due != null && due.slots.contains(j)) {
+                canConvert = due.canConvert;
+              }
+            }
+            if (canConvert != null && !canConvert(j)) continue;
+          }
           pip ??= j;
         }
         if (legacyInteractions &&
@@ -240,6 +251,7 @@ extension _ElementGravity on ElementDeal {
             ironHits: ironHits.keys.toSet(),
           )
         : null;
+    _landed.removeAll(converted);
     for (final i in converted) {
       board[i] = converter!;
     }
@@ -307,6 +319,16 @@ extension _ElementGravity on ElementDeal {
     Set<int> inkHits = const {},
     Map<int, int>? destinations,
   }) {
+    final trace = _targetTrace;
+    if (trace != null) {
+      destinations ??= <int, int>{};
+      for (final entry in trace.origins.entries) {
+        final i = entry.key;
+        if (covered(i) ? vineHits.contains(i) : clear.contains(i)) {
+          trace.hits.add(entry.value);
+        }
+      }
+    }
     final holes = {
           ...expired,
           if (!refill)
@@ -321,6 +343,7 @@ extension _ElementGravity on ElementDeal {
     final transmute = kind == ElementMove.transmute;
     for (final entry in absorbed.entries) {
       if (legacyObstacleHits || !covered(entry.key)) {
+        if (entry.value == ElementTile.nugget) _landed.remove(entry.key);
         board[entry.key] = entry.value;
       }
     }
@@ -447,10 +470,15 @@ extension _ElementGravity on ElementDeal {
     facing.removeWhere((cell, _) => holes.contains(cell));
     void holdFixed(Iterable<int> cells) {
       for (final i in cells) {
-        if (board[i].type.heldInFall && !holes.contains(i)) held.add(i);
+        if (board[i].type.heldInFall && !holes.contains(i)) {
+          held.add(i);
+        }
       }
     }
 
+    if (_landed.isNotEmpty || bellMarks.isNotEmpty || facing.isNotEmpty) {
+      destinations ??= <int, int>{};
+    }
     holdFixed(bellMarks.keys);
     if (legacyBands && hasElastic) {
       held.addAll(_liveEnds.where((i) => !holes.contains(i)));
@@ -458,6 +486,11 @@ extension _ElementGravity on ElementDeal {
     holdFixed(_wallStrength.keys);
     holdFixed(facing.keys);
     holdFixed(level.fixedCells);
+    if (level.ironCells.isNotEmpty) {
+      for (final (cell, tile) in board.indexed) {
+        if (tile.isIron && !holes.contains(cell)) held.add(cell);
+      }
+    }
     formedAt = null;
     if (kind == ElementMove.make) {
       final end = path.last;
@@ -486,6 +519,8 @@ extension _ElementGravity on ElementDeal {
       }
       if (type.mobility == Mobility.withHost && !fixedScrolls) {
         layer.struck!.addAll(cells.where(hits.contains));
+        destinations ??= <int, int>{};
+      } else if (type.mobility == Mobility.fall) {
         destinations ??= <int, int>{};
       } else if (!pool || !legacyObstacleHits) {
         held.addAll(cells);
@@ -587,10 +622,35 @@ extension _ElementGravity on ElementDeal {
         }
       }
     }
+    if (trace != null) {
+      trace.origins = {
+        for (final entry in trace.origins.entries)
+          ?destinations![entry.key]: entry.value,
+      };
+    }
+    if (_modernSupply) {
+      final moved = {
+        for (final i in _landed)
+          if (!holes.contains(i)) ?destinations![i],
+      };
+      _landed
+        ..clear()
+        ..addAll(moved)
+        ..addAll(incoming);
+    }
+    for (final state in [facing, bellMarks]) {
+      if (state.isEmpty) continue;
+      final moved = {
+        for (final e in state.entries) (destinations?[e.key] ?? e.key): e.value,
+      };
+      state
+        ..clear()
+        ..addAll(moved);
+    }
     for (final layer in _layers) {
-      if (fixedScrolls ||
-          layer.type.mobility != Mobility.withHost ||
-          layer.cells.isEmpty) {
+      if (layer.cells.isEmpty ||
+          !(layer.type.mobility == Mobility.fall ||
+              layer.type.mobility == Mobility.withHost && !fixedScrolls)) {
         continue;
       }
       if (layer.type.reaction == Reaction.spell) {

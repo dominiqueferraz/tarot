@@ -7,7 +7,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
-import 'element_replays.dart';
+import 'current_clear.dart';
 
 void main() {
   final data = jsonDecode(
@@ -17,6 +17,7 @@ void main() {
     final level = {
       ...(data['puzzles'] as List).singleWhere((p) => p['id'] == '075') as Map,
       'board': List.filled(6, 'CCCCCC'),
+      'tuning': {},
       'maxRank': 5,
       'facing': {},
       'scrolls': [],
@@ -237,14 +238,21 @@ void main() {
         for (final step in p.elements.guide) {
           expect(d.play(step, showSpread: true), isTrue);
           expect(quiet.play(step), isTrue);
-          expect(d.lastSpread!.evaporated, isNull);
-          if (d.moves == 1) arrivals.add(d.board.take(9).join());
+          expect(d.lastSpread?.evaporated, isNull);
+          if (d.moves == 1) {
+            expect(d.lastSpread!.converted, {d.size.parseCell('B6')});
+            arrivals.add(d.board.take(9).join());
+          }
         }
         expect(d.progress[ElementTile.mercury], 2);
+        for (final state in [d, quiet]) {
+          state.board[state.size.parseCell('C6')] = ElementTile.mercury;
+          state.board[state.size.parseCell('B6')] = ElementTile.coin;
+        }
         final move = d.options().firstWhere(
           (m) =>
               m.kind == ElementMove.trace &&
-              m.path.every((i) => d.board[i].pip),
+              m.path.every((i) => d.board[i].pip && d.size.columnOf(i) > 2),
         );
         expect(d.play(move.path, showSpread: true), isTrue);
         expect(quiet.play(move.path), isTrue);
@@ -319,33 +327,34 @@ void main() {
   test(
     'a missed opportunity permits a pip conversion and a winning recovery',
     () {
-      for (final p in PuzzleCatalog.parse(jsonEncode(data)).puzzles.where(
-        (p) =>
-            p.scene.isArchive &&
-            p.elements.goals.containsKey(ElementTile.mercury),
-      )) {
-        var recovered = false;
-        for (final entry in elementReplays[p.id]!.entries) {
-          if (entry.key == 'loss') continue;
-          final d = ElementDeal(p);
-          var missed = false;
-          for (final move in entry.value.split(';')) {
-            final cells = path(d, move);
-            final action = d.inspect(cells)!;
-            final opportunity =
-                !missed &&
-                d.lesson == null &&
-                d.options().any((other) => d.gains(other) > d.gains(action));
-            expect(d.play(cells, showSpread: true), isTrue);
-            missed |=
-                opportunity &&
-                (d.lastSpread?.converted.isNotEmpty ?? false) &&
-                d.outstanding > 0;
-          }
-          recovered |= missed && d.won;
-          if (recovered) break;
-        }
-        expect(recovered, isTrue, reason: p.id);
+      final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
+          .where((p) => p.scene.isArchive);
+      for (final p in puzzles) {
+        if (!p.elements.goals.containsKey(ElementTile.mercury)) continue;
+        findCurrentClear(
+          p,
+          accepts: (clear) {
+            var recovered = false;
+            final d = ElementDeal(p, refillSeed: clear.seed);
+            for (final cells in clear.steps) {
+              final action = d.inspect(cells)!;
+              final missed =
+                  d.lesson == null &&
+                  d.options().any((other) => d.gains(other) > d.gains(action));
+              expect(d.play(cells, showSpread: true), isTrue);
+              final spread = d.lastSpread;
+              recovered |=
+                  missed &&
+                  spread != null &&
+                  spread.converted.any((i) => spread.board[i].pip) &&
+                  d.outstanding > 0 &&
+                  (!d.level.goals.containsKey(ElementTile.salt) ||
+                      (d.progress[ElementTile.salt] ?? 0) <
+                          d.level.goals[ElementTile.salt]!);
+            }
+            return recovered && d.won;
+          },
+        );
       }
     },
   );
@@ -396,7 +405,6 @@ void main() {
       );
       final at = d.size.parseCell;
       if (id == '071') {
-        d.board[at('B1')] = d.board[at('A1')];
         d.board[at('C4')] = ElementTile.sword;
       } else {
         for (final cell in path(d, 'H4 H3 G3 F3')) {
@@ -414,15 +422,14 @@ void main() {
     );
     expect(now.play(path(now, 'D4')), isTrue);
     expect(now.progress[ElementTile.sword], greaterThan(0));
-    expect(later.play(path(later, 'A1 A2')), isTrue);
+    expect(later.play(path(later, 'B1 C1')), isTrue);
     expect(later.board[later.size.parseCell('D4')], ElementTile.popessColumn);
     expect(
       later.inspect(path(later, 'D4'))!.firstImpact,
       contains(later.size.parseCell('D7')),
     );
-    for (final (s, rank) in [('C2 B2 B3 C3', 3), ('D2 C2 B2 B3 C3', 4)]) {
+    for (final (s, rank) in [('H3 G3 F3 F4', 3), ('H4 H3 G3 F3 F4', 4)]) {
       final d = open('074');
-      d.board[d.size.parseCell('C3')] = ElementTile.blank;
       expect(d.inspect(path(d, s))!.kind, ElementMove.make);
       expect(d.play(path(d, s)), isTrue);
       expect(d.board[d.formedAt!].rank, rank);

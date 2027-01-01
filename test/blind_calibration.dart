@@ -17,6 +17,9 @@ import 'mechanic_usage.dart';
 
 export 'blind_adapter.dart';
 
+PuzzleCatalog calibrationCatalog(String source) =>
+    PuzzleCatalog.parse(source)..validateGoalQuantities();
+
 const calibrationStyle = SearchStyle.personal;
 
 BlindPlayer calibrationPlayer(
@@ -64,16 +67,12 @@ Result playBlind(
   bool recordChoices = true,
   bool measureRecovery = false,
   int? refillSeed,
+  int? decisionSeed,
   ElementDeal? startingDeal,
 }) {
   final d =
       startingDeal ??
-      ElementDeal(
-        history?.paceFor(puzzle).targets(puzzle) ?? puzzle,
-        refillSeed: refillSeed,
-        pace: history?.paceFor(puzzle) ?? RefillPace.standard,
-        practicedShapes: history?.practicedShapes ?? false,
-      );
+      CampaignLaunch(puzzle, history).start(refillSeed: refillSeed);
   final choices = Choices();
   var left = remaining(d);
   var misses = 0;
@@ -110,8 +109,16 @@ Result playBlind(
         considered: paths,
       );
       if (path == null || rejected.length >= 32) {
+        final options = d.options(followOptionalGuide: false).toList();
+        final independent = options.where((t) => !d.usesOptionalPower(t));
+        final rites = rejected.where((p) => triggersOptionalRite(d, p));
         throw StateError(
-          'Stalled at ${puzzle.id} turn ${d.moves} with $rejected',
+          'Stalled at ${puzzle.id} turn ${d.moves}, ${player.persona.name} '
+          '${player.style.name}, decision seed $decisionSeed, '
+          'refill seed ${d.refillSeed}, pace ${d.pace.name}, '
+          '${rejected.length} rejected (${rites.length} optional Rite), '
+          '${independent.length} independent of ${options.length} '
+          'options at trace depth 4',
         );
       }
       if (!allowOptionalPowers && triggersOptionalRite(d, path)) {
@@ -159,13 +166,8 @@ Result playBlind(
     }
     player.observe(left);
   }
-  history?.record(
-    d.puzzle,
-    d.moves,
-    won: d.won,
-    outstanding: d.outstanding,
-    combinations: d.combinations,
-  );
+  player.finishAttempt(won: d.won, remaining: left);
+  history?.recordDeal(d);
   return (
     puzzle: d.puzzle,
     away: d.animalCell != null,
@@ -236,7 +238,7 @@ class ProfileStats {
 
 List<PuzzleDefinition> blindDeals(String source, int? dealSeed) {
   if (dealSeed == null) {
-    return PuzzleCatalog.parse(source).puzzles;
+    return calibrationCatalog(source).puzzles;
   }
   final data = jsonDecode(source) as Map<String, dynamic>;
   for (final row in (data['puzzles'] as List).cast<Map<String, dynamic>>()) {
@@ -244,7 +246,7 @@ List<PuzzleDefinition> blindDeals(String source, int? dealSeed) {
     final id = int.parse(row['id'] as String);
     row['seed'] = Random((dealSeed << 16) ^ id).nextInt(1 << 31);
   }
-  return PuzzleCatalog.parse(jsonEncode(data)).puzzles;
+  return calibrationCatalog(jsonEncode(data)).puzzles;
 }
 
 class DifficultySample {
@@ -265,16 +267,12 @@ class DifficultySample {
     final random = Random(seed);
     final decision = random.nextInt(1 << 31);
     final supply = puzzle.elements.chooseRefillSeed(random);
-    final pace = history.paceFor(puzzle);
+    final launch = CampaignLaunch(puzzle, history);
     Result attempt(Iterable<Tile> priorities) => playBlind(
       puzzle,
       player.fork()..beginDeal(decision, retry: true, unfinished: priorities),
-      startingDeal: ElementDeal(
-        pace.targets(puzzle),
-        pace: pace,
-        practicedShapes: history.practicedShapes,
-        refillSeed: supply,
-      ),
+      decisionSeed: decision,
+      startingDeal: launch.start(refillSeed: supply),
       recordChoices: false,
     );
     final retry = attempt(loss.left.keys);
@@ -367,6 +365,11 @@ class Reports {
 final auditAttempts = calibrationAttempts * calibrationSeeds.length;
 const profileAttempts = 128;
 
+int campaignDecisionSeed(int index, int offset) =>
+    offset +
+    calibrationSeeds[index % calibrationSeeds.length] +
+    index ~/ calibrationSeeds.length;
+
 Reports _batch(
   String source,
   int worker,
@@ -385,8 +388,7 @@ Reports _batch(
     final end = offset + (worker + 1) * length ~/ workers;
     for (var n = offset + worker * length ~/ workers; n < end; n++) {
       final group = n % calibrationSeeds.length;
-      final seed =
-          offsetSeed + calibrationSeeds[group] + n ~/ calibrationSeeds.length;
+      final seed = campaignDecisionSeed(n, offsetSeed);
       for (final p in profiles ? Persona.values : const [Persona.average]) {
         final history = campaign ? CampaignPace() : null;
         final persistent = campaign
@@ -403,6 +405,7 @@ Reports _batch(
             persistent ??
                 calibrationPlayer(p, seed, interest: interest, style: style),
             history: history,
+            decisionSeed: seed,
             measureRecovery: audit && p == Persona.average,
             recordChoices: profiles || audit,
             usage: usage,
@@ -457,6 +460,7 @@ Future<Reports> runReports(
   if (audit && (!campaign || interest != 0 || dealSeed != null)) {
     throw ArgumentError('The audit requires ordinary campaign play');
   }
+  calibrationCatalog(source);
   final workers = min(
     audit ? auditAttempts : count,
     max(1, Platform.numberOfProcessors - 4),
@@ -525,7 +529,7 @@ Future<void> main(List<String> args) async {
   );
   stdout.write(
     choiceReport(
-      PuzzleCatalog.parse(source).puzzles,
+      calibrationCatalog(source).puzzles,
       reports.choices,
       count,
       campaign: campaign,

@@ -11,12 +11,12 @@ import 'element_board_fixture.dart';
 
 class _Supply extends Fake implements Random {
   @override
-  int nextInt(int max) => 0;
+  int nextInt(int max) => 3;
 }
 
 void main({Future<void> Function(WidgetTester)? capture}) {
   setUpElementBoard();
-  testWidgets('two Swords ending on Mercury collect one bead on 053', (
+  testWidgets('two Coins ending on Mercury collect one bead on 053', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -33,10 +33,10 @@ void main({Future<void> Function(WidgetTester)? capture}) {
         .active!
         .elements;
     final at = deal.size.parseCell;
-    expect(deal.board[at('G5')], ElementTile.mercury);
-    await dragStroke(tester, 'G4 G5', size: deal.size);
+    expect(deal.board[at('B8')], ElementTile.mercury);
+    await dragStroke(tester, 'B7 B8', size: deal.size);
     expect(deal.moves, 0);
-    await dragStroke(tester, 'G3 G4 G5', size: deal.size);
+    await dragStroke(tester, 'B6 B7 B8', size: deal.size);
     expect(deal.moves, 1);
     expect(deal.progress[ElementTile.mercury], 1);
   });
@@ -69,11 +69,11 @@ void main({Future<void> Function(WidgetTester)? capture}) {
         Offset(deal.size.columnOf(i) + .5, deal.size.rowOf(i) + .5) * pitch;
     await tester.tapAt(center(at('A3')));
     await tester.pumpAndSettle();
-    expect(deal.board[at('D5')], ElementTile.mercury);
-    expect(deal.board[at('D6')], ElementTile.wild);
+    expect(deal.board[at('A4')], ElementTile.mercury);
+    expect(deal.board[at('B4')], ElementTile.wild);
     final before = deal.progress[ElementTile.mercury] ?? 0;
-    final gesture = await tester.startGesture(center(at('D5')));
-    await gesture.moveTo(center(at('D6')));
+    final gesture = await tester.startGesture(center(at('A4')));
+    await gesture.moveTo(center(at('B4')));
     await tester.pumpAndSettle();
     await capture?.call(tester);
     await gesture.up();

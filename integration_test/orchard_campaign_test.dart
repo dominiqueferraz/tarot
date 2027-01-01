@@ -10,7 +10,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/main.dart';
 
 import '../test/app_test.dart' show openPhase, english;
-import '../test/orchard_replays.dart';
+import '../test/element_replays.dart';
 import '../test/element_touch_replay.dart';
 import '../test/orchard_board_ui_test.dart' show checkOrchardGestures;
 import 'campaign_capture.dart';
@@ -31,7 +31,7 @@ void main() {
       CardEdition.engraved,
     );
   });
-  for (final route in ['harvest', 'grow']) {
+  for (final route in ['clear', 'alternate']) {
     testWidgets('lights the mother tree lamp via $route', (tester) async {
       tester.platformDispatcher.accessibilityFeaturesTestValue =
           const FakeAccessibilityFeatures(disableAnimations: true);
@@ -69,7 +69,7 @@ void main() {
 
       final lamp = find.bySemanticsLabel(english.orchardLampLit);
       expect(lamp, findsNothing);
-      for (final stroke in orchardReplays[level.id]![route]!.split(';')) {
+      for (final stroke in elementReplays[level.id]![route]!.split(';')) {
         final cells = stroke.split(' ');
         final finger = await tester.startGesture(center(cells.first));
         for (final cell in cells.skip(1)) {

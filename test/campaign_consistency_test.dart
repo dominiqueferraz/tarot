@@ -24,12 +24,12 @@ void main() {
 
   test('a direct hit washes Ink independently of the covered piece on 164', () {
     final d = ElementDeal(catalog.puzzles[163], refillSeed: 1234);
-    final cell = d.size.parseCell('C3');
+    final cell = d.size.parseCell('B3');
     expect(d.stains, contains(cell));
-    d.board[d.size.parseCell('C1')] = d.board[d.size.parseCell('C2')] =
+    d.board[d.size.parseCell('B1')] = d.board[d.size.parseCell('B2')] =
         ElementTile.wand;
     d.board[cell] = ElementTile.crystal;
-    expect(d.play(['C1', 'C2', 'C3'].map(d.size.parseCell).toList()), isTrue);
+    expect(d.play(['B1', 'B2', 'B3'].map(d.size.parseCell).toList()), isTrue);
     expect(d.stains, isNot(contains(cell)));
     expect(d.board[cell], ElementTile.crystal);
   });
@@ -41,6 +41,8 @@ void main() {
     d.board[trapped] = ElementTile.wand7;
     d.vines.add(trapped);
     final path = [at('B4'), at('C4'), at('D4')];
+    d.board[path.last] = ElementTile.bell;
+    d.bellMarks[path.last] = 3;
     d.board[path.first] = d.board[path[1]] = ElementTile.wand;
     final wave = d.inspect(path)!.resolutions.first;
     expect(wave.pulse, isNotEmpty);

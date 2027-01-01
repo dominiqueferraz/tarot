@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart' show ElementTile;
 import 'package:tarot_squared/fool/puzzle_definition.dart';
@@ -71,6 +73,54 @@ void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final puzzles = PuzzleCatalog.parse(source).puzzles;
 
+  test('a journey spends its retry on the same level and stops on loss', () async {
+    final result = await Process.run(
+      '${Platform.environment['FLUTTER_ROOT']}/bin/dart',
+      ['test/blind_difficulty.dart', '--progression=1', '--retry-budget=1'],
+    );
+    expect(result.exitCode, 0, reason: result.stderr.toString());
+    final lines = const LineSplitter().convert(result.stdout as String);
+    final fields = lines.first.split(',');
+    final rows = [
+      for (final line in lines.skip(1)) Map.fromIterables(fields, line.split(',')),
+    ];
+    expect(rows.map((r) => r['level']), puzzles.map((p) => p.id));
+    final retry = rows.singleWhere((r) => r['retries'] == '1');
+    expect(retry['first_wins'], '0');
+    expect(retry['attempts'], '2');
+    final stop = rows.indexWhere((r) => r['censored'] == '1');
+    expect(stop, inInclusiveRange(rows.indexOf(retry), rows.length - 2));
+    expect(rows.take(stop).every((r) => r['wins'] == '1'), isTrue);
+    expect(rows[stop]['wins'], '0');
+    expect(rows.skip(stop + 1).every((r) => r['attempts'] == '0'), isTrue);
+  });
+
+  test('the preferred Tin changes with the visible Silver target', () {
+    int chosenTin(int silver) {
+      final board = [
+        Tile.cup, Tile.cup, Tile.tin, ...List.filled(8, Tile.water),
+        Tile.tin, Tile.wand, Tile.wand,
+        ...List.filled(7, Tile.water),
+      ]..[silver] = Tile.silver;
+      final View view = (
+        size: const VisibleSize(7, 3),
+        board: board,
+        goals: const {Tile.tin: 3, Tile.silver: 3},
+        moves: 1,
+        hint: null,
+        optional: false,
+        rank: 3,
+        diamonds: false,
+        sparks: false,
+        anchored: const {},
+      );
+      return BlindPlayer(Persona.expert, 3).choose(view)!.last;
+    }
+
+    expect(chosenTin(16), 2);
+    expect(chosenTin(18), 11);
+  });
+
   test('a rejected terminal hit leaves independent traces available', () {
     final View view = (
       size: const VisibleSize(3, 2),
@@ -108,7 +158,10 @@ void main() {
     for (final p in puzzles.where((p) => p.elements.hasElastic)) {
       final deal = ElementDeal(p);
       final view = visible(deal);
-      final ends = p.elements.elasticEnds;
+      final ends = {
+        for (final (i, tile) in deal.board.indexed)
+          if (tile.paired) i,
+      };
       final seen = <String>{};
       final expected = deal.elasticPaths.map((path) => path.join(',')).toSet();
       var chosenBand = false;
@@ -320,6 +373,86 @@ void main() {
     expect(hits(Persona.average, rust: 1), lessThan(hits(Persona.average)));
   });
 
+  test('noticed combinations teach across attempts and independent forks', () {
+    final view = position(
+      const VisibleSize(3, 3),
+      [
+        Tile.cup, Tile.wand, Tile.cup,
+        Tile.blank, Tile.wand, Tile.blank,
+        Tile.cup, Tile.blank, Tile.cup,
+      ],
+      goals: {Tile.cup: 3, Tile.wand: 2},
+      moves: 1,
+    );
+    void attempt(BlindPlayer player, {required bool won}) {
+      final path = player.choose(view)!;
+      expect(path.contains(0), won);
+      final left = {if (!won) Tile.cup: 3};
+      player.accepted(view, path, left, followed: false);
+      player.observe(left);
+      player.finishAttempt(won: won, remaining: left);
+    }
+
+    final player = calibrationPlayer(Persona.average, 5);
+    final fresh = player.fork();
+    attempt(player, won: false);
+    final timing = player.timingPriority(Tile.cup);
+    final combo = player.combinationPriority(Tile.cup);
+    expect(timing, isPositive);
+    expect(combo, isPositive);
+    expect(player.timingPriority(Tile.coin), allOf(isPositive, lessThan(timing)));
+    expect(player.combinationPriority(Tile.bell), 0);
+    final retry = player.fork()..beginDeal(5, retry: true);
+    attempt(retry, won: false);
+    expect(retry.timingPriority(Tile.cup), greaterThan(timing));
+    expect(retry.combinationPriority(Tile.cup), greaterThan(combo));
+    expect(player.timingPriority(Tile.cup), timing);
+    expect(player.combinationPriority(Tile.cup), combo);
+    player.beginDeal(13, retry: true);
+    fresh.beginDeal(13, retry: true);
+    expect(fresh.choose(view), isNot(contains(0)));
+    attempt(player, won: true);
+    player.beginDeal(0);
+    expect(player.timingPriority(Tile.cup), greaterThan(timing));
+    expect(player.combinationPriority(Tile.cup), greaterThan(combo));
+
+    final covered = position(
+      const VisibleSize(
+        6, 3, {}, {4, 9, 11, 16}, {}, {}, {2}, {}, {}, {}, {}, false,
+        {2}, {}, {2: Tile.salt}, {2: (1, -1)},
+      ),
+      [
+        Tile.cup, Tile.cup, ...List.filled(8, Tile.water),
+        Tile.wand2, ...List.filled(7, Tile.water),
+      ],
+      goals: {Tile.cup: 2, Tile.scroll: 1, Tile.ink: 4, Tile.salt: 3},
+      moves: 1,
+    );
+    final learner = BlindPlayer(Persona.expert, 0);
+    final noticed = <List<int>>[];
+    final choice = learner.choose(covered, considered: noticed)!;
+    expect(noticed, contains(equals([0, 1, 2])));
+    expect(choice, [10]);
+    final remaining = Map.of(covered.goals)..remove(Tile.ink);
+    learner.accepted(covered, choice, remaining, followed: false);
+    learner.observe(remaining);
+    learner.finishAttempt(won: false, remaining: remaining);
+    final urgency = learner.timingPriority(Tile.scroll);
+    final pairing = learner.combinationPriority(Tile.scroll);
+    expect(urgency, isPositive);
+    expect(pairing, isPositive);
+    expect(
+      learner.timingPriority(Tile.shutter),
+      allOf(isPositive, lessThan(urgency)),
+    );
+    expect(
+      learner.combinationPriority(Tile.shutter),
+      allOf(isPositive, lessThan(pairing)),
+    );
+    expect(learner.timingPriority(Tile.salt), 0);
+    expect(learner.combinationPriority(Tile.salt), 0);
+  });
+
   test('a targeted retry favours the unfinished suit on a fitted board', () {
     final view = position(
       const VisibleSize(3, 2),
@@ -343,6 +476,20 @@ void main() {
 
   test('a continuous suit can reach home beyond ordinary search depth', () {
     final deal = ElementDeal(puzzles[138]);
+    for (final (i, tile) in deal.board.indexed) {
+      if (tile.pip) {
+        deal.board[i] = [
+          ElementTile.wand,
+          ElementTile.cup,
+          ElementTile.coin,
+        ][i % 3];
+      }
+    }
+    for (final label in 'A4 A3 A2 B2 C2 D2 D3 D4 E4 F4 G4 G5 G6 G7 F7 E7 D7 C7'.split(' ')) {
+      final i = deal.size.parseCell(label);
+      expect(deal.board[i].pip, isTrue);
+      deal.board[i] = ElementTile.sword;
+    }
     final view = visible(deal);
     final escort = visibleEscorts(deal).single;
     final path = RouteDistances(
@@ -768,8 +915,11 @@ void main() {
       expect(p.recalls(kind), isFalse);
       p.accepted(lesson, route, lesson.goals, followed: true);
       p.observe(lesson.goals);
+      p.finishAttempt(won: false, remaining: lesson.goals);
       expect(p.recalls(kind), isTrue);
       final retry = p.fork()..beginDeal(22, retry: true);
+      expect(retry.recalls(kind), isTrue);
+      expect(retry.timingPriority(lesson.goals.keys.first), 0);
       final free = visible(ElementDeal(puzzles[16]));
       expect(free.goals.length, greaterThanOrEqualTo(2));
       final goal = free.goals.keys.first;
@@ -842,11 +992,18 @@ void main() {
   test(
     'shape estimates include hidden Scrolls, other suits and exposed targets',
     () {
-      final deal = ElementDeal(puzzles[14]);
+      final deal = ElementDeal(puzzles[14], refillSeed: 95);
       final at = deal.size.parseCell;
-      final corners = 'C1 E1 E5 C5'.split(' ').map(at).toList();
-      final hits = shapeHits(visible(deal), corners, Tile.cup, diamond: false);
-      expect(hits, containsAll([at('D2'), at('D3'), at('D4')]));
+      for (final step
+          in 'A1 B1;D1 D2;G1 G2;A2 A3;E2 F2;F1 F2;F3 G3;E2 F2;G4 G5'.split(
+            ';',
+          )) {
+        expect(deal.play(step.split(' ').map(at).toList()), isTrue);
+      }
+      final corners = 'A1 G1 G3 A3'.split(' ').map(at).toList();
+      final hits = shapeHits(visible(deal), corners, Tile.coin, diamond: false);
+      expect(deal.scrolls, containsAll([at('B4'), at('F4')]));
+      expect(hits, containsAll([at('B2'), at('C2'), at('D2'), at('F2')]));
       expect(hits.intersection({at('B4'), at('F4'), at('C4')}), isEmpty);
       expect(hits, deal.inspect([...corners, corners.first])!.firstImpact);
     },
@@ -872,7 +1029,10 @@ void main() {
     expect(visible(deal, null, {scroll}).size.underScrolls, isEmpty);
     expect(visible(deal, null, const {}, false).hint, isNull);
     expect(deal.play(next.hint!), isTrue);
-    expect(visible(deal).size.scrolls, hasLength(2));
+    expect(
+      visible(deal).size.scrolls.length + deal.pendingUnits(ElementTile.scroll),
+      2,
+    );
     expect(visible(deal).size.underScrolls, isEmpty);
     expect(visible(deal).board[scroll], revealed);
     expect(visible(deal).hint, isNull);
@@ -1450,6 +1610,71 @@ void main() {
       expect(replay.finished, isTrue, reason: puzzle.id);
       expect(replay.won, run.stars > 0, reason: puzzle.id);
       expect(replay.moves, run.moves, reason: puzzle.id);
+    }
+  });
+
+  test('a Bell batch or required Salt cannot force an automatic Rite', () {
+    final puzzle = puzzles[136];
+    final batch = ElementDeal(puzzle, refillSeed: 0);
+    final at = batch.size.parseCell;
+    batch.moves = puzzle.limit - 13;
+    batch.board.fillRange(0, batch.board.length, ElementTile.water);
+    batch.bellMarks.clear();
+    final queued = batch.pendingUnits(ElementTile.bell);
+    for (final goal in batch.level.goals.entries) {
+      batch.progress[goal.key] =
+          goal.value - (goal.key == ElementTile.bell ? queued : 0);
+    }
+    batch.board[at('E1')] = ElementTile.pope;
+    batch.board[at('E2')] = ElementTile.coin2;
+    final pair = [at('D1'), at('D2')];
+    for (final cell in pair) {
+      batch.board[cell] = ElementTile.cup;
+    }
+    expect(batch.usesOptionalPower(batch.inspect([at('E2')])!), isTrue);
+    expect(batch.play(pair), isTrue);
+    expect(batch.pendingUnits(ElementTile.bell), queued);
+    expect(batch.repairedMove, isTrue);
+    expect(batch.suppliedCells, unorderedEquals(pair));
+    expect(pair.every((i) => batch.board[i].pip), isTrue);
+    expect(batch.usesOptionalPower(batch.inspect(pair)!), isFalse);
+    batch.board[at('G7')] = ElementTile.cup2;
+    expect(batch.play(pair), isTrue);
+    expect(batch.pendingUnits(ElementTile.bell), inExclusiveRange(0, queued));
+    expect(batch.suppliedCells.any((i) => batch.board[i].rings), isTrue);
+    expect(batch.usesOptionalPower(batch.inspect([at('G7')])!), isFalse);
+
+    for (final (level, seed) in [(137, 30), (191, 46)]) {
+      final history = CampaignPace();
+      final player = calibrationPlayer(Persona.average, seed);
+      var observed = false;
+      for (final (i, puzzle) in puzzles.take(level).indexed) {
+        player.beginDeal(seed);
+        final refill = puzzle.elements.chooseRefillSeed(
+          Random(seed ^ (i * 0x9e3779b9)),
+        );
+        final deal = CampaignLaunch(puzzle, history).start(refillSeed: refill);
+        playBlind(
+          puzzle,
+          player,
+          history: history,
+          startingDeal: deal,
+          decisionSeed: seed,
+          onTurn: i + 1 != level ? null : (_, stroke, _, _) {
+            expect(stroke.resolutions.any((w) => w.echoOrigin != null), isFalse);
+            if (deal.finished) return;
+            final options = deal.options(followOptionalGuide: false);
+            expect(options.any((a) => !deal.usesOptionalPower(a)), isTrue);
+            if (level == 137) {
+              observed |= deal.board.contains(ElementTile.pope);
+            } else {
+              observed |= deal.repairedMove &&
+                  deal.pendingUnits(ElementTile.salt) > 0;
+            }
+          },
+        );
+      }
+      expect(observed, isTrue, reason: 'Boundary not exercised on $level');
     }
   });
 

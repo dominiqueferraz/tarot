@@ -231,6 +231,20 @@ View visible(
                   e.key: e.value,
             })
           : const {},
+      d.wallCells.isEmpty
+          ? const {}
+          : Map.unmodifiable({
+              for (final i in d.wallCells)
+                if (!covered.contains(i) && !d.covered(i))
+                  i: d.wallStrengthAt(i),
+            }),
+      d.level.refillLanes,
+      d.animal == null
+          ? const {}
+          : Set.unmodifiable({
+              for (var i = 0; i < d.board.length; i++)
+                if (d.occupied(i)) i,
+            }),
     ),
     board: List<Tile>.unmodifiable([
       for (final (i, t) in d.board.indexed)

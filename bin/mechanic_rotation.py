@@ -2,6 +2,7 @@ import argparse
 import csv
 import json
 import re
+import subprocess
 from collections import Counter
 from functools import lru_cache
 from itertools import combinations
@@ -42,8 +43,19 @@ FULL_SIZE = matching("footprint", "full")
 VARIANTS = {"fixed_variant", "card_variant"}
 
 
+@lru_cache(maxsize=1)
+def hatched_levels():
+    with (directory.parents[1] / "assets/puzzles/elements.json").open() as source:
+        return {int(p["id"]) for p in json.load(source)["puzzles"]
+                if any("." in row for row in p["board"])}
+
+
+def terrain_obstacle(level, mechanics):
+    return level in hatched_levels() or "slide" in mechanics
+
+
 def goal_mix(row, rules):
-    return frozenset(name for name in row if rules[name]["kind"] in {"element", "obstacle"})
+    return frozenset(name for name in row if rules[name]["kind"] in {"element", "obstacle", "floor"})
 
 
 GOAL_WEIGHTS = {4: 4, 5: 7, 6: 6, 7: 3}
@@ -71,9 +83,9 @@ def next_goal_count(rows, level, rules, ranks):
     return max(GOAL_WEIGHTS, key=lambda n: total * GOAL_WEIGHTS[n] - 20 * counts[n])
 
 
-def candidates(history, level, row, size, rules, required=(), excluded=(), slots=None):
+def candidates(history, level, row, size, rules, required=(), excluded=(), slots=None, *, hatched=None):
     families = {name for name, rule in rules.items()
-                if rule["kind"] in {"element", "obstacle"}}
+                if rule["kind"] in {"element", "obstacle", "floor"}}
     fixed = set(row) - families
     if slots is None:
         slots = len(set(row) & families)
@@ -95,7 +107,8 @@ def candidates(history, level, row, size, rules, required=(), excluded=(), slots
         kinds = {rules[name]["kind"] for name in group}
         if level >= 11 and "element" not in kinds:
             continue
-        if level >= 13 and "obstacle" not in kinds:
+        has_terrain = terrain_obstacle(level, fixed) if hatched is None else hatched or "slide" in fixed
+        if level >= 13 and "obstacle" not in kinds and not has_terrain:
             continue
         if not conflicts(group):
             yield frozenset(group)
@@ -105,7 +118,7 @@ def reserved_practice(rows, level, rules):
     reserved = set()
     for name, rule in rules.items():
         start = int(rule["debut"])
-        if rule["kind"] == "obstacle" and start <= level < start + 25:
+        if rule["kind"] in {"obstacle", "floor"} and start <= level < start + 25:
             other = sum(name in rows.get(i, ()) for i in range(start, start + 25) if i != level)
             if other >= practice_limit(name, rules):
                 reserved.add(name)
@@ -159,7 +172,7 @@ def rate_at(rule, level, field="boards20"):
 
 def slot_shares(level, mechanics, rules):
     weights = {n: rate_at(r, level) for n, r in rules.items()
-               if r["kind"] in {"card", "element", "obstacle"} and int(r["debut"]) <= level}
+               if r["kind"] in {"card", "element", "obstacle", "floor"} and int(r["debut"]) <= level}
     remaining = sum(n in weights for n in mechanics)
     shares = {}
     while weights:
@@ -214,7 +227,7 @@ def feasible_mix(options, slots, need_element, need_obstacle):
 def campaign_shares(rows, level, rules, sizes, ranks, factors=None):
     row = rows[level]
     core = {n: rule for n, rule in rules.items()
-            if rule["kind"] in {"card", "element", "obstacle"} and int(rule["debut"]) <= level}
+            if rule["kind"] in {"card", "element", "obstacle", "floor"} and int(rule["debut"]) <= level}
     fixed = {rules[n]["requires"] for n in row if n in rules and rules[n].get("requires")}
     if any(level - debut in (0, 1) for debut in ranks.values()):
         fixed.add("numbered")
@@ -229,7 +242,8 @@ def campaign_shares(rows, level, rules, sizes, ranks, factors=None):
                         for n, kind, rate, fixed, parent in options)
     shares = dict.fromkeys(core, 0.0)
     try:
-        shares.update(feasible_mix(options, len(core.keys() & set(row)), level >= 11, level >= 13))
+        shares.update(feasible_mix(options, len(core.keys() & set(row)), level >= 11,
+                                   level >= 13 and not terrain_obstacle(level, row)))
     except ValueError as error:
         raise ValueError(f"Level {level}: {error}") from error
     for name in unlocked:
@@ -254,7 +268,7 @@ def distribution(rows, rules, sizes, ranks, window=None):
     included = set(rows if window is None else window)
     practice = {}
     for name, rule in sorted(rules.items(), key=lambda pair: -int(pair[1]["debut"])):
-        if rule["kind"] == "obstacle":
+        if rule["kind"] in {"obstacle", "floor"}:
             start = int(rule["debut"])
             levels = range(start, start + 25)
             if included.intersection(levels):
@@ -324,7 +338,7 @@ def paced_draw(rows, level, rules, required, eligible, variants, slots, rng, mix
             elif all(m not in row for _, row, _ in history[-4:]):
                 score += 0.25
         scores[m] = score + rng.random() * 0.1
-    recent_sets = [goal_mix(row, rules) for _, row, _ in history] if mix else []
+    seen = {goal_mix(row, rules) for row in prior.values()} if mix else set()
     options = []
     for numbered in (False, True):
         if "numbered" in required and not numbered:
@@ -336,8 +350,12 @@ def paced_draw(rows, level, rules, required, eligible, variants, slots, rng, mix
         pool = [m for m in eligible if m != "numbered" and
                 (not rules[m]["requires"] or rules[m]["requires"] in required.union(selected))]
         pool.sort(key=scores.get, reverse=True)
+        slide = mix and "slide" in variants and scores["slide"] >= 0.5
         if mix:
-            for kind in ("element", "obstacle"):
+            needed = {"element"}
+            if not slide and not terrain_obstacle(level, required):
+                needed.add("obstacle")
+            for kind in sorted(needed):
                 if any(rules[m]["kind"] == kind for m in required.union(selected)):
                     continue
                 pick = next((m for m in pool if rules[m]["kind"] == kind and
@@ -345,7 +363,7 @@ def paced_draw(rows, level, rules, required, eligible, variants, slots, rng, mix
                 if pick is not None:
                     selected.append(pick)
             if not all(any(rules[m]["kind"] == k for m in required.union(selected))
-                       for k in ("element", "obstacle")):
+                       for k in needed):
                 continue
         for m in pool:
             if len(selected) >= target:
@@ -356,33 +374,30 @@ def paced_draw(rows, level, rules, required, eligible, variants, slots, rng, mix
         if len(selected) != target or conflicts(required.union(selected)):
             continue
         core = required.union(selected)
-        if recent_sets and goal_mix(core, rules) in recent_sets:
-            alternatives = []
-            for old in selected:
-                if old == "numbered" or scores[old] >= 10:
-                    continue
-                for new in pool:
-                    if new in core:
-                        continue
-                    trial = (core - {old}) | {new}
-                    kinds = {rules[m]["kind"] for m in trial}
-                    if conflicts(trial) or not {"element", "obstacle"} <= kinds:
-                        continue
-                    if goal_mix(trial, rules) not in recent_sets:
-                        alternatives.append((scores[new] - scores[old], old, new))
-            if alternatives:
-                _, old, new = max(alternatives)
-                selected[selected.index(old)] = new
+        if mix and goal_mix(core, rules) in seen:
+            fixed = set(selected).intersection({"numbered"})
+            base = required.union(fixed)
+            alternatives = (
+                extra for extra in combinations([m for m in pool if m not in fixed], target - len(fixed))
+                if needed <= {rules[m]["kind"] for m in base.union(extra)}
+                and not conflicts(base.union(extra))
+                and goal_mix(base.union(extra), rules) not in seen
+            )
+            best = max(alternatives, key=lambda group: sum(scores[m] for m in group), default=None)
+            if best is not None:
+                selected = sorted(fixed) + list(best)
                 core = required.union(selected)
         extras = [m for m in sorted(variants) if scores[m] >= 0.5 and
                   (not rules[m]["requires"] or rules[m]["requires"] in core)]
-        if extras:
+        if slide and not terrain_obstacle(level, core) and not any(rules[m]["kind"] == "obstacle" for m in core):
+            extras = ["slide"]
+        elif extras:
             extras = [max(extras, key=scores.get)]
         benefit = sum(scores[m] for m in selected)
-        options.append((benefit, selected + extras))
+        options.append((mix and goal_mix(core, rules) not in seen, benefit, selected + extras))
     if not options:
         raise ValueError("No feasible combination with the required supply")
-    return max(options)[1]
+    return max(options)[-1]
 
 
 def rotation(rows, level, size, fixed, unavailable, rng, rules=None):
@@ -421,6 +436,8 @@ def availability(rows, level, fixed, unavailable, rules):
     debuts = {m: int(rule["debut"]) for m, rule in rules.items()}
     unlocked = {m for m, start in debuts.items() if start <= level}
     required = set(fixed)
+    if 13 <= level <= 20 and "scroll" in rows.get(level, ()):
+        required.add("scroll")
     for m in sorted(unlocked):
         start = debuts[m]
         age = level - start
@@ -441,7 +458,7 @@ def availability(rows, level, fixed, unavailable, rules):
             count = sum(m in rows.get(start + i, ()) for i in range(age))
             if count < (3 if age == 15 else 4):
                 required.add(m)
-        if rules[m]["kind"] == "obstacle" and age < 25:
+        if rules[m]["kind"] in {"obstacle", "floor"} and age < 25:
             seen = [i for i in range(age) if m in rows.get(start + i, ())]
             if m not in required and len(seen) >= practice_limit(m, rules):
                 unlocked.remove(m)
@@ -482,14 +499,32 @@ def draw_available(rows, level, size, required, unlocked, unavailable, rng, rule
     )
 
 
+def check_quantities(catalog=None):
+    command = ["dart", str(directory.parents[1] / "bin/check_goals.dart")]
+    if catalog is not None:
+        command.append(str(Path(catalog).resolve()))
+    result = subprocess.run(command, cwd=directory.parents[1], capture_output=True, text=True)
+    if result.returncode:
+        raise SystemExit(result.stderr.strip() or "Goal quantity validation failed")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Plan a campaign deal with the scheduled goal count.")
-    parser.add_argument("level", type=int)
+    parser.add_argument("level", type=int, nargs="?")
+    parser.add_argument("--check-goals", type=Path, metavar="CATALOG", help="Validate a complete candidate catalog at every pace")
     parser.add_argument("--count", type=int, help="Goal count including any companion from 025")
-    parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--seed", type=int)
     parser.add_argument("--fixed", nargs="*", default=[])
     parser.add_argument("--exclude", nargs="*", default=[])
     args = parser.parse_args()
+    if args.check_goals is not None:
+        if args.level is not None:
+            parser.error("Check the candidate separately from drawing a level")
+        check_quantities(args.check_goals)
+        return
+    if args.level is None or args.seed is None:
+        parser.error("A level and --seed are required for a draw")
+    check_quantities()
     rows = load_plan()
     if not 1 <= args.level <= len(rows) + 1:
         parser.error("Choose an existing level or the next campaign level")

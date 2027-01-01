@@ -193,6 +193,12 @@ void main() {
           .active!
           .elements;
       final at = d.size.parseCell;
+      final flower = d.flowers.single;
+      d.flowers
+        ..remove(flower)
+        ..add(at('F1'));
+      d.board[flower] = d.board[at('F1')];
+      d.board[at('F1')] = ElementTile.flower;
       d.board[at('F2')] = ElementTile.wand2;
       d.board[at('E2')] = ElementTile.cup2;
       final action = d.inspect([at('E2')])!;
@@ -239,7 +245,10 @@ void main() {
         d.gilded
           ..clear()
           ..add(d.size.parseCell('A1'));
-        d.board[d.size.parseCell('C2')] = ElementTile.sword3;
+        for (final c in ['A1', 'B1', 'B2', 'A2']) {
+          d.board[d.size.parseCell(c)] = ElementTile.cup;
+        }
+        d.board[d.size.parseCell('C2')] = ElementTile.cup3;
         const stroke = 'A1 B1 B2 A2 A1';
         final action = d.inspect(
           stroke.split(' ').map(d.size.parseCell).toList(),

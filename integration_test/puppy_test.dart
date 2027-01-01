@@ -11,7 +11,7 @@ import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
 import '../test/app_test.dart' show showPhasePreview;
-import '../test/puppy_replays.dart';
+import '../test/companion_replays.dart';
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -138,7 +138,7 @@ void main() {
     expect(tester.widget<AnimatedOpacity>(houseHalo).opacity, 0);
     expect(landed, findsOneWidget);
     expect(cups(), '35');
-    for (final route in puppyReplays.first.split(';').skip(1)) {
+    for (final route in companionReplays['003']!.first.split(';').skip(1)) {
       final board = catalog.puzzles[2].size;
       final points = route
           .split(' ')

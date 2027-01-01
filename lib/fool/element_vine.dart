@@ -7,7 +7,7 @@ extension OrchardVine on ElementDeal {
         (!legacyObstacleHits || !tile.coverElement || tile.traceableElement);
   }
 
-  void _extendBranch(Set<int> cells) {
+  void _extendBranch(Set<int> cells, Set<int> exits) {
     final choices = cells
         .expand(size.neighbours)
         .where(_canGrowVine)
@@ -24,7 +24,10 @@ extension OrchardVine on ElementDeal {
 
     choices.shuffle(random);
     if (!legacyObstacleHits) {
-      cells.add(_coverOrder(choices).first);
+      final next = _coverOrder(choices)
+          .where((i) => !exits.contains(i))
+          .firstOrNull;
+      if (next != null) cells.add(next);
       return;
     }
     while (choices.isNotEmpty) {

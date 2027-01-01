@@ -211,10 +211,7 @@ void main() {
     final active = ActiveDeal(puzzle, (value) async {
       saved = value;
     });
-    final path = 'C6 D6 D8 C8 C6'
-        .split(' ')
-        .map(puzzle.size.parseCell)
-        .toList();
+    final path = 'A3 B3 B4'.split(' ').map(puzzle.size.parseCell).toList();
     expect(active.elements.play(path), isTrue);
     active.move(path);
     await active.pending;
@@ -513,13 +510,6 @@ void main() {
     final puzzle = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     ).puzzles[12];
-    final opening = ElementDeal(puzzle);
-    final cell = opening.size.parseCell('E4');
-    final paths = opening.level.suggestions;
-    expect(opening.scrolls, hasLength(3));
-    expect(paths, hasLength(2));
-    expect(paths.map((path) => path.last), everyElement(cell));
-    expect(opening.board[cell], ElementTile.salt);
     for (final pace in RefillPace.values) {
       final reveals = <ElementTile>{};
       final firstDraws = <String>{};
@@ -534,9 +524,15 @@ void main() {
           pace: pace,
           refillSeed: seed,
         );
+        final cell = d.size.parseCell('E4');
+        expect(d.scrolls.length + d.pendingUnits(ElementTile.scroll), 3);
+        final paths = d.level.suggestions;
+        expect(paths, hasLength(2));
+        expect(d.board[cell], ElementTile.salt);
         late ElementTile revealed;
         for (final (i, path) in paths.indexed) {
           final sounds = MarkSounds(d);
+          expect(path.last, cell);
           expect(d.play(path), isTrue);
           if (i == 0 && seed != null) {
             firstDraws.add(
@@ -571,7 +567,7 @@ void main() {
           expect(d.progress[ElementTile.scroll], i);
           expect(sounds.changes(d), contains(BoardSound.root));
         }
-        expect(d.scrolls, hasLength(2));
+        expect(d.scrolls.length + d.pendingUnits(ElementTile.scroll), 2);
       }
       expect(reveals.length, greaterThan(1));
       expect(firstDraws.length, greaterThan(1), reason: pace.name);

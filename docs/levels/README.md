@@ -95,7 +95,7 @@ The app reads the current [catalog](../../assets/puzzles/elements.json). The opt
 |---|---|
 | Board, supply, goals, moves, guide | [Element campaign](../../assets/puzzles/elements.json) |
 | Titles, goals, hints | [Locale files](../../lib/l10n/) |
-| Historical routes and interaction fixtures | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [Lovers replays](../../test/lovers_replays.dart), [Chariot replays](../../test/chariot_replays.dart), [Justice replays](../../test/justice_replays.dart), [Hermit replays](../../test/hermit_replays.dart), [Wheel replays](../../test/wheel_replays.dart), [Strength replays](../../test/strength_replays.dart) |
+| Current routes | [Element deals](../../test/element_replays.dart) and [escorts](../../test/companion_replays.dart) |
 | What the level is for | The chapter file here |
 | Rules | [Mechanics](../mechanics.md) and [trumps](../trumps.md) |
 
@@ -130,13 +130,15 @@ For playback changes, run `bin/test integration_test/campaign_audio_test.dart --
 
 ## Mechanic rotation
 
-The [six-obstacle study](obstacle-proposal.md) is historical. The [registry](mechanics.csv) lists every playable obstacle and element. Every deal has one definition, including its animal where scheduled. Older versions are read only for restoring saves.
+The [six-obstacle study](obstacle-proposal.md) is historical. The [registry](mechanics.csv) lists every playable obstacle and element. Every deal has one definition, including its animal where scheduled. Incompatible runs reset to 001.
 
 The [mechanic schedule](mechanics.csv) and [rank limits](ranks.csv) feed the [authoring tool](../../bin/mechanic_rotation.py). The [plan](mechanic-plan.csv) records the selected set before goals. The [rotation test](../../test/mechanic_rotation_test.dart) compares every row with the actual opening and supply, including active companions. Its `build/mechanic-rotation.csv` also lists the changes and objectives.
 
 The live catalog has 260 deals. The deterministic checks use the playable opening and supply for each deal, including all 48 with animals. Count each scoring family and companion once. Numbered cards, trumps, slides and blank variants add no objective.
 
-Run `python3 -m bin.goal_combinations` to compare each plan with earlier deals. The [version 123 review](goal-review-123.csv) refreshes the winning examples after Mercury evaporation. Its goal changes refer to the quantities adjusted for 108, 148 and 256. The [version 122 review](goal-review-122.csv) uses fresh winning examples for Gilding. The [version 121 review](goal-review-121.csv) records winning examples after the covered-piece correction. The [version 120 audit](goal-review-120.csv) retains the previous examples and first attempts for the same goal families. The columns through `authored_trumps` preserve the earlier selection history. See the [campaign checklist](campaign-checklist.md) for the player model, independent sample and remaining gaps. The [version 119 audit](goal-review-119.csv) retains the [version 118](goal-review-118.csv) goal selection history through `authored_trumps`, including `goals_changed` for that rebalance. The `numbered` column records planned construction. The comparison holds dimensions, family count, planned aids, variants, companions and compulsory appearances fixed. Version 119 refreshes the winning examples and records the baseline before the blind-player loss review. See the [revised simulation](campaign-checklist.md#blind-player-after-the-loss-review) for the later comparison. Each candidate is an unordered set of eligible families. Counts precede placement and route checks. For each deal, the five columns starting with `replay_key` show a winning replay key, turn, gesture, number of resolution waves and counters advanced. Replay keys identify stored paths. For each path check the counters against their remaining quotas before play. Prefer the stroke advancing the most distinct counters and use wave count to break ties. A single wave can advance several counters. The tray count includes companion arrivals and suit goals. The phase separates the opening ramp, introductions and ordinary deals. The last eight columns report two groups of 256 simulated players, as in the [version 114 audit](goal-review-114.csv). The `confirmed` flag requires both confidence intervals to miss the target on the same side. Changing a quota, a suit, a companion or a trump does not make a new family combination. See [campaign goals](../mechanics.md#campaign-goals) for the suit fallback.
+The planner checks [starting quantities](../mechanics.md#campaign-goals) before drawing mechanics. After assigning counts and placing obstacles, run `python3 bin/mechanic_rotation.py --check-goals assets/puzzles/elements.json` or supply a complete candidate catalog. The check uses the game’s parser and pace adjustments. Review the offending level and earlier levels together. Change obstacle placements and counts together, then repeat the check before sampling difficulty. The plan audit and simulation tools use the same check.
+
+Run `python3 -m bin.goal_combinations` to compare each plan with earlier deals. The [rebalance review](goal-review-122-rebalance.csv) and the earlier main reviews for [122](goal-review-122.csv) and [123](goal-review-123.csv) are historical evidence. The [combined review is pending](campaign-checklist.md#human-playtesting--version-125). Compare quantities with [version 120](goal-review-120.csv) using the `goals_changed` column. The first columns record the current plan and combination review. See the [campaign checklist](campaign-checklist.md) for the player model, independent sample and remaining gaps. The [version 119 audit](goal-review-119.csv) retains the [version 118](goal-review-118.csv) goal selection history through `authored_trumps`, including `goals_changed` for that rebalance. The `numbered` column records planned construction. The comparison holds dimensions, family count, planned aids, variants, companions and compulsory appearances fixed. Version 119 refreshes the winning examples and records the baseline before the blind-player loss review. See the [revised simulation](campaign-checklist.md#blind-player-after-the-loss-review) for the later comparison. Each candidate is an unordered set of eligible families. Counts precede placement and route checks. For each deal, the five columns starting with `replay_key` show a winning replay key, turn, gesture, number of resolution waves and counters advanced. Replay keys identify stored paths. For each path check the counters against their remaining quotas before play. Prefer the stroke advancing the most distinct counters and use wave count to break ties. A single wave can advance several counters. The tray count includes companion arrivals and suit goals. The phase separates the opening ramp, introductions and ordinary deals. The last eight columns report two groups of 256 simulated players, as in the [version 114 audit](goal-review-114.csv). The `confirmed` flag requires both confidence intervals to miss the target on the same side. Changing a quota, a suit, a companion or a trump does not make a new family combination. See [campaign goals](../mechanics.md#campaign-goals) for the suit fallback.
 
 On December 30 the owner replaced per-mechanic high and low limits with variety across the playable campaign. Use the existing variety tests on the goal families alone. At least 90% of adjacent deals should change the combination. Across all full 20-deal windows, average at least 4,115 distinct sets per 241 windows (about 17.08 per window). Include onboarding in the comparisons. Version 118 changes sets on 236 of 259 transitions and totals 4,138 distinct sets across 241 windows (17.17 per window). The earlier core comparison including numbered supply remains a separate check. If a proposed set repeats one of the previous 19, the planner tries replacing one optional family with the highest-scoring legal alternative that makes the set new. Preserve required families, urgent returns and numbered supply.
 
@@ -175,28 +177,28 @@ On December 29 the owner authorized reviewing each changed bound after making sp
 
 | Core mechanics and variants, all windows since debut | Minimum | Maximum | Mean absolute |
 |---|---:|---:|---:|
-| Rolling deviations (minimum, maximum, mean absolute) | -5.1879 | 5.5318 | 1.2646 |
+| Rolling deviations (minimum, maximum, mean absolute) | -4.9615 | 6.1200 | 1.2859 |
 
-These figures measure appearances, including partial windows. Across the 241 full windows of 20 deals, players encounter an average of 17.61 distinct core combinations. The mix changes on 242 of 259 transitions, counting core cards, elements and obstacles separately from companions, trumps and variants. The regression test recomputes all three from the plan. Review any change to the distribution alongside the separately scheduled companions, ranks and use checks.
+These figures measure appearances, including partial windows. Across the 241 full windows of 20 deals, players encounter an average of 17.46 distinct core combinations. The mix changes on 237 of 259 transitions, counting elements, obstacles and floor goals separately from cards, companions, trumps and variants. The regression test recomputes all three from the plan. Review any change to the distribution alongside the separately scheduled companions, ranks and use checks.
 
 The table tracks returning mechanics and the largest remaining differences. Each comparison uses the same levels in both versions. The estimated shares reflect the supply and slots in that version. Keep fractional expectations for review without rounding them into quotas.
 
-| Mechanic | Levels | 104 offers | 104 expected | 118 offers | 118 expected |
+| Mechanic | Levels | 104 offers | 104 expected | 122 offers | 122 expected |
 |---|---|---:|---:|---:|---:|
 | scroll | 025–044 | 7 | 9.10 | 11 | 11.23 |
-| stone | 064–083 | 8 | 9.02 | 11 | 13.82 |
-| salt | 064–083 | 9 | 9.84 | 14 | 14.21 |
-| mercury | 070–089 | 7 | 3.21 | 13 | 9.79 |
-| scroll | 063–082 | 2 | 4.55 | 14 | 13.99 |
-| copper | 077–090 | 3 | 4.68 | 13 | 9.77 |
-| sulfur | 100–119 | 9 | 8.73 | 12 | 10.49 |
-| silver | 150–169 | 6 | 2.91 | 7 | 6.73 |
-| numbered | 158–177 | 13 | 17.13 | 15 | 18.93 |
-| numbered | 175–194 | 14 | 17.91 | 15 | 19.09 |
-| numbered | 192–211 | 14 | 17.66 | 15 | 18.35 |
-| mercury | 196–215 | 5 | 1.69 | 4 | 2.56 |
+| stone | 064–083 | 8 | 9.02 | 12 | 13.68 |
+| salt | 064–083 | 9 | 9.84 | 15 | 14.37 |
+| mercury | 070–089 | 7 | 3.21 | 13 | 9.85 |
+| scroll | 063–082 | 2 | 4.55 | 14 | 13.85 |
+| copper | 077–090 | 3 | 4.68 | 13 | 9.84 |
+| sulfur | 100–119 | 9 | 8.73 | 13 | 10.73 |
+| silver | 150–169 | 6 | 2.91 | 7 | 6.87 |
+| numbered | 158–177 | 13 | 17.13 | 15 | 19.03 |
+| numbered | 175–194 | 14 | 17.91 | 15 | 19.16 |
+| numbered | 192–211 | 14 | 17.66 | 15 | 18.95 |
+| mercury | 196–215 | 5 | 1.69 | 4 | 2.79 |
 
-### Version 118 offers
+### Version 122 offers
 
 From 025 the 54 introductions have three goals each. The remaining 182 deals have 36 trays of four, 64 of five, 55 of six and 27 of seven. The planner fills the largest cumulative deficit against the [target mix](../product-requirements.md#practice-and-rotation) across chapter boundaries. Companion arrivals count once. Numbered cards and authored trumps carry no goal.
 
@@ -206,31 +208,31 @@ On 027, 028, 030–032 and 035–037 the fourth goal is a suit. Adding another o
 |---|---:|---:|---:|---:|---:|
 | Companion | 003 | 48 | 18.6% | 32 | 10 |
 | Sliders | 004 | 75 | 29.2% | 47 | 6 |
-| Numbered cards | 005 | 227 | 88.7% | 137 | 2 |
-| Salt | 011 | 131 | 52.4% | 57 | 9 |
-| Scroll | 013 | 96 | 38.7% | 39 | 12 |
+| Numbered cards | 005 | 228 | 89.1% | 138 | 2 |
+| Salt | 011 | 130 | 52.0% | 57 | 10 |
+| Scroll | 013 | 98 | 39.5% | 39 | 12 |
 | Fool | 019 | 19 | 7.9% | 7 | 42 |
-| Gilding | 021 | 63 | 26.2% | 28 | 12 |
-| Sulfur | 026 | 124 | 52.8% | 61 | 10 |
-| Stone | 029 | 74 | 31.9% | 39 | 12 |
+| Gilding | 021 | 60 | 25.0% | 26 | 12 |
+| Sulfur | 026 | 123 | 52.3% | 62 | 10 |
+| Stone | 029 | 73 | 31.5% | 36 | 12 |
 | Stamped blanks | 039 | 48 | 21.6% | 32 | 12 |
 | Magician | 045 | 24 | 11.1% | 10 | 41 |
-| Mercury | 052 | 65 | 31.1% | 38 | 10 |
-| Shutter | 057 | 61 | 29.9% | 42 | 10 |
+| Mercury | 052 | 67 | 32.1% | 40 | 9 |
+| Shutter | 057 | 60 | 29.4% | 41 | 10 |
 | Cracked blanks | 062 | 48 | 24.1% | 38 | 12 |
 | Popess | 070 | 18 | 9.4% | 10 | 49 |
-| Canal | 072 | 35 | 18.5% | 28 | 13 |
-| Copper | 077 | 82 | 44.6% | 63 | 6 |
+| Canal | 072 | 34 | 18.0% | 28 | 13 |
+| Copper | 077 | 86 | 46.7% | 66 | 6 |
 | Press blanks | 082 | 45 | 25.1% | 39 | 11 |
-| Vines | 092 | 37 | 21.9% | 34 | 9 |
+| Vines | 092 | 36 | 21.3% | 33 | 9 |
 | Empress | 095 | 8 | 4.8% | 4 | 63 |
-| Iron | 102 | 43 | 27.0% | 43 | 9 |
+| Iron | 102 | 44 | 27.7% | 44 | 9 |
 | Emperor | 115 | 6 | 4.1% | 6 | 55 |
-| Tin | 122 | 63 | 45.3% | 63 | 6 |
+| Tin | 122 | 64 | 46.0% | 64 | 6 |
 | Bell | 129 | 35 | 26.5% | 35 | 11 |
 | Pope | 135 | 8 | 6.3% | 8 | 43 |
 | Silver | 142 | 43 | 36.1% | 43 | 10 |
-| Ink | 152 | 22 | 20.2% | 22 | 10 |
+| Ink | 152 | 21 | 19.3% | 21 | 10 |
 | Lovers | 155 | 5 | 4.7% | 5 | 69 |
 | Lead | 162 | 18 | 18.2% | 18 | 9 |
 | Shield | 169 | 20 | 21.7% | 20 | 11 |
@@ -348,7 +350,7 @@ The [fence](../mechanics.md#playable-orchard) replaces roots on the same 44 deal
 
 The new refill pools cover 083, 085, 110, 114, 120, 125, 132, 135, 143, 145, 157, 185, 186, 192, 193, 195, 198, 205, 208, 226, 234 and 238. Existing deals keep their previous boards and supplies until restart.
 
-All 240 deals met their individual difficulty bands in 94,377 wins from 122,880 simulated first attempts. The [move-order audit](../../test/element_move_orders_test.dart) found winning alternatives at each free decision on all 44 deals. On Lamp Oil (165), the reference clear finishes Copper first. The [Salt-first route](../../test/chariot_replays.dart) reverses the order in 18 moves.
+All 240 deals met their individual difficulty bands in 94,377 wins from 122,880 simulated first attempts. The [move-order audit](../../test/element_move_orders_test.dart) found winning alternatives at each free decision on all 44 deals. On Lamp Oil (165), the reference clear finishes Copper first. The [Salt-first route](../../test/element_replays.dart) reverses the order in 18 moves.
 
 The fence touch replay cleared all 44 deals in English with the engraved deck on the Tarot UI Tests iPhone simulator. The [Bell replay](../../integration_test/bell_campaign_test.dart) checked 200 again with the final rail. On both that simulator and the Shared Tablet API 37 Android emulator, the [Clay Mould replay](05-the-pope.md) verified a naturally enclosed Wand, a blocked crossing and release on the next clear.
 
@@ -882,7 +884,7 @@ Both samples use the same catalog with 28 companion deals, one pip per stone hit
 
 ### Follow-up squares
 
-**Opening levels.** Count each free-play square or rectangle once if the deal continues. Count a new opportunity if at least one available square or rectangle has a corner with a different piece value from before the stroke. A surviving outline alone does not count. The [refill settings](../mechanics.md#playable-fool-prologue) raised this rate from 545 of 13,394 (4.1%) to 2,876 of 13,907 (20.7%) on 001–010. Players chose squares or rectangles on 15,486 of 90,775 free turns (17.1%), up from 14,829 of 93,978 (15.8%).
+**Historical opening-level comparison.** These figures predate the [retirement of the onboarding rate target](../mechanics.md#onboarding-follow-ups). The comparison counted each free-play square or rectangle once if the deal continued. A new opportunity required an available square or rectangle with at least one changed corner value. A surviving outline alone did not count. The [refill settings](../mechanics.md#playable-fool-prologue) raised this rate from 545 of 13,394 (4.1%) to 2,876 of 13,907 (20.7%) on 001–010. Players chose squares or rectangles on 15,486 of 90,775 free turns (17.1%), up from 14,829 of 93,978 (15.8%).
 
 Both runs used the two [campaign audit groups](../product-requirements.md#level-validation) with varied refills and companions active. On 009, leaving four rolls in twenty untouched gave 91 new opportunities in 759 eligible clears (12.0%). Six rolls gave 127 in 760 (16.7%). These are simulated first attempts.
 
@@ -908,7 +910,7 @@ The [touch replay](../../test/element_touch_replay.dart) cleared 001–040 in Fl
 | Authored seed | 1,084 / 1,430 (75.8%) | 64 / 1,238 (5.2%) | 79.0% | 17.4% |
 | Varied by attempt | 1,129 / 1,469 (76.9%) | 72 / 1,200 (6.0%) | 80.3% | 19.5% |
 
-With varied refills, the simulated players actually chose consecutive squares or rectangles on 55 of 1,200 opportunities (4.6%), down from 332 of 1,469 (22.6%). The [regression test](../../test/shape_availability_test.dart) samples two decision seeds and checks a prepared square and a short setup trace on 001. These are simulated choices. Human play may differ.
+With varied refills, the simulated players actually chose consecutive squares or rectangles on 55 of 1,200 opportunities (4.6%), down from 332 of 1,469 (22.6%). The [current checks](../../test/shape_availability_test.dart) protect a prepared square on 001 and a short setup trace on a controlled board. These are simulated choices. Human play may differ.
 
 A further sample of 32 average players with varied refills recorded 509 new follow-ups in 7,756 eligible clears (6.6%). Free play on tutorial boards had 117 in 1,490, Normal had 354 in 5,735, Hard had 33 in 384 and Extra Hard had 5 in 147. This excludes compulsory moves and diamond practice.
 
@@ -952,7 +954,7 @@ Replaying the 32 exported attempts with the catalog from `ec698ed`, the recorded
 
 Applying the stronger reduction to all 160 boards put 50 below their target bands. That trial restricted the [reduction in automatic setup](../mechanics.md#playable-fool-prologue) to 012–015, 018–020, 022 and 026–030. These are Normal practice boards through the beginner review, excluding lessons and staged refills. The adjustment responds to the current deal. Persistent player profiles remain in the [experimental review](../product-requirements.md#experimental-calibration-review).
 
-- **004, 006 and 010.** The [follow-up square check](#follow-up-squares) already changed the recorded boards after moves one, three and three respectively. None of the recorded winning strokes could be replayed along the original path. The [010 regression](../../test/shape_availability_test.dart) replays the first three strokes. Both winning Wands outlines disappeared under that revision. The opening-level adjustment now allows the recorded fourth-move win again. In 128 experienced journeys on the revised budgets, count visits where a square or rectangle took the board from too few goal pips to enough for a winning outline and left that outline ready. With the previous and current square rules respectively, 004 fell from 52 visits to four, 006 from 28 to one and 010 from 30 to three. The decision seeds were 0–127, with refill seed 1000 times the decision seed plus the level number. Keep the current teaching budgets. The blind median winning costs were 19, 22 and 15 moves.
+- **004, 006 and 010.** The [follow-up square revision](#follow-up-squares) affected all three levels. In 128 experienced journeys on the revised budgets, count visits where a square or rectangle took the board from too few goal pips to enough for a winning outline and left that outline ready. With the previous and current square rules respectively, 004 fell from 52 visits to four, 006 from 28 to one and 010 from 30 to three. The decision seeds were 0–127, with refill seed 1000 times the decision seed plus the level number. Keep the current teaching budgets. The blind median winning costs were 19, 22 and 15 moves.
 - **015.** Allow four live Salt grains. After the first five strokes of the recorded loss, F3–F4 remains traceable. With the higher stock, limits of 28, 29 and 30 moves produced 377, 406 and 441 wins out of 512. Use 29. The saved clear costs 18 and the alternate costs 28.
 - **019, 022 and 028.** Keep the need to build Threes. On the second 019 seed, the sixth move leaves Coins at A1 and A2 instead of preparing Cups. On 022 the original 28 moves yielded 74.22% clears under the revision. Allow 30 for 76.17%. The revised recovery takes 28. On 028 the original limit gave 83.01%.
 - **024.** Replaying the recorded shuffle revealed a diamond and four paths into a blank to make a Four. No move found at trace depth five advanced a counter immediately. The player had two moves left. The initial trial retained the Fool and the Hard budget. With stronger reduction 024 fell to 43.55%. With the existing support it reached 45.12%.
@@ -1019,7 +1021,7 @@ Compared with the board-wide sweep revision (`fadc1e3`), 49 limits fell, 64 rose
 | Multiple outlines | 57.0% | 33.3% |
 | Another outline immediately after a shape | 93.8% | 83.2% |
 
-Of 26,929 turns without a shape, 26,924 offered a two-piece trace and 25,237 offered a three-piece trace. Open traces include element combinations. A trace can make space without advancing a counter. Experienced players cleared 3,562 of 3,648 Normal deals (97.6%) and averaged 11.4 moves left on wins. These figures describe the simulation. Human difficulty still needs playtesting. The [shape availability test](../../test/shape_availability_test.dart) samples one seed per cohort to catch a return to frequent ready shapes.
+Of 26,929 turns without a shape, 26,924 offered a two-piece trace and 25,237 offered a three-piece trace. Open traces include element combinations. A trace can make space without advancing a counter. Experienced players cleared 3,562 of 3,648 Normal deals (97.6%) and averaged 11.4 moves left on wins. These figures describe the simulation. Human difficulty still needs playtesting. The [current shape availability test](../../test/shape_availability_test.dart) checks Normal play separately from onboarding.
 
 [Campaign replays](../../test/element_campaign_test.dart) verified a three-star reference clear, a different clear, recovery after a weaker stroke and a loss on every board. The [move-order tests](../../test/element_move_orders_test.dart) verified an alternative at every free reference turn and two scoring moves playable in either order. The goal-order column gives the lengths of opposing finishes from that check when two goals remain. Run it to regenerate `build/element-move-orders.md` with the full strokes.
 

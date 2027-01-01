@@ -7,12 +7,10 @@ import 'package:tarot_squared/fool/element_audio.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
+import 'package:tarot_squared/fool/stroke.dart' show BoardSize;
 
-import 'package:tarot_squared/fool/stroke.dart';
-
-import 'companion_replays.dart';
-import 'element_replays.dart';
-import 'replay_deal.dart';
+import 'blind_adapter.dart';
+import 'blind_player.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
@@ -25,7 +23,6 @@ void main() {
     String background = 'O',
     int marks = 3,
     int? seed,
-    bool historical = false,
   }) {
     const size = BoardSize(7, 7);
     final cells = List.filled(49, background);
@@ -48,25 +45,25 @@ void main() {
       'seed': 197,
       'lesson': <String>[],
     }, allowsDiamonds: true);
-    if (historical) return ReplayDeal(puzzle, refillSeed: seed);
     return ElementDeal(puzzle, refillSeed: seed);
   }
 
   List<int> path(ElementDeal d, String text) =>
       text.split(' ').map(d.size.parseCell).toList();
 
-  test('a trace may ring the Bell only across an open side', () {
-    final d = board({}, historical: true);
+  test('a trace can reach the Bell once the adjacent pip is freed', () {
+    final d = board({});
     final stroke = path(d, 'B4 C4 D4');
     expect(d.inspect(stroke), isNotNull);
-    d.fences.add(fenceBetween(stroke[1], stroke[2]));
+    d.vines.add(stroke[1]);
     expect(d.inspect(stroke), isNull);
     expect(
       d.options().where((m) => m.path.last == stroke.last).map((m) => m.path),
       isNot(contains(equals(stroke))),
     );
-    expect(d.play(path(d, 'B4 C4')), isTrue);
-    expect(d.fences, isEmpty);
+    expect(d.play(path(d, 'C2 C3 C4')), isTrue);
+    expect(d.vines, isEmpty);
+    expect(d.progress[bell], isNull);
     expect(d.play(stroke), isTrue);
     expect(d.progress[bell], 1);
   });
@@ -125,16 +122,17 @@ void main() {
     expect(wave.pulse, hasLength(6));
     expect(d.play(both), isTrue);
     expect(d.progress[bell], 2);
-    expect(d.bellMarks, {for (final i in cells) i: 2});
+    final landed = path(d, 'D7 E7');
+    expect(d.bellMarks, {for (final i in landed) i: 2});
     for (final n in [2, 1]) {
-      final hit = path(d, 'B4 C4 D4');
+      final hit = path(d, 'B7 C7 D7');
       d.board[hit[0]] = d.board[hit[1]] = ElementTile.coin;
       final next = d.inspect(hit)!.resolutions.first;
-      expect(next.echoes[cells.first], hasLength(n));
+      expect(next.echoes[landed.first], hasLength(n));
       expect(d.play(hit), isTrue);
-      expect(d.bellMarks[cells.last], 2);
+      expect(d.bellMarks[landed.last], 2);
     }
-    expect(d.bellMarks, {cells.last: 2});
+    expect(d.bellMarks, {landed.last: 2});
     expect(d.progress[bell], 4);
     expect(d.won, isFalse);
   });
@@ -306,7 +304,7 @@ void main() {
       saved = s;
     });
     final d = active.elements;
-    final setup = path(d, 'B6 B7 C7');
+    final setup = path(d, 'C5 B5');
     expect(d.play(setup), isTrue);
     active.move(setup);
     await active.pending;
@@ -351,17 +349,43 @@ void main() {
     );
     var trumpet = false;
     for (final p in ids) {
-      final runs = [
-        ...?companionReplays[p.id],
-        ...elementReplays[p.id]!.entries
-            .where((e) => e.key != 'loss')
-            .map((e) => e.value),
-      ];
-      for (final steps in runs) {
-        final d = ElementDeal(p);
-        for (final text in steps.split(';')) {
-          final cells = path(d, text);
-          final m = d.inspect(cells)!;
+      var cleared = false;
+      for (var seed = 0; seed < 512 && !cleared; seed++) {
+        final d = ElementDeal(p, refillSeed: seed);
+        final player = BlindPlayer(
+          Persona.expert,
+          seed,
+          style: SearchStyle.intentions,
+        );
+        var companionHit = false;
+        while (!d.finished) {
+          final view = visible(d, remaining(d), const {}, false);
+          final escort = p.id == '139' && !companionHit
+              ? d
+                    .options(traceDepth: 7)
+                    .where(d.leadsCompanion)
+                    .where(
+                      (move) => move.resolutions.any(
+                        (wave) => wave.targets.any(
+                          (wave.refillBefore?.bellMarks ?? d.bellMarks)
+                              .containsKey,
+                        ),
+                      ),
+                    )
+                    .firstOrNull
+              : null;
+          final path =
+              escort?.path ??
+              player.choose(
+                view,
+                allowOptionalPowers: true,
+                escorts: visibleEscorts(d),
+                magpie: d.animal == Companion.magpie,
+                moth: d.animal == Companion.moth,
+                squirrel: d.animal == Companion.squirrel,
+                lion: d.animal == Companion.lion,
+              )!;
+          final m = d.inspect(path)!;
           for (final wave in m.resolutions) {
             final tiles = wave.refillBefore?.board ?? d.board;
             if (!tiles.contains(bell)) continue;
@@ -370,20 +394,46 @@ void main() {
               tiles.indexed.where((e) => e.$2 == bell).map((e) => e.$1),
               unorderedEquals(marks.keys),
             );
-            if (wave.targets.any(marks.containsKey)) {
-              trumpet |= p.id == '139' && d.leadsCompanion(m);
+            if (wave.targets.any(marks.containsKey) && d.leadsCompanion(m)) {
+              companionHit = true;
             }
           }
-          expect(d.play(cells), isTrue, reason: '${p.id} $text');
-          expect(d.hasBell, (d.progress[bell] ?? 0) < p.elements.goals[bell]!);
+          expect(d.play(path), isTrue, reason: '${p.id} move ${d.moves}');
+          expect(d.hasBell, d.board.contains(bell));
+          expect(
+            d.hasBell,
+            (d.progress[bell] ?? 0) + d.pendingUnits(bell) <
+                p.elements.goals[bell]!,
+            reason: '${p.id} move ${d.moves}',
+          );
+          expect(
+            d.bellMarks.values.fold<int>(0, (n, v) => n + v) +
+                d.pendingUnits(bell) +
+                (d.progress[bell] ?? 0),
+            p.elements.goals[bell],
+            reason: '${p.id} move ${d.moves}',
+          );
+          player.accepted(
+            view,
+            path,
+            remaining(d),
+            followed: followsHint(view, path),
+          );
         }
+        if (!d.won) continue;
         expect(d.progress[bell], p.elements.goals[bell]);
-        expect(d.won, isTrue);
+        if (p.id == '139') trumpet |= companionHit;
+        cleared = p.id != '139' || companionHit;
       }
+      expect(cleared, isTrue, reason: 'No qualifying current win on ${p.id}');
     }
     expect(trumpet, isTrue);
     final rite = ElementDeal(catalog.puzzles[137]);
-    final origin = rite.size.parseCell('E2');
+    final pope = rite.board.indexOf(ElementTile.pope);
+    final besideBell = rite.size.parseCell('D5');
+    rite.board[pope] = rite.board[besideBell];
+    rite.board[besideBell] = ElementTile.pope;
+    final origin = rite.size.parseCell('D6');
     rite.board[origin] = ElementTile.wand2;
     final action = rite.inspect([origin])!;
     expect(action.resolutions.any((wave) => wave.echoOrigin != null), isTrue);

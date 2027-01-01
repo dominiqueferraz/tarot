@@ -6,7 +6,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_adapter.dart';
-import 'blind_calibration.dart' show calibrationPlayer;
+import 'blind_calibration.dart' show calibrationCatalog, calibrationPlayer;
 import 'replay_deal.dart';
 import 'blind_player.dart';
 
@@ -138,7 +138,7 @@ void main(List<String> args) {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final opening = args.contains("--opening");
   for (final bird in [if (!opening) false, true]) {
-    final puzzles = PuzzleCatalog.parse(source).puzzles;
+    final puzzles = calibrationCatalog(source).puzzles;
     for (final level in [121, 128, 134, 139]) {
       final p = puzzles[level - 1];
       for (final count in [

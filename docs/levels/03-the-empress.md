@@ -1,38 +1,38 @@
 # III · The Empress · 076–100
 
-## Playable deals · version 122
+## Playable deals · version 125
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
-On 089 the eaglet and a Scroll each offer an opening action. On 099 the player can cut the Vine at D7 immediately or leave it to grow while working on Gilding and Salt.
+On 089 the eaglet and a Scroll each offer an opening action. On 099 the player can cut the Vine at E5 with D4–D5–E5 immediately or leave it to grow while working on Gilding and Salt.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 076 | Normal | 7 × 6 | 36 | eaglet, 5 sulfur, 3 scroll | 0 |
-| 077 | Normal | 6 × 6 | 28 | 4 sulfur, 3 copper ore, 3 scroll | 0 |
-| 078 | Normal | 6 × 7 | 36 | 3 copper ore, 6 canal, 3 salt, 3 sulfur, 3 scroll | 0 |
-| 079 | Normal | 8 × 7 | 36 | 3 stone, 3 salt, 3 copper ore, 42 gilding, 3 scroll | 0 |
-| 080 | Normal | 8 × 8 | 26 | 5 stone, 3 mercury, 8 copper ore, 3 salt, 9 sulfur | 0 |
+| 076 | Normal | 7 × 6 | 36 | eaglet, 5 sulfur, 6 salt | 0 |
+| 077 | Normal | 6 × 6 | 26 | 4 sulfur, 6 copper ore, 3 scroll | 0 |
+| 078 | Normal | 6 × 6 | 36 | 5 copper ore, 6 canal, 4 salt, 5 sulfur, 4 scroll | 0 |
+| 079 | Normal | 8 × 7 | 36 | 5 stone, 4 salt, 5 copper ore, 42 gilding, 4 scroll | 0 |
+| 080 | Normal | 8 × 8 | 29 | 5 stone, 3 mercury, 5 copper ore, 3 salt, 6 sulfur | 0 |
 | 081 | Normal | 8 × 8 | 36 | 55 gilding, 6 copper ore, 3 mercury, 3 scroll | 0 |
-| 082 | Normal | 7 × 7 | 33 | 9 salt, 3 stone, 8 copper ore | 0 |
-| 083 | Extra Hard | 8 × 8 | 15 | 3 sulfur, 4 canal, 3 copper ore, 3 mercury, 3 shutter, 3 salt | 0 |
-| 084 | Normal | 8 × 8 | 25 | eaglet, 3 shutter, 4 copper ore, 4 mercury, 3 stone | 0 |
-| 085 | Normal | 8 × 8 | 36 | 3 salt, 7 canal, 3 copper ore, 3 shutter, 4 mercury, 4 stone, 3 sulfur | 0 |
-| 086 | Normal | 8 × 8 | 28 | 3 shutter, 5 copper ore, 58 gilding | 0 |
-| 087 | Normal | 8 × 8 | 33 | 3 sulfur, 3 scroll, 3 mercury, 3 copper ore, 3 shutter, 61 gilding | 0 |
-| 088 | Extra Hard | 7 × 7 | 15 | 3 copper ore, 34 gilding, 3 sulfur, 3 salt | 0 |
-| 089 | Normal | 8 × 8 | 34 | eaglet, 4 mercury, 3 stone, 3 scroll, 3 shutter, 3 salt | 0 |
-| 090 | Normal | 8 × 8 | 36 | 3 salt, 8 canal, 3 mercury, 3 shutter, 3 copper ore, 3 stone, 3 sulfur | 0 |
+| 082 | Normal | 7 × 7 | 35 | 9 salt, 3 stone, 8 copper ore | 0 |
+| 083 | Extra Hard | 8 × 8 | 15 | 6 sulfur, 4 canal, 6 copper ore, 5 mercury, 4 shutter, 5 salt | 0 |
+| 084 | Normal | 8 × 8 | 36 | eaglet, 4 shutter, 3 copper ore, 7 mercury, 3 stone | 0 |
+| 085 | Normal | 8 × 8 | 36 | 5 salt, 7 canal, 4 copper ore, 4 shutter, 6 mercury, 5 stone, 6 sulfur | 0 |
+| 086 | Normal | 8 × 8 | 29 | 3 shutter, 3 copper ore, 58 gilding | 0 |
+| 087 | Normal | 8 × 8 | 36 | 5 sulfur, 4 scroll, 7 mercury, 5 copper ore, 4 shutter, 61 gilding | 0 |
+| 088 | Extra Hard | 6 × 6 | 15 | 6 copper ore, 34 gilding, 6 sulfur, 7 salt | 0 |
+| 089 | Normal | 8 × 8 | 36 | eaglet, 4 mercury, 3 stone, 3 scroll, 5 shutter, 4 salt | 0 |
+| 090 | Normal | 8 × 8 | 36 | 5 salt, 8 canal, 4 mercury, 4 shutter, 6 copper ore, 5 stone, 6 scroll | 0 |
 | 091 | Normal | 6 × 6 | 36 | 6 sulfur, 3 copper ore, 4 stone, 32 gilding, 3 shutter | 0 |
-| 092 | Normal | 8 × 8 | 35 | 8 salt, 5 sulfur, 3 vine | 2 |
-| 093 | Normal | 8 × 8 | 36 | 3 salt, 3 vine, 3 sulfur, 3 scroll, 3 copper ore, 4 shutter | 0 |
-| 094 | Normal | 7 × 7 | 36 | 3 salt, 3 stone, 37 gilding, 3 sulfur, 3 scroll | 0 |
-| 095 | Normal | 7 × 7 | 24 | 10 sulfur, 5 stone, 8 copper ore | 0 |
-| 096 | Normal | 8 × 8 | 36 | 3 sulfur, 3 shutter, 3 mercury, 3 scroll, 3 salt, 55 gilding | 0 |
-| 097 | Extra Hard | 8 × 8 | 11 | 4 mercury, 3 shutter, 3 salt, 3 copper ore | 0 |
-| 098 | Normal | 8 × 8 | 36 | 10 copper ore, 53 gilding, 3 mercury, 3 sulfur | 0 |
-| 099 | Normal | 8 × 8 | 36 | 54 gilding, 3 salt, 4 vine, 3 sulfur, 3 scroll | 0 |
-| 100 | Normal | 8 × 8 | 31 | eaglet, 3 salt, 9 sulfur, 3 stone, 3 copper ore | 0 |
+| 092 | Normal | 8 × 8 | 36 | 8 salt, 5 sulfur, 3 vine | 2 |
+| 093 | Normal | 8 × 8 | 36 | 4 salt, 3 vine, 5 sulfur, 3 scroll, 5 copper ore, 4 shutter | 0 |
+| 094 | Normal | 7 × 6 | 36 | 6 salt, 4 stone, 6 sulfur, 4 scroll, 7 copper ore | 0 |
+| 095 | Normal | 7 × 7 | 25 | 10 sulfur, 5 stone, 8 copper ore | 0 |
+| 096 | Normal | 8 × 8 | 36 | 3 sulfur, 4 shutter, 7 mercury, 3 scroll, 4 salt, 55 gilding | 0 |
+| 097 | Extra Hard | 8 × 8 | 15 | 4 mercury, 5 shutter, 6 salt, 4 copper ore | 0 |
+| 098 | Normal | 8 × 8 | 36 | 6 copper ore, 53 gilding, 3 mercury, 3 sulfur | 0 |
+| 099 | Normal | 8 × 8 | 36 | 54 gilding, 5 salt, 4 vine, 5 sulfur, 4 scroll | 0 |
+| 100 | Normal | 8 × 8 | 36 | eaglet, 3 salt, 4 sulfur, 3 stone, 5 copper ore | 0 |
 
 On 092, trace B6–B5–B4 to uncover the Cup, then close B4–E4–E6–B6–B4. The other two Vines start at F5 and G5. The lesson clears two Vines in total. One remains alongside the Salt and Sulfur goals.
 
@@ -40,7 +40,7 @@ On 092, trace B6–B5–B4 to uncover the Cup, then close B4–E4–E6–B6–B4
 
 ### Opening notes before version 113
 
-On 077 the Scrolls at E2 and E5 start on Sulfur and reveal nearby matches on the first hit. Leave B3 blocking the Coin rectangle until the ingot falls. On 082 the four Wands still lead to either E3 or the press at D4. The remaining stones are at E2, C5 and F4.
+On 077 a Scroll holds the Copper at D5 while the player collects a second pair. On 082 the four Wands lead to either E3 or the press at D4. The Four reaches F4 before the remaining two Stones arrive.
 
 On 087 keep the Mercury group exposed at E2, E3 and F3. The Scroll on F2 is within a column of the spill.
 
@@ -123,7 +123,7 @@ Each place has a fixed opening, shoreline and supply of four suits. Only numbere
 
 The following checks and device results describe earlier versions of the deals.
 
-[Saved strokes](../../test/orchard_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
+[Saved strokes](../../test/element_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
@@ -188,7 +188,7 @@ These results predate the [shared hit rule](README.md#playable-campaign-calibrat
 
 ## Earlier paid moves and replay evidence
 
-The optional lessons at 076, 091 and 096 accept either opening choice. The nursery and windbreak lessons teach a two-stroke setup. Every route starts with the authored deal. The clear, alternate, recovery and last-move columns count all paid strokes, including guide strokes. Each wins with all quotas met. The loss takes the same number of strokes as the last-move win. Its column shows the outstanding goals. The recovery column identifies a legal stroke that gave less immediate goal progress than another visible option, followed by the payoff of continuing that run. The full stroke sequences are executable. [Orchard replays](../../test/orchard_replays.dart) · [Calibration harness](../../test/element_campaign_test.dart)
+The optional lessons at 076, 091 and 096 accept either opening choice. The nursery and windbreak lessons teach a two-stroke setup. Every route starts with the authored deal. The clear, alternate, recovery and last-move columns count all paid strokes, including guide strokes. Each wins with all quotas met. The loss takes the same number of strokes as the last-move win. Its column shows the outstanding goals. The recovery column identifies a legal stroke that gave less immediate goal progress than another visible option, followed by the payoff of continuing that run. The full stroke sequences are executable. [Orchard replays](../../test/element_replays.dart) · [Calibration harness](../../test/element_campaign_test.dart)
 
 | Level | Clear / alternate / recovery / last move | Recovery miss → stronger available stroke | Goals still owed on loss | Scoring stroke in recovery |
 |---|---:|---|---|---|

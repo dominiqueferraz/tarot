@@ -11,6 +11,7 @@ part 'element_bell.dart';
 part 'element_strength.dart';
 part 'element_escort.dart';
 part 'element_refill.dart';
+part 'element_batches.dart';
 part 'element_recovery.dart';
 part 'element_gravity.dart';
 part 'element_fence.dart';
@@ -346,6 +347,7 @@ class ElementDeal {
         board[i] = ElementTile.water;
       }
     }
+    if (settleOpening && level.tuning.reserve.isNotEmpty) _prepareBatches();
     if (settleOpening && level.hasZinc) {
       _discharge(<int>{}, <int>{}, openingWaves);
       fallRows.clear();
@@ -353,6 +355,29 @@ class ElementDeal {
     }
   }
 
+  final _pending = <ElementTile, List<int>>{};
+  final _landed = <int>{};
+  final _deferred = <ElementTile>[];
+  _TargetTrace? _targetTrace;
+  final _shapeSupport = <int>{};
+  final _forcedCards = <int>{};
+  Set<int> get forcedCards => Set.unmodifiable(_forcedCards);
+  Set<int> get shapeSupport => Set.unmodifiable(_shapeSupport);
+  Set<int> get suppliedCells => Set.unmodifiable(_landed);
+  final _suitDraws = [0, 0, 0, 0];
+  int pendingUnits(ElementTile goal) {
+    if (goal.type.supply == SupplyKind.collectible) {
+      return _deferred.where((t) => t.goalKey == goal).length;
+    }
+    final count = _pending[goal]?.length ?? 0;
+    return goal.rings
+        ? count * 3
+        : goal.paired
+        ? count ~/ 2
+        : count;
+  }
+
+  Iterable<int> get wallCells => _wallStrength.keys;
   final openingWaves = <ElementResolution>[];
   ElementStroke? get openingStroke => openingWaves.isEmpty
       ? null
@@ -397,6 +422,7 @@ class ElementDeal {
   bool get legacyShapeInterior => _rules.replay?.legacyShapeInterior ?? false;
   bool get legacyBell => _rules.replay?.legacyBell ?? false;
   bool get legacyCardSupply => _rules.replay?.legacyCardSupply ?? false;
+  bool get _modernSupply => _randomSupply && puzzle.id.compareTo("011") >= 0;
   bool get legacyShapeRefill => _rules.replay?.legacyShapeRefill ?? false;
   int _substantialRefills = 0;
   bool get legacyInteractions => _rules.replay?.legacyInteractions ?? false;
@@ -530,6 +556,11 @@ class ElementDeal {
   int _seed;
   int _scorelessMoves = 0;
   int _lastRescue = -100;
+  int? _behindSince;
+  int? stalledRescue;
+  int? emergencyCard;
+  bool repairedMove = false;
+  int? growthResponse;
   int _saltArrivals = 0;
   late final _elementSupply = {
     for (final element in ElementLevel.stagedElements)
@@ -692,7 +723,7 @@ class ElementDeal {
       !occupied(i) &&
       !masked.contains(i);
 
-  void _spreadPools(Set<int> cells, List<List<int>> pools) {
+  void _spreadPools(Set<int> cells, List<List<int>> pools, Set<int> exits) {
     for (final pool in pools) {
       if (!pool.every(cells.contains)) continue;
       final choices = pool
@@ -704,9 +735,11 @@ class ElementDeal {
       final offset =
           ((refillSeed ?? level.seed) + pool.first * 17 + moves * 31) %
           choices.length;
-      cells.add(
-        _coverOrder([...choices.skip(offset), ...choices.take(offset)]).first,
-      );
+      final next = _coverOrder([
+        ...choices.skip(offset),
+        ...choices.take(offset),
+      ]).where((i) => !exits.contains(i)).firstOrNull;
+      if (next != null) cells.add(next);
     }
   }
 
@@ -1504,7 +1537,7 @@ class ElementDeal {
     if (best == null) return;
     sources.setAll(0, best!);
     board.setAll(0, [for (final i in sources) board[i]]);
-    for (final set in [ageing, incoming]) {
+    for (final set in [ageing, incoming, _landed]) {
       final moved = remap(set);
       set
         ..clear()
@@ -2110,6 +2143,16 @@ class ElementDeal {
         : const <ElementTile>[];
     final before = adaptRefill ? _remainingGoals : 0;
     final partialBefore = _partialHits;
+    final watching = _modernSupply && _behindSince != null;
+    final setupBefore = watching ? outlines.where(_matching).toSet() : null;
+    final worked =
+        watching &&
+        stroke.firstImpact.any(
+          (i) =>
+              !occupied(i) &&
+              hitsRemaining(i) > 1 &&
+              (_owed(board[i].goalKey) > 0 || covered(i)),
+        );
     final counters =
         adaptRefill &&
             (!legacyObstacleHits || level.hasObstacleCounter || level.hasMarks)
@@ -2127,6 +2170,7 @@ class ElementDeal {
     _aged = showSpread ? <ElementTile>{} : null;
     final beforeSquare =
         adaptRefill &&
+            !_modernSupply &&
             moves >= legacySquareMoves &&
             !_diamondPractice &&
             stroke.kind == ElementMove.rectangle
@@ -2169,6 +2213,15 @@ class ElementDeal {
     final marks = level.hasMarks ? _markHits(stroke) : null;
     final branchCount = branches?.length;
     final railCount = fences.length;
+    _landed.clear();
+    _shapeSupport.clear();
+    stalledRescue = null;
+    emergencyCard = null;
+    repairedMove = false;
+    growthResponse = null;
+    _forcedCards.clear();
+    final priorSalt = _previousSalt;
+    final countsBefore = _modernSupply ? List.of(_suitDraws) : null;
     final incoming = _settleStroke(stroke, showSpread: showSpread);
     if (_substantialRefills < 3) {
       for (final wave in stroke.resolutions) {
@@ -2185,8 +2238,19 @@ class ElementDeal {
     if (railCount > 0 && fences.length == railCount) {
       _rules.replay?.extendFence(this);
     }
+    if (stroke.resolutions.any(
+      (wave) => wave.inkHits.isNotEmpty || wave.vineHits.isNotEmpty,
+    )) {
+      _offeredControl = false;
+    }
     final beforeGrowth = poolCells?.length;
-    if (pools != null) _spreadPools(poolCells!, pools);
+    if (pools != null) {
+      _growSafely(
+        poolCells!,
+        _modernSupply ? _landed : incoming,
+        (exit) => _spreadPools(poolCells, pools, exit),
+      );
+    }
     final poolGrew = poolCells != null && poolCells.length > beforeGrowth!;
     if (prior != null) {
       if (turn != null) {
@@ -2238,6 +2302,23 @@ class ElementDeal {
     moves++;
     _zincDraws = 0;
     final rescue = adaptRefill && _behindPace;
+    if (_modernSupply) {
+      if (!rescue ||
+          moves <= puzzle.compulsoryMoves ||
+          !scoreless ||
+          worked ||
+          stroke.kind == ElementMove.make ||
+          setupBefore != null &&
+              outlines.any(
+                (o) =>
+                    !setupBefore.contains(o) &&
+                    _matching(o) &&
+                    !o.path.any(_landed.contains),
+              )) {
+        _behindSince = null;
+      }
+      if (rescue && moves > puzzle.compulsoryMoves) _behindSince ??= moves;
+    }
     final challenge = adaptRefill && !rescue
         ? _activePace
         : RefillPace.standard;
@@ -2251,12 +2332,18 @@ class ElementDeal {
             moves % 3 == 2 &&
             !_diamondPractice &&
             hasSuitGoals;
+    final due =
+        stroke.kind == ElementMove.renew || stroke.kind == ElementMove.transmute
+        ? const <int>{}
+        : _dueArrivals(_modernSupply ? _landed : incoming)?.slots ??
+              const <int>{};
+    final optional = due.isEmpty ? incoming : incoming.difference(due);
     if (!finished && !_guidedSupply) {
       if (stroke.kind != ElementMove.renew &&
           stroke.kind != ElementMove.transmute) {
         if (rescue &&
             moves - _lastRescue >= refillPace.cooldown &&
-            rescueRefill(incoming, stroke)) {
+            rescueRefill(optional, stroke)) {
           _lastRescue = moves;
         } else if (_diamondPractice || helpRefill) {
           guideRefill(
@@ -2276,7 +2363,7 @@ class ElementDeal {
           stroke.kind != ElementMove.renew &&
           stroke.kind != ElementMove.transmute) {
         paceGoalSupply(incoming, counters);
-        _supportLessonFinish(incoming);
+        _supportLessonFinish(optional);
       }
       if (level.saltEvery > 0 && stroke.kind == ElementMove.rectangle) {
         final corners = size.rectangleCorners(stroke.path)!;
@@ -2299,10 +2386,11 @@ class ElementDeal {
         final reduce =
             challenge != RefillPace.standard &&
             (blazing || _scorelessMoves == 0);
-        if (!ahead && !reduce) supportNextMove(incoming);
+        if (!ahead && !reduce) supportNextMove(optional);
       }
     }
     void Function()? finishShapes;
+    _SupplyEdit? edit;
     if (adaptRefill) {
       if (!finished &&
           !helpRefill &&
@@ -2326,10 +2414,28 @@ class ElementDeal {
         _balanceGoalStock(incoming);
       }
 
-      finishShapes = _shapeRefill(incoming, stroke);
-      if (stroke.kind != ElementMove.renew) _limitRefills(incoming);
+      final returned = _deferred.isEmpty || finished ? null : <int>{};
+      final availableForEdit = _modernSupply ? _landed : incoming;
+      if (!finished && availableForEdit.isNotEmpty) {
+        edit = _supplyEdit(availableForEdit);
+        finishShapes = _shapeRefill(availableForEdit, edit);
+      }
+      if (stroke.kind != ElementMove.renew) {
+        if (!finished &&
+            moves >= puzzle.compulsoryMoves &&
+            incoming.isNotEmpty) {
+          _ensureMove(incoming, beforeLimits: true);
+        }
+        _limitRefills(incoming, returned: returned);
+      }
+      if (!finished && moves >= puzzle.compulsoryMoves && _pending.isNotEmpty) {
+        final available = _modernSupply ? _landed : incoming;
+        _deliverBatches(
+          returned == null ? available : available.difference(returned),
+        );
+      }
       if (!finished && beforeSquare != null) {
-        _reduceFollowUpSquares(beforeSquare);
+        _reduceFollowUpSquares(beforeSquare, incoming);
         _supportShortTraces(incoming);
       }
       _pairCooldown = _pairThisMove;
@@ -2374,34 +2480,67 @@ class ElementDeal {
       gilded.add(wander!.last);
       progress[ElementTile.gilding] = gilded.length;
     }
-    if (adaptRefill &&
-        !finished &&
-        halfOpenScrolls.isNotEmpty &&
-        incoming.isNotEmpty) {
-      _supportHalfOpenScroll(incoming);
-    }
     if ((_randomSupply || !legacyCardSupply) &&
         moves < puzzle.compulsoryMoves) {
       _prepareLesson(incoming);
     }
-    if (stroke.resolutions.any(
-      (wave) => wave.inkHits.isNotEmpty || wave.vineHits.isNotEmpty,
-    )) {
-      _offeredControl = false;
+    if (!finished && poolGrew) {
+      _afterGrowth(poolCells, _modernSupply ? _landed : incoming);
     }
-    if (!finished && poolGrew) _afterGrowth(poolCells, incoming);
-    _ensureMove(incoming, shuffle: stroke.kind == ElementMove.renew);
+    final shuffle = stroke.kind == ElementMove.renew;
+    final arrivalsForRepair = _modernSupply ? _landed : incoming;
+    _ensureMove(arrivalsForRepair, shuffle: shuffle);
     if (!finished && branches != null && branches.length == branchCount) {
-      _extendBranch(branches);
+      _growSafely(
+        branches,
+        arrivalsForRepair,
+        (exit) => _extendBranch(branches, exit),
+      );
       if (!finished && !legacyObstacleHits && branches.length != branchCount) {
-        _afterGrowth(branches, incoming);
+        _afterGrowth(branches, arrivalsForRepair);
       }
-      if (!legacyRefillChoices) _ensureMove(incoming);
+      if (!legacyRefillChoices) {
+        _ensureMove(arrivalsForRepair, shuffle: shuffle);
+      }
       if (level.hasObstacleCounter) _countObstacles();
     }
     finishShapes?.call();
     _revealScrolls();
-    if (finishShapes != null && !legacyRefillChoices) _ensureMove(incoming);
+    if (countsBefore != null &&
+        !finished &&
+        moves >= puzzle.compulsoryMoves &&
+        _landed.isNotEmpty) {
+      _checkSuppliedShapes(_landed, priorSalt);
+    }
+    if (adaptRefill &&
+        !finished &&
+        !shuffle &&
+        moves > puzzle.compulsoryMoves &&
+        halfOpenScrolls.isNotEmpty &&
+        arrivalsForRepair.isNotEmpty) {
+      _supportHalfOpenScroll(arrivalsForRepair);
+    }
+    if (edit != null &&
+        !finished &&
+        !shuffle &&
+        stroke.kind != ElementMove.transmute &&
+        moves >= puzzle.compulsoryMoves &&
+        !legacyRefillChoices) {
+      _offerSecondChoice(arrivalsForRepair, edit);
+    }
+    _ensureMove(
+      arrivalsForRepair,
+      shuffle: shuffle,
+      finalCheck: true,
+      edit: edit,
+    );
+    if (countsBefore != null && !finished) {
+      for (final i in _landed) {
+        final t = board[i];
+        if (t.pip) countsBefore[t.index]++;
+      }
+      _suitDraws.setAll(0, countsBefore);
+    }
     if (moves == legacySaltMoves) {
       for (var i = 0; i < board.length; i++) {
         if (board[i] == ElementTile.legacySemi) board[i] = ElementTile.semi;
@@ -2483,10 +2622,13 @@ class ElementDeal {
       ElementMove.diamond => size.diamondCorners(previous.path),
       _ => null,
     };
-    final allowDiamond = _canDealDiamond(previous);
+    final roll = _modernSupply
+        ? ShapeRefillRoll(puzzle, refillSeed!, moves)
+        : null;
+    final allowDiamond = roll?.diamond ?? _canDealDiamond(previous);
     for (final o in outlines) {
       final corners = o.path.take(4);
-      if (o.diamond && !allowDiamond) continue;
+      if (o.diamond ? !allowDiamond : roll?.square == false) continue;
       if (onlyDiamonds && !o.diamond ||
           _blocked(o) ||
           !corners.any(incoming.contains) ||
@@ -2576,6 +2718,7 @@ class ElementDeal {
       if (poolGoal) {
         settled
           .._scorelessMoves = _scorelessMoves
+          .._behindSince = _behindSince
           .._lastRescue = _lastRescue
           .._lastCorners = _lastCorners
           .._play(action, false, _landingVersion);

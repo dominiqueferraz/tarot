@@ -24,6 +24,58 @@ void main() {
       deal.suggestedStroke?.path ??
       deal.options(traceDepth: 3).first.path;
 
+  test(
+    '025 offers a blank first and waits two more misses across resume',
+    () async {
+      const seed = 0;
+      final puzzle = catalog.puzzles[24];
+      String? saved;
+      Future<void> save(String? value) async => saved = value;
+      final active = ActiveDeal(puzzle, save, refillRandom: _Seed(seed));
+      final deal = active.elements;
+      List<int> path(String step) =>
+          step.split(' ').map(deal.size.parseCell).toList();
+      for (final step in ['E6 D6', 'C4 B4', 'B5 B4']) {
+        final stroke = path(step);
+        expect(deal.play(stroke), isTrue);
+        active.move(stroke);
+        expect(deal.stalledRescue, isNull);
+        expect(deal.board.any((t) => t.numbered), isFalse);
+        if (deal.moves == 2) {
+          expect(
+            deal.suppliedCells.any((i) => deal.board[i].blankCard),
+            isTrue,
+          );
+        }
+      }
+      await active.pending;
+      final restored = ActiveDeal.restore(saved!, catalog, 24, null)!.elements;
+      final roll = ShapeRefillRoll(puzzle, seed, 4);
+      expect(roll.square || roll.diamond, isFalse);
+      for (final d in [deal, restored]) {
+        final stroke = path('B4 C4');
+        final preview = d.inspect(stroke)!;
+        d.gains(preview);
+        expect(d.stalledRescue, isNull);
+        expect(d.play(stroke), isTrue);
+        final i = d.stalledRescue!;
+        expect(d.suppliedCells, contains(i));
+        expect(d.board[i].numbered, isTrue);
+        expect(d.inspect([i]), isNotNull);
+        expect(d.forcedCards, isEmpty);
+        expect(d.shapeSupport, isEmpty);
+      }
+      expect(restored.board, deal.board);
+      final next = [deal.stalledRescue!];
+      for (final d in [deal, restored]) {
+        expect(d.play(next), isTrue);
+        expect(d.stalledRescue, isNull);
+      }
+      expect(restored.board, deal.board);
+      expect(restored.progress, deal.progress);
+    },
+  );
+
   test('every unfinished refill offers a move without optional powers', () {
     for (final puzzle in catalog.puzzles) {
       final deal = ElementDeal(puzzle, refillSeed: 101);
@@ -76,17 +128,29 @@ void main() {
     }
   });
 
-  for (final (number, label, turn) in [
-    (219, 'F2', 24),
-    (239, 'E2', 22),
-    (103, 'G3', 22),
+  List<int> independentMove(ElementDeal deal, int? offset) {
+    final actions = deal
+        .options(traceDepth: 2, followOptionalGuide: false)
+        .where((move) => !deal.usesOptionalPower(move));
+    if (offset == null) return actions.first.path;
+    final choices = actions.toList();
+    return choices[(offset + deal.moves) % choices.length].path;
+  }
+
+  for (final (number, seed, offset) in [
+    (103, 10, 10),
+    (219, 0, null),
+    (239, 0, null),
   ]) {
     test('$number offers a usable numbered response without a trump', () {
-      final deal = ElementDeal(catalog.puzzles[number - 1], refillSeed: 0);
-      for (var i = 0; i < turn; i++) {
-        expect(deal.play(nextMove(deal)), isTrue);
+      final deal = ElementDeal(catalog.puzzles[number - 1], refillSeed: seed);
+      while (!deal.finished && deal.growthResponse == null) {
+        expect(deal.play(independentMove(deal, offset)), isTrue);
       }
-      final cell = deal.size.parseCell(label);
+      expect(deal.finished, isFalse);
+      expect(deal.growthResponse, isNotNull);
+      final cell = deal.growthResponse!;
+      expect(deal.suppliedCells, contains(cell));
       expect(deal.board[cell].numbered, isTrue);
       final action = deal.inspect([cell])!;
       expect(deal.usesOptionalPower(action), isFalse);
@@ -101,11 +165,11 @@ void main() {
     });
   }
 
-  for (final (number, seed, turn) in [
-    (179, 101, 35),
-    (188, 101, 23),
-    (203, 2, 32),
-    (156, 4, 34),
+  for (final (number, seed, offset) in [
+    (156, 50, 50),
+    (179, 8, null),
+    (188, 3, 3),
+    (203, 74, null),
   ]) {
     test('$number can resume and lose after last-resort recovery', () async {
       String? saved;
@@ -116,23 +180,18 @@ void main() {
       final puzzle = catalog.puzzles[number - 1];
       final active = ActiveDeal(puzzle, save, refillRandom: _Seed(seed));
       final deal = active.elements;
-      for (var i = 0; i < turn; i++) {
-        final path = nextMove(deal);
+      while (!deal.finished && !deal.repairedMove) {
+        final path = independentMove(deal, offset);
         expect(deal.play(path), isTrue);
         active.move(path);
       }
       await active.pending;
-      expect(deal.remaining, puzzle.limit - turn);
+      expect(deal.repairedMove, isTrue);
+      expect(deal.remaining, greaterThan(0));
       expect(deal.finished, isFalse);
-      final pair = switch (number) {
-        179 => ['E1', 'F1'],
-        188 => ['D1', 'E1'],
-        _ => null,
-      };
-      if (pair != null) {
-        final path = pair.map(deal.size.parseCell).toList();
-        expect(deal.usesOptionalPower(deal.inspect(path)!), isFalse);
-      }
+      final recovered = independentMove(deal, null);
+      expect(recovered.any(deal.suppliedCells.contains), isTrue);
+      expect(deal.usesOptionalPower(deal.inspect(recovered)!), isFalse);
       final restored = ActiveDeal.restore(saved!, catalog, number - 1, save)!;
       expect(restored.elements.board, deal.board);
       expect(restored.elements.progress, deal.progress);
@@ -140,6 +199,7 @@ void main() {
       await restored.pending;
       final resumed = ActiveDeal.restore(saved!, catalog, number - 1, null)!;
       final replay = resumed.elements;
+      expect(replay.usesOptionalPower(replay.inspect(recovered)!), isFalse);
       while (!replay.finished) {
         final move = replay
             .options(traceDepth: 2, followOptionalGuide: false)
