@@ -28,7 +28,7 @@ void main() {
     for (final path in ['G2 G1 F1 E1 E2', 'D1 D2 E2', 'E6 D6 D5 C5']) {
       expect(d.play(path.split(' ').map(d.size.parseCell).toList()), isTrue);
     }
-    expect(ShapeRefillRoll(p, seed, d.moves).square, isFalse);
+    expect(d.shapeRoll.square, isFalse);
     expect(d.suppliedCells, isNotEmpty);
     expect(
       d.options().where(
@@ -89,7 +89,7 @@ void main() {
     final corner = d.size.parseCell('E1');
     expect(control.board[corner].isSulfur, isTrue);
     expect(d.board[corner].isSulfur, isFalse);
-    expect(ShapeRefillRoll(puzzle, seed, d.moves).diamond, isFalse);
+    expect(d.shapeRoll.diamond, isFalse);
     expect(d.suppliedCells.any((i) => d.board[i].isSulfur), isTrue);
     expect(
       d.options().where(
@@ -120,7 +120,7 @@ void main() {
     expect(deal.board[at('E7')], ElementTile.gold);
     expect(action.resolutions.last.absorbed[at('E7')], ElementTile.nugget);
     expect(deal.play(action.path), isTrue);
-    expect(ShapeRefillRoll(puzzle, seed, deal.moves).square, isFalse);
+    expect(deal.shapeRoll.square, isFalse);
     final square = 'E7 F7 F8 E8 E7'.split(' ').map(at).toList();
     expect(square.any(deal.suppliedCells.contains), isFalse);
     expect(square.map((i) => deal.board[i]), everyElement(ElementTile.nugget));
@@ -225,6 +225,14 @@ void main() {
     }
   });
 
+  test('pace alone raises both independent rolls to five in forty', () {
+    final p = board('016', rows: ['COWSC', 'CSOWS', 'WCOOW', 'SSWCW', 'OCSCW']);
+    final deal = ElementDeal(p, refillSeed: 0)..moves = 12;
+    expect(deal.play([0, 5]), isTrue);
+    expect(deal.shapeRoll.chances, 5);
+    expect(deal.strandedTurns, isEmpty);
+  });
+
   test('random suit draws allow straight and bent traces', () {
     final puzzle = board('016');
     final path = 'A1 B1 B2 A2 A1'
@@ -284,7 +292,7 @@ void main() {
         final makeDiamond = diamond && puzzle == both;
         final shapes = deal.options().where((move) => move.isShape);
         if (puzzle == early) {
-          final roll = ShapeRefillRoll(puzzle, seed, deal.moves);
+          final roll = deal.shapeRoll;
           expect((roll.square, roll.diamond), (false, false));
           final control = ElementDeal(controlBoard, refillSeed: seed);
           expect(control.play(path), isTrue);
@@ -341,7 +349,7 @@ void main() {
       final deal = ElementDeal(puzzle, refillSeed: seed);
       final pair = [deal.size.parseCell('A1'), deal.size.parseCell('B1')];
       expect(deal.play(pair), isTrue);
-      final roll = ShapeRefillRoll(puzzle, seed, deal.moves);
+      final roll = deal.shapeRoll;
       expect((roll.square, roll.diamond), (false, false));
       expect(deal.suppliedCells, unorderedEquals(pair));
       expect(deal.forcedCards, unorderedEquals(pair));
@@ -369,7 +377,7 @@ void main() {
   for (final (number, seed, square, diamond, label, route) in [
     (15, 333, true, false, 'D1', 'A1 B1;D1 D2'),
     (16, 2638, true, true, 'D3', 'C1 D2 C3 B2 C1'),
-    (16, 13, false, true, 'B2', 'C1 D2 C3 B2 C1'),
+    (16, 22, false, true, 'B2', 'C1 D2 C3 B2 C1'),
   ]) {
     test(
       '$number distinguishes numbered assistance for rolls $square and $diamond',
@@ -382,7 +390,7 @@ void main() {
             isTrue,
           );
         }
-        final roll = ShapeRefillRoll(puzzle, seed, deal.moves);
+        final roll = deal.shapeRoll;
         expect((roll.square, roll.diamond), (square, diamond));
         final cell = deal.size.parseCell(label);
         expect(deal.suppliedCells, contains(cell));
@@ -397,6 +405,7 @@ void main() {
 
   test('ordinary refills leave room to build shapes in Normal play', () {
     var turns = 0, rectangles = 0, eligible = 0, diamonds = 0;
+    double expectedSquares = 0, expectedDiamonds = 0;
     var afterSquare = 0,
         newSquares = 0,
         retained = 0,
@@ -450,12 +459,16 @@ void main() {
                 .toList();
             final shapes = options.map((move) => move.kind).toSet();
             if (deal.moves > 0 && deal.suppliedCells.isNotEmpty) {
-              final draw = ShapeRefillRoll(puzzle, refill, deal.moves);
+              final draw = deal.shapeRoll;
               final fresh = {
                 for (final move in options)
                   if (move.path.take(4).any(deal.suppliedCells.contains))
                     move.kind,
               };
+              if (puzzle.id.compareTo('011') >= 0) {
+                expectedSquares += draw.chances / 40;
+              }
+              if (puzzle.allowsDiamonds) expectedDiamonds += draw.chances / 40;
               if (draw.square) rolls++;
               if (draw.diamond) diamondRolls++;
               if (fresh.contains(ElementMove.diamond)) newDiamonds++;
@@ -497,8 +510,8 @@ void main() {
     expect(rectangles / turns, lessThan(.70));
     expect(diamonds / eligible, lessThan(.20));
     expect(afterSquare, greaterThan(200));
-    expect(rolls / turns, inInclusiveRange(.070, .080));
-    expect(diamondRolls / eligible, inInclusiveRange(.070, .080));
+    expect(rolls / turns, closeTo(expectedSquares / turns, .005));
+    expect(diamondRolls / eligible, closeTo(expectedDiamonds / eligible, .005));
     expect(newSquares, inInclusiveRange(1, rolls));
     expect(newDiamonds, inInclusiveRange(1, diamondRolls));
     expect(retained, greaterThan(0));

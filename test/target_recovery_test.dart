@@ -10,6 +10,52 @@ void main() {
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
 
+  test('an isolated crystal escalates independently of paid suit clears', () {
+    final puzzle = catalog.puzzles[11];
+    final deal = ElementDeal(puzzle, refillSeed: 1);
+    final at = deal.size.parseCell;
+    deal.board.fillRange(0, deal.board.length, ElementTile.water);
+    final target = at('A5');
+    deal.board[target] = ElementTile.crystal;
+    for (final column in ['C', 'D', 'E', 'F']) {
+      for (final row in [1, 2]) {
+        deal.board[at('$column$row')] = ElementTile.cup;
+      }
+    }
+    for (final (index, column) in ['C', 'D', 'E', 'F'].indexed) {
+      expect(deal.play([at('${column}1'), at('${column}2')]), isTrue);
+      expect(deal.progress[ElementTile.cup], 2 * (index + 1));
+      expect(deal.strandedTurns[target], index + 1);
+      expect(deal.shapeRoll.chances, [3, 8, 8, 12][index]);
+      expect(deal.localRescue, isNull);
+    }
+  });
+
+  test('a local card reaches the blocked target despite a distant tap', () {
+    final deal = ElementDeal(catalog.puzzles[11], refillSeed: 0);
+    final at = deal.size.parseCell;
+    deal.board.fillRange(0, deal.board.length, ElementTile.water);
+    final target = at('C2');
+    deal.board[target] = ElementTile.crystal;
+    for (final c in ['F1', 'F2', 'E1', 'E2', 'A1', 'B1']) {
+      deal.board[at(c)] = ElementTile.cup;
+    }
+    deal.board[at('F5')] = ElementTile.wand2;
+    expect(deal.play([at('F1'), at('F2')]), isTrue);
+    expect(deal.strandedTurns[target], 1);
+    expect(deal.localRescue, isNull);
+    expect(deal.play([at('A1'), at('B1')]), isTrue);
+    expect(deal.shapeRoll.chances, 8);
+    final card = deal.localRescue!;
+    expect(deal.suppliedCells, contains(card));
+    expect(deal.board[at('F5')], ElementTile.wand2);
+    expect(deal.inspect([card])!.firstImpact, contains(target));
+    expect(deal.strandedTurns, isNot(contains(target)));
+    expect(deal.play([card]), isTrue);
+    expect(deal.board[target], ElementTile.semi);
+    expect(deal.shapeRoll.chances, 3);
+  });
+
   for (final goal in [
     ElementTile.scroll,
     ElementTile.shutter,
@@ -173,7 +219,7 @@ void main() {
       if (turn < 3) {
         expect(deal.stalledRescue, isNull);
       } else {
-        final roll = ShapeRefillRoll(puzzle, 0, deal.moves);
+        final roll = deal.shapeRoll;
         expect(roll.square || roll.diamond, isFalse);
         expect(deal.stalledRescue, isNotNull);
         final card = deal.stalledRescue!;

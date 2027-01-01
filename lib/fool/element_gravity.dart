@@ -20,6 +20,7 @@ extension _ElementGravity on ElementDeal {
 
   void _turn(BoardTurn turn) {
     _moveInscriptions(turn.cell);
+    _strandedTurns = turn.positions(_strandedTurns);
     for (final cells in [
       presses,
       for (final layer in _layers) ...layer.positions,
@@ -485,7 +486,10 @@ extension _ElementGravity on ElementDeal {
       }
     }
 
-    if (_landed.isNotEmpty || bellMarks.isNotEmpty || facing.isNotEmpty) {
+    if (_strandedTurns.isNotEmpty ||
+        _landed.isNotEmpty ||
+        bellMarks.isNotEmpty ||
+        facing.isNotEmpty) {
       destinations ??= <int, int>{};
     }
     holdFixed(bellMarks.keys);
@@ -641,6 +645,13 @@ extension _ElementGravity on ElementDeal {
           board[cells[j]] = ElementTile.water;
         }
       }
+    }
+    if (_strandedTurns.isNotEmpty) {
+      _strandedTurns = {
+        for (final e in _strandedTurns.entries)
+          if (!clear.contains(e.key) && !holes.contains(e.key))
+            ?destinations![e.key]: e.value,
+      };
     }
     if (trace != null) {
       trace.origins = {

@@ -363,6 +363,12 @@ class ElementDeal {
   final _landed = <int>{};
   final _deferred = <ElementTile>[];
   _TargetTrace? _targetTrace;
+  Map<int, int> _strandedTurns = const {};
+  int _shapeChances = 3;
+  ShapeRefillRoll get shapeRoll =>
+      ShapeRefillRoll(puzzle, refillSeed!, moves, chances: _shapeChances);
+  Map<int, int> get strandedTurns => Map.unmodifiable(_strandedTurns);
+  int? localRescue;
   final _shapeSupport = <int>{};
   final _forcedCards = <int>{};
   Set<int> get forcedCards => Set.unmodifiable(_forcedCards);
@@ -1563,6 +1569,11 @@ class ElementDeal {
     if (best == null) return;
     sources.setAll(0, best!);
     board.setAll(0, [for (final i in sources) board[i]]);
+    if (_strandedTurns.isNotEmpty) {
+      _strandedTurns = {
+        for (final (i, source) in sources.indexed) i: ?_strandedTurns[source],
+      };
+    }
     for (final set in [ageing, incoming, _landed]) {
       final moved = remap(set);
       set
@@ -2254,6 +2265,7 @@ class ElementDeal {
     _landed.clear();
     _shapeSupport.clear();
     stalledRescue = null;
+    localRescue = null;
     emergencyCard = null;
     repairedMove = false;
     growthResponse = null;
@@ -2340,6 +2352,20 @@ class ElementDeal {
     moves++;
     _zincDraws = 0;
     final rescue = adaptRefill && _behindPace;
+    final trackTargets =
+        _modernSupply && !finished && moves >= puzzle.compulsoryMoves;
+    if (trackTargets) {
+      final previous = _strandedTurns;
+      final stillBlocked = _stranded(_localTargets.where(previous.containsKey));
+      _strandedTurns = {for (final i in stillBlocked) i: previous[i]!};
+      _shapeChances = _strandedTurns.values.any((age) => age >= 3)
+          ? 12
+          : stillBlocked.isNotEmpty
+          ? 8
+          : rescue
+          ? 5
+          : 3;
+    }
     if (_modernSupply) {
       if (!rescue ||
           moves <= puzzle.compulsoryMoves ||
@@ -2558,6 +2584,12 @@ class ElementDeal {
         arrivalsForRepair.isNotEmpty) {
       _supportHalfOpenScroll(arrivalsForRepair);
     }
+    if (trackTargets &&
+        !shuffle &&
+        stroke.kind != ElementMove.transmute &&
+        _strandedTurns.isNotEmpty) {
+      _supportLocalTargets(arrivalsForRepair.difference(due));
+    }
     if (edit != null &&
         !finished &&
         !shuffle &&
@@ -2573,6 +2605,12 @@ class ElementDeal {
       finalCheck: true,
       edit: edit,
     );
+    if (trackTargets && !finished) {
+      _strandedTurns = {
+        for (final i in _stranded(_localTargets))
+          i: (_strandedTurns[i] ?? 0) + 1,
+      };
+    }
     if (moves == legacySaltMoves) {
       for (var i = 0; i < board.length; i++) {
         if (board[i] == ElementTile.legacySemi) board[i] = ElementTile.semi;
@@ -2655,9 +2693,7 @@ class ElementDeal {
       ElementMove.diamond => size.diamondCorners(previous.path),
       _ => null,
     };
-    final roll = _modernSupply
-        ? ShapeRefillRoll(puzzle, refillSeed!, moves)
-        : null;
+    final roll = _modernSupply ? shapeRoll : null;
     final allowDiamond = roll?.diamond ?? _canDealDiamond(previous);
     for (final o in outlines) {
       final corners = o.path.take(4);

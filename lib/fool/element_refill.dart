@@ -6,12 +6,17 @@ typedef _SupplyEdit = bool Function(
 );
 
 class ShapeRefillRoll {
-  ShapeRefillRoll(PuzzleDefinition puzzle, int seed, int move)
-    : _random = math.Random(seed ^ (move * 0x9e3779b9) ^ 0x73915) {
-    square = puzzle.id.compareTo('011') >= 0 && _random.nextInt(40) < 3;
-    diamond = puzzle.allowsDiamonds && _random.nextInt(40) < 3;
+  ShapeRefillRoll(
+    PuzzleDefinition puzzle,
+    int seed,
+    int move, {
+    this.chances = 3,
+  }) : _random = math.Random(seed ^ (move * 0x9e3779b9) ^ 0x73915) {
+    square = puzzle.id.compareTo('011') >= 0 && _random.nextInt(40) < chances;
+    diamond = puzzle.allowsDiamonds && _random.nextInt(40) < chances;
   }
 
+  final int chances;
   final math.Random _random;
   late final bool square, diamond;
 }
@@ -280,7 +285,7 @@ extension _ElementRefillSupply on ElementDeal {
         incoming.isEmpty) {
       return null;
     }
-    final roll = ShapeRefillRoll(puzzle, refillSeed!, moves);
+    final roll = shapeRoll;
     final square = roll.square, diamond = roll.diamond;
     if (!square && !diamond) return null;
     return () {
@@ -304,7 +309,38 @@ extension _ElementRefillSupply on ElementDeal {
           candidates.add((shape: shape, suit: suit));
         }
       }
-      candidates.shuffle(roll._random);
+      if (candidates.length > 1) {
+        final blocked = _stranded(_localTargets);
+        final approach = {for (final i in blocked) ...size.neighbours(i)};
+        final purified = diamond ? _purificationTargets.toSet() : const <int>{};
+        double priority(ElementOutline shape, ElementTile suit) {
+          var score = 0.0;
+          for (final (i, tile) in board.indexed) {
+            if (masked.contains(i) || occupied(i)) continue;
+            final enclosed = shape.area.contains(i);
+            final fires =
+                tile.numbered &&
+                _canMatchAt(i) &&
+                (enclosed || tile.cardSuit == suit);
+            final hit =
+                enclosed && _interiorHit(i) ||
+                shape.diamond && purified.contains(i) ||
+                _canMatchAt(i) && (tile == suit || shape.path.contains(i));
+            if (!hit && !fires) continue;
+            if (blocked.contains(i)) score += board.length * 8;
+            if (approach.contains(i)) score += 2;
+            if (fires) score += 2;
+            score += refillNeed(shape.path.contains(i) ? suit : tile, i);
+          }
+          return score;
+        }
+
+        final weights = {
+          for (final c in candidates)
+            c: priority(c.shape, c.suit) + roll._random.nextDouble() * .01,
+        };
+        candidates.sort((a, b) => weights[b]!.compareTo(weights[a]!));
+      }
       bool apply(
         ElementOutline shape,
         ElementTile suit, [

@@ -306,9 +306,7 @@ extension _Batches on ElementDeal {
       final count = math.min(queue.length, room);
       if (count < step) continue;
       if (candidates.length < step) continue;
-      final rolls = goal.converts && _modernSupply
-          ? ShapeRefillRoll(puzzle, refillSeed!, moves)
-          : null;
+      final rolls = goal.converts && _modernSupply ? shapeRoll : null;
       int priority(int cell) {
         if (rolls != null) {
           final original = board[cell];
@@ -601,7 +599,7 @@ extension _FreeSupply on ElementDeal {
   }
 
   void _checkSuppliedShapes(Set<int> incoming, Set<int> priorSalt) {
-    final roll = ShapeRefillRoll(puzzle, refillSeed!, moves);
+    final roll = shapeRoll;
     final random = math.Random(refillSeed! ^ (moves * 0x9e3779b9) ^ 0x241ef);
     bool denied(ElementOutline o) => o.diamond ? !roll.diamond : !roll.square;
     bool illegal(int i) =>

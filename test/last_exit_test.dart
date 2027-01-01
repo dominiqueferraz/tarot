@@ -121,7 +121,7 @@ void main() {
   }
   for (final (number, seed, turn, arrivals) in [
     (147, 1, 21, 1),
-    (239, 490, 20, 2),
+    (239, 1286, 29, 2),
   ]) {
     test('$number leaves a tappable response after growth and batches', () {
       final deal = ElementDeal(catalog.puzzles[number - 1], refillSeed: seed);
@@ -145,8 +145,26 @@ void main() {
         deal.board[at('E2')] = ElementTile.sword;
         deal.board[at('D1')] = ElementTile.cup2;
       }
+      void checkPhosphorus(List<int> path) {
+        final before = deal.arrivals;
+        final ink = deal.stains.length;
+        expect(path.map((i) => deal.board[i].goalKey), [
+          ElementTile.phosphorus,
+          ElementTile.phosphorus,
+        ]);
+        expect(deal.play(path), isTrue);
+        expect(deal.arrivals, before);
+        expect(deal.stains.length, ink + 1);
+        expect(deal.suppliedCells, isEmpty);
+      }
+
       while (deal.moves < turn - 1) {
-        expect(deal.play(nextMove()), isTrue);
+        if (number == 239 && deal.moves == 20) {
+          checkPhosphorus(nextMove());
+          expect(deal.finished, isFalse);
+        } else {
+          expect(deal.play(nextMove()), isTrue);
+        }
       }
       final before = deal.arrivals;
       final queued = deal.pendingUnits(ElementTile.shutter);
@@ -180,33 +198,30 @@ void main() {
       );
       var noArrival = false;
       while (!deal.finished) {
-        final previous = deal.arrivals;
-        final inkBefore = deal.stains.length;
-        final next = nextMove();
+        const followUp = ['G4 H4 H5', 'C1', 'C3 C2', 'H5', 'E1', 'E1', 'E6 F6'];
+        final next = number == 239 && deal.moves - turn < followUp.length
+            ? followUp[deal.moves - turn]
+                  .split(' ')
+                  .map(deal.size.parseCell)
+                  .toList()
+            : nextMove();
         if (number == 147 && deal.moves == turn + 1) {
           expect(next.map((i) => deal.board[i].goalKey), [
             ElementTile.copperOre,
             ElementTile.copperOre,
           ]);
         }
-        if (number == 239 && deal.moves == 31) {
-          expect(next.map((i) => deal.board[i].goalKey), [
-            ElementTile.phosphorus,
-            ElementTile.phosphorus,
-          ]);
+        if (number == 239 && deal.moves == turn + followUp.length - 1) {
+          checkPhosphorus(next);
+          noArrival = true;
+        } else {
+          expect(deal.play(next), isTrue);
         }
-        expect(deal.play(next), isTrue);
         if (number == 147 && deal.moves == turn + 1) {
           expect(deal.pendingUnits(ElementTile.shutter), queued);
           expect(deal.suppliedCells.map((i) => deal.board[i]), [
             ElementTile.copperOre,
           ]);
-        }
-        if (number == 239 && deal.moves == 32) {
-          noArrival = true;
-          expect(deal.arrivals, previous);
-          expect(deal.stains.length, inkBefore + 1);
-          expect(deal.suppliedCells, isEmpty);
         }
         if (!deal.finished) {
           expect(
@@ -237,8 +252,8 @@ void main() {
         expect(isolated.pendingUnits(goal), 1);
       }
       for (final (seed, deferred) in [
-        (1567, ElementTile.silver),
-        (1096, ElementTile.tin),
+        (455, ElementTile.silver),
+        (5361, ElementTile.tin),
       ]) {
         String? saved;
         Future<void> save(String? value) async => saved = value;

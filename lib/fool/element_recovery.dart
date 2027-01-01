@@ -446,7 +446,7 @@ extension _ElementRecovery on ElementDeal {
 
   bool _validRepair(Iterable<int> changed) {
     if (_modernSupply && moves >= puzzle.compulsoryMoves) {
-      final roll = ShapeRefillRoll(puzzle, refillSeed!, moves);
+      final roll = shapeRoll;
       if (changed.any(_crowded) ||
           outlines.any(
             (o) =>
@@ -741,6 +741,67 @@ extension _ElementRecovery on ElementDeal {
         i,
   };
 
+  Iterable<int> get _localTargets sync* {
+    for (final (i, tile) in board.indexed) {
+      if (masked.contains(i) || occupied(i)) continue;
+      final target = _surfaceLayer(i)?.tile ?? tile;
+      if (!target.pip &&
+          target.type.scoring != Scoring.delivery &&
+          _owed(target.objective) > 0) {
+        yield i;
+      }
+    }
+    yield* canalGates;
+  }
+
+  void _supportLocalTargets(Set<int> incoming) {
+    final slots = incoming.where((i) => board[i].pip && _repairSlot(i)).toSet();
+    if (slots.isEmpty) return;
+    final targets = _stranded(_localTargets.where(_strandedTurns.containsKey));
+    if (targets.isEmpty) return;
+    for (final o in outlines.where(_matching)) {
+      slots.removeAll(o.path);
+    }
+    final sole = _independentChoices().singleOrNull;
+    if (sole != null) slots.removeAll(sole.path);
+    if (slots.isEmpty) return;
+    final before = {for (final i in slots) i: board[i]};
+    if (_targetPair(slots, targets, safe: true) ||
+        _buildAttack(slots, targets)) {
+      localRescue = slots.firstWhere((i) => before[i] != board[i]);
+      return;
+    }
+    final random = math.Random(refillSeed! ^ moves * 0x9e3779b9 ^ 0x756a);
+    final candidates = slots.toList()..shuffle(random);
+    for (final rank in _rankSupply.recoveryOrder(refillSeed!, moves)) {
+      for (final i in candidates) {
+        if (!_connectedToGold([i])) continue;
+        final pip = board[i];
+        board[i] = pip.filledCard(rank);
+        final shot = inspect([i]);
+        if (shot != null &&
+            !usesOptionalPower(shot) &&
+            (shot.firstImpact.any(targets.contains) ||
+                shot.resolutions.length > 1 &&
+                    _chainHits(shot, targets).isNotEmpty)) {
+          localRescue = i;
+          return;
+        }
+        board[i] = pip;
+      }
+    }
+  }
+
+  Set<int> _chainHits(ElementStroke action, Set<int> targets) {
+    final preview = _previewDeal()
+      .._copySupplyAndBoard(this)
+      .._targetTrace = _TargetTrace(targets);
+    final candidate = preview.inspect(action.path);
+    if (candidate == null) return {};
+    preview._settleStroke(candidate, showSpread: false);
+    return preview._targetTrace!.hits;
+  }
+
   Set<int> _stranded(Iterable<int> cells) {
     final targets = cells.toSet();
     if (targets.isEmpty) return targets;
@@ -749,13 +810,7 @@ extension _ElementRecovery on ElementDeal {
       targets.removeAll(action.firstImpact);
       if (targets.isEmpty) break;
       if (action.resolutions.length > 1) {
-        final preview = _previewDeal()
-          .._copySupplyAndBoard(this)
-          .._targetTrace = _TargetTrace(targets);
-        final candidate = preview.inspect(action.path);
-        if (candidate == null) continue;
-        preview._settleStroke(candidate, showSpread: false);
-        targets.removeAll(preview._targetTrace!.hits);
+        targets.removeAll(_chainHits(action, targets));
         if (targets.isEmpty) break;
       }
     }
@@ -766,6 +821,7 @@ extension _ElementRecovery on ElementDeal {
     Set<int> incoming,
     Iterable<int> targets, {
     bool followUp = false,
+    bool safe = false,
   }) {
     for (final target in targets) {
       for (final near in size.neighbours(target)) {
@@ -790,7 +846,7 @@ extension _ElementRecovery on ElementDeal {
             if (action != null &&
                 !usesOptionalPower(action) &&
                 action.firstImpact.contains(target) &&
-                (!followUp || _safeFollowUp(slot))) {
+                (!(followUp || safe) || _safeFollowUp(slot))) {
               return true;
             }
             board[slot] = original;
@@ -804,7 +860,7 @@ extension _ElementRecovery on ElementDeal {
   bool _safeFollowUp(int slot) {
     if (!_modernSupply) return true;
     if (_crowded(slot)) return false;
-    final roll = ShapeRefillRoll(puzzle, refillSeed!, moves);
+    final roll = shapeRoll;
     return !outlines.any(
       (o) =>
           o.path.contains(slot) &&
@@ -1225,7 +1281,7 @@ extension _ElementRecovery on ElementDeal {
         _ranksInRefill.isNotEmpty &&
         (stranded.isNotEmpty || !board.any((t) => t.numbered)) &&
         !outlines.any(_matching)) {
-      final roll = ShapeRefillRoll(puzzle, refillSeed!, moves);
+      final roll = shapeRoll;
       if (!roll.square && !roll.diamond) {
         stalledRescue = _offerShapeSupport(slots, const {}, roll._random);
         if (stalledRescue != null) {
@@ -1314,9 +1370,7 @@ extension _ElementRecovery on ElementDeal {
     ElementOutline? best;
     ElementTile? bestMark;
     var bestValue = refillPace.value;
-    final roll = _modernSupply
-        ? ShapeRefillRoll(puzzle, refillSeed!, moves)
-        : null;
+    final roll = _modernSupply ? shapeRoll : null;
     final allowDiamond = roll?.diamond ?? _canDealDiamond(previous);
     for (final o in outlines) {
       if (o.diamond ? !allowDiamond : roll?.square == false) continue;

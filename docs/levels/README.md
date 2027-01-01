@@ -288,6 +288,8 @@ Test one cause at a time with the same player history and draws. Compare a budge
 
 ### Refill timing
 
+Version 143 applies [adaptive shape rolls](../mechanics.md#independent-shape-rolls) and [local recovery](../mechanics.md#stranded-targets) across 011–260. Keep 001–010 onboarding, authored objectives, move limits and openings unchanged. See [combined checks](campaign-checklist.md#local-recovery--version-143) before relying on earlier difficulty results.
+
 Run `dart test/goal_supply.dart` to write `build/goal-supply.csv`. The audit checks the starting quantities, then follows four fixed seeds at every pace, including support and retries. It counts each eligible goal separately, tracks fresh arrivals through intermediate waves and records the first cycle with enough total supply. After each wave, the credited pieces plus those still present give a lower bound on supply, including pieces transformed in place. A significant refill brings at least three fresh pieces. A zero means the quota was available before the first significant refill. Compare the opening and quota columns to distinguish opening stock from small arrivals. A blank means the threshold was never observed. The finished move is independent of the supply cycle. See the [refill rule](../mechanics.md#playable-fool-prologue) and [campaign checks](campaign-checklist.md).
 
 ### Direct hits and spreading boards · 001–260

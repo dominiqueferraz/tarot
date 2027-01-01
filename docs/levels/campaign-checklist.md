@@ -2,6 +2,27 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Local recovery · version 143
+
+January 1 promotion over `de2e4f7`. The owner requested local integration without difficulty calibration. Combined version 142 with the [adaptive rolls](../mechanics.md#independent-shape-rolls) and [local recovery](../mechanics.md#stranded-targets) from the version 140 trial. Count border hits in placement decisions. Keep completed-goal supply limits and existing gameplay on 001–010. Advance the board version to reset incompatible runs.
+
+- [x] Reviewed the three existing border captions (`shapeSweep`, `elementShapeBlank`, `shapeCardsRule`) in English, Portuguese and Spanish against main. The guide baseline includes those changes. No guide wording changed in this promotion. All six localized phone and tablet layout checks passed.
+- [x] All 68 blind mechanics and player checks passed. The seven last-exit checks passed with current cases for deferred Tin and Silver on 173 and an Ink response on 239. On 239 verify a Phosphorus trace without an arrival both before and after that response.
+- [x] Analysis and goal validation passed. The combined regression run passed 663 checks including all ten refill safety tests. Fresh runs on 156, 179, 188 and 203 reached emergency recovery, restored twice, exhausted the move budget and restarted. Together with the blind-player and guide checks, 737 passed.
+- [ ] The one failure was the existing 026 G2 conflict between the teaching Scroll and the opening-cover priority. Neither the requirement nor the test changed.
+- [ ] No combined difficulty conclusion. The owner excluded difficulty calibration for this promotion. Physical feedback and mobile playtesting remain open.
+
+## Local recovery · version 140
+
+January 1 trial on `codex/local-deadlocks` over `ab52d03`. See [shape rolls](../mechanics.md#independent-shape-rolls) and [local recovery](../mechanics.md#stranded-targets). No changes to element rules, openings, production seeds, move limits or quotas.
+
+- [x] All 68 blind mechanics and player checks passed. Two fresh personal-profile campaigns (decision seeds 0 and 10000) won 348 of 520 first visits. Of 11,939 eligible turns from 011, 5,745 used 7.5%, 1,974 used 12.5%, 1,999 used 20% and 2,221 used 30%. There were 1,753 positive rectangle rolls and 1,627 positive diamond rolls. Local recovery supplied 343 pairs, 43 blanks and 726 numbered cards. These are opportunities. The sample does not establish a change in win rate or deadlock frequency.
+- [x] A focused test kept a crystal out of reach through four scoring Cup moves. Another verified a received Three could strike an isolated crystal while a distant Two stayed on the board. On 015 the live preview showed a Three at F4 reaching the corner crystal at G5.
+- [x] Following the owner correction, restored How to Play to the initial wording and verified all three languages at phone and tablet sizes. The review check rejected a new paragraph and separate edits to an existing caption in each language. An unrelated translation passed.
+- [x] Flutter analysis, goal checks, the 24-player shape study, campaign compatibility and save restoration passed. The first focused run passed 58 tests and failed nine when the new draws changed their setup. Retested the denied Sulfur diamond on 118, numbered support on 016, growth response on 103, 219 and 239 and last-resort recovery on 156 and 203 with fresh current-catalog runs. All seven passed.
+- [x] On January 1 the owner requested fixes for the two remaining recovery tests. A search over legal independent moves on the current catalog reached emergency repair after nine moves on 179 and eight on 188. Both setups use the live engine and current save writer. All four recovery cases passed, including the extra checks for the repair flag after each restore, stranded turns after the first restore and supplied cells after the second. Each continued to a loss at zero moves and restarted with its full budget. Flutter analysis and all 52 checks in the refill safety, target recovery, resume and campaign compatibility suites passed.
+- [ ] The full two-cohort difficulty audit timed out at 15 minutes. No complete balance report was produced. Recheck the affected deals before promotion.
+
 ## Combined shapes, tracing and completed goals · version 142
 
 January 1 local promotion over `985b525`. Main advanced to 139 during validation. The combined catalog uses 142 to distinguish it from the separate recovery branch at 140 and the shape worktree at 141. Keep the 020 gauge lesson, the completed-goal cutoff and the 017 Scroll adjustment together. Earlier device results and player samples below describe their respective builds.

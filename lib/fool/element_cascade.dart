@@ -910,6 +910,8 @@ extension ElementCascade on ElementDeal {
       ..clear()
       ..addAll(other._brokenWalls);
     _targetTrace = other._targetTrace?.copy();
+    _strandedTurns = other._strandedTurns;
+    _shapeChances = other._shapeChances;
     _deferred
       ..clear()
       ..addAll(other._deferred);
