@@ -782,9 +782,9 @@ class _ElementPageState extends State<ElementPage>
       }
       return;
     }
-    final awards = List.of(_awards);
-    _clearNotice();
     if (!deal.finished) {
+      final awards = List.of(_awards);
+      _clearNotice();
       if (card != null) {
         _wheelLesson = null;
         final s = AppLocalizations.of(context)!;
@@ -805,6 +805,7 @@ class _ElementPageState extends State<ElementPage>
       }
       return;
     }
+    _clearNotice();
     _feedback.finish(won: deal.won);
     widget.onSound?.call(
       _cascadeSounds.effect(
@@ -858,9 +859,6 @@ class _ElementPageState extends State<ElementPage>
                   semanticLabel: s.bridgeCartCrossed,
                 ),
               ?fragmentReward,
-              for (final award in awards)
-                if (award != fragmentReward?.completedCard)
-                  _awardSummary(s, award),
               if (!deal.won) LifeStatus(lives: widget.lives, inDialog: true),
             ],
           ),

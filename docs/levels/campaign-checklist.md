@@ -31,6 +31,15 @@ January 1 on `codex/trace-diamonds` from `0174988`. The [pointer correction](../
 - [x] Quick traces on 003 and shape checks on 001 and 016 passed on the iPhone simulator and Android emulator, including backtracking, closure, cancellation and release.
 - [ ] Five Strength and three 153 resolution failures reproduced before and after the correction. Physical touch and vibration remain unchecked.
 
+## Reserve notices on wins · version 134
+
+January 1 on `codex/quiet-win` from `0174988`. The [win dialog correction](../product-requirements.md#the-play-surface) supersedes the earlier Magician notice check. The former 020 route no longer reached the reward box.
+
+- [x] The Magician notice failed the new assertion before the fix. The Magician case passed on Tarot iPad Tests after the fix.
+- [x] Following the owner’s request for all trumps, the [widget tests](../../test/app_test.dart) draw each entry in `ArcanaReserve.cards` on the winning rectangle using 020’s current suggestions and a test-only three-Wand objective. All 36 cases passed across 12 playable trumps and three languages. The earned Fool remained visible, no reserve notice appeared for any trump and the selected copy survived reload. Portuguese used reduced motion.
+- [x] Flutter analysis and both reserve suites passed. No change to awards, saves, production levels or calibration.
+- [ ] The combined run passed 366 checks and failed two. The English power introduction passed on rerun. The launch preview failure was resolved in the version 135 review above.
+
 ## Invalid turn cancellation · version 134
 
 January 1 on `codex/void-trace` from `9af3b58`. The [stroke change](../mechanics.md#playable-fool-prologue) affects pointer input only. Legal moves, catalog, saves and calibration are unchanged.

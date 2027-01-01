@@ -14,6 +14,7 @@ import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/fool_fragments.dart';
 import 'package:tarot_squared/fool/hatch_slide.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
@@ -24,6 +25,20 @@ import 'app_test.dart' show openPhase, selectHelpLesson;
 import 'companion_replays.dart';
 import 'element_replays.dart';
 import 'board_ui_harness.dart';
+
+Finder cardAwardDialog(FragmentSeries series) {
+  final name = series.card.name;
+  final power = series == FragmentSeries.fool || series == FragmentSeries.magician;
+  return find.byKey(Key(power ? '$name-power-acquisition' : '$name-acquisition'));
+}
+
+void expectNoReserveNotice(AppLocalizations strings) {
+  for (final series in FragmentSeries.values) {
+    final message = strings.reserveEarned(series.card.title(strings)!);
+    expect(find.text(message), findsNothing);
+  }
+  expect(find.text(strings.reserveAward), findsNothing);
+}
 
 const longElementTraces = {
   'Salt': 'aaaaaaaaaaaa',
@@ -2133,62 +2148,24 @@ Future<void> replayElementChapter(
     expect(deal.won, isTrue);
     if (directionalOnly) expect(deal.facing, isEmpty, reason: puzzle.id);
     await tester.pumpAndSettle();
-    if (puzzle.awardsEmpress ||
-        puzzle.awardsEmperor ||
-        puzzle.awardsPope ||
-        puzzle.awardsLovers ||
-        puzzle.awardsChariot ||
-        puzzle.awardsJustice ||
-        puzzle.awardsHermit ||
-        puzzle.awardsStrength ||
-        puzzle.awardsWheel) {
-      final award = find.byKey(
-        Key(
-          puzzle.awardsStrength
-              ? 'strength-acquisition'
-              : puzzle.awardsWheel
-              ? 'wheelOfFortune-acquisition'
-              : puzzle.awardsHermit
-              ? 'hermit-acquisition'
-              : puzzle.awardsJustice
-              ? 'justice-acquisition'
-              : puzzle.awardsChariot
-              ? 'chariot-acquisition'
-              : puzzle.awardsLovers
-              ? 'lovers-acquisition'
-              : puzzle.awardsPope
-              ? 'pope-acquisition'
-              : puzzle.awardsEmperor
-              ? 'emperor-acquisition'
-              : 'empress-acquisition',
-        ),
-      );
+    final series = FragmentSeries.byReveal[int.parse(puzzle.id)];
+    if (series != null && series != FragmentSeries.fool) {
+      final award = cardAwardDialog(series);
       expect(award, findsOneWidget);
-      if (puzzle.awardsStrength) await captureOpening('scenic-255-award');
+      if (series == FragmentSeries.strength) {
+        await captureOpening('scenic-255-award');
+      }
+      if (series == FragmentSeries.magician) {
+        expect(find.text(s.elementTransmute), findsOneWidget);
+        expect(find.text(s.reserveMagicianAward), findsOneWidget);
+      }
       await tester.tap(
         find.descendant(of: award, matching: find.byTooltip(s.close)),
       );
       await tester.pumpAndSettle();
     }
-    if (puzzle.awardsPopess) {
-      final award = find.byKey(const Key('popess-acquisition'));
-      expect(award, findsOneWidget);
-      await tester.tap(
-        find.descendant(of: award, matching: find.byTooltip(s.close)),
-      );
-      await tester.pumpAndSettle();
-    }
-    if (puzzle.awardsMagician) {
-      final award = find.byKey(const Key('magician-power-acquisition'));
-      expect(award, findsOneWidget);
-      expect(find.text(s.elementTransmute), findsOneWidget);
-      expect(find.text(s.reserveMagicianAward), findsOneWidget);
-      await tester.tap(
-        find.descendant(of: award, matching: find.byTooltip(s.close)),
-      );
-      await tester.pumpAndSettle();
-    }
-    expect(find.byKey(const Key('fool-power-acquisition')), findsNothing);
+    expect(cardAwardDialog(FragmentSeries.fool), findsNothing);
+    expectNoReserveNotice(s);
     expect(
       find.descendant(
         of: find.byType(PaperDialog),

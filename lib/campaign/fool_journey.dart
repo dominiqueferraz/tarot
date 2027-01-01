@@ -293,7 +293,6 @@ class FragmentReward extends StatelessWidget {
       complete = true;
 
   final bool complete;
-  DisplayCard? get completedCard => complete ? card : null;
 
   final DisplayCard card;
   final FoolFragment? fragment;

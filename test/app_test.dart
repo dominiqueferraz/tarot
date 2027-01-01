@@ -48,7 +48,8 @@ import 'package:tarot_squared/main.dart';
 import 'board_ui_harness.dart';
 import 'companion_replays.dart';
 import 'element_replays.dart';
-import 'element_touch_replay.dart' show continueFromFool;
+import 'element_touch_replay.dart'
+    show cardAwardDialog, continueFromFool, expectNoReserveNotice;
 
 final english = lookupAppLocalizations(const Locale('en'));
 final portuguese = lookupAppLocalizations(const Locale('pt'));
@@ -160,11 +161,21 @@ Future<void> openPhase(
 }
 
 class _ClosingAward extends Fake implements math.Random {
+  _ClosingAward(this.card);
+
+  final ElementTile card;
   bool pending = false;
+  bool drawing = false;
 
   @override
   int nextInt(int max) {
+    if (drawing) {
+      drawing = false;
+      expect(max, ArcanaReserve.cards.length);
+      return ArcanaReserve.cards.indexOf(card);
+    }
     if (!pending) return max - 1;
+    drawing = true;
     pending = false;
     return 0;
   }
@@ -323,16 +334,30 @@ void main() {
     },
   );
 
-  for (final (language, closingAward) in [
-    ('en', ElementTile.fool),
-    ('pt', ElementTile.fool),
-    ('es', ElementTile.fool),
-    ('en', ElementTile.magician),
+  final trumps = ObjectType.values.where(
+    (type) => type.family == ObjectFamily.trump,
+  );
+  test('each tagged trump has exactly one reserve slot and chapter', () {
+    expect(
+      ArcanaReserve.cards.map((tile) => tile.type),
+      unorderedEquals(trumps),
+    );
+    expect(
+      FragmentSeries.values.map((series) => series.name),
+      unorderedEquals(trumps.map((type) => type.name)),
+    );
+  });
+
+  for (final (language, trump) in [
+    for (final locale in AppLocalizations.supportedLocales)
+      for (final type in trumps) (locale.languageCode, type),
   ]) {
-    final otherCard = closingAward == ElementTile.magician;
     testWidgets(
-      'The Mooring shows the earned Fool and credits $closingAward ($language)',
+      'The Mooring shows the earned Fool and silently credits $trump ($language)',
       (tester) async {
+        final closingAward = ArcanaReserve.cards.singleWhere(
+          (tile) => tile.type == trump,
+        );
         final words = lookupAppLocalizations(Locale(language));
         if (language == 'pt') {
           tester.platformDispatcher.accessibilityFeaturesTestValue =
@@ -341,8 +366,18 @@ void main() {
             tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
           );
         }
+        final data = jsonDecode(catalogSource) as Map;
+        final mooring = (data['puzzles'] as List).singleWhere(
+          (p) => p['id'] == ArcanaReserve.debut,
+        ) as Map;
+        mooring
+          ..remove('scrolls')
+          ..remove('tuning')
+          ..remove('saltStock')
+          ..['goals'] = {'W': 3};
+        final focused = PuzzleCatalog.parse(jsonEncode(data));
         List<String>? saved;
-        final roll = _ClosingAward();
+        final roll = _ClosingAward(closingAward);
         final reserve = ArcanaReserve(
           random: roll,
           save: (balance) async {
@@ -351,18 +386,25 @@ void main() {
         );
         await tester.pumpWidget(
           TarotSquaredApp(
-            catalog: catalog,
+            catalog: focused,
             artwork: artwork,
             initialLanguage: language,
-            unlockedPuzzle: otherCard ? '046' : '020',
+            unlockedPuzzle: focused.puzzles.last.id,
             reserve: reserve,
           ),
         );
         await openPhase(tester, '020', strings: words);
-        final traces = elementReplays['020']!['closingAward']!.split(';');
+        final puzzle = focused.puzzles.firstWhere((p) => p.id == '020');
+        final page = tester.widget<ElementPage>(find.byType(ElementPage));
+        expect(page.earnedArcana, ArcanaReserve.cards);
+        final traces = puzzle.elements.suggestions;
         for (final (i, trace) in traces.indexed) {
           roll.pending = i == traces.length - 1;
-          await dragStroke(tester, trace, size: catalog.puzzles[19].size);
+          await dragStroke(
+            tester,
+            trace.map(puzzle.size.cellLabel).join(' '),
+            size: puzzle.size,
+          );
         }
         final reward = find.byKey(const Key('fragment-reward-box'));
         final card = find.descendant(
@@ -375,12 +417,7 @@ void main() {
         await reserve.pendingSave;
         expect(roll.pending, isFalse);
         expect(ArcanaReserve(saved: saved).count(closingAward), 1);
-        expect(find.text(words.reserveEarned(words.foolChapter)), findsNothing);
-        expect(
-          find.text(words.reserveEarned(words.magicianCard)),
-          otherCard ? findsOneWidget : findsNothing,
-        );
-        expect(find.text(words.reserveAward), findsNothing);
+        expectNoReserveNotice(words);
       },
     );
   }
@@ -1330,6 +1367,7 @@ void main() {
           tester.view.physicalSize = const Size(360, 800);
           final award = showCardAward(tester.element(find.byKey(host)), series);
           await tester.pumpAndSettle();
+          expect(cardAwardDialog(series), findsOneWidget);
           final face = find.byType(TarotCardFace);
           final symbol = find.byType(ArcanaSymbol);
           final label = find.text(labels[series.index]);
@@ -1376,7 +1414,7 @@ void main() {
           catalog: catalog,
           artwork: artwork,
           initialLanguage: 'en',
-          unlockedPuzzle: '260',
+          unlockedPuzzle: catalog.puzzles.last.id,
         ),
       );
       await tester.pumpAndSettle();
