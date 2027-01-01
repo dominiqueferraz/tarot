@@ -1,6 +1,6 @@
 # IX · The Hermit · 201–220
 
-## Playable deals · version 128
+## Playable deals · version 130
 
 On 213 and 217 check the [combined Echoes](../mechanics.md#the-bell) from a Flower hitting a Bell twice, including the ordinary pip fallback.
 
@@ -9,6 +9,8 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 On 220 Flowers can assist with Phosphorus, Stone, Vines and Gilding. Each Flower also advances its own counter.
 
 On 203, with seed 1, save after the recovery on turn 33. Check the D1–C1 trace on reopening and the final three moves. [Refill checks](../../test/refill_safety_test.dart)
+
+On 212, the first Flowers can send seeds to Scrolls. On 215, collect Silver while learning the Hermit and working around Shields.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -23,10 +25,10 @@ On 203, with seed 1, save after the recovery on turn 33. Check the D1–C1 trace
 | 209 | Normal | 8 × 8 | 36 | 3 stone, 3 bell, 5 phosphorus, 4 ink, 5 copper ore, 4 salt, 6 silver | 0 |
 | 210 | Normal | 8 × 7 | 32 | 4 mirror, 3 nugget, 3 lead, 5 canal, 4 tin | 0 |
 | 211 | Normal | 8 × 7 | 36 | 6 phosphorus, 5 iron, 54 gilding, 6 bell, 5 copper ore | 0 |
-| 212 | Normal | 8 × 8 | 24 | 3 flower, 4 nugget, 3 vine | 0 |
+| 212 | Normal | 8 × 8 | 24 | 3 flower, 4 nugget, 3 scroll | 0 |
 | 213 | Hard | 8 × 8 | 16 | 9 salt, 5 flower, 6 bell, 5 vine, 10 silver, 9 tin | 0 |
 | 214 | Normal | 8 × 8 | 24 | moth, 6 copper ore, 3 stone, 7 mercury, 5 flower, 5 scroll | 0 |
-| 215 | Normal | 8 × 8 | 36 | 10 sulfur, 4 shield, 5 mercury | 0 |
+| 215 | Normal | 8 × 8 | 36 | 10 sulfur, 4 shield, 5 silver | 0 |
 | 216 | Normal | 8 × 7 | 36 | 3 lead, 6 salt, 4 nugget, 7 iron, 6 shield, 3 shutter, 4 tin | 0 |
 | 217 | Normal | 8 × 8 | 36 | 4 lead, 5 sulfur, 7 flower, 6 bell, 4 mirror, 5 ink | 0 |
 | 218 | Normal | 8 × 8 | 34 | moth, 3 scroll, 6 tin, 5 shutter, 6 mercury, 9 sulfur, 3 bell | 0 |

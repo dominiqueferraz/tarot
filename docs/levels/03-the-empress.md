@@ -1,12 +1,14 @@
 # III · The Empress · 076–100
 
-## Playable deals · version 128
+## Playable deals · version 130
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 On 089 the eaglet and a Scroll each offer an opening action. On 099 the player can cut the Vine at E5 with D4–D5–E5 immediately or leave it to grow while working on Gilding and Salt.
 
 From 082, check [Scroll and blast interactions](../mechanics.md#scroll-deadline) with press blanks in the opening and on later arrivals.
+
+On 086 the Seven can help collect Salt while the player uncovers Shutters and gathers Copper.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -20,7 +22,7 @@ From 082, check [Scroll and blast interactions](../mechanics.md#scroll-deadline)
 | 083 | Extra Hard | 8 × 8 | 15 | 6 sulfur, 4 canal, 6 copper ore, 5 mercury, 4 shutter, 5 salt | 0 |
 | 084 | Normal | 8 × 8 | 36 | eaglet, 4 shutter, 3 copper ore, 7 mercury, 3 stone | 0 |
 | 085 | Normal | 8 × 8 | 36 | 5 salt, 7 canal, 4 copper ore, 4 shutter, 6 mercury, 5 stone, 6 sulfur | 0 |
-| 086 | Normal | 8 × 8 | 29 | 3 shutter, 3 copper ore, 58 gilding | 0 |
+| 086 | Normal | 8 × 8 | 29 | 3 shutter, 3 copper ore, 6 salt | 0 |
 | 087 | Normal | 8 × 8 | 36 | 5 sulfur, 4 scroll, 7 mercury, 5 copper ore, 4 shutter, 61 gilding | 0 |
 | 088 | Extra Hard | 6 × 6 | 15 | 6 copper ore, 34 gilding, 6 sulfur, 7 salt | 0 |
 | 089 | Normal | 8 × 8 | 36 | eaglet, 4 mercury, 3 stone, 3 scroll, 5 shutter, 4 salt | 0 |

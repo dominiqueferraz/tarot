@@ -15,6 +15,8 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 
 ## Schedule
 
+Apply the [introduction rule](product-requirements.md#practice-and-rotation) to every debut below. The five lessons teaching growth or Gilding are 021 Gilding, 052 Mercury, 072 Canals, 092 Vines and 152 Ink.
+
 ### Companion goals
 
 The Fool introduces the puppy at 003. Each later playable chapter opens with its own [companion goal](mechanics.md#companion-goals) on an unguided board using familiar mechanics. Introduce the first new board mechanic on the second deal and offer independent practice on the third. The companion returns on three later unguided deals.

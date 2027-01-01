@@ -1,6 +1,6 @@
 # I · The Magician · 025–050
 
-## Playable deals · version 128
+## Playable deals · version 130
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,11 +8,13 @@ On 046 the Magician can help reach Sulfur, Scrolls, Stone and Gilding. Check the
 
 From 039, check [Scroll and blast interactions](../mechanics.md#scroll-deadline) with stamped blanks in the opening and on later arrivals.
 
+The Sulfur lesson on 026 uses Scrolls at F3 and G2 with two more in reserve. On 027, start Gilding at D3 and collect Coins while extending the floor.
+
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 025 | Normal | 6 × 7 | 36 | kitten, 4 salt, 3 scroll | 0 |
-| 026 | Normal | 7 × 6 | 29 | 3 salt, 7 sulfur, 40 gilding | 4 |
-| 027 | Normal | 7 × 7 | 36 | 3 salt, 5 sulfur, 3 scroll, 13 coin | 0 |
+| 026 | Normal | 7 × 6 | 29 | 3 salt, 7 sulfur, 4 scroll | 4 |
+| 027 | Normal | 7 × 7 | 36 | 3 salt, 5 sulfur, 47 gilding, 13 coin | 0 |
 | 028 | Normal | 8 × 8 | 36 | 4 salt, 4 sulfur, 60 gilding, 13 sword | 0 |
 | 029 | Normal | 6 × 7 | 36 | 4 salt, 4 sulfur, 3 stone | 0 |
 | 030 | Normal | 6 × 6 | 36 | 4 salt, 5 sulfur, 4 stone, 8 wand | 0 |

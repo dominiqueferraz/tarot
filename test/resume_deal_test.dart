@@ -101,7 +101,7 @@ void main() {
     for (final (number, goal) in [
       (162, ElementTile.lead),
       (186, ElementTile.gold),
-      (101, ElementTile.mercury),
+      (188, ElementTile.mercury),
     ]) {
       final puzzle = catalog.puzzles[number - 1];
       String? checkpoint;

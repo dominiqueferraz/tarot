@@ -775,10 +775,9 @@
     },
     {
       "id": "026",
-      "tuning": {"gildedCell": "B2", "hint": "sulfur", "lessonSupply": {"2": {"C2": "coin"}}},
+      "tuning": {"hint": "sulfur", "lessonSupply": {"2": {"C2": "coin"}}, "reserve": {"scroll": {"F6": "", "E5": ""}}},
       "scene": "winter025",
       "textKey": "firstEmber",
-      "gilding": true,
       "board": [
         "WCSOOWW",
         "uuWWWCC",
@@ -791,7 +790,7 @@
       "goals": {
         "a": 3,
         "u": 7,
-        "gilding": 40
+        "scroll": 4
       },
       "seed": 499776,
       "maxRank": 3,
@@ -809,14 +808,12 @@
       "difficulty": "normal",
       "sulfurStock": 2,
       "saltStock": 6,
-      "randomIntervals": {
-        "salt": 8,
-        "sulfur": 8
-      }
+      "randomIntervals": {"salt": 8, "sulfur": 8},
+      "scrolls": ["F3", "G2", "F6", "E5"]
     },
     {
       "id": "027",
-      "tuning": {"reserve": {"scroll": {"D6": "", "F7": ""}}},
+      "tuning": {"gildedCell": "D3"},
       "scene": "winter027",
       "textKey": "fourMeasures",
       "board": [
@@ -829,7 +826,7 @@
         ">SWWOWC"
       ],
       "openingValues": {},
-      "goals": {"a": 3, "u": 5, "scroll": 3, "O": 13},
+      "goals": {"a": 3, "u": 5, "gilding": 47, "O": 13},
       "seed": 519758,
       "maxRank": 3,
       "reduceSetup": true,
@@ -842,8 +839,8 @@
       "difficulty": "normal",
       "sulfurStock": 3,
       "saltStock": 8,
-      "scrolls": ["D6", "D3", "F7"],
-      "randomIntervals": {"salt": 5, "sulfur": 4}
+      "randomIntervals": {"salt": 5, "sulfur": 4},
+      "gilding": true
     },
     {
       "id": "028",
@@ -2269,21 +2266,21 @@
     },
     {
       "id": "070",
-      "tuning": {"reserve": {"scroll": {"E4": "", "E5": ""}, "m": {"D2": "C", "A1": "O"}}},
+      "tuning": {"reserve": {"scroll": {"E4": "", "E5": ""}}},
       "scene": "archive070",
       "textKey": "archive070",
       "board": [
-        "mSSWWOOO",
-        "CSOmSSOS",
-        "C_OmWCWS",
+        "OSSWWOOO",
+        "CSOCSSOS",
+        "C_OuWCWS",
         "OWPOC.WC",
         "WCWaW.CC",
         "..W.W.C.",
-        ".SCCOWmS",
+        ".SCCOWuS",
         "SSCOO.OS"
       ],
       "openingValues": {},
-      "goals": {"a": 3, "m": 4, "scroll": 3},
+      "goals": {"a": 3, "u": 4, "scroll": 3},
       "seed": 225803,
       "maxRank": 6,
       "saltEvery": 5,
@@ -2296,7 +2293,9 @@
       "optionalGuide": true,
       "saltStock": 3,
       "scrolls": ["D5", "E4", "E5"],
-      "randomIntervals": {"salt": 12}
+      "randomIntervals": {"salt": 12, "sulfur": 6},
+      "sulfurEvery": 5,
+      "sulfurStock": 4
     },
     {
       "id": "071",
@@ -2344,23 +2343,23 @@
     },
     {
       "id": "072",
-      "tuning": {"hint": "canal", "reserve": {"m": {"B2": "S", "C6": "W", "F7": "W", "F3": "S", "H6": "C"}}},
+      "tuning": {"hint": "canal"},
       "scene": "archive072",
       "textKey": "archive072",
       "board": [
         "CW.SWOWS",
-        "OmOW_W..",
-        "CCOWCmOC",
+        "OSOW_W..",
+        "CCOWCSOC",
         "!OCWCCO.",
         "COC_WSSS",
-        "SSmWOOOm",
-        "SmCmSmOW",
-        "CmaaSSWW"
+        "SSWWOOOC",
+        "SuCuSWOW",
+        "CuaaSSWW"
       ],
       "openingValues": {},
       "goals": {
         "canal": 5,
-        "m": 8,
+        "u": 8,
         "a": 7
       },
       "seed": 231785,
@@ -2374,9 +2373,10 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "optionalGuide": true,
-      "canals": [
-        "D6 D5 D4 E4 F4 F5 F6"
-      ]
+      "canals": ["D6 D5 D4 E4 F4 F5 F6"],
+      "sulfurEvery": 5,
+      "randomIntervals": {"sulfur": 6},
+      "sulfurStock": 4
     },
     {
       "id": "073",
@@ -2833,41 +2833,32 @@
     },
     {
       "id": "086",
-      "tuning": {"gildedCell": "G3", "hint": "seven", "reserve": {"shutter": {"D3": "", "D5": ""}}},
+      "tuning": {"hint": "seven", "reserve": {"shutter": {"D3": "", "D5": ""}}},
       "scene": "orchard086",
       "textKey": "orchard086",
-      "shutters": [
-        "D3",
-        "D5",
-        "E5"
-      ],
+      "shutters": ["D3", "D5", "E5"],
       "board": [
         "CWWSSMS.",
         "SWO_SSFO",
         "SOOrOOSC",
         ".W_W_OOC",
         "OCCOrWCO",
-        "CCOOWWC.",
+        "CCOaWWC.",
         "C_SSWCWW",
         "WS.WSC.."
       ],
-      "openingValues": {
-        "D4": 7
-      },
-      "goals": {"shutter": 3, "r": 3, "gilding": 58},
+      "openingValues": {"D4": 7},
+      "goals": {"shutter": 3, "r": 3, "a": 6},
       "seed": 227797,
       "maxRank": 7,
       "lesson": [],
       "moves": 29,
       "difficulty": "normal",
       "sulfurLines": true,
-      "saltEvery": 0,
+      "saltEvery": 5,
       "foolArrival": 0,
       "copperEvery": 5,
-      "randomIntervals": {
-        "copperOre": 13
-      },
-      "gilding": true
+      "randomIntervals": {"copperOre": 13, "salt": 6}
     },
     {
       "id": "087",
@@ -3374,12 +3365,12 @@
     {
       "id": "101",
       "companion": {"animal": "ram", "start": "A1", "home": "A6"},
-      "tuning": {"reserve": {"shutter": {"H2": "", "C1": "", "G3": ""}, "m": {"G1": "S"}}},
+      "tuning": {"reserve": {"shutter": {"H2": "", "C1": "", "G3": ""}}},
       "scene": "bridge103",
       "textKey": "bridge103",
       "board": [
-        "CSS.WWmm",
-        "WS_CSWmC",
+        "CSS.WWSr",
+        "WS_CSWrC",
         "CC..._CO",
         "CS_WWWO.",
         "C_OOCCOS",
@@ -3388,17 +3379,18 @@
         "WOOWSWCC"
       ],
       "openingValues": {},
-      "goals": {"m": 3, "shutter": 5},
+      "goals": {"r": 3, "shutter": 5},
       "seed": 165244,
       "maxRank": 7,
       "saltEvery": 0,
-      "copperEvery": 0,
+      "copperEvery": 5,
       "foolArrival": 0,
       "lesson": [],
       "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
-      "shutters": ["H1", "G2", "H2", "G3", "C1"]
+      "shutters": ["H1", "G2", "H2", "G3", "C1"],
+      "randomIntervals": {"copperOre": 6}
     },
     {
       "id": "102",
@@ -3649,26 +3641,24 @@
     },
     {
       "id": "109",
-      "tuning": {"hint": "eight", "masterFloor": 13, "reserve": {"#": {"H1": "C", "G8": "C", "A8": "C", "E6": "S"}, "m": {"H2": "W", "D3": "W", "C2": "S"}}},
+      "tuning": {"hint": "eight", "masterFloor": 13, "reserve": {"#": {"H1": "C", "G8": "C", "A8": "C", "E6": "S"}, "shutter": {"H2": "", "C2": "", "C7": ""}}},
       "scene": "bridge109",
       "textKey": "bridge109",
       "board": [
         ".OOOW.W#1",
-        "SamOWOWm",
-        "SammSCOO",
+        "SaSOWOWW",
+        "SaSWSCOO",
         ".WWCSC#1S",
         "..WOWWWS",
         "CCWW#1CCC",
-        "CSmSSOOO",
+        "CSSSSOOO",
         "#1.C#1SS#1O"
       ],
-      "openingValues": {
-        "D4": 8
-      },
+      "openingValues": {"D4": 8},
       "goals": {
         "a": 5,
         "#": 6,
-        "m": 5
+        "shutter": 5
       },
       "seed": 184456,
       "maxRank": 8,
@@ -3682,9 +3672,8 @@
       "foolArrival": 0,
       "saltStock": 4,
       "optionalGuide": true,
-      "randomIntervals": {
-        "salt": 15
-      }
+      "randomIntervals": {"salt": 15},
+      "shutters": ["C3", "D3", "H2", "C2", "C7"]
     },
     {
       "id": "110",
@@ -4398,12 +4387,12 @@
     },
     {
       "id": "129",
-      "tuning": {"masterFloor": 11, "supportEffort": 82, "supportAfter": 32, "supportMoves": 1, "reserve": {"m": {"E2": "W", "F2": "S"}}},
+      "tuning": {"masterFloor": 11, "supportEffort": 82, "supportAfter": 32, "supportMoves": 1},
       "scene": "foundry129",
       "textKey": "foundry129",
       "board": [
         "...SOWCS",
-        "uWWmmmCS",
+        "uWWtWSCS",
         "WCuOOOW.",
         "OCO.|CW.",
         "WCO.SC_W",
@@ -4415,7 +4404,7 @@
       "goals": {
         "u": 9,
         "|": 3,
-        "m": 3
+        "t": 3
       },
       "seed": 301473,
       "maxRank": 8,
@@ -4430,9 +4419,8 @@
       "sulfurEvery": 5,
       "sulfurStock": 4,
       "optionalGuide": true,
-      "randomIntervals": {
-        "sulfur": 31
-      }
+      "randomIntervals": {"sulfur": 31, "tin": 6},
+      "tinEvery": 7
     },
     {
       "id": "130",
@@ -5454,21 +5442,21 @@
     },
     {
       "id": "156",
-      "tuning": {"reserve": {"#": {"F3": "S", "E5": "O", "B3": "C"}, "m": {"B2": "W", "G2": "C", "D5": "S"}}},
+      "tuning": {"reserve": {"#": {"F3": "S", "E5": "O", "B3": "C"}}},
       "scene": "lovers156",
       "textKey": "lovers156",
       "board": [
         "SSS!!WWO",
-        "SmWI=ImO",
+        "SWWI=ICO",
         "C#1#1CS#1OO",
         "OuLCISOC",
-        "Ommm#1IWW",
+        "OOSS#1IWW",
         "OOO#1CI#1W",
         "C.!COWCC",
         "CWSSSWWW"
       ],
       "openingValues": {},
-      "goals": {"#": 6, "m": 5, "I": 5, "z": 7, "a": 6, "u": 4, "t": 4},
+      "goals": {"#": 6, "ink": 5, "I": 5, "z": 7, "a": 6, "u": 4, "t": 4},
       "seed": 382100,
       "maxRank": 9,
       "lesson": [],
@@ -5480,12 +5468,8 @@
       "silverEvery": 7,
       "sulfurEvery": 5,
       "tinEvery": 5,
-      "randomIntervals": {
-        "tin": 8,
-        "salt": 3,
-        "sulfur": 5,
-        "silver": 15
-      }
+      "randomIntervals": {"tin": 8, "salt": 3, "sulfur": 5, "silver": 15},
+      "ink": ["B2", "G2", "D5", "B5", "C5"]
     },
     {
       "id": "157",
@@ -5590,17 +5574,9 @@
       "foolArrival": 0,
       "sulfurEvery": 5,
       "sulfurStock": 4,
-      "vines": [
-        "D2",
-        "C2",
-        "D3",
-        "A1"
-      ],
       "tinEvery": 7,
-      "randomIntervals": {
-        "sulfur": 6,
-        "tin": 8
-      }
+      "randomIntervals": {"sulfur": 6, "tin": 8},
+      "vines": ["D2", "C2", "D3", "A1"]
     },
     {
       "id": "160",
@@ -5638,14 +5614,13 @@
     },
     {
       "id": "161",
-      "tuning": {"reserve": {"m": {"E1": "S", "H2": "W"}}},
       "scene": "chariot162",
       "textKey": "chariot162",
       "board": [
-        ".SSWmOO.",
-        "CCW|OmSm",
+        ".SSWSOO.",
+        "CCW|OzSW",
         "_SSW_WWC",
-        "SSWCCmWC",
+        "SSWCCzWC",
         "SO_OSCWW",
         "OOCC_SSW",
         ".CWOOOS.",
@@ -5654,7 +5629,7 @@
       "openingValues": {},
       "goals": {
         "|": 3,
-        "m": 4
+        "z": 4
       },
       "seed": 51030,
       "maxRank": 9,
@@ -5662,18 +5637,15 @@
       "lesson": [],
       "moves": 25,
       "difficulty": "normal",
-      "companion": {
-        "animal": "foals",
-        "start": "C2",
-        "second": "G2",
-        "home": "E5"
-      },
+      "companion": {"animal": "foals", "start": "C2", "second": "G2", "home": "E5"},
       "sulfurLines": true,
-      "saltEvery": 0
+      "saltEvery": 0,
+      "silverEvery": 8,
+      "randomIntervals": {"silver": 6}
     },
     {
       "id": "162",
-      "tuning": {"hint": "lead", "reserve": {"p": {"G1": "W", "C1": "W"}}},
+      "tuning": {"hint": "lead", "reserve": {"p": {"G1": "W", "C1": "W"}, "shutter": {"F3": "", "F5": ""}}},
       "scene": "chariot161",
       "textKey": "chariot161",
       "board": [
@@ -5687,7 +5659,7 @@
         ".SCCW.S."
       ],
       "openingValues": {"D4": 5},
-      "goals": {"p": 3, "u": 6, "ink": 3},
+      "goals": {"p": 3, "u": 6, "shutter": 3},
       "seed": 50715,
       "maxRank": 9,
       "foolArrival": 0,
@@ -5698,9 +5670,9 @@
       "sulfurEvery": 5,
       "sulfurLines": true,
       "sulfurStock": 3,
-      "ink": ["F3", "C3", "F5"],
       "randomIntervals": {"sulfur": 6},
-      "saltEvery": 0
+      "saltEvery": 0,
+      "shutters": ["C3", "F3", "F5"]
     },
     {
       "id": "163",
@@ -6326,7 +6298,7 @@
     },
     {
       "id": "181",
-      "tuning": {"reserve": {"scroll": {"E3": "", "B2": ""}, "m": {"G7": "S", "E6": "S"}}},
+      "tuning": {"reserve": {"scroll": {"E3": "", "B2": ""}}},
       "scene": "justice182",
       "textKey": "justice182",
       "board": [
@@ -6335,13 +6307,13 @@
         "COWWS_OO",
         "SOOWOW_O",
         "SSCCWWWO",
-        ".CWOmCC.",
-        ".CCOCmm.",
-        ".S.OCCWm"
+        ".CWOSCC.",
+        ".CCOCtS.",
+        ".S.OCCWt"
       ],
       "openingValues": {},
       "goals": {
-        "m": 4,
+        "t": 4,
         "scroll": 3
       },
       "seed": 92282,
@@ -6352,17 +6324,11 @@
       "difficulty": "hard",
       "sulfurEvery": 0,
       "sulfurLines": true,
-      "companion": {
-        "animal": "magpie",
-        "start": "B3",
-        "home": "E4"
-      },
-      "scrolls": [
-        "E3",
-        "B8",
-        "B2"
-      ],
-      "saltEvery": 0
+      "companion": {"animal": "magpie", "start": "B3", "home": "E4"},
+      "scrolls": ["E3", "B8", "B2"],
+      "saltEvery": 0,
+      "tinEvery": 7,
+      "randomIntervals": {"tin": 6}
     },
     {
       "id": "182",
@@ -6593,21 +6559,21 @@
     },
     {
       "id": "188",
-      "tuning": {"reserve": {"scroll": {"D3": "", "B5": ""}, "[": {"E5": "C", "C5": "O"}, "q": {"E4": "O"}}},
+      "tuning": {"reserve": {"scroll": {"D3": "", "B5": ""}, "[": {"E5": "C", "C5": "O"}, "q": {"E4": "O"}, "m": {"C7": "S", "F3": "O", "E2": "O", "D8": "S"}}},
       "scene": "justice188",
       "textKey": "justice188",
       "board": [
         "W.WWSS.S",
-        "CSWCOSCC",
-        "OSSCOOOW",
+        "CSWCmSCC",
+        "OSSmOmOW",
         ".zzCqWW.",
         "SS[[[OCO",
-        "W___W_OC",
-        "W.SqWO.O",
-        "WCSSOO.O"
+        "W___m_OC",
+        "W.mqWO.O",
+        "WCSmOO.O"
       ],
       "openingValues": {},
-      "goals": {"[": 3, "n": 4, "scroll": 4, "z": 6, "t": 6},
+      "goals": {"[": 3, "n": 4, "scroll": 4, "z": 6, "m": 6},
       "seed": 92288,
       "maxRank": 9,
       "lesson": [],
@@ -6620,39 +6586,28 @@
       "facing": {"C5": 0, "D5": 2, "E5": 2},
       "scrolls": ["B5", "C4", "B4", "D3"],
       "silverEvery": 8,
-      "tinEvery": 7,
-      "randomIntervals": {"silver": 6, "tin": 6}
+      "randomIntervals": {"silver": 6}
     },
     {
       "id": "189",
       "tuning": {"hint": "ten", "reserve": {"#": {"A4": "C", "F1": "W", "A5": "S"}}},
       "scene": "justice189",
       "textKey": "justice189",
-      "vines": [
-        "G2",
-        "F7",
-        "C2",
-        "B5",
-        "C1",
-        "F4"
-      ],
       "board": [
         "..CCW#1..",
         ".OOSWOu.",
         "OOSSSOOO",
-        "#1OW<.C#1W",
-        "#1SSCCWSW",
+        "#1OW<.t#1W",
+        "#1tSCCWSW",
         "SOWSCWWC",
         ".CSSCuW.",
         "#1COCO.W."
       ],
-      "openingValues": {
-        "F5": 10
-      },
+      "openingValues": {"F5": 10},
       "goals": {
         "u": 6,
         "#": 5,
-        "vine": 6
+        "t": 6
       },
       "seed": 92295,
       "maxRank": 10,
@@ -6667,9 +6622,8 @@
       "sulfurEvery": 5,
       "sulfurStock": 4,
       "optionalGuide": true,
-      "randomIntervals": {
-        "sulfur": 4
-      }
+      "randomIntervals": {"sulfur": 4, "tin": 6},
+      "tinEvery": 7
     },
     {
       "id": "190",
@@ -6858,26 +6812,18 @@
       "board": [
         "..SSOO..",
         ".CWSWOO.",
-        "WCCWCCCW",
+        "WtCWCCCW",
         "COWuUSCW",
-        "O_uOSSWW",
+        "O_uOStWW",
         ".CSOS_O.",
         "SOOOCSWW",
         "S.SCCWW."
       ],
-      "openingValues": {
-        "C4": 5
-      },
-      "ink": [
-        "D4",
-        "D5",
-        "C5",
-        "B3"
-      ],
+      "openingValues": {"C4": 5},
       "goals": {
         "a": 6,
         "u": 6,
-        "ink": 4
+        "t": 4
       },
       "seed": 92291,
       "maxRank": 10,
@@ -6892,7 +6838,9 @@
       "sulfurLines": true,
       "saltStock": 4,
       "sulfurStock": 3,
-      "optionalGuide": true
+      "optionalGuide": true,
+      "tinEvery": 7,
+      "randomIntervals": {"tin": 6}
     },
     {
       "id": "196",
@@ -6959,7 +6907,7 @@
         "?": 4,
         "[": 4,
         "|": 3,
-        "a": 3,
+        "ink": 3,
         "shutter": 5
       },
       "seed": 92297,
@@ -6968,31 +6916,14 @@
       "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
-      "saltEvery": 5,
+      "saltEvery": 0,
       "foolArrival": 0,
       "sulfurEvery": 12,
       "sulfurStock": 4,
-      "facing": {
-        "C4": 1,
-        "D3": 2,
-        "E4": 3,
-        "D5": 0,
-        "C2": 0,
-        "F2": 2,
-        "C6": 1,
-        "F6": 2
-      },
-      "randomIntervals": {
-        "sulfur": 7,
-        "salt": 8
-      },
-      "shutters": [
-        "C3",
-        "E3",
-        "C5",
-        "E5",
-        "D6"
-      ]
+      "facing": {"C4": 1, "D3": 2, "E4": 3, "D5": 0, "C2": 0, "F2": 2, "C6": 1, "F6": 2},
+      "randomIntervals": {"sulfur": 7},
+      "shutters": ["C3", "E3", "C5", "E5", "D6"],
+      "ink": ["D2", "D4", "E7"]
     },
     {
       "id": "198",
@@ -7570,7 +7501,7 @@
     },
     {
       "id": "212",
-      "tuning": {"hint": "flower", "reserve": {"flower": {"H2": "O", "F1": "O"}, "q": {"A3": "S"}}},
+      "tuning": {"hint": "flower", "reserve": {"flower": {"H2": "O", "F1": "O"}, "q": {"A3": "S"}, "scroll": {"C4": "", "G6": ""}}},
       "scene": "hermit212",
       "textKey": "hermit212",
       "board": [
@@ -7587,7 +7518,7 @@
       "goals": {
         "flower": 3,
         "n": 4,
-        "vine": 3
+        "scroll": 3
       },
       "seed": 98116,
       "maxRank": 10,
@@ -7597,11 +7528,7 @@
       "sulfurLines": true,
       "foolArrival": 0,
       "saltEvery": 0,
-      "vines": [
-        "A3",
-        "G8",
-        "E4"
-      ]
+      "scrolls": ["E4", "C4", "G6"]
     },
     {
       "id": "213",
@@ -7681,24 +7608,24 @@
     },
     {
       "id": "215",
-      "tuning": {"reserve": {"[": {"C1": "O", "B4": "O"}, "m": {"E3": "S", "B5": "W", "F5": "C"}}},
+      "tuning": {"reserve": {"[": {"C1": "O", "B4": "O"}}},
       "scene": "hermit215",
       "textKey": "hermit215",
       "board": [
         "..[CWW..",
         ".COWCCS.",
-        "CCCOmS[u",
+        "CCCOSS[u",
         "C[OSZSOO",
-        "OmOS_mSS",
-        ".[SSCmW.",
-        "..uuCm..",
+        "OWOS_CSS",
+        ".[SSCzW.",
+        "..uuCz..",
         "WWWO.WWW"
       ],
       "openingValues": {},
       "goals": {
         "u": 10,
         "[": 4,
-        "m": 5
+        "z": 5
       },
       "seed": 98111,
       "maxRank": 10,
@@ -7713,15 +7640,9 @@
       "sulfurEvery": 5,
       "sulfurStock": 3,
       "optionalGuide": true,
-      "facing": {
-        "C1": 2,
-        "G3": 0,
-        "B4": 2,
-        "B6": 1
-      },
-      "randomIntervals": {
-        "sulfur": 6
-      }
+      "facing": {"C1": 2, "G3": 0, "B4": 2, "B6": 1},
+      "randomIntervals": {"sulfur": 6, "silver": 6},
+      "silverEvery": 8
     },
     {
       "id": "216",
@@ -8469,7 +8390,7 @@
     },
     {
       "id": "235",
-      "tuning": {"reserve": {"?": {"D4": "O", "D3": "C"}}},
+      "tuning": {"reserve": {"?": {"D4": "O", "D3": "C"}, "shutter": {"D7": "", "E6": ""}}},
       "scene": "wheel235",
       "textKey": "wheel235",
       "board": [
@@ -8486,7 +8407,7 @@
       "goals": {
         "@": 6,
         "?": 4,
-        "ink": 4
+        "shutter": 4
       },
       "seed": 107931,
       "maxRank": 0,
@@ -8500,22 +8421,10 @@
       "foolArrival": 0,
       "optionalGuide": true,
       "antimonyEvery": 8,
-      "ink": [
-        "C6",
-        "D6",
-        "D7",
-        "E6"
-      ],
-      "facing": {
-        "D4": 1,
-        "G5": 0,
-        "D2": 1,
-        "D3": 0
-      },
-      "randomIntervals": {
-        "antimony": 14
-      },
-      "saltEvery": 0
+      "facing": {"D4": 1, "G5": 0, "D2": 1, "D3": 0},
+      "randomIntervals": {"antimony": 14},
+      "saltEvery": 0,
+      "shutters": ["C6", "D6", "D7", "E6"]
     },
     {
       "id": "236",
@@ -8916,7 +8825,7 @@
         "[": 4,
         "flower": 4,
         "t": 7,
-        "z": 3
+        "ink": 7
       },
       "seed": 107945,
       "maxRank": 10,
@@ -8927,19 +8836,10 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "phosphorusEvery": 8,
-      "facing": {
-        "C6": 2,
-        "G6": 0,
-        "E7": 0,
-        "D1": 2
-      },
+      "facing": {"C6": 2, "G6": 0, "E7": 0, "D1": 2},
       "tinEvery": 8,
-      "silverEvery": 8,
-      "randomIntervals": {
-        "silver": 3,
-        "tin": 4,
-        "phosphorus": 5
-      }
+      "randomIntervals": {"tin": 4, "phosphorus": 5},
+      "ink": ["E4", "D4", "D5", "E5", "F4", "E6", "D6"]
     },
     {
       "id": "246",

@@ -1,10 +1,12 @@
 # X · Wheel of Fortune · 221–240
 
-## Playable deals · version 128
+## Playable deals · version 130
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 On 240 Flowers can help clear the Vines while the player delivers Lead, uses Silver, breaks Stone and spreads Gilding.
+
+On 235 the Wheel lesson uses Shutters alongside Mirrors and Antimony.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -22,7 +24,7 @@ On 240 Flowers can help clear the Vines while the player delivers Lead, uses Sil
 | 232 | Normal | 8 × 8 | 36 | 4 lead, 4 flower, 6 cogwheel, 5 phosphorus, 6 tin, 5 vine | 0 |
 | 233 | Normal | 8 × 8 | 36 | 6 sulfur, 5 salt, 4 shield, 5 canal, 4 vine | 0 |
 | 234 | Normal | 8 × 8 | 36 | squirrel, 5 copper ore, 5 scroll, 7 mercury, 3 shield, 3 tin | 0 |
-| 235 | Normal | 8 × 8 | 31 | 6 antimony, 4 mirror, 4 ink | 0 |
+| 235 | Normal | 8 × 8 | 31 | 6 antimony, 4 mirror, 4 shutter | 0 |
 | 236 | Normal | 8 × 8 | 36 | 6 sulfur, 5 stone, 3 nugget, 3 iron, 6 mercury, 5 shutter | 0 |
 | 237 | Extra Hard | 8 × 8 | 15 | 5 antimony, 4 cogwheel, 5 mercury, 7 scroll, 4 tin | 0 |
 | 238 | Normal | 8 × 8 | 34 | squirrel, 6 copper ore, 3 cogwheel, 3 silver, 4 tin, 4 canal | 0 |

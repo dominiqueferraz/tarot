@@ -1,12 +1,14 @@
 # II · The Popess · 051–075
 
-## Playable deals · version 128
+## Playable deals · version 130
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 On 053 Mercury and Gilding share the board with Salt, Sulfur and Scrolls. Only Mercury counts as a contaminant.
 
 From 062, check [Scroll and blast interactions](../mechanics.md#scroll-deadline) with cracked blanks in the opening and on later arrivals.
+
+On 070, use Sulfur with Salt and Scrolls during the Popess lesson. On 072, advance the Canal while collecting Salt and Sulfur. Neither board supplies Mercury.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -29,9 +31,9 @@ From 062, check [Scroll and blast interactions](../mechanics.md#scroll-deadline)
 | 067 | Normal | 7 × 7 | 32 | 10 salt, 8 sulfur, 3 shutter | 2 |
 | 068 | Normal | 8 × 8 | 36 | 5 scroll, 5 mercury, 6 stone, 6 sulfur, 55 gilding | 0 |
 | 069 | Normal | 7 × 6 | 36 | owlet, 5 salt, 4 scroll, 4 stone | 0 |
-| 070 | Normal | 8 × 8 | 36 | 3 salt, 4 mercury, 3 scroll | 0 |
+| 070 | Normal | 8 × 8 | 36 | 3 salt, 4 sulfur, 3 scroll | 0 |
 | 071 | Normal | 8 × 8 | 36 | 3 sulfur, 4 stone, 4 mercury, 60 gilding, 5 scroll, 3 shutter | 0 |
-| 072 | Normal | 8 × 8 | 36 | 5 canal, 8 mercury, 7 salt | 0 |
+| 072 | Normal | 8 × 8 | 36 | 5 canal, 8 sulfur, 7 salt | 0 |
 | 073 | Normal | 8 × 8 | 36 | 6 canal, 4 salt, 7 mercury, 3 stone, 6 sulfur, 3 scroll, 4 shutter | 0 |
 | 074 | Normal | 8 × 8 | 36 | 3 salt, 5 stone, 4 mercury, 5 sulfur, 3 scroll, 4 shutter, 61 gilding | 0 |
 | 075 | Hard | 8 × 8 | 24 | 4 mercury, 7 stone, 4 salt, 5 sulfur, 58 gilding, 5 shutter | 0 |

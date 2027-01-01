@@ -1,10 +1,12 @@
 # V · The Pope · 121–140
 
-## Playable deals · version 128
+## Playable deals · version 130
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 On 138 Vines grow while the player works on Salt, Bell and Gilding. On 139 the elephant can trigger the Bell while moving toward home.
+
+On 129, combine the first Bell with Tin and Sulfur. Check the Bell counter independently of the two collection goals.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -16,7 +18,7 @@ On 138 Vines grow while the player works on Salt, Bell and Gilding. On 139 the e
 | 126 | Hard | 7 × 7 | 24 | 5 copper ore, 4 stone, 4 canal, 3 scroll, 3 shutter, 5 sulfur | 0 |
 | 127 | Normal | 8 × 8 | 36 | 6 iron, 5 copper ore, 59 gilding, 6 vine, 5 tin | 0 |
 | 128 | Normal | 8 × 7 | 35 | elephant, 4 sulfur, 6 tin, 3 shutter, 3 iron | 0 |
-| 129 | Normal | 8 × 8 | 24 | 9 sulfur, 3 bell, 3 mercury | 0 |
+| 129 | Normal | 8 × 8 | 24 | 9 sulfur, 3 bell, 3 tin | 0 |
 | 130 | Normal | 8 × 8 | 35 | 4 vine, 12 bell, 4 iron, 5 tin, 5 scroll | 0 |
 | 131 | Normal | 8 × 8 | 36 | 6 mercury, 7 canal, 3 salt, 4 shutter, 3 copper ore, 4 scroll | 0 |
 | 132 | Extra Hard | 8 × 8 | 15 | 5 salt, 5 iron, 4 mercury, 61 gilding, 4 copper ore, 6 tin, 6 sulfur | 0 |

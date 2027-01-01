@@ -1,6 +1,6 @@
 # VI · The Lovers · 141–160
 
-## Playable deals · version 128
+## Playable deals · version 130
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,7 +8,9 @@ On 150, 153, 156 and 157, check traces into the cracked blanks. On 156 the top p
 
 On 157 Silver and Tin share the board with Bell, Iron, Gilding and Vines. The Lovers remain optional.
 
-On 156, use seed 744 to check the G1–H1 recovery after move 35. A legal final trace can leave collection goals unfinished. [Refill checks](../../test/refill_safety_test.dart)
+On 156, use seed and move offset 50 to check the G2–H2 recovery after move 26. A legal final trace can leave collection goals unfinished. [Refill checks](../../test/refill_safety_test.dart)
+
+On 156, Ink supplies ordinary practice after the Lovers lesson. Check growth and restore with more Ink remaining than at the opening.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
@@ -27,7 +29,7 @@ On 156, use seed 744 to check the G1–H1 recovery after move 35. A legal final 
 | 153 | Normal | 8 × 8 | 36 | 3 ink, 3 tin, 5 copper ore, 4 silver, 4 sulfur | 0 |
 | 154 | Normal | 8 × 8 | 35 | serpents, 7 mercury, 6 tin, 7 shutter, 4 canal, 5 copper ore | 0 |
 | 155 | Normal | 8 × 7 | 36 | 3 salt, 8 silver, 3 scroll | 0 |
-| 156 | Normal | 8 × 8 | 36 | 6 stone, 5 mercury, 5 iron, 7 silver, 6 salt, 4 sulfur, 4 tin | 0 |
+| 156 | Normal | 8 × 8 | 36 | 6 stone, 5 ink, 5 iron, 7 silver, 6 salt, 4 sulfur, 4 tin | 0 |
 | 157 | Hard | 8 × 8 | 20 | 8 silver, 10 tin, 59 gilding, 6 bell, 3 iron, 3 vine | 0 |
 | 158 | Normal | 7 × 7 | 36 | serpents, 5 salt, 5 shutter, 6 copper ore, 7 tin | 0 |
 | 159 | Normal | 8 × 8 | 36 | 3 sulfur, 5 stone, 4 iron, 4 vine, 3 tin | 0 |

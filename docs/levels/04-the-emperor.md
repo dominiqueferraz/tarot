@@ -1,14 +1,16 @@
 # IV · The Emperor · 101–120
 
-## Playable deals · version 128
+## Playable deals · version 130
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 On 116 the blank at D4 can take a fill before the Emperor fires on turn two. The same board permits a later use or a win without the Emperor.
 
+On 101, collect Copper alongside the ram escort and Shutters. On 109 the Eight at D4 reaches the Shutter at D3. A second hit on a later move removes it.
+
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 101 | Normal | 8 × 8 | 36 | ram, 3 mercury, 5 shutter | 0 |
+| 101 | Normal | 8 × 8 | 36 | ram, 3 copper ore, 5 shutter | 0 |
 | 102 | Normal | 6 × 6 | 36 | 8 salt, 10 sulfur, 4 iron | 2 |
 | 103 | Hard | 8 × 8 | 24 | 3 iron, 5 copper ore, 5 sulfur, 4 vine, 3 scroll, 4 shutter, 6 salt | 0 |
 | 104 | Normal | 8 × 8 | 33 | 9 canal, 4 salt, 8 mercury, 4 stone, 7 copper ore, 8 sulfur | 0 |
@@ -16,7 +18,7 @@ On 116 the blank at D4 can take a fill before the Emperor fires on turn two. The
 | 106 | Normal | 7 × 7 | 36 | 5 copper ore, 39 gilding, 4 salt, 5 sulfur, 4 scroll | 0 |
 | 107 | Normal | 8 × 8 | 36 | 3 iron, 5 sulfur, 5 copper ore, 4 vine, 3 salt, 4 canal | 0 |
 | 108 | Hard | 8 × 8 | 24 | ram, 6 sulfur, 4 mercury, 7 shutter, 4 scroll | 0 |
-| 109 | Normal | 8 × 8 | 36 | 5 salt, 6 stone, 5 mercury | 0 |
+| 109 | Normal | 8 × 8 | 36 | 5 salt, 6 stone, 5 shutter | 0 |
 | 110 | Normal | 8 × 8 | 36 | 5 mercury, 8 canal, 4 iron, 3 scroll, 4 shutter, 3 copper ore | 0 |
 | 111 | Normal | 8 × 8 | 36 | 4 salt, 6 sulfur, 3 shutter, 5 copper ore, 5 vine, 3 stone, 4 canal | 0 |
 | 112 | Normal | 8 × 8 | 36 | 4 stone, 6 vine, 4 scroll, 7 copper ore | 0 |

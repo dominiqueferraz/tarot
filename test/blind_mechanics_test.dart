@@ -228,9 +228,15 @@ void main() {
   });
 
   test('three visible Vines receive all three Flower seeds', () {
-    final deal = ElementDeal(puzzles[211], refillSeed: 0);
+    final deal = ElementDeal(puzzles[212], refillSeed: 0);
+    deal.vines.removeAll(['D3', 'E4'].map(deal.size.parseCell));
+    deal.progress[ElementTile.vine] = 2;
+    for (final cell in deal.bellMarks.keys) {
+      deal.board[cell] = ElementTile.cup;
+    }
+    deal.bellMarks.clear();
     final view = visible(deal);
-    final path = ['D8', 'C8', 'B8'].map(deal.size.parseCell).toList();
+    final path = ['G5', 'H5', 'H4'].map(deal.size.parseCell).toList();
     final estimate = cascadeEstimate(view, path, path);
     final wave = deal.inspect(path)!.resolutions.single;
     expect(wave.seedFlights[path.last]!.toSet(), view.size.vines);
@@ -238,7 +244,7 @@ void main() {
     expect(estimate.gains[Tile.flower], 1);
     expect(estimate.echoes, isEmpty);
     expect(deal.play(path), isTrue);
-    expect(deal.progress[ElementTile.vine], estimate.gains[Tile.vine]);
+    expect(deal.progress[ElementTile.vine], 5);
     expect(deal.progress[ElementTile.flower], estimate.gains[Tile.flower]);
   });
 

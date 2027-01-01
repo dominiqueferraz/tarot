@@ -1,6 +1,6 @@
 # VII · The Chariot · 161–180
 
-## Playable deals · version 128
+## Playable deals · version 130
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
@@ -8,12 +8,14 @@ On 161, 168, 174 and 178, check both free foals against both available harnesses
 
 On 163 Copper and Lead share the board with Vines and Gilding. Build the route without relying on a rare numbered drop. There are no blanks.
 
-On 179, with seed 8, check D1–C1 after move 34, save and reopen. Two moves remain. [Refill checks](../../test/refill_safety_test.dart)
+On 179, with seed 1, check H1–H2 after move 18, save and reopen. Eighteen moves remain. [Refill checks](../../test/refill_safety_test.dart)
+
+On 161, guide the foals while collecting Silver and striking the Bell. On 162 the Shutter at C3 starts in play and two more arrive later.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 161 | Normal | 8 × 8 | 25 | foals, 3 bell, 4 mercury | 0 |
-| 162 | Normal | 8 × 8 | 24 | 3 lead, 6 sulfur, 3 ink | 1 |
+| 161 | Normal | 8 × 8 | 25 | foals, 3 bell, 4 silver | 0 |
+| 162 | Normal | 8 × 8 | 24 | 3 lead, 6 sulfur, 3 shutter | 1 |
 | 163 | Hard | 8 × 8 | 24 | 4 copper ore, 3 lead, 4 vine, 61 gilding, 6 sulfur, 3 scroll | 0 |
 | 164 | Normal | 8 × 8 | 36 | 4 ink, 6 sulfur, 5 iron, 6 bell, 4 copper ore, 5 salt | 0 |
 | 165 | Normal | 8 × 8 | 32 | 3 salt, 3 ink, 5 tin, 57 gilding | 0 |
@@ -33,7 +35,7 @@ On 179, with seed 8, check D1–C1 after move 34, save and reopen. Two moves rem
 | 179 | Normal | 8 × 7 | 36 | 9 bell, 4 salt, 5 stone, 5 tin, 4 shutter, 6 silver | 0 |
 | 180 | Normal | 8 × 8 | 36 | 5 copper ore, 4 iron, 4 vine, 6 bell, 5 silver | 0 |
 
-**162 · Lead.** Tap the Five at D4. The lesson leaves all three deliveries and six Sulfur to collect. Ink spreads from three cells to four. The clear route continues with G2–G3–H3–H4–G4–G5–F5.
+**162 · Lead.** Tap the Five at D4. The lesson leaves all three deliveries and six Sulfur to collect. Check that the Shutter at C3 still needs a further hit.
 
 The 175 lesson still opens with D4 and demonstrates exposed targets. [Advance](../mechanics.md#playable-harbour-road) also works on a return visit to a deal without elements.
 

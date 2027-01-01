@@ -11,7 +11,7 @@ from bin.mechanic_rotation import check_quantities, goal_count, introduction, ma
 
 from bin.mechanic_balance import audit, targets, trajectory, variety_issues
 from bin.mechanic_rotation import board_sizes, distribution, goal_mix, practice_limit, rank_schedule, rate_at
-from bin.mechanic_rotation import FULL_SIZE, COMPANION_EXCLUSIONS, SPREADERS
+from bin.mechanic_rotation import CONTAMINANTS, FULL_SIZE, COMPANION_EXCLUSIONS, SPREADERS
 from bin.mechanic_rotation import directory, load_plan, priority, registry, rotation, slot_shares, validate_rates
 
 
@@ -403,6 +403,25 @@ class MechanicRotationTest(unittest.TestCase):
         self.assertEqual(COMPANION_EXCLUSIONS, {"vine", "ink", "gilding"})
         self.assertEqual(FULL_SIZE, {"vine", "ink", "mercury", "flower"})
 
+    def test_growth_is_available_on_its_own_debut_only_among_introductions(self):
+        plan, rules, ranks = load_plan(), registry(), rank_schedule()
+        for level, row in plan.items():
+            if not introduction(level, rules, ranks):
+                continue
+            with self.subTest(level=level):
+                allowed = {m for m in SPREADERS | CONTAMINANTS if int(rules[m]["debut"]) == level}
+                self.assertEqual(set(row) & (SPREADERS | CONTAMINANTS), allowed)
+                fixed, chosen = rotation(plan, level, None, [], set(), random.Random(level))
+                self.assertEqual(set(fixed + chosen) & (SPREADERS | CONTAMINANTS), allowed)
+        for level, name in [(26, "gilding"), (72, "mercury"), (189, "vine"), (235, "ink"), (261, "canal")]:
+            with self.assertRaisesRegex(ValueError, name):
+                rotation(plan, level, None, [name], set(), random.Random(1))
+
+    def test_growth_cannot_debut_with_another_lesson(self):
+        for level, rules in [(34, schedule(ink=34)), (33, schedule(ink=33, salt=33))]:
+            with self.assertRaisesRegex(ValueError, "ink"):
+                rotation({}, level, 2, [], set(), random.Random(1), rules)
+
     def test_animal_compatibility_and_gilding_practice(self):
         rows = load_plan()
         for i, mix in rows.items():
@@ -481,11 +500,15 @@ class MechanicRotationTest(unittest.TestCase):
         for i in (1, 2, 10, 14):
             rows[i].append("salt")
         rules = schedule(ink=1,salt=1)
-        required, chosen = rotation(rows, 25, 2, [], set(), random.Random(1), rules)
+        with self.assertRaisesRegex(ValueError, "ink"):
+            rotation(rows, 25, 2, [], set(), random.Random(1), rules)
+        rows = {i + 2: row for i, row in rows.items()}
+        rules = schedule(ink=3, salt=3)
+        required, chosen = rotation(rows, 27, 2, [], set(), random.Random(1), rules)
         self.assertEqual(required, ["ink"])
         self.assertEqual(chosen, ["salt"])
-        rows[25] = ["ink"]
-        self.assertEqual(rotation(rows, 26, 1, [], set(), random.Random(1), rules)[0], [])
+        rows[27] = ["ink"]
+        self.assertEqual(rotation(rows, 28, 1, [], set(), random.Random(1), rules)[0], [])
 
     def test_element_returns_after_nineteen_absences_with_its_supply(self):
         rules = schedule(numbered=1, gold=181, salt=1)

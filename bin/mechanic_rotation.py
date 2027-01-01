@@ -19,6 +19,7 @@ else:
 directory = Path(__file__).resolve().parents[1] / "docs/levels"
 
 
+@lru_cache(maxsize=1)
 def rank_schedule():
     with (directory / "ranks.csv").open() as source:
         return {int(r["rank"]): int(r["debut"]) for r in csv.DictReader(source)}
@@ -69,8 +70,18 @@ def chapter_opener(level):
     return level in (25, 51, 76) or level >= 101 and level % 20 == 1
 
 
+@lru_cache(maxsize=1)
+def action_debuts():
+    with (directory / "actions.csv").open() as source:
+        return frozenset(int(row["debut"]) for row in csv.DictReader(source))
+
+
+def scheduled_lesson(level, ranks):
+    return chapter_opener(level) or level in ranks.values() or level in action_debuts()
+
+
 def introduction(level, rules, ranks):
-    return (chapter_opener(level) or level in ranks.values()
+    return (scheduled_lesson(level, ranks)
             or any(int(rule["debut"]) == level for rule in rules.values()))
 
 
@@ -436,6 +447,13 @@ def availability(rows, level, fixed, unavailable, rules):
     debuts = {m: int(rule["debut"]) for m, rule in rules.items()}
     unlocked = {m for m, start in debuts.items() if start <= level}
     required = set(fixed)
+    new = {name for name in unlocked if debuts[name] == level}
+    if scheduled_lesson(level, rank_schedule()):
+        unavailable = unavailable | ((CONTAMINANTS | SPREADERS) & unlocked)
+    elif new:
+        unavailable = unavailable | {
+            name for name in (CONTAMINANTS | SPREADERS) & unlocked if new != {name}
+        }
     if 13 <= level <= 20 and "scroll" in rows.get(level, ()):
         required.add("scroll")
     for m in sorted(unlocked):

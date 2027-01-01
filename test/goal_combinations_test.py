@@ -37,7 +37,7 @@ class GoalCombinationsTest(unittest.TestCase):
     def test_a_suit_cannot_displace_a_fourth_eligible_family(self):
         self.assertTrue(pip_fallback(self.plan, 27, self.rules))
         freed = dict(self.plan)
-        freed[41] = [name for name in freed[41] if name != "gilding"]
+        freed[32] = [name for name in freed[32] if name != "scroll"]
         self.assertFalse(pip_fallback(freed, 27, self.rules))
 
     def test_only_unlocked_families_and_companion_compatible_sets(self):

@@ -481,6 +481,34 @@ void main() {
     });
   }
 
+  test('only a growth lesson can introduce play with growth', () {
+    final otherDebuts = {
+      for (final row in [...ranks, ...readTable('actions')]) int.parse(row[1]),
+      for (final entry in chapters.values) entry.first + 1,
+      int.parse(ArcanaReserve.debut),
+      2,
+    };
+    final growth = {
+      for (final type in ObjectType.values)
+        if (type.role == ObjectRole.contaminant ||
+            type.role == ObjectRole.spreader)
+          type.name,
+    };
+    final introductions = {
+      ...otherDebuts,
+      for (final row in registry) int.parse(row[1]),
+    };
+    for (final level in introductions.where((i) => i <= puzzles.length)) {
+      final newMechanics = registry.where((row) => int.parse(row[1]) == level);
+      expect(mixes[level - 1].intersection(growth), {
+        if (!otherDebuts.contains(level) &&
+            newMechanics.length == 1 &&
+            growth.contains(newMechanics.single.first))
+          newMechanics.single.first,
+      }, reason: puzzles[level - 1].id);
+    }
+  });
+
   test('all rotating mechanics stay within their offer gap from debut', () {
     for (final row in registry.where((r) => r[2] != 'arcana')) {
       final name = row.first;

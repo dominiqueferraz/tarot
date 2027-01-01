@@ -346,7 +346,9 @@ void main() {
               matching: find.byWidgetPredicate(
                 (w) =>
                     w is ElementGlyph &&
-                    (w.tile.traceableElement || w.tile == ElementTile.silver),
+                    (w.tile.traceableElement ||
+                        w.tile == ElementTile.silver ||
+                        w.tile == ElementTile.tin),
               ),
             );
             expect(
@@ -360,7 +362,9 @@ void main() {
                   ElementTile.copperOre,
                   ElementTile.salt,
                 },
-                if (level == '142') ElementTile.silver else ElementTile.mercury,
+                if (level == '080') ElementTile.mercury,
+                if (level == '129') ElementTile.tin,
+                if (level == '142') ElementTile.silver,
               },
             );
             final signs = find.descendant(

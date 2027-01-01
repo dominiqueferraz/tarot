@@ -1,32 +1,34 @@
 # VIII · Justice · 181–200
 
-## Playable deals · version 128
+## Playable deals · version 130
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [refill calibration](spreading-boards.md#shape-refills-and-opening-cards--version-97). The grid lists columns × rows. Moves include compulsory gestures. Optional hints leave the choice to the player.
 
 On 187, contain Ink while advancing the Canal. Copper, Lead, Tin and Silver each have their own counter.
 
-On 188, with seed 4, save after move 23 and verify that B8–C8 is still playable on resume. The D1–E1 recovery belongs to the version 120 replay. [Refill checks](../../test/refill_safety_test.dart)
+On 188, with seed and move offset 34, save after move 21 and verify that A1 is playable on resume with three moves left. [Refill checks](../../test/refill_safety_test.dart)
+
+On 181, collect Tin on the magpie’s first outing. On 188, Mercury returns in batches alongside the Scrolls. On 189 and 195, collect Tin during the Ten and Justice lessons. On 197, contain Ink among the directional obstacles.
 
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
-| 181 | Hard | 8 × 8 | 24 | magpie, 4 mercury, 3 scroll | 0 |
+| 181 | Hard | 8 × 8 | 24 | magpie, 4 tin, 3 scroll | 0 |
 | 182 | Normal | 8 × 7 | 32 | 3 nugget, 6 sulfur, 3 shield | 1 |
 | 183 | Normal | 8 × 7 | 36 | 6 silver, 4 nugget, 4 shield, 5 tin, 52 gilding, 9 bell, 6 copper ore | 0 |
 | 184 | Normal | 8 × 8 | 36 | 7 sulfur, 3 iron, 4 copper ore, 3 ink, 4 canal | 0 |
 | 185 | Normal | 8 × 8 | 36 | 6 salt, 4 stone, 4 iron, 5 vine, 5 shutter | 0 |
 | 186 | Normal | 8 × 8 | 36 | 6 stone, 55 gilding, 5 salt, 3 nugget, 5 silver, 3 mercury | 0 |
 | 187 | Normal | 8 × 8 | 36 | 4 ink, 8 canal, 3 lead, 3 copper ore, 4 tin, 5 silver | 0 |
-| 188 | Hard | 8 × 8 | 24 | magpie, 3 shield, 4 nugget, 4 scroll, 6 silver, 6 tin | 0 |
-| 189 | Normal | 8 × 8 | 36 | 6 sulfur, 5 stone, 6 vine | 0 |
+| 188 | Hard | 8 × 8 | 24 | magpie, 3 shield, 4 nugget, 4 scroll, 6 silver, 6 mercury | 0 |
+| 189 | Normal | 8 × 8 | 36 | 6 sulfur, 5 stone, 6 tin | 0 |
 | 190 | Normal | 8 × 8 | 34 | 7 canal, 5 mercury, 4 nugget, 4 shutter, 5 copper ore, 7 tin | 0 |
 | 191 | Normal | 8 × 7 | 36 | 5 iron, 6 bell, 3 nugget, 5 tin, 3 salt | 0 |
 | 192 | Normal | 8 × 7 | 25 | 3 bell, 3 mirror, 4 nugget | 0 |
 | 193 | Normal | 8 × 8 | 36 | 4 salt, 5 iron, 4 vine, 6 mirror | 0 |
 | 194 | Hard | 8 × 7 | 24 | magpie, 3 lead, 5 copper ore, 5 salt, 6 sulfur, 3 shutter | 0 |
-| 195 | Normal | 8 × 8 | 36 | 6 salt, 6 sulfur, 4 ink | 0 |
+| 195 | Normal | 8 × 8 | 36 | 6 salt, 6 sulfur, 4 tin | 0 |
 | 196 | Normal | 8 × 8 | 36 | 4 nugget, 3 iron, 9 bell, 5 shield, 5 silver, 3 vine, 4 tin | 0 |
-| 197 | Normal | 8 × 8 | 36 | 5 sulfur, 4 mirror, 4 shield, 3 bell, 3 salt, 5 shutter | 0 |
+| 197 | Normal | 8 × 8 | 36 | 5 sulfur, 4 mirror, 4 shield, 3 bell, 3 ink, 5 shutter | 0 |
 | 198 | Normal | 8 × 8 | 36 | magpie, 6 salt, 5 mercury, 5 mirror, 6 silver, 7 sulfur, 7 tin | 0 |
 | 199 | Normal | 8 × 7 | 36 | 48 gilding, 4 tin, 4 silver, 6 copper ore, 7 sulfur | 0 |
 | 200 | Normal | 8 × 8 | 36 | 5 copper ore, 3 bell, 4 stone, 4 ink, 3 mirror | 0 |

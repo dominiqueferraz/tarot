@@ -1,6 +1,6 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 128
+## Playable deals · version 130
 
 On 259 check the [combined Echoes](../mechanics.md#the-bell) against exposed Silver. Ink still covers its host until cleared.
 
@@ -8,13 +8,15 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 
 On 254 the Lion shares the board with Zinc, Copper, Phosphorus, Shields and Shutters. Check the jump from each reachable position after any subset of removable obstacles has cleared.
 
+On 245, the seven Ink cells give Flowers another target while the player works on Shields, Tin and Phosphorus.
+
 | Deal | Tier | Grid | Moves | Objectives | Compulsory moves |
 |---|---|---|---:|---|---:|
 | 241 | Normal | 8 × 8 | 24 | lion, 4 flower, 8 antimony | 0 |
 | 242 | Normal | 8 × 8 | 29 | 9 zinc, 4 shutter, 6 nugget | 0 |
 | 243 | Hard | 8 × 8 | 24 | 6 copper ore, 4 zinc, 6 salt, 4 stone, 5 shutter, 5 mercury | 0 |
 | 244 | Normal | 8 × 8 | 36 | 6 sulfur, 8 canal, 5 scroll, 6 salt, 3 silver, 5 zinc, 3 flower | 0 |
-| 245 | Normal | 8 × 8 | 36 | 3 phosphorus, 4 shield, 4 flower, 7 tin, 3 silver | 0 |
+| 245 | Normal | 8 × 8 | 36 | 3 phosphorus, 4 shield, 4 flower, 7 tin, 7 ink | 0 |
 | 246 | Normal | 8 × 7 | 36 | 6 silver, 4 iron, 44 gilding, 5 copper ore, 6 phosphorus, 5 zinc, 4 tin | 0 |
 | 247 | Normal | 8 × 8 | 36 | 6 bell, 3 ink, 5 silver, 3 phosphorus | 0 |
 | 248 | Normal | 8 × 8 | 36 | lion, 5 shutter, 4 nugget, 5 mercury, 6 copper ore, 7 zinc, 4 tin | 0 |

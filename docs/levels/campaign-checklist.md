@@ -2,6 +2,29 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Introductions · version 130
+
+On January 1 the owner excluded spreaders and Gilding from levels introducing anything else. See [practice and rotation](../product-requirements.md#practice-and-rotation). This branch includes the combined Scroll and Gilding work at e313448. Catalog SHA-256 is `3ac6026a75a0b67efcc415d65316f75f61085b26955e9a42411e46b46323ea56`. Use save version 130 to distinguish these boards from the separate refill-connectivity work using 129.
+
+| Replacement | Introductions |
+|---|---|
+| Scrolls | 026, 212 |
+| Sulfur | 070, 072 |
+| Salt | 086 |
+| Copper | 101 |
+| Shutters | 109, 162, 235 |
+| Tin | 129, 181, 189, 195 |
+| Silver | 161, 215 |
+
+Five ordinary deals preserve practice and return windows. Moving Gilding to 027 offsets the early Scroll appearance on 026. Ink on 156 preserves early practice, and Ink on 197 and 245 keeps it in rotation. Mercury returns on 188. The changes preserve footprints, tiers, move limits, seed sources and teaching gestures. The objective on 195 names Tin in English, Portuguese and Spanish.
+
+- [x] Checked all 260 openings and supplies against the plan. Of 65 introductions, only 021, 052, 072, 092 and 152 include growth or Gilding, each on its own debut. The 51 Python tests, plan audit, goal combinations and ten pace and retry quantity checks passed. The planner also rejects a growth debut shared with a new rank or another mechanic.
+- [x] Verified 61 current routes through the engine across all 20 changed levels. Each has two distinct wins, a loss and a move advancing multiple numeric counters. Verified all affected slide outlets. Checked the Eight and Shutters on the running 109 board.
+- [x] Flutter analysis passed. The combined run passed both blind suites, the three-language live lessons, alternatives to optional guidance, motion checks and the revised companion lessons. After reserving save version 130 and updating the recovery case on 179 for the combined Scroll rules, all 79 rotation, refill safety, resume and compatibility checks passed.
+- [x] For local promotion onto 0798eee, Flutter analysis and all 218 checks across nine suites passed, including border gestures and the corrected Tin symbol check on 129. Rechecked 51 planner tests, all 260 combinations, the quantity and rotation audits and 61 routes on the changed boards. The owner kept recalibration paused.
+- [ ] The separate companion check still fails on unchanged 238 with decision seed 1. On move 11 the squirrel escapes to C1 with two short steps available but no three-cell straight trace toward E5. The assertion remains in place.
+- [ ] Simulation-led difficulty tuning remains paused for human playtesting. Physical audio and haptics, full device coverage and the combined campaign route report remain open. Recheck save versions, new refill paths and recovery cases on 156, 179 and 188 when integrating concurrent refill work. The promotion includes border tracing from 0798eee. Compact artwork remains separate.
+
 ## Border tracing promotion · version 128
 
 On January 1 the owner requested local promotion of the [border tracing correction](../mechanics.md) onto e313448. The Scroll and Gilding changes remain in place. The catalog and save format are unchanged. Flutter analysis and all 70 checks in stroke_input, element_board_ui, wildcard_input and move_resolution passed. The 003 quick trace passed on the iPhone 17e simulator and Android API 37 emulator. Physical-device feel remains unchecked.

@@ -1,14 +1,16 @@
 # Campaign rebalance work list
 
-Use this list for the combined campaign on local main. The [mechanics reference](../mechanics.md) owns gameplay decisions. The [campaign checklist](campaign-checklist.md#combined-playtest--version-128) records results by build. The [validation requirements](../product-requirements.md#level-validation) apply throughout.
+Use this list for the combined campaign on local main. The [mechanics reference](../mechanics.md) owns gameplay decisions. The [campaign checklist](campaign-checklist.md#introductions--version-130) records results by build. The [validation requirements](../product-requirements.md#level-validation) apply throughout.
 
 <a id="resume-here--human-playtesting--version-125"></a>
 
-## Resume here · human playtesting · version 128
+<a id="resume-here--human-playtesting--version-128"></a>
 
-The owner paused simulation-led tuning to compare the current campaign with human play. Use local main with board version 128. The [playtest baseline](campaign-checklist.md#combined-playtest--version-128) identifies the catalog, engine and simulation evidence. Keep layouts, tiers, quotas and move limits unchanged during this comparison. The proposed Silver exchange on 259 was never applied.
+## Resume here · human playtesting · version 130
 
-1. Record build and device, prior exposure and whether the player starts fresh or returns. Incompatible runs reset to 001 on version 128. Follow [recording and export](../playthrough-diagnostics.md) before using Reset levels, which deletes the device’s attempt history.
+On January 1 the owner requested promotion of the introduction changes with recalibration still paused. Use local main with board version 130. The [playtest baseline](campaign-checklist.md#introductions--version-130) identifies the catalog and checks. Separate these attempts from version 128, especially on the 15 introductions and five practice boards that changed. Keep layouts, tiers, quotas and move limits unchanged during this comparison. The proposed Silver exchange on 259 was never applied.
+
+1. Record build and device, prior exposure and whether the player starts fresh or returns. Incompatible runs reset to 001 on version 130. Follow [recording and export](../playthrough-diagnostics.md) before using Reset levels, which deletes the device’s attempt history.
 2. Let players progress naturally. Keep first visits, retries, replays, departures, unfinished attempts and compulsory instruction distinct. Report how many players reached each level. Do not count unreached levels as losses.
 3. For the first review, compare actual decisions on 049 and 108 with the simulated bottlenecks. On 049 check Scroll follow-through, coverage from spells, simultaneous goals and what remains with five moves left. On 137 and 191 note whether play ever appears to require an optional power. Keep any strategy explanations for after play.
 4. Compare observations within a build and catalog before drawing conclusions about difficulty. Use only recorded actions and observations, leave unseen alternatives unknown and never reconstruct past deals. Retain wins as well as losses. Check where the simulated strategy diverges before resuming tuning.

@@ -167,8 +167,8 @@ void main() {
 
   for (final (number, seed, offset) in [
     (156, 50, 50),
-    (179, 8, null),
-    (188, 3, 3),
+    (179, 1, null),
+    (188, 34, 34),
     (203, 74, null),
   ]) {
     test('$number can resume and lose after last-resort recovery', () async {

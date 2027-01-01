@@ -145,7 +145,12 @@ void main() {
     });
   }
 
-  for (final (id, step) in [('125', 'E3'), ('162', 'D4')]) {
+  for (final (id, step) in [
+    ('125', 'E3'),
+    ('156', 'A1 B1'),
+    ('197', 'B1 C1'),
+    ('245', 'E1 F1'),
+  ]) {
     test('$id resumes with a counter above the opening count', () async {
       final index = int.parse(id) - 1;
       final p = catalog.puzzles[index];

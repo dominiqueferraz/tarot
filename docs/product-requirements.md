@@ -257,6 +257,8 @@ The separate ranked campaign uses ten-level spacing from 051 and twenty-level sp
 
 ### Practice and rotation
 
+**Introductions.** On January 1 the owner excluded Mercury, Vines, Ink, Canals and Gilding from every level introducing anything else. Apply this from 001 to first actions, layouts, companions, ranks, variants, elements, obstacles, reserve play and trumps. A level introducing one of the five may include that mechanic alone from this group. Check the opening and the entire supply, including pending batches. When practice or a return deadline conflicts, move the appearance to an eligible ordinary deal within its window.
+
 On December 29 the owner separated level contents from player strategy. Check the authored opening, permitted refills, compulsory lessons and objectives independently of any simulated solution. A reference clear demonstrates one legal route. Do not require players to reproduce that route or spend each available card. Keep use gaps and difficulty bands in the separate play review, with first attempts and retries reported independently. Investigate gaps against observed play before using them to change the level plan.
 
 Plan the mechanics first. Before authoring a chapter, put each approved debut in the [campaign schedule](campaign.md#schedule) and [mechanic registry](levels/mechanics.csv) or [rank schedule](levels/ranks.csv). A future debut can be recorded before any playable board uses it. Define its rules in [mechanics](mechanics.md), its board detector in the [rotation checks](../test/mechanic_rotation_test.dart) and any prerequisite in the registry. Register its help and teaching stroke with the implementation. Never infer eligibility from which mechanics happen to appear on finished boards.
