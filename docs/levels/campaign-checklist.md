@@ -2,6 +2,19 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Completed goals · version 139
+
+January 1 on `codex/finished-elements` over `ab52d03`. The owner requested the [completed-goal cutoff](../mechanics.md#shared-refill), then exempted pips. This keeps 010 playable with its four-blank cap and refill streak limits. The changed draw sequence advances the save version. No changes to production seeds, opening boards, quotas, budgets or the personal profile.
+
+- [x] Flutter analysis and 68 blind-player and mechanic checks passed. The blind player observes current pieces and goals and uses the live engine for supply. The campaign run through 001–260 checked the move budget, blank cap and closing scores.
+- [x] Twelve focused checks cover all eight ordinary element families, a completed suit, Gold and Flowers, and repeated falls. Across 512 seeds, the stroke collecting the last Salt supplied no new Salt with or without a surviving crystal. Checked the localized goal tip on 011 in the Flutter widget harness.
+- [x] The denied-diamond control using 118 now gives the test a Sulfur quota of 14 so its parcel can hold four corners while unfinished. The live quota remains seven. The paired control and blocked diamond passed. Updated 137’s Bell recovery case to exercise repair with the new draws.
+- [x] All ten refill safety checks passed. On 203 the current-deal test selects moves with few replies to trigger recovery. The saved game resumed, preserved the independent play, reached the same loss and restarted.
+- [x] The 24-player shape sample, rotation, goal quantities, compatibility and English, Portuguese and Spanish tooltip checks passed. The combined run had one failure on the 118 control, which passed separately after the change above.
+- [x] Eight personal first visits per deal (0–3 and 10000–10003) completed 2,080 attempts without engine errors. Wins fell to 1,055 from the 1,169 recorded for 138. Salt remained unfinished 393 times, Scrolls 187, Gilding 147, Sulfur 137 and Copper 124. A loss can have several unfinished goals. These samples include campaign pace changes and cannot establish individual difficulty.
+- [x] Combined with the 020 gauge lesson on `da74e75`. Preserved both sets of translations and level notes. Analysis, 204 functional checks including shape availability and eight focused teaching checks passed on the combined branch.
+- [ ] The original difficulty audit timed out after 15 minutes. The owner stopped the direct rerun during promotion. Difficulty, rebalancing, mobile motion and physical audio and haptics remain open. The separate `codex/local-deadlocks` work uses version 140 and overlaps supply, recovery and tests. Reconcile and verify that combination when integrating it.
+
 ## Reserve introduction on 020 · version 138
 
 January 1 on `codex/gauge-intro` from `ab52d03`. The [live lesson](00-the-fool.md#020--the-mooring) explains charge before the optional opening. No change to supply, charge, awards or saves.

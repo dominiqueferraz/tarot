@@ -59,6 +59,7 @@
   "justiceHint": "Toca la Justicia para subir un nivel las cartas numeradas libres hasta el límite.",
   "hermitHint": "Toca el Ermitaño para retirar símbolos sin iguales en las casillas contiguas.",
   "goalSuitHint": "Cada símbolo de {suit} que retires cuenta una vez, incluso en una explosión.",
+  "completedGoalHint": "Al cumplir el objetivo, dejan de caer piezas de este tipo.",
   "goalSaltHint": "Cada golpe quita una capa y el grano cuenta al romperse la última.",
   "goalSulfurHint": "Une o golpea el Azufre antes de que se consuma para recogerlo.",
   "goalCopperHint": "Une o golpea el Cobre en cualquier fase antes de que se convierta en un Oro.",

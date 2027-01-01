@@ -59,6 +59,7 @@
   "justiceHint": "Tap Justice to raise free numbered cards by one rank up to the limit.",
   "hermitHint": "Tap the Hermit to clear pips with no matching side neighbours.",
   "goalSuitHint": "Each pip of {suit} you clear counts once, even in a blast.",
+  "completedGoalHint": "No more drop once you reach the goal.",
   "goalSaltHint": "Each hit removes one layer, and the grain counts when the last layer breaks.",
   "goalSulfurHint": "Trace or hit Sulfur before it burns away to collect it.",
   "goalCopperHint": "Trace or hit Copper at any stage before it turns into a Coin.",

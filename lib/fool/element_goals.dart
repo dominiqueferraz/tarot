@@ -40,7 +40,7 @@ class SulfurStages extends StatelessWidget {
 
 String elementGoalHint(AppLocalizations s, ElementTile tile) {
   if (tile.pip) return s.goalSuitHint(elementGoalName(s, tile));
-  return switch (tile.base) {
+  final hint = switch (tile.base) {
     ElementTile.salt => s.goalSaltHint,
     ElementTile.sulfur => s.goalSulfurHint,
     ElementTile.copperOre => s.goalCopperHint,
@@ -68,6 +68,10 @@ String elementGoalHint(AppLocalizations s, ElementTile tile) {
     ElementTile.flower => s.goalFlowerHint,
     _ => s.elementGoalRule,
   };
+  return tile.type.supply == SupplyKind.collectible ||
+          tile.type.supply.queued && tile.type.role != ObjectRole.aid
+      ? '$hint ${s.completedGoalHint}'
+      : hint;
 }
 
 class _GoalTip extends StatelessWidget {

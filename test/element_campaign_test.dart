@@ -1783,7 +1783,7 @@ void main() {
   );
 
   group('Matching elements rest for one paid move', () {
-    ElementDeal deal(Map<String, int> supply, {bool assisted = false}) {
+    ElementDeal deal(Map<String, Object> supply, {bool assisted = false}) {
       final puzzle = PuzzleCatalog.parse(
         jsonEncode({
           'version': 3,
@@ -1826,6 +1826,42 @@ void main() {
         expect(d.board.getRange(1, 3), everyElement(piece));
       });
     }
+
+    for (final (interval, piece) in [
+      ('saltEvery', ElementTile.salt),
+      ('sulfurEvery', ElementTile.sulfur),
+      ('copperEvery', ElementTile.copperOre),
+      ('tinEvery', ElementTile.tin),
+      ('silverEvery', ElementTile.silver),
+      ('phosphorusEvery', ElementTile.phosphorus),
+      ('antimonyEvery', ElementTile.antimony),
+      ('zincEvery', ElementTile.zinc),
+    ]) {
+      test('completed ${piece.name} cannot take an eligible drop', () {
+        final d = deal({
+          interval: 1,
+          'goals': {piece.symbol: 9, 'W': 99},
+        });
+        d.progress[piece] = 9;
+        expect(d.play([13, 14]), isTrue);
+        expect(d.board.map((t) => t.goalKey), isNot(contains(piece)));
+      });
+    }
+
+    test('pips of a completed suit still drop', () {
+      final puzzle = deal({
+        'goals': {'W': 38, 'C': 12},
+      }).puzzle;
+      final arrivals = <ElementTile>{};
+      for (var seed = 0; seed < 64; seed++) {
+        final d = ElementDeal(puzzle, refillSeed: seed);
+        d.progress[ElementTile.wand] = 36;
+        expect(d.play([13, 14]), isTrue);
+        expect(d.progress[ElementTile.wand], 38);
+        arrivals.addAll(d.board.getRange(1, 3));
+      }
+      expect(arrivals, contains(ElementTile.wand));
+    });
 
     test('a Sulfur pair blocks a Salt pair but permits a single arrival', () {
       final d = deal({'saltEvery': 1, 'sulfurEvery': 2});
@@ -1993,7 +2029,78 @@ void main() {
     }
   });
 
-  test('ordinary refills keep supplying completed Salt and Sulfur goals', () {
+  test('Flowers remain eligible as aids after the nugget and Flower goals', () {
+    final d = ElementDeal(catalog.puzzles[211], refillSeed: 0);
+    final at = d.size.parseCell;
+    d.moves = d.puzzle.limit - 3;
+    for (final tile in [ElementTile.flower, ElementTile.gold]) {
+      expect(d.pendingUnits(tile), greaterThan(0));
+      d.progress[tile.objective] = d.level.goals[tile.objective]!;
+    }
+    final flowers = d.flowers.length;
+    final path = ['C1', 'D1', 'E1', 'F1'].map(at).toList();
+    for (final cell in path) {
+      d.board[cell] = ElementTile.cup;
+    }
+    expect(d.play(path), isTrue);
+    expect(d.flowers.length, greaterThan(flowers));
+    expect(
+      d.suppliedCells.map((i) => d.board[i]),
+      isNot(contains(ElementTile.gold)),
+    );
+    expect(d.pendingUnits(ElementTile.gold), 0);
+  });
+
+  test('completed Salt stops dropping with or without a surviving crystal', () {
+    final puzzle = PuzzleDefinition.fromSavedBoard({
+      'id': '022',
+      'scene': 'acrossTheWeir',
+      'textKey': 'acrossTheWeir',
+      'board': [
+        'CCOWCSO',
+        'OWCSOWC',
+        'SSOWCSO',
+        'WWCSOWC',
+        'CSOWCSO',
+        'OWCSOWC',
+      ],
+      'goals': <String, dynamic>{'a': 9, 'W': 7},
+      'moves': 36,
+      'lesson': <String>[],
+      'seed': 1,
+      'maxRank': 3,
+      'saltEvery': 1,
+      'foolArrival': 0,
+    }, allowsDiamonds: true);
+    int arrivals({required bool complete, bool leftover = false}) {
+      var count = 0;
+      for (var seed = 0; seed < 512; seed++) {
+        final deal = ElementDeal(puzzle, refillSeed: seed);
+        if (complete) {
+          deal.progress[ElementTile.salt] = 8;
+          deal.board[2] = ElementTile.salt;
+        }
+        if (leftover) deal.board.last = ElementTile.crystal;
+        expect(deal.play([0, 1, if (complete) 2]), isTrue);
+        if (complete) {
+          expect(deal.progress[ElementTile.salt], 9);
+          expect(deal.board[2].grain, isFalse);
+        }
+        if (deal.board[1].grain) count++;
+        if (leftover) expect(deal.board.last, ElementTile.crystal);
+      }
+      return count;
+    }
+
+    final open = arrivals(complete: false);
+    final empty = arrivals(complete: true);
+    final stocked = arrivals(complete: true, leftover: true);
+    expect(open, greaterThan(400));
+    expect(empty, 0);
+    expect(stocked, 0);
+  });
+
+  test('ordinary refills stop supplying completed Salt and Sulfur goals', () {
     final puzzle = catalog.puzzles[139];
     final deal = ElementDeal(puzzle);
     for (final goal in [ElementTile.salt, ElementTile.sulfur]) {
@@ -2010,7 +2117,8 @@ void main() {
       expect(deal.play(path), isTrue);
       supplied.addAll(deal.board.map((tile) => tile.goalKey));
     }
-    expect(supplied, containsAll([ElementTile.salt, ElementTile.sulfur]));
+    expect(supplied, isNot(contains(ElementTile.salt)));
+    expect(supplied, isNot(contains(ElementTile.sulfur)));
   });
 
   test('drops use their authored Salt stages and unlocked suited cards', () {

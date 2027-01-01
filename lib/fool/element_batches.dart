@@ -247,7 +247,6 @@ extension _Batches on ElementDeal {
       final goal = entry.key;
       final queue = entry.value;
       final layer = _layerByTile[goal];
-      final parcel = goal.type.supply == SupplyKind.parcel;
       if (queue.isEmpty || available.isEmpty) continue;
       final cover = layer != null && !goal.type.occupiesPiece;
       final lanes = goal.delivery
@@ -284,7 +283,7 @@ extension _Batches on ElementDeal {
               if (tile.goalKey == goal) i,
           };
       final owed = _owed(goal.objective);
-      if (parcel && owed <= 0) {
+      if (!_canDrop(goal)) {
         if (boundary == null) queue.clear();
         continue;
       }

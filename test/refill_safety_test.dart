@@ -169,7 +169,7 @@ void main() {
     (156, 4, 4),
     (179, 929, 929),
     (188, 3796, 3796),
-    (203, 4694, 4694),
+    (203, 22, null),
   ]) {
     test('$number can resume and lose after last-resort recovery', () async {
       String? saved;
@@ -180,9 +180,36 @@ void main() {
       final puzzle = catalog.puzzles[number - 1];
       final active = ActiveDeal(puzzle, save, refillRandom: _Seed(seed));
       final deal = active.elements;
+      final played = <List<int>>[];
+      List<int> fewestReplies() {
+        final actions = deal
+            .options(traceDepth: 2, followOptionalGuide: false)
+            .where((move) => !deal.usesOptionalPower(move));
+        var best = actions.first.path;
+        int? minimum;
+        for (final action in actions) {
+          final trial = ElementDeal(puzzle, refillSeed: seed);
+          for (final path in played) {
+            expect(trial.play(path), isTrue);
+          }
+          expect(trial.play(action.path), isTrue);
+          if (trial.finished) continue;
+          if (trial.repairedMove) return action.path;
+          final count = trial
+              .options(traceDepth: 2, followOptionalGuide: false)
+              .length;
+          if (minimum == null || count < minimum) {
+            minimum = count;
+            best = action.path;
+          }
+        }
+        return best;
+      }
+
       while (!deal.finished && !deal.repairedMove) {
-        final path = independentMove(deal, offset);
+        final path = offset == null ? fewestReplies() : independentMove(deal, offset);
         expect(deal.play(path), isTrue);
+        played.add(path);
         active.move(path);
       }
       await active.pending;

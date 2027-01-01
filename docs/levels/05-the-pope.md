@@ -1,6 +1,6 @@
 # V · The Pope · 121–140
 
-## Playable deals · version 138
+## Playable deals · version 139
 
 On 135 check the [shared supply rule](../mechanics.md#opening-only-stock) against 15 Sulfur. The authored stock of three must leave room for the target of five on Standard.
 

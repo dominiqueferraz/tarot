@@ -41,13 +41,15 @@ void main() {
   });
 
   test('118 prevents incoming Sulfur from completing a denied diamond', () {
-    final puzzle = catalog.puzzles[117];
-    const seed = 3;
+    final base = catalog.puzzles[117];
+    final puzzle = base.withTargets(base.limit, {
+      ...base.elements.goals,
+      ElementTile.sulfur: 14,
+    });
+    const seed = 472;
     ElementDeal supply(bool complete) {
       final d = ElementDeal(puzzle, refillSeed: seed);
-      while (d.moves < 29) {
-        expect(d.play(d.options(traceDepth: 3).first.path), isTrue);
-      }
+      d.moves = 29;
       d.shutters.clear();
       for (final goal in [
         ElementTile.mercury,

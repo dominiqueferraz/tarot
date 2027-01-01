@@ -55,12 +55,22 @@ class RankSupply {
 }
 
 extension _ElementRefillSupply on ElementDeal {
+  bool _canDrop(ElementTile tile) {
+    final goal = tile.objective;
+    return tile.pip ||
+        tile.type.role == ObjectRole.aid ||
+        !level.goals.containsKey(goal) ||
+        _owed(goal) > 0;
+  }
+
   void _prepareLesson(Set<int> incoming) {
     final pieces = level.tuning.lessonSupply[moves];
     if (pieces == null) return;
     for (final entry in pieces.entries) {
       final i = size.parseCell(entry.key);
-      if (incoming.contains(i)) board[i] = entry.value;
+      if (incoming.contains(i) && _canDrop(entry.value)) {
+        board[i] = entry.value;
+      }
     }
   }
 
@@ -92,6 +102,7 @@ extension _ElementRefillSupply on ElementDeal {
   }
 
   bool _due(ElementTile goal, int draw, int interval, {int width = 1}) {
+    if (!_canDrop(goal)) return false;
     if (_randomSupply && !legacyIntervals) {
       interval = level.randomIntervals[goal] ?? interval;
     }

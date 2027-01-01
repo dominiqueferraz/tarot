@@ -59,6 +59,7 @@
   "justiceHint": "Toque na Justiça para subir um nível nas cartas numeradas livres até o limite.",
   "hermitHint": "Toque no Eremita para remover símbolos sem iguais nas casas ao lado.",
   "goalSuitHint": "Cada símbolo de {suit} removido conta uma vez, mesmo em uma explosão.",
+  "completedGoalHint": "Ao cumprir a meta, deixam de cair peças desse tipo.",
   "goalSaltHint": "Cada golpe remove uma camada e o grão conta quando a última camada se rompe.",
   "goalSulfurHint": "Ligue ou atinja o Enxofre antes que ele queime para coletá-lo.",
   "goalCopperHint": "Ligue ou atinja o Cobre em qualquer estágio antes que ele vire Ouros.",

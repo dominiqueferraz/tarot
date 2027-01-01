@@ -1634,7 +1634,7 @@ void main() {
 
   test('a Bell batch or required Salt cannot force an automatic Rite', () {
     final puzzle = puzzles[136];
-    final batch = ElementDeal(puzzle, refillSeed: 0);
+    final batch = ElementDeal(puzzle, refillSeed: 8);
     final at = batch.size.parseCell;
     batch.moves = puzzle.limit - 13;
     batch.board.fillRange(0, batch.board.length, ElementTile.water);

@@ -266,7 +266,8 @@ extension _ElementRecovery on ElementDeal {
     if (!board[i].pip || !_repairSlot(i) || _owed(board[i]) > 0) return false;
     for (final tile in _deferred) {
       final goal = tile.goalKey;
-      if (_stockFull(goal) ||
+      if (!_canDrop(tile) ||
+          _stockFull(goal) ||
           tile.base == avoid ||
           run.tile == tile.base && run.count >= 4 ||
           tile.grain &&
@@ -337,6 +338,7 @@ extension _ElementRecovery on ElementDeal {
         if (!_repairSlot(near) ||
             fenced(slot, near) ||
             !tile.traceableElement ||
+            !_canDrop(tile) ||
             !level.refills(tile) ||
             _remainingElementSupply(tile) < 1) {
           continue;
