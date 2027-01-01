@@ -9,6 +9,7 @@ bool sweepStroke(
   Offset start,
   Offset end, {
   required bool allowsDiamonds,
+  Offset? strokeStart,
   bool mixedAxes = false,
   required bool Function(int cell) visit,
 }) {
@@ -51,13 +52,21 @@ bool sweepStroke(
         var edge = backtrack ? .5 : .49;
         var crossEdge = edge;
         if (dx == 0 || dy == 0) {
-          final forward = delta.dx * dx + delta.dy * dy;
-          final across = dx == 0 ? delta.dx.abs() : delta.dy.abs();
+          final direction =
+              previous == null && strokeStart != null && progress == 0
+              ? end - strokeStart
+              : delta;
+          final forward = direction.dx * dx + direction.dy * dy;
+          final across = dx == 0 ? direction.dx.abs() : direction.dy.abs();
           final turn = previous != null && !straight && !backtrack;
           if (turn || !backtrack && across > 2 * forward.abs()) {
             edge -= .07;
           }
-          if (forward > across) {
+          if (previous == null &&
+              allowsDiamonds &&
+              across >= .7 * forward.abs()) {
+            corner = .5;
+          } else if (forward > across) {
             if (!backtrack && !turn) {
               final alignment = math.min(1.0, 2 * (1 - across / forward));
               if (previous == null) corner += (.9 - corner) * alignment;

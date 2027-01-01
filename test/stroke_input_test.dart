@@ -15,6 +15,7 @@ void main() {
         path,
         points[i - 1],
         points[i],
+        strokeStart: points.first,
         allowsDiamonds: allowsDiamonds,
         visit: (cell) {
           path.add(cell);
@@ -76,6 +77,19 @@ void main() {
           );
         }
       }
+    }
+  });
+
+  test('a last small wobble does not lose a short swipe along a seam', () {
+    for (final diamonds in [false, true]) {
+      expect(
+        trace(const [
+          Offset(2.5, 2.99),
+          Offset(2.98, 3.02),
+          Offset(3.03, 3.05),
+        ], allowsDiamonds: diamonds),
+        [12, 13],
+      );
     }
   });
 
@@ -163,6 +177,26 @@ void main() {
       size.parseCell('A2'),
       size.parseCell('B3'),
     ]);
+  });
+
+  test('sampled diagonals keep their axis past a side cell', () {
+    for (final dx in [-1.0, 1.0]) {
+      for (final dy in [-1.0, 1.0]) {
+        for (final offset in [Offset(.46 * dx, 0), Offset(0, .46 * dy)]) {
+          final start = const Offset(2.5, 2.5) + offset;
+          final step = Offset(dx, dy);
+          expect(
+            trace([
+              start,
+              start + step * .25 + offset * .03,
+              start + step * .45 - offset * .02,
+              start + step,
+            ]),
+            [12, size.cellAt(2 + dx.toInt(), 2 + dy.toInt())],
+          );
+        }
+      }
+    }
   });
 
   test('a sparse turn includes every cell through the bend', () {

@@ -2,6 +2,14 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Off-centre tracing · version 134
+
+January 1 on `codex/trace-diamonds` from `0174988`. The [pointer correction](../mechanics.md#playable-fool-prologue) affects the first direction only. No catalog, save or calibration change.
+
+- [x] Flutter analysis passed. The initial and promotion runs each passed 88 of 96 tests across seven suites, including sampled diagonals in all four directions, short swipes along a seam before and after diamonds unlock, and the previously failing off-centre 016 closure on both platform variants.
+- [x] Quick traces on 003 and shape checks on 001 and 016 passed on the iPhone simulator and Android emulator, including backtracking, closure, cancellation and release.
+- [ ] Five Strength and three 153 resolution failures reproduced before and after the correction. Physical touch and vibration remain unchecked.
+
 ## Invalid turn cancellation · version 134
 
 January 1 on `codex/void-trace` from `9af3b58`. The [stroke change](../mechanics.md#playable-fool-prologue) affects pointer input only. Legal moves, catalog, saves and calibration are unchanged.

@@ -201,6 +201,7 @@ extension _BoardInput on _ElementPageState {
         pointer = id;
         path = [];
         previousSample = start;
+        _strokeStart = start / pitch;
         withinTapSlop = true;
         _visit(cell);
       });
@@ -305,6 +306,7 @@ extension _BoardInput on _ElementPageState {
         path,
         start / pitch,
         tip,
+        strokeStart: _strokeStart,
         mixedAxes:
             deal.animal == Companion.magpie &&
             path.isNotEmpty &&
@@ -314,6 +316,7 @@ extension _BoardInput on _ElementPageState {
             !grazesInvalidCard(cell) &&
             _visit(cell, sampledAt: event.timeStamp),
       );
+      if (changed && path.length == 1) _strokeStart = tip;
       final cancel = path.length > 1 && !nearEndpoint();
       if (changed || cancel != _cancelOnRelease) {
         _updateBoard(() => _cancelOnRelease = cancel);
