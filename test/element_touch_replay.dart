@@ -2212,6 +2212,7 @@ Future<void> checkArcanaReserve(
   bool reducedMotion = false,
   int priorAwards = 0,
   bool miss = false,
+  bool reverseSetup = false,
   bool checkHelp = false,
   bool loseAfterAward = false,
   Future<void> Function(String)? captureState,
@@ -2277,7 +2278,10 @@ Future<void> checkArcanaReserve(
         (deal.size.columnOf(i) + .5) * pitch,
         (deal.size.rowOf(i) + .5) * pitch,
       );
-  for (final (i, path) in deal.level.suggestions.indexed) {
+  for (final (i, suggestion) in deal.level.suggestions.indexed) {
+    final path = reverseSetup && i == 0
+        ? suggestion.reversed.toList()
+        : suggestion;
     final stroke = await tester.startGesture(center(path.first));
     for (final cell in path.skip(1)) {
       await stroke.moveTo(center(cell));
@@ -2285,7 +2289,10 @@ Future<void> checkArcanaReserve(
     await stroke.up();
     await tester.pumpAndSettle();
     expect(deal.play(path), isTrue);
-    if (i == 0) expect(find.text(s.reserveCascade), findsOneWidget);
+    if (i == 0) {
+      expect(reserve.chance, 0);
+      expect(find.text(s.reserveCascade), findsOneWidget);
+    }
   }
   final gauge = find.byKey(const Key('reserve-gauge'));
   final hint = find.byKey(const Key('reserve-hint'));
@@ -2310,6 +2317,10 @@ Future<void> checkArcanaReserve(
       await tester.pump(const Duration(seconds: 3));
       expect(hint, findsNothing);
       expect(reserve.chance, 9);
+      expect(
+        find.byTooltip(s.labelWithDetail(s.reserveTitle, s.reserveLow)),
+        findsOneWidget,
+      );
       await tester.tap(find.byTooltip(s.returnToPath));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(DialogAction, s.returnToPath));

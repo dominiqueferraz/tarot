@@ -155,6 +155,14 @@ extension _BoardPlayback on _ElementPageState {
     }
   }
 
+  bool _matchesSuggestion(List<int> route) {
+    final suggested = deal.suggestedStroke?.path;
+    return listEquals(route, suggested) ||
+        deal.puzzle.id == ArcanaReserve.debut &&
+            deal.moves == 0 &&
+            listEquals(route.reversed.toList(), suggested);
+  }
+
   Future<void> _resolveMove(
     Duration? releasedAt,
     Map<String, Object>? touch,
@@ -177,9 +185,7 @@ extension _BoardPlayback on _ElementPageState {
       _wheelLesson = null;
       if (_showSuggestions &&
           (deal.moves + 1 >= deal.level.suggestionCount ||
-              !guided &&
-                  !deal.teachesScroll &&
-                  !listEquals(route, deal.suggestedStroke?.path))) {
+              !guided && !deal.teachesScroll && !_matchesSuggestion(route))) {
         _showSuggestions = false;
       }
       sounds = _cascadeSounds.stroke(

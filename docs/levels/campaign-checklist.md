@@ -2,6 +2,15 @@
 
 Keep the [rules](../mechanics.md) and [planned mechanics](mechanic-plan.csv) authoritative. Check off a line only after verifying the indicated build. When a rule changes, reopen its checks for the affected deals. Record the revision, catalog version, tests, device coverage and remaining gaps. Keep prior evidence under its original version.
 
+## Reserve introduction on 020 · version 138
+
+January 1 on `codex/gauge-intro` from `ab52d03`. The [live lesson](00-the-fool.md#020--the-mooring) explains charge before the optional opening. No change to supply, charge, awards or saves.
+
+- [x] Reproduced the missing rectangle hint after reversing the opening trace. Verified the same setup in both directions through the board controls, with normal and reduced motion respectively. The gauge stayed empty on setup and reached 9% after the cascade on a missed draw. Checked the pointer above the gauge at 360 × 740 and 800 × 600.
+- [x] Flutter analysis, 13 reserve UI tests and eight focused teaching checks passed. Both suggestions could be declined. The English, Portuguese and Spanish bubbles cleared the suggested paths at 360 × 740.
+- [x] Repeated analysis and all 21 focused checks before promotion from `ab52d03`. Concurrent edits in the Fool notes, translations and checklist were separate from this lesson. Board version 138 remains current.
+- [ ] Native device checks remain open.
+
 ## Shared refill demand · version 138
 
 January 1 on `codex/connected-refills` over `9edb530`. The owner requested one [shared refill calculation](../mechanics.md#shared-refill) including Gilding. Both shape probabilities remain 3/40. No changes to moves, quotas, openings, production seeds or the personal profile since 137. The board version advances for the change to future supply.

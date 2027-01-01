@@ -67,7 +67,7 @@ Keep the 8 × 6 board. The only compulsory gesture is the first Fool shuffle at 
 
 The December 28 playtest request moved the [reserve lesson](../mechanics.md#arcana-reserve) from 022 to the deal immediately after earning the Fool. The gauge could already charge here. The change moves the optional example, the first missed draw explanation and guide recovery together. It leaves the unlock, rewards and move budget unchanged.
 
-The optional example begins with F7–G7. Close D2–G2–G3–D3–D2 to charge the gauge while leaving Wands to collect. A different opening dismisses the suggestion. The player can choose when to use a charged reserve. Check the first missed draw, the award and placement through the board controls.
+Following the January 1 playtest report about skipped moves, explain which moves charge the gauge before the player chooses an opening. Tracing F7–G7 in either direction sets up the rectangle and leaves the gauge unchanged. Close D2–G2–G3–D3–D2 to charge the gauge while leaving Wands to collect. A different opening dismisses the suggestion. The player can choose when to use a charged reserve. Check the first missed draw, the award and placement through the board controls.
 
 ## Teaching and practice
 

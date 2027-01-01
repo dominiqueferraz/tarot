@@ -61,6 +61,19 @@ void main() {
     expect(reserve.chance, 0);
   });
 
+  testWidgets('020 still teaches the cascade after tracing backwards', (
+    tester,
+  ) async {
+    await checkArcanaReserve(
+      tester,
+      miss: true,
+      reducedMotion: true,
+      reverseSetup: true,
+      loadedArt: art,
+      loadedCatalog: catalog,
+    );
+  });
+
   testWidgets('020 points the first missed roll hint at the gauge', (
     tester,
   ) async {

@@ -221,6 +221,8 @@ void main() {
     };
     final twoSentenceHints = {
       ...elementReminders,
+      'reserveSetup': s.reserveSetup,
+      'reserveCascade': s.reserveCascade,
       'gildingHint': s.gildingHint,
       'archiveMercuryHint': s.archiveMercuryHint,
     };
